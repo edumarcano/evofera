@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   DatasetLicenseRecordSchema,
@@ -11,8 +13,10 @@ import {
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
+  getMediaById,
   getRegionsForSnapshot,
   getSnapshotById,
+  getSpeciesForRegion,
   validateContentRegistryStructure,
   type ContentRegistry,
 } from '@/content/registry';
@@ -28,10 +32,32 @@ const BASE_LEGAL_RIGHTS = {
 };
 
 describe('Scientific provenance and schema contracts', () => {
-  it('validates the live Phase 0A registry cleanly', () => {
+  it('validates the live registry and Western North America featured collection cleanly', () => {
     expect(validateContentRegistryStructure(CONTENT_REGISTRY)).toEqual({ ok: true });
     expect(getSnapshotById('maastrichtian-70ma')?.plateModelAgeMa).toBe(70);
     expect(getRegionsForSnapshot('maastrichtian-70ma')).toHaveLength(1);
+
+    const wnaSpecies = getSpeciesForRegion('western-north-america');
+    expect(wnaSpecies.map((s) => s.slug)).toEqual([
+      'tyrannosaurus-rex',
+      'triceratops-horridus',
+      'edmontosaurus-annectens',
+    ]);
+    for (const sp of wnaSpecies) {
+      const hero = getMediaById(sp.heroMediaId);
+      expect(hero?.src).toBe(`/media/species/${sp.slug}.webp`);
+      expect(fs.existsSync(path.join(process.cwd(), 'public', hero!.src))).toBe(true);
+      expect(hero?.isConceptIllustration).toBe(true);
+      expect(hero?.scientificEvaluation.verificationState).toBe('provisional');
+      expect(hero?.scientificEvaluation.status).toBe('inferred');
+
+      expect(sp.silhouetteMediaId).toBeDefined();
+      const silhouette = sp.silhouetteMediaId ? getMediaById(sp.silhouetteMediaId) : undefined;
+      expect(silhouette?.src).toBe(`/media/silhouettes/${sp.slug}.svg`);
+      expect(fs.existsSync(path.join(process.cwd(), 'public', silhouette!.src))).toBe(true);
+      expect(silhouette?.legalRights.license).toBe('CC0 1.0 Universal');
+      expect(silhouette?.scientificEvaluation.verificationState).toBe('verified');
+    }
   });
 
   it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {
