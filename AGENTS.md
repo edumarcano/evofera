@@ -9,19 +9,20 @@ Before making changes, read `.remora/standards/engineering.md`, `.remora/standar
 | Topic | Canonical Owner | Rule |
 | :--- | :--- | :--- |
 | Product vision, surfaces, UX, and design system | [docs/evofera/Evofera_Experience_Design_Blueprint_v1.md](docs/evofera/Evofera_Experience_Design_Blueprint_v1.md) | Preserve intact; visual assets in `docs/evofera/assets/` are unverified concept inspiration only |
-| Architecture decisions, phases, limitations, and open questions | [docs/architecture.md](docs/architecture.md) | Update when architectural status or phase scope changes |
+| Architecture decisions, product rationale, phases, limitations, and open questions | [docs/architecture.md](docs/architecture.md) | Update when architectural status, rationale, or phase scope changes |
 | Repository quickstart | [README.md](README.md) | Keep minimal; link to canonical owners instead of duplicating details |
 | Remora harness standards and installation manifest | `.remora/` and `.agents/skills/` | Managed by `.remora/helpers/install.py`; do not hand-edit managed files |
 
 ## Project Guardrails
 
 - **Static-export web architecture:** Keep the Next.js App Router application compatible with `output: 'export'` and zero runtime backend services. Do not introduce MapLibre GL JS before Phase 3.
-- **Scientific integrity and visual provenance:** Keep legal licensing (`legalRights`) and scientific reliability (`scientificEvaluation`) as separate metadata fields. Do not mix incompatible geological ages or plate models, invent fossil localities, or publish mockup facts as production data.
+- **Scientific integrity and visual provenance:** Keep legal licensing (`legalRights`) and scientific reliability (`scientificEvaluation`) as separate metadata fields. Ground claims in verifiable sources rather than owner assumptions (the project owner is not a paleontologist). Avoid complex AI-generated anatomical SVGs, keep 3D models optional rather than mandatory, and never mix incompatible geological ages/plate models, invent localities, or publish mockup facts.
 - **Content and UI separation:** Keep paleomap data, species content, and locale copy under `src/content/` and `public/data/`, independent of React/OpenLayers components under `src/components/`, so future research workflows can add or update species without changing UI code.
-- **Flexible story structure:** Do not hardcode *Tyrannosaurus rex*'s chapter template as a mandatory schema for all future dinosaurs.
+- **Flexible story structure:** Adapt story chapters and depth to each dinosaur's actual fossil record and adaptations rather than enforcing *Tyrannosaurus rex*'s template or sensationalizing ecological links.
 - **Localization readiness:** Route user-facing copy through `LocalizedText` structures (`en` active, optional `es` prepared) without hardcoded prose concatenation.
 - **Desktop and mobile parity:** Treat mobile as an independent touch-first exploration mode (`>= 44 x 44 CSS px` controls, non-modal map-preserving drawers, keyboard and `prefers-reduced-motion` support).
-- **Validation vs. verification:** Automated schema/type/build checks verify structure and compilation, not scientific accuracy.
+- **Owner and agent division:** Delegate routine engineering and source-backed content preparation to agents; escalate major product, scientific uncertainty, licensing, and infrastructure decisions to the owner.
+- **Validation vs. verification:** Automated schema/type/build checks verify structure and compilation, not professional scientific accuracy.
 
 ## Repository Layout
 
@@ -46,9 +47,10 @@ Commands verified on this repository (`out/` is the static export output):
 | Paleomap asset generation | `python scripts/paleomap/build_paleomap_0a.py` | Downloads/caches CC BY 4.0 datasets into `.cache/paleomap/` (gitignored); set `OPENBLAS_NUM_THREADS=1` if needed |
 | Remora harness integrity | `python .remora/helpers/install.py --check --target .` | Supply `--source "<remora-checkout>"` to verify against a pinned external checkout |
 
-No unit test runner or browser test suite is installed in `package.json` during Phase 0A; browser checks were run externally via headless Chrome against `out/`.
+No unit test runner or browser test suite is installed in `package.json` during Phase 0A; browser checks were run externally via headless Chrome against `out/`. Physical mobile device testing remains outstanding.
 
 ## Current Scope Boundaries
 
-- **Implemented:** Phase 0A Equal Earth paleomap feasibility prototype only.
-- **Out of scope until approved:** Phase 0B foundation, Phase 1 Regional Collections, Phase 2 Species Stories, Phase 3 Fossil Record (MapLibre), and the automated scientific research/verification pipeline.
+- **Approved technical foundation:** Phase 0A Equal Earth paleomap feasibility prototype (visual refinements carry into Phase 1; physical mobile testing remains open).
+- **Approved policy with open details:** General mixed-media visual asset policy; individual asset sourcing remains unresolved.
+- **Not yet authorized:** Phase 0B foundation, Phase 1 Regional Collections, Phase 2 Species Stories, Phase 3 Fossil Record (MapLibre), Phase 4 expansion, and the scientific research/verification pipeline.
