@@ -6,7 +6,7 @@ import { Compass, Info, Menu, X } from 'lucide-react';
 import { resolveText, uiCopyEn, type LocaleCode, type LocalizedText } from '@/content/locales/en';
 
 export interface NavLinkItem {
-  id: 'explore' | 'ecosystems';
+  id: 'explore' | 'ecosystems' | 'species' | 'fossil-record' | 'about';
   label: LocalizedText;
   href: string;
   active?: boolean;

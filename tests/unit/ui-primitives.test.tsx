@@ -76,6 +76,7 @@ describe('UI provenance primitives and header', () => {
         navLinks={[
           { id: 'explore', label: { en: 'Explore' }, href: '/', active: true },
           { id: 'ecosystems', label: { en: 'Ecosystems' }, href: '/?region=western-north-america' },
+          { id: 'species', label: { en: 'Species' }, href: '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america' },
         ]}
       />
     );
@@ -107,6 +108,8 @@ describe('UI provenance primitives and header', () => {
         species={trex}
         heroMedia={hero}
         silhouetteMedia={silhouette}
+        snapshotMa={70}
+        regionSlug="western-north-america"
         variant="gallery"
       />
     );
@@ -114,10 +117,34 @@ describe('UI provenance primitives and header', () => {
     expect(screen.getByText('Tyrannosaurus rex')).toBeTruthy();
     expect(screen.getByText('Concept Illustration')).toBeTruthy();
     expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
+    expect(screen.getByTestId('open-story-tyrannosaurus-rex').getAttribute('href')).toBe(
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
+    );
     expect(screen.queryByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeNull();
 
     fireEvent.click(screen.getByTestId('species-evidence-toggle-tyrannosaurus-rex'));
     expect(screen.getByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeTruthy();
     expect(screen.getByText(/Bates, K\. T\., & Falkingham, P\. L\. \(2012\)/)).toBeTruthy();
+  });
+
+  it('exposes accessible story link on carousel cards for mobile half-sheet exploration', () => {
+    const [trex] = getSpeciesForRegion('western-north-america');
+    const hero = getMediaById(trex.heroMediaId);
+
+    render(
+      <SpeciesCollectionCard
+        species={trex}
+        heroMedia={hero}
+        snapshotMa={70}
+        regionSlug="western-north-america"
+        variant="carousel"
+      />
+    );
+
+    const storyLink = screen.getByTestId('open-story-tyrannosaurus-rex');
+    expect(storyLink.getAttribute('href')).toBe(
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
+    );
+    expect(storyLink.className).toContain('min-h-11');
   });
 });

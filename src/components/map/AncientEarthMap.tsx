@@ -172,8 +172,27 @@ export default function AncientEarthMap() {
         ),
       });
     }
+    const featuredSpeciesSlug =
+      selectedSpecies[0]?.slug ??
+      primaryRegion?.featuredSpeciesSlugs[0] ??
+      CONTENT_REGISTRY.speciesSummaries[0]?.slug;
+    if (featuredSpeciesSlug) {
+      items.push({
+        id: 'species',
+        label: uiCopyEn.nav.species,
+        href: buildExploreUrl(
+          `/species/${featuredSpeciesSlug}`,
+          {
+            ma: snapshot.plateModelAgeMa,
+            region: selectedSlug ?? primaryRegion?.slug,
+            locale,
+          },
+          { asOriginContext: true }
+        ),
+      });
+    }
     return items;
-  }, [snapshot.plateModelAgeMa, selectedSlug, primaryRegion, locale]);
+  }, [snapshot.plateModelAgeMa, selectedSlug, selectedSpecies, primaryRegion, locale]);
 
   const selectRegion = useCallback(
     (slug: string | null) => {

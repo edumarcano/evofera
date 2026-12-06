@@ -1,32 +1,38 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, ExternalLink, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
-import { resolveText, type LocaleCode } from '@/content/locales/en';
+import { buildExploreUrl } from '@/lib/state/explore-url';
+import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
+import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
-
-const DIET_LABELS: Record<SpeciesCollectionSummary['dietCategory'], string> = {
-  carnivore: 'Carnivore',
-  herbivore: 'Herbivore',
-  omnivore: 'Omnivore',
-};
 
 export function SpeciesCollectionCard({
   species,
   heroMedia,
   silhouetteMedia,
+  snapshotMa,
+  regionSlug,
   locale = 'en',
   variant = 'drawer',
 }: {
   species: SpeciesCollectionSummary;
   heroMedia?: MediaAssetRecord;
   silhouetteMedia?: MediaAssetRecord;
+  snapshotMa?: number;
+  regionSlug?: string;
   locale?: LocaleCode;
   variant?: 'carousel' | 'drawer' | 'gallery';
 }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const storyHref = buildExploreUrl(
+    `/species/${species.slug}`,
+    { ma: snapshotMa, region: regionSlug, locale },
+    { asOriginContext: true }
+  );
 
   return (
     <article
@@ -36,7 +42,11 @@ export function SpeciesCollectionCard({
       data-testid={`species-card-${species.slug}`}
     >
       {/* Living-animal paleoart showcase */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#061415]">
+      <div
+        className={`relative w-full overflow-hidden bg-[#061415] ${
+          variant === 'carousel' ? 'h-28' : 'aspect-video'
+        }`}
+      >
         {heroMedia ? (
           <img
             src={heroMedia.src}
@@ -52,7 +62,7 @@ export function SpeciesCollectionCard({
 
         <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2">
           <span className="rounded-full border border-[#275653] bg-[#08181a]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#d2e7e4] backdrop-blur-sm">
-            {DIET_LABELS[species.dietCategory]}
+            {resolveText(uiCopyEn.diets[species.dietCategory], locale)}
           </span>
           <span className="rounded-full border border-[#B58C4F]/55 bg-[#08181a]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#ebd2a4] backdrop-blur-sm">
             {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
@@ -74,7 +84,7 @@ export function SpeciesCollectionCard({
       </div>
 
       {/* Natural history summary */}
-      <div className="flex flex-1 flex-col gap-2.5 p-4">
+      <div className={`flex flex-1 flex-col ${variant === 'carousel' ? 'gap-2 p-3' : 'gap-2.5 p-4'}`}>
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
             {resolveText(species.cladeLabel, locale)}
@@ -98,7 +108,11 @@ export function SpeciesCollectionCard({
           />
         )}
 
-        <p className="text-sm leading-relaxed text-[#e6e1d7]">
+        <p
+          className={`text-sm leading-relaxed text-[#e6e1d7] ${
+            variant === 'carousel' ? 'line-clamp-2 text-xs leading-snug' : ''
+          }`}
+        >
           {resolveText(species.hook, locale)}
         </p>
 
@@ -115,6 +129,19 @@ export function SpeciesCollectionCard({
               </p>
             )}
           </>
+        )}
+
+        {variant === 'carousel' && (
+          <div className="mt-auto border-t border-[#275653]/70 pt-2.5">
+            <Link
+              href={storyHref}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              data-testid={`open-story-${species.slug}`}
+            >
+              <span>{uiCopyEn.story.openStoryCta}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
+            </Link>
+          </div>
         )}
 
         {variant !== 'carousel' && (
@@ -134,10 +161,14 @@ export function SpeciesCollectionCard({
               )}
             </button>
 
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#275653]/75 bg-[#08181a]/70 px-2.5 py-1 text-[11px] text-[#9ec2be]">
-              <Sparkles className="h-3 w-3 text-[#B58C4F]" aria-hidden="true" />
-              Full story in Phase 2
-            </span>
+            <Link
+              href={storyHref}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              data-testid={`open-story-${species.slug}`}
+            >
+              <span>{uiCopyEn.story.openStoryCta}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
+            </Link>
           </div>
         )}
 
@@ -161,25 +192,7 @@ export function SpeciesCollectionCard({
               </p>
             )}
 
-            <ul className="space-y-1 text-[11px] text-[#a9cac6]">
-              {species.scientificEvaluation.citations.map((c, idx) => (
-                <li key={idx}>
-                  {c.url ? (
-                    <a
-                      href={c.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-baseline gap-1 text-[#ebd2a4] underline underline-offset-2 hover:text-[#F5F1E9]"
-                    >
-                      <span>{c.label}</span>
-                      <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span>{c.label}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <CitationList citations={species.scientificEvaluation.citations} variant="dark" />
 
             {heroMedia && (
               <div className="border-t border-[#275653]/60 pt-2 text-[11px] text-[#9ec2be]">
