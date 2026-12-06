@@ -7,6 +7,7 @@ const hasSystemChrome = !process.env.CI && fs.existsSync(LOCAL_CHROME_WIN);
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 30_000,
+  workers: 1,
   retries: process.env.CI ? 1 : 0,
   use: {
     baseURL: 'http://127.0.0.1:4173',

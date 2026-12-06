@@ -9,7 +9,11 @@ export function resolveText(text: LocalizedText, locale: LocaleCode = 'en'): str
 export const uiCopyEn = {
   brand: {
     name: 'Evofera',
-    subtitle: 'Ancient Earth · Feasibility Build',
+    subtitle: 'Ancient Earth Atlas',
+  },
+  nav: {
+    explore: { en: 'Ancient Earth', es: 'Tierra Antigua' } satisfies LocalizedText,
+    ecosystems: { en: 'Ecosystems', es: 'Ecosistemas' } satisfies LocalizedText,
   },
   snapshot: {
     eraBadge: 'Late Cretaceous · Maastrichtian',
@@ -30,7 +34,7 @@ export const uiCopyEn = {
     eyebrow: 'Maastrichtian Region Preview',
     mapModelLabel: 'Paleomap Slice',
     fossilWindowLabel: 'Target Collection Window',
-    phaseNotice: 'Phase 0A Paleomap Prototype · Species collections arrive in Phase 1',
+    phaseNotice: 'Curated ~70 Ma plate frame paired with 68–66 Ma fauna context',
     precisionNote: 'Generalized continental corridor; does not depict pinpoint dinosaur habitats.',
   },
   provenance: {

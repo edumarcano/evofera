@@ -42,7 +42,7 @@ export function SiteHeader({
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-start justify-between gap-2 md:items-center">
         <div className="pointer-events-auto flex flex-wrap items-center gap-2 sm:gap-3">
           <Link
             href="/"
