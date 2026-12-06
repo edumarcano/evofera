@@ -13,7 +13,9 @@ import {
   type SpeciesCollectionSummary,
   type SpeciesStoryRecord,
 } from '@/lib/schemas/science';
+import { WNA_MEDIA_ASSETS } from '@/content/media/wna-media';
 import { FEASIBILITY_REGION_WNA, MAASTRICHTIAN_SNAPSHOT } from '@/content/paleomap/maastrichtian';
+import { WNA_SPECIES_SUMMARIES } from '@/content/species/wna-summaries';
 
 export interface ContentRegistry {
   snapshots: PaleoSnapshotRecord[];
@@ -27,10 +29,10 @@ export interface ContentRegistry {
 export const CONTENT_REGISTRY: ContentRegistry = {
   snapshots: [MAASTRICHTIAN_SNAPSHOT],
   regions: [FEASIBILITY_REGION_WNA],
-  speciesSummaries: [],
+  speciesSummaries: WNA_SPECIES_SUMMARIES,
   speciesStories: [],
   specimens: [],
-  mediaAssets: [],
+  mediaAssets: WNA_MEDIA_ASSETS,
 };
 
 export function getSnapshotById(

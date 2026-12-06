@@ -214,5 +214,9 @@ export const FEASIBILITY_REGION_WNA: AncientRegionRecord = {
   },
   markerPaleoLonLat: [-89, 54],
   focusBoundsPaleoLonLat: [-116, 26, -58, 66],
-  featuredSpeciesSlugs: [],
+  featuredSpeciesSlugs: [
+    'tyrannosaurus-rex',
+    'triceratops-horridus',
+    'edmontosaurus-annectens',
+  ],
 };
