@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
     "paleomap:build": "python scripts/paleomap/build_paleomap_0a.py"
   },
   "dependencies": {
@@ -16,7 +17,8 @@
     "ol": "^10.5.0",
     "proj4": "^2.15.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
@@ -25,6 +27,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2"
   }
 }

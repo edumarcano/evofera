@@ -1,10 +1,6 @@
-export type LocaleCode = 'en' | 'es';
+import type { LocaleCode, LocalizedText } from '@/lib/schemas/science';
 
-export interface LocalizedText {
-  en: string;
-  /** Prepared for Phase 4 Spanish localization; omitted until translated. */
-  es?: string;
-}
+export type { LocaleCode, LocalizedText };
 
 export function resolveText(text: LocalizedText, locale: LocaleCode = 'en'): string {
   return (locale === 'es' ? text.es : undefined) ?? text.en;

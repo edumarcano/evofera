@@ -1,0 +1,287 @@
+import { describe, expect, it } from 'vitest';
+import {
+  DatasetLicenseRecordSchema,
+  FossilSpecimenSchema,
+  MediaAssetRecordSchema,
+  ScientificEvaluationSchema,
+  StoryChapterSchema,
+  StoryClaimSchema,
+  ageRangesOverlap,
+} from '@/lib/schemas/science';
+import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
+import {
+  CONTENT_REGISTRY,
+  getRegionsForSnapshot,
+  getSnapshotById,
+  validateContentRegistryStructure,
+  type ContentRegistry,
+} from '@/content/registry';
+
+const BASE_LEGAL_RIGHTS = {
+  license: 'CC BY 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: 'Evofera Test',
+  sourceUrl: 'https://example.com/asset',
+  attributionRequired: true,
+  attributionText: 'Evofera Test (CC BY 4.0)',
+  derivativesPermitted: true,
+};
+
+describe('Scientific provenance and schema contracts', () => {
+  it('validates the live Phase 0A registry cleanly', () => {
+    expect(validateContentRegistryStructure(CONTENT_REGISTRY)).toEqual({ ok: true });
+    expect(getSnapshotById('maastrichtian-70ma')?.plateModelAgeMa).toBe(70);
+    expect(getRegionsForSnapshot('maastrichtian-70ma')).toHaveLength(1);
+  });
+
+  it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {
+    expect(
+      ScientificEvaluationSchema.safeParse({
+        status: 'observed',
+        verificationState: 'placeholder',
+        evidenceBasis: 'Temporary prototype placeholder',
+        citations: [{ label: 'Placeholder note' }],
+      }).success
+    ).toBe(false);
+
+    expect(
+      StoryClaimSchema.safeParse({
+        text: { en: 'Placeholder claim' },
+        evidenceLevel: 'observed',
+        verificationState: 'placeholder',
+        citations: [{ label: 'Placeholder note' }],
+      }).success
+    ).toBe(false);
+
+    expect(
+      DatasetLicenseRecordSchema.safeParse({
+        id: 'bad-ds',
+        title: 'Bad dataset',
+        creators: 'Unknown',
+        year: 2025,
+        citation: 'Bad citation',
+        sourceUrl: 'https://example.com',
+        legalRights: {
+          license: 'CC BY 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+          attributionRequired: true,
+          derivativesPermitted: true,
+        },
+        scientificEvaluation: {
+          status: 'observed',
+          verificationState: 'placeholder',
+          modelName: 'None',
+          resolution: 'N/A',
+          notes: { en: 'Placeholder' },
+        },
+      }).success
+    ).toBe(false);
+  });
+
+  it('rejects concept illustrations marked as verified or observed', () => {
+    expect(
+      MediaAssetRecordSchema.safeParse({
+        id: 'bad-concept-verified',
+        kind: 'paleoart',
+        src: '/media/concept.webp',
+        alt: { en: 'Concept art' },
+        isConceptIllustration: true,
+        legalRights: BASE_LEGAL_RIGHTS,
+        scientificEvaluation: {
+          status: 'inferred',
+          verificationState: 'verified',
+          evidenceBasis: 'Concept art',
+          citations: [{ label: 'Mockup' }],
+        },
+      }).success
+    ).toBe(false);
+
+    expect(
+      MediaAssetRecordSchema.safeParse({
+        id: 'bad-concept-observed',
+        kind: 'paleoart',
+        src: '/media/concept.webp',
+        alt: { en: 'Concept art' },
+        isConceptIllustration: true,
+        legalRights: BASE_LEGAL_RIGHTS,
+        scientificEvaluation: {
+          status: 'observed',
+          verificationState: 'provisional',
+          evidenceBasis: 'Concept art',
+          citations: [{ label: 'Mockup' }],
+        },
+      }).success
+    ).toBe(false);
+  });
+
+  it('enforces [lon, lat] bounds and verified_site URL rules on FossilSpecimenSchema', () => {
+    expect(
+      FossilSpecimenSchema.safeParse({
+        id: 'usnm-555000',
+        catalogNumber: 'USNM 555000',
+        speciesSlug: 'tyrannosaurus-rex',
+        repository: 'Smithsonian NMNH',
+        localityLabel: { en: 'McCone County, Montana, USA' },
+        formation: 'Hell Creek Formation',
+        ageRangeMa: [68, 66],
+        localityPrecision: 'verified_site',
+        coordinatesLonLat: [-106.2, 47.7],
+        preservedMaterial: { en: 'Partial skeleton' },
+        reconstructedNote: { en: 'Mounted skeleton with cast elements' },
+        revealsNote: { en: 'Forelimb proportions' },
+        scientificEvaluation: {
+          status: 'observed',
+          verificationState: 'verified',
+          evidenceBasis: 'Museum catalog record',
+          citations: [{ label: 'Smithsonian NMNH' }], // missing URL for verified_site
+        },
+      }).success
+    ).toBe(false);
+
+    // Rejects swapped [lat, lon] when lon < -90
+    expect(
+      FossilSpecimenSchema.safeParse({
+        id: 'swapped-coords',
+        catalogNumber: 'USNM 555000',
+        speciesSlug: 'tyrannosaurus-rex',
+        repository: 'Smithsonian NMNH',
+        localityLabel: { en: 'McCone County, Montana, USA' },
+        formation: 'Hell Creek Formation',
+        ageRangeMa: [68, 66],
+        localityPrecision: 'county',
+        coordinatesLonLat: [47.7, -106.2],
+        preservedMaterial: { en: 'Partial skeleton' },
+        reconstructedNote: { en: 'Mounted skeleton' },
+        revealsNote: { en: 'Forelimb proportions' },
+        scientificEvaluation: {
+          status: 'observed',
+          verificationState: 'verified',
+          evidenceBasis: 'Museum catalog record',
+          citations: [{ label: 'Smithsonian NMNH', url: 'https://www.si.edu/' }],
+        },
+      }).success
+    ).toBe(false);
+  });
+
+  it('supports both general-purpose and specialized story chapters', () => {
+    const general = StoryChapterSchema.safeParse({
+      kind: 'evidence_breakdown',
+      id: 'sparse-evidence',
+      title: { en: 'What sparse fossils tell us' },
+      summary: { en: 'A species known from fragmentary remains.' },
+      preservedElements: { en: 'Partial jaw and teeth.' },
+      inferredElements: { en: 'Estimated body length from close relatives.' },
+      uncertainQuestions: { en: 'Full forelimb proportions remain unknown.' },
+      claims: [
+        {
+          text: { en: 'Known primarily from cranial fragments.' },
+          evidenceLevel: 'observed',
+          verificationState: 'verified',
+          citations: [{ label: 'Primary monograph', year: 2020 }],
+        },
+      ],
+    });
+    expect(general.success).toBe(true);
+
+    const specialized = StoryChapterSchema.safeParse({
+      kind: 'adaptive_trait',
+      id: 'frill-adaptations',
+      title: { en: 'Cranial frill growth' },
+      summary: { en: 'Ontogenetic shift in frill shape.' },
+      traitName: { en: 'Parietosquamosal frill' },
+      evolutionaryContext: { en: 'Display, muscle attachment, and defense hypotheses.' },
+      claims: [
+        {
+          text: { en: 'Frill epoccipitals remodel during maturation.' },
+          evidenceLevel: 'observed',
+          verificationState: 'verified',
+          citations: [{ label: 'Horner & Goodwin 2006', year: 2006 }],
+        },
+      ],
+    });
+    expect(specialized.success).toBe(true);
+  });
+
+  it('rejects species whose age range does not overlap its assigned region and duplicate slugs', () => {
+    const mismatched: ContentRegistry = {
+      ...CONTENT_REGISTRY,
+      mediaAssets: [
+        {
+          id: 'test-art',
+          kind: 'paleoart',
+          src: '/media/test.webp',
+          alt: { en: 'Test asset' },
+          isConceptIllustration: true,
+          legalRights: BASE_LEGAL_RIGHTS,
+          scientificEvaluation: {
+            status: 'inferred',
+            verificationState: 'provisional',
+            evidenceBasis: 'Test',
+            citations: [{ label: 'Test source' }],
+          },
+        },
+      ],
+      speciesSummaries: [
+        {
+          slug: 'allosaurus-fragilis',
+          binomialName: 'Allosaurus fragilis',
+          cladeLabel: { en: 'Theropoda' },
+          dietCategory: 'carnivore',
+          ageRangeMa: [155, 145],
+          regionSlugs: ['western-north-america'],
+          hook: { en: 'Late Jurassic predator.' },
+          distinguishingFeature: { en: 'Brow-crested skull.' },
+          ecologicalSummary: { en: 'Morrison floodplains.' },
+          heroMediaId: 'test-art',
+          scientificEvaluation: {
+            status: 'observed',
+            verificationState: 'verified',
+            evidenceBasis: 'Morrison Fm. records',
+            citations: [{ label: 'PBDB' }],
+          },
+        },
+      ],
+    };
+
+    expect(ageRangesOverlap([155, 145], [68, 66])).toBe(false);
+    expect(() => validateContentRegistryStructure(mismatched)).toThrow(/does not overlap/);
+
+    const duplicateSlug: ContentRegistry = {
+      ...mismatched,
+      speciesSummaries: [
+        { ...mismatched.speciesSummaries[0], ageRangeMa: [68, 66] },
+        { ...mismatched.speciesSummaries[0], ageRangeMa: [68, 66] },
+      ],
+    };
+    expect(() => validateContentRegistryStructure(duplicateSlug)).toThrow(/Duplicate species slug/);
+  });
+});
+
+describe('Explore URL context preservation', () => {
+  it('parses and serializes map, species, specimen, and locale context deterministically', () => {
+    const params = new URLSearchParams(
+      'ma=70&region=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000&locale=%20ES%20'
+    );
+    const state = parseExploreState(params);
+    expect(state).toEqual({
+      ma: 70,
+      region: 'western-north-america',
+      species: 'tyrannosaurus-rex',
+      specimen: 'usnm-555000',
+      locale: 'es',
+    });
+    expect(buildExploreUrl('/', state)).toBe(
+      '/?ma=70&region=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000&locale=es'
+    );
+    expect(buildExploreUrl('/species/tyrannosaurus-rex', { ma: 70, region: 'western-north-america' }, { asOriginContext: true })).toBe(
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
+    );
+  });
+
+  it('ignores or strips malformed slugs and out-of-range ages symmetrically', () => {
+    expect(
+      parseExploreState(new URLSearchParams('ma=-5&region=../../etc/passwd&locale=fr'))
+    ).toEqual({});
+    expect(buildExploreUrl('/', { ma: -5, region: '../bad' })).toBe('/');
+  });
+});
