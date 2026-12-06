@@ -45,6 +45,22 @@ export const uiCopyEn = {
     resolutionField: 'DEM Grid Resolution',
     licenseLabel: 'License',
     statusLabel: 'Reliability Status',
+    conceptIllustration: 'Concept Illustration',
+    evidenceLabels: {
+      observed: 'Observed',
+      observedDesc: 'Directly documented specimen or measurement',
+      inferred: 'Inferred',
+      inferredDesc: 'Supported comparative or biomechanical interpretation',
+      uncertain: 'Uncertain',
+      uncertainDesc: 'Contested, incomplete, or unresolved evidence',
+      model_reconstruction: 'Model Reconstruction',
+      modelReconstructionDesc: 'Published plate-tectonic or paleogeographic synthesis',
+    },
+    verificationLabels: {
+      verified: 'Verified Record',
+      provisional: 'Provisional',
+      placeholder: 'Concept Placeholder',
+    },
   },
   a11y: {
     mapRegionLabel: 'Interactive 2D Equal Earth paleomap of Late Cretaceous Earth (~70 Ma)',
