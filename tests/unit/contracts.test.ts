@@ -17,6 +17,7 @@ import {
   getRegionsForSnapshot,
   getSnapshotById,
   getSpeciesForRegion,
+  getStoryForSpecies,
   validateContentRegistryStructure,
   type ContentRegistry,
 } from '@/content/registry';
@@ -62,6 +63,46 @@ describe('Scientific provenance and schema contracts', () => {
         expect(fs.existsSync(path.join(process.cwd(), 'public', asset.src))).toBe(true);
       }
     }
+  });
+
+  it('validates all 3 curated WNA stories, DOI citation links, and explicit Nanotyrannus uncertainty', () => {
+    expect(CONTENT_REGISTRY.speciesStories.map((s) => s.speciesSlug)).toEqual([
+      'tyrannosaurus-rex',
+      'triceratops-horridus',
+      'edmontosaurus-annectens',
+    ]);
+
+    for (const story of CONTENT_REGISTRY.speciesStories) {
+      for (const chapter of story.chapters) {
+        for (const claim of chapter.claims) {
+          for (const citation of claim.citations) {
+            expect(citation.url).toMatch(/^https:\/\/doi\.org\//);
+            expect(citation.year).toBeTypeOf('number');
+          }
+        }
+      }
+    }
+
+    const trexStory = getStoryForSpecies('tyrannosaurus-rex');
+    expect(trexStory).toBeDefined();
+    const ontogenyChapter = trexStory?.chapters.find(
+      (c) => c.id === 'growth-and-nanotyrannus-debate'
+    );
+    expect(ontogenyChapter?.kind).toBe('ontogeny');
+    const uncertainNanotyrannusClaim = ontogenyChapter?.claims.find(
+      (claim) =>
+        claim.evidenceLevel === 'uncertain' && /Nanotyrannus/i.test(claim.text.en)
+    );
+    expect(uncertainNanotyrannusClaim).toBeDefined();
+
+    const allStoriesSerialized = JSON.stringify(CONTENT_REGISTRY.speciesStories);
+    expect(allStoriesSerialized).not.toMatch(/Judith River|Harrison Formation/i);
+
+    const edmontosaurusSerialized = JSON.stringify(
+      getStoryForSpecies('edmontosaurus-annectens')
+    );
+    expect(edmontosaurusSerialized).toMatch(/Dakota/);
+    expect(edmontosaurusSerialized).not.toMatch(/rhamphotheca|beak sheath|beak traces/i);
   });
 
   it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {
