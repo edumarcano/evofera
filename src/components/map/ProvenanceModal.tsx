@@ -103,9 +103,14 @@ export function ProvenanceModal({
                   <div className="flex flex-wrap gap-1.5">
                     <EvidenceBadge level={ds.scientificEvaluation.status} />
                     <VerificationBadge state={ds.scientificEvaluation.verificationState} />
-                    <span className="inline-flex items-center rounded-full border border-[#275653] bg-[#0b2324] px-2.5 py-0.5 text-[11px] font-medium text-[#c8e0dd]">
+                    <a
+                      href={ds.legalRights.licenseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center rounded-full border border-[#275653] bg-[#0b2324] px-2.5 py-0.5 text-[11px] font-medium text-[#c8e0dd] underline-offset-2 hover:underline"
+                    >
                       {uiCopyEn.provenance.licenseLabel}: {ds.legalRights.license}
-                    </span>
+                    </a>
                   </div>
                 </div>
                 <p className="mt-1.5 text-[#275653]">{ds.citation}</p>

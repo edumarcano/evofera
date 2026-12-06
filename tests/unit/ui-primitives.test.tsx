@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
+import { getMediaById, getSpeciesForRegion } from '@/content/registry';
 
 afterEach(cleanup);
 
@@ -93,5 +95,29 @@ describe('UI provenance primitives and header', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
+  });
+
+  it('renders SpeciesCollectionCard with separated media provenance and toggleable citations', () => {
+    const [trex] = getSpeciesForRegion('western-north-america');
+    const hero = getMediaById(trex.heroMediaId);
+    const silhouette = trex.silhouetteMediaId ? getMediaById(trex.silhouetteMediaId) : undefined;
+
+    render(
+      <SpeciesCollectionCard
+        species={trex}
+        heroMedia={hero}
+        silhouetteMedia={silhouette}
+        variant="gallery"
+      />
+    );
+
+    expect(screen.getByText('Tyrannosaurus rex')).toBeTruthy();
+    expect(screen.getByText('Concept Illustration')).toBeTruthy();
+    expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
+    expect(screen.queryByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('species-evidence-toggle-tyrannosaurus-rex'));
+    expect(screen.getByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeTruthy();
+    expect(screen.getByText(/Bates, K\. T\., & Falkingham, P\. L\. \(2012\)/)).toBeTruthy();
   });
 });

@@ -1,0 +1,209 @@
+'use client';
+
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, ExternalLink, Sparkles } from 'lucide-react';
+import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
+import { resolveText, type LocaleCode } from '@/content/locales/en';
+import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
+import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
+
+const DIET_LABELS: Record<SpeciesCollectionSummary['dietCategory'], string> = {
+  carnivore: 'Carnivore',
+  herbivore: 'Herbivore',
+  omnivore: 'Omnivore',
+};
+
+export function SpeciesCollectionCard({
+  species,
+  heroMedia,
+  silhouetteMedia,
+  locale = 'en',
+  variant = 'drawer',
+}: {
+  species: SpeciesCollectionSummary;
+  heroMedia?: MediaAssetRecord;
+  silhouetteMedia?: MediaAssetRecord;
+  locale?: LocaleCode;
+  variant?: 'carousel' | 'drawer' | 'gallery';
+}) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
+
+  return (
+    <article
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-[#275653]/90 bg-[#0a2122]/90 shadow-lg ${
+        variant === 'carousel' ? 'w-[280px] shrink-0 snap-start' : 'w-full'
+      }`}
+      data-testid={`species-card-${species.slug}`}
+    >
+      {/* Living-animal paleoart showcase */}
+      <div className="relative aspect-video w-full overflow-hidden bg-[#061415]">
+        {heroMedia ? (
+          <img
+            src={heroMedia.src}
+            alt={resolveText(heroMedia.alt, locale)}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        ) : null}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08181a] via-[#08181a]/20 to-transparent"
+        />
+
+        <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2">
+          <span className="rounded-full border border-[#275653] bg-[#08181a]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#d2e7e4] backdrop-blur-sm">
+            {DIET_LABELS[species.dietCategory]}
+          </span>
+          <span className="rounded-full border border-[#B58C4F]/55 bg-[#08181a]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#ebd2a4] backdrop-blur-sm">
+            {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
+          </span>
+        </div>
+
+        {silhouetteMedia && (
+          <div
+            className="absolute right-3 bottom-2.5 flex items-center gap-1.5 rounded-lg bg-[#08181a]/75 px-2 py-1 backdrop-blur-sm"
+            title={silhouetteMedia.legalRights.attributionText}
+          >
+            <img
+              src={silhouetteMedia.src}
+              alt={resolveText(silhouetteMedia.alt, locale)}
+              className="h-6 w-auto brightness-0 invert opacity-90"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Natural history summary */}
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
+            {resolveText(species.cladeLabel, locale)}
+          </p>
+          <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="font-display text-xl font-semibold italic text-[#F5F1E9]">
+              {species.binomialName}
+            </h3>
+            {species.commonLabel && (
+              <span className="text-xs text-[#9ec2be]">{resolveText(species.commonLabel, locale)}</span>
+            )}
+          </div>
+        </div>
+
+        {heroMedia && (
+          <ProvenanceTag
+            legalRights={heroMedia.legalRights}
+            scientificEvaluation={heroMedia.scientificEvaluation}
+            isConceptIllustration={heroMedia.isConceptIllustration}
+            compact={variant === 'carousel'}
+          />
+        )}
+
+        <p className="text-sm leading-relaxed text-[#e6e1d7]">
+          {resolveText(species.hook, locale)}
+        </p>
+
+        {variant !== 'carousel' && (
+          <>
+            <p className="text-xs leading-relaxed text-[#b8d4d1]">
+              <strong className="font-semibold text-[#ebd2a4]">Key trait: </strong>
+              {resolveText(species.distinguishingFeature, locale)}
+            </p>
+            {variant === 'gallery' && (
+              <p className="text-xs leading-relaxed text-[#a9cac6]">
+                <strong className="font-semibold text-[#d2e7e4]">Paleoecology: </strong>
+                {resolveText(species.ecologicalSummary, locale)}
+              </p>
+            )}
+          </>
+        )}
+
+        {variant !== 'carousel' && (
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#275653]/70 pt-3">
+            <button
+              type="button"
+              onClick={() => setDetailsOpen((v) => !v)}
+              aria-expanded={detailsOpen}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#d2b27b] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              data-testid={`species-evidence-toggle-${species.slug}`}
+            >
+              <span>Evidence &amp; Credits</span>
+              {detailsOpen ? (
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#275653]/75 bg-[#08181a]/70 px-2.5 py-1 text-[11px] text-[#9ec2be]">
+              <Sparkles className="h-3 w-3 text-[#B58C4F]" aria-hidden="true" />
+              Full story in Phase 2
+            </span>
+          </div>
+        )}
+
+        {variant !== 'carousel' && detailsOpen && (
+          <div
+            className="mt-1 space-y-2.5 rounded-xl border border-[#275653]/80 bg-[#08181a]/85 p-3 text-xs"
+            data-testid={`species-evidence-panel-${species.slug}`}
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              <EvidenceBadge level={species.scientificEvaluation.status} />
+              <VerificationBadge state={species.scientificEvaluation.verificationState} />
+            </div>
+
+            <p className="leading-relaxed text-[#d2e7e4]">
+              {species.scientificEvaluation.evidenceBasis}
+            </p>
+
+            {species.scientificEvaluation.notes && (
+              <p className="leading-relaxed text-[#b5d0cd]">
+                {resolveText(species.scientificEvaluation.notes, locale)}
+              </p>
+            )}
+
+            <ul className="space-y-1 text-[11px] text-[#a9cac6]">
+              {species.scientificEvaluation.citations.map((c, idx) => (
+                <li key={idx}>
+                  {c.url ? (
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-baseline gap-1 text-[#ebd2a4] underline underline-offset-2 hover:text-[#F5F1E9]"
+                    >
+                      <span>{c.label}</span>
+                      <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span>{c.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            {heroMedia && (
+              <div className="border-t border-[#275653]/60 pt-2 text-[11px] text-[#9ec2be]">
+                <p>
+                  <strong className="text-[#d2e7e4]">Artwork attribution: </strong>
+                  {heroMedia.legalRights.attributionText}
+                </p>
+                {heroMedia.scientificEvaluation.notes && (
+                  <p className="mt-1 text-[#b5d0cd]">
+                    {resolveText(heroMedia.scientificEvaluation.notes, locale)}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {silhouetteMedia && (
+              <p className="text-[11px] text-[#9ec2be]">
+                <strong className="text-[#d2e7e4]">Silhouette: </strong>
+                {silhouetteMedia.legalRights.attributionText}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}

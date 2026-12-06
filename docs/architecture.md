@@ -14,14 +14,16 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 
 ## 2. Architecture and Product Status Matrix
 
-### Implemented Behavior (Phase 0A Technical Foundation)
+### Implemented Behavior (Phase 0A through Phase 1 Stack 1, pending merge)
 
 | Component | Implementation | Location |
 | :--- | :--- | :--- |
 | Static web shell | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 with `output: 'export'` and `images: { unoptimized: true }` | [next.config.ts](../next.config.ts), [src/app/](../src/app/) |
-| 2D paleomap renderer | OpenLayers + `proj4` configured for Equal Earth (`EPSG:8857`, 2:1 tile grid) with React Portal overlay marker and decluttered canvas labels | [PaleomapFeasibilityView.tsx](../src/components/map/PaleomapFeasibilityView.tsx) |
+| 2D paleomap renderer | OpenLayers + `proj4` configured for Equal Earth (`EPSG:8857`, 2:1 tile grid), registry-backed region overlays, URL query sync, and provenance dialog | [AncientEarthMap.tsx](../src/components/map/AncientEarthMap.tsx), [ProvenanceModal.tsx](../src/components/map/ProvenanceModal.tsx) |
+| Regional Collections UI | Desktop slide-in gallery drawer, non-modal `Vaul` 3-state (`Peek`/`Half`/`Expanded`) mobile sheet with horizontal `pan-x` carousel, and static `/ecosystems/[slug]` exhibition page | [src/components/collection/](../src/components/collection/), [src/app/ecosystems/](../src/app/ecosystems/) |
 | Paleomap build pipeline | Python script warping `Map17` (6-arcmin PaleoDEM) and `70Ma_CS_v7`/`70Ma_CM_v7` into 682 WebP tiles (`z=0..4`, 1,524,726 bytes) and pre-projected `EPSG:8857` GeoJSON overlays (265,279 bytes) | [build_paleomap_0a.py](../scripts/paleomap/build_paleomap_0a.py), [public/data/paleomap/](../public/data/paleomap/) |
-| Provenance & i18n-ready content | Typed snapshot/region/dataset modules separating `legalRights` from `scientificEvaluation`, plus `LocalizedText` (`en` active, optional `es`) | [maastrichtian.ts](../src/content/paleomap/maastrichtian.ts), [en.ts](../src/content/locales/en.ts) |
+| Scientific contracts & content | Zod structural schemas, dual `legalRights` / `scientificEvaluation` primitives, URL state helpers, EN/ES-ready locale dictionaries, and Western North America (`~68–66 Ma`) species & media records | [science.ts](../src/lib/schemas/science.ts), [registry.ts](../src/content/registry.ts), [wna-summaries.ts](../src/content/species/wna-summaries.ts), [wna-media.ts](../src/content/media/wna-media.ts) |
+| Automated verification & CI | Vitest unit/schema/UI tests, Playwright desktop + mobile E2E suite against `out/` (`scripts/serve-out.mjs`), and GitHub Actions CI | [tests/unit/](../tests/unit/), [tests/e2e/](../tests/e2e/), [ci.yml](../.github/workflows/ci.yml) |
 | Engineering harness | Remora pinned to commit `38d582e28bc537a1f0d2f9009cbe360b533a68a9` (`typescript`, `python`, `web`; targets `antigravity`, `codex`, `cursor`) | [.remora/installation.json](../.remora/installation.json) |
 
 ### Approved Decisions and Rationale
@@ -42,20 +44,17 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 
 | Proposal | Target Phase | Authorization Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Zod validation schemas (`src/lib/schemas/`) | Phase 0B | Not yet authorized | Structural validation only; does not substitute for scientific review or citation verification. |
-| Non-modal multi-snap mobile drawer (`Vaul modal={false}`) | Phase 1 | Not yet authorized | Keeps paleomap pan/zoom active in `Peek`/`Half` states alongside keyboard/button snap controls. |
-| MapLibre GL JS + OpenFreeMap/Protomaps + Macrostrat MVT tiles | Phase 3 | Not yet authorized | Provisionally approved for the modern Fossil Record map only; intentionally absent prior to Phase 3. |
-| Multi-epoch expansion (`~150 Ma`, `~225 Ma`) & `es` translations | Phase 4 | Not yet authorized | Deferred until the primary Late Cretaceous route is validated end-to-end. |
+| Flexible species stories (*T. rex* & linked discoveries) | Phase 2 | Not yet authorized (Stack 2) | Uses `StoryChapterSchema` (`narrative`, `comparison`, `evidence_breakdown`, `timeline_sequence`, and specialized variants). |
+| MapLibre GL JS + OpenFreeMap/Protomaps + Macrostrat MVT tiles | Phase 3 | Not yet authorized (Stack 2) | Provisionally approved for the modern Fossil Record map only; intentionally absent prior to Phase 3. |
+| Multi-epoch expansion (`~150 Ma`, `~225 Ma`) & `es` translations | Phase 4 | Not yet authorized (Stack 2) | Deferred until Stack 1 (Late Cretaceous + Western North America) passes owner UX review and merges. |
 | Repeatable species onboarding & verification workflows | Post-prototype | Not yet authorized | Planned as agent-independent repository skills/procedures without modifying UI logic. |
 
-### Unresolved Questions
+### Open Questions and Pending Validations
 
-1. **Physical Mobile Validation:** Phase 0A passed emulated mobile Chrome checks, but physical mobile device testing remains outstanding.
-2. **Phase 1 Visual Refinements & Asset Sourcing:** Visual polish on the paleomap carries into Phase 1, and individual sourcing for *Tyrannosaurus rex*, *Triceratops*, and *Edmontosaurus* illustrations (licensed paleoart vs. reference-guided illustrations) remains undecided.
-3. **Phase 1 Route & State Shape:** Final URL structure for preserving `ma` and `region` across Ancient Earth, Regional Collections, and Species Stories.
-4. **Phase 3 Modern Basemap Hosting:** Public `OpenFreeMap` endpoints vs. self-hosted `Protomaps PMTiles`.
-5. **Automated Test Tooling:** Exact choice of unit and E2E test dependencies (`Vitest`, `Playwright`) when added to `package.json` in Phase 0B.
-6. **Phase Authorization & Pipeline Design:** Timing for authorizing Phase 0B/Phase 1 and designing the research/verification pipeline contracts.
+1. **Physical Mobile Validation:** Emulated mobile touch (`390x844`) and narrow viewport (`360px`) checks pass, while physical iOS/Android hardware testing remains open.
+2. **Replacement of Provisional Concept Paleoart:** Phase 1 uses provisional reference-guided concept paleoart (`/media/species/*.webp`, tagged `isConceptIllustration: true`, `verificationState: 'provisional'`) alongside verified CC0 PhyloPic silhouettes; licensed museum paleoart may replace concept plates later without UI changes.
+3. **Phase 3 Modern Basemap Hosting:** Public `OpenFreeMap` endpoints vs. self-hosted `Protomaps PMTiles` (resolved before Stack 2 Phase 3 implementation).
+4. **Post-Phase 4 Pipeline Design:** Timing and schema contracts for the standalone scientific research and verification pipeline.
 
 ## 3. Scientific Integrity, Evidence Depth, and Visual Provenance
 
@@ -73,23 +72,23 @@ Evofera is built for agent-assisted development and maintenance while keeping th
 - **Separation of research and verification:** Adding species (individually or in batches) must work through data files without editing UI code. When built, research agents (source gathering and drafting) and verification agents (cross-checking claims against primary sources, flagging overstated certainty, and auditing asset plausibility/licenses) must remain separate responsibilities implemented as provider-independent repository workflows. Automated checks increase confidence but never equate to professional scientific peer review.
 - **Literature update workflow (target model):** Any interchangeable external research monitor may surface a relevant paper without needing GitHub or IDE access; the owner forwards the link or summary to a coding agent, which investigates the claim independently and prepares a PR with supporting sources and rationale if an update is warranted. A dedicated "recent discoveries" UI section remains a future option, not a current requirement.
 
-## 5. Known Limitations (Phase 0A)
+## 5. Known Limitations (Phase 1 Stack 1 Checkpoint)
 
-- **Physical mobile gap:** Emulated mobile touch verification (`390x844`) passed, but physical mobile device testing has not yet been executed.
-- **Visual polish carry-over:** Phase 0A is approved as a technical foundation; further visual refinements belong to Phase 1.
+- **Physical mobile gap:** Emulated mobile touch (`390x844`, `360x740`, `768x1024`) passes automated Playwright verification, but physical mobile device testing has not yet been executed.
+- **Provisional paleoart plates:** The three regional hero plates (`/media/species/*.webp`) are provisional reference-guided concept illustrations grounded in cited skeletal/life restorations and explicitly marked `Concept Illustration` + `Inferred` + `Provisional`; silhouettes (`/media/silhouettes/*.svg`) use verified CC0 1.0 PhyloPic vectors.
 - **Temporal offset:** The map uses the `70 Ma` (`~69 Ma` Maastrichtian) PALEOMAP slice while Western North America target collections span `~68–66 Ma`, when the Western Interior Seaway continued retreating.
 - **Coastline model basis:** `70Ma_CS_v7` depicts Kocsis & Scotese (2021) maximum transgressive surfaces; `build_paleomap_0a.py` prioritizes `70Ma_CS_v7` over raw `Map17` elevation at sea-level transitions so flooded interior seaways render as water.
 - **Abyssal seafloor smoothing:** Ocean depths greater than `2,100 m` are lightly Gaussian-smoothed in `build_paleomap_0a.py` to soften synthetic Pacific plate-stitching seams while keeping terrestrial terrain unmodified.
 - **Generalized region geometry:** The *Western North America (Laramidia)* polygon is a broad coastal corridor, not a local habitat map.
-- **Host build constraint:** On Windows hosts with tight virtual commit, `tsc` and `next build` require bounded V8 heap (`--max-old-space-size=256`/`320`) and `RAYON_NUM_THREADS=1`.
+- **Host build constraint:** On Windows hosts with tight virtual commit, `tsc` and `next build` require bounded V8 heap (`--max-old-space-size=512`) and `RAYON_NUM_THREADS=1`.
 
 ## 6. Development Phases
 
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
-| **Phase 0A** | Equal Earth (`EPSG:8857`) paleomap feasibility prototype (`70 Ma` PALEOMAP + `70Ma_CS_v7`) | Approved as technical foundation (Phase 1 visual polish & physical mobile test pending) |
-| **Phase 0B** | Design tokens, EN/ES localization plumbing, Zod structural schemas, test runner setup | Not yet authorized |
-| **Phase 1** | Ancient Earth visual polish + *Western North America* Regional Collection (*T. rex*, *Triceratops*, *Edmontosaurus*), desktop & mobile parity | Not yet authorized (initial feature priority) |
-| **Phase 2** | *T. rex* species story + linked *Triceratops* discovery | Not yet authorized |
-| **Phase 3** | Fossil Record modern map (MapLibre + Macrostrat) with verified specimens | Not yet authorized |
-| **Phase 4** | Additional epochs, Spanish (`es`) localization, global search, pre-production hardening | Not yet authorized |
+| **Phase 0A** | Equal Earth (`EPSG:8857`) paleomap feasibility prototype (`70 Ma` PALEOMAP + `70Ma_CS_v7`) | Approved as technical foundation |
+| **Phase 0B** | Design tokens, EN/ES localization plumbing, Zod structural schemas, test runner & CI setup | Implemented in Stack 1 PRs 1–2 (pending owner review & merge) |
+| **Phase 1** | Ancient Earth URL state, *Western North America* data & Regional Collections (Desktop + Mobile) | Implemented in Stack 1 PRs 3–5 (at owner UX review & merge gate) |
+| **Phase 2** | Flexible species story engine + *T. rex*, *Triceratops*, and *Edmontosaurus* stories | Not yet authorized (deferred to Stack 2) |
+| **Phase 3** | Fossil Record modern map (MapLibre + Macrostrat) with verified specimens | Not yet authorized (deferred to Stack 2) |
+| **Phase 4** | Additional epochs (`~150 Ma`, `~225 Ma` + showcase collections), Spanish (`es`) localization, search, hardening | Not yet authorized (deferred to Stack 2) |
