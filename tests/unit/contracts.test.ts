@@ -17,6 +17,7 @@ import {
   getRegionsForSnapshot,
   getSnapshotById,
   getSpeciesForRegion,
+  getSpecimenById,
   getStoryForSpecies,
   validateContentRegistryStructure,
   type ContentRegistry,
@@ -103,6 +104,48 @@ describe('Scientific provenance and schema contracts', () => {
     );
     expect(edmontosaurusSerialized).toMatch(/Dakota/);
     expect(edmontosaurusSerialized).not.toMatch(/rhamphotheca|beak sheath|beak traces/i);
+  });
+
+  it('validates all 6 verified WNA specimens, county precision bounds, and story specimen links', () => {
+    expect(CONTENT_REGISTRY.specimens.map((s) => s.id)).toEqual([
+      'usnm-555000',
+      'fmnh-pr-2081',
+      'mor-1125',
+      'usnm-2100',
+      'ndgs-2000',
+      'amnh-5060',
+    ]);
+
+    for (const specimen of CONTENT_REGISTRY.specimens) {
+      expect(specimen.localityPrecision).toBe('county');
+      const [lon, lat] = specimen.coordinatesLonLat;
+      expect(lon).toBeGreaterThanOrEqual(-120);
+      expect(lon).toBeLessThanOrEqual(-95);
+      expect(lat).toBeGreaterThanOrEqual(35);
+      expect(lat).toBeLessThanOrEqual(55);
+      expect(specimen.scientificEvaluation.citations.length).toBeGreaterThanOrEqual(1);
+    }
+
+    for (const story of CONTENT_REGISTRY.speciesStories) {
+      for (const chapter of story.chapters) {
+        if (chapter.kind === 'fossil_evidence') {
+          expect(chapter.specimenIds.length).toBeGreaterThanOrEqual(1);
+          for (const specId of chapter.specimenIds) {
+            expect(getSpecimenById(specId)).toBeDefined();
+          }
+        }
+      }
+    }
+
+    const sueSerialized = JSON.stringify(getSpecimenById('fmnh-pr-2081'));
+    expect(sueSerialized).toContain('1990');
+    expect(sueSerialized).not.toContain('1987');
+
+    const brexSerialized = JSON.stringify(getSpecimenById('mor-1125'));
+    expect(brexSerialized).not.toMatch(/full skull mount/i);
+
+    const dakotaSerialized = JSON.stringify(getSpecimenById('ndgs-2000'));
+    expect(dakotaSerialized).not.toMatch(/rhamphotheca|beak/i);
   });
 
   it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {

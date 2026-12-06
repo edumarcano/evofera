@@ -58,6 +58,10 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(
     page.locator('[data-testid="story-chapter-observed-vs-reconstructed-rex"]')
   ).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-usnm-555000"]')).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-fmnh-pr-2081"]')).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-mor-1125"]')).toBeVisible();
+  await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
   // Open T. rex Nanotyrannus debate chapter Evidence Drawer & verify DOI citations
   await page.click('[data-testid="chapter-evidence-btn-growth-and-nanotyrannus-debate"]');
@@ -92,6 +96,8 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(
     page.locator('[data-testid="story-chapter-squamosal-lesions-and-combat"]')
   ).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-usnm-2100"]')).toBeVisible();
+  await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
   // Open Triceratops squamosal evidence drawer & verify Farke DOI citation
   await page.click('[data-testid="chapter-evidence-btn-squamosal-lesions-and-combat"]');
@@ -161,6 +167,9 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(
     page.locator('[data-testid="story-chapter-mummies-and-scavenging-preservation"]')
   ).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-ndgs-2000"]')).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-amnh-5060"]')).toBeVisible();
+  await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
   expect(consoleErrors).toEqual([]);
   expect(failedResponses).toEqual([]);

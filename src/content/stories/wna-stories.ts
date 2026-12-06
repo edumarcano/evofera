@@ -263,7 +263,7 @@ export const WNA_SPECIES_STORIES: SpeciesStoryRecord[] = [
         reconstructedSummary: {
           en: 'Missing distal phalanges, tail tips, and unpreserved bilateral elements in museum mounts are cast from companion individuals; full soft-tissue muscle volume, lips or oral mucosa, skin coloration, and adult integument distribution remain reconstructed inferences.',
         },
-        specimenIds: [],
+        specimenIds: ['usnm-555000', 'fmnh-pr-2081', 'mor-1125'],
         claims: [
           {
             text: {
@@ -536,7 +536,7 @@ export const WNA_SPECIES_STORIES: SpeciesStoryRecord[] = [
         reconstructedSummary: {
           en: 'Mounted skeletons often supplement missing vertebrae, ribs, or limb bones from multiple individuals; keratinous horn-sheath extensions beyond bony cores and skin patterning are reconstructed inferences.',
         },
-        specimenIds: [],
+        specimenIds: ['usnm-2100'],
         claims: [
           {
             text: {
@@ -759,7 +759,7 @@ export const WNA_SPECIES_STORIES: SpeciesStoryRecord[] = [
         reconstructedSummary: {
           en: 'Pigment chemistry, living skin coloration, internal organs, and unpreserved soft-tissue volume are absent from the fossil record and reconstructed via comparative inference.',
         },
-        specimenIds: [],
+        specimenIds: ['ndgs-2000', 'amnh-5060'],
         claims: [
           {
             text: {
