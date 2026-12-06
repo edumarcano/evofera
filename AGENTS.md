@@ -41,16 +41,19 @@ Commands verified on this repository (`out/` is the static export output):
 
 | Check | Command | Notes |
 | :--- | :--- | :--- |
-| TypeScript check | `npm run typecheck` | On memory-constrained Windows hosts: `node --max-old-space-size=256 ./node_modules/typescript/bin/tsc --noEmit` |
-| Static production build | `npm run build` | Uses `output: 'export'`; on memory-constrained Windows hosts set `NODE_OPTIONS="--max-old-space-size=320"` and `RAYON_NUM_THREADS="1"` |
+| TypeScript check | `npm run typecheck` | On memory-constrained Windows hosts: `node --max-old-space-size=512 ./node_modules/typescript/bin/tsc --noEmit` |
+| Unit tests | `npm run test:unit` | Runs Vitest schema, URL state, and UI primitive checks |
+| Static production build | `npm run build` | Uses `output: 'export'`; on memory-constrained Windows hosts set `NODE_OPTIONS="--max-old-space-size=512"` and `RAYON_NUM_THREADS="1"` |
+| Browser E2E tests | `npm run test:e2e` | Runs Playwright desktop (`1440x900`) and mobile touch (`390x844`) tests against `out/` |
 | Local dev / static preview | `npm run dev` or `python -m http.server 3000 -d out` | Serves app or static `out/` export locally |
 | Paleomap asset generation | `python scripts/paleomap/build_paleomap_0a.py` | Downloads/caches CC BY 4.0 datasets into `.cache/paleomap/` (gitignored); set `OPENBLAS_NUM_THREADS=1` if needed |
 | Remora harness integrity | `python .remora/helpers/install.py --check --target .` | Supply `--source "<remora-checkout>"` to verify against a pinned external checkout |
 
-No unit test runner or browser test suite is installed in `package.json` during Phase 0A; browser checks were run externally via headless Chrome against `out/`. Physical mobile device testing remains outstanding.
+Physical mobile device testing remains outstanding across phases.
 
 ## Current Scope Boundaries
 
 - **Approved technical foundation:** Phase 0A Equal Earth paleomap feasibility prototype (visual refinements carry into Phase 1; physical mobile testing remains open).
-- **Approved policy with open details:** General mixed-media visual asset policy; individual asset sourcing remains unresolved.
-- **Not yet authorized:** Phase 0B foundation, Phase 1 Regional Collections, Phase 2 Species Stories, Phase 3 Fossil Record (MapLibre), Phase 4 expansion, and the scientific research/verification pipeline.
+- **Authorized active stack (Stack 1):** Phase 0B foundation and Phase 1 Ancient Earth + Regional Collections (pausing at Phase 1 owner UX review and merge checkpoint).
+- **Approved policy:** General mixed-media visual asset policy (prioritizing open-licensed paleoart and verified/disclosed reference-guided illustrations).
+- **Not yet authorized:** Phase 2 Species Stories, Phase 3 Fossil Record (MapLibre), Phase 4 expansion, and the scientific research/verification pipeline.

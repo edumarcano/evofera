@@ -7,8 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:unit": "vitest run",
+    "test:e2e": "playwright test",
     "paleomap:build": "python scripts/paleomap/build_paleomap_0a.py"
   },
   "dependencies": {
@@ -21,11 +22,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.1.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.15.0",
     "@types/proj4": "^2.5.6",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0",
     "vitest": "^5.1.2"
