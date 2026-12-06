@@ -20,17 +20,23 @@ import { defaults as defaultControls } from 'ol/control';
 import { get as getProjection } from 'ol/proj';
 import { register } from 'ol/proj/proj4';
 import proj4 from 'proj4';
-import { MapPin, Minus, Plus, RotateCcw, X } from 'lucide-react';
+import { MapPin, Minus, Plus, RotateCcw } from 'lucide-react';
 import type { AncientRegionRecord } from '@/lib/schemas/science';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
   getRegionsForSnapshot,
   getSnapshotByMa,
+  getSpeciesForRegion,
 } from '@/content/registry';
 import { resolveText, uiCopyEn } from '@/content/locales/en';
 import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
 import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { RegionCollectionDesktop } from '@/components/collection/RegionCollectionDesktop';
+import {
+  RegionCollectionMobile,
+  type MobileSheetState,
+} from '@/components/collection/RegionCollectionMobile';
 
 const EQEARTH_CODE = 'EPSG:8857';
 const EQEARTH_PROJ4 =
@@ -84,9 +90,9 @@ function getWorldFitPadding(): [number, number, number, number] {
 
 function getRegionFitPadding(): [number, number, number, number] {
   if (typeof window !== 'undefined' && window.innerWidth < 768) {
-    return [112, 24, 210, 24];
+    return [112, 24, 236, 24];
   }
-  return [96, 420, 80, 64];
+  return [96, 560, 80, 64];
 }
 
 function prefersReducedMotion(): boolean {
@@ -116,6 +122,10 @@ export default function AncientEarthMap() {
   );
   const selectedSlug = selectedRegion?.slug ?? null;
   const primaryRegion = regions[0] ?? null;
+  const selectedSpecies = useMemo(
+    () => (selectedRegion ? getSpeciesForRegion(selectedRegion.slug) : []),
+    [selectedRegion]
+  );
 
   const mapHostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
@@ -124,7 +134,7 @@ export default function AncientEarthMap() {
 
   const [markerHosts, setMarkerHosts] = useState<Record<string, HTMLDivElement>>({});
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const [mobileSheetExpanded, setMobileSheetExpanded] = useState(false);
+  const [mobileSheetState, setMobileSheetState] = useState<MobileSheetState>('peek');
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
@@ -134,8 +144,8 @@ export default function AncientEarthMap() {
   selectedRef.current = selectedSlug;
   hoveredRef.current = hoveredSlug;
 
-  const navLinks: NavLinkItem[] = useMemo(
-    () => [
+  const navLinks: NavLinkItem[] = useMemo(() => {
+    const items: NavLinkItem[] = [
       {
         id: 'explore',
         label: uiCopyEn.nav.explore,
@@ -146,9 +156,24 @@ export default function AncientEarthMap() {
         }),
         active: true,
       },
-    ],
-    [snapshot.plateModelAgeMa, selectedSlug, locale]
-  );
+    ];
+    if (primaryRegion) {
+      items.push({
+        id: 'ecosystems',
+        label: uiCopyEn.nav.ecosystems,
+        href: buildExploreUrl(
+          `/ecosystems/${selectedSlug ?? primaryRegion.slug}`,
+          {
+            ma: snapshot.plateModelAgeMa,
+            region: selectedSlug ?? primaryRegion.slug,
+            locale,
+          },
+          { asOriginContext: true }
+        ),
+      });
+    }
+    return items;
+  }, [snapshot.plateModelAgeMa, selectedSlug, primaryRegion, locale]);
 
   const selectRegion = useCallback(
     (slug: string | null) => {
@@ -183,7 +208,7 @@ export default function AncientEarthMap() {
   }, []);
 
   const clearSelection = useCallback(() => {
-    setMobileSheetExpanded(false);
+    setMobileSheetState('peek');
     if (selectedSlug) {
       selectRegion(null);
     } else {
@@ -448,7 +473,7 @@ export default function AncientEarthMap() {
     if (lastCameraSlugRef.current === selectedSlug) return;
     const isInitialFit = lastCameraSlugRef.current === undefined;
     lastCameraSlugRef.current = selectedSlug;
-    setMobileSheetExpanded(false);
+    setMobileSheetState('peek');
 
     if (selectedRegion) {
       fitRegion(selectedRegion, !isInitialFit);
@@ -549,12 +574,12 @@ export default function AncientEarthMap() {
 
       {/* Map Controls (44x44+ touch targets) */}
       <div
-        className={`fixed right-3 z-20 flex flex-col gap-2 transition-all sm:right-5 ${
-          selectedRegion && mobileSheetExpanded
-            ? 'pointer-events-none opacity-0 md:pointer-events-auto md:bottom-6 md:opacity-100'
+        className={`fixed right-3 z-20 flex-col gap-2 transition-all sm:right-5 ${
+          selectedRegion && mobileSheetState !== 'peek'
+            ? 'hidden md:flex md:bottom-6'
             : selectedRegion
-              ? 'bottom-48 md:bottom-6'
-              : 'bottom-20 md:bottom-6'
+              ? 'flex bottom-56 md:bottom-6'
+              : 'flex bottom-20 md:bottom-6'
         }`}
       >
         {primaryRegion && (
@@ -626,130 +651,30 @@ export default function AncientEarthMap() {
         </div>
       )}
 
-      {/* Desktop Region Preview Overlay */}
+      {/* Desktop Regional Collection Drawer */}
       {selectedRegion && (
-        <aside
-          aria-label="Region preview"
-          className="fixed right-20 bottom-6 z-20 hidden w-[370px] rounded-2xl border border-[#275653] bg-[#113536]/94 p-5 shadow-2xl backdrop-blur-md md:block"
-          data-testid="region-preview-desktop"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-                {uiCopyEn.regionPreview.eyebrow}
-              </p>
-              <h2 className="font-display mt-1 text-2xl font-semibold text-[#F5F1E9]">
-                {resolveText(selectedRegion.name, locale)}
-              </h2>
-              <p className="text-xs text-[#a9cac6]">
-                Paleolandmass: {resolveText(selectedRegion.paleoLandmass, locale)}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={clearSelection}
-              aria-label={uiCopyEn.controls.closePanel}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#275653] text-[#c7dedb] hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid="close-region-preview-desktop"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <p className="mt-3 text-sm leading-relaxed text-[#e6e1d7]">
-            {resolveText(selectedRegion.hook, locale)}
-          </p>
-
-          <dl className="mt-4 space-y-2 rounded-xl border border-[#275653]/80 bg-[#0b2324]/70 p-3 text-xs">
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#9ec2be]">{uiCopyEn.regionPreview.mapModelLabel}</dt>
-              <dd className="text-right font-medium text-[#F5F1E9]">
-                {resolveText(selectedRegion.mapReconstructionLabel, locale)}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-2">
-              <dt className="text-[#9ec2be]">{uiCopyEn.regionPreview.fossilWindowLabel}</dt>
-              <dd className="text-right font-medium text-[#ebd2a4]">
-                {resolveText(selectedRegion.fossilWindowLabel, locale)}
-              </dd>
-            </div>
-          </dl>
-
-          <p className="mt-3 text-xs leading-relaxed text-[#b5d0cd]">
-            {resolveText(selectedRegion.caveat, locale)}
-          </p>
-
-          <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#275653]/80 pt-3 text-[11px] text-[#d2b27b]">
-            <span>{uiCopyEn.regionPreview.phaseNotice}</span>
-            <button
-              type="button"
-              onClick={() => setProvenanceOpen(true)}
-              className="min-h-11 shrink-0 px-2 underline underline-offset-4 hover:text-[#F5F1E9]"
-            >
-              Sources
-            </button>
-          </div>
-        </aside>
+        <RegionCollectionDesktop
+          region={selectedRegion}
+          species={selectedSpecies}
+          mediaAssets={CONTENT_REGISTRY.mediaAssets}
+          snapshotMa={snapshot.plateModelAgeMa}
+          locale={locale}
+          onClose={clearSelection}
+          onOpenSources={() => setProvenanceOpen(true)}
+        />
       )}
 
-      {/* Mobile Non-Modal Bottom Preview Sheet */}
+      {/* Mobile Non-Modal 3-State Bottom Collection Sheet */}
       {selectedRegion && (
-        <aside
-          aria-label="Mobile region preview"
-          className="fixed inset-x-0 bottom-0 z-20 rounded-t-2xl border-t border-[#275653] bg-[#113536]/96 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-md md:hidden"
-          data-testid="region-preview-mobile"
-        >
-          <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-[#3f7571]" aria-hidden="true" />
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-                {resolveText(selectedRegion.paleoLandmass, locale)} ·{' '}
-                {resolveText(selectedRegion.mapReconstructionLabel, locale)}
-              </p>
-              <h2 className="font-display text-xl font-semibold text-[#F5F1E9]">
-                {resolveText(selectedRegion.name, locale)}
-              </h2>
-            </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={() => setMobileSheetExpanded((v) => !v)}
-                className="min-h-11 rounded-full border border-[#275653] px-3 text-xs font-medium text-[#d2b27b]"
-                data-testid="mobile-sheet-toggle"
-              >
-                {mobileSheetExpanded ? 'Less' : 'Details'}
-              </button>
-              <button
-                type="button"
-                onClick={clearSelection}
-                aria-label={uiCopyEn.controls.closePanel}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] text-[#F5F1E9]"
-                data-testid="close-region-preview-mobile"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <p className="mt-1.5 text-sm leading-snug text-[#e6e1d7]">
-            {resolveText(selectedRegion.hook, locale)}
-          </p>
-
-          {mobileSheetExpanded && (
-            <div className="mt-3 space-y-2.5 border-t border-[#275653]/80 pt-3 text-xs">
-              <div className="rounded-lg bg-[#0b2324]/75 p-2.5">
-                <p className="text-[#9ec2be]">{uiCopyEn.regionPreview.fossilWindowLabel}</p>
-                <p className="mt-0.5 font-medium text-[#ebd2a4]">
-                  {resolveText(selectedRegion.fossilWindowLabel, locale)}
-                </p>
-              </div>
-              <p className="leading-relaxed text-[#b5d0cd]">
-                {resolveText(selectedRegion.caveat, locale)}
-              </p>
-              <p className="text-[11px] text-[#d2b27b]">{uiCopyEn.regionPreview.phaseNotice}</p>
-            </div>
-          )}
-        </aside>
+        <RegionCollectionMobile
+          region={selectedRegion}
+          species={selectedSpecies}
+          mediaAssets={CONTENT_REGISTRY.mediaAssets}
+          snapshotMa={snapshot.plateModelAgeMa}
+          locale={locale}
+          onClose={clearSelection}
+          onSheetStateChange={setMobileSheetState}
+        />
       )}
 
       <ProvenanceModal

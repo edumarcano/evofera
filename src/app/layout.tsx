@@ -18,9 +18,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Evofera · Ancient Earth Feasibility Prototype (~70 Ma)',
+  title: 'Evofera · Interactive Prehistoric Earth Atlas',
   description:
-    'Interactive 2D Equal Earth paleomap feasibility prototype built from PALEOMAP PaleoDEM and Kocsis & Scotese PaleoCoastlines datasets.',
+    'Interactive 2D Equal Earth Late Cretaceous paleomap and Western North America dinosaur collection grounded in PALEOMAP PaleoDEM, PaleoCoastlines, and peer-reviewed paleobiology.',
 };
 
 export const viewport: Viewport = {
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="overflow-hidden bg-[#08181a] text-[#F5F1E9]">{children}</body>
+      <body className="min-h-dvh bg-[#08181a] text-[#F5F1E9] antialiased">{children}</body>
     </html>
   );
 }

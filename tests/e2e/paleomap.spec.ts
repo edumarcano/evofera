@@ -43,8 +43,8 @@ test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobil
   await expect(page).toHaveURL(/region=western-north-america/);
 
   const previewSelector = isMobile
-    ? '[data-testid="region-preview-mobile"]'
-    : '[data-testid="region-preview-desktop"]';
+    ? '[data-testid="region-collection-mobile"]'
+    : '[data-testid="region-collection-desktop"]';
   await expect(page.locator(previewSelector)).toBeVisible();
 
   // Deep-link reload preserves selected region context

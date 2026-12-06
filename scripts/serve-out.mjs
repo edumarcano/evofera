@@ -39,12 +39,24 @@ const server = http.createServer((req, res) => {
   }
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(filePath, 'index.html');
+    const indexCandidate = path.join(filePath, 'index.html');
+    if (fs.existsSync(indexCandidate)) {
+      filePath = indexCandidate;
+    } else if (fs.existsSync(`${filePath}.html`)) {
+      filePath = `${filePath}.html`;
+    }
   } else if (!fs.existsSync(filePath) && fs.existsSync(`${filePath}.html`)) {
     filePath = `${filePath}.html`;
+  } else if (!fs.existsSync(filePath) && path.basename(filePath).startsWith('__next.') && filePath.endsWith('.txt')) {
+    const dir = path.dirname(filePath);
+    const nested = path.basename(filePath).replace(/\.(\$[^.]+|__[^.]+)/g, `${path.sep}$1`);
+    const candidate = path.resolve(dir, nested);
+    if (candidate.startsWith(OUT_PREFIX) && fs.existsSync(candidate)) {
+      filePath = candidate;
+    }
   }
 
-  if (!filePath.startsWith(OUT_PREFIX) || !fs.existsSync(filePath)) {
+  if (!filePath.startsWith(OUT_PREFIX) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
     res.writeHead(404);
     res.end('Not found');
     return;
