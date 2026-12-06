@@ -13,7 +13,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       en: 'An apex theropod whose skull and bite mechanics shifted dramatically from agile juvenile to bone-crushing adult.',
     },
     distinguishingFeature: {
-      en: 'Deeply fused snout, forward-facing orbits, and robust incrassate teeth capable of extreme osteophagy (~35–57 kN modeled adult bite force).',
+      en: 'Deeply fused snout, forward-facing orbits, and robust incrassate teeth capable of extreme osteophagy (~34.5–57 kN modeled adult peak bite force across tooth-pressure and multi-body models).',
     },
     ecologicalSummary: {
       en: 'Widespread across latest Maastrichtian coastal floodplains and inland basins (Hell Creek, Lance, Scollard, Denver, and Ferris formations), co-occurring in regional faunas with Triceratops and Edmontosaurus.',
@@ -24,7 +24,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       status: 'observed',
       verificationState: 'verified',
       evidenceBasis:
-        'Documented from 68 Late Maastrichtian / Lancian PBDB occurrences (primarily Hell Creek: 43, Lance: 10, Denver: 5, Ferris: 4, Scollard: 2; excluding 2 ambiguous Campanian listings) and high-precision Hell Creek / Scollard chronostratigraphy.',
+        'Documented from 68 Late Maastrichtian / Lancian PBDB occurrences (sampled Dec 2026; primarily Hell Creek: 43, Lance: 10, Denver: 5, Ferris: 4, Scollard: 2; excluding 2 ambiguous Campanian listings) and high-precision Hell Creek / Scollard chronostratigraphy.',
       citations: [
         {
           label:
@@ -40,13 +40,20 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
         },
         {
           label:
+            'Bates, K. T., & Falkingham, P. L. (2012). Estimating maximum bite performance in Tyrannosaurus rex using multi-body dynamics. Biology Letters, 8(4), 660–664.',
+          url: 'https://doi.org/10.1098/rsbl.2012.0056',
+          year: 2012,
+        },
+        {
+          label:
             'Fowler, D. W. (2017). Revised geochronology, correlation, and dinosaur stratigraphic ranges of the Santonian-Maastrichtian (Late Cretaceous) formations of the Western Interior of North America. PLOS ONE, 12(11), e0188426.',
           url: 'https://doi.org/10.1371/journal.pone.0188426',
           year: 2017,
         },
         {
-          label: 'Paleobiology Database (PBDB API v1.2): Tyrannosaurus rex occurrences.',
+          label: 'Paleobiology Database (PBDB API v1.2, sampled Dec 2026): Tyrannosaurus rex occurrences.',
           url: 'https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=54833',
+          year: 2026,
         },
       ],
       notes: {
@@ -77,7 +84,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       status: 'observed',
       verificationState: 'verified',
       evidenceBasis:
-        'Documented from 40 Maastrichtian / Lancian PBDB occurrences (Lance: 26, Hell Creek: 10, Scollard: 2, Evanston: 1, Laramie: 1; excluding 1 anomalous Dinosaur Park listing) and stratigraphic sampling of >50 Hell Creek skulls.',
+        'Documented from 40 Maastrichtian / Lancian PBDB occurrences (sampled Dec 2026; Lance: 26, Hell Creek: 10, Scollard: 2, Evanston: 1, Laramie: 1; excluding 1 anomalous Dinosaur Park listing) and stratigraphic sampling of >50 Hell Creek skulls.',
       citations: [
         {
           label:
@@ -102,6 +109,11 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
             'Lyson, T. R., & Longrich, N. R. (2011). Spatial niche partitioning in dinosaurs from the latest Cretaceous (Maastrichtian) of North America. Proc. R. Soc. B, 278(1709), 1158–1164.',
           url: 'https://doi.org/10.1098/rspb.2010.1444',
           year: 2011,
+        },
+        {
+          label: 'Paleobiology Database (PBDB API v1.2, sampled Dec 2026): Triceratops horridus occurrences.',
+          url: 'https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=63766',
+          year: 2026,
         },
       ],
       notes: {
@@ -132,7 +144,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       status: 'observed',
       verificationState: 'verified',
       evidenceBasis:
-        'Documented from 29 Late Maastrichtian / Lancian PBDB occurrences (Hell Creek: 15, Lance: 11, Frenchman: 2, plus 1 unspecified Lancian unit; excluding 1 older Campanian synonymized listing) and morphometric revision across North American edmontosaurs.',
+        'Documented from 29 Late Maastrichtian / Lancian PBDB occurrences (sampled Dec 2026; Hell Creek: 15, Lance: 11, Frenchman: 2, plus 1 unspecified Lancian unit; excluding 1 older Campanian synonymized listing) and morphometric revision across North American edmontosaurs.',
       citations: [
         {
           label:
@@ -148,7 +160,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
         },
         {
           label:
-            'Mallon, J. C., & Anderson, J. S. (2014). The functional and palaeoecological implications of tooth morphology and wear for the megaherbivorous dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada. PLOS ONE, 9(6), e98605.',
+            'Mallon, J. C., & Anderson, J. S. (2014). The functional and palaeoecological implications of tooth morphology and wear for the megaherbivorous dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada (comparative hadrosaurid context). PLOS ONE, 9(6), e98605.',
           url: 'https://doi.org/10.1371/journal.pone.0098605',
           year: 2014,
         },
@@ -158,9 +170,14 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
           url: 'https://doi.org/10.1098/rspb.2010.1444',
           year: 2011,
         },
+        {
+          label: 'Paleobiology Database (PBDB API v1.2, sampled Dec 2026): Edmontosaurus annectens occurrences.',
+          url: 'https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=54239',
+          year: 2026,
+        },
       ],
       notes: {
-        en: 'Campione & Evans (2011) synonymized Anatotitan copei as mature individuals of Edmontosaurus annectens and restricted the species to latest Maastrichtian strata (Hell Creek, Lance, Scollard, and Frenchman formations).',
+        en: 'Campione & Evans (2011) synonymized Anatotitan copei as mature individuals of Edmontosaurus annectens and restricted the species to latest Maastrichtian strata (Hell Creek, Lance, Scollard, and Frenchman formations). Mallon & Anderson (2014) provides comparative hadrosaurid microwear context from the older Campanian Dinosaur Park assemblage.',
       },
     },
   },

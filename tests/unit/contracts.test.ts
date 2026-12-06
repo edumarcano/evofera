@@ -46,7 +46,6 @@ describe('Scientific provenance and schema contracts', () => {
     for (const sp of wnaSpecies) {
       const hero = getMediaById(sp.heroMediaId);
       expect(hero?.src).toBe(`/media/species/${sp.slug}.webp`);
-      expect(fs.existsSync(path.join(process.cwd(), 'public', hero!.src))).toBe(true);
       expect(hero?.isConceptIllustration).toBe(true);
       expect(hero?.scientificEvaluation.verificationState).toBe('provisional');
       expect(hero?.scientificEvaluation.status).toBe('inferred');
@@ -54,9 +53,14 @@ describe('Scientific provenance and schema contracts', () => {
       expect(sp.silhouetteMediaId).toBeDefined();
       const silhouette = sp.silhouetteMediaId ? getMediaById(sp.silhouetteMediaId) : undefined;
       expect(silhouette?.src).toBe(`/media/silhouettes/${sp.slug}.svg`);
-      expect(fs.existsSync(path.join(process.cwd(), 'public', silhouette!.src))).toBe(true);
       expect(silhouette?.legalRights.license).toBe('CC0 1.0 Universal');
       expect(silhouette?.scientificEvaluation.verificationState).toBe('verified');
+    }
+
+    for (const asset of CONTENT_REGISTRY.mediaAssets) {
+      if (asset.src.startsWith('/')) {
+        expect(fs.existsSync(path.join(process.cwd(), 'public', asset.src))).toBe(true);
+      }
     }
   });
 
