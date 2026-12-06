@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "ol/ol.css";
+
+:root {
+  --evo-abyss: #08181a;
+  --evo-forest: #113536;
+  --evo-moss: #275653;
+  --evo-paper: #f5f1e9;
+  --evo-ink: #182e2c;
+  --evo-brass: #b58c4f;
+  --evo-brass-soft: #d2b27b;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--evo-abyss);
+  color: var(--evo-paper);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Keep mobile touch gestures inside the OpenLayers canvas crisp and uninterrupted */
+.evo-map-surface {
+  touch-action: none;
+  background: radial-gradient(circle at 50% 48%, #0c2628 0%, #08181a 72%, #051113 100%);
+}
+
+.ol-viewport {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

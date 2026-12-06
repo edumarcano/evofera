@@ -1,0 +1,26 @@
+{
+  "snapshotId": "maastrichtian-70ma",
+  "projection": {
+    "code": "EPSG:8857",
+    "proj4": "+proj=eqearth +lon_0=0 +x_0=0 +y_0=0 +R=6371008.7714 +units=m +no_defs +type=crs",
+    "xMax": 17243963.367,
+    "yMax": 8392929.694,
+    "tileExtent": [
+      -17243963.367,
+      -8621981.684,
+      17243963.367,
+      8621981.684
+    ]
+  },
+  "tiles": {
+    "maxZoom": 4,
+    "tileSize": 256,
+    "totalTiles": 682,
+    "totalBytes": 1524726
+  },
+  "overlaysBytes": 265279,
+  "sampleMarkerEqEarth": [
+    -6583528.0,
+    6098491.6
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "evofera",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evofera — Interactive prehistoric Earth and dinosaur evolution atlas (Phase 0A paleomap feasibility prototype)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit",
+    "paleomap:build": "python scripts/paleomap/build_paleomap_0a.py"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^16.1.0",
+    "ol": "^10.5.0",
+    "proj4": "^2.15.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/proj4": "^2.5.6",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

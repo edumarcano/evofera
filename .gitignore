@@ -1,0 +1,42 @@
+# Dependencies & Node
+node_modules/
+npm-debug.log*
+.pnpm-store/
+
+# Next.js build & static export output
+.next/
+out/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw paleomap source datasets, caches & temporary files
+.cache/
+*.zip
+*.nc
+*.tif
+*.tiff
+*.shp
+*.shx
+*.dbf
+*.prj
+*.tmp
+*.bak
+tmp/
+
+# OS, IDE & test artifacts
+.DS_Store
+Thumbs.db
+*.log
+playwright-report/
+test-results/
