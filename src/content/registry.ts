@@ -1,0 +1,235 @@
+import {
+  AncientRegionSchema,
+  FossilSpecimenSchema,
+  MediaAssetRecordSchema,
+  PaleoSnapshotSchema,
+  SpeciesCollectionSummarySchema,
+  SpeciesStoryRecordSchema,
+  ageRangesOverlap,
+  type AncientRegionRecord,
+  type FossilSpecimenRecord,
+  type MediaAssetRecord,
+  type PaleoSnapshotRecord,
+  type SpeciesCollectionSummary,
+  type SpeciesStoryRecord,
+} from '@/lib/schemas/science';
+import { FEASIBILITY_REGION_WNA, MAASTRICHTIAN_SNAPSHOT } from '@/content/paleomap/maastrichtian';
+
+export interface ContentRegistry {
+  snapshots: PaleoSnapshotRecord[];
+  regions: AncientRegionRecord[];
+  speciesSummaries: SpeciesCollectionSummary[];
+  speciesStories: SpeciesStoryRecord[];
+  specimens: FossilSpecimenRecord[];
+  mediaAssets: MediaAssetRecord[];
+}
+
+export const CONTENT_REGISTRY: ContentRegistry = {
+  snapshots: [MAASTRICHTIAN_SNAPSHOT],
+  regions: [FEASIBILITY_REGION_WNA],
+  speciesSummaries: [],
+  speciesStories: [],
+  specimens: [],
+  mediaAssets: [],
+};
+
+export function getSnapshotById(
+  id: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): PaleoSnapshotRecord | undefined {
+  return registry.snapshots.find((s) => s.id === id);
+}
+
+export function getSnapshotByMa(
+  ma: number,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): PaleoSnapshotRecord | undefined {
+  return registry.snapshots.find((s) => s.plateModelAgeMa === ma);
+}
+
+export function getRegionsForSnapshot(
+  snapshotId: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): AncientRegionRecord[] {
+  return registry.regions.filter((r) => r.snapshotId === snapshotId);
+}
+
+export function getRegionBySlug(
+  slug: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): AncientRegionRecord | undefined {
+  return registry.regions.find((r) => r.slug === slug);
+}
+
+export function getSpeciesForRegion(
+  regionSlug: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): SpeciesCollectionSummary[] {
+  const region = getRegionBySlug(regionSlug, registry);
+  if (!region) return [];
+  const byOrder = new Map(region.featuredSpeciesSlugs.map((slug, idx) => [slug, idx]));
+  return registry.speciesSummaries
+    .filter((sp) => sp.regionSlugs.includes(regionSlug))
+    .sort(
+      (a, b) =>
+        (byOrder.get(a.slug) ?? Number.MAX_SAFE_INTEGER) -
+        (byOrder.get(b.slug) ?? Number.MAX_SAFE_INTEGER)
+    );
+}
+
+export function getMediaById(
+  id: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): MediaAssetRecord | undefined {
+  return registry.mediaAssets.find((m) => m.id === id);
+}
+
+/**
+ * Validates Zod schemas and structural cross-references only.
+ * Structural validation does NOT constitute scientific peer review or factual verification.
+ */
+export function validateContentRegistryStructure(
+  registry: ContentRegistry = CONTENT_REGISTRY
+): { ok: true } {
+  const snapshotIds = new Set<string>();
+  for (const snap of registry.snapshots) {
+    PaleoSnapshotSchema.parse(snap);
+    if (snapshotIds.has(snap.id)) {
+      throw new Error(`Duplicate snapshot id: ${snap.id}`);
+    }
+    snapshotIds.add(snap.id);
+  }
+
+  const mediaIds = new Set<string>();
+  for (const asset of registry.mediaAssets) {
+    MediaAssetRecordSchema.parse(asset);
+    if (mediaIds.has(asset.id)) {
+      throw new Error(`Duplicate media asset id: ${asset.id}`);
+    }
+    mediaIds.add(asset.id);
+  }
+
+  const regionMap = new Map<string, AncientRegionRecord>();
+  for (const region of registry.regions) {
+    AncientRegionSchema.parse(region);
+    if (!snapshotIds.has(region.snapshotId)) {
+      throw new Error(`Region "${region.slug}" references unknown snapshot "${region.snapshotId}"`);
+    }
+    if (regionMap.has(region.slug)) {
+      throw new Error(`Duplicate region slug: ${region.slug}`);
+    }
+    regionMap.set(region.slug, region);
+  }
+
+  const speciesMap = new Map<string, SpeciesCollectionSummary>();
+  for (const species of registry.speciesSummaries) {
+    SpeciesCollectionSummarySchema.parse(species);
+    if (speciesMap.has(species.slug)) {
+      throw new Error(`Duplicate species slug: ${species.slug}`);
+    }
+    if (!mediaIds.has(species.heroMediaId)) {
+      throw new Error(`Species "${species.slug}" references missing heroMediaId "${species.heroMediaId}"`);
+    }
+    if (species.silhouetteMediaId && !mediaIds.has(species.silhouetteMediaId)) {
+      throw new Error(
+        `Species "${species.slug}" references missing silhouetteMediaId "${species.silhouetteMediaId}"`
+      );
+    }
+    for (const regionSlug of species.regionSlugs) {
+      const region = regionMap.get(regionSlug);
+      if (!region) {
+        throw new Error(`Species "${species.slug}" references unknown region "${regionSlug}"`);
+      }
+      if (!ageRangesOverlap(species.ageRangeMa, region.ageRangeMa)) {
+        throw new Error(
+          `Species "${species.slug}" ageRangeMa [${species.ageRangeMa.join(', ')}] does not overlap region "${regionSlug}" [${region.ageRangeMa.join(', ')}]`
+        );
+      }
+    }
+    speciesMap.set(species.slug, species);
+  }
+
+  for (const region of registry.regions) {
+    for (const featuredSlug of region.featuredSpeciesSlugs) {
+      const sp = speciesMap.get(featuredSlug);
+      if (!sp) {
+        throw new Error(
+          `Region "${region.slug}" featuredSpeciesSlugs references missing species "${featuredSlug}"`
+        );
+      }
+      if (!sp.regionSlugs.includes(region.slug)) {
+        throw new Error(
+          `Region "${region.slug}" lists featured species "${featuredSlug}" whose regionSlugs omit "${region.slug}"`
+        );
+      }
+    }
+  }
+
+  const specimenIds = new Set<string>();
+  const specimenById = new Map<string, FossilSpecimenRecord>();
+  for (const specimen of registry.specimens) {
+    FossilSpecimenSchema.parse(specimen);
+    if (specimenIds.has(specimen.id)) {
+      throw new Error(`Duplicate specimen id: ${specimen.id}`);
+    }
+    const sp = speciesMap.get(specimen.speciesSlug);
+    if (!sp) {
+      throw new Error(`Specimen "${specimen.id}" references unknown species "${specimen.speciesSlug}"`);
+    }
+    if (!ageRangesOverlap(specimen.ageRangeMa, sp.ageRangeMa)) {
+      throw new Error(
+        `Specimen "${specimen.id}" ageRangeMa [${specimen.ageRangeMa.join(', ')}] does not overlap species "${sp.slug}" [${sp.ageRangeMa.join(', ')}]`
+      );
+    }
+    if (specimen.mediaId && !mediaIds.has(specimen.mediaId)) {
+      throw new Error(`Specimen "${specimen.id}" references missing mediaId "${specimen.mediaId}"`);
+    }
+    specimenIds.add(specimen.id);
+    specimenById.set(specimen.id, specimen);
+  }
+
+  const storySpecies = new Set<string>();
+  for (const story of registry.speciesStories) {
+    SpeciesStoryRecordSchema.parse(story);
+    if (storySpecies.has(story.speciesSlug)) {
+      throw new Error(`Duplicate story for species "${story.speciesSlug}"`);
+    }
+    if (!speciesMap.has(story.speciesSlug)) {
+      throw new Error(`Story references unknown species "${story.speciesSlug}"`);
+    }
+    storySpecies.add(story.speciesSlug);
+
+    const chapterIds = new Set<string>();
+    for (const chapter of story.chapters) {
+      if (chapterIds.has(chapter.id)) {
+        throw new Error(`Story "${story.speciesSlug}" has duplicate chapter id "${chapter.id}"`);
+      }
+      chapterIds.add(chapter.id);
+      if (chapter.mediaId && !mediaIds.has(chapter.mediaId)) {
+        throw new Error(
+          `Story "${story.speciesSlug}" chapter "${chapter.id}" references missing mediaId "${chapter.mediaId}"`
+        );
+      }
+      if (chapter.kind === 'ecology') {
+        for (const linked of chapter.linkedSpeciesSlugs) {
+          if (!speciesMap.has(linked)) {
+            throw new Error(
+              `Story "${story.speciesSlug}" ecology chapter "${chapter.id}" references unknown species "${linked}"`
+            );
+          }
+        }
+      }
+      if (chapter.kind === 'fossil_evidence') {
+        for (const specId of chapter.specimenIds) {
+          if (!specimenById.has(specId)) {
+            throw new Error(
+              `Story "${story.speciesSlug}" fossil_evidence chapter "${chapter.id}" references unknown specimen "${specId}"`
+            );
+          }
+        }
+      }
+    }
+  }
+
+  return { ok: true };
+}
