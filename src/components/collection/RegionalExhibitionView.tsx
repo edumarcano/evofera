@@ -107,6 +107,19 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
           },
         ]
       : []),
+    {
+      id: 'fossil-record',
+      label: uiCopyEn.nav.fossilRecord,
+      href: buildExploreUrl(
+        '/fossil-record',
+        {
+          ma: resolvedMa,
+          region: resolvedRegionSlug,
+          locale,
+        },
+        { asOriginContext: true }
+      ),
+    },
   ];
 
   return (

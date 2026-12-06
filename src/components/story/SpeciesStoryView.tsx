@@ -149,6 +149,20 @@ export function SpeciesStoryView({
       href: currentStoryHref,
       active: true,
     },
+    {
+      id: 'fossil-record',
+      label: uiCopyEn.nav.fossilRecord,
+      href: buildExploreUrl(
+        '/fossil-record',
+        {
+          ma: resolvedMa,
+          region: resolvedRegionSlug,
+          species: species.slug,
+          locale,
+        },
+        { asOriginContext: true }
+      ),
+    },
   ];
 
   const activeChapter = drawerTarget?.kind === 'chapter' ? drawerTarget.chapter : undefined;
@@ -354,6 +368,7 @@ export function SpeciesStoryView({
                 key={chapter.id}
                 chapter={chapter}
                 chapterIndex={idx}
+                speciesSlug={species.slug}
                 locale={locale}
                 originMa={resolvedMa}
                 originRegion={resolvedRegionSlug}

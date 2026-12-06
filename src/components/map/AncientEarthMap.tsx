@@ -23,6 +23,7 @@ import proj4 from 'proj4';
 import { MapPin, Minus, Plus, RotateCcw } from 'lucide-react';
 import type { AncientRegionRecord } from '@/lib/schemas/science';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
+import { prefersReducedMotion } from '@/lib/ui/motion';
 import {
   CONTENT_REGISTRY,
   getRegionsForSnapshot,
@@ -93,13 +94,6 @@ function getRegionFitPadding(): [number, number, number, number] {
     return [112, 24, 236, 24];
   }
   return [96, 560, 80, 64];
-}
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
 }
 
 export default function AncientEarthMap() {
@@ -191,6 +185,20 @@ export default function AncientEarthMap() {
         ),
       });
     }
+    items.push({
+      id: 'fossil-record',
+      label: uiCopyEn.nav.fossilRecord,
+      href: buildExploreUrl(
+        '/fossil-record',
+        {
+          ma: snapshot.plateModelAgeMa,
+          region: selectedSlug ?? primaryRegion?.slug,
+          species: selectedSlug ? featuredSpeciesSlug : undefined,
+          locale,
+        },
+        { asOriginContext: true }
+      ),
+    });
     return items;
   }, [snapshot.plateModelAgeMa, selectedSlug, selectedSpecies, primaryRegion, locale]);
 
