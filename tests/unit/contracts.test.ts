@@ -17,6 +17,8 @@ import {
   getRegionsForSnapshot,
   getSnapshotById,
   getSpeciesForRegion,
+  getSpecimenById,
+  getStoryForSpecies,
   validateContentRegistryStructure,
   type ContentRegistry,
 } from '@/content/registry';
@@ -62,6 +64,88 @@ describe('Scientific provenance and schema contracts', () => {
         expect(fs.existsSync(path.join(process.cwd(), 'public', asset.src))).toBe(true);
       }
     }
+  });
+
+  it('validates all 3 curated WNA stories, DOI citation links, and explicit Nanotyrannus uncertainty', () => {
+    expect(CONTENT_REGISTRY.speciesStories.map((s) => s.speciesSlug)).toEqual([
+      'tyrannosaurus-rex',
+      'triceratops-horridus',
+      'edmontosaurus-annectens',
+    ]);
+
+    for (const story of CONTENT_REGISTRY.speciesStories) {
+      for (const chapter of story.chapters) {
+        for (const claim of chapter.claims) {
+          for (const citation of claim.citations) {
+            expect(citation.url).toMatch(/^https:\/\/doi\.org\//);
+            expect(citation.year).toBeTypeOf('number');
+          }
+        }
+      }
+    }
+
+    const trexStory = getStoryForSpecies('tyrannosaurus-rex');
+    expect(trexStory).toBeDefined();
+    const ontogenyChapter = trexStory?.chapters.find(
+      (c) => c.id === 'growth-and-nanotyrannus-debate'
+    );
+    expect(ontogenyChapter?.kind).toBe('ontogeny');
+    const uncertainNanotyrannusClaim = ontogenyChapter?.claims.find(
+      (claim) =>
+        claim.evidenceLevel === 'uncertain' && /Nanotyrannus/i.test(claim.text.en)
+    );
+    expect(uncertainNanotyrannusClaim).toBeDefined();
+
+    const allStoriesSerialized = JSON.stringify(CONTENT_REGISTRY.speciesStories);
+    expect(allStoriesSerialized).not.toMatch(/Judith River|Harrison Formation/i);
+
+    const edmontosaurusSerialized = JSON.stringify(
+      getStoryForSpecies('edmontosaurus-annectens')
+    );
+    expect(edmontosaurusSerialized).toMatch(/Dakota/);
+    expect(edmontosaurusSerialized).not.toMatch(/rhamphotheca|beak sheath|beak traces/i);
+  });
+
+  it('validates all 6 verified WNA specimens, county precision bounds, and story specimen links', () => {
+    expect(CONTENT_REGISTRY.specimens.map((s) => s.id)).toEqual([
+      'usnm-555000',
+      'fmnh-pr-2081',
+      'mor-1125',
+      'usnm-2100',
+      'ndgs-2000',
+      'amnh-5060',
+    ]);
+
+    for (const specimen of CONTENT_REGISTRY.specimens) {
+      expect(specimen.localityPrecision).toBe('county');
+      const [lon, lat] = specimen.coordinatesLonLat;
+      expect(lon).toBeGreaterThanOrEqual(-120);
+      expect(lon).toBeLessThanOrEqual(-95);
+      expect(lat).toBeGreaterThanOrEqual(35);
+      expect(lat).toBeLessThanOrEqual(55);
+      expect(specimen.scientificEvaluation.citations.length).toBeGreaterThanOrEqual(1);
+    }
+
+    for (const story of CONTENT_REGISTRY.speciesStories) {
+      for (const chapter of story.chapters) {
+        if (chapter.kind === 'fossil_evidence') {
+          expect(chapter.specimenIds.length).toBeGreaterThanOrEqual(1);
+          for (const specId of chapter.specimenIds) {
+            expect(getSpecimenById(specId)).toBeDefined();
+          }
+        }
+      }
+    }
+
+    const sueSerialized = JSON.stringify(getSpecimenById('fmnh-pr-2081'));
+    expect(sueSerialized).toContain('1990');
+    expect(sueSerialized).not.toContain('1987');
+
+    const brexSerialized = JSON.stringify(getSpecimenById('mor-1125'));
+    expect(brexSerialized).not.toMatch(/full skull mount/i);
+
+    const dakotaSerialized = JSON.stringify(getSpecimenById('ndgs-2000'));
+    expect(dakotaSerialized).not.toMatch(/rhamphotheca|beak/i);
   });
 
   it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {

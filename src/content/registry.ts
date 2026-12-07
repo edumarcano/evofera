@@ -16,6 +16,8 @@ import {
 import { WNA_MEDIA_ASSETS } from '@/content/media/wna-media';
 import { FEASIBILITY_REGION_WNA, MAASTRICHTIAN_SNAPSHOT } from '@/content/paleomap/maastrichtian';
 import { WNA_SPECIES_SUMMARIES } from '@/content/species/wna-summaries';
+import { WNA_FOSSIL_SPECIMENS } from '@/content/specimens/wna-specimens';
+import { WNA_SPECIES_STORIES } from '@/content/stories/wna-stories';
 
 export interface ContentRegistry {
   snapshots: PaleoSnapshotRecord[];
@@ -30,8 +32,8 @@ export const CONTENT_REGISTRY: ContentRegistry = {
   snapshots: [MAASTRICHTIAN_SNAPSHOT],
   regions: [FEASIBILITY_REGION_WNA],
   speciesSummaries: WNA_SPECIES_SUMMARIES,
-  speciesStories: [],
-  specimens: [],
+  speciesStories: WNA_SPECIES_STORIES,
+  specimens: WNA_FOSSIL_SPECIMENS,
   mediaAssets: WNA_MEDIA_ASSETS,
 };
 

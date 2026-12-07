@@ -117,7 +117,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
         },
       ],
       notes: {
-        en: 'Stratigraphic work in the Hell Creek Formation places T. horridus in the lower-to-middle section (~68–66.5 Ma) before transitioning into T. prorsus in the upper third; fine vertical resolution is less constrained in older Lance collections.',
+        en: 'Stratigraphic work places T. horridus at ~67–66.5 Ma in the lower-to-middle Hell Creek Formation within the broader ~68–66 Ma Lancian window before transitioning into T. prorsus in the upper third; fine vertical resolution is less constrained in older Lance collections.',
       },
     },
   },

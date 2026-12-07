@@ -15,7 +15,7 @@ function attachErrorCollectors(page: Page) {
   return { consoleErrors, failedResponses };
 }
 
-test('navigates regional exhibition to T. rex Warm Paper story dossier and returns with context intact', async ({
+test('navigates regional exhibition to T. rex story, inspects evidence drawer, cross-links to Triceratops, and returns with context intact', async ({
   page,
 }, testInfo) => {
   const { consoleErrors, failedResponses } = attachErrorCollectors(page);
@@ -43,15 +43,69 @@ test('navigates regional exhibition to T. rex Warm Paper story dossier and retur
   expect(paperStyles.color).toBe('rgb(24, 46, 44)');
 
   await expect(page.getByRole('heading', { level: 1, name: 'Tyrannosaurus rex' })).toBeVisible();
-  await expect(page.locator('[data-testid="story-fallback-notice"]')).toBeVisible();
+  await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
 
-  // Open and close Evidence Drawer
-  await page.click('[data-testid="species-evidence-btn"]');
+  // Verify T. rex curated chapters render
+  await expect(
+    page.locator('[data-testid="story-chapter-growth-and-nanotyrannus-debate"]')
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-testid="story-chapter-jaw-architecture-and-osteophagy"]')
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-testid="story-chapter-hell-creek-predator-prey-web"]')
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-testid="story-chapter-observed-vs-reconstructed-rex"]')
+  ).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-usnm-555000"]')).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-fmnh-pr-2081"]')).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-mor-1125"]')).toBeVisible();
+  await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
+
+  // Open T. rex Nanotyrannus debate chapter Evidence Drawer & verify DOI citations
+  await page.click('[data-testid="chapter-evidence-btn-growth-and-nanotyrannus-debate"]');
   const drawer = page.locator('[data-testid="evidence-drawer"]');
   await expect(drawer).toBeVisible();
   await expect(drawer.locator('[data-testid="evidence-drawer-scientific"]')).toBeVisible();
+  await expect(drawer.getByText(/Zanno, L\. E\., & Napoli, J\. G\. \(2025\)/)).toBeVisible();
+  await expect(
+    drawer.locator('a[href="https://doi.org/10.1038/s41586-025-09801-6"]')
+  ).toBeVisible();
+  await page.click('[data-testid="close-evidence-drawer-btn"]');
+  await expect(drawer).toBeHidden();
+
+  // Verify dossier evidence drawer still surfaces hero + silhouette provenance
+  await page.click('[data-testid="species-evidence-btn"]');
+  await expect(drawer).toBeVisible();
   await expect(drawer.locator('[data-testid="evidence-drawer-media-legal"]')).toBeVisible();
   await expect(drawer.locator('[data-testid="evidence-drawer-silhouette"]')).toBeVisible();
+  await page.click('[data-testid="close-evidence-drawer-btn"]');
+  await expect(drawer).toBeHidden();
+
+  // Follow linked ecology species card to Triceratops horridus preserving origin context
+  const triceratopsLink = page.locator('[data-testid="ecology-link-triceratops-horridus"]');
+  await triceratopsLink.scrollIntoViewIfNeeded();
+  await triceratopsLink.click();
+
+  await expect(page).toHaveURL(/\/species\/triceratops-horridus/);
+  await expect(page).toHaveURL(/fromMa=70/);
+  await expect(page).toHaveURL(/fromRegion=western-north-america/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Triceratops horridus' })).toBeVisible();
+  await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
+  await expect(
+    page.locator('[data-testid="story-chapter-squamosal-lesions-and-combat"]')
+  ).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-usnm-2100"]')).toBeVisible();
+  await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
+
+  // Open Triceratops squamosal evidence drawer & verify Farke DOI citation
+  await page.click('[data-testid="chapter-evidence-btn-squamosal-lesions-and-combat"]');
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByText(/Farke, A\. A\./)).toBeVisible();
+  await expect(
+    drawer.locator('a[href="https://doi.org/10.1371/journal.pone.0004252"]')
+  ).toBeVisible();
   await page.click('[data-testid="close-evidence-drawer-btn"]');
   await expect(drawer).toBeHidden();
 
@@ -103,6 +157,20 @@ test('navigates regional exhibition to T. rex Warm Paper story dossier and retur
     )
   ).toBeVisible();
 
+  // Verify Edmontosaurus annectens static story route renders curated biomechanics & narrative chapters
+  await page.goto('/species/edmontosaurus-annectens?fromMa=70&fromRegion=western-north-america', {
+    waitUntil: 'domcontentloaded',
+  });
+  await expect(page.getByRole('heading', { level: 1, name: 'Edmontosaurus annectens' })).toBeVisible();
+  await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid="story-chapter-six-tissue-grinding-mill"]')).toBeVisible();
+  await expect(
+    page.locator('[data-testid="story-chapter-mummies-and-scavenging-preservation"]')
+  ).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-ndgs-2000"]')).toBeVisible();
+  await expect(page.locator('[data-testid="specimen-card-amnh-5060"]')).toBeVisible();
+  await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
+
   expect(consoleErrors).toEqual([]);
   expect(failedResponses).toEqual([]);
 });
@@ -138,6 +206,9 @@ test('mobile half-sheet carousel exposes accessible T. rex story link and 360px 
 
   await page.setViewportSize({ width: 360, height: 740 });
   await expect(page.locator('[data-testid="story-warm-paper-surface"]')).toBeVisible();
+  await expect(
+    page.locator('[data-testid="story-chapter-growth-and-nanotyrannus-debate"]')
+  ).toBeVisible();
   const overflow360 = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth
   );

@@ -214,12 +214,18 @@ const ALL_NINE_CHAPTERS: StoryChapter[] = [
 ];
 
 describe('Registry helpers for species stories and specimens', () => {
-  it('resolves species summaries and preserves PR 6 empty stories/specimens baseline', () => {
+  it('resolves species summaries, curated stories, and 6 verified WNA specimens', () => {
     expect(getSpeciesBySlug('tyrannosaurus-rex')?.binomialName).toBe('Tyrannosaurus rex');
     expect(getSpeciesBySlug('nonexistent-species')).toBeUndefined();
-    expect(getStoryForSpecies('tyrannosaurus-rex')).toBeUndefined();
-    expect(getSpecimenById('usnm-555000')).toBeUndefined();
-    expect(getSpecimensForSpecies('tyrannosaurus-rex')).toEqual([]);
+    expect(getStoryForSpecies('tyrannosaurus-rex')?.chapters.length).toBeGreaterThanOrEqual(4);
+    expect(getStoryForSpecies('triceratops-horridus')?.chapters.length).toBeGreaterThanOrEqual(4);
+    expect(getStoryForSpecies('edmontosaurus-annectens')?.chapters.length).toBeGreaterThanOrEqual(4);
+    expect(getSpecimenById('usnm-555000')?.catalogNumber).toBe('USNM PAL 555000');
+    expect(getSpecimensForSpecies('tyrannosaurus-rex').map((s) => s.id)).toEqual([
+      'usnm-555000',
+      'fmnh-pr-2081',
+      'mor-1125',
+    ]);
   });
 });
 
@@ -324,8 +330,12 @@ describe('StoryChapterRenderer & EvidenceDrawer', () => {
 });
 
 describe('SpeciesStoryView', () => {
-  it('renders graceful fallback dossier mode when no story chapters exist yet', () => {
-    render(<SpeciesStoryView slug="tyrannosaurus-rex" />);
+  it('renders graceful fallback dossier mode when no story chapters exist for a registry', () => {
+    const emptyStoriesRegistry: ContentRegistry = {
+      ...CONTENT_REGISTRY,
+      speciesStories: [],
+    };
+    render(<SpeciesStoryView slug="tyrannosaurus-rex" registry={emptyStoriesRegistry} />);
 
     expect(screen.getByTestId('story-warm-paper-surface')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: 'Tyrannosaurus rex' })).toBeTruthy();
