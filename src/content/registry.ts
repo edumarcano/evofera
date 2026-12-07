@@ -14,10 +14,16 @@ import {
   type SpeciesStoryRecord,
 } from '@/lib/schemas/science';
 import { WNA_MEDIA_ASSETS } from '@/content/media/wna-media';
+import { MULTI_EPOCH_MEDIA_ASSETS } from '@/content/media/multi-epoch-media';
 import { FEASIBILITY_REGION_WNA, MAASTRICHTIAN_SNAPSHOT } from '@/content/paleomap/maastrichtian';
+import { JURASSIC_150MA_SNAPSHOT, MORRISON_REGION } from '@/content/paleomap/jurassic-150ma';
+import { ISCHIGUALASTO_REGION, TRIASSIC_230MA_SNAPSHOT } from '@/content/paleomap/triassic-230ma';
 import { WNA_SPECIES_SUMMARIES } from '@/content/species/wna-summaries';
+import { MULTI_EPOCH_SPECIES_SUMMARIES } from '@/content/species/multi-epoch-summaries';
 import { WNA_FOSSIL_SPECIMENS } from '@/content/specimens/wna-specimens';
+import { MULTI_EPOCH_FOSSIL_SPECIMENS } from '@/content/specimens/multi-epoch-specimens';
 import { WNA_SPECIES_STORIES } from '@/content/stories/wna-stories';
+import { MULTI_EPOCH_SPECIES_STORIES } from '@/content/stories/multi-epoch-stories';
 
 export interface ContentRegistry {
   snapshots: PaleoSnapshotRecord[];
@@ -29,12 +35,12 @@ export interface ContentRegistry {
 }
 
 export const CONTENT_REGISTRY: ContentRegistry = {
-  snapshots: [MAASTRICHTIAN_SNAPSHOT],
-  regions: [FEASIBILITY_REGION_WNA],
-  speciesSummaries: WNA_SPECIES_SUMMARIES,
-  speciesStories: WNA_SPECIES_STORIES,
-  specimens: WNA_FOSSIL_SPECIMENS,
-  mediaAssets: WNA_MEDIA_ASSETS,
+  snapshots: [MAASTRICHTIAN_SNAPSHOT, JURASSIC_150MA_SNAPSHOT, TRIASSIC_230MA_SNAPSHOT],
+  regions: [FEASIBILITY_REGION_WNA, MORRISON_REGION, ISCHIGUALASTO_REGION],
+  speciesSummaries: [...WNA_SPECIES_SUMMARIES, ...MULTI_EPOCH_SPECIES_SUMMARIES],
+  speciesStories: [...WNA_SPECIES_STORIES, ...MULTI_EPOCH_SPECIES_STORIES],
+  specimens: [...WNA_FOSSIL_SPECIMENS, ...MULTI_EPOCH_FOSSIL_SPECIMENS],
+  mediaAssets: [...WNA_MEDIA_ASSETS, ...MULTI_EPOCH_MEDIA_ASSETS],
 };
 
 export function getSnapshotById(

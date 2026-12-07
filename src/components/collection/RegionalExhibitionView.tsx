@@ -120,17 +120,28 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
         { asOriginContext: true }
       ),
     },
+    {
+      id: 'about',
+      label: uiCopyEn.nav.about,
+      href: buildExploreUrl('/about', {
+        ma: resolvedMa,
+        region: resolvedRegionSlug,
+        locale,
+      }),
+    },
   ];
 
   return (
     <div className="min-h-dvh bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader
         locale={locale}
-        eraBadge={uiCopyEn.snapshot.eraBadge}
-        modelAgePill={uiCopyEn.snapshot.modelAgePill}
+        eraBadge={resolveText(snapshot.eraLabel, locale)}
+        modelAgePill={`~${snapshot.plateModelAgeMa} Ma Reconstruction`}
         navLinks={navLinks}
         onOpenSources={() => setProvenanceOpen(true)}
         sourcesLabel={uiCopyEn.controls.openProvenance}
+        originMa={resolvedMa}
+        originRegion={resolvedRegionSlug}
       />
 
       <main className="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6 md:pt-24">
@@ -205,7 +216,7 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="font-display text-2xl font-semibold text-[#F5F1E9]">
-                Featured Maastrichtian Dinosaurs
+                Featured {resolveText(snapshot.eraLabel, locale)} Dinosaurs
               </h2>
               <p className="mt-1 text-sm text-[#a9cac6]">
                 Each card tracks legal media licensing separately from scientific reliability and cites primary sources.

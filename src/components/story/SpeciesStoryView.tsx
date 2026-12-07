@@ -163,6 +163,15 @@ export function SpeciesStoryView({
         { asOriginContext: true }
       ),
     },
+    {
+      id: 'about',
+      label: uiCopyEn.nav.about,
+      href: buildExploreUrl('/about', {
+        ma: resolvedMa,
+        region: resolvedRegionSlug,
+        locale,
+      }),
+    },
   ];
 
   const activeChapter = drawerTarget?.kind === 'chapter' ? drawerTarget.chapter : undefined;
@@ -174,11 +183,13 @@ export function SpeciesStoryView({
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader
         locale={locale}
-        eraBadge={uiCopyEn.snapshot.eraBadge}
-        modelAgePill={uiCopyEn.snapshot.modelAgePill}
+        eraBadge={snapshot ? resolveText(snapshot.eraLabel, locale) : uiCopyEn.snapshot.eraBadge}
+        modelAgePill={snapshot ? `~${snapshot.plateModelAgeMa} Ma Reconstruction` : uiCopyEn.snapshot.modelAgePill}
         navLinks={navLinks}
         onOpenSources={snapshot ? () => setProvenanceOpen(true) : undefined}
         sourcesLabel={uiCopyEn.controls.openProvenance}
+        originMa={resolvedMa}
+        originRegion={resolvedRegionSlug}
       />
 
       <main className="mx-auto max-w-5xl px-4 pt-32 pb-16 sm:px-6 md:pt-24">
