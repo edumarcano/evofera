@@ -9,9 +9,9 @@ import type {
   MapLayerMouseEvent,
   StyleSpecification,
 } from 'maplibre-gl';
-import type { FossilSpecimenRecord } from '@/lib/schemas/science';
+import type { FossilSpecimenRecord, LocaleCode } from '@/lib/schemas/science';
 import { prefersReducedMotion } from '@/lib/ui/motion';
-import { uiCopyEn } from '@/content/locales/en';
+import { getUiCopy } from '@/content/locales/en';
 import { specimensToGeoJson } from '@/components/fossil/specimen-geo';
 
 const OPENFREEMAP_POSITRON_STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -40,6 +40,7 @@ export function FossilRecordMap({
   showMacrostrat,
   onToggleMacrostrat,
   hideMobileControls = false,
+  locale = 'en',
 }: {
   specimens: FossilSpecimenRecord[];
   selectedSpecimenId?: string;
@@ -47,7 +48,9 @@ export function FossilRecordMap({
   showMacrostrat: boolean;
   onToggleMacrostrat: () => void;
   hideMobileControls?: boolean;
+  locale?: LocaleCode;
 }) {
+  const copy = getUiCopy(locale);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const styleReadyRef = useRef(false);
@@ -368,7 +371,7 @@ export function FossilRecordMap({
         ref={hostRef}
         className="h-full w-full"
         role="region"
-        aria-label="Interactive modern fossil discovery map across the Americas"
+        aria-label={copy.fossilRecord.mapCanvasAriaLabel}
         data-testid="fossil-map-canvas"
         data-map-ready={mapReady ? 'true' : 'false'}
         data-macrostrat-visible={showMacrostrat ? 'true' : 'false'}
@@ -379,7 +382,7 @@ export function FossilRecordMap({
           className="pointer-events-none absolute top-24 left-1/2 z-10 -translate-x-1/2 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-1.5 text-[11px] text-[#c7dedb] backdrop-blur-sm"
           data-testid="fossil-map-fallback-notice"
         >
-          {uiCopyEn.fossilRecord.mapFallbackNotice}
+          {copy.fossilRecord.mapFallbackNotice}
         </div>
       )}
 
@@ -401,15 +404,15 @@ export function FossilRecordMap({
           data-testid="toggle-macrostrat-btn"
         >
           <Layers className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-          <span>{uiCopyEn.fossilRecord.macrostratLabel}</span>
+          <span>{copy.fossilRecord.macrostratLabel}</span>
         </button>
 
         <div className="flex flex-col gap-2">
           <button
             type="button"
             onClick={() => adjustZoom(1)}
-            aria-label={uiCopyEn.fossilRecord.zoomIn}
-            title={uiCopyEn.fossilRecord.zoomIn}
+            aria-label={copy.fossilRecord.zoomIn}
+            title={copy.fossilRecord.zoomIn}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
             data-testid="fossil-zoom-in-btn"
           >
@@ -418,8 +421,8 @@ export function FossilRecordMap({
           <button
             type="button"
             onClick={() => adjustZoom(-1)}
-            aria-label={uiCopyEn.fossilRecord.zoomOut}
-            title={uiCopyEn.fossilRecord.zoomOut}
+            aria-label={copy.fossilRecord.zoomOut}
+            title={copy.fossilRecord.zoomOut}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
             data-testid="fossil-zoom-out-btn"
           >
@@ -428,8 +431,8 @@ export function FossilRecordMap({
           <button
             type="button"
             onClick={resetView}
-            aria-label={uiCopyEn.fossilRecord.resetView}
-            title={uiCopyEn.fossilRecord.resetView}
+            aria-label={copy.fossilRecord.resetView}
+            title={copy.fossilRecord.resetView}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
             data-testid="fossil-reset-view-btn"
           >
@@ -440,7 +443,7 @@ export function FossilRecordMap({
 
       {/* Attribution Bar */}
       <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden rounded-full border border-[#275653]/70 bg-[#0b2324]/85 px-3.5 py-1.5 text-[11px] text-[#c7dedb] backdrop-blur-sm lg:block">
-        {uiCopyEn.fossilRecord.macrostratAttribution}
+        {copy.fossilRecord.macrostratAttribution}
       </div>
     </div>
   );

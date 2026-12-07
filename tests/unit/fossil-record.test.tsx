@@ -12,6 +12,7 @@ import { FossilRecordView } from '@/components/fossil/FossilRecordView';
 const replaceMock = vi.fn();
 
 vi.mock('next/navigation', () => ({
+  usePathname: () => '/fossil-record',
   useSearchParams: () =>
     new URLSearchParams(
       'fromMa=70&fromRegion=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000'

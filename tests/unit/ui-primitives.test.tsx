@@ -1,13 +1,40 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
+import {
+  ConceptIllustrationBadge,
+  EvidenceBadge,
+  VerificationBadge,
+} from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
-import { getMediaById, getSpeciesForRegion } from '@/content/registry';
+import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { SearchDialog } from '@/components/search/SearchDialog';
+import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
+import { getUiCopy, uiCopyEn, uiCopyEs } from '@/content/locales/en';
+import { CONTENT_REGISTRY, getMediaById, getSpeciesForRegion } from '@/content/registry';
 
-afterEach(cleanup);
+const replaceMock = vi.fn();
+let mockPathname = '/';
+let mockSearchParams = 'ma=70&region=western-north-america';
+
+vi.mock('next/navigation', () => ({
+  usePathname: () => mockPathname,
+  useSearchParams: () => new URLSearchParams(mockSearchParams),
+  useRouter: () => ({
+    replace: replaceMock,
+    push: vi.fn(),
+  }),
+}));
+
+afterEach(() => {
+  cleanup();
+  replaceMock.mockReset();
+  mockPathname = '/';
+  mockSearchParams = 'ma=70&region=western-north-america';
+  document.documentElement.lang = 'en';
+});
 
 const SAMPLE_RIGHTS = {
   license: 'CC BY 4.0',
@@ -40,6 +67,37 @@ describe('UI provenance primitives and header', () => {
     expect(screen.getByText('Inferred')).toBeTruthy();
     expect(screen.getByText('Provisional')).toBeTruthy();
     expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
+  });
+
+  it('renders Spanish provenance tags and evidence badges when locale="es"', () => {
+    expect(getUiCopy('en')).toBe(uiCopyEn);
+    expect(getUiCopy('es')).toBe(uiCopyEs);
+
+    render(
+      <ProvenanceTag
+        isConceptIllustration={true}
+        legalRights={SAMPLE_RIGHTS}
+        scientificEvaluation={SAMPLE_EVAL}
+        locale="es"
+      />
+    );
+
+    expect(screen.getByText('Ilustración conceptual')).toBeTruthy();
+    expect(screen.getByText('Inferido')).toBeTruthy();
+    expect(screen.getByText('Provisional')).toBeTruthy();
+    expect(screen.getByText('Licencia: CC BY 4.0')).toBeTruthy();
+
+    cleanup();
+    const { rerender } = render(<EvidenceBadge level="observed" locale="es" />);
+    expect(screen.getByText('Observado')).toBeTruthy();
+    rerender(<EvidenceBadge level="uncertain" locale="es" />);
+    expect(screen.getByText('Incierto')).toBeTruthy();
+    rerender(<EvidenceBadge level="model_reconstruction" locale="es" />);
+    expect(screen.getByText('Reconstrucción de modelo')).toBeTruthy();
+    rerender(<VerificationBadge state="verified" locale="es" />);
+    expect(screen.getByText('Registro verificado')).toBeTruthy();
+    rerender(<ConceptIllustrationBadge locale="es" />);
+    expect(screen.getByText('Ilustración conceptual')).toBeTruthy();
   });
 
   it('supports compact mode and non-concept verified assets', () => {
@@ -76,7 +134,11 @@ describe('UI provenance primitives and header', () => {
         navLinks={[
           { id: 'explore', label: { en: 'Explore' }, href: '/', active: true },
           { id: 'ecosystems', label: { en: 'Ecosystems' }, href: '/?region=western-north-america' },
-          { id: 'species', label: { en: 'Species' }, href: '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america' },
+          {
+            id: 'species',
+            label: { en: 'Species' },
+            href: '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america',
+          },
         ]}
       />
     );
@@ -96,6 +158,62 @@ describe('UI provenance primitives and header', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
+  });
+
+  it('switches EN <-> ES via SiteHeader, updates URL locale param while preserving context, and syncs html lang', () => {
+    mockPathname = '/species/tyrannosaurus-rex';
+    mockSearchParams = 'fromMa=70&fromRegion=western-north-america';
+
+    const { rerender } = render(
+      <SiteHeader
+        locale="en"
+        originMa={70}
+        originRegion="western-north-america"
+        navLinks={[
+          { id: 'explore', label: uiCopyEn.nav.explore, href: '/?ma=70&region=western-north-america' },
+        ]}
+      />
+    );
+
+    expect(document.documentElement.lang).toBe('en');
+    const enBtn = screen.getByTestId('locale-btn-en');
+    const esBtn = screen.getByTestId('locale-btn-es');
+    expect(enBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(esBtn.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(esBtn);
+    expect(replaceMock).toHaveBeenCalledWith(
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america&locale=es',
+      { scroll: false }
+    );
+
+    mockSearchParams = 'fromMa=70&fromRegion=western-north-america&locale=es';
+    rerender(
+      <SiteHeader
+        locale="es"
+        originMa={70}
+        originRegion="western-north-america"
+        navLinks={[
+          {
+            id: 'explore',
+            label: uiCopyEs.nav.explore,
+            href: '/?ma=70&region=western-north-america&locale=es',
+          },
+        ]}
+      />
+    );
+
+    expect(document.documentElement.lang).toBe('es');
+    expect(screen.getByTestId('locale-btn-es').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('link', { name: 'Evofera' }).getAttribute('href')).toBe(
+      '/?ma=70&region=western-north-america&locale=es'
+    );
+
+    fireEvent.click(screen.getByTestId('locale-btn-en'));
+    expect(replaceMock).toHaveBeenLastCalledWith(
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america',
+      { scroll: false }
+    );
   });
 
   it('renders SpeciesCollectionCard with separated media provenance and toggleable citations', () => {
@@ -146,5 +264,85 @@ describe('UI provenance primitives and header', () => {
       '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
     );
     expect(storyLink.className).toContain('min-h-11');
+  });
+
+  it('traps Tab and Shift+Tab focus inside ProvenanceModal, SearchDialog, and EvidenceDrawer and restores focus', () => {
+    const triggerBtn = document.createElement('button');
+    triggerBtn.textContent = 'Trigger';
+    document.body.appendChild(triggerBtn);
+    triggerBtn.focus();
+
+    const onCloseProv = vi.fn();
+    const { rerender } = render(
+      <ProvenanceModal
+        open={true}
+        onClose={onCloseProv}
+        snapshot={CONTENT_REGISTRY.snapshots[0]}
+        locale="es"
+      />
+    );
+
+    const provDialog = screen.getByTestId('provenance-dialog');
+    const closeProvBtn = screen.getByTestId('close-provenance-btn');
+    expect(document.activeElement).toBe(closeProvBtn);
+    expect(within(provDialog).getByText('Procedencia científica y licencias')).toBeTruthy();
+
+    // Shift+Tab from first focusable wraps to last focusable inside modal
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+    expect(provDialog.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(closeProvBtn);
+
+    // Tab from last focusable wraps back to first focusable (close button)
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(document.activeElement).toBe(closeProvBtn);
+
+    rerender(
+      <ProvenanceModal
+        open={false}
+        onClose={onCloseProv}
+        snapshot={CONTENT_REGISTRY.snapshots[0]}
+        locale="es"
+      />
+    );
+    expect(document.activeElement).toBe(triggerBtn);
+
+    // Verify SearchDialog Tab wrap between search-input and close-search-btn
+    const onCloseSearch = vi.fn();
+    render(<SearchDialog open={true} onClose={onCloseSearch} locale="es" />);
+    const searchInput = screen.getByTestId('search-input');
+    const closeSearchBtn = screen.getByTestId('close-search-btn');
+    expect(document.activeElement).toBe(searchInput);
+
+    // Tab from last element (search-input when empty) wraps to closeSearchBtn
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(document.activeElement).toBe(closeSearchBtn);
+    // Shift+Tab from first element (closeSearchBtn) wraps back to searchInput
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(searchInput);
+
+    cleanup();
+
+    // Verify EvidenceDrawer Tab wrap & Spanish labels
+    const trexMedia = getMediaById('tyrannosaurus-rex-paleoart');
+    render(
+      <EvidenceDrawer
+        open={true}
+        onClose={vi.fn()}
+        title="Tyrannosaurus rex"
+        media={trexMedia}
+        locale="es"
+      />
+    );
+    const drawer = screen.getByTestId('evidence-drawer');
+    const closeDrawerBtn = screen.getByTestId('close-evidence-drawer-btn');
+    expect(document.activeElement).toBe(closeDrawerBtn);
+    expect(within(drawer).getByText('Evidencia y procedencia de medios')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+    expect(drawer.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).not.toBe(closeDrawerBtn);
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(document.activeElement).toBe(closeDrawerBtn);
+
+    triggerBtn.remove();
   });
 });

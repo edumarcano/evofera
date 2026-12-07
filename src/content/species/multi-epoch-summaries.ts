@@ -4,19 +4,22 @@ export const MULTI_EPOCH_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
   {
     slug: 'allosaurus-fragilis',
     binomialName: 'Allosaurus fragilis',
-    commonLabel: { en: 'Allosaurus' },
-    cladeLabel: { en: 'Theropoda · Allosauridae' },
+    commonLabel: { en: 'Allosaurus', es: 'Allosaurus' },
+    cladeLabel: { en: 'Theropoda · Allosauridae', es: 'Theropoda · Allosauridae' },
     dietCategory: 'carnivore',
     ageRangeMa: [155, 148],
     regionSlugs: ['morrison-basin'],
     hook: {
       en: 'The dominant Morrison floodplain predator, combining a lightweight, kinetic skull with strong neck ventroflexion for slashing bites.',
+      es: 'El depredador dominante de las llanuras aluviales de Morrison, que combinaba un cráneo ligero y cinético con una potente ventroflexión del cuello para asestar mordiscos desgarradores.',
     },
     distinguishingFeature: {
       en: 'Prominent rugose lacrimal brow horns, serrated blade-like teeth, three-fingered grasping forelimbs, and reinforced cranial-cervical mechanics.',
+      es: 'Prominentes cuernos lacrimales rugosos sobre las órbitas, dientes aserrados en forma de hoja, extremidades anteriores prensiles de tres dedos y mecánica cráneo-cervical reforzada.',
     },
     ecologicalSummary: {
       en: 'Abundant across Kimmeridgian–Tithonian Morrison Formation alluvial basins (CO, UT, WY, MT), overlapping in regional faunas with Stegosaurus stenops and large sauropods.',
+      es: 'Abundante en las cuencas aluviales de la Formación Morrison del Kimmeridgiense–Titoniense (CO, UT, WY, MT), coincidiendo en faunas regionales con Stegosaurus stenops y grandes saurópodos.',
     },
     heroMediaId: 'allosaurus-fragilis-paleoart',
     scientificEvaluation: {
@@ -51,25 +54,29 @@ export const MULTI_EPOCH_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'ICZN Opinion 2486 conserved Allosaurus fragilis with USNM PAL 4734 as neotype; feeding mechanics models carry explicit muscle-force uncertainty.',
+        es: 'La Opinión 2486 de la ICZN conservó Allosaurus fragilis con USNM PAL 4734 como neotipo; los modelos de mecánica alimentaria conllevan incertidumbre explícita en la fuerza muscular.',
       },
     },
   },
   {
     slug: 'stegosaurus-stenops',
     binomialName: 'Stegosaurus stenops',
-    commonLabel: { en: 'Stegosaurus' },
-    cladeLabel: { en: 'Ornithischia · Stegosauridae' },
+    commonLabel: { en: 'Stegosaurus', es: 'Stegosaurus' },
+    cladeLabel: { en: 'Ornithischia · Stegosauridae', es: 'Ornithischia · Stegosauridae' },
     dietCategory: 'herbivore',
     ageRangeMa: [155, 148],
     regionSlugs: ['morrison-basin'],
     hook: {
       en: 'A low-browsing Morrison armored herbivore carrying two staggered rows of broad dorsal plates and four spiked caudal osteoderms.',
+      es: 'Un herbívoro acorazado ramoneador bajo de Morrison que portaba dos filas alternadas de amplias placas dorsales y cuatro osteodermos caudales en forma de púa.',
     },
     distinguishingFeature: {
       en: 'Alternating vascularized dorsal plates, gular ossicles protecting the throat, and four laterally splayed caudal tail spikes ("thagomizer").',
+      es: 'Placas dorsales vascularizadas alternadas, osículos gulares que protegían la garganta y cuatro púas caudales abiertas lateralmente en la cola («thagomizer»).',
     },
     ecologicalSummary: {
       en: 'Widespread across Late Jurassic Morrison Formation floodplains (CO, WY, UT), cropping low ferns and cycads while defending against contemporaneous theropods such as Allosaurus.',
+      es: 'Ampliamente distribuido en las llanuras aluviales de la Formación Morrison del Jurásico Tardío (CO, WY, UT), cortando helechos bajos y cícadas mientras se defendía de terópodos contemporáneos como Allosaurus.',
     },
     heroMediaId: 'stegosaurus-stenops-paleoart',
     scientificEvaluation: {
@@ -103,25 +110,29 @@ export const MULTI_EPOCH_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'Plate function (display vs. thermoregulation) remains actively debated; caudal tail-spike puncture trauma on Allosaurus fossils supports defensive use.',
+        es: 'La función de las placas (exhibición frente a termorregulación) sigue siendo objeto de debate activo; los traumatismos por punción de púas caudales en fósiles de Allosaurus respaldan un uso defensivo.',
       },
     },
   },
   {
     slug: 'herrerasaurus-ischigualastensis',
     binomialName: 'Herrerasaurus ischigualastensis',
-    commonLabel: { en: 'Herrerasaurus' },
-    cladeLabel: { en: 'Saurischia · Herrerasauridae' },
+    commonLabel: { en: 'Herrerasaurus', es: 'Herrerasaurus' },
+    cladeLabel: { en: 'Saurischia · Herrerasauridae', es: 'Saurischia · Herrerasauridae' },
     dietCategory: 'carnivore',
     ageRangeMa: [231.4, 227],
     regionSlugs: ['ischigualasto-basin'],
     hook: {
       en: 'An agile ~3–6 m Carnian predator preserving one of the earliest complete dinosaur skulls and skeletons from southwestern Pangaea.',
+      es: 'Un ágil depredador carniense de ~3–6 m que conserva uno de los cráneos y esqueletos completos de dinosaurio más antiguos del suroeste de Pangea.',
     },
     distinguishingFeature: {
       en: 'Flexible intramandibular lower-jaw hinge, serrated recurved teeth, and long three-fingered grasping hands within an early saurischian body plan.',
+      es: 'Bisagra intramandibular flexible en la mandíbula inferior, dientes recurvados y aserrados, y largas manos prensiles de tres dedos dentro de un plan corporal de saurisquio temprano.',
     },
     ecologicalSummary: {
       en: 'Inhabited volcanically active Ischigualasto Rift Valley rivers (~231.4–227 Ma) alongside rhynchosaurs, cynodonts, and smaller early dinosaurs like Eoraptor.',
+      es: 'Habitó los ríos volcánicamente activos del Valle del Rift de Ischigualasto (~231.4–227 Ma) junto a rincosaurios, cinodontos y dinosaurios tempranos más pequeños como Eoraptor.',
     },
     heroMediaId: 'herrerasaurus-ischigualastensis-paleoart',
     scientificEvaluation: {
@@ -150,25 +161,29 @@ export const MULTI_EPOCH_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'Herrerasaurids sit near the base of Saurischia (either stem saurischians or early theropods depending on phylogenetic matrix weighting).',
+        es: 'Los herrerasáuridos se sitúan cerca de la base de Saurischia (ya sea como saurisquios basales o terópodos tempranos según la ponderación de las matrices filogenéticas).',
       },
     },
   },
   {
     slug: 'eoraptor-lunensis',
     binomialName: 'Eoraptor lunensis',
-    commonLabel: { en: 'Eoraptor' },
-    cladeLabel: { en: 'Saurischia · Early Saurischian' },
+    commonLabel: { en: 'Eoraptor', es: 'Eoraptor' },
+    cladeLabel: { en: 'Saurischia · Early Saurischian', es: 'Saurischia · Saurisquio temprano' },
     dietCategory: 'omnivore',
     ageRangeMa: [231.4, 227],
     regionSlugs: ['ischigualasto-basin'],
     hook: {
       en: 'A 1-meter Carnian runner whose mixed leaf-shaped and blade-like teeth anchor ongoing debates over the earliest split of Saurischia.',
+      es: 'Un corredor carniense de 1 metro cuyos dientes mixtos en forma de hoja y de cuchilla sustentan debates vigentes sobre la divergencia más temprana de Saurischia.',
     },
     distinguishingFeature: {
       en: 'Heterodont dentition combining recurved maxillary blades with leaf-shaped dentary/posterior crowns, paired with lightweight hollow limb bones.',
+      es: 'Dentición heterodonta que combina cuchillas maxilares recurvadas con coronas dentarias y posteriores en forma de hoja, junto con huesos huecos ligeros en las extremidades.',
     },
     ecologicalSummary: {
       en: 'Lived across Carnian Ischigualasto floodplains (~231.4–227 Ma) as a small omnivorous/opportunistic forager in an ecosystem still dominated by non-dinosaurian amniotes.',
+      es: 'Vivió en las llanuras aluviales carnienses de Ischigualasto (~231.4–227 Ma) como un pequeño buscador omnívoro u oportunista en un ecosistema aún dominado por amniotas no dinosaurianos.',
     },
     heroMediaId: 'eoraptor-lunensis-paleoart',
     scientificEvaluation: {
@@ -197,6 +212,7 @@ export const MULTI_EPOCH_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'Phylogenetic placement as a basal theropod versus an early sauropodomorph/basal saurischian remains actively debated.',
+        es: 'Su ubicación filogenética como terópodo basal frente a sauropodomorfo temprano o saurisquio basal sigue siendo objeto de debate activo.',
       },
     },
   },

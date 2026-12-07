@@ -4,19 +4,22 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
   {
     slug: 'tyrannosaurus-rex',
     binomialName: 'Tyrannosaurus rex',
-    commonLabel: { en: 'T. rex' },
-    cladeLabel: { en: 'Theropoda · Tyrannosauridae' },
+    commonLabel: { en: 'T. rex', es: 'T. rex' },
+    cladeLabel: { en: 'Theropoda · Tyrannosauridae', es: 'Theropoda · Tyrannosauridae' },
     dietCategory: 'carnivore',
     ageRangeMa: [68, 66],
     regionSlugs: ['western-north-america'],
     hook: {
       en: 'An apex theropod whose skull and bite mechanics shifted dramatically from agile juvenile to bone-crushing adult.',
+      es: 'Un terópodo superdepredador cuyo cráneo y mecánica de mordida cambiaron drásticamente de juvenil ágil a adulto triturador de huesos.',
     },
     distinguishingFeature: {
       en: 'Deeply fused snout, forward-facing orbits, and robust incrassate teeth capable of extreme osteophagy (~34.5–57 kN modeled adult peak bite force across tooth-pressure and multi-body models).',
+      es: 'Hocico profundamente fusionado, órbitas orientadas hacia adelante y dientes robustos incrasados capaces de osteofagia extrema (~34.5–57 kN de fuerza máxima de mordida modelada en adultos entre modelos de presión dental y multicuerpo).',
     },
     ecologicalSummary: {
       en: 'Widespread across latest Maastrichtian coastal floodplains and inland basins (Hell Creek, Lance, Scollard, Denver, and Ferris formations), co-occurring in regional faunas with Triceratops and Edmontosaurus.',
+      es: 'Ampliamente distribuido en llanuras aluviales costeras y cuencas interiores del Maastrichtiense terminal (formaciones Hell Creek, Lance, Scollard, Denver y Ferris), coexistiendo en faunas regionales con Triceratops y Edmontosaurus.',
     },
     heroMediaId: 'tyrannosaurus-rex-paleoart',
     silhouetteMediaId: 'tyrannosaurus-rex-silhouette',
@@ -58,25 +61,29 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'Age bracket reflects Lancian / latest Maastrichtian deposits (~68–66.0 Ma up to the K-Pg boundary); modeled bite forces and juvenile-versus-distinct-taxon hypotheses carry explicit uncertainty.',
+        es: 'El rango temporal refleja depósitos lancienses / del Maastrichtiense terminal (~68–66.0 Ma hasta el límite K-Pg); las fuerzas de mordida modeladas y las hipótesis de juvenil frente a taxón distinto conllevan incertidumbre explícita.',
       },
     },
   },
   {
     slug: 'triceratops-horridus',
     binomialName: 'Triceratops horridus',
-    commonLabel: { en: 'Triceratops' },
-    cladeLabel: { en: 'Ornithischia · Ceratopsidae' },
+    commonLabel: { en: 'Triceratops', es: 'Triceratops' },
+    cladeLabel: { en: 'Ornithischia · Ceratopsidae', es: 'Ornithischia · Ceratopsidae' },
     dietCategory: 'herbivore',
     ageRangeMa: [68, 66.5],
     regionSlugs: ['western-north-america'],
     hook: {
       en: 'A heavy-horned low browser whose skulls record dramatic remodeling from juvenile to adult across the lower Hell Creek strata.',
+      es: 'Un ramoneador bajo de pesados cuernos cuyos cráneos registran una remodelación drástica de juvenil a adulto a lo largo de los estratos inferiores de Hell Creek.',
     },
     distinguishingFeature: {
       en: 'Solid, unfenestrated parietosquamosal frill, paired supraorbital brow horns, elongated rostrum, and a modest nasal horn compared with later Triceratops prorsus.',
+      es: 'Gola parietoescamosa maciza y sin fenestras, un par de cuernos supraorbitales, rostro alargado y un cuerno nasal modesto en comparación con el posterior Triceratops prorsus.',
     },
     ecologicalSummary: {
       en: 'Abundant herbivore of Late Maastrichtian floodplain and coastal settings (Lance, Hell Creek, and Scollard formations), using self-sharpening shearing dental batteries to process tough fibrous vegetation.',
+      es: 'Herbívoro abundante de entornos costeros y llanuras aluviales del Maastrichtiense Tardío (formaciones Lance, Hell Creek y Scollard), que empleaba baterías dentales cortantes autoafilables para procesar vegetación fibrosa y dura.',
     },
     heroMediaId: 'triceratops-horridus-paleoart',
     silhouetteMediaId: 'triceratops-horridus-silhouette',
@@ -118,25 +125,29 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'Stratigraphic work places T. horridus at ~67–66.5 Ma in the lower-to-middle Hell Creek Formation within the broader ~68–66 Ma Lancian window before transitioning into T. prorsus in the upper third; fine vertical resolution is less constrained in older Lance collections.',
+        es: 'Los estudios estratigráficos sitúan a T. horridus entre ~67–66.5 Ma en la parte inferior a media de la Formación Hell Creek dentro de la ventana lanciense más amplia de ~68–66 Ma antes de transicionar hacia T. prorsus en el tercio superior; la resolución vertical fina está menos acotada en colecciones antiguas de Lance.',
       },
     },
   },
   {
     slug: 'edmontosaurus-annectens',
     binomialName: 'Edmontosaurus annectens',
-    commonLabel: { en: 'Edmontosaurus' },
-    cladeLabel: { en: 'Ornithischia · Hadrosauridae' },
+    commonLabel: { en: 'Edmontosaurus', es: 'Edmontosaurus' },
+    cladeLabel: { en: 'Ornithischia · Hadrosauridae', es: 'Ornithischia · Hadrosauridae' },
     dietCategory: 'herbivore',
     ageRangeMa: [68, 66],
     regionSlugs: ['western-north-america'],
     hook: {
       en: 'A crestless late-Maastrichtian duck-billed dinosaur known from both vast bonebeds and rare skin-impression "mummies."',
+      es: 'Un dinosaurio hadrosáurido sin cresta del Maastrichtiense tardío conocido tanto por extensos lechos óseos como por raras «momias» con impresiones cutáneas.',
     },
     distinguishingFeature: {
       en: 'Broad, flat, crestless snout paired with interlocking dental batteries of hundreds of teeth and exceptional fossilized skin envelopes showing tuberculate scales.',
+      es: 'Hocico ancho, plano y sin cresta, combinado con baterías dentales entrelazadas de cientos de dientes y excepcionales envolturas de piel fosilizada que muestran escamas tuberculadas.',
     },
     ecologicalSummary: {
       en: 'Dominant late Maastrichtian coastal-plain herbivore across the Hell Creek, Lance, Scollard, and Frenchman formations, shearing coarse vegetation while serving as frequent prey and carrion in lowland river valleys.',
+      es: 'Herbívoro dominante de las llanuras costeras del Maastrichtiense tardío en las formaciones Hell Creek, Lance, Scollard y Frenchman, que cortaba vegetación áspera mientras servía con frecuencia de presa y carroña en los valles fluviales bajos.',
     },
     heroMediaId: 'edmontosaurus-annectens-paleoart',
     silhouetteMediaId: 'edmontosaurus-annectens-silhouette',
@@ -178,6 +189,7 @@ export const WNA_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
       ],
       notes: {
         en: 'Campione & Evans (2011) synonymized Anatotitan copei as mature individuals of Edmontosaurus annectens and restricted the species to latest Maastrichtian strata (Hell Creek, Lance, Scollard, and Frenchman formations). Mallon & Anderson (2014) provides comparative hadrosaurid microwear context from the older Campanian Dinosaur Park assemblage.',
+        es: 'Campione & Evans (2011) sinonimizaron Anatotitan copei como individuos maduros de Edmontosaurus annectens y restringieron la especie a estratos del Maastrichtiense terminal (formaciones Hell Creek, Lance, Scollard y Frenchman). Mallon & Anderson (2014) aporta un contexto comparativo de microdesgaste en hadrosáuridos del conjunto más antiguo de Dinosaur Park (Campaniense).',
       },
     },
   },

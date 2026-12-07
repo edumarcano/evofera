@@ -12,6 +12,7 @@ curated internally consistent PALEOMAP snapshots (CC BY 4.0):
 from __future__ import annotations
 
 import argparse
+import contextlib
 import io
 import json
 import math
@@ -498,8 +499,8 @@ def build_snapshot(spec: SnapshotSpec, cache_dir: Path, tiles_root: Path, out_da
     if not overlays_only:
         with zipfile.ZipFile(dem_zip) as zf:
             raw_nc = zf.read(spec.dem_entry)
-        ds = netCDF4.Dataset(f"{spec.snapshot_id}.nc", memory=raw_nc)
-        z_grid = np.array(ds.variables["z"][:], dtype=np.float32)
+        with contextlib.closing(netCDF4.Dataset(f"{spec.snapshot_id}.nc", memory=raw_nc)) as ds:
+            z_grid = np.array(ds.variables["z"][:], dtype=np.float32)
         master = render_master_raster(spec, z_grid, cs_geoms, cm_geoms, tr_fwd, tr_inv, x_max, half_h_m, 8192, 4096)
         tile_stats = write_xyz_tiles(master, out_tiles, max_zoom=4, tile_size=256)
     else:

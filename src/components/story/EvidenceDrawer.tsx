@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { BookOpen, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import type {
   MediaAssetRecord,
   ScientificEvaluation,
   StoryChapter,
 } from '@/lib/schemas/science';
-import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
+import { useDialogFocusTrap } from '@/lib/ui/use-dialog-focus-trap';
+import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import {
   ConceptIllustrationBadge,
@@ -33,43 +34,24 @@ export function EvidenceDrawer({
   open,
   onClose,
   title,
-  subtitle = uiCopyEn.story.drawer.subtitle,
+  subtitle,
   claims = [],
   scientificEvaluation,
   media,
   silhouetteMedia,
   locale = 'en',
 }: EvidenceDrawerProps) {
+  const copy = getUiCopy(locale);
+  const resolvedSubtitle = subtitle ?? copy.story.drawer.subtitle;
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
-  const wasOpenRef = useRef(false);
 
-  useEffect(() => {
-    if (open) {
-      if (!wasOpenRef.current) {
-        previouslyFocusedRef.current =
-          document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      }
-      wasOpenRef.current = true;
-      closeBtnRef.current?.focus();
-
-      const onKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') onClose();
-      };
-      window.addEventListener('keydown', onKeyDown);
-      return () => window.removeEventListener('keydown', onKeyDown);
-    }
-
-    if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      const previous = previouslyFocusedRef.current;
-      previouslyFocusedRef.current = null;
-      if (previous && previous.isConnected) {
-        previous.focus();
-      }
-    }
-    return undefined;
-  }, [open, onClose]);
+  useDialogFocusTrap({
+    open,
+    onClose,
+    containerRef: dialogPanelRef,
+    initialFocusRef: closeBtnRef,
+  });
 
   if (!open) return null;
 
@@ -84,11 +66,15 @@ export function EvidenceDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl sm:rounded-2xl sm:p-6">
+      <div
+        ref={dialogPanelRef}
+        tabIndex={-1}
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl focus:outline-none sm:rounded-2xl sm:p-6"
+      >
         <div className="flex items-start justify-between gap-4 border-b border-[#275653]/25 pb-4">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#275653]">
-              {uiCopyEn.story.drawer.title}
+              {copy.story.drawer.title}
             </p>
             <h2
               id="evidence-drawer-title"
@@ -96,13 +82,13 @@ export function EvidenceDrawer({
             >
               {title}
             </h2>
-            <p className="mt-1 text-sm text-[#275653]">{subtitle}</p>
+            <p className="mt-1 text-sm text-[#275653]">{resolvedSubtitle}</p>
           </div>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label={uiCopyEn.story.drawer.closeLabel}
+            aria-label={copy.story.drawer.closeLabel}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#275653]/35 bg-white/70 text-[#113536] transition-colors hover:border-[#B58C4F] hover:bg-[#113536]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
             data-testid="close-evidence-drawer-btn"
           >
@@ -114,18 +100,25 @@ export function EvidenceDrawer({
         <section className="mt-5" data-testid="evidence-drawer-scientific">
           <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <ShieldCheck className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-            <span>{uiCopyEn.story.drawer.scientificSectionTitle}</span>
+            <span>{copy.story.drawer.scientificSectionTitle}</span>
           </h3>
 
           {scientificEvaluation && (
             <div className="mt-3 space-y-2.5 rounded-xl border border-[#275653]/25 bg-white/75 p-4 text-xs">
               <div className="flex flex-wrap items-center gap-1.5">
-                <EvidenceBadge level={scientificEvaluation.status} showDescription={true} />
-                <VerificationBadge state={scientificEvaluation.verificationState} />
+                <EvidenceBadge
+                  level={scientificEvaluation.status}
+                  showDescription={true}
+                  locale={locale}
+                />
+                <VerificationBadge
+                  state={scientificEvaluation.verificationState}
+                  locale={locale}
+                />
               </div>
               <p className="leading-relaxed text-[#182E2C]">
                 <strong className="font-semibold text-[#113536]">
-                  {uiCopyEn.story.drawer.evidenceBasisLabel}:{' '}
+                  {copy.story.drawer.evidenceBasisLabel}:{' '}
                 </strong>
                 {scientificEvaluation.evidenceBasis}
               </p>
@@ -137,7 +130,8 @@ export function EvidenceDrawer({
               <CitationList
                 citations={scientificEvaluation.citations}
                 variant="paper"
-                heading={uiCopyEn.story.drawer.citationsHeading}
+                heading={copy.story.drawer.citationsHeading}
+                locale={locale}
               />
             </div>
           )}
@@ -150,8 +144,12 @@ export function EvidenceDrawer({
                   className="rounded-xl border border-[#275653]/25 bg-white/75 p-4 text-xs"
                 >
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <EvidenceBadge level={claim.evidenceLevel} showDescription={true} />
-                    <VerificationBadge state={claim.verificationState} />
+                    <EvidenceBadge
+                      level={claim.evidenceLevel}
+                      showDescription={true}
+                      locale={locale}
+                    />
+                    <VerificationBadge state={claim.verificationState} locale={locale} />
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-[#182E2C]">
                     {resolveText(claim.text, locale)}
@@ -160,7 +158,8 @@ export function EvidenceDrawer({
                     <CitationList
                       citations={claim.citations}
                       variant="paper"
-                      heading={uiCopyEn.story.drawer.citationsHeading}
+                      heading={copy.story.drawer.citationsHeading}
+                      locale={locale}
                     />
                   </div>
                 </article>
@@ -176,7 +175,7 @@ export function EvidenceDrawer({
         >
           <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <BookOpen className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-            <span>{uiCopyEn.story.drawer.mediaSectionTitle}</span>
+            <span>{copy.story.drawer.mediaSectionTitle}</span>
           </h3>
 
           {media ? (
@@ -188,7 +187,7 @@ export function EvidenceDrawer({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-semibold text-[#113536]">
-                    {uiCopyEn.story.drawer.legalRightsHeading}
+                    {copy.story.drawer.legalRightsHeading}
                   </p>
                   <a
                     href={media.legalRights.licenseUrl}
@@ -198,7 +197,7 @@ export function EvidenceDrawer({
                     data-license={media.legalRights.license}
                   >
                     <span>
-                      {uiCopyEn.provenance.licenseLabel}: {media.legalRights.license}
+                      {copy.provenance.licenseLabel}: {media.legalRights.license}
                     </span>
                     <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
                   </a>
@@ -206,21 +205,21 @@ export function EvidenceDrawer({
                 <dl className="mt-2.5 space-y-1.5 text-[#182E2C]">
                   <div>
                     <dt className="inline font-semibold text-[#113536]">
-                      {uiCopyEn.story.drawer.creatorLabel}:{' '}
+                      {copy.story.drawer.creatorLabel}:{' '}
                     </dt>
                     <dd className="inline">{media.legalRights.creator}</dd>
                   </div>
                   <div>
                     <dt className="inline font-semibold text-[#113536]">
-                      {uiCopyEn.story.drawer.attributionLabel}:{' '}
+                      {copy.story.drawer.attributionLabel}:{' '}
                     </dt>
                     <dd className="inline">{media.legalRights.attributionText}</dd>
                   </div>
                 </dl>
                 <p className="mt-2 text-[#275653]">
                   {media.legalRights.derivativesPermitted
-                    ? uiCopyEn.story.drawer.derivativesYes
-                    : uiCopyEn.story.drawer.derivativesNo}
+                    ? copy.story.drawer.derivativesYes
+                    : copy.story.drawer.derivativesNo}
                 </p>
                 {media.legalRights.rightsNotes && (
                   <p className="mt-1.5 leading-relaxed text-[#275653]">
@@ -233,7 +232,7 @@ export function EvidenceDrawer({
                   rel="noreferrer"
                   className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-[#113536] underline underline-offset-4 hover:text-[#275653] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                 >
-                  <span>{uiCopyEn.story.drawer.sourceRecordLabel}</span>
+                  <span>{copy.story.drawer.sourceRecordLabel}</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </div>
@@ -244,12 +243,19 @@ export function EvidenceDrawer({
                 data-testid="evidence-drawer-media-science"
               >
                 <p className="font-semibold text-[#113536]">
-                  {uiCopyEn.story.drawer.mediaScienceHeading}
+                  {copy.story.drawer.mediaScienceHeading}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  {media.isConceptIllustration && <ConceptIllustrationBadge />}
-                  <EvidenceBadge level={media.scientificEvaluation.status} showDescription={true} />
-                  <VerificationBadge state={media.scientificEvaluation.verificationState} />
+                  {media.isConceptIllustration && <ConceptIllustrationBadge locale={locale} />}
+                  <EvidenceBadge
+                    level={media.scientificEvaluation.status}
+                    showDescription={true}
+                    locale={locale}
+                  />
+                  <VerificationBadge
+                    state={media.scientificEvaluation.verificationState}
+                    locale={locale}
+                  />
                 </div>
                 <p className="mt-2 leading-relaxed text-[#182E2C]">
                   {media.scientificEvaluation.evidenceBasis}
@@ -263,14 +269,15 @@ export function EvidenceDrawer({
                   <CitationList
                     citations={media.scientificEvaluation.citations}
                     variant="paper"
-                    heading={uiCopyEn.story.drawer.citationsHeading}
+                    heading={copy.story.drawer.citationsHeading}
+                    locale={locale}
                   />
                 </div>
               </div>
             </div>
           ) : (
             <p className="mt-3 rounded-xl border border-[#275653]/20 bg-white/60 p-3.5 text-xs text-[#275653]">
-              {uiCopyEn.story.drawer.noMediaAttached}
+              {copy.story.drawer.noMediaAttached}
             </p>
           )}
 
@@ -281,10 +288,13 @@ export function EvidenceDrawer({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-semibold text-[#113536]">
-                  {uiCopyEn.story.drawer.silhouetteHeading}
+                  {copy.story.drawer.silhouetteHeading}
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <VerificationBadge state={silhouetteMedia.scientificEvaluation.verificationState} />
+                  <VerificationBadge
+                    state={silhouetteMedia.scientificEvaluation.verificationState}
+                    locale={locale}
+                  />
                   <a
                     href={silhouetteMedia.legalRights.licenseUrl}
                     target="_blank"
@@ -293,7 +303,7 @@ export function EvidenceDrawer({
                     data-license={silhouetteMedia.legalRights.license}
                   >
                     <span>
-                      {uiCopyEn.provenance.licenseLabel}: {silhouetteMedia.legalRights.license}
+                      {copy.provenance.licenseLabel}: {silhouetteMedia.legalRights.license}
                     </span>
                     <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
                   </a>
@@ -301,7 +311,7 @@ export function EvidenceDrawer({
               </div>
               <p className="mt-2 text-[#182E2C]">
                 <strong className="font-semibold text-[#113536]">
-                  {uiCopyEn.story.drawer.attributionLabel}:{' '}
+                  {copy.story.drawer.attributionLabel}:{' '}
                 </strong>
                 {silhouetteMedia.legalRights.attributionText}
               </p>
@@ -311,7 +321,7 @@ export function EvidenceDrawer({
                 rel="noreferrer"
                 className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-[#113536] underline underline-offset-4 hover:text-[#275653] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               >
-                <span>{uiCopyEn.story.drawer.sourceRecordLabel}</span>
+                <span>{copy.story.drawer.sourceRecordLabel}</span>
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             </div>

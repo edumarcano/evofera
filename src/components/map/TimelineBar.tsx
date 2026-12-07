@@ -1,25 +1,28 @@
 'use client';
 
-import type { PaleoSnapshotRecord } from '@/lib/schemas/science';
-import { uiCopyEn } from '@/content/locales/en';
+import type { LocaleCode, PaleoSnapshotRecord } from '@/lib/schemas/science';
+import { getUiCopy } from '@/content/locales/en';
 
 export function TimelineBar({
   snapshots,
   activeMa,
   onSelectEpoch,
   hiddenOnMobile = false,
+  locale = 'en',
 }: {
   snapshots: PaleoSnapshotRecord[];
   activeMa: number;
   onSelectEpoch: (ma: number) => void;
   hiddenOnMobile?: boolean;
+  locale?: LocaleCode;
 }) {
+  const copy = getUiCopy(locale);
   // Always display chronologically oldest -> youngest (230 Ma -> 150 Ma -> 70 Ma)
   const ordered = [...snapshots].sort((a, b) => b.plateModelAgeMa - a.plateModelAgeMa);
 
   return (
     <nav
-      aria-label={uiCopyEn.timeline.ariaLabel}
+      aria-label={copy.timeline.ariaLabel}
       className={`pointer-events-auto fixed bottom-3 left-1/2 z-10 -translate-x-1/2 items-center gap-1 rounded-full border border-[#275653]/90 bg-[#0d2829]/92 p-1.5 shadow-xl backdrop-blur-md md:bottom-4 md:left-4 md:translate-x-0 ${
         hiddenOnMobile ? 'hidden md:flex' : 'flex'
       }`}
@@ -27,7 +30,7 @@ export function TimelineBar({
     >
       {ordered.map((snap) => {
         const isActive = snap.plateModelAgeMa === activeMa;
-        const shortLabel = uiCopyEn.timeline.epochShortLabels[snap.plateModelAgeMa];
+        const shortLabel = copy.timeline.epochShortLabels[snap.plateModelAgeMa];
         return (
           <button
             key={snap.id}

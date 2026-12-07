@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { FossilSpecimenRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
 import { buildExploreUrl } from '@/lib/state/explore-url';
-import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
+import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 
@@ -30,6 +30,7 @@ export function SpecimenDetailTabs({
   originRegion?: string;
   locale?: LocaleCode;
 }) {
+  const copy = getUiCopy(locale);
   const [activeTab, setActiveTab] = useState<SpecimenTabId>('found');
   const tabRefs = useRef<Record<SpecimenTabId, HTMLButtonElement | null>>({
     found: null,
@@ -59,7 +60,7 @@ export function SpecimenDetailTabs({
     { asOriginContext: true }
   );
 
-  const precisionText = uiCopyEn.fossilRecord.precisionLabels[specimen.localityPrecision];
+  const precisionText = copy.fossilRecord.precisionLabels[specimen.localityPrecision];
 
   return (
     <section
@@ -73,8 +74,11 @@ export function SpecimenDetailTabs({
             {species ? species.binomialName : specimen.speciesSlug}
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
-            <EvidenceBadge level={specimen.scientificEvaluation.status} />
-            <VerificationBadge state={specimen.scientificEvaluation.verificationState} />
+            <EvidenceBadge level={specimen.scientificEvaluation.status} locale={locale} />
+            <VerificationBadge
+              state={specimen.scientificEvaluation.verificationState}
+              locale={locale}
+            />
           </div>
         </div>
 
@@ -106,10 +110,10 @@ export function SpecimenDetailTabs({
             data-testid="colocated-specimens-bar"
           >
             <p className="font-semibold text-[#113536]">
-              {uiCopyEn.fossilRecord.colocatedHeading}
+              {copy.fossilRecord.colocatedHeading}
             </p>
             <p className="mt-0.5 text-[11px] text-[#275653]">
-              {uiCopyEn.fossilRecord.colocatedNotice}
+              {copy.fossilRecord.colocatedNotice}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {colocatedSpecimens.map((item) => {
@@ -139,7 +143,7 @@ export function SpecimenDetailTabs({
       {/* 4-Tab Bar */}
       <div
         role="tablist"
-        aria-label="Specimen details"
+        aria-label={copy.fossilRecord.tabsAriaLabel}
         className="mt-4 grid grid-cols-2 gap-1.5 sm:grid-cols-4"
       >
         {TAB_ORDER.map((tabId, idx) => {
@@ -165,7 +169,7 @@ export function SpecimenDetailTabs({
               }`}
               data-testid={`specimen-tab-${tabId}`}
             >
-              {uiCopyEn.fossilRecord.tabs[tabId]}
+              {copy.fossilRecord.tabs[tabId]}
             </button>
           );
         })}
@@ -186,13 +190,13 @@ export function SpecimenDetailTabs({
             <dl className="grid grid-cols-1 gap-2 border-t border-[#275653]/15 pt-3 text-xs sm:grid-cols-2">
               <div>
                 <dt className="font-semibold text-[#113536]">
-                  {uiCopyEn.fossilRecord.fields.formation}
+                  {copy.fossilRecord.fields.formation}
                 </dt>
                 <dd className="text-[#275653]">{specimen.formation}</dd>
               </div>
               <div>
                 <dt className="font-semibold text-[#113536]">
-                  {uiCopyEn.fossilRecord.fields.ageRange}
+                  {copy.fossilRecord.fields.ageRange}
                 </dt>
                 <dd className="text-[#275653]">
                   {specimen.ageRangeMa[0]}–{specimen.ageRangeMa[1]} Ma
@@ -215,7 +219,7 @@ export function SpecimenDetailTabs({
               data-testid={`specimen-story-link-${specimen.speciesSlug}`}
             >
               <span>
-                {uiCopyEn.fossilRecord.readSpeciesStoryCta}:{' '}
+                {copy.fossilRecord.readSpeciesStoryCta}:{' '}
                 <span className="italic">{species ? species.binomialName : specimen.speciesSlug}</span>
               </span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#d2b27b]" aria-hidden="true" />
@@ -228,13 +232,13 @@ export function SpecimenDetailTabs({
             <dl className="space-y-1.5">
               <div>
                 <dt className="inline font-semibold text-[#113536]">
-                  {uiCopyEn.fossilRecord.fields.repository}:{' '}
+                  {copy.fossilRecord.fields.repository}:{' '}
                 </dt>
                 <dd className="inline text-[#182E2C]">{specimen.repository}</dd>
               </div>
               <div>
                 <dt className="inline font-semibold text-[#113536]">
-                  {uiCopyEn.fossilRecord.fields.locality}:{' '}
+                  {copy.fossilRecord.fields.locality}:{' '}
                 </dt>
                 <dd className="inline text-[#182E2C]">
                   {resolveText(specimen.localityLabel, locale)}
@@ -242,13 +246,13 @@ export function SpecimenDetailTabs({
               </div>
               <div>
                 <dt className="inline font-semibold text-[#113536]">
-                  {uiCopyEn.fossilRecord.fields.precision}:{' '}
+                  {copy.fossilRecord.fields.precision}:{' '}
                 </dt>
                 <dd className="inline text-[#182E2C]">{precisionText}</dd>
               </div>
               <div>
                 <dt className="inline font-semibold text-[#113536]">
-                  {uiCopyEn.fossilRecord.fields.coordinates}:{' '}
+                  {copy.fossilRecord.fields.coordinates}:{' '}
                 </dt>
                 <dd className="inline font-mono text-[#275653]">
                   {specimen.coordinatesLonLat[0].toFixed(2)}, {specimen.coordinatesLonLat[1].toFixed(2)}
@@ -259,7 +263,7 @@ export function SpecimenDetailTabs({
             <div className="border-t border-[#275653]/15 pt-2.5">
               <p className="leading-relaxed text-[#182E2C]">
                 <strong className="font-semibold text-[#113536]">
-                  {uiCopyEn.story.drawer.evidenceBasisLabel}:{' '}
+                  {copy.story.drawer.evidenceBasisLabel}:{' '}
                 </strong>
                 {specimen.scientificEvaluation.evidenceBasis}
               </p>
@@ -274,7 +278,8 @@ export function SpecimenDetailTabs({
               <CitationList
                 citations={specimen.scientificEvaluation.citations}
                 variant="paper"
-                heading={uiCopyEn.story.drawer.citationsHeading}
+                heading={copy.story.drawer.citationsHeading}
+                locale={locale}
               />
             </div>
           </div>

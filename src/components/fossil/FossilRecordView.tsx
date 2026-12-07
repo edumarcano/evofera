@@ -22,7 +22,7 @@ import {
   getSpeciesBySlug,
   type ContentRegistry,
 } from '@/content/registry';
-import { resolveText, uiCopyEn } from '@/content/locales/en';
+import { getUiCopy, resolveText } from '@/content/locales/en';
 import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
 import { ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
@@ -38,7 +38,11 @@ const FossilRecordMap = dynamic(
         className="flex h-full w-full items-center justify-center bg-[#0b2324] text-xs text-[#a9cac6]"
         data-testid="fossil-map-loading"
       >
-        {uiCopyEn.fossilRecord.loadingMap}
+        {getUiCopy(
+          typeof window !== 'undefined'
+            ? parseExploreState(new URLSearchParams(window.location.search)).locale
+            : 'en'
+        ).fossilRecord.loadingMap}
       </div>
     ),
   }
@@ -53,6 +57,7 @@ export function FossilRecordView({
   const searchParams = useSearchParams();
   const originState = useMemo(() => parseExploreState(searchParams), [searchParams]);
   const locale = originState.locale ?? 'en';
+  const copy = getUiCopy(locale);
 
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [sheetState, setSheetState] = useState<MobileSheetState>('peek');
@@ -67,14 +72,6 @@ export function FossilRecordView({
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, []);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && provenanceOpen) setProvenanceOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [provenanceOpen]);
 
   const snapshot = useMemo(
     () =>
@@ -183,14 +180,14 @@ export function FossilRecordView({
   const navLinks: NavLinkItem[] = [
     {
       id: 'explore',
-      label: uiCopyEn.nav.explore,
+      label: copy.nav.explore,
       href: backToMapHref,
     },
     ...(backToRegionHref
       ? [
           {
             id: 'ecosystems' as const,
-            label: uiCopyEn.nav.ecosystems,
+            label: copy.nav.ecosystems,
             href: backToRegionHref,
           },
         ]
@@ -199,14 +196,14 @@ export function FossilRecordView({
       ? [
           {
             id: 'species' as const,
-            label: uiCopyEn.nav.species,
+            label: copy.nav.species,
             href: backToStoryHref,
           },
         ]
       : []),
     {
       id: 'fossil-record',
-      label: uiCopyEn.nav.fossilRecord,
+      label: copy.nav.fossilRecord,
       href: buildExploreUrl(
         '/fossil-record',
         {
@@ -222,7 +219,7 @@ export function FossilRecordView({
     },
     {
       id: 'about',
-      label: uiCopyEn.nav.about,
+      label: copy.nav.about,
       href: buildExploreUrl('/about', {
         ma: resolvedMa,
         region: resolvedRegionSlug,
@@ -242,7 +239,7 @@ export function FossilRecordView({
       {/* Species Filters */}
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
-          {uiCopyEn.fossilRecord.filterHeading}
+          {copy.fossilRecord.filterHeading}
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           <button
@@ -256,7 +253,7 @@ export function FossilRecordView({
             }`}
             data-testid="filter-species-all"
           >
-            {uiCopyEn.fossilRecord.filterAll}
+            {copy.fossilRecord.filterAll}
           </button>
           {registry.speciesSummaries.map((sp) => {
             const active = speciesFilter === sp.slug;
@@ -283,9 +280,12 @@ export function FossilRecordView({
       {/* Specimen Directory */}
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
-          {uiCopyEn.fossilRecord.directoryHeading} ({filteredSpecimens.length})
+          {copy.fossilRecord.directoryHeading} ({filteredSpecimens.length})
         </p>
-        <ul className={`mt-2 ${compact ? 'grid grid-cols-1 gap-2' : 'space-y-2'}`} data-testid="specimen-directory">
+        <ul
+          className={`mt-2 ${compact ? 'grid grid-cols-1 gap-2' : 'space-y-2'}`}
+          data-testid="specimen-directory"
+        >
           {filteredSpecimens.map((spec) => {
             const isSelected = activeSpecimen?.id === spec.id;
             return (
@@ -326,7 +326,7 @@ export function FossilRecordView({
           data-testid="back-to-story-link"
         >
           <ArrowLeft className="h-3.5 w-3.5 text-[#d2b27b]" aria-hidden="true" />
-          <span>{uiCopyEn.fossilRecord.backToStory}</span>
+          <span>{copy.fossilRecord.backToStory}</span>
         </Link>
       )}
       <Link
@@ -336,7 +336,7 @@ export function FossilRecordView({
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>
-          {uiCopyEn.fossilRecord.backToMap}
+          {copy.fossilRecord.backToMap}
           {resolvedMa ? ` (${resolvedMa} Ma)` : ''}
         </span>
       </Link>
@@ -347,10 +347,10 @@ export function FossilRecordView({
     <main className="relative h-dvh w-screen overflow-hidden bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader
         locale={locale}
-        eraBadge={uiCopyEn.fossilRecord.title}
+        eraBadge={copy.fossilRecord.title}
         navLinks={navLinks}
         onOpenSources={snapshot ? () => setProvenanceOpen(true) : undefined}
-        sourcesLabel={uiCopyEn.controls.openProvenance}
+        sourcesLabel={copy.controls.openProvenance}
         originMa={resolvedMa}
         originRegion={resolvedRegionSlug}
       />
@@ -364,29 +364,30 @@ export function FossilRecordView({
           showMacrostrat={showMacrostrat}
           onToggleMacrostrat={() => setShowMacrostrat((v) => !v)}
           hideMobileControls={isMobileViewport && sheetState !== 'peek'}
+          locale={locale}
         />
       </div>
 
       {/* Desktop Left Directory & Filters Rail */}
       {!isMobileViewport && (
         <aside
-          aria-label={uiCopyEn.fossilRecord.directoryAriaLabel}
+          aria-label={copy.fossilRecord.directoryAriaLabel}
           className="fixed top-20 bottom-14 left-4 z-20 hidden w-80 flex-col overflow-hidden rounded-2xl border border-[#275653] bg-[#0e2d2e]/95 shadow-2xl backdrop-blur-md md:flex"
           data-testid="fossil-directory-desktop"
         >
           <div className="border-b border-[#275653]/80 p-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-              {uiCopyEn.fossilRecord.eyebrow}
+              {copy.fossilRecord.eyebrow}
             </p>
             <h1 className="font-display mt-0.5 text-2xl font-semibold text-[#F5F1E9]">
-              {uiCopyEn.fossilRecord.title}
+              {copy.fossilRecord.title}
             </h1>
             <p
               className="mt-2 flex items-start gap-2 rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-2.5 text-[11px] leading-relaxed text-[#ebd2a4]"
               data-testid="fossil-record-caveat"
             >
               <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
-              <span>{uiCopyEn.fossilRecord.caveat}</span>
+              <span>{copy.fossilRecord.caveat}</span>
             </p>
           </div>
 
@@ -401,7 +402,7 @@ export function FossilRecordView({
       {/* Desktop Right Warm Paper Specimen Inspector */}
       {!isMobileViewport && activeSpecimen && (
         <aside
-          aria-label={uiCopyEn.fossilRecord.inspectorAriaLabel}
+          aria-label={copy.fossilRecord.inspectorAriaLabel}
           className="fixed top-20 right-4 bottom-6 z-20 hidden w-[420px] flex-col overflow-y-auto md:flex"
           data-testid="fossil-inspector-desktop"
         >
@@ -423,98 +424,98 @@ export function FossilRecordView({
           open={true}
           state={sheetState}
           onStateChange={setSheetState}
-          ariaLabel={uiCopyEn.fossilRecord.mobileSheetAriaLabel}
+          ariaLabel={copy.fossilRecord.mobileSheetAriaLabel}
           testId="fossil-sheet-mobile"
         >
-                {/* Drag Handle & Header */}
-                <div className="shrink-0 touch-none px-4 pt-2.5 pb-2.5">
-                  <div className="mx-auto mb-2 h-1.5 w-11 rounded-full bg-[#3f7571]" aria-hidden="true" />
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-                        {activeSpecimen.formation} · {filteredSpecimens.length}{' '}
-                        {uiCopyEn.fossilRecord.specimensCountSuffix}
-                      </p>
-                      <h1 className="font-display truncate text-xl font-semibold text-[#F5F1E9]">
-                        {activeSpecimen.catalogNumber}
-                        {activeSpecimen.nickname ? ` · "${activeSpecimen.nickname}"` : ''}
-                      </h1>
-                    </div>
+          {/* Drag Handle & Header */}
+          <div className="shrink-0 touch-none px-4 pt-2.5 pb-2.5">
+            <div className="mx-auto mb-2 h-1.5 w-11 rounded-full bg-[#3f7571]" aria-hidden="true" />
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
+                  {activeSpecimen.formation} · {filteredSpecimens.length}{' '}
+                  {copy.fossilRecord.specimensCountSuffix}
+                </p>
+                <h1 className="font-display truncate text-xl font-semibold text-[#F5F1E9]">
+                  {activeSpecimen.catalogNumber}
+                  {activeSpecimen.nickname ? ` · "${activeSpecimen.nickname}"` : ''}
+                </h1>
+              </div>
 
-                    <button
-                      type="button"
-                      onClick={cycleMobileSheet}
-                      aria-label={`Switch fossil sheet view (current: ${sheetState})`}
-                      className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#B58C4F]/75 bg-[#113536] px-3.5 text-xs font-medium text-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                      data-testid="mobile-fossil-sheet-toggle"
-                    >
-                      {sheetState === 'peek' && <Layers className="h-3.5 w-3.5" aria-hidden="true" />}
-                      {sheetState === 'half' && (
-                        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      {sheetState === 'expanded' && (
-                        <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
-                      <span>
-                        {sheetState === 'peek'
-                          ? uiCopyEn.fossilRecord.openSheetExplore
-                          : sheetState === 'half'
-                            ? uiCopyEn.fossilRecord.openSheetExpanded
-                            : uiCopyEn.fossilRecord.openSheetPeek}
-                      </span>
-                    </button>
-                  </div>
-
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#c7dedb]">
-                    <MapPin className="mr-1 inline h-3 w-3 text-[#B58C4F]" aria-hidden="true" />
-                    {uiCopyEn.fossilRecord.precisionLabels[activeSpecimen.localityPrecision]}
-                  </p>
-                </div>
-
-                {sheetState === 'peek' && (
-                  <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                    <p
-                      className="line-clamp-2 rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 px-3 py-2 text-[11px] text-[#ebd2a4]"
-                      data-testid="fossil-record-caveat"
-                    >
-                      {uiCopyEn.fossilRecord.caveat}
-                    </p>
-                  </div>
-                )}
-
+              <button
+                type="button"
+                onClick={cycleMobileSheet}
+                aria-label={`${copy.fossilRecord.switchSheetAriaPrefix} ${copy.regionPreview.sheetStateLabels[sheetState]})`}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#B58C4F]/75 bg-[#113536] px-3.5 text-xs font-medium text-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                data-testid="mobile-fossil-sheet-toggle"
+              >
+                {sheetState === 'peek' && <Layers className="h-3.5 w-3.5" aria-hidden="true" />}
                 {sheetState === 'half' && (
-                  <div
-                    data-sheet-no-drag
-                    className="flex-1 space-y-3 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
-                  >
-                    {renderFilterAndDirectory(true)}
-                  </div>
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-
                 {sheetState === 'expanded' && (
-                  <div
-                    data-sheet-no-drag
-                    className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
-                  >
-                    <p
-                      className="rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-3 text-xs leading-relaxed text-[#ebd2a4]"
-                      data-testid="fossil-record-caveat"
-                    >
-                      {uiCopyEn.fossilRecord.caveat}
-                    </p>
-                    {renderFilterAndDirectory(true)}
-                    <SpecimenDetailTabs
-                      specimen={activeSpecimen}
-                      species={activeSpecies}
-                      colocatedSpecimens={colocatedSpecimens}
-                      onSelectSpecimen={handleSelectSpecimen}
-                      originMa={resolvedMa}
-                      originRegion={resolvedRegion?.slug ?? resolvedRegionSlug}
-                      locale={locale}
-                    />
-                    {renderBackLinks()}
-                  </div>
+                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
+                <span>
+                  {sheetState === 'peek'
+                    ? copy.fossilRecord.openSheetExplore
+                    : sheetState === 'half'
+                      ? copy.fossilRecord.openSheetExpanded
+                      : copy.fossilRecord.openSheetPeek}
+                </span>
+              </button>
+            </div>
+
+            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#c7dedb]">
+              <MapPin className="mr-1 inline h-3 w-3 text-[#B58C4F]" aria-hidden="true" />
+              {copy.fossilRecord.precisionLabels[activeSpecimen.localityPrecision]}
+            </p>
+          </div>
+
+          {sheetState === 'peek' && (
+            <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <p
+                className="line-clamp-2 rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 px-3 py-2 text-[11px] text-[#ebd2a4]"
+                data-testid="fossil-record-caveat"
+              >
+                {copy.fossilRecord.caveat}
+              </p>
+            </div>
+          )}
+
+          {sheetState === 'half' && (
+            <div
+              data-sheet-no-drag
+              className="flex-1 space-y-3 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
+            >
+              {renderFilterAndDirectory(true)}
+            </div>
+          )}
+
+          {sheetState === 'expanded' && (
+            <div
+              data-sheet-no-drag
+              className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
+            >
+              <p
+                className="rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-3 text-xs leading-relaxed text-[#ebd2a4]"
+                data-testid="fossil-record-caveat"
+              >
+                {copy.fossilRecord.caveat}
+              </p>
+              {renderFilterAndDirectory(true)}
+              <SpecimenDetailTabs
+                specimen={activeSpecimen}
+                species={activeSpecies}
+                colocatedSpecimens={colocatedSpecimens}
+                onSelectSpecimen={handleSelectSpecimen}
+                originMa={resolvedMa}
+                originRegion={resolvedRegion?.slug ?? resolvedRegionSlug}
+                locale={locale}
+              />
+              {renderBackLinks()}
+            </div>
+          )}
         </NonModalBottomSheet>
       )}
 
