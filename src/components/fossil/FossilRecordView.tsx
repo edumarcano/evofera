@@ -403,7 +403,7 @@ export function FossilRecordView({
       {!isMobileViewport && activeSpecimen && (
         <aside
           aria-label={copy.fossilRecord.inspectorAriaLabel}
-          className="fixed top-20 right-4 bottom-6 z-20 hidden w-[420px] flex-col overflow-y-auto md:flex"
+          className="fixed top-20 right-4 z-20 hidden max-h-[calc(100dvh-20rem)] w-[420px] flex-col overflow-y-auto md:flex"
           data-testid="fossil-inspector-desktop"
         >
           <SpecimenDetailTabs

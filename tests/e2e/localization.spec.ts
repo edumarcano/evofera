@@ -194,7 +194,8 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
   await expect(page).toHaveURL(/locale=es/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.locator('[data-testid="toggle-macrostrat-btn"]')).toContainText(
+  await expect(page.locator('[data-testid="toggle-macrostrat-btn"]')).toHaveAttribute(
+    'aria-label',
     'Geología Macrostrat'
   );
   if (isMobile) {
