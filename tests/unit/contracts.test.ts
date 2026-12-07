@@ -67,11 +67,13 @@ describe('Scientific provenance and schema contracts', () => {
   });
 
   it('validates all 3 curated WNA stories, DOI citation links, and explicit Nanotyrannus uncertainty', () => {
-    expect(CONTENT_REGISTRY.speciesStories.map((s) => s.speciesSlug)).toEqual([
-      'tyrannosaurus-rex',
-      'triceratops-horridus',
-      'edmontosaurus-annectens',
-    ]);
+    expect(CONTENT_REGISTRY.speciesStories.map((s) => s.speciesSlug)).toEqual(
+      expect.arrayContaining([
+        'tyrannosaurus-rex',
+        'triceratops-horridus',
+        'edmontosaurus-annectens',
+      ])
+    );
 
     for (const story of CONTENT_REGISTRY.speciesStories) {
       for (const chapter of story.chapters) {
@@ -107,16 +109,21 @@ describe('Scientific provenance and schema contracts', () => {
   });
 
   it('validates all 6 verified WNA specimens, county precision bounds, and story specimen links', () => {
-    expect(CONTENT_REGISTRY.specimens.map((s) => s.id)).toEqual([
+    const wnaSpecimenIds = [
       'usnm-555000',
       'fmnh-pr-2081',
       'mor-1125',
       'usnm-2100',
       'ndgs-2000',
       'amnh-5060',
-    ]);
+    ];
+    expect(CONTENT_REGISTRY.specimens.map((s) => s.id)).toEqual(
+      expect.arrayContaining(wnaSpecimenIds)
+    );
 
-    for (const specimen of CONTENT_REGISTRY.specimens) {
+    for (const id of wnaSpecimenIds) {
+      const specimen = getSpecimenById(id)!;
+      expect(specimen).toBeDefined();
       expect(specimen.localityPrecision).toBe('county');
       const [lon, lat] = specimen.coordinatesLonLat;
       expect(lon).toBeGreaterThanOrEqual(-120);
@@ -146,6 +153,43 @@ describe('Scientific provenance and schema contracts', () => {
 
     const dakotaSerialized = JSON.stringify(getSpecimenById('ndgs-2000'));
     expect(dakotaSerialized).not.toMatch(/rhamphotheca|beak/i);
+  });
+
+  it('validates multi-epoch 150 Ma and 230 Ma snapshots, regions, 7 species, 7 stories, 11 specimens, and 10 media assets', () => {
+    expect(CONTENT_REGISTRY.snapshots.map((s) => s.plateModelAgeMa)).toEqual([70, 150, 230]);
+    expect(CONTENT_REGISTRY.regions.map((r) => r.slug)).toEqual([
+      'western-north-america',
+      'morrison-basin',
+      'ischigualasto-basin',
+    ]);
+    expect(CONTENT_REGISTRY.speciesSummaries).toHaveLength(7);
+    expect(CONTENT_REGISTRY.speciesStories).toHaveLength(7);
+    expect(CONTENT_REGISTRY.specimens).toHaveLength(11);
+    expect(CONTENT_REGISTRY.mediaAssets).toHaveLength(10);
+
+    for (const snap of CONTENT_REGISTRY.snapshots) {
+      expect(fs.existsSync(path.join(process.cwd(), 'public', snap.overlaysPath))).toBe(true);
+      expect(fs.existsSync(path.join(process.cwd(), 'public', snap.manifestPath))).toBe(true);
+    }
+
+    const triassicSnap = getSnapshotById('late-triassic-230ma');
+    expect(JSON.stringify(triassicSnap)).toMatch(/230 Ma and 220 Ma rather than 225 Ma/);
+
+    const stegoMedia = getMediaById('stegosaurus-stenops-paleoart');
+    expect(stegoMedia?.scientificEvaluation.notes?.en).toMatch(/upward-tilted/i);
+
+    const eoraptorStory = getStoryForSpecies('eoraptor-lunensis');
+    const uncertainEoraptorClaim = eoraptorStory?.chapters
+      .flatMap((c) => c.claims)
+      .find((claim) => claim.evidenceLevel === 'uncertain');
+    expect(uncertainEoraptorClaim).toBeDefined();
+
+    for (const specId of ['usnm-4734', 'usnm-4934', 'nhmuk-pv-r36730']) {
+      expect(getSpecimenById(specId)?.localityPrecision).toBe('county');
+    }
+    for (const specId of ['pvsj-407', 'pvsj-512']) {
+      expect(getSpecimenById(specId)?.localityPrecision).toBe('formation');
+    }
   });
 
   it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {

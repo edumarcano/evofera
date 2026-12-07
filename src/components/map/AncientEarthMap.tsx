@@ -27,12 +27,14 @@ import { prefersReducedMotion } from '@/lib/ui/motion';
 import {
   CONTENT_REGISTRY,
   getRegionsForSnapshot,
+  getSnapshotById,
   getSnapshotByMa,
   getSpeciesForRegion,
 } from '@/content/registry';
 import { resolveText, uiCopyEn } from '@/content/locales/en';
 import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
 import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { TimelineBar } from '@/components/map/TimelineBar';
 import { RegionCollectionDesktop } from '@/components/collection/RegionCollectionDesktop';
 import {
   RegionCollectionMobile,
@@ -105,6 +107,7 @@ export default function AncientEarthMap() {
   const snapshot = useMemo(
     () =>
       (exploreState.ma ? getSnapshotByMa(exploreState.ma) : undefined) ??
+      getSnapshotById('maastrichtian-70ma') ??
       CONTENT_REGISTRY.snapshots[0],
     [exploreState.ma]
   );
@@ -199,6 +202,15 @@ export default function AncientEarthMap() {
         { asOriginContext: true }
       ),
     });
+    items.push({
+      id: 'about',
+      label: uiCopyEn.nav.about,
+      href: buildExploreUrl('/about', {
+        ma: snapshot.plateModelAgeMa,
+        region: selectedSlug ?? primaryRegion?.slug,
+        locale,
+      }),
+    });
     return items;
   }, [snapshot.plateModelAgeMa, selectedSlug, selectedSpecies, primaryRegion, locale]);
 
@@ -207,7 +219,7 @@ export default function AncientEarthMap() {
       if (slug === selectedSlug) return;
       const targetUrl = slug
         ? buildExploreUrl('/', { ma: snapshot.plateModelAgeMa, region: slug, locale })
-        : buildExploreUrl('/', { locale });
+        : buildExploreUrl('/', { ma: snapshot.plateModelAgeMa, locale });
       router.push(targetUrl, { scroll: false });
     },
     [router, selectedSlug, snapshot.plateModelAgeMa, locale]
@@ -258,6 +270,7 @@ export default function AncientEarthMap() {
   useEffect(() => {
     if (!mapHostRef.current) return;
     ensureEqualEarthRegistered();
+    setMapReady(false);
 
     const tileGrid = new TileGrid({
       extent: TILE_EXTENT,
@@ -508,7 +521,7 @@ export default function AncientEarthMap() {
       fitWorldView(!isInitialFit);
     }
     regionLayerRef.current?.changed();
-  }, [selectedSlug, selectedRegion, fitRegion, fitWorldView]);
+  }, [snapshot.id, selectedSlug, selectedRegion, fitRegion, fitWorldView]);
 
   useEffect(() => {
     regionLayerRef.current?.changed();
@@ -533,7 +546,7 @@ export default function AncientEarthMap() {
         tabIndex={0}
         className="evo-map-surface h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F]"
         role="region"
-        aria-label={uiCopyEn.a11y.mapRegionLabel}
+        aria-label={`${uiCopyEn.a11y.mapRegionLabelPrefix} ${resolveText(snapshot.title, locale)}`}
         data-testid="paleomap-canvas"
         data-map-ready={mapReady ? 'true' : 'false'}
         data-selected-region={selectedSlug ?? ''}
@@ -583,21 +596,34 @@ export default function AncientEarthMap() {
       {/* Shared Responsive Top Bar */}
       <SiteHeader
         locale={locale}
-        eraBadge={uiCopyEn.snapshot.eraBadge}
-        modelAgePill={uiCopyEn.snapshot.modelAgePill}
+        eraBadge={resolveText(snapshot.eraLabel, locale)}
+        modelAgePill={`~${snapshot.plateModelAgeMa} Ma Reconstruction`}
         navLinks={navLinks}
         onOpenSources={() => setProvenanceOpen(true)}
         sourcesLabel={uiCopyEn.controls.openProvenance}
+        originMa={snapshot.plateModelAgeMa}
+        originRegion={selectedSlug ?? primaryRegion?.slug}
       />
 
       {/* Desktop Telemetry / Model Reminder */}
-      <div className="pointer-events-none fixed bottom-4 left-4 z-10 hidden items-center gap-2 rounded-full border border-[#275653]/70 bg-[#0b2324]/80 px-3.5 py-1.5 text-[11px] text-[#a9cac6] backdrop-blur-sm md:flex">
+      <div className="pointer-events-none fixed bottom-20 left-4 z-10 hidden items-center gap-2 rounded-full border border-[#275653]/70 bg-[#0b2324]/80 px-3.5 py-1.5 text-[11px] text-[#a9cac6] backdrop-blur-sm lg:flex">
         <span>Equal Earth (EPSG:8857)</span>
         <span aria-hidden="true">·</span>
         <span>PALEOMAP {snapshot.plateModelAgeMa} Ma + PBDB Coastlines</span>
         <span aria-hidden="true">·</span>
         <span>Zoom {zoomLevel}</span>
       </div>
+
+      {/* Multi-Epoch Chronological Timeline Bar (230 Ma -> 150 Ma -> 70 Ma) */}
+      <TimelineBar
+        snapshots={CONTENT_REGISTRY.snapshots}
+        activeMa={snapshot.plateModelAgeMa}
+        onSelectEpoch={(ma) => {
+          setMobileSheetState('peek');
+          router.push(buildExploreUrl('/', { ma, locale }), { scroll: false });
+        }}
+        hiddenOnMobile={Boolean(selectedRegion)}
+      />
 
       {/* Map Controls (44x44+ touch targets) */}
       <div
@@ -606,21 +632,25 @@ export default function AncientEarthMap() {
             ? 'hidden md:flex md:bottom-6'
             : selectedRegion
               ? 'flex bottom-56 md:bottom-6'
-              : 'flex bottom-20 md:bottom-6'
+              : 'flex bottom-36 md:bottom-6'
         }`}
       >
         {primaryRegion && (
           <button
             type="button"
             onClick={() => selectRegion(primaryRegion.slug)}
-            aria-label={uiCopyEn.controls.focusLaramidia}
-            title={uiCopyEn.controls.focusLaramidia}
+            aria-label={`Focus ${resolveText(primaryRegion.name, locale)} (${resolveText(primaryRegion.paleoLandmass, locale)})`}
+            title={`Focus ${resolveText(primaryRegion.name, locale)}`}
             className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
               selectedSlug === primaryRegion.slug
                 ? 'border-[#B58C4F] bg-[#B58C4F]/25 text-[#F5F1E9]'
                 : 'border-[#275653] bg-[#0d2829]/90 text-[#d2b27b] hover:border-[#B58C4F]'
             }`}
-            data-testid="focus-laramidia-btn"
+            data-testid={
+              primaryRegion.slug === 'western-north-america'
+                ? 'focus-laramidia-btn'
+                : 'focus-region-btn'
+            }
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -659,12 +689,16 @@ export default function AncientEarthMap() {
 
       {/* Unselected Prompt Pill */}
       {!selectedRegion && primaryRegion && (
-        <div className="pointer-events-none fixed inset-x-3 bottom-4 z-10 flex justify-center md:bottom-5">
+        <div className="pointer-events-none fixed inset-x-3 bottom-20 z-10 flex justify-center md:bottom-20">
           <button
             type="button"
             onClick={() => selectRegion(primaryRegion.slug)}
             className="pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-full border border-[#B58C4F]/55 bg-[#113536]/92 px-4 py-2 text-xs font-medium text-[#F5F1E9] shadow-lg backdrop-blur-md transition-colors hover:border-[#d2b27b] hover:bg-[#164546] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-            data-testid="explore-laramidia-pill"
+            data-testid={
+              primaryRegion.slug === 'western-north-america'
+                ? 'explore-laramidia-pill'
+                : 'explore-region-pill'
+            }
           >
             <MapPin className="h-3.5 w-3.5 shrink-0 text-[#d2b27b]" aria-hidden="true" />
             <span>
@@ -672,7 +706,7 @@ export default function AncientEarthMap() {
               <strong className="font-semibold text-[#ebd2a4]">
                 {resolveText(primaryRegion.name, locale)}
               </strong>{' '}
-              · {uiCopyEn.snapshot.collectionContextNote}
+              · {resolveText(snapshot.intendedCollectionWindow, locale)}
             </span>
           </button>
         </div>

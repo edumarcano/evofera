@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Drawer } from 'vaul';
+import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
 import {
   ArrowLeft,
   Layers,
@@ -27,14 +27,7 @@ import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
 import { ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
 import { findColocatedSpecimens } from '@/components/fossil/specimen-geo';
-import {
-  SNAP_EXPANDED,
-  SNAP_HALF,
-  SNAP_PEEK,
-  SNAP_POINTS,
-  sheetHeightClass,
-  snapToState,
-} from '@/components/ui/sheet-snaps';
+import { type MobileSheetState } from '@/components/ui/sheet-snaps';
 
 const FossilRecordMap = dynamic(
   () => import('@/components/fossil/FossilRecordMap').then((mod) => mod.FossilRecordMap),
@@ -62,7 +55,7 @@ export function FossilRecordView({
   const locale = originState.locale ?? 'en';
 
   const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [sheetSnap, setSheetSnap] = useState<string | number | null>(SNAP_PEEK);
+  const [sheetState, setSheetState] = useState<MobileSheetState>('peek');
   const [showMacrostrat, setShowMacrostrat] = useState(true);
   const [provenanceOpen, setProvenanceOpen] = useState(false);
 
@@ -227,13 +220,21 @@ export function FossilRecordView({
       ),
       active: true,
     },
+    {
+      id: 'about',
+      label: uiCopyEn.nav.about,
+      href: buildExploreUrl('/about', {
+        ma: resolvedMa,
+        region: resolvedRegionSlug,
+        locale,
+      }),
+    },
   ];
 
-  const sheetState = snapToState(sheetSnap);
   const cycleMobileSheet = () => {
-    if (sheetState === 'peek') setSheetSnap(SNAP_HALF);
-    else if (sheetState === 'half') setSheetSnap(SNAP_EXPANDED);
-    else setSheetSnap(SNAP_PEEK);
+    if (sheetState === 'peek') setSheetState('half');
+    else if (sheetState === 'half') setSheetState('expanded');
+    else setSheetState('peek');
   };
 
   const renderFilterAndDirectory = (compact = false) => (
@@ -350,6 +351,8 @@ export function FossilRecordView({
         navLinks={navLinks}
         onOpenSources={snapshot ? () => setProvenanceOpen(true) : undefined}
         sourcesLabel={uiCopyEn.controls.openProvenance}
+        originMa={resolvedMa}
+        originRegion={resolvedRegionSlug}
       />
 
       {/* Interactive MapLibre GL JS + Macrostrat Basemap */}
@@ -416,35 +419,15 @@ export function FossilRecordView({
 
       {/* Mobile Non-Modal 3-State Specimen Sheet */}
       {isMobileViewport && activeSpecimen && (
-        <Drawer.Root
+        <NonModalBottomSheet
           open={true}
-          onOpenChange={(open) => {
-            if (!open) setSheetSnap(SNAP_PEEK);
-          }}
-          modal={false}
-          dismissible={false}
-          snapPoints={SNAP_POINTS}
-          activeSnapPoint={sheetSnap}
-          setActiveSnapPoint={setSheetSnap}
-          fadeFromIndex={2}
+          state={sheetState}
+          onStateChange={setSheetState}
+          ariaLabel={uiCopyEn.fossilRecord.mobileSheetAriaLabel}
+          testId="fossil-sheet-mobile"
         >
-          <Drawer.Portal>
-            <Drawer.Content
-              aria-label={uiCopyEn.fossilRecord.mobileSheetAriaLabel}
-              onPointerDownOutside={(e) => e.preventDefault()}
-              onInteractOutside={(e) => e.preventDefault()}
-              className="fixed inset-x-0 bottom-0 z-20 h-dvh max-h-dvh rounded-t-2xl border-t border-[#275653] bg-[#0e2d2e]/97 text-[#F5F1E9] shadow-2xl backdrop-blur-md outline-none md:hidden"
-              data-testid="fossil-sheet-mobile"
-              data-sheet-state={sheetState}
-            >
-              <div className={`flex flex-col ${sheetHeightClass(sheetState)}`}>
-                <Drawer.Title className="sr-only">{uiCopyEn.fossilRecord.title}</Drawer.Title>
-                <Drawer.Description className="sr-only">
-                  {uiCopyEn.fossilRecord.caveat}
-                </Drawer.Description>
-
                 {/* Drag Handle & Header */}
-                <div className="shrink-0 px-4 pt-2.5 pb-2.5">
+                <div className="shrink-0 touch-none px-4 pt-2.5 pb-2.5">
                   <div className="mx-auto mb-2 h-1.5 w-11 rounded-full bg-[#3f7571]" aria-hidden="true" />
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -501,7 +484,7 @@ export function FossilRecordView({
 
                 {sheetState === 'half' && (
                   <div
-                    data-vaul-no-drag
+                    data-sheet-no-drag
                     className="flex-1 space-y-3 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
                   >
                     {renderFilterAndDirectory(true)}
@@ -510,7 +493,7 @@ export function FossilRecordView({
 
                 {sheetState === 'expanded' && (
                   <div
-                    data-vaul-no-drag
+                    data-sheet-no-drag
                     className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
                   >
                     <p
@@ -532,10 +515,7 @@ export function FossilRecordView({
                     {renderBackLinks()}
                   </div>
                 )}
-              </div>
-            </Drawer.Content>
-          </Drawer.Portal>
-        </Drawer.Root>
+        </NonModalBottomSheet>
       )}
 
       {snapshot && (

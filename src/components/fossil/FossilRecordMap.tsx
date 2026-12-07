@@ -16,8 +16,8 @@ import { specimensToGeoJson } from '@/components/fossil/specimen-geo';
 
 const OPENFREEMAP_POSITRON_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const MACROSTRAT_TILE_URL = 'https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png';
-const DEFAULT_CENTER: [number, number] = [-104.5, 45.6];
-const DEFAULT_ZOOM = 4.5;
+const DEFAULT_CENTER: [number, number] = [-84, 10];
+const DEFAULT_ZOOM = 2.0;
 
 const FALLBACK_VECTOR_STYLE: StyleSpecification = {
   version: 8,
@@ -368,7 +368,7 @@ export function FossilRecordMap({
         ref={hostRef}
         className="h-full w-full"
         role="region"
-        aria-label="Interactive modern North American fossil discovery map"
+        aria-label="Interactive modern fossil discovery map across the Americas"
         data-testid="fossil-map-canvas"
         data-map-ready={mapReady ? 'true' : 'false'}
         data-macrostrat-visible={showMacrostrat ? 'true' : 'false'}

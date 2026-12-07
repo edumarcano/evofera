@@ -28,10 +28,10 @@ afterEach(() => {
 });
 
 describe('Fossil specimen GeoJSON and co-location helpers', () => {
-  it('converts verified WNA specimens into GeoJSON Point features with county precision metadata', () => {
+  it('converts verified specimens into GeoJSON Point features with precision metadata', () => {
     const geojson = specimensToGeoJson(CONTENT_REGISTRY.specimens);
     expect(geojson.type).toBe('FeatureCollection');
-    expect(geojson.features).toHaveLength(6);
+    expect(geojson.features).toHaveLength(11);
 
     const sue = geojson.features.find((f) => f.properties.id === 'fmnh-pr-2081');
     expect(sue?.geometry).toEqual({
@@ -42,11 +42,17 @@ describe('Fossil specimen GeoJSON and co-location helpers', () => {
     expect(sue?.properties.catalogNumber).toBe('FMNH PR 2081');
   });
 
-  it('groups co-located Niobrara County specimens without falsifying coordinates', () => {
+  it('groups co-located county and formation centroid specimens without falsifying coordinates', () => {
     const amnh = getSpecimenById('amnh-5060');
     expect(amnh).toBeDefined();
     const colocated = findColocatedSpecimens(amnh!, CONTENT_REGISTRY.specimens);
     expect(colocated.map((s) => s.id)).toEqual(['usnm-2100', 'amnh-5060']);
+
+    const pvsj407 = getSpecimenById('pvsj-407');
+    expect(pvsj407).toBeDefined();
+    expect(
+      findColocatedSpecimens(pvsj407!, CONTENT_REGISTRY.specimens).map((s) => s.id)
+    ).toEqual(['pvsj-407', 'pvsj-512']);
   });
 });
 

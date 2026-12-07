@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Drawer } from 'vaul';
 import { ArrowUpRight, Layers, Maximize2, Minimize2, X } from 'lucide-react';
 import type {
   AncientRegionRecord,
@@ -12,15 +11,8 @@ import type {
 import { buildExploreUrl } from '@/lib/state/explore-url';
 import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
-import {
-  SNAP_EXPANDED,
-  SNAP_HALF,
-  SNAP_PEEK,
-  SNAP_POINTS,
-  sheetHeightClass,
-  snapToState,
-  type MobileSheetState,
-} from '@/components/ui/sheet-snaps';
+import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
+import { type MobileSheetState } from '@/components/ui/sheet-snaps';
 
 export type { MobileSheetState };
 
@@ -42,7 +34,7 @@ export function RegionCollectionMobile({
   onSheetStateChange?: (state: MobileSheetState) => void;
 }) {
   const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [snap, setSnap] = useState<string | number | null>(SNAP_PEEK);
+  const [sheetState, setSheetState] = useState<MobileSheetState>('peek');
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -53,10 +45,8 @@ export function RegionCollectionMobile({
   }, []);
 
   useEffect(() => {
-    setSnap(SNAP_PEEK);
+    setSheetState('peek');
   }, [region.slug]);
-
-  const sheetState = snapToState(snap);
 
   useEffect(() => {
     onSheetStateChange?.(sheetState);
@@ -72,46 +62,26 @@ export function RegionCollectionMobile({
   );
 
   const cycleSheetState = () => {
-    if (sheetState === 'peek') setSnap(SNAP_HALF);
-    else if (sheetState === 'half') setSnap(SNAP_EXPANDED);
-    else setSnap(SNAP_PEEK);
+    if (sheetState === 'peek') setSheetState('half');
+    else if (sheetState === 'half') setSheetState('expanded');
+    else setSheetState('peek');
   };
 
   const cycleLabel =
     sheetState === 'peek' ? 'Explore' : sheetState === 'half' ? 'Full View' : 'Peek';
 
   return (
-    <Drawer.Root
+    <NonModalBottomSheet
       open={true}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-      modal={false}
+      state={sheetState}
+      onStateChange={setSheetState}
       dismissible={true}
-      snapPoints={SNAP_POINTS}
-      activeSnapPoint={snap}
-      setActiveSnapPoint={setSnap}
-      fadeFromIndex={2}
+      onClose={onClose}
+      ariaLabel={`${resolveText(region.name, locale)} mobile collection sheet`}
+      testId="region-collection-mobile"
     >
-      <Drawer.Portal>
-        <Drawer.Content
-          aria-label={`${resolveText(region.name, locale)} mobile collection sheet`}
-          onPointerDownOutside={(e) => e.preventDefault()}
-          onInteractOutside={(e) => e.preventDefault()}
-          className="fixed inset-x-0 bottom-0 z-20 h-dvh max-h-dvh rounded-t-2xl border-t border-[#275653] bg-[#0e2d2e]/97 text-[#F5F1E9] shadow-2xl backdrop-blur-md outline-none md:hidden"
-          data-testid="region-collection-mobile"
-          data-sheet-state={sheetState}
-        >
-          <div className={`flex flex-col ${sheetHeightClass(sheetState)}`}>
-            <Drawer.Title className="sr-only">
-              {resolveText(region.name, locale)} Regional Collection
-            </Drawer.Title>
-          <Drawer.Description className="sr-only">
-            {resolveText(region.hook, locale)}
-          </Drawer.Description>
-
-          {/* Drag handle & Header */}
-          <div className="shrink-0 px-4 pt-2.5 pb-3">
+      {/* Drag handle & Header */}
+      <div className="shrink-0 touch-none px-4 pt-2.5 pb-3">
             <div className="mx-auto mb-2.5 h-1.5 w-11 rounded-full bg-[#3f7571]" aria-hidden="true" />
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -170,7 +140,7 @@ export function RegionCollectionMobile({
           {/* Half: horizontal swipeable carousel isolated from vertical drag */}
           {sheetState === 'half' && (
             <div
-              data-vaul-no-drag
+              data-sheet-no-drag
               className="flex-1 overflow-x-hidden overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
               <div
@@ -199,7 +169,7 @@ export function RegionCollectionMobile({
           {sheetState === 'expanded' && (
             <>
               <div
-                data-vaul-no-drag
+                data-sheet-no-drag
                 className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-4"
                 data-testid="mobile-species-expanded-list"
               >
@@ -250,9 +220,6 @@ export function RegionCollectionMobile({
               </div>
             </>
           )}
-          </div>
-        </Drawer.Content>
-      </Drawer.Portal>
-    </Drawer.Root>
+    </NonModalBottomSheet>
   );
 }

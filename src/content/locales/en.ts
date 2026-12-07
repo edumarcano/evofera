@@ -20,6 +20,7 @@ export const uiCopyEn = {
     ecosystems: { en: 'Ecosystems', es: 'Ecosistemas' } satisfies LocalizedText,
     species: { en: 'Species', es: 'Especies' } satisfies LocalizedText,
     fossilRecord: { en: 'Fossil Record', es: 'Registro Fósil' } satisfies LocalizedText,
+    about: { en: 'About', es: 'Acerca de' } satisfies LocalizedText,
   },
   diets: {
     carnivore: { en: 'Carnivore', es: 'Carnívoro' },
@@ -147,9 +148,9 @@ export const uiCopyEn = {
   },
   fossilRecord: {
     eyebrow: 'Modern Locality & Museum Explorer',
-    title: 'Western Interior Fossil Record',
+    title: 'Evofera Fossil Record',
     caveat:
-      'Coordinates show modern museum and county discovery localities—not ancient Cretaceous habitats or single-bed coexistence.',
+      'Coordinates show modern museum and county/formation discovery localities—not ancient prehistoric habitats or single-bed coexistence.',
     filterHeading: 'Filter by Species',
     filterAll: 'All Taxa',
     macrostratLabel: 'Macrostrat Geology',
@@ -165,7 +166,7 @@ export const uiCopyEn = {
     backToMap: 'Back to Ancient Earth',
     zoomIn: 'Zoom in fossil map',
     zoomOut: 'Zoom out fossil map',
-    resetView: 'Reset Western Interior view',
+    resetView: 'Reset specimen map view',
     openSheetExplore: 'Specimens',
     openSheetExpanded: 'Details',
     openSheetPeek: 'Map',
@@ -195,8 +196,58 @@ export const uiCopyEn = {
       precision: 'Locality Precision',
     },
   },
+  timeline: {
+    ariaLabel: 'Geologic time slice selector',
+    epochShortLabels: {
+      230: 'Late Triassic',
+      150: 'Late Jurassic',
+      70: 'Late Cretaceous',
+    } as Record<number, string>,
+  },
+  search: {
+    buttonLabel: 'Search',
+    shortcutHint: 'Ctrl+K',
+    dialogTitle: 'Search the Evofera Atlas',
+    placeholder: 'Search epochs, regions, dinosaurs, formations, or specimens (e.g. Sue, 150 Ma)...',
+    clearLabel: 'Clear search',
+    closeLabel: 'Close search',
+    emptyPrompt: 'Type to search across 3 geologic epochs, 3 regional faunas, 7 dinosaur species, and 11 museum specimens.',
+    noResults: 'No matching epochs, regions, species, or specimens found.',
+    groups: {
+      epochs: 'Geologic Epochs',
+      regions: 'Ancient Regions',
+      species: 'Dinosaur Species',
+      specimens: 'Museum Specimens',
+    },
+  },
+  about: {
+    eyebrow: 'Scientific Provenance & Methodology',
+    shortBadge: 'Provenance Directory',
+    title: 'Sources, Licensing & Evidence Standards',
+    intro:
+      'Evofera separates legal media licensing from scientific reliability, grounds claims in peer-reviewed literature and museum catalogs, and discloses model uncertainty openly.',
+    backToMap: 'Back to Ancient Earth',
+    principlesHeading: 'Scientific Integrity & Provenance Guardrails',
+    principles: [
+      {
+        title: 'Legal vs. Scientific Separation',
+        body: 'Every paleomap dataset and visual asset tracks legal licensing (CC BY 4.0, CC0 1.0) independently from scientific reliability (Observed, Inferred, Uncertain, Model Reconstruction) and verification state.',
+      },
+      {
+        title: 'Exact Plate Slices Without Invented Interpolation',
+        body: 'Ancient Earth pairs PALEOMAP PaleoDEMs and PaleoCoastlines at published slices (230 Ma, 150 Ma, 70 Ma), documenting stratigraphic offsets transparently instead of fabricating intermediate coastlines.',
+      },
+      {
+        title: 'Locality Precision & Non-Invention',
+        body: 'Modern specimen coordinates use county or formation centroids when exact quarry GPS is restricted, never conflate museum composites with single skeletons, and never elevate contested hypotheses to settled fact.',
+      },
+    ],
+    snapshotsHeading: 'PALEOMAP Reconstructions & Cartographic Datasets',
+    mediaHeading: 'Visual Media Provenance & Concept Disclosures',
+    specimensHeading: 'Verified Museum Specimen Repositories',
+  },
   a11y: {
-    mapRegionLabel: 'Interactive 2D Equal Earth paleomap of Late Cretaceous Earth (~70 Ma)',
+    mapRegionLabelPrefix: 'Interactive 2D Equal Earth paleomap:',
     selectRegionPrefix: 'Select region:',
   },
 } as const;
