@@ -57,9 +57,16 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
     );
   }
 
+  const resolvedMa = originState.ma ?? snapshot.plateModelAgeMa;
+  const resolvedRegionSlug = originState.region ?? region.slug;
+  const featuredSpeciesSlug =
+    species[0]?.slug ??
+    region.featuredSpeciesSlugs[0] ??
+    CONTENT_REGISTRY.speciesSummaries[0]?.slug;
+
   const returnToMapHref = buildExploreUrl('/', {
-    ma: originState.ma ?? snapshot.plateModelAgeMa,
-    region: originState.region ?? region.slug,
+    ma: resolvedMa,
+    region: resolvedRegionSlug,
     locale,
   });
 
@@ -75,14 +82,31 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
       href: buildExploreUrl(
         `/ecosystems/${region.slug}`,
         {
-          ma: originState.ma ?? snapshot.plateModelAgeMa,
-          region: originState.region ?? region.slug,
+          ma: resolvedMa,
+          region: resolvedRegionSlug,
           locale,
         },
         { asOriginContext: true }
       ),
       active: true,
     },
+    ...(featuredSpeciesSlug
+      ? [
+          {
+            id: 'species' as const,
+            label: uiCopyEn.nav.species,
+            href: buildExploreUrl(
+              `/species/${featuredSpeciesSlug}`,
+              {
+                ma: resolvedMa,
+                region: resolvedRegionSlug,
+                locale,
+              },
+              { asOriginContext: true }
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -188,6 +212,8 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
                 silhouetteMedia={
                   sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                 }
+                snapshotMa={resolvedMa}
+                regionSlug={resolvedRegionSlug}
                 locale={locale}
                 variant="gallery"
               />

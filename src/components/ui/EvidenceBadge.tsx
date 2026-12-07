@@ -76,3 +76,11 @@ export function VerificationBadge({ state }: { state: VerificationState }) {
     </span>
   );
 }
+
+export function ConceptIllustrationBadge() {
+  return (
+    <span className="inline-flex items-center rounded-full border border-amber-300/50 bg-[#2a2214] px-2.5 py-0.5 text-[11px] font-medium text-[#f5dfb2]">
+      {uiCopyEn.provenance.conceptIllustration}
+    </span>
+  );
+}

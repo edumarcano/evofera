@@ -93,6 +93,8 @@ export function RegionCollectionDesktop({
             silhouetteMedia={
               sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
             }
+            snapshotMa={snapshotMa}
+            regionSlug={region.slug}
             locale={locale}
             variant="drawer"
           />

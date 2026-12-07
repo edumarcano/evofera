@@ -104,7 +104,15 @@ export function RegionCollectionMobile({
           data-testid="region-collection-mobile"
           data-sheet-state={sheetState}
         >
-          <div className="flex h-[85dvh] flex-col">
+          <div
+            className={`flex flex-col ${
+              sheetState === 'half'
+                ? 'h-[56dvh]'
+                : sheetState === 'expanded'
+                  ? 'h-[85dvh]'
+                  : 'h-[210px]'
+            }`}
+          >
             <Drawer.Title className="sr-only">
               {resolveText(region.name, locale)} Regional Collection
             </Drawer.Title>
@@ -173,7 +181,7 @@ export function RegionCollectionMobile({
           {sheetState === 'half' && (
             <div
               data-vaul-no-drag
-              className="flex-1 overflow-x-hidden px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+              className="flex-1 overflow-x-hidden overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
               <div
                 data-testid="mobile-species-carousel"
@@ -187,6 +195,8 @@ export function RegionCollectionMobile({
                     silhouetteMedia={
                       sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                     }
+                    snapshotMa={snapshotMa}
+                    regionSlug={region.slug}
                     locale={locale}
                     variant="carousel"
                   />
@@ -226,6 +236,8 @@ export function RegionCollectionMobile({
                     silhouetteMedia={
                       sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                     }
+                    snapshotMa={snapshotMa}
+                    regionSlug={region.slug}
                     locale={locale}
                     variant="drawer"
                   />

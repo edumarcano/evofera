@@ -86,6 +86,34 @@ export function getMediaById(
   return registry.mediaAssets.find((m) => m.id === id);
 }
 
+export function getSpeciesBySlug(
+  slug: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): SpeciesCollectionSummary | undefined {
+  return registry.speciesSummaries.find((sp) => sp.slug === slug);
+}
+
+export function getStoryForSpecies(
+  speciesSlug: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): SpeciesStoryRecord | undefined {
+  return registry.speciesStories.find((story) => story.speciesSlug === speciesSlug);
+}
+
+export function getSpecimenById(
+  id: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): FossilSpecimenRecord | undefined {
+  return registry.specimens.find((specimen) => specimen.id === id);
+}
+
+export function getSpecimensForSpecies(
+  speciesSlug: string,
+  registry: ContentRegistry = CONTENT_REGISTRY
+): FossilSpecimenRecord[] {
+  return registry.specimens.filter((specimen) => specimen.speciesSlug === speciesSlug);
+}
+
 /**
  * Validates Zod schemas and structural cross-references only.
  * Structural validation does NOT constitute scientific peer review or factual verification.
