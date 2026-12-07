@@ -20,6 +20,7 @@ import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
 export interface StoryChapterRendererProps {
   chapter: StoryChapter;
   chapterIndex?: number;
+  speciesSlug?: string;
   locale?: LocaleCode;
   originMa?: number;
   originRegion?: string;
@@ -145,6 +146,7 @@ function ChapterFrame({
 
 function renderChapterBody(
   chapter: StoryChapter,
+  speciesSlug: string | undefined,
   locale: LocaleCode,
   originMa: number | undefined,
   originRegion: string | undefined,
@@ -393,10 +395,21 @@ function renderChapterBody(
                       </div>
                     );
                   }
+                  const inspectHref = buildExploreUrl(
+                    '/fossil-record',
+                    {
+                      ma: originMa,
+                      region: originRegion,
+                      species: speciesSlug ?? specimen.speciesSlug,
+                      specimen: specimen.id,
+                      locale,
+                    },
+                    { asOriginContext: true }
+                  );
                   return (
                     <div
                       key={specId}
-                      className="rounded-xl border border-[#275653]/30 bg-white/80 p-3.5 text-xs"
+                      className="flex flex-col rounded-xl border border-[#275653]/30 bg-white/80 p-3.5 text-xs"
                       data-testid={`specimen-card-${specId}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -414,6 +427,16 @@ function renderChapterBody(
                         {resolveText(specimen.preservedMaterial, locale)}
                       </p>
                       <p className="mt-1 text-[11px] text-[#275653]">{specimen.repository}</p>
+                      <div className="mt-3 pt-2 border-t border-[#275653]/15">
+                        <Link
+                          href={inspectHref}
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#113536] px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors hover:border-[#B58C4F] hover:bg-[#184849] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                          data-testid={`inspect-specimen-${specimen.id}`}
+                        >
+                          <span>{uiCopyEn.fossilRecord.inspectSpecimenCta}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#d2b27b]" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
                   );
                 })}
@@ -446,6 +469,7 @@ function renderChapterBody(
 export function StoryChapterRenderer({
   chapter,
   chapterIndex,
+  speciesSlug,
   locale = 'en',
   originMa,
   originRegion,
@@ -472,7 +496,7 @@ export function StoryChapterRenderer({
         media={media}
         onOpenEvidence={handleOpenEvidence}
       >
-        {renderChapterBody(chapter, locale, originMa, originRegion, registry)}
+        {renderChapterBody(chapter, speciesSlug, locale, originMa, originRegion, registry)}
       </ChapterFrame>
 
       {!onInspectEvidence && (

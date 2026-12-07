@@ -12,19 +12,17 @@ import type {
 import { buildExploreUrl } from '@/lib/state/explore-url';
 import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
+import {
+  SNAP_EXPANDED,
+  SNAP_HALF,
+  SNAP_PEEK,
+  SNAP_POINTS,
+  sheetHeightClass,
+  snapToState,
+  type MobileSheetState,
+} from '@/components/ui/sheet-snaps';
 
-export type MobileSheetState = 'peek' | 'half' | 'expanded';
-
-const SNAP_PEEK = '210px';
-const SNAP_HALF = 0.56;
-const SNAP_EXPANDED = 0.85;
-const SNAP_POINTS: (string | number)[] = [SNAP_PEEK, SNAP_HALF, SNAP_EXPANDED];
-
-function snapToState(snap: string | number | null): MobileSheetState {
-  if (snap === SNAP_EXPANDED) return 'expanded';
-  if (snap === SNAP_HALF) return 'half';
-  return 'peek';
-}
+export type { MobileSheetState };
 
 export function RegionCollectionMobile({
   region,
@@ -104,15 +102,7 @@ export function RegionCollectionMobile({
           data-testid="region-collection-mobile"
           data-sheet-state={sheetState}
         >
-          <div
-            className={`flex flex-col ${
-              sheetState === 'half'
-                ? 'h-[56dvh]'
-                : sheetState === 'expanded'
-                  ? 'h-[85dvh]'
-                  : 'h-[210px]'
-            }`}
-          >
+          <div className={`flex flex-col ${sheetHeightClass(sheetState)}`}>
             <Drawer.Title className="sr-only">
               {resolveText(region.name, locale)} Regional Collection
             </Drawer.Title>
