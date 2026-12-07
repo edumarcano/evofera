@@ -12,7 +12,7 @@ import {
   getSpecimenById,
   type ContentRegistry,
 } from '@/content/registry';
-import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
+import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
@@ -43,11 +43,12 @@ function ChapterFrame({
   onOpenEvidence: () => void;
   children: ReactNode;
 }) {
-  const kindLabel = uiCopyEn.story.chapterKinds[chapter.kind];
+  const copy = getUiCopy(locale);
+  const kindLabel = copy.story.chapterKinds[chapter.kind];
   const numberLabel =
     chapterIndex !== undefined
-      ? `${uiCopyEn.story.chapterPrefix} ${String(chapterIndex + 1).padStart(2, '0')}`
-      : uiCopyEn.story.chapterPrefix;
+      ? `${copy.story.chapterPrefix} ${String(chapterIndex + 1).padStart(2, '0')}`
+      : copy.story.chapterPrefix;
 
   return (
     <article
@@ -99,6 +100,7 @@ function ChapterFrame({
               scientificEvaluation={media.scientificEvaluation}
               isConceptIllustration={media.isConceptIllustration}
               compact={true}
+              locale={locale}
             />
             <p className="text-[11px] text-[#275653]">{media.legalRights.attributionText}</p>
           </figcaption>
@@ -114,7 +116,7 @@ function ChapterFrame({
           <div className="min-w-0 flex-1 space-y-2">
             <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#275653]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
-              <span>{uiCopyEn.story.fields.claimsSummaryLabel}</span>
+              <span>{copy.story.fields.claimsSummaryLabel}</span>
             </p>
             <ul className="space-y-2">
               {chapter.claims.map((claim, idx) => (
@@ -122,7 +124,7 @@ function ChapterFrame({
                   key={idx}
                   className="flex flex-wrap items-baseline gap-2 rounded-xl border border-[#275653]/18 bg-white/70 px-3 py-2 text-xs leading-relaxed text-[#182E2C]"
                 >
-                  <EvidenceBadge level={claim.evidenceLevel} />
+                  <EvidenceBadge level={claim.evidenceLevel} locale={locale} />
                   <span>{resolveText(claim.text, locale)}</span>
                 </li>
               ))}
@@ -136,7 +138,7 @@ function ChapterFrame({
             data-testid={`chapter-evidence-btn-${chapter.id}`}
           >
             <BookOpen className="h-4 w-4 text-[#d2b27b]" aria-hidden="true" />
-            <span>{uiCopyEn.story.evidenceButton}</span>
+            <span>{copy.story.evidenceButton}</span>
           </button>
         </div>
       </footer>
@@ -152,6 +154,8 @@ function renderChapterBody(
   originRegion: string | undefined,
   registry: ContentRegistry
 ): ReactNode {
+  const copy = getUiCopy(locale);
+
   switch (chapter.kind) {
     case 'narrative':
       return (
@@ -164,15 +168,12 @@ function renderChapterBody(
       return (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {chapter.items.map((item, idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4"
-            >
+            <div key={idx} className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-[#113536]">
                   {resolveText(item.label, locale)}
                 </h3>
-                <EvidenceBadge level={item.evidenceLevel} />
+                <EvidenceBadge level={item.evidenceLevel} locale={locale} />
               </div>
               <p className="mt-1.5 text-sm font-semibold text-[#275653]">
                 {resolveText(item.metric, locale)}
@@ -191,9 +192,9 @@ function renderChapterBody(
           <div className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#113536]">
-                {uiCopyEn.story.fields.preservedElements}
+                {copy.story.fields.preservedElements}
               </h3>
-              <EvidenceBadge level="observed" />
+              <EvidenceBadge level="observed" locale={locale} />
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-[#182E2C]">
               {resolveText(chapter.preservedElements, locale)}
@@ -203,9 +204,9 @@ function renderChapterBody(
           <div className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#113536]">
-                {uiCopyEn.story.fields.inferredElements}
+                {copy.story.fields.inferredElements}
               </h3>
-              <EvidenceBadge level="inferred" />
+              <EvidenceBadge level="inferred" locale={locale} />
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-[#182E2C]">
               {resolveText(chapter.inferredElements, locale)}
@@ -215,9 +216,9 @@ function renderChapterBody(
           <div className="rounded-2xl border border-[#B58C4F]/50 bg-white/75 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#113536]">
-                {uiCopyEn.story.fields.uncertainQuestions}
+                {copy.story.fields.uncertainQuestions}
               </h3>
-              <EvidenceBadge level="uncertain" />
+              <EvidenceBadge level="uncertain" locale={locale} />
             </div>
             <p className="mt-2.5 text-sm leading-relaxed text-[#182E2C]">
               {resolveText(chapter.uncertainQuestions, locale)}
@@ -230,15 +231,12 @@ function renderChapterBody(
       return (
         <ol className="space-y-3 border-l-2 border-[#B58C4F] pl-4 sm:pl-5">
           {chapter.stages.map((stage, idx) => (
-            <li
-              key={idx}
-              className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4"
-            >
+            <li key={idx} className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-[#113536]">
                   {idx + 1}. {resolveText(stage.label, locale)}
                 </h3>
-                <EvidenceBadge level={stage.evidenceLevel} />
+                <EvidenceBadge level={stage.evidenceLevel} locale={locale} />
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-[#182E2C]">
                 {resolveText(stage.detail, locale)}
@@ -252,18 +250,15 @@ function renderChapterBody(
       return (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {chapter.stages.map((stage, idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4"
-            >
+            <div key={idx} className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold text-[#113536]">
                   {resolveText(stage.stageName, locale)}
                 </h3>
-                <EvidenceBadge level={stage.evidenceLevel} />
+                <EvidenceBadge level={stage.evidenceLevel} locale={locale} />
               </div>
               <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#275653]">
-                {uiCopyEn.story.fields.estimatedSize}: {resolveText(stage.estimatedSize, locale)}
+                {copy.story.fields.estimatedSize}: {resolveText(stage.estimatedSize, locale)}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-[#182E2C]">
                 {resolveText(stage.notes, locale)}
@@ -277,22 +272,19 @@ function renderChapterBody(
       return (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {chapter.measurements.map((measurement, idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4"
-            >
+            <div key={idx} className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#275653]">
                   {resolveText(measurement.label, locale)}
                 </h3>
-                <EvidenceBadge level={measurement.evidenceLevel} />
+                <EvidenceBadge level={measurement.evidenceLevel} locale={locale} />
               </div>
               <p className="font-display mt-2 text-2xl font-semibold text-[#113536]">
                 {resolveText(measurement.value, locale)}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#182E2C]">
                 <strong className="font-semibold text-[#113536]">
-                  {uiCopyEn.story.fields.method}:{' '}
+                  {copy.story.fields.method}:{' '}
                 </strong>
                 {resolveText(measurement.method, locale)}
               </p>
@@ -306,7 +298,7 @@ function renderChapterBody(
         <div className="space-y-4">
           <div className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
             <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
-              {uiCopyEn.story.fields.coexistingTaxa}
+              {copy.story.fields.coexistingTaxa}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#182E2C]">
               {resolveText(chapter.coexistingTaxaNote, locale)}
@@ -315,7 +307,7 @@ function renderChapterBody(
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
-              {uiCopyEn.story.fields.linkedSpecies}
+              {copy.story.fields.linkedSpecies}
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2.5">
               {chapter.linkedSpeciesSlugs.map((linkedSlug) => {
@@ -351,9 +343,9 @@ function renderChapterBody(
             <div className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#113536]">
-                  {uiCopyEn.story.fields.recoveredSummary}
+                  {copy.story.fields.recoveredSummary}
                 </h3>
-                <EvidenceBadge level="observed" />
+                <EvidenceBadge level="observed" locale={locale} />
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[#182E2C]">
                 {resolveText(chapter.recoveredSummary, locale)}
@@ -363,9 +355,9 @@ function renderChapterBody(
             <div className="rounded-2xl border border-[#B58C4F]/50 bg-white/75 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#113536]">
-                  {uiCopyEn.story.fields.reconstructedSummary}
+                  {copy.story.fields.reconstructedSummary}
                 </h3>
-                <EvidenceBadge level="inferred" />
+                <EvidenceBadge level="inferred" locale={locale} />
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[#182E2C]">
                 {resolveText(chapter.reconstructedSummary, locale)}
@@ -376,7 +368,7 @@ function renderChapterBody(
           {chapter.specimenIds.length > 0 && (
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
-                {uiCopyEn.story.fields.specimensHeading}
+                {copy.story.fields.specimensHeading}
               </p>
               <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {chapter.specimenIds.map((specId) => {
@@ -390,7 +382,7 @@ function renderChapterBody(
                       >
                         <span className="font-mono font-semibold text-[#113536]">{specId}</span>
                         <span className="text-[#275653]">
-                          {uiCopyEn.story.fields.specimenPendingLabel}
+                          {copy.story.fields.specimenPendingLabel}
                         </span>
                       </div>
                     );
@@ -417,7 +409,10 @@ function renderChapterBody(
                           {specimen.catalogNumber}
                           {specimen.nickname ? ` (${specimen.nickname})` : ''}
                         </span>
-                        <VerificationBadge state={specimen.scientificEvaluation.verificationState} />
+                        <VerificationBadge
+                          state={specimen.scientificEvaluation.verificationState}
+                          locale={locale}
+                        />
                       </div>
                       <p className="mt-1 text-[#275653]">
                         {specimen.formation} · {resolveText(specimen.localityLabel, locale)} (
@@ -427,13 +422,13 @@ function renderChapterBody(
                         {resolveText(specimen.preservedMaterial, locale)}
                       </p>
                       <p className="mt-1 text-[11px] text-[#275653]">{specimen.repository}</p>
-                      <div className="mt-3 pt-2 border-t border-[#275653]/15">
+                      <div className="mt-3 border-t border-[#275653]/15 pt-2">
                         <Link
                           href={inspectHref}
                           className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#113536] px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors hover:border-[#B58C4F] hover:bg-[#184849] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                           data-testid={`inspect-specimen-${specimen.id}`}
                         >
-                          <span>{uiCopyEn.fossilRecord.inspectSpecimenCta}</span>
+                          <span>{copy.fossilRecord.inspectSpecimenCta}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 text-[#d2b27b]" aria-hidden="true" />
                         </Link>
                       </div>
@@ -450,13 +445,13 @@ function renderChapterBody(
       return (
         <div className="rounded-2xl border border-[#B58C4F]/55 bg-white/80 p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
-            {uiCopyEn.story.fields.traitName}
+            {copy.story.fields.traitName}
           </p>
           <h3 className="font-display mt-1 text-2xl font-semibold text-[#113536]">
             {resolveText(chapter.traitName, locale)}
           </h3>
           <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
-            {uiCopyEn.story.fields.evolutionaryContext}
+            {copy.story.fields.evolutionaryContext}
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-[#182E2C]">
             {resolveText(chapter.evolutionaryContext, locale)}

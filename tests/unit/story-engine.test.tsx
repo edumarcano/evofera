@@ -19,7 +19,12 @@ import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { SpeciesStoryView } from '@/components/story/SpeciesStoryView';
 
 vi.mock('next/navigation', () => ({
+  usePathname: () => '/species/tyrannosaurus-rex',
   useSearchParams: () => new URLSearchParams('fromMa=70&fromRegion=western-north-america'),
+  useRouter: () => ({
+    replace: vi.fn(),
+    push: vi.fn(),
+  }),
 }));
 
 afterEach(cleanup);

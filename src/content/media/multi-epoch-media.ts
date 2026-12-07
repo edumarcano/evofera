@@ -7,10 +7,12 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/allosaurus-fragilis.webp',
     alt: {
       en: 'Living reconstruction of Allosaurus fragilis moving across a semi-arid Late Jurassic Morrison floodplain savanna.',
+      es: 'Reconstrucción en vida de Allosaurus fragilis desplazándose por una sabana semiárida de llanura aluvial de Morrison del Jurásico Tardío.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration of Allosaurus fragilis in Late Jurassic Morrison Formation lowlands.',
+      es: 'Ilustración conceptual provisional guiada por referencias de Allosaurus fragilis en las tierras bajas de la Formación Morrison del Jurásico Tardío.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -38,6 +40,7 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Skin texture, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.',
+        es: 'La textura de la piel, la coloración y la vegetación atmosférica son inferencias artísticas y no rasgos preservados directamente.',
       },
     },
   },
@@ -47,10 +50,12 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/stegosaurus-stenops.webp',
     alt: {
       en: 'Living reconstruction of Stegosaurus stenops walking through Late Jurassic Morrison fern-conifer savanna.',
+      es: 'Reconstrucción en vida de Stegosaurus stenops caminando por una sabana de helechos y coníferas de Morrison del Jurásico Tardío.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration of Stegosaurus stenops showing alternating dorsal plates and paired tail spikes.',
+      es: 'Ilustración conceptual provisional guiada por referencias de Stegosaurus stenops que muestra placas dorsales alternadas y pares de púas caudales.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -78,6 +83,7 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Disclosure: this concept plate renders the caudal spikes slightly upward-tilted; articulated osteology indicates a flatter, more laterally splayed tail-spike orientation in life. Plate coloration and keratin sheath thickness are inferred.',
+        es: 'Nota de transparencia: esta lámina conceptual representa las púas caudales ligeramente inclinadas hacia arriba; la osteología articulada indica una orientación más plana y abierta lateralmente en vida. La coloración de las placas y el grosor de las fundas de queratina son inferidos.',
       },
     },
   },
@@ -87,10 +93,12 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/herrerasaurus-ischigualastensis.webp',
     alt: {
       en: 'Living reconstruction of Herrerasaurus ischigualastensis crossing a Late Triassic volcanic ash floodplain in southwestern Gondwana.',
+      es: 'Reconstrucción en vida de Herrerasaurus ischigualastensis cruzando una llanura aluvial de ceniza volcánica del Triásico Tardío en el suroeste de Gondwana.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration of Herrerasaurus ischigualastensis in the Carnian Ischigualasto Rift Valley.',
+      es: 'Ilustración conceptual provisional guiada por referencias de Herrerasaurus ischigualastensis en el Valle del Rift de Ischigualasto durante el Carniense.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -118,6 +126,7 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Integumentary texture, coloration, and exact posture are inferred rather than preserved in Ischigualasto fossils.',
+        es: 'La textura tegumentaria, la coloración y la postura exacta son inferidas y no están preservadas en los fósiles de Ischigualasto.',
       },
     },
   },
@@ -127,10 +136,12 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/eoraptor-lunensis.webp',
     alt: {
       en: 'Living reconstruction of Eoraptor lunensis foraging beside Late Triassic horsetails and ferns in the Ischigualasto Rift Valley.',
+      es: 'Reconstrucción en vida de Eoraptor lunensis buscando alimento junto a equisetos y helechos del Triásico Tardío en el Valle del Rift de Ischigualasto.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration of the small (~1 m) early saurischian Eoraptor lunensis.',
+      es: 'Ilustración conceptual provisional guiada por referencias del pequeño saurisquio temprano (~1 m) Eoraptor lunensis.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -158,6 +169,7 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Coloration and integument are inferred; phylogenetic position near basal Theropoda vs. basal Sauropodomorpha remains actively studied.',
+        es: 'La coloración y el tegumento son inferidos; su posición filogenética cerca de Theropoda basal frente a Sauropodomorpha basal sigue siendo objeto de estudio activo.',
       },
     },
   },

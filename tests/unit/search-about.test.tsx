@@ -8,7 +8,12 @@ import { SearchDialog } from '@/components/search/SearchDialog';
 import { AboutDirectoryView } from '@/components/about/AboutDirectoryView';
 
 vi.mock('next/navigation', () => ({
+  usePathname: () => '/about',
   useSearchParams: () => new URLSearchParams('ma=150&region=morrison-basin'),
+  useRouter: () => ({
+    replace: vi.fn(),
+    push: vi.fn(),
+  }),
 }));
 
 afterEach(cleanup);
@@ -29,6 +34,16 @@ describe('Atlas Search index & SearchDialog', () => {
 
     const triassicResults = searchAtlasContent('230');
     expect(triassicResults.epochs.some((item) => item.id === 'late-triassic-230ma')).toBe(true);
+
+    // Cross-language search matches both EN and ES fields while keeping active locale href
+    const esCrossMatch = searchAtlasContent('Late Cretaceous', { locale: 'es' });
+    expect(esCrossMatch.epochs.some((item) => item.id === 'maastrichtian-70ma')).toBe(true);
+    expect(esCrossMatch.epochs.find((item) => item.id === 'maastrichtian-70ma')?.href).toBe(
+      '/?ma=70&locale=es'
+    );
+
+    const dietEsMatch = searchAtlasContent('Carnívoro', { locale: 'es' });
+    expect(dietEsMatch.species.some((item) => item.id === 'tyrannosaurus-rex')).toBe(true);
   });
 
   it('opens SearchDialog, filters live, clears input, and closes on Escape', () => {

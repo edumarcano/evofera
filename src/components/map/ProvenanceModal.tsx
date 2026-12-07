@@ -1,8 +1,10 @@
 'use client';
 
+import { useRef } from 'react';
 import { BookOpen, ShieldCheck, X } from 'lucide-react';
 import type { PaleoSnapshotRecord } from '@/lib/schemas/science';
-import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
+import { useDialogFocusTrap } from '@/lib/ui/use-dialog-focus-trap';
+import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 
 export function ProvenanceModal({
@@ -16,6 +18,17 @@ export function ProvenanceModal({
   snapshot: PaleoSnapshotRecord;
   locale?: LocaleCode;
 }) {
+  const copy = getUiCopy(locale);
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useDialogFocusTrap({
+    open,
+    onClose,
+    containerRef: dialogPanelRef,
+    initialFocusRef: closeBtnRef,
+  });
+
   if (!open) return null;
 
   return (
@@ -29,18 +42,23 @@ export function ProvenanceModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl sm:rounded-2xl sm:p-6">
+      <div
+        ref={dialogPanelRef}
+        tabIndex={-1}
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl focus:outline-none sm:rounded-2xl sm:p-6"
+      >
         <div className="flex items-start justify-between gap-4 border-b border-[#182E2C]/15 pb-4">
           <div>
             <h2 id="provenance-title" className="font-display text-2xl font-semibold text-[#113536]">
-              {uiCopyEn.provenance.title}
+              {copy.provenance.title}
             </h2>
-            <p className="mt-1 text-sm text-[#275653]">{uiCopyEn.provenance.subtitle}</p>
+            <p className="mt-1 text-sm text-[#275653]">{copy.provenance.subtitle}</p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label={uiCopyEn.controls.closePanel}
+            aria-label={copy.controls.closePanel}
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#182E2C]/20 text-[#113536] transition-colors hover:bg-[#113536]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
             data-testid="close-provenance-btn"
           >
@@ -51,28 +69,28 @@ export function ProvenanceModal({
         <section className="mt-4">
           <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <ShieldCheck className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-            {uiCopyEn.provenance.scientificHeading}
+            {copy.provenance.scientificHeading}
           </h3>
 
           <dl className="mt-3 grid grid-cols-1 gap-2 rounded-xl border border-[#182E2C]/12 bg-white/60 p-3.5 text-xs sm:grid-cols-2">
             <div>
-              <dt className="text-[#275653]">{uiCopyEn.provenance.modelAgeField}</dt>
+              <dt className="text-[#275653]">{copy.provenance.modelAgeField}</dt>
               <dd className="font-semibold text-[#113536]">
-                {snapshot.plateModelAgeMa} Ma (PALEOMAP)
+                {snapshot.plateModelAgeMa} Ma {copy.provenance.paleomapSuffix}
               </dd>
             </div>
             <div>
-              <dt className="text-[#275653]">{uiCopyEn.provenance.projectionField}</dt>
-              <dd className="font-semibold text-[#113536]">Equal Earth (EPSG:8857)</dd>
+              <dt className="text-[#275653]">{copy.provenance.projectionField}</dt>
+              <dd className="font-semibold text-[#113536]">{copy.provenance.projectionValue}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-[#275653]">{uiCopyEn.provenance.stratigraphicField}</dt>
+              <dt className="text-[#275653]">{copy.provenance.stratigraphicField}</dt>
               <dd className="font-medium text-[#182E2C]">
                 {resolveText(snapshot.stratigraphicAgeNote, locale)}
               </dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-[#275653]">{uiCopyEn.provenance.collectionField}</dt>
+              <dt className="text-[#275653]">{copy.provenance.collectionField}</dt>
               <dd className="font-medium text-[#182E2C]">
                 {resolveText(snapshot.intendedCollectionWindow, locale)}
               </dd>
@@ -89,7 +107,7 @@ export function ProvenanceModal({
         <section className="mt-5 border-t border-[#182E2C]/15 pt-4">
           <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <BookOpen className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-            {uiCopyEn.provenance.legalHeading}
+            {copy.provenance.legalHeading}
           </h3>
 
           <div className="mt-3 space-y-3">
@@ -101,15 +119,18 @@ export function ProvenanceModal({
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h4 className="font-semibold text-[#113536]">{ds.title}</h4>
                   <div className="flex flex-wrap gap-1.5">
-                    <EvidenceBadge level={ds.scientificEvaluation.status} />
-                    <VerificationBadge state={ds.scientificEvaluation.verificationState} />
+                    <EvidenceBadge level={ds.scientificEvaluation.status} locale={locale} />
+                    <VerificationBadge
+                      state={ds.scientificEvaluation.verificationState}
+                      locale={locale}
+                    />
                     <a
                       href={ds.legalRights.licenseUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center rounded-full border border-[#275653] bg-[#0b2324] px-2.5 py-0.5 text-[11px] font-medium text-[#c8e0dd] underline-offset-2 hover:underline"
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#275653] bg-[#0b2324] px-3 text-[11px] font-medium text-[#c8e0dd] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                     >
-                      {uiCopyEn.provenance.licenseLabel}: {ds.legalRights.license}
+                      {copy.provenance.licenseLabel}: {ds.legalRights.license}
                     </a>
                   </div>
                 </div>
@@ -121,9 +142,9 @@ export function ProvenanceModal({
                   href={ds.sourceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-block font-medium text-[#113536] underline underline-offset-4 hover:text-[#B58C4F]"
+                  className="mt-2 inline-flex min-h-11 items-center font-medium text-[#113536] underline underline-offset-4 hover:text-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                 >
-                  Source record ({ds.sourceUrl})
+                  {copy.provenance.sourceRecordPrefix} ({ds.sourceUrl})
                 </a>
               </article>
             ))}

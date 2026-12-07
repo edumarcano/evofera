@@ -7,10 +7,12 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/tyrannosaurus-rex.webp',
     alt: {
       en: 'Living reconstruction of Tyrannosaurus rex moving through a misty Late Cretaceous coastal floodplain forest in Laramidia.',
+      es: 'Reconstrucción en vida de Tyrannosaurus rex desplazándose por un bosque costero de llanura aluvial con bruma del Cretácico Tardío en Laramidia.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration depicting an adult Tyrannosaurus rex in Late Maastrichtian coastal lowlands.',
+      es: 'Ilustración conceptual provisional guiada por referencias que representa a un Tyrannosaurus rex adulto en tierras bajas costeras del Maastrichtiense Tardío.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -46,6 +48,7 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Soft-tissue integument, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.',
+        es: 'El tegumento de tejidos blandos, la coloración y la vegetación atmosférica son inferencias artísticas y no rasgos preservados directamente.',
       },
     },
   },
@@ -55,10 +58,12 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/triceratops-horridus.webp',
     alt: {
       en: 'Living reconstruction of Triceratops horridus foraging along a vegetated river margin in Late Cretaceous western North America.',
+      es: 'Reconstrucción en vida de Triceratops horridus alimentándose junto a una ribera con vegetación del Cretácico Tardío en el oeste de Norteamérica.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration showing the broad solid frill, long brow horns, and modest nasal horn typical of Triceratops horridus.',
+      es: 'Ilustración conceptual provisional guiada por referencias que muestra la amplia gola maciza, los largos cuernos supraorbitales y el modesto cuerno nasal propios de Triceratops horridus.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -99,6 +104,7 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Skin patterning, coloration, and horn-sheath length beyond the bony horn cores are inferred.',
+        es: 'El patrón cutáneo, la coloración y la longitud de las fundas queratinosas más allá de los núcleos óseos de los cuernos son inferidos.',
       },
     },
   },
@@ -108,10 +114,12 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/species/edmontosaurus-annectens.webp',
     alt: {
       en: 'Living reconstruction of Edmontosaurus annectens walking quadrupedally across a Late Maastrichtian coastal delta plain.',
+      es: 'Reconstrucción en vida de Edmontosaurus annectens caminando de forma cuadrúpeda por una llanura deltaica costera del Maastrichtiense Tardío.',
     },
     aspectHint: 'landscape',
     caption: {
       en: 'Provisional reference-guided concept illustration informed by skeletal and skin-impression ("mummy") specimens of Edmontosaurus annectens.',
+      es: 'Ilustración conceptual provisional guiada por referencias e informada por especímenes esqueléticos y con impresiones cutáneas («momias») de Edmontosaurus annectens.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -152,6 +160,7 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
       ],
       notes: {
         en: 'Scale distribution follows preserved skin impressions, whereas coloration and soft-tissue shading remain inferred.',
+        es: 'La distribución de las escamas sigue las impresiones cutáneas preservadas, mientras que la coloración y el sombreado de tejidos blandos siguen siendo inferidos.',
       },
     },
   },
@@ -161,6 +170,7 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/silhouettes/tyrannosaurus-rex.svg',
     alt: {
       en: 'Side-profile silhouette of Tyrannosaurus rex.',
+      es: 'Silueta de perfil lateral de Tyrannosaurus rex.',
     },
     aspectHint: 'landscape',
     isConceptIllustration: false,
@@ -192,6 +202,7 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/silhouettes/triceratops-horridus.svg',
     alt: {
       en: 'Side-profile silhouette of Triceratops horridus.',
+      es: 'Silueta de perfil lateral de Triceratops horridus.',
     },
     aspectHint: 'landscape',
     isConceptIllustration: false,
@@ -223,6 +234,7 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     src: '/media/silhouettes/edmontosaurus-annectens.svg',
     alt: {
       en: 'Side-profile silhouette of Edmontosaurus annectens.',
+      es: 'Silueta de perfil lateral de Edmontosaurus annectens.',
     },
     aspectHint: 'landscape',
     isConceptIllustration: false,

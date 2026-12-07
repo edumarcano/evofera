@@ -36,9 +36,7 @@ export function NonModalBottomSheet({
   const handlePointerDown = (e: PointerEvent<HTMLElement>) => {
     const target = e.target as HTMLElement | null;
     if (
-      target?.closest(
-        'button, a, input, select, textarea, [data-sheet-no-drag], [data-vaul-no-drag]'
-      )
+      target?.closest('button, a, input, select, textarea, [data-sheet-no-drag]')
     ) {
       dragStartYRef.current = null;
       return;

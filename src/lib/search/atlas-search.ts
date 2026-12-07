@@ -1,6 +1,6 @@
-import type { LocaleCode } from '@/lib/schemas/science';
+import type { LocaleCode, LocalizedText } from '@/lib/schemas/science';
 import { buildExploreUrl } from '@/lib/state/explore-url';
-import { resolveText } from '@/content/locales/en';
+import { resolveText, uiCopyEn } from '@/content/locales/en';
 import {
   CONTENT_REGISTRY,
   getRegionBySlug,
@@ -22,6 +22,11 @@ export interface GroupedSearchResults {
   species: SearchResultItem[];
   specimens: SearchResultItem[];
   totalCount: number;
+}
+
+function textVariants(text: LocalizedText | undefined): string[] {
+  if (!text) return [];
+  return text.es ? [text.en, text.es] : [text.en];
 }
 
 export function searchAtlasContent(
@@ -54,9 +59,9 @@ export function searchAtlasContent(
     .sort((a, b) => b.plateModelAgeMa - a.plateModelAgeMa)
     .filter((snap) =>
       matches([
-        resolveText(snap.title, locale),
-        resolveText(snap.eraLabel, locale),
-        resolveText(snap.intendedCollectionWindow, locale),
+        ...textVariants(snap.title),
+        ...textVariants(snap.eraLabel),
+        ...textVariants(snap.intendedCollectionWindow),
         `${snap.plateModelAgeMa} Ma`,
         String(snap.plateModelAgeMa),
         snap.plateModelName,
@@ -73,10 +78,10 @@ export function searchAtlasContent(
   const regions: SearchResultItem[] = registry.regions
     .filter((region) =>
       matches([
-        resolveText(region.name, locale),
-        resolveText(region.paleoLandmass, locale),
-        resolveText(region.hook, locale),
-        resolveText(region.fossilWindowLabel, locale),
+        ...textVariants(region.name),
+        ...textVariants(region.paleoLandmass),
+        ...textVariants(region.hook),
+        ...textVariants(region.fossilWindowLabel),
         region.slug,
       ])
     )
@@ -103,10 +108,11 @@ export function searchAtlasContent(
     .filter((sp) =>
       matches([
         sp.binomialName,
-        sp.commonLabel ? resolveText(sp.commonLabel, locale) : undefined,
-        resolveText(sp.cladeLabel, locale),
+        ...textVariants(sp.commonLabel),
+        ...textVariants(sp.cladeLabel),
         sp.dietCategory,
-        resolveText(sp.hook, locale),
+        ...textVariants(uiCopyEn.diets[sp.dietCategory]),
+        ...textVariants(sp.hook),
         sp.slug,
       ])
     )
@@ -137,7 +143,7 @@ export function searchAtlasContent(
         spec.catalogNumber,
         spec.nickname,
         spec.formation,
-        resolveText(spec.localityLabel, locale),
+        ...textVariants(spec.localityLabel),
         spec.repository,
         spec.speciesSlug,
         spec.id,

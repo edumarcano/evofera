@@ -9,6 +9,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     repository: 'Smithsonian National Museum of Natural History (NMNH; USACE loan)',
     localityLabel: {
       en: 'McCone County, Montana, USA',
+      es: 'Condado de McCone, Montana, EE. UU.',
     },
     formation: 'Hell Creek Formation',
     ageRangeMa: [67.2, 66],
@@ -16,12 +17,15 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     coordinatesLonLat: [-105.76, 47.63],
     preservedMaterial: {
       en: 'Partial (~46%) skeleton discovered in 1988 preserving substantial skull and jaw elements, vertebrae, ribs, pelvic bones, hindlimbs, and one of the first articulated Tyrannosaurus rex forelimbs.',
+      es: 'Esqueleto parcial (~46 %) descubierto en 1988 que preserva numerosos elementos del cráneo y la mandíbula, vértebras, costillas, huesos pélvicos, extremidades posteriores y una de las primeras extremidades anteriores articuladas de Tyrannosaurus rex.',
     },
     reconstructedNote: {
       en: 'Unpreserved skeletal elements are supplemented with casts in the Smithsonian David H. Koch Hall of Fossils – Deep Time dynamic mount.',
+      es: 'Los elementos esqueléticos no preservados se completan con réplicas en el montaje dinámico del Salón de Fósiles David H. Koch – Deep Time del Smithsonian.',
     },
     revealsNote: {
       en: 'Directly established Tyrannosaurus rex forelimb proportions and associated cranial-postcranial anatomy in the Hell Creek Formation.',
+      es: 'Estableció directamente las proporciones de la extremidad anterior y la anatomía craneal-poscraneal asociada de Tyrannosaurus rex en la Formación Hell Creek.',
     },
     scientificEvaluation: {
       status: 'observed',
@@ -48,6 +52,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
       ],
       notes: {
         en: 'Coordinates represent the generalized McCone County centroid rather than restricted quarry coordinates.',
+        es: 'Las coordenadas representan el centroide generalizado del condado de McCone y no las coordenadas restringidas de la cantera.',
       },
     },
   },
@@ -59,6 +64,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     repository: 'Field Museum of Natural History (FMNH)',
     localityLabel: {
       en: 'Ziebach County, South Dakota, USA',
+      es: 'Condado de Ziebach, Dakota del Sur, EE. UU.',
     },
     formation: 'Hell Creek Formation',
     ageRangeMa: [67.2, 66],
@@ -66,12 +72,15 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     coordinatesLonLat: [-101.66, 44.98],
     preservedMaterial: {
       en: 'Approximately 90% complete skeleton discovered August 12, 1990, preserving a CT-scanned skull, articulated vertebral series, ribs, gastralia, pelvic girdle, and limb bones with extensive healed and infectious pathologies.',
+      es: 'Esqueleto completo en aproximadamente un 90 % descubierto el 12 de agosto de 1990, que conserva un cráneo escaneado por TC, serie vertebral articulada, costillas, gastralia, cintura pélvica y huesos de las extremidades con extensas patologías cicatrizadas e infecciosas.',
     },
     reconstructedNote: {
       en: 'Minor missing distal elements and a lightweight cast skull are used on the mounted skeleton while the heavy original fossil skull is displayed separately.',
+      es: 'En el esqueleto montado se emplean elementos distales menores faltantes y una réplica ligera del cráneo, mientras el pesado cráneo fósil original se exhibe por separado.',
     },
     revealsNote: {
       en: 'High-resolution CT cranial anatomy, adult mass estimates, and documented bone injuries survived during life.',
+      es: 'Anatomía craneal por TC de alta resolución, estimaciones de masa corporal adulta y lesiones óseas documentadas a las que sobrevivió en vida.',
     },
     scientificEvaluation: {
       status: 'observed',
@@ -94,6 +103,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
       ],
       notes: {
         en: 'Discovered August 12, 1990; coordinates represent the generalized Ziebach County centroid.',
+        es: 'Descubierto el 12 de agosto de 1990; las coordenadas representan el centroide generalizado del condado de Ziebach.',
       },
     },
   },
@@ -105,6 +115,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     repository: 'Museum of the Rockies (MOR)',
     localityLabel: {
       en: 'Garfield County, Montana, USA',
+      es: 'Condado de Garfield, Montana, EE. UU.',
     },
     formation: 'Hell Creek Formation',
     ageRangeMa: [67.2, 66],
@@ -112,12 +123,15 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     coordinatesLonLat: [-106.99, 47.28],
     preservedMaterial: {
       en: 'Partial postcranial skeleton (femora, tibiae, pelvic, and vertebral elements) with disarticulated cranial elements, preserving medullary bone inside the femur and mineralized microvascular soft-tissue structures.',
+      es: 'Esqueleto poscraneal parcial (fémures, tibias y elementos pélvicos y vertebrales) con elementos craneales desarticulados, que preserva hueso medular en el interior del fémur y estructuras microvasculares de tejido blando mineralizadas.',
     },
     reconstructedNote: {
       en: 'Does not preserve a complete skull or full skeleton; missing elements in comparative diagrams are inferred from other T. rex specimens, and soft-tissue molecular longevity versus diagenetic stabilization remains actively studied.',
+      es: 'No conserva un cráneo completo ni un esqueleto íntegro; los elementos faltantes en diagramas comparativos se infieren a partir de otros especímenes de T. rex, y la longevidad molecular del tejido blando frente a la estabilización diagenética sigue siendo objeto de estudio activo.',
     },
     revealsNote: {
       en: 'Medullary bone tissue providing direct reproductive-status evidence in an individual Tyrannosaurus rex alongside mineralized microstructure studies.',
+      es: 'Tejido de hueso medular que aporta evidencia directa del estado reproductivo en un individuo de Tyrannosaurus rex, junto con estudios de microestructuras mineralizadas.',
     },
     scientificEvaluation: {
       status: 'observed',
@@ -152,6 +166,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
       ],
       notes: {
         en: 'Coordinates represent the generalized Garfield County centroid; disarticulated cranial elements only.',
+        es: 'Las coordenadas representan el centroide generalizado del condado de Garfield; únicamente se conservan elementos craneales desarticulados.',
       },
     },
   },
@@ -162,6 +177,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     repository: 'Smithsonian National Museum of Natural History (NMNH)',
     localityLabel: {
       en: 'Niobrara County (historically Converse County), Wyoming, USA',
+      es: 'Condado de Niobrara (históricamente condado de Converse), Wyoming, EE. UU.',
     },
     formation: 'Lance Formation',
     ageRangeMa: [68, 66.5],
@@ -169,12 +185,15 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     coordinatesLonLat: [-104.47, 43.06],
     preservedMaterial: {
       en: 'Well-preserved Triceratops horridus skull preserving the brow horns, orbits, and solid parietosquamosal frill, missing the anterior snout portion.',
+      es: 'Cráneo bien preservado de Triceratops horridus que conserva los cuernos supraorbitales, las órbitas y la gola parietoescamosa maciza, aunque falta la porción anterior del hocico.',
     },
     reconstructedNote: {
       en: 'The missing anterior rostrum was restored in plaster, and the skull served as a primary cranial reference in early composite Smithsonian Triceratops mounts (USNM PAL 500000 composite framework).',
+      es: 'El rostro anterior faltante fue restaurado en yeso, y el cráneo sirvió como referencia craneal principal en los primeros montajes compuestos de Triceratops del Smithsonian (armazón compuesto USNM PAL 500000).',
     },
     revealsNote: {
       en: 'Documents classic Triceratops horridus Lance Formation cranial proportions, brow-horn curvature, and solid frill anatomy.',
+      es: 'Documenta las proporciones craneales clásicas de Triceratops horridus de la Formación Lance, la curvatura de los cuernos supraorbitales y la anatomía de la gola maciza.',
     },
     scientificEvaluation: {
       status: 'observed',
@@ -195,6 +214,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
       ],
       notes: {
         en: 'Coordinates represent the generalized Niobrara County centroid reflecting historic Converse County collection records.',
+        es: 'Las coordenadas representan el centroide generalizado del condado de Niobrara, reflejando registros históricos del condado de Converse.',
       },
     },
   },
@@ -206,6 +226,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     repository: 'North Dakota Geological Survey (NDGS) State Fossil Collection',
     localityLabel: {
       en: 'Slope County, North Dakota, USA',
+      es: 'Condado de Slope, Dakota del Norte, EE. UU.',
     },
     formation: 'Hell Creek Formation',
     ageRangeMa: [67.2, 66],
@@ -213,12 +234,15 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     coordinatesLonLat: [-103.46, 46.45],
     preservedMaterial: {
       en: 'Articulated postcranial skeleton preserving a 3D fossilized skin envelope with tuberculate scales, midline features, keratinous ungual (hoof-like) limb sheaths, and perimortem carnivore bite marks (skull not preserved).',
+      es: 'Esqueleto poscraneal articulado que conserva una envoltura de piel fosilizada en 3D con escamas tuberculadas, rasgos en la línea media, estuches ungueales queratinosos (similares a pezuñas) en las extremidades y marcas perimortem de mordeduras de carnívoros (cráneo no preservado).',
     },
     reconstructedNote: {
       en: 'Lacks a preserved skull; cranial form, living coloration, and internal organs are absent and remain reconstructed inferences.',
+      es: 'Carece de cráneo preservado; la forma craneal, la coloración en vida y los órganos internos están ausentes y permanecen como inferencias reconstruidas.',
     },
     revealsNote: {
       en: 'Demonstrates that partial scavenging vented decay gases, allowing the deflated skin envelope and keratinous ungual sheaths to dry and cast in 3D prior to burial.',
+      es: 'Demuestra que el carroñeo parcial liberó los gases de descomposición, permitiendo que la envoltura cutánea desinflada y los estuches ungueales queratinosos se secaran y formaran un molde en 3D antes del enterramiento.',
     },
     scientificEvaluation: {
       status: 'observed',
@@ -235,6 +259,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
       ],
       notes: {
         en: 'Skull is not preserved in NDGS 2000; coordinates represent the generalized Slope County centroid.',
+        es: 'El cráneo no está preservado en NDGS 2000; las coordenadas representan el centroide generalizado del condado de Slope.',
       },
     },
   },
@@ -246,6 +271,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     repository: 'American Museum of Natural History (AMNH)',
     localityLabel: {
       en: 'Niobrara County (historically Converse County), Wyoming, USA',
+      es: 'Condado de Niobrara (históricamente condado de Converse), Wyoming, EE. UU.',
     },
     formation: 'Lance Formation',
     ageRangeMa: [68, 66],
@@ -253,12 +279,15 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     coordinatesLonLat: [-104.47, 43.06],
     preservedMaterial: {
       en: 'Nearly complete articulated skeleton excavated in 1908 encased in extensive fossilized skin impressions across the torso, neck, and limbs.',
+      es: 'Esqueleto articulado casi completo excavado en 1908, envuelto en extensas impresiones de piel fosilizada a lo largo del torso, el cuello y las extremidades.',
     },
     reconstructedNote: {
       en: 'Minor missing distal elements and unpreserved soft-tissue pigmentation and viscera remain inferred from comparative anatomy.',
+      es: 'Elementos distales menores faltantes y la pigmentación de tejidos blandos y vísceras no preservadas se infieren a partir de la anatomía comparada.',
     },
     revealsNote: {
       en: 'Landmark 1908 Lance Formation specimen documenting articulated hadrosaurid posture and regional scale envelopes.',
+      es: 'Espécimen emblemático de 1908 de la Formación Lance que documenta la postura articulada de hadrosáuridos y las envolturas regionales de escamas.',
     },
     scientificEvaluation: {
       status: 'observed',
@@ -280,6 +309,7 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
       ],
       notes: {
         en: 'Coordinates represent the generalized Niobrara County centroid reflecting historic Converse County collection records.',
+        es: 'Las coordenadas representan el centroide generalizado del condado de Niobrara, reflejando registros históricos del condado de Converse.',
       },
     },
   },

@@ -31,7 +31,7 @@ import {
   getSnapshotByMa,
   getSpeciesForRegion,
 } from '@/content/registry';
-import { resolveText, uiCopyEn } from '@/content/locales/en';
+import { getUiCopy, resolveText } from '@/content/locales/en';
 import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
 import { ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { TimelineBar } from '@/components/map/TimelineBar';
@@ -103,6 +103,7 @@ export default function AncientEarthMap() {
   const searchParams = useSearchParams();
   const exploreState = useMemo(() => parseExploreState(searchParams), [searchParams]);
   const locale = exploreState.locale ?? 'en';
+  const copy = getUiCopy(locale);
 
   const snapshot = useMemo(
     () =>
@@ -127,6 +128,7 @@ export default function AncientEarthMap() {
   const mapHostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
   const regionLayerRef = useRef<VectorLayer | null>(null);
+  const labelsSourceRef = useRef<VectorSource | null>(null);
   const lastCameraSlugRef = useRef<string | null | undefined>(undefined);
 
   const [markerHosts, setMarkerHosts] = useState<Record<string, HTMLDivElement>>({});
@@ -145,7 +147,7 @@ export default function AncientEarthMap() {
     const items: NavLinkItem[] = [
       {
         id: 'explore',
-        label: uiCopyEn.nav.explore,
+        label: copy.nav.explore,
         href: buildExploreUrl('/', {
           ma: snapshot.plateModelAgeMa,
           region: selectedSlug ?? undefined,
@@ -157,7 +159,7 @@ export default function AncientEarthMap() {
     if (primaryRegion) {
       items.push({
         id: 'ecosystems',
-        label: uiCopyEn.nav.ecosystems,
+        label: copy.nav.ecosystems,
         href: buildExploreUrl(
           `/ecosystems/${selectedSlug ?? primaryRegion.slug}`,
           {
@@ -176,7 +178,7 @@ export default function AncientEarthMap() {
     if (featuredSpeciesSlug) {
       items.push({
         id: 'species',
-        label: uiCopyEn.nav.species,
+        label: copy.nav.species,
         href: buildExploreUrl(
           `/species/${featuredSpeciesSlug}`,
           {
@@ -190,7 +192,7 @@ export default function AncientEarthMap() {
     }
     items.push({
       id: 'fossil-record',
-      label: uiCopyEn.nav.fossilRecord,
+      label: copy.nav.fossilRecord,
       href: buildExploreUrl(
         '/fossil-record',
         {
@@ -204,7 +206,7 @@ export default function AncientEarthMap() {
     });
     items.push({
       id: 'about',
-      label: uiCopyEn.nav.about,
+      label: copy.nav.about,
       href: buildExploreUrl('/about', {
         ma: snapshot.plateModelAgeMa,
         region: selectedSlug ?? primaryRegion?.slug,
@@ -212,7 +214,7 @@ export default function AncientEarthMap() {
       }),
     });
     return items;
-  }, [snapshot.plateModelAgeMa, selectedSlug, selectedSpecies, primaryRegion, locale]);
+  }, [snapshot.plateModelAgeMa, selectedSlug, selectedSpecies, primaryRegion, locale, copy.nav]);
 
   const selectRegion = useCallback(
     (slug: string | null) => {
@@ -358,22 +360,15 @@ export default function AncientEarthMap() {
     });
     regionLayerRef.current = regionLayer;
 
-    const labelFeatures = snapshot.labels.map((item) => {
-      const [x, y] = lonLatToEqEarth(item.paleoLonLat[0], item.paleoLonLat[1]);
-      return new Feature({
-        geometry: new Point([x, y]),
-        labelKind: item.kind,
-        labelText: resolveText(item.text, locale).toUpperCase(),
-        minZoom: item.minZoom ?? -1,
-      });
-    });
+    const labelsSource = new VectorSource();
+    labelsSourceRef.current = labelsSource;
 
     const computedRoot = getComputedStyle(document.documentElement);
     const displayFont = computedRoot.getPropertyValue('--font-display').trim() || 'Georgia, serif';
     const sansFont = computedRoot.getPropertyValue('--font-sans').trim() || 'system-ui, sans-serif';
 
     const labelsLayer = new VectorLayer({
-      source: new VectorSource({ features: labelFeatures }),
+      source: labelsSource,
       declutter: true,
       style: (feature, resolution) => {
         const minZoom = feature.get('minZoom') as number;
@@ -502,11 +497,29 @@ export default function AncientEarthMap() {
     return () => {
       window.removeEventListener('resize', onResize);
       setMarkerHosts({});
+      labelsSourceRef.current = null;
       map.setTarget(undefined);
       mapRef.current = null;
       lastCameraSlugRef.current = undefined;
     };
-  }, [snapshot, regions, locale]);
+  }, [snapshot, regions]);
+
+  useEffect(() => {
+    const source = labelsSourceRef.current;
+    if (!source) return;
+    source.clear();
+    source.addFeatures(
+      snapshot.labels.map((item) => {
+        const [x, y] = lonLatToEqEarth(item.paleoLonLat[0], item.paleoLonLat[1]);
+        return new Feature({
+          geometry: new Point([x, y]),
+          labelKind: item.kind,
+          labelText: resolveText(item.text, locale).toUpperCase(),
+          minZoom: item.minZoom ?? -1,
+        });
+      })
+    );
+  }, [snapshot, locale]);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -529,6 +542,7 @@ export default function AncientEarthMap() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       if (e.key === 'Escape') {
         if (provenanceOpen) setProvenanceOpen(false);
         else if (selectedSlug) clearSelection();
@@ -546,7 +560,7 @@ export default function AncientEarthMap() {
         tabIndex={0}
         className="evo-map-surface h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F]"
         role="region"
-        aria-label={`${uiCopyEn.a11y.mapRegionLabelPrefix} ${resolveText(snapshot.title, locale)}`}
+        aria-label={`${copy.a11y.mapRegionLabelPrefix} ${resolveText(snapshot.title, locale)}`}
         data-testid="paleomap-canvas"
         data-map-ready={mapReady ? 'true' : 'false'}
         data-selected-region={selectedSlug ?? ''}
@@ -568,8 +582,8 @@ export default function AncientEarthMap() {
             type="button"
             onClick={() => selectRegion(isSelected ? null : region.slug)}
             aria-pressed={isSelected}
-            aria-label={`${uiCopyEn.a11y.selectRegionPrefix} ${resolveText(region.name, locale)} (${resolveText(region.paleoLandmass, locale)})`}
-            className={`group relative flex h-11 w-11 items-center justify-center rounded-full transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d2b27b] ${
+            aria-label={`${copy.a11y.selectRegionPrefix} ${resolveText(region.name, locale)} (${resolveText(region.paleoLandmass, locale)})`}
+            className={`group relative flex h-12 w-12 items-center justify-center rounded-full transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d2b27b] ${
               isSelected ? 'scale-110' : 'hover:scale-105'
             }`}
             data-testid={`marker-${region.slug}`}
@@ -597,21 +611,25 @@ export default function AncientEarthMap() {
       <SiteHeader
         locale={locale}
         eraBadge={resolveText(snapshot.eraLabel, locale)}
-        modelAgePill={`~${snapshot.plateModelAgeMa} Ma Reconstruction`}
+        modelAgePill={`~${snapshot.plateModelAgeMa} ${copy.snapshot.modelReconstructionSuffix}`}
         navLinks={navLinks}
         onOpenSources={() => setProvenanceOpen(true)}
-        sourcesLabel={uiCopyEn.controls.openProvenance}
+        sourcesLabel={copy.controls.openProvenance}
         originMa={snapshot.plateModelAgeMa}
         originRegion={selectedSlug ?? primaryRegion?.slug}
       />
 
       {/* Desktop Telemetry / Model Reminder */}
       <div className="pointer-events-none fixed bottom-20 left-4 z-10 hidden items-center gap-2 rounded-full border border-[#275653]/70 bg-[#0b2324]/80 px-3.5 py-1.5 text-[11px] text-[#a9cac6] backdrop-blur-sm lg:flex">
-        <span>Equal Earth (EPSG:8857)</span>
+        <span>{copy.map.projectionBadge}</span>
         <span aria-hidden="true">·</span>
-        <span>PALEOMAP {snapshot.plateModelAgeMa} Ma + PBDB Coastlines</span>
+        <span>
+          PALEOMAP {snapshot.plateModelAgeMa} {copy.map.modelCoastlinesSuffix}
+        </span>
         <span aria-hidden="true">·</span>
-        <span>Zoom {zoomLevel}</span>
+        <span>
+          {copy.map.zoomLabel} {zoomLevel}
+        </span>
       </div>
 
       {/* Multi-Epoch Chronological Timeline Bar (230 Ma -> 150 Ma -> 70 Ma) */}
@@ -623,6 +641,7 @@ export default function AncientEarthMap() {
           router.push(buildExploreUrl('/', { ma, locale }), { scroll: false });
         }}
         hiddenOnMobile={Boolean(selectedRegion)}
+        locale={locale}
       />
 
       {/* Map Controls (44x44+ touch targets) */}
@@ -639,8 +658,8 @@ export default function AncientEarthMap() {
           <button
             type="button"
             onClick={() => selectRegion(primaryRegion.slug)}
-            aria-label={`Focus ${resolveText(primaryRegion.name, locale)} (${resolveText(primaryRegion.paleoLandmass, locale)})`}
-            title={`Focus ${resolveText(primaryRegion.name, locale)}`}
+            aria-label={`${copy.regionPreview.focusRegionAction} ${resolveText(primaryRegion.name, locale)} (${resolveText(primaryRegion.paleoLandmass, locale)})`}
+            title={`${copy.regionPreview.focusRegionAction} ${resolveText(primaryRegion.name, locale)}`}
             className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
               selectedSlug === primaryRegion.slug
                 ? 'border-[#B58C4F] bg-[#B58C4F]/25 text-[#F5F1E9]'
@@ -658,8 +677,8 @@ export default function AncientEarthMap() {
         <button
           type="button"
           onClick={() => adjustZoom(0.8)}
-          aria-label={uiCopyEn.controls.zoomIn}
-          title={uiCopyEn.controls.zoomIn}
+          aria-label={copy.controls.zoomIn}
+          title={copy.controls.zoomIn}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
           data-testid="zoom-in-btn"
         >
@@ -668,8 +687,8 @@ export default function AncientEarthMap() {
         <button
           type="button"
           onClick={() => adjustZoom(-0.8)}
-          aria-label={uiCopyEn.controls.zoomOut}
-          title={uiCopyEn.controls.zoomOut}
+          aria-label={copy.controls.zoomOut}
+          title={copy.controls.zoomOut}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
           data-testid="zoom-out-btn"
         >
@@ -678,8 +697,8 @@ export default function AncientEarthMap() {
         <button
           type="button"
           onClick={clearSelection}
-          aria-label={uiCopyEn.controls.resetView}
-          title={uiCopyEn.controls.resetView}
+          aria-label={copy.controls.resetView}
+          title={copy.controls.resetView}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
           data-testid="reset-view-btn"
         >
@@ -702,7 +721,7 @@ export default function AncientEarthMap() {
           >
             <MapPin className="h-3.5 w-3.5 shrink-0 text-[#d2b27b]" aria-hidden="true" />
             <span>
-              Select{' '}
+              {copy.regionPreview.selectRegionAction}{' '}
               <strong className="font-semibold text-[#ebd2a4]">
                 {resolveText(primaryRegion.name, locale)}
               </strong>{' '}

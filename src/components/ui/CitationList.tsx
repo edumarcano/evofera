@@ -1,14 +1,16 @@
 import { ExternalLink } from 'lucide-react';
-import type { CitationRef } from '@/lib/schemas/science';
+import type { CitationRef, LocaleCode } from '@/lib/schemas/science';
 
 export function CitationList({
   citations,
   variant = 'paper',
   heading,
+  locale: _locale = 'en',
 }: {
   citations: CitationRef[];
   variant?: 'dark' | 'paper';
   heading?: string;
+  locale?: LocaleCode;
 }) {
   const isDark = variant === 'dark';
 
@@ -24,7 +26,7 @@ export function CitationList({
         </p>
       )}
       <ul
-        className={`space-y-1 ${heading ? 'mt-1.5' : ''} ${
+        className={`space-y-1.5 ${heading ? 'mt-1.5' : ''} ${
           isDark ? 'text-[11px] text-[#a9cac6]' : 'text-xs text-[#182E2C]'
         }`}
       >
@@ -35,10 +37,10 @@ export function CitationList({
                 href={c.url}
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-flex items-center gap-1 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
+                className={`inline-flex min-h-11 items-center gap-1 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
                   isDark
                     ? 'text-[#ebd2a4] hover:text-[#F5F1E9]'
-                    : 'min-h-11 font-medium text-[#113536] hover:text-[#275653]'
+                    : 'font-medium text-[#113536] hover:text-[#275653]'
                 }`}
               >
                 <span>{c.label}</span>

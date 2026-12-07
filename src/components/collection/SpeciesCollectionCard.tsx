@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
 import { buildExploreUrl } from '@/lib/state/explore-url';
-import { resolveText, uiCopyEn, type LocaleCode } from '@/content/locales/en';
+import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
@@ -27,6 +27,7 @@ export function SpeciesCollectionCard({
   locale?: LocaleCode;
   variant?: 'carousel' | 'drawer' | 'gallery';
 }) {
+  const copy = getUiCopy(locale);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const storyHref = buildExploreUrl(
     `/species/${species.slug}`,
@@ -62,7 +63,7 @@ export function SpeciesCollectionCard({
 
         <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2">
           <span className="rounded-full border border-[#275653] bg-[#08181a]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#d2e7e4] backdrop-blur-sm">
-            {resolveText(uiCopyEn.diets[species.dietCategory], locale)}
+            {resolveText(copy.diets[species.dietCategory], locale)}
           </span>
           <span className="rounded-full border border-[#B58C4F]/55 bg-[#08181a]/85 px-2.5 py-0.5 text-[11px] font-medium text-[#ebd2a4] backdrop-blur-sm">
             {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
@@ -105,6 +106,7 @@ export function SpeciesCollectionCard({
             scientificEvaluation={heroMedia.scientificEvaluation}
             isConceptIllustration={heroMedia.isConceptIllustration}
             compact={variant === 'carousel'}
+            locale={locale}
           />
         )}
 
@@ -119,12 +121,16 @@ export function SpeciesCollectionCard({
         {variant !== 'carousel' && (
           <>
             <p className="text-xs leading-relaxed text-[#b8d4d1]">
-              <strong className="font-semibold text-[#ebd2a4]">Key trait: </strong>
+              <strong className="font-semibold text-[#ebd2a4]">
+                {copy.collectionCard.keyTraitLabel}
+              </strong>
               {resolveText(species.distinguishingFeature, locale)}
             </p>
             {variant === 'gallery' && (
               <p className="text-xs leading-relaxed text-[#a9cac6]">
-                <strong className="font-semibold text-[#d2e7e4]">Paleoecology: </strong>
+                <strong className="font-semibold text-[#d2e7e4]">
+                  {copy.collectionCard.paleoecologyLabel}
+                </strong>
                 {resolveText(species.ecologicalSummary, locale)}
               </p>
             )}
@@ -135,10 +141,11 @@ export function SpeciesCollectionCard({
           <div className="mt-auto border-t border-[#275653]/70 pt-2.5">
             <Link
               href={storyHref}
+              aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
               className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`open-story-${species.slug}`}
             >
-              <span>{uiCopyEn.story.openStoryCta}</span>
+              <span>{copy.collectionCard.readStory}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
             </Link>
           </div>
@@ -153,7 +160,7 @@ export function SpeciesCollectionCard({
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#d2b27b] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`species-evidence-toggle-${species.slug}`}
             >
-              <span>Evidence &amp; Credits</span>
+              <span>{copy.collectionCard.evidenceAndCredits}</span>
               {detailsOpen ? (
                 <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
               ) : (
@@ -163,10 +170,11 @@ export function SpeciesCollectionCard({
 
             <Link
               href={storyHref}
+              aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`open-story-${species.slug}`}
             >
-              <span>{uiCopyEn.story.openStoryCta}</span>
+              <span>{copy.collectionCard.readStory}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
             </Link>
           </div>
@@ -178,8 +186,8 @@ export function SpeciesCollectionCard({
             data-testid={`species-evidence-panel-${species.slug}`}
           >
             <div className="flex flex-wrap items-center gap-1.5">
-              <EvidenceBadge level={species.scientificEvaluation.status} />
-              <VerificationBadge state={species.scientificEvaluation.verificationState} />
+              <EvidenceBadge level={species.scientificEvaluation.status} locale={locale} />
+              <VerificationBadge state={species.scientificEvaluation.verificationState} locale={locale} />
             </div>
 
             <p className="leading-relaxed text-[#d2e7e4]">
@@ -192,12 +200,18 @@ export function SpeciesCollectionCard({
               </p>
             )}
 
-            <CitationList citations={species.scientificEvaluation.citations} variant="dark" />
+            <CitationList
+              citations={species.scientificEvaluation.citations}
+              variant="dark"
+              locale={locale}
+            />
 
             {heroMedia && (
               <div className="border-t border-[#275653]/60 pt-2 text-[11px] text-[#9ec2be]">
                 <p>
-                  <strong className="text-[#d2e7e4]">Artwork attribution: </strong>
+                  <strong className="text-[#d2e7e4]">
+                    {copy.collectionCard.artworkAttributionLabel}
+                  </strong>
                   {heroMedia.legalRights.attributionText}
                 </p>
                 {heroMedia.scientificEvaluation.notes && (
@@ -210,7 +224,7 @@ export function SpeciesCollectionCard({
 
             {silhouetteMedia && (
               <p className="text-[11px] text-[#9ec2be]">
-                <strong className="text-[#d2e7e4]">Silhouette: </strong>
+                <strong className="text-[#d2e7e4]">{copy.collectionCard.silhouetteLabel}</strong>
                 {silhouetteMedia.legalRights.attributionText}
               </p>
             )}

@@ -192,6 +192,42 @@ describe('Scientific provenance and schema contracts', () => {
     }
   });
 
+  it('validates complete Spanish (es) LocalizedText coverage across all CONTENT_REGISTRY records', () => {
+    const missing: string[] = [];
+    let visitedLocalizedCount = 0;
+
+    function visit(node: unknown, currentPath: string): void {
+      if (Array.isArray(node)) {
+        node.forEach((item, index) => visit(item, `${currentPath}[${index}]`));
+        return;
+      }
+      if (!node || typeof node !== 'object') {
+        return;
+      }
+      const record = node as Record<string, unknown>;
+      if (typeof record.en === 'string') {
+        visitedLocalizedCount += 1;
+        if (typeof record.es !== 'string' || record.es.trim().length === 0) {
+          missing.push(currentPath);
+        }
+        return;
+      }
+      for (const [key, value] of Object.entries(record)) {
+        visit(value, `${currentPath}.${key}`);
+      }
+    }
+
+    visit(CONTENT_REGISTRY.snapshots, 'snapshots');
+    visit(CONTENT_REGISTRY.regions, 'regions');
+    visit(CONTENT_REGISTRY.mediaAssets, 'mediaAssets');
+    visit(CONTENT_REGISTRY.speciesSummaries, 'speciesSummaries');
+    visit(CONTENT_REGISTRY.speciesStories, 'speciesStories');
+    visit(CONTENT_REGISTRY.specimens, 'specimens');
+
+    expect(visitedLocalizedCount).toBeGreaterThan(200);
+    expect(missing).toEqual([]);
+  });
+
   it('rejects placeholder scientific claims labeled as observed across all provenance schemas', () => {
     expect(
       ScientificEvaluationSchema.safeParse({

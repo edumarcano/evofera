@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Compass, Info, Menu, Search, X } from 'lucide-react';
-import { resolveText, uiCopyEn, type LocaleCode, type LocalizedText } from '@/content/locales/en';
+import { getUiCopy, resolveText, type LocaleCode, type LocalizedText } from '@/content/locales/en';
+import { buildExploreUrl } from '@/lib/state/explore-url';
 import { SearchDialog } from '@/components/search/SearchDialog';
 
 export interface NavLinkItem {
@@ -19,8 +21,8 @@ export function SiteHeader({
   modelAgePill,
   navLinks = [],
   onOpenSources,
-  sourcesLabel = uiCopyEn.controls.openProvenance,
-  compactSourcesLabel = 'Sources',
+  sourcesLabel,
+  compactSourcesLabel,
   originMa,
   originRegion,
 }: {
@@ -34,9 +36,23 @@ export function SiteHeader({
   originMa?: number;
   originRegion?: string;
 }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const copy = getUiCopy(locale);
+
+  const resolvedSourcesLabel = sourcesLabel ?? copy.controls.openProvenance;
+  const resolvedCompactSourcesLabel = compactSourcesLabel ?? copy.header.compactSources;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
+  }, [locale]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -53,25 +69,48 @@ export function SiteHeader({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const switchLocale = useCallback(
+    (nextLocale: LocaleCode) => {
+      if (nextLocale === locale) return;
+      const params = new URLSearchParams(searchParams?.toString() ?? '');
+      if (nextLocale === 'en') {
+        params.delete('locale');
+      } else {
+        params.set('locale', nextLocale);
+      }
+      const query = params.toString();
+      const basePath = pathname || '/';
+      const nextUrl = query ? `${basePath}?${query}` : basePath;
+      router.replace(nextUrl, { scroll: false });
+    },
+    [locale, pathname, router, searchParams]
+  );
+
+  const homeHref = buildExploreUrl('/', {
+    ma: originMa,
+    region: originRegion,
+    locale,
+  });
+
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-5 sm:pt-4">
-        <div className="flex items-start justify-between gap-2 lg:items-center">
-          <div className="pointer-events-auto flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-2 lg:flex-nowrap lg:items-center">
+          <div className="pointer-events-auto flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:gap-3">
             <Link
-              href="/"
-              className="flex min-h-11 items-center gap-2.5 rounded-full border border-[#275653]/85 bg-[#0d2829]/90 px-3.5 py-1.5 backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              href={homeHref}
+              className="flex min-h-11 items-center gap-2 rounded-full border border-[#275653]/85 bg-[#0d2829]/90 px-3 py-1.5 backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2.5 sm:px-3.5"
             >
               <Compass className="h-5 w-5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
               <span className="font-display text-lg font-semibold tracking-wide text-[#F5F1E9] sm:text-xl">
-                {uiCopyEn.brand.name}
+                {copy.brand.name}
               </span>
             </Link>
 
             {eraBadge && (
-              <div className="flex min-h-11 items-center gap-2 rounded-full border border-[#B58C4F]/45 bg-[#113536]/90 px-3.5 py-1.5 text-xs backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#B58C4F]" aria-hidden="true" />
-                <span className="font-medium text-[#F5F1E9]">{eraBadge}</span>
+              <div className="flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[#B58C4F]/45 bg-[#113536]/90 px-3.5 py-1.5 text-xs backdrop-blur-md">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#B58C4F]" aria-hidden="true" />
+                <span className="truncate font-medium text-[#F5F1E9]">{eraBadge}</span>
                 {modelAgePill && (
                   <span className="hidden text-[#b8d4d1] xl:inline">· {modelAgePill}</span>
                 )}
@@ -79,10 +118,10 @@ export function SiteHeader({
             )}
           </div>
 
-          {/* Desktop navigation + search + sources */}
-          <div className="pointer-events-auto hidden items-center gap-1.5 lg:flex">
+          {/* Right Header Actions: Desktop Nav + Shared Locale Switcher + Search + Sources */}
+          <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
             {navLinks.length > 0 && (
-              <nav aria-label="Primary navigation" className="flex items-center gap-1.5">
+              <nav aria-label={copy.header.primaryNavAria} className="hidden items-center gap-1.5 lg:flex">
                 {navLinks.map((item) => (
                   <Link
                     key={item.id}
@@ -99,74 +138,119 @@ export function SiteHeader({
                 ))}
               </nav>
             )}
+
+            {/* Shared EN | ES Locale Toggle (44x44+ touch targets, visible on desktop & mobile) */}
+            <div
+              role="group"
+              aria-label={copy.localeSwitcher.switchLabel}
+              className="inline-flex items-center overflow-hidden rounded-full border border-[#275653] bg-[#0d2829]/90 backdrop-blur-md"
+              data-testid="locale-switcher"
+            >
+              <button
+                type="button"
+                onClick={() => switchLocale('en')}
+                aria-pressed={locale === 'en'}
+                aria-label={copy.localeSwitcher.enAria}
+                className={`flex min-h-11 min-w-11 items-center justify-center px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F] ${
+                  locale === 'en'
+                    ? 'bg-[#B58C4F]/25 text-[#ebd2a4]'
+                    : 'text-[#c7dedb] hover:bg-[#113536] hover:text-[#F5F1E9]'
+                }`}
+                data-testid="locale-btn-en"
+              >
+                {copy.localeSwitcher.enLabel}
+              </button>
+              <span aria-hidden="true" className="h-5 w-px bg-[#275653]/80" />
+              <button
+                type="button"
+                onClick={() => switchLocale('es')}
+                aria-pressed={locale === 'es'}
+                aria-label={copy.localeSwitcher.esAria}
+                className={`flex min-h-11 min-w-11 items-center justify-center px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F] ${
+                  locale === 'es'
+                    ? 'bg-[#B58C4F]/25 text-[#ebd2a4]'
+                    : 'text-[#c7dedb] hover:bg-[#113536] hover:text-[#F5F1E9]'
+                }`}
+                data-testid="locale-btn-es"
+              >
+                {copy.localeSwitcher.esLabel}
+              </button>
+            </div>
+
+            {/* Desktop Search + Sources */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label={uiCopyEn.search.dialogTitle}
-              className="flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-2 text-xs font-medium text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              aria-label={copy.search.dialogTitle}
+              className="hidden min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-2 text-xs font-medium text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] lg:flex"
               data-testid="open-search-btn"
             >
               <Search className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-              <span>{uiCopyEn.search.buttonLabel}</span>
+              <span>{copy.search.buttonLabel}</span>
             </button>
             {onOpenSources && (
               <button
                 type="button"
                 onClick={onOpenSources}
-                className="flex min-h-11 items-center gap-2 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                className="hidden min-h-11 items-center gap-2 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] lg:flex"
                 data-testid="open-provenance-btn"
               >
                 <Info className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-                <span>{sourcesLabel}</span>
+                <span>{resolvedSourcesLabel}</span>
               </button>
             )}
-          </div>
 
-          {/* Mobile & Tablet compact actions */}
-          <div className="pointer-events-auto flex items-center gap-2 lg:hidden">
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                setSearchOpen(true);
-              }}
-              aria-label={uiCopyEn.search.dialogTitle}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid="open-search-btn-mobile"
-            >
-              <Search className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-            </button>
-            {onOpenSources && (
+            {/* Mobile & Tablet compact actions */}
+            <div className="flex items-center gap-1.5 lg:hidden">
               <button
                 type="button"
-                onClick={onOpenSources}
-                className="flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 text-xs font-medium text-[#F5F1E9] backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                data-testid="open-provenance-btn-mobile"
-              >
-                <Info className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-                <span>{compactSourcesLabel}</span>
-              </button>
-            )}
-            {navLinks.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setMenuOpen((v) => !v)}
-                aria-expanded={menuOpen}
-                aria-controls="mobile-nav-drawer"
-                aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                aria-label={copy.search.dialogTitle}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                data-testid="mobile-menu-btn"
+                data-testid="open-search-btn-mobile"
               >
-                {menuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+                <Search className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
               </button>
-            )}
+              {onOpenSources && (
+                <button
+                  type="button"
+                  onClick={onOpenSources}
+                  aria-label={resolvedSourcesLabel}
+                  className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829]/90 px-2.5 text-xs font-medium text-[#F5F1E9] backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:px-3.5"
+                  data-testid="open-provenance-btn-mobile"
+                >
+                  <Info className="h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
+                  <span className="hidden sm:inline">{resolvedCompactSourcesLabel}</span>
+                </button>
+              )}
+              {navLinks.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen((v) => !v)}
+                  aria-expanded={menuOpen}
+                  aria-controls="mobile-nav-drawer"
+                  aria-label={menuOpen ? copy.header.closeMenu : copy.header.openMenu}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                  data-testid="mobile-menu-btn"
+                >
+                  {menuOpen ? (
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Menu className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
         {menuOpen && navLinks.length > 0 && (
           <nav
             id="mobile-nav-drawer"
-            aria-label="Mobile navigation"
+            aria-label={copy.header.mobileNavAria}
             className="pointer-events-auto flex flex-col gap-1.5 rounded-2xl border border-[#275653] bg-[#0d2829]/96 p-2.5 shadow-xl backdrop-blur-md lg:hidden"
           >
             {navLinks.map((item) => (

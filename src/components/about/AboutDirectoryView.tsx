@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, ExternalLink, Layers, ShieldCheck } from 'lucide-react';
@@ -10,7 +10,7 @@ import {
   getSnapshotByMa,
   type ContentRegistry,
 } from '@/content/registry';
-import { resolveText, uiCopyEn } from '@/content/locales/en';
+import { getUiCopy, resolveText } from '@/content/locales/en';
 import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
 import { ProvenanceModal } from '@/components/map/ProvenanceModal';
 import {
@@ -28,6 +28,7 @@ export function AboutDirectoryView({
   const searchParams = useSearchParams();
   const originState = useMemo(() => parseExploreState(searchParams), [searchParams]);
   const locale = originState.locale ?? 'en';
+  const copy = getUiCopy(locale);
 
   const snapshot = useMemo(
     () =>
@@ -37,14 +38,6 @@ export function AboutDirectoryView({
   );
 
   const [provenanceOpen, setProvenanceOpen] = useState(false);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && provenanceOpen) setProvenanceOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [provenanceOpen]);
 
   const backToMapHref = buildExploreUrl('/', {
     ma: originState.ma ?? snapshot.plateModelAgeMa,
@@ -58,14 +51,14 @@ export function AboutDirectoryView({
   const navLinks: NavLinkItem[] = [
     {
       id: 'explore',
-      label: uiCopyEn.nav.explore,
+      label: copy.nav.explore,
       href: backToMapHref,
     },
     ...(primaryRegionSlug
       ? [
           {
             id: 'ecosystems' as const,
-            label: uiCopyEn.nav.ecosystems,
+            label: copy.nav.ecosystems,
             href: buildExploreUrl(
               `/ecosystems/${primaryRegionSlug}`,
               { ma: originState.ma ?? snapshot.plateModelAgeMa, region: primaryRegionSlug, locale },
@@ -78,7 +71,7 @@ export function AboutDirectoryView({
       ? [
           {
             id: 'species' as const,
-            label: uiCopyEn.nav.species,
+            label: copy.nav.species,
             href: buildExploreUrl(
               `/species/${primarySpeciesSlug}`,
               { ma: originState.ma ?? snapshot.plateModelAgeMa, region: primaryRegionSlug, locale },
@@ -89,7 +82,7 @@ export function AboutDirectoryView({
       : []),
     {
       id: 'fossil-record',
-      label: uiCopyEn.nav.fossilRecord,
+      label: copy.nav.fossilRecord,
       href: buildExploreUrl(
         '/fossil-record',
         { ma: originState.ma ?? snapshot.plateModelAgeMa, region: primaryRegionSlug, locale },
@@ -98,7 +91,7 @@ export function AboutDirectoryView({
     },
     {
       id: 'about',
-      label: uiCopyEn.nav.about,
+      label: copy.nav.about,
       href: buildExploreUrl('/about', { ma: originState.ma, region: originState.region, locale }),
       active: true,
     },
@@ -108,10 +101,10 @@ export function AboutDirectoryView({
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader
         locale={locale}
-        eraBadge={uiCopyEn.about.shortBadge}
+        eraBadge={copy.about.shortBadge}
         navLinks={navLinks}
         onOpenSources={() => setProvenanceOpen(true)}
-        sourcesLabel={uiCopyEn.controls.openProvenance}
+        sourcesLabel={copy.controls.openProvenance}
         originMa={originState.ma ?? snapshot.plateModelAgeMa}
         originRegion={originState.region ?? primaryRegionSlug}
       />
@@ -124,7 +117,7 @@ export function AboutDirectoryView({
             data-testid="back-to-map-link"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>{uiCopyEn.about.backToMap}</span>
+            <span>{copy.about.backToMap}</span>
           </Link>
         </div>
 
@@ -134,21 +127,21 @@ export function AboutDirectoryView({
           data-testid="about-provenance-directory"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#275653]">
-            {uiCopyEn.about.eyebrow}
+            {copy.about.eyebrow}
           </p>
           <h1 className="font-display mt-1 text-3xl font-semibold text-[#113536] sm:text-5xl">
-            {uiCopyEn.about.title}
+            {copy.about.title}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#182E2C]">
-            {uiCopyEn.about.intro}
+            {copy.about.intro}
           </p>
 
           <h2 className="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <ShieldCheck className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-            <span>{uiCopyEn.about.principlesHeading}</span>
+            <span>{copy.about.principlesHeading}</span>
           </h2>
           <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {uiCopyEn.about.principles.map((p) => (
+            {copy.about.principles.map((p) => (
               <div
                 key={p.title}
                 className="rounded-2xl border border-[#275653]/25 bg-white/80 p-4 text-xs"
@@ -162,14 +155,14 @@ export function AboutDirectoryView({
 
         {/* PALEOMAP Snapshots & Datasets */}
         <section
-          aria-label={uiCopyEn.about.snapshotsHeading}
+          aria-label={copy.about.snapshotsHeading}
           className="mt-8 rounded-3xl border border-[#275653] bg-[#F5F1E9] p-6 text-[#182E2C] shadow-xl sm:p-8"
           data-testid="about-snapshots-section"
         >
           <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <Layers className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
             <span>
-              {uiCopyEn.about.snapshotsHeading} ({registry.snapshots.length})
+              {copy.about.snapshotsHeading} ({registry.snapshots.length})
             </span>
           </h2>
           <div className="mt-4 space-y-4">
@@ -186,10 +179,12 @@ export function AboutDirectoryView({
                     href={buildExploreUrl('/', { ma: snap.plateModelAgeMa, locale })}
                     className="inline-flex min-h-11 items-center rounded-full border border-[#275653] bg-[#113536] px-3.5 text-xs font-semibold text-[#F5F1E9] hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                   >
-                    Open {snap.plateModelAgeMa} Ma Map
+                    {copy.about.openMapPrefix} {snap.plateModelAgeMa} {copy.about.openMapSuffix}
                   </Link>
                 </div>
-                <p className="mt-1 text-[#275653]">{resolveText(snap.stratigraphicAgeNote, locale)}</p>
+                <p className="mt-1 text-[#275653]">
+                  {resolveText(snap.stratigraphicAgeNote, locale)}
+                </p>
                 <div className="mt-3 space-y-2">
                   {snap.datasets.map((ds) => (
                     <div
@@ -199,8 +194,11 @@ export function AboutDirectoryView({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-semibold text-[#113536]">{ds.title}</span>
                         <div className="flex flex-wrap gap-1.5">
-                          <EvidenceBadge level={ds.scientificEvaluation.status} />
-                          <VerificationBadge state={ds.scientificEvaluation.verificationState} />
+                          <EvidenceBadge level={ds.scientificEvaluation.status} locale={locale} />
+                          <VerificationBadge
+                            state={ds.scientificEvaluation.verificationState}
+                            locale={locale}
+                          />
                           <a
                             href={ds.legalRights.licenseUrl}
                             target="_blank"
@@ -223,14 +221,14 @@ export function AboutDirectoryView({
 
         {/* Media Assets Provenance */}
         <section
-          aria-label={uiCopyEn.about.mediaHeading}
+          aria-label={copy.about.mediaHeading}
           className="mt-8 rounded-3xl border border-[#275653] bg-[#F5F1E9] p-6 text-[#182E2C] shadow-xl sm:p-8"
           data-testid="about-media-section"
         >
           <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <BookOpen className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
             <span>
-              {uiCopyEn.about.mediaHeading} ({registry.mediaAssets.length})
+              {copy.about.mediaHeading} ({registry.mediaAssets.length})
             </span>
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -240,9 +238,12 @@ export function AboutDirectoryView({
                 className="rounded-2xl border border-[#275653]/25 bg-white/80 p-4 text-xs"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {asset.isConceptIllustration && <ConceptIllustrationBadge />}
-                  <EvidenceBadge level={asset.scientificEvaluation.status} />
-                  <VerificationBadge state={asset.scientificEvaluation.verificationState} />
+                  {asset.isConceptIllustration && <ConceptIllustrationBadge locale={locale} />}
+                  <EvidenceBadge level={asset.scientificEvaluation.status} locale={locale} />
+                  <VerificationBadge
+                    state={asset.scientificEvaluation.verificationState}
+                    locale={locale}
+                  />
                   <a
                     href={asset.legalRights.licenseUrl}
                     target="_blank"
@@ -267,14 +268,14 @@ export function AboutDirectoryView({
 
         {/* Specimen Repositories */}
         <section
-          aria-label={uiCopyEn.about.specimensHeading}
+          aria-label={copy.about.specimensHeading}
           className="mt-8 rounded-3xl border border-[#275653] bg-[#F5F1E9] p-6 text-[#182E2C] shadow-xl sm:p-8"
           data-testid="about-specimens-section"
         >
           <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <ShieldCheck className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
             <span>
-              {uiCopyEn.about.specimensHeading} ({registry.specimens.length})
+              {copy.about.specimensHeading} ({registry.specimens.length})
             </span>
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -288,13 +289,20 @@ export function AboutDirectoryView({
                     {spec.catalogNumber}
                     {spec.nickname ? ` · "${spec.nickname}"` : ''}
                   </h3>
-                  <VerificationBadge state={spec.scientificEvaluation.verificationState} />
+                  <VerificationBadge
+                    state={spec.scientificEvaluation.verificationState}
+                    locale={locale}
+                  />
                 </div>
                 <p className="mt-1 text-[#275653]">
                   {spec.repository} · {spec.formation} · {resolveText(spec.localityLabel, locale)}
                 </p>
                 <div className="mt-2">
-                  <CitationList citations={spec.scientificEvaluation.citations} variant="paper" />
+                  <CitationList
+                    citations={spec.scientificEvaluation.citations}
+                    variant="paper"
+                    locale={locale}
+                  />
                 </div>
               </article>
             ))}
