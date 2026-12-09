@@ -15,11 +15,11 @@ Before making changes, read `.remora/standards/engineering.md`, `.remora/standar
 
 ## Project Guardrails
 
-- **Static-export web architecture:** Keep the Next.js App Router application compatible with `output: 'export'` and zero runtime backend services. Do not introduce MapLibre GL JS before Phase 3.
+- **Static-export web architecture:** Keep the Next.js App Router application compatible with `output: 'export'` and zero runtime backend services. OpenLayers + `proj4` (`EPSG:8857`) powers Ancient Earth, and MapLibre GL JS powers the modern Fossil Record explorer.
 - **Scientific integrity and visual provenance:** Keep legal licensing (`legalRights`) and scientific reliability (`scientificEvaluation`) as separate metadata fields. Ground claims in verifiable sources rather than owner assumptions (the project owner is not a paleontologist). Avoid complex AI-generated anatomical SVGs, keep 3D models optional rather than mandatory, and never mix incompatible geological ages/plate models, invent localities, or publish mockup facts.
 - **Content and UI separation:** Keep paleomap data, species content, and locale copy under `src/content/` and `public/data/`, independent of React/OpenLayers components under `src/components/`, so future research workflows can add or update species without changing UI code.
 - **Flexible story structure:** Adapt story chapters and depth to each dinosaur's actual fossil record and adaptations rather than enforcing *Tyrannosaurus rex*'s template or sensationalizing ecological links.
-- **Localization readiness:** Route user-facing copy through `LocalizedText` structures (`en` active, optional `es` prepared) without hardcoded prose concatenation.
+- **Localization readiness:** Route user-facing copy through `LocalizedText` structures and `uiCopyEn` / `uiCopyEs` dictionaries (`?locale=es` active, default `en`) without hardcoded prose concatenation. Remaining untranslated metadata strings are tracked in [Issue #13](https://github.com/edumarcano/evofera/issues/13).
 - **Desktop and mobile parity:** Treat mobile as an independent touch-first exploration mode (`>= 44 x 44 CSS px` controls, non-modal map-preserving drawers, keyboard and `prefers-reduced-motion` support).
 - **Owner and agent division:** Delegate routine engineering and source-backed content preparation to agents; escalate major product, scientific uncertainty, licensing, and infrastructure decisions to the owner.
 - **Validation vs. verification:** Automated schema/type/build checks verify structure and compilation, not professional scientific accuracy.
@@ -28,11 +28,13 @@ Before making changes, read `.remora/standards/engineering.md`, `.remora/standar
 
 | Path | Ownership & Purpose |
 | :--- | :--- |
-| `src/app/` | Next.js App Router entrypoints, layout, fonts, and design tokens |
-| `src/components/map/` | OpenLayers + `proj4` Equal Earth (`EPSG:8857`) map components |
-| `src/content/` | Curated paleomap metadata (`paleomap/`) and UI copy (`locales/`) |
-| `scripts/paleomap/` | Python pipeline generating `EPSG:8857` WebP tiles and GeoJSON overlays |
-| `public/tiles/` and `public/data/paleomap/` | Pre-built static paleomap raster tiles and projected vector overlays |
+| `src/app/` | Next.js App Router static routes (`/`, `/about`, `/ecosystems/[slug]`, `/species/[slug]`, `/fossil-record`), layout, fonts, and design tokens |
+| `src/components/` | Feature UI modules (`map/`, `collection/`, `story/`, `fossil/`, `search/`, `about/`, `layout/`, `ui/`) |
+| `src/content/` | Curated datasets and copy (`paleomap/`, `locales/`, `species/`, `stories/`, `specimens/`, `media/`, `registry.ts`) |
+| `src/lib/` | Zod schemas (`schemas/`), client search (`search/`), URL state (`state/`), and dialog/motion helpers (`ui/`) |
+| `scripts/paleomap/` | Python pipeline generating `EPSG:8857` WebP tiles and GeoJSON overlays (`build_paleomap.py`, wrapper `build_paleomap_0a.py`) |
+| `public/` | Pre-built static paleomap `tiles/`, vector `data/paleomap/`, species `media/`, and self-hosted MapLibre `workers/` |
+| `tests/` | Vitest unit/schema/UI suites (`unit/`) and Playwright desktop/mobile E2E suites (`e2e/`) |
 | `docs/evofera/` | Original design blueprint and unverified concept mockups |
 
 ## Engineering and Verification Commands
@@ -41,19 +43,19 @@ Commands verified on this repository (`out/` is the static export output):
 
 | Check | Command | Notes |
 | :--- | :--- | :--- |
-| TypeScript check | `npm run typecheck` | On memory-constrained Windows hosts: `node --max-old-space-size=512 ./node_modules/typescript/bin/tsc --noEmit` |
-| Unit tests | `npm run test:unit` | Runs Vitest schema, URL state, and UI primitive checks |
+| TypeScript check | `npm run typecheck` | Runs `next typegen && tsc --noEmit`. On memory-constrained Windows hosts: `node --max-old-space-size=512 ./node_modules/typescript/bin/tsc --noEmit` |
+| Unit tests | `npm run test:unit` | Runs Vitest suites covering contracts/schemas, UI primitives, story engine, fossil record, and search/about |
 | Static production build | `npm run build` | Uses `output: 'export'`; on memory-constrained Windows hosts set `NODE_OPTIONS="--max-old-space-size=512"` and `RAYON_NUM_THREADS="1"` |
-| Browser E2E tests | `npm run test:e2e` | Runs Playwright desktop (`1440x900`) and mobile touch (`390x844`) tests against `out/` |
-| Local dev / static preview | `npm run dev` or `python -m http.server 3000 -d out` | Serves app or static `out/` export locally |
-| Paleomap asset generation | `python scripts/paleomap/build_paleomap_0a.py` | Downloads/caches CC BY 4.0 datasets into `.cache/paleomap/` (gitignored); set `OPENBLAS_NUM_THREADS=1` if needed |
+| Browser E2E tests | `npm run test:e2e` | Runs Playwright across `desktop-chrome` (`1440x900`) and `mobile-touch` (`390x844`, `360x740`, `768x1024`) against `out/` (`scripts/serve-out.mjs`) |
+| Local dev / static preview | `npm run dev` or `python -m http.server 3000 -d out` | Serves Next.js dev server or static `out/` export locally (`npm start` uses `npx serve out`) |
+| Paleomap asset generation | `python scripts/paleomap/build_paleomap.py --snapshot all` | Downloads/caches CC BY 4.0 datasets into `.cache/paleomap/` (gitignored); supports `--snapshot {maastrichtian-70ma,late-jurassic-150ma,late-triassic-230ma}` and `--overlays-only`; set `OPENBLAS_NUM_THREADS=1` if needed |
 | Remora harness integrity | `python .remora/helpers/install.py --check --target .` | Supply `--source "<remora-checkout>"` to verify against a pinned external checkout |
 
 Physical mobile device testing remains outstanding across phases.
 
 ## Current Scope Boundaries
 
-- **Approved technical foundation:** Phase 0A Equal Earth paleomap feasibility prototype (visual refinements carry into Phase 1; physical mobile testing remains open).
-- **Authorized active stack (Stack 1):** Phase 0B foundation and Phase 1 Ancient Earth + Regional Collections (pausing at Phase 1 owner UX review and merge checkpoint).
-- **Approved policy:** General mixed-media visual asset policy (prioritizing open-licensed paleoart and verified/disclosed reference-guided illustrations).
-- **Not yet authorized:** Phase 2 Species Stories, Phase 3 Fossil Record (MapLibre), Phase 4 expansion, and the scientific research/verification pipeline.
+- **Completed and merged (`main`):** Phases 0A through 4 (Stack 1: PRs `#2`–`#6`; Stack 2: PRs `#7`, `#9`–`#12`, with `#8` folded into `#9`), delivering Ancient Earth multi-epoch exploration (`230 Ma`, `150 Ma`, `70 Ma`), Regional Collections, Warm Paper Species Stories, the MapLibre + Macrostrat Fossil Record explorer, search, `/about`, and full EN/ES UI localization.
+- **Approved policy:** General mixed-media visual asset policy (prioritizing open-licensed paleoart alongside explicitly disclosed provisional reference-guided concept plates).
+- **Deferred validation & Issue #13:** [Issue #13](https://github.com/edumarcano/evofera/issues/13) tracks the post-Phase 4 scientific audit and literature reconciliation (late-2025 *Nanotyrannus* framing, factual/stratigraphic review across the initial 7 showcase species, concept-art provenance upgrades, and remaining untranslated schema metadata strings) and will be addressed during scientific pipeline validation.
+- **Not yet authorized:** The dedicated scientific research and verification pipeline (next milestone), automated species expansion, dedicated research monitoring UI, self-hosted PMTiles basemaps, and 3D globe mode.
