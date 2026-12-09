@@ -49,15 +49,16 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 
 | Proposal | Target Phase | Authorization Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Repeatable species onboarding & verification workflows | Post-Phase 4 | Not yet authorized | Planned as agent-independent repository skills and procedures without modifying UI logic. |
+| Scientific research & verification pipeline (including [Issue #13](https://github.com/edumarcano/evofera/issues/13) validation) | Post-Phase 4 | Not yet authorized | Next planned milestone: agent-independent repository skills and procedures that verify and add species data without modifying UI logic, starting with the Issue #13 audit of the initial 7 species. |
 | Dedicated research monitoring UI or 3D globe mode | Post-Phase 4 | Not yet authorized | Deferred pending owner evaluation of Phase 4 experience and licensed media sourcing. |
 
 ### Open Questions and Pending Validations
 
 1. **Physical Mobile Validation:** Emulated mobile touch (`390x844`), narrow viewport (`360x740`), and tablet (`768x1024`) Playwright checks pass, while physical iOS/Android hardware testing remains open.
-2. **Replacement of Provisional Concept Paleoart:** All 7 species hero plates (`/media/species/*.webp`, tagged `isConceptIllustration: true`, `verificationState: 'provisional'`) are provisional reference-guided illustrations alongside 3 verified CC0 PhyloPic silhouettes (`/media/silhouettes/*.svg`); licensed museum paleoart may replace concept plates later without UI changes.
-3. **Modern Basemap Self-Hosting:** The Fossil Record map currently uses public `OpenFreeMap` and `Macrostrat` tile endpoints with an offline fallback background; migrating to self-hosted `Protomaps PMTiles` remains an optional future infrastructure step.
-4. **Post-Phase 4 Pipeline Design:** Timing and schema contracts for the standalone scientific research and verification pipeline.
+2. **Post-Phase 4 Scientific Audit ([Issue #13](https://github.com/edumarcano/evofera/issues/13)):** Reconciling late-2025 *Nanotyrannus* consensus framing, factual/stratigraphic details across the initial 7 showcase species, Spanish metadata string localization (`evidenceBasis`, `rightsNotes`, `attributionText`, dataset titles), and licensed paleoart upgrades is tracked in Issue `#13` and deferred to scientific pipeline validation.
+3. **Replacement of Provisional Concept Paleoart:** All 7 species hero plates (`/media/species/*.webp`, tagged `isConceptIllustration: true`, `verificationState: 'provisional'`) are provisional reference-guided illustrations alongside 3 verified CC0 PhyloPic silhouettes (`/media/silhouettes/*.svg`); licensed museum paleoart may replace concept plates later without UI changes.
+4. **Modern Basemap Self-Hosting:** The Fossil Record map currently uses public `OpenFreeMap` and `Macrostrat` tile endpoints with an offline fallback background; migrating to self-hosted `Protomaps PMTiles` remains an optional future infrastructure step.
+5. **Post-Phase 4 Pipeline Design:** Timing and schema contracts for the standalone scientific research and verification pipeline (remaining unauthorized).
 
 ## 3. Scientific Integrity, Evidence Depth, and Visual Provenance
 
@@ -91,8 +92,8 @@ Evofera is built for agent-assisted development and maintenance while keeping th
 | Phase | Scope | Status |
 | :--- | :--- | :--- |
 | **Phase 0A** | Equal Earth (`EPSG:8857`) paleomap feasibility prototype (`70 Ma` PALEOMAP + `70Ma_CS_v7`) | Approved & implemented |
-| **Phase 0B** | Design tokens, EN/ES localization plumbing, Zod structural schemas, test runner & CI setup | Implemented (Stack 1) |
-| **Phase 1** | Ancient Earth URL state, *Western North America* data & Regional Collections (Desktop + Mobile) | Implemented (Stack 1) |
-| **Phase 2** | Flexible Warm Paper story engine, `EvidenceDrawer`, and curated species narratives | Implemented (Stack 2) |
-| **Phase 3** | Fossil Record modern map (MapLibre + Macrostrat) with 11 verified specimens & `SpecimenDetailTabs` | Implemented (Stack 2) |
-| **Phase 4** | Multi-epoch expansion (`230 Ma`, `150 Ma`, `70 Ma`), `TimelineBar`, search, `/about` directory, `NonModalBottomSheet`, modal focus traps, and full EN/ES localization | Implemented (Stack 2, pending merge) |
+| **Phase 0B** | Design tokens, EN/ES localization plumbing, Zod structural schemas, test runner & CI setup | Merged (Stack 1: PR `#2`–`#3`) |
+| **Phase 1** | Ancient Earth URL state, *Western North America* data & Regional Collections (Desktop + Mobile) | Merged (Stack 1: PR `#4`–`#6`) |
+| **Phase 2** | Flexible Warm Paper story engine, `EvidenceDrawer`, and curated species narratives | Merged (Stack 2: PR `#7`, with `#8` folded into `#9`) |
+| **Phase 3** | Fossil Record modern map (MapLibre + Macrostrat) with 11 verified specimens & `SpecimenDetailTabs` | Merged (Stack 2: PR `#9`–`#10`) |
+| **Phase 4** | Multi-epoch expansion (`230 Ma`, `150 Ma`, `70 Ma`), `TimelineBar`, search, `/about` directory, `NonModalBottomSheet`, modal focus traps, and full EN/ES localization | Merged (Stack 2: PR `#11`–`#12`) |
