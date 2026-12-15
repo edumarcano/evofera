@@ -1,8 +1,35 @@
 # Evofera
 
-Interactive prehistoric-Earth and dinosaur evolution atlas built with Next.js (App Router, static export), TypeScript, Tailwind CSS v4, OpenLayers + `proj4` (`EPSG:8857` Equal Earth), and MapLibre GL JS (Fossil Record explorer).
+What would North America have looked like when an inland sea divided it in two? Where would you look for traces of that world today?
 
-## Key Documentation
+I started Evofera for the fun of exploring questions like these. I'm fascinated by dinosaurs and evolution, and I wanted a way to follow a species from the landscape it inhabited to the fossils we can study today.
+
+**[Explore Evofera](https://evofera.vercel.app/)** · [Explorar en español](https://evofera.vercel.app/?locale=es)
+
+![Ancient Earth showing the continents and coastlines reconstructed for 70 million years ago](docs/screenshots/ancient-earth.jpg)
+
+## A trip through the atlas
+
+1. Compare Earth at **230, 150 and 70 million years ago**. Look for the sea that separated western and eastern North America on the youngest map.
+2. Open **Western North America** and follow the story of *Tyrannosaurus rex*. See how its teeth and skull changed as it grew.
+3. Visit the **[Fossil Record](https://evofera.vercel.app/fossil-record)** to find museum specimens on a modern map. Locations are approximate, down to a county or geological formation.
+
+<p>
+  <img src="docs/screenshots/collection.jpg" width="42%" alt="Western North America collection and its paleogeographic context on mobile">
+  <img src="docs/screenshots/species-story.jpg" width="42%" alt="Opening of the Tyrannosaurus rex story with a provisional illustration on mobile">
+</p>
+
+## Evidence and interpretation
+
+Each map is a model of a particular time. A species may have lived millions of years before or after the map used to introduce its region. Check the age range on its story and open the evidence notes for sources and uncertainties.
+
+I use AI agents to develop Evofera and help research its content. The seven dinosaur scenes are AI-generated interpretations guided by anatomical references. Details such as coloration are speculative. [Scientific review is ongoing](https://github.com/edumarcano/evofera/issues/13).
+
+## Building Evofera
+
+Evofera is a static Next.js and TypeScript site. OpenLayers and proj4 display ancient Earth in the Equal Earth projection. MapLibre GL JS powers the modern fossil map. The generated paleomap tiles are included in the repository.
+
+### Documentation
 
 | Document | Purpose |
 | :--- | :--- |
@@ -10,27 +37,35 @@ Interactive prehistoric-Earth and dinosaur evolution atlas built with Next.js (A
 | [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–4 status, limitations, and next milestones |
 | [AGENTS.md](AGENTS.md) | Agent instructions, Remora standards routing, and repository commands |
 
-## Local Development
+### Local development
+
+Use Node.js 22 and npm. From the repository root, run
 
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
-Build the static export (`out/`) and preview locally:
+To check the project and preview the static export, run the following commands. Install Chromium once for Playwright if needed with `npx playwright install chromium`.
 
 ```powershell
 npm run typecheck
 npm run test:unit
 npm run build
 npm run test:e2e
-python -m http.server 3000 -d out
+node scripts/serve-out.mjs
 ```
 
-See [AGENTS.md](AGENTS.md) for Windows memory-bounded build flags and paleomap asset generation commands.
+Open [localhost:4173](http://127.0.0.1:4173/) for the static preview. See [AGENTS.md](AGENTS.md) for Windows build flags and paleomap generation.
 
 Verify the Remora engineering harness:
 
 ```powershell
 python .remora/helpers/install.py --check --target .
 ```
+
+## Reuse and contributions
+
+Evofera is a personal project. I'm currently keeping development closed to outside contributions.
+
+I reserve the rights I hold in the original code and documentation. Individual assets, datasets and bundled software have their own terms. See [credits and licenses](THIRD_PARTY_NOTICES.md).

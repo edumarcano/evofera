@@ -11,8 +11,8 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration depicting an adult Tyrannosaurus rex in Late Maastrichtian coastal lowlands.',
-      es: 'Ilustración conceptual provisional guiada por referencias que representa a un Tyrannosaurus rex adulto en tierras bajas costeras del Maastrichtiense Tardío.',
+      en: 'Provisional AI-generated concept illustration depicting an adult Tyrannosaurus rex in Late Maastrichtian coastal lowlands.',
+      es: 'Ilustración conceptual provisional generada con IA que representa a un Tyrannosaurus rex adulto en tierras bajas costeras del Maastrichtiense Tardío.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -62,8 +62,8 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration showing the broad solid frill, long brow horns, and modest nasal horn typical of Triceratops horridus.',
-      es: 'Ilustración conceptual provisional guiada por referencias que muestra la amplia gola maciza, los largos cuernos supraorbitales y el modesto cuerno nasal propios de Triceratops horridus.',
+      en: 'Provisional AI-generated concept illustration showing the broad solid frill, long brow horns, and modest nasal horn typical of Triceratops horridus.',
+      es: 'Ilustración conceptual provisional generada con IA que muestra la amplia gola maciza, los largos cuernos supraorbitales y el modesto cuerno nasal propios de Triceratops horridus.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -118,8 +118,8 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration informed by skeletal and skin-impression ("mummy") specimens of Edmontosaurus annectens.',
-      es: 'Ilustración conceptual provisional guiada por referencias e informada por especímenes esqueléticos y con impresiones cutáneas («momias») de Edmontosaurus annectens.',
+      en: 'Provisional AI-generated concept illustration informed by skeletal and skin-impression ("mummy") specimens of Edmontosaurus annectens.',
+      es: 'Ilustración conceptual provisional generada con IA e informada por especímenes esqueléticos y con impresiones cutáneas («momias») de Edmontosaurus annectens.',
     },
     isConceptIllustration: true,
     legalRights: {
