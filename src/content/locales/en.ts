@@ -598,7 +598,7 @@ export const uiCopyEn: UiCopy = {
     principles: [
       {
         title: 'Legal vs. Scientific Separation',
-        body: 'Every paleomap dataset and visual asset tracks legal licensing (CC BY 4.0, CC0 1.0) independently from scientific reliability (Observed, Inferred, Uncertain, Model Reconstruction) and verification state.',
+        body: 'The seven dinosaur scenes were generated with AI using anatomical references. They are provisional interpretations. Image licenses describe reuse rights, while the evidence notes explain scientific uncertainty.',
       },
       {
         title: 'Exact Plate Slices Without Invented Interpolation',
@@ -910,7 +910,7 @@ export const uiCopyEs: UiCopy = {
     principles: [
       {
         title: 'Separación entre licencias legales y ciencia',
-        body: 'Cada conjunto paleogeográfico y recurso visual registra su licencia legal (CC BY 4.0, CC0 1.0) de forma independiente a su confiabilidad científica (Observado, Inferido, Incierto, Reconstrucción de modelo) y estado de verificación.',
+        body: 'Las siete escenas de dinosaurios se generaron con IA a partir de referencias anatómicas. Son interpretaciones provisionales. Las licencias indican cómo se pueden reutilizar las imágenes y las notas científicas explican las incertidumbres.',
       },
       {
         title: 'Cortes de placas exactos sin interpolación inventada',

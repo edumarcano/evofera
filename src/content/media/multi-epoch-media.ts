@@ -11,8 +11,8 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration of Allosaurus fragilis in Late Jurassic Morrison Formation lowlands.',
-      es: 'Ilustración conceptual provisional guiada por referencias de Allosaurus fragilis en las tierras bajas de la Formación Morrison del Jurásico Tardío.',
+      en: 'Provisional AI-generated concept illustration of Allosaurus fragilis in Late Jurassic Morrison Formation lowlands.',
+      es: 'Ilustración conceptual provisional generada con IA de Allosaurus fragilis en las tierras bajas de la Formación Morrison del Jurásico Tardío.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -54,8 +54,8 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration of Stegosaurus stenops showing alternating dorsal plates and paired tail spikes.',
-      es: 'Ilustración conceptual provisional guiada por referencias de Stegosaurus stenops que muestra placas dorsales alternadas y pares de púas caudales.',
+      en: 'Provisional AI-generated concept illustration of Stegosaurus stenops showing alternating dorsal plates and paired tail spikes.',
+      es: 'Ilustración conceptual provisional generada con IA de Stegosaurus stenops que muestra placas dorsales alternadas y pares de púas caudales.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -97,8 +97,8 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration of Herrerasaurus ischigualastensis in the Carnian Ischigualasto Rift Valley.',
-      es: 'Ilustración conceptual provisional guiada por referencias de Herrerasaurus ischigualastensis en el Valle del Rift de Ischigualasto durante el Carniense.',
+      en: 'Provisional AI-generated concept illustration of Herrerasaurus ischigualastensis in the Carnian Ischigualasto Rift Valley.',
+      es: 'Ilustración conceptual provisional generada con IA de Herrerasaurus ischigualastensis en el Valle del Rift de Ischigualasto durante el Carniense.',
     },
     isConceptIllustration: true,
     legalRights: {
@@ -140,8 +140,8 @@ export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
     aspectHint: 'landscape',
     caption: {
-      en: 'Provisional reference-guided concept illustration of the small (~1 m) early saurischian Eoraptor lunensis.',
-      es: 'Ilustración conceptual provisional guiada por referencias del pequeño saurisquio temprano (~1 m) Eoraptor lunensis.',
+      en: 'Provisional AI-generated concept illustration of the small (~1 m) early saurischian Eoraptor lunensis.',
+      es: 'Ilustración conceptual provisional generada con IA del pequeño saurisquio temprano (~1 m) Eoraptor lunensis.',
     },
     isConceptIllustration: true,
     legalRights: {
