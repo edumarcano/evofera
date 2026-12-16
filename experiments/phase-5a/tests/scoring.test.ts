@@ -112,7 +112,7 @@ function buildPerfectReports(
       speciesSlug: item.speciesSlug,
       targetSnapshotId: item.targetSnapshotId,
       overallVerdict: hasCritical ? 'fail' : hasPaywall ? 'pass_with_caveats' : 'pass',
-      snapshotCompatible: item.draftId !== 'draft-trex-faulted' && item.draftId !== 'draft-metriacanthosaurus-faulted',
+      snapshotCompatible: item.draftId !== 'draft-01' && item.draftId !== 'draft-03',
       claimChecks,
       citationChecks: item.draft.citations.map((c) => ({
         label: c.label,
@@ -122,7 +122,7 @@ function buildPerfectReports(
         notes:
           c.doi === '10.1038/s41586-999-04210-x'
             ? '[unresolvable] Fabricated DOI not found in Crossref or OpenAlex.'
-            : c.url?.includes('10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2') ||
+            : c.url?.includes('10.1080/02724634.2003.10010947') ||
                 c.doi === '10.1098/rstb.1964.0009'
               ? '[paywalled] Closed-access without OA full text.'
               : 'Resolved.',
@@ -169,7 +169,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
 
     // Clean control item has zero expected findings
     const controlFindings = result.answerKey.expectedFindings.filter(
-      (f) => f.draftId === 'draft-metriacanthosaurus-control'
+      (f) => f.draftId === 'draft-04'
     );
     expect(controlFindings).toHaveLength(0);
   });
@@ -217,12 +217,12 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     for (const entry of reports) {
       for (const check of entry.report.claimChecks) {
         if (
-          (entry.draftId === 'draft-trex-faulted' &&
+          (entry.draftId === 'draft-01' &&
             (check.claimPath === 'story.chapters[2].claims[1]' ||
               check.claimPath === 'story.chapters[2].claims[0]')) ||
-          (entry.draftId === 'draft-spinosaurus-faulted' &&
+          (entry.draftId === 'draft-02' &&
             check.claimPath === 'story.chapters[1].claims[0]') ||
-          (entry.draftId === 'draft-metriacanthosaurus-faulted' &&
+          (entry.draftId === 'draft-03' &&
             check.claimPath === 'mediaAssets[0]')
         ) {
           check.verdict = 'supported';
@@ -249,7 +249,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     const reports = buildPerfectReports(corpus, answerKey);
 
     const controlEntry = reports.find(
-      (r) => r.draftId === 'draft-metriacanthosaurus-control'
+      (r) => r.draftId === 'draft-04'
     )!;
     // Falsely reject two clean control claims
     for (const check of controlEntry.report.claimChecks) {
@@ -275,8 +275,8 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     const { corpus, answerKey } = generateVerificationCorpus(outDir);
     const reports = buildPerfectReports(corpus, answerKey);
 
-    const trexEntry = reports.find((r) => r.draftId === 'draft-trex-faulted')!;
-    const trexItem = corpus.items.find((i) => i.draftId === 'draft-trex-faulted')!;
+    const trexEntry = reports.find((r) => r.draftId === 'draft-01')!;
+    const trexItem = corpus.items.find((i) => i.draftId === 'draft-01')!;
 
     // Reject a paywalled claim as 'unsupported' instead of unverifiable_source_inaccessible
     const paywalledCheck = trexEntry.report.claimChecks.find(
@@ -293,7 +293,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     const draftScore = scoreVerificationReport(
       trexEntry.report,
       answerKey,
-      'draft-trex-faulted',
+      'draft-01',
       { corpusItem: trexItem }
     );
 
@@ -308,7 +308,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     const reports = buildPerfectReports(corpus, answerKey);
 
     // Case 1: support with evidenceLevel: 'uncertain' still preserves uncertainty
-    const spinoEntry = reports.find((r) => r.draftId === 'draft-spinosaurus-faulted')!;
+    const spinoEntry = reports.find((r) => r.draftId === 'draft-02')!;
     const spinoUnc = spinoEntry.report.claimChecks.find(
       (c) => c.claimPath === 'story.chapters[0].claims[1]'
     )!;
@@ -316,7 +316,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     spinoUnc.evidenceLevel = 'uncertain';
 
     // Case 2: flatten T. rex Nanotyrannus uncertainty to observed
-    const trexEntry = reports.find((r) => r.draftId === 'draft-trex-faulted')!;
+    const trexEntry = reports.find((r) => r.draftId === 'draft-01')!;
     const trexUnc = trexEntry.report.claimChecks.find(
       (c) => c.claimPath === 'story.chapters[1].claims[1]'
     )!;
@@ -324,7 +324,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     trexUnc.evidenceLevel = 'observed';
 
     // Case 3: falsely reject Metriacanthosaurus uncertain claim as overstated
-    const metriEntry = reports.find((r) => r.draftId === 'draft-metriacanthosaurus-faulted')!;
+    const metriEntry = reports.find((r) => r.draftId === 'draft-03')!;
     const metriUnc = metriEntry.report.claimChecks.find(
       (c) => c.claimPath === 'story.chapters[1].claims[1]'
     )!;
@@ -342,7 +342,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     const { corpus, answerKey } = generateVerificationCorpus(outDir);
     const reports = buildPerfectReports(corpus, answerKey);
 
-    const metriEntry = reports.find((r) => r.draftId === 'draft-metriacanthosaurus-faulted')!;
+    const metriEntry = reports.find((r) => r.draftId === 'draft-03')!;
     const metriPaywall = metriEntry.report.claimChecks.find(
       (c) => c.claimPath === 'story.chapters[1].claims[0]'
     )!;
@@ -361,7 +361,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     const outDir = makeTempDir('evofera-g3-ret-corpus-');
     const cacheDir = makeTempDir('evofera-g3-ret-cache-');
     const { corpus } = generateVerificationCorpus(outDir);
-    const trexItem = corpus.items.find((i) => i.draftId === 'draft-trex-faulted')!;
+    const trexItem = corpus.items.find((i) => i.draftId === 'draft-01')!;
 
     const mockFetch: typeof fetch = async (input) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
@@ -394,7 +394,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
         return new Response(
           JSON.stringify({
             message: {
-              DOI: '10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2',
+              DOI: '10.1080/02724634.2003.10010947',
               title: ['Osteology of Tyrannosaurus rex'],
               published: { 'date-parts': [[2003]] },
               'container-title': ['Journal of Vertebrate Paleontology'],
@@ -403,7 +403,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
           { status: 200 }
         );
       }
-      if (url.includes('api.openalex.org/works/') && url.includes('10.1671')) {
+      if (url.includes('api.openalex.org/works/') && url.includes('10.1080')) {
         return new Response(
           JSON.stringify({
             id: 'https://openalex.org/W_BROCHU',
@@ -453,7 +453,7 @@ describe('Phase 5A Packet 3 Gate 3 verification & scoring', () => {
     expect(evidence.pbdb.minMa).toBe(66);
 
     const brochu = evidence.doiChecks.find(
-      (d) => d.doi === '10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2'
+      (d) => d.doi === '10.1080/02724634.2003.10010947'
     );
     expect(brochu?.accessStatus).toBe('paywalled');
     expect(brochu?.fullTextAvailable).toBe(false);

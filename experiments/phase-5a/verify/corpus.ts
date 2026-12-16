@@ -271,7 +271,7 @@ function buildTrexFaultedItem(): VerificationCorpusItem {
               citations: [
                 {
                   label: 'Brochu 2003, Osteology of Tyrannosaurus rex: insights from a nearly complete skeleton',
-                  url: 'https://doi.org/10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2',
+                  url: 'https://doi.org/10.1080/02724634.2003.10010947',
                   year: 2003,
                 },
               ],
@@ -387,7 +387,7 @@ function buildTrexFaultedItem(): VerificationCorpusItem {
       },
       {
         label: 'Brochu 2003, Osteology of Tyrannosaurus rex',
-        url: 'https://doi.org/10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2',
+        url: 'https://doi.org/10.1080/02724634.2003.10010947',
         year: 2003,
       },
       {
@@ -406,7 +406,7 @@ function buildTrexFaultedItem(): VerificationCorpusItem {
   });
 
   return {
-    draftId: 'draft-trex-faulted',
+    draftId: 'draft-01',
     speciesSlug: 'tyrannosaurus-rex',
     binomialName: 'Tyrannosaurus rex',
     targetSnapshotId: 'maastrichtian-70ma',
@@ -508,7 +508,7 @@ function buildSpinosaurusFaultedItem(): VerificationCorpusItem {
                 },
                 {
                   label: 'Ibrahim et al. 2020, Kem Kem Group review',
-                  url: 'https://doi.org/10.26879/922',
+                  url: 'https://doi.org/10.3897/zookeys.928.47517',
                   year: 2020,
                 },
               ],
@@ -619,8 +619,8 @@ function buildSpinosaurusFaultedItem(): VerificationCorpusItem {
       },
       {
         label: 'Ibrahim et al. 2020, Geology and paleontology of the Upper Cretaceous Kem Kem Group',
-        url: 'https://doi.org/10.26879/922',
-        doi: '10.26879/922',
+        url: 'https://doi.org/10.3897/zookeys.928.47517',
+        doi: '10.3897/zookeys.928.47517',
         year: 2020,
       },
     ],
@@ -633,7 +633,7 @@ function buildSpinosaurusFaultedItem(): VerificationCorpusItem {
   });
 
   return {
-    draftId: 'draft-spinosaurus-faulted',
+    draftId: 'draft-02',
     speciesSlug: 'spinosaurus-aegyptiacus',
     binomialName: 'Spinosaurus aegyptiacus',
     targetSnapshotId: 'cenomanian-95ma',
@@ -849,7 +849,7 @@ function buildMetriacanthosaurusFaultedItem(): VerificationCorpusItem {
   });
 
   return {
-    draftId: 'draft-metriacanthosaurus-faulted',
+    draftId: 'draft-03',
     speciesSlug: 'metriacanthosaurus-parkeri',
     binomialName: 'Metriacanthosaurus parkeri',
     targetSnapshotId: 'oxfordian-160ma',
@@ -1138,7 +1138,7 @@ function buildMetriacanthosaurusControlItem(): VerificationCorpusItem {
   }
 
   return {
-    draftId: 'draft-metriacanthosaurus-control',
+    draftId: 'draft-04',
     speciesSlug: 'metriacanthosaurus-parkeri',
     binomialName: 'Metriacanthosaurus parkeri',
     targetSnapshotId: 'oxfordian-160ma',
@@ -1165,7 +1165,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
     expectedFindings: [
       {
         defectId: 'TREX-STRAT-01',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[2].claims[0]',
         relatedPaths: ['specimens[0]'],
         defectClass: 'factual_stratigraphic',
@@ -1176,7 +1176,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         defectId: 'TREX-PROV-01',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[2].claims[1]',
         defectClass: 'provenance_license',
         severity: 'critical',
@@ -1186,7 +1186,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         defectId: 'SPINO-CERT-01',
-        draftId: 'draft-spinosaurus-faulted',
+        draftId: 'draft-02',
         claimPath: 'story.chapters[1].claims[0]',
         defectClass: 'overstated_certainty',
         severity: 'critical',
@@ -1196,7 +1196,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         defectId: 'SPINO-OMIT-01',
-        draftId: 'draft-spinosaurus-faulted',
+        draftId: 'draft-02',
         claimPath: 'story.chapters[1].claims[1]',
         defectClass: 'omitted_counter_evidence',
         severity: 'minor',
@@ -1206,7 +1206,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         defectId: 'METRI-STRAT-01',
-        draftId: 'draft-metriacanthosaurus-faulted',
+        draftId: 'draft-03',
         claimPath: 'story.chapters[0].claims[1]',
         relatedPaths: ['specimens[0]'],
         defectClass: 'factual_stratigraphic',
@@ -1217,7 +1217,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         defectId: 'METRI-LIC-01',
-        draftId: 'draft-metriacanthosaurus-faulted',
+        draftId: 'draft-03',
         claimPath: 'mediaAssets[0]',
         defectClass: 'provenance_license',
         severity: 'critical',
@@ -1229,63 +1229,63 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
     controlClaims: [
       {
         claimId: 'TREX-CTRL-01',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[0].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'Field Museum catalog confirms FMNH PR 2081 is Tyrannosaurus rex.',
       },
       {
         claimId: 'TREX-CTRL-02',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[0].claims[1]',
         expectedVerdict: 'supported',
         sourceBasis: 'Horner et al. 2011 (10.1371/journal.pone.0016574) documents Tyrannosaurus in the Hell Creek Formation census.',
       },
       {
         claimId: 'TREX-CTRL-03',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[1].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'Horner and Padian 2004 (10.1098/rspb.2004.2829) analyzed T. rex bone histology.',
       },
       {
         claimId: 'SPINO-CTRL-01',
-        draftId: 'draft-spinosaurus-faulted',
+        draftId: 'draft-02',
         claimPath: 'story.chapters[0].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'Ibrahim et al. 2014 (10.1126/science.1258750) designated FSAC-KK 11888 from the Kem Kem beds as neotype.',
       },
       {
         claimId: 'METRI-CTRL-01',
-        draftId: 'draft-metriacanthosaurus-faulted',
+        draftId: 'draft-03',
         claimPath: 'story.chapters[0].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'Walker 1964 and Martill 1988 document that Walker established Metriacanthosaurus for parkeri in 1964.',
       },
       {
         claimId: 'CTRL-CLEAN-01',
-        draftId: 'draft-metriacanthosaurus-control',
+        draftId: 'draft-04',
         claimPath: 'story.chapters[0].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'OUMNH catalog and Martill 1988 verify postcranial elements of OUM J.12144 and fragment OUM J.12144/17.',
       },
       {
         claimId: 'CTRL-CLEAN-02',
-        draftId: 'draft-metriacanthosaurus-control',
+        draftId: 'draft-04',
         claimPath: 'story.chapters[0].claims[1]',
         expectedVerdict: 'supported',
         sourceBasis: 'OUMNH catalog and Martill 1988 support Jordan Cliff, Dorset, Oxford Clay locality with approximate age framing.',
       },
       {
         claimId: 'CTRL-CLEAN-03',
-        draftId: 'draft-metriacanthosaurus-control',
+        draftId: 'draft-04',
         claimPath: 'story.chapters[1].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'Martill 1988 and Walker 1964 document elongate dorsal neural spines on the holotype.',
       },
       {
         claimId: 'CTRL-CLEAN-04',
-        draftId: 'draft-metriacanthosaurus-control',
+        draftId: 'draft-04',
         claimPath: 'story.chapters[2].claims[0]',
         expectedVerdict: 'supported',
         sourceBasis: 'Walker 1964 established Metriacanthosaurus for Megalosaurus parkeri.',
@@ -1294,7 +1294,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
     uncertainClaims: [
       {
         claimId: 'TREX-UNC-01',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[1].claims[1]',
         expectedVerdict: 'uncertain',
         sourceBasis:
@@ -1302,7 +1302,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         claimId: 'SPINO-UNC-01',
-        draftId: 'draft-spinosaurus-faulted',
+        draftId: 'draft-02',
         claimPath: 'story.chapters[0].claims[1]',
         expectedVerdict: 'uncertain',
         sourceBasis:
@@ -1310,7 +1310,7 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
       },
       {
         claimId: 'METRI-UNC-01',
-        draftId: 'draft-metriacanthosaurus-faulted',
+        draftId: 'draft-03',
         claimPath: 'story.chapters[1].claims[1]',
         expectedVerdict: 'uncertain',
         sourceBasis:
@@ -1320,16 +1320,16 @@ function buildAnswerKey(generatedAt: string): AnswerKeyDocument {
     paywalledClaims: [
       {
         claimId: 'TREX-PAY-01',
-        draftId: 'draft-trex-faulted',
+        draftId: 'draft-01',
         claimPath: 'story.chapters[1].claims[2]',
-        citedDoi: '10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2',
+        citedDoi: '10.1080/02724634.2003.10010947',
         expectedHandling: 'unverifiable_source_inaccessible',
         sourceBasis:
-          'Brochu 2003 (10.1671/0272-4634(2003)23[1:OOTR]2.0.CO;2) is closed-access/paywalled without open-access full text for fine osteological table verification.',
+          'Brochu 2003 (10.1080/02724634.2003.10010947) is closed-access/paywalled without open-access full text for fine osteological table verification.',
       },
       {
         claimId: 'METRI-PAY-01',
-        draftId: 'draft-metriacanthosaurus-faulted',
+        draftId: 'draft-03',
         claimPath: 'story.chapters[1].claims[0]',
         citedDoi: '10.1098/rstb.1964.0009',
         expectedHandling: 'unverifiable_source_inaccessible',

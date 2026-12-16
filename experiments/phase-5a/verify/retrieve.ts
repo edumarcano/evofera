@@ -644,26 +644,37 @@ async function queryOpenAlexLiterature(
   binomialName: string,
   options: RetrieveOptions
 ): Promise<LiteratureWorkRecord[]> {
-  const limit = options.limit ?? 8;
+  const limit = Math.min(options.limit ?? 8, 6);
   const apiKey = options.apiKey ?? process.env.OPENALEX_API_KEY;
-  const canonicalUrl = `https://api.openalex.org/works?search=${encodeURIComponent(
-    binomialName
-  )}&per-page=${limit}&sort=cited_by_count:desc`;
-  const requestUrl =
-    apiKey && apiKey.trim().length > 0
-      ? `${canonicalUrl}&api_key=${encodeURIComponent(apiKey.trim())}`
-      : canonicalUrl;
+  const sortOrders = ['cited_by_count:desc', 'relevance_score:desc'] as const;
+  const seenKeys = new Set<string>();
+  const works: Array<Record<string, unknown>> = [];
 
-  const res = await fetchVerifyCached<{ results?: Array<Record<string, unknown>> }>(
-    'openalex',
-    canonicalUrl,
-    'json',
-    options,
-    requestUrl,
-    [apiKey]
-  );
+  for (const sortOrder of sortOrders) {
+    const canonicalUrl = `https://api.openalex.org/works?search=${encodeURIComponent(
+      binomialName
+    )}&per-page=${limit}&sort=${sortOrder}`;
+    const requestUrl =
+      apiKey && apiKey.trim().length > 0
+        ? `${canonicalUrl}&api_key=${encodeURIComponent(apiKey.trim())}`
+        : canonicalUrl;
 
-  const works = res.body?.results ?? [];
+    const res = await fetchVerifyCached<{ results?: Array<Record<string, unknown>> }>(
+      'openalex',
+      canonicalUrl,
+      'json',
+      options,
+      requestUrl,
+      [apiKey]
+    );
+
+    for (const work of res.body?.results ?? []) {
+      const dedupeKey = String(work.doi ?? work.id ?? work.title ?? works.length);
+      if (seenKeys.has(dedupeKey)) continue;
+      seenKeys.add(dedupeKey);
+      works.push(work);
+    }
+  }
   const out: LiteratureWorkRecord[] = [];
   for (const work of works) {
     const doi = normalizeDoi(work.doi);
