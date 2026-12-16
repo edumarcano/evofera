@@ -255,7 +255,9 @@ export function SpecimenDetailTabs({
                   {copy.fossilRecord.fields.coordinates}:{' '}
                 </dt>
                 <dd className="inline font-mono text-[#275653]">
-                  {specimen.coordinatesLonLat[0].toFixed(2)}, {specimen.coordinatesLonLat[1].toFixed(2)}
+                  {specimen.coordinatesLonLat
+                    ? specimen.coordinatesLonLat.map((value) => value.toFixed(2)).join(', ')
+                    : copy.fossilRecord.fields.coordinatesUnavailable}
                 </dd>
               </div>
             </dl>

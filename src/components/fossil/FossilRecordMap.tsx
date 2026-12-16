@@ -198,7 +198,7 @@ export function FossilRecordMap({
           const initialId = selectedIdRef.current;
           if (initialId && lastCenteredIdRef.current !== initialId) {
             const target = specimensRef.current.find((s) => s.id === initialId);
-            if (target) {
+            if (target?.coordinatesLonLat) {
               lastCenteredIdRef.current = initialId;
               map.easeTo({
                 center: target.coordinatesLonLat,
@@ -324,7 +324,7 @@ export function FossilRecordMap({
     if (!map || !styleReadyRef.current || !selectedSpecimenId) return;
     if (lastCenteredIdRef.current === selectedSpecimenId) return;
     const target = specimens.find((s) => s.id === selectedSpecimenId);
-    if (!target) return;
+    if (!target?.coordinatesLonLat) return;
     lastCenteredIdRef.current = selectedSpecimenId;
     map.easeTo({
       center: target.coordinatesLonLat,

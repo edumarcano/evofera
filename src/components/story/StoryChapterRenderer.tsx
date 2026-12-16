@@ -305,34 +305,36 @@ function renderChapterBody(
             </p>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
-              {copy.story.fields.linkedSpecies}
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2.5">
-              {chapter.linkedSpeciesSlugs.map((linkedSlug) => {
-                const linkedSpecies = getSpeciesBySlug(linkedSlug, registry);
-                const href = buildExploreUrl(
-                  `/species/${linkedSlug}`,
-                  { ma: originMa, region: originRegion, locale },
-                  { asOriginContext: true }
-                );
-                return (
-                  <Link
-                    key={linkedSlug}
-                    href={href}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-white/85 px-4 text-xs font-semibold text-[#113536] transition-colors hover:border-[#B58C4F] hover:bg-[#113536] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                    data-testid={`ecology-link-${linkedSlug}`}
-                  >
-                    <span className="italic">
-                      {linkedSpecies ? linkedSpecies.binomialName : linkedSlug}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
-                  </Link>
-                );
-              })}
+          {chapter.linkedSpeciesSlugs.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#275653]">
+                {copy.story.fields.linkedSpecies}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2.5">
+                {chapter.linkedSpeciesSlugs.map((linkedSlug) => {
+                  const linkedSpecies = getSpeciesBySlug(linkedSlug, registry);
+                  const href = buildExploreUrl(
+                    `/species/${linkedSlug}`,
+                    { ma: originMa, region: originRegion, locale },
+                    { asOriginContext: true }
+                  );
+                  return (
+                    <Link
+                      key={linkedSlug}
+                      href={href}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-white/85 px-4 text-xs font-semibold text-[#113536] transition-colors hover:border-[#B58C4F] hover:bg-[#113536] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                      data-testid={`ecology-link-${linkedSlug}`}
+                    >
+                      <span className="italic">
+                        {linkedSpecies ? linkedSpecies.binomialName : linkedSlug}
+                      </span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       );
 

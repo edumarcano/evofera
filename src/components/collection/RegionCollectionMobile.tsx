@@ -163,7 +163,7 @@ export function RegionCollectionMobile({
               <SpeciesCollectionCard
                 key={sp.slug}
                 species={sp}
-                heroMedia={mediaById.get(sp.heroMediaId)}
+                heroMedia={sp.heroMediaId ? mediaById.get(sp.heroMediaId) : undefined}
                 silhouetteMedia={
                   sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                 }
@@ -204,7 +204,7 @@ export function RegionCollectionMobile({
               <SpeciesCollectionCard
                 key={sp.slug}
                 species={sp}
-                heroMedia={mediaById.get(sp.heroMediaId)}
+                heroMedia={sp.heroMediaId ? mediaById.get(sp.heroMediaId) : undefined}
                 silhouetteMedia={
                   sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                 }
