@@ -45,12 +45,25 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 | **Flexible species-specific stories and varying depth** | Different species highlight different science (such as *T. rex* ontogeny and bite mechanics, *Stegosaurus* plate posture, or *Eoraptor* early-dinosaur phylogeny). Species stories link across ecological or evolutionary relationships without inventing fights or promoting plausible adaptations as settled causes. |
 | **Bilingual EN/ES architecture via URL query state** | Keeping `?locale=es` (omitting `locale` for default `en`) preserves static-export URL parity, deep-linking, and clean `<html lang>` synchronization without multiplying static route directories. |
 
+### Approved Phase 5B Scientific Pipeline Direction (Implementation Not Started)
+
+Phase 5A ([phase-5a-feasibility-report.md](evaluations/phase-5a-feasibility-report.md)) empirically evaluated headless runners (`codex` vs. `agy.exe -p`), deterministic API + OA ingestion, fresh-context verification, and shadow-registry integration. Distinguishing **measured Phase 5A findings** from **approved Phase 5B architectural decisions** and **remaining limitations**:
+
+| Area | Approved Phase 5B Direction | Phase 5A Evidence & Remaining Limitations |
+| :--- | :--- | :--- |
+| **Orchestration & format** | Repository-owned TypeScript + Node 24 orchestration producing per-species canonical JSON bundles (`CandidateSpeciesBundleSchema`), validated via `validateContentRegistryStructure` and static-export (`output: 'export'`) integration checks. | Gate 4 measured `0` duplicate stage executions on crash-resume and clean `validateContentRegistryStructure` pass on `tyrannosaurus-rex-5a` (`blocked_snapshot_mismatch` on incompatible epochs). Existing Phase 0B–4 `.ts` modules remain untouched. |
+| **Runner & cost boundary** | Support `codex` as the sole production scientific runner initially while retaining an extensible `HeadlessRunner` interface; zero paid model APIs and no mandatory cross-provider verification. | Gate 1 measured `100%` Codex auth + strict intermediate schema reliability (`-36.2%` input tokens in external `os.tmpdir()`), whereas `agy.exe -p` timed out on interactive OAuth (`ownerInterventionRequired: true`). Cross-provider verification remains optional/deferred. |
+| **Ingestion & citations** | Deterministic scientific data ingestion (`PBDB`, `OpenAlex`, `Crossref`, `Wikimedia Commons`, `PhyloPic`) + independent supplementary evidence retrieval (`retrieve.ts`); accept persistent non-DOI primary-source citations (museum ARKs, BHL) alongside DOIs. | Gate 1 showed Codex `-s read-only` had `browseLiveFetched: false`. Gate 2 Arm A was `47.2%` faster and `100%` cache-grounded (`0` fabricated DOIs vs. `1` in Arm B), but naive ingestion hit off-topic OpenAlex hits, Crossref stubs/homonyms, missing PBDB specimen records (`5/6` mapper failures), and `contracts.test.ts` still enforces `^https://doi.org/` in live suites. |
+| **Schemas & localization** | Strict intermediate model output schemas (all keys required, `.nullable()` instead of `.optional()`) with local Zod validation, plus separate post-verification Spanish (`es`) localization. | Gate 1 measured HTTP `400` on raw `SpeciesStoryRecordSchema` (`subtitle.es` optional) vs. `100%` pass on strict intermediate schemas; Gate 4 confirmed byte-identical scientific fields after `es` translation. |
+| **Initial model defaults** | Configurable defaults: **Luna High** (research), **Astra Medium** (independent verification), and **Luna Medium** (localization). | **Provisional defaults**, not empirically validated optimal configurations (Gate 2 tested `gpt-6-luna` Medium; Gate 3 tested `gpt-6.3-astra` High vs. `gpt-6-luna` Medium, where Astra caught unkeyed media/coordinate defects missed by Luna Medium at `4.65x` latency). |
+
 ### Provisional Proposals (Not Yet Authorized or Implemented)
 
 | Proposal | Target Phase | Authorization Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Scientific research & verification pipeline (including [Issue #13](https://github.com/edumarcano/evofera/issues/13) validation) | Post-Phase 4 | Not yet authorized | Next planned milestone: agent-independent repository skills and procedures that verify and add species data without modifying UI logic, starting with the Issue #13 audit of the initial 7 species. |
-| Dedicated research monitoring UI or 3D globe mode | Post-Phase 4 | Not yet authorized | Deferred pending owner evaluation of Phase 4 experience and licensed media sourcing. |
+| Production scientific research & verification pipeline | Phase 5B | Direction approved; implementation not started | Will implement the approved Phase 5B architecture cleanly under production workflows without merging into UI logic. |
+| Scientific pipeline validation & [Issue #13](https://github.com/edumarcano/evofera/issues/13) audit | Phase 6 | Not yet authorized | Validates the Phase 5B pipeline against the initial 7 showcase species and resolves Issue `#13`. |
+| Dedicated research monitoring UI or 3D globe mode | Post-Phase 6 | Not yet authorized | Deferred pending owner evaluation of Phase 4 experience and licensed media sourcing. |
 
 ### Open Questions and Pending Validations
 
@@ -58,7 +71,7 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 2. **Post-Phase 4 Scientific Audit ([Issue #13](https://github.com/edumarcano/evofera/issues/13)):** Reconciling late-2025 *Nanotyrannus* consensus framing, factual/stratigraphic details across the initial 7 showcase species, Spanish metadata string localization (`evidenceBasis`, `rightsNotes`, `attributionText`, dataset titles), and licensed paleoart upgrades is tracked in Issue `#13` and deferred to scientific pipeline validation.
 3. **Replacement of Provisional Concept Paleoart:** All 7 species hero plates (`/media/species/*.webp`, tagged `isConceptIllustration: true`, `verificationState: 'provisional'`) are provisional reference-guided illustrations alongside 3 verified CC0 PhyloPic silhouettes (`/media/silhouettes/*.svg`); licensed museum paleoart may replace concept plates later without UI changes.
 4. **Modern Basemap Self-Hosting:** The Fossil Record map currently uses public `OpenFreeMap` and `Macrostrat` tile endpoints with an offline fallback background; migrating to self-hosted `Protomaps PMTiles` remains an optional future infrastructure step.
-5. **Post-Phase 4 Pipeline Design:** Timing and schema contracts for the standalone scientific research and verification pipeline (remaining unauthorized).
+5. **Phase 5B & Phase 6 Boundaries:** Phase 5A feasibility is complete ([phase-5a-feasibility-report.md](evaluations/phase-5a-feasibility-report.md)); Phase 5B production pipeline implementation and Phase 6 ([Issue #13](https://github.com/edumarcano/evofera/issues/13)) validation remain unauthorized/unstarted.
 
 ## 3. Scientific Integrity, Evidence Depth, and Visual Provenance
 
@@ -97,3 +110,6 @@ Evofera is built for agent-assisted development and maintenance while keeping th
 | **Phase 2** | Flexible Warm Paper story engine, `EvidenceDrawer`, and curated species narratives | Merged (Stack 2: PR `#7`, with `#8` folded into `#9`) |
 | **Phase 3** | Fossil Record modern map (MapLibre + Macrostrat) with 11 verified specimens & `SpecimenDetailTabs` | Merged (Stack 2: PR `#9`–`#10`) |
 | **Phase 4** | Multi-epoch expansion (`230 Ma`, `150 Ma`, `70 Ma`), `TimelineBar`, search, `/about` directory, `NonModalBottomSheet`, modal focus traps, and full EN/ES localization | Merged (Stack 2: PR `#11`–`#12`) |
+| **Phase 5A** | Scientific pipeline feasibility harness (`experiments/phase-5a/`) and sanitized evaluation report ([phase-5a-feasibility-report.md](evaluations/phase-5a-feasibility-report.md)) | Complete (PR pending review) |
+| **Phase 5B** | Production scientific research, verification, localization & bundle integration pipeline | Architectural direction approved; implementation not started |
+| **Phase 6** | Pipeline validation across initial 7 showcase species and [Issue #13](https://github.com/edumarcano/evofera/issues/13) audit | Pending Phase 5B |
