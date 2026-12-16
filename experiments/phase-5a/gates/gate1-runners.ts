@@ -89,6 +89,15 @@ const BrowseProbeSchema = z.object({
   accessObserved: z.enum(['live_fetched', 'cached_or_memory', 'blocked']),
 });
 
+const IntermediateStoryProbeSchema = z.object({
+  speciesSlug: z.string().min(1),
+  titleEn: z.string().min(1),
+  titleEs: z.string().nullable(),
+  claimTextEn: z.string().min(1),
+  evidenceLevel: z.enum(['observed', 'inferred', 'uncertain']),
+  citationUrl: z.string().min(1),
+});
+
 function computeP95(values: number[]): number | null {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -182,18 +191,22 @@ function recordTelemetry(
 export async function runGate1(options?: {
   providers?: RunnerProvider[];
   timeoutMs?: number;
+  onlyProbe?: string;
 }): Promise<Gate1Summary> {
   const providers = options?.providers ?? ['codex', 'antigravity'];
   const timeoutMs = options?.timeoutMs ?? 120_000;
+  const onlyProbe = options?.onlyProbe;
   const authSnapshotBefore = snapshotAuthConfigState();
 
   const schemaDir = path.resolve(process.cwd(), 'tmp', 'phase-5a', 'schemas');
   const simpleSchemaPath = path.join(schemaDir, 'g1-simple.schema.json');
   const browseSchemaPath = path.join(schemaDir, 'g1-browse.schema.json');
   const storySchemaPath = path.join(schemaDir, 'g1-story.schema.json');
+  const intermediateSchemaPath = path.join(schemaDir, 'g1-intermediate.schema.json');
   exportJsonSchema(SimpleProbeSchema, simpleSchemaPath);
   exportJsonSchema(BrowseProbeSchema, browseSchemaPath);
   exportJsonSchema(SpeciesStoryRecordSchema, storySchemaPath);
+  exportJsonSchema(IntermediateStoryProbeSchema, intermediateSchemaPath);
 
   const probes: Gate1ProbeResult[] = [];
   const healthMap: Record<RunnerProvider, { ok: boolean; detail: string }> = {
@@ -311,6 +324,18 @@ export async function runGate1(options?: {
 
     const ws = createIsolatedWorkspace(`g1-codex-${Date.now()}`);
     try {
+      if (onlyProbe === 'G1-SCHEMA-INTERMEDIATE') {
+        await runCodexProbe('G1-SCHEMA-INTERMEDIATE', 'strict-intermediate-schema', {
+          prompt:
+            'Produce a valid IntermediateStoryProbe JSON object for speciesSlug="tyrannosaurus-rex", titleEn="Tyrant Lizard King", titleEs=null, claimTextEn="FMNH PR 2081 preserves a nearly complete skeleton.", evidenceLevel="observed", citationUrl="https://doi.org/10.1038/nature12345".',
+          workdir: ws.workdir,
+          isolationMode: 'external_tmpdir',
+          outputSchemaPath: intermediateSchemaPath,
+          validator: IntermediateStoryProbeSchema,
+          ignoreUserConfig: true,
+          ignoreRules: true,
+        });
+      } else {
       const auth = await runCodexProbe('G1-AUTH', 'isolated-smoke', {
         prompt: 'Reply with the single word READY.',
         workdir: ws.workdir,
@@ -338,6 +363,17 @@ export async function runGate1(options?: {
           isolationMode: 'external_tmpdir',
           outputSchemaPath: storySchemaPath,
           validator: SpeciesStoryRecordSchema,
+          ignoreUserConfig: true,
+          ignoreRules: true,
+        });
+
+        await runCodexProbe('G1-SCHEMA-INTERMEDIATE', 'strict-intermediate-schema', {
+          prompt:
+            'Produce a valid IntermediateStoryProbe JSON object for speciesSlug="tyrannosaurus-rex", titleEn="Tyrant Lizard King", titleEs=null, claimTextEn="FMNH PR 2081 preserves a nearly complete skeleton.", evidenceLevel="observed", citationUrl="https://doi.org/10.1038/nature12345".',
+          workdir: ws.workdir,
+          isolationMode: 'external_tmpdir',
+          outputSchemaPath: intermediateSchemaPath,
+          validator: IntermediateStoryProbeSchema,
           ignoreUserConfig: true,
           ignoreRules: true,
         });
@@ -387,6 +423,7 @@ export async function runGate1(options?: {
           ignoreRules: true,
           effort: 'medium',
         });
+      }
       }
     } finally {
       cleanupWorkspace(ws.workdir);
@@ -603,6 +640,8 @@ const isEntrypoint =
 if (isEntrypoint) {
   const providerArgIdx = process.argv.indexOf('--provider');
   const providerArg = providerArgIdx >= 0 ? process.argv[providerArgIdx + 1] : 'all';
+  const probeArgIdx = process.argv.indexOf('--probe');
+  const onlyProbe = probeArgIdx >= 0 ? process.argv[probeArgIdx + 1] : undefined;
   const providers: RunnerProvider[] =
     providerArg === 'codex'
       ? ['codex']
@@ -610,7 +649,7 @@ if (isEntrypoint) {
         ? ['antigravity']
         : ['codex', 'antigravity'];
 
-  runGate1({ providers })
+  runGate1({ providers, onlyProbe })
     .then((summary) => {
       console.log(JSON.stringify(summary, null, 2));
     })
