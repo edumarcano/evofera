@@ -49,7 +49,7 @@ export function SpeciesStoryView({
   );
 
   const heroMedia = useMemo(
-    () => (species ? getMediaById(species.heroMediaId, registry) : undefined),
+    () => (species?.heroMediaId ? getMediaById(species.heroMediaId, registry) : undefined),
     [species, registry]
   );
   const silhouetteMedia = useMemo(
@@ -235,39 +235,41 @@ export function SpeciesStoryView({
           className="overflow-hidden rounded-3xl border border-[#275653] bg-[#F5F1E9] text-[#182E2C] shadow-2xl"
           data-testid="story-warm-paper-surface"
         >
-          {heroMedia && (
-            <div className="relative aspect-video w-full overflow-hidden bg-[#061415]">
+          <div className={`relative w-full overflow-hidden bg-[#061415] ${
+            heroMedia ? 'aspect-video' : 'min-h-28'
+          }`}>
+            {heroMedia && (
               <img
                 src={heroMedia.src}
                 alt={resolveText(heroMedia.alt, locale)}
                 className="h-full w-full object-cover"
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08181a]/80 via-transparent to-transparent"
-              />
-              <div className="absolute top-3 right-3 left-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full border border-[#275653] bg-[#08181a]/85 px-3 py-1 text-xs font-medium text-[#d2e7e4] backdrop-blur-sm">
-                  {resolveText(copy.diets[species.dietCategory], locale)}
-                </span>
-                <span className="rounded-full border border-[#B58C4F]/60 bg-[#08181a]/85 px-3 py-1 text-xs font-medium text-[#ebd2a4] backdrop-blur-sm">
-                  {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
-                </span>
-              </div>
-              {silhouetteMedia && (
-                <div
-                  className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-xl bg-[#08181a]/80 px-2.5 py-1.5 backdrop-blur-sm"
-                  title={silhouetteMedia.legalRights.attributionText}
-                >
-                  <img
-                    src={silhouetteMedia.src}
-                    alt={resolveText(silhouetteMedia.alt, locale)}
-                    className="h-7 w-auto brightness-0 invert opacity-90"
-                  />
-                </div>
-              )}
+            )}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08181a]/80 via-transparent to-transparent"
+            />
+            <div className="absolute top-3 right-3 left-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full border border-[#275653] bg-[#08181a]/85 px-3 py-1 text-xs font-medium text-[#d2e7e4] backdrop-blur-sm">
+                {resolveText(copy.diets[species.dietCategory], locale)}
+              </span>
+              <span className="rounded-full border border-[#B58C4F]/60 bg-[#08181a]/85 px-3 py-1 text-xs font-medium text-[#ebd2a4] backdrop-blur-sm">
+                {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
+              </span>
             </div>
-          )}
+            {silhouetteMedia && (
+              <div
+                className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-xl bg-[#08181a]/80 px-2.5 py-1.5 backdrop-blur-sm"
+                title={silhouetteMedia.legalRights.attributionText}
+              >
+                <img
+                  src={silhouetteMedia.src}
+                  alt={resolveText(silhouetteMedia.alt, locale)}
+                  className="h-7 w-auto brightness-0 invert opacity-90"
+                />
+              </div>
+            )}
+          </div>
 
           <div className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">

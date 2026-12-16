@@ -3,6 +3,8 @@ import {
   FossilSpecimenSchema,
   MediaAssetRecordSchema,
   PaleoSnapshotSchema,
+  SpeciesBundleSchema,
+  type SpeciesBundle,
   SpeciesCollectionSummarySchema,
   SpeciesStoryRecordSchema,
   ageRangesOverlap,
@@ -13,6 +15,7 @@ import {
   type SpeciesCollectionSummary,
   type SpeciesStoryRecord,
 } from '@/lib/schemas/science';
+import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
 import { WNA_MEDIA_ASSETS } from '@/content/media/wna-media';
 import { MULTI_EPOCH_MEDIA_ASSETS } from '@/content/media/multi-epoch-media';
 import { FEASIBILITY_REGION_WNA, MAASTRICHTIAN_SNAPSHOT } from '@/content/paleomap/maastrichtian';
@@ -34,7 +37,7 @@ export interface ContentRegistry {
   mediaAssets: MediaAssetRecord[];
 }
 
-export const CONTENT_REGISTRY: ContentRegistry = {
+const legacy: ContentRegistry = {
   snapshots: [MAASTRICHTIAN_SNAPSHOT, JURASSIC_150MA_SNAPSHOT, TRIASSIC_230MA_SNAPSHOT],
   regions: [FEASIBILITY_REGION_WNA, MORRISON_REGION, ISCHIGUALASTO_REGION],
   speciesSummaries: [...WNA_SPECIES_SUMMARIES, ...MULTI_EPOCH_SPECIES_SUMMARIES],
@@ -42,6 +45,73 @@ export const CONTENT_REGISTRY: ContentRegistry = {
   specimens: [...WNA_FOSSIL_SPECIMENS, ...MULTI_EPOCH_FOSSIL_SPECIMENS],
   mediaAssets: [...WNA_MEDIA_ASSETS, ...MULTI_EPOCH_MEDIA_ASSETS],
 };
+
+function referencedMedia(records: Pick<ContentRegistry, 'speciesSummaries' | 'speciesStories' | 'specimens'>) {
+  return new Set([
+    ...records.speciesSummaries.flatMap((sp) => [sp.heroMediaId, sp.silhouetteMediaId]),
+    ...records.speciesStories.flatMap((story) => story.chapters.map((chapter) => chapter.mediaId)),
+    ...records.specimens.map((specimen) => specimen.mediaId),
+  ]);
+}
+
+export function buildContentRegistry(
+  bundles: SpeciesBundle[] = PUBLISHED_SPECIES_BUNDLES
+): ContentRegistry {
+  const published = bundles.map((bundle) => SpeciesBundleSchema.parse(bundle));
+  const slugs = new Set<string>();
+  const regions = legacy.regions.map((region) => ({
+    ...region,
+    featuredSpeciesSlugs: [...region.featuredSpeciesSlugs],
+  }));
+  for (const bundle of published) {
+    const { speciesSlug, summary, story, specimens, targetRegionSlug, targetSnapshotId } = bundle;
+    if (slugs.has(speciesSlug)) throw new Error('Duplicate bundle species slug: ' + speciesSlug);
+    slugs.add(speciesSlug);
+    if (summary.slug !== speciesSlug || story.speciesSlug !== speciesSlug ||
+        specimens.some((specimen) => specimen.speciesSlug !== speciesSlug)) {
+      throw new Error('Inconsistent bundle species ownership: ' + speciesSlug);
+    }
+    const region = regions.find((item) => item.slug === targetRegionSlug);
+    if (!region || region.snapshotId !== targetSnapshotId) {
+      throw new Error('Invalid bundle region or snapshot: ' + speciesSlug);
+    }
+    if (!region.featuredSpeciesSlugs.includes(speciesSlug)) {
+      region.featuredSpeciesSlugs.push(speciesSlug);
+    }
+  }
+
+  const remaining = {
+    speciesSummaries: legacy.speciesSummaries.filter((sp) => !slugs.has(sp.slug)),
+    speciesStories: legacy.speciesStories.filter((story) => !slugs.has(story.speciesSlug)),
+    specimens: legacy.specimens.filter((specimen) => !slugs.has(specimen.speciesSlug)),
+  };
+  const additions = {
+    speciesSummaries: published.map((bundle) => bundle.summary),
+    speciesStories: published.map((bundle) => bundle.story),
+    specimens: published.flatMap((bundle) => bundle.specimens),
+  };
+  const assets = published.flatMap((bundle) => bundle.mediaAssets);
+  const supplied = new Set(assets.map((asset) => asset.id));
+  const originalRefs = referencedMedia(legacy);
+  const remainingRefs = referencedMedia(remaining);
+  const bundleRefs = referencedMedia(additions);
+  const retained = legacy.mediaAssets.filter(({ id }) =>
+    !originalRefs.has(id) || remainingRefs.has(id) || (bundleRefs.has(id) && !supplied.has(id))
+  );
+
+  const registry = {
+    snapshots: [...legacy.snapshots],
+    regions,
+    speciesSummaries: [...remaining.speciesSummaries, ...additions.speciesSummaries],
+    speciesStories: [...remaining.speciesStories, ...additions.speciesStories],
+    specimens: [...remaining.specimens, ...additions.specimens],
+    mediaAssets: [...retained, ...assets],
+  };
+  validateContentRegistryStructure(registry);
+  return registry;
+}
+
+export const CONTENT_REGISTRY = buildContentRegistry(PUBLISHED_SPECIES_BUNDLES);
 
 export function getSnapshotById(
   id: string,
@@ -88,7 +158,7 @@ export function getSpeciesForRegion(
 }
 
 export function getMediaById(
-  id: string,
+  id: string | undefined,
   registry: ContentRegistry = CONTENT_REGISTRY
 ): MediaAssetRecord | undefined {
   return registry.mediaAssets.find((m) => m.id === id);
@@ -165,7 +235,7 @@ export function validateContentRegistryStructure(
     if (speciesMap.has(species.slug)) {
       throw new Error(`Duplicate species slug: ${species.slug}`);
     }
-    if (!mediaIds.has(species.heroMediaId)) {
+    if (species.heroMediaId && !mediaIds.has(species.heroMediaId)) {
       throw new Error(`Species "${species.slug}" references missing heroMediaId "${species.heroMediaId}"`);
     }
     if (species.silhouetteMediaId && !mediaIds.has(species.silhouetteMediaId)) {
