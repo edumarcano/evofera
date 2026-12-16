@@ -56,6 +56,7 @@ export interface IngestedSourceRecord {
   retrievedContentLevel: RetrievedContentLevel;
   pdfExtractionStatus: PdfExtractionStatus;
   accessStatus: AccessStatus;
+  extractedCharCount: number;
   excerpt: string;
   sha256?: string;
 }
@@ -174,6 +175,11 @@ async function ingestExplicitSourceLead(
     options.extraSecrets
   );
 
+  const extractedCharCount =
+    hasUsableFullText || fetched.retrievedContentLevel === 'abstract'
+      ? fetched.text.length
+      : 0;
+
   return {
     id: toSlug(title, 'explicit-source'),
     title,
@@ -185,6 +191,7 @@ async function ingestExplicitSourceLead(
     retrievedContentLevel: fetched.retrievedContentLevel,
     pdfExtractionStatus: fetched.pdfExtractionStatus,
     accessStatus,
+    extractedCharCount,
     excerpt,
     sha256: fetched.sha256,
   };
@@ -298,6 +305,7 @@ export async function ingestSpeciesSources(
       retrievedContentLevel: work.retrievedContentLevel,
       pdfExtractionStatus: work.pdfExtractionStatus,
       accessStatus: work.accessStatus,
+      extractedCharCount: work.extractedCharCount,
       excerpt: work.excerpt,
       ...(work.sha256 ? { sha256: work.sha256 } : {}),
     });
@@ -329,6 +337,7 @@ export async function ingestSpeciesSources(
       retrievedContentLevel: entry.retrievedContentLevel,
       pdfExtractionStatus: entry.pdfExtractionStatus,
       accessStatus: entry.accessStatus,
+      extractedCharCount: entry.extractedCharCount,
       excerpt: entry.excerpt,
       ...(entry.sha256 ? { sha256: entry.sha256 } : {}),
     };

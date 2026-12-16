@@ -1,3 +1,9 @@
+import type {
+  AccessStatus,
+  OaStatus,
+  PdfExtractionStatus,
+  RetrievedContentLevel,
+} from '../types';
 import {
   asNonEmptyString,
   asNumber,
@@ -10,12 +16,9 @@ import {
   fetchSafePrimarySource,
   stripUnsafeText,
   type DnsLookupFn,
-  type PdfExtractionStatus,
-  type RetrievedContentLevel,
 } from './primary-fetch';
 
-export type OaStatus = 'open' | 'closed' | 'unknown';
-export type AccessStatus = 'open_access' | 'abstract_only' | 'paywalled' | 'metadata_only';
+export type { AccessStatus, OaStatus };
 export type LiteratureProvider = 'openalex' | 'crossref' | 'europepmc';
 
 export interface LiteratureWork {
@@ -34,6 +37,7 @@ export interface LiteratureWork {
   pdfExtractionStatus: PdfExtractionStatus;
   accessStatus: AccessStatus;
   domainScore: number;
+  extractedCharCount: number;
   excerpt: string;
   sha256?: string;
 }
@@ -637,6 +641,7 @@ export async function ingestLiterature(
       (item.journal
         ? `Bibliographic record (${item.journal}${item.publicationYear ? `, ${item.publicationYear}` : ''}): ${item.title}.`
         : `Bibliographic record: ${item.title}.`);
+    let extractedCharCount = item.abstractText ? item.abstractText.length : 0;
     let sha256: string | undefined;
 
     if (shouldFetchFullText && fullTextFetchesUsed < maxFullTextFetches) {
@@ -651,6 +656,7 @@ export async function ingestLiterature(
           retrievedContentLevel = 'full_text';
           pdfExtractionStatus = 'not_applicable';
           accessStatus = 'open_access';
+          extractedCharCount = jats.text.length;
           excerpt = clipExcerpt(jats.text, maxExcerptChars);
         }
       }
@@ -681,6 +687,7 @@ export async function ingestLiterature(
           if (usablePdfText || usableHtmlFullText) {
             retrievedContentLevel = 'full_text';
             accessStatus = 'open_access';
+            extractedCharCount = fetched.text.length;
             excerpt = clipExcerpt(fetched.text, maxExcerptChars);
           } else {
             // Do NOT mark accessStatus = 'open_access' when full text could not be extracted.
@@ -727,6 +734,7 @@ export async function ingestLiterature(
       pdfExtractionStatus,
       accessStatus,
       domainScore: bucket.domainScore,
+      extractedCharCount,
       excerpt: clipExcerpt(excerpt, maxExcerptChars),
       ...(sha256 ? { sha256 } : {}),
     });

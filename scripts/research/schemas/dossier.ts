@@ -24,35 +24,28 @@ export const LonLatSchema = z.tuple([
   z.number().min(-90).max(90),
 ]);
 
-export const OaStatusSchema = z.enum([
-  'gold',
-  'green',
-  'hybrid',
-  'bronze',
-  'closed',
-  'unknown',
-]);
+export const OaStatusSchema = z.enum(['open', 'closed', 'unknown']);
 
 export const RetrievedContentLevelSchema = z.enum([
   'full_text',
-  'abstract_only',
+  'abstract',
   'metadata_only',
-  'unavailable',
 ]);
 
 export const PdfExtractionStatusSchema = z.enum([
-  'not_attempted',
-  'extracted',
-  'failed',
-  'paywalled',
-  'skipped',
+  'extracted_full_text',
+  'partially_extracted',
+  'scanned_image_only',
+  'encrypted_or_corrupt',
+  'fetch_blocked_or_paywalled',
+  'not_applicable',
 ]);
 
 export const AccessStatusSchema = z.enum([
   'open_access',
-  'paywalled',
   'abstract_only',
-  'unavailable',
+  'paywalled',
+  'metadata_only',
 ]);
 
 export const GeoCompatibilityStatusSchema = z.enum([
@@ -84,6 +77,13 @@ export const GeoCompatibilitySchema = z.object({
   matchedFormations: z.array(z.string().min(1)),
   paleoWithinBounds: z.boolean().nullable(),
   reason: z.string().min(1),
+  stratigraphicOverlap: z.boolean().nullable().optional(),
+  unmatchedCountries: z.array(z.string().min(1)).optional(),
+  paleoCoordMatchCount: z.number().int().nonnegative().optional(),
+  paleoCoordTotalCount: z.number().int().nonnegative().optional(),
+  paleoCoordMatchRatio: z.number().min(0).max(1).nullable().optional(),
+  occurrenceCount: z.number().int().nonnegative().optional(),
+  reasons: z.array(z.string().min(1)).optional(),
 });
 
 export const OccurrenceLeadSchema = z.object({
@@ -92,7 +92,7 @@ export const OccurrenceLeadSchema = z.object({
   localityName: z.string().min(1),
   country: z.string().min(1).nullable(),
   formation: z.string().min(1).nullable(),
-  ageRangeMa: AgeRangeMaSchema,
+  ageRangeMa: AgeRangeMaSchema.nullable(),
   coordinatesLonLat: LonLatSchema.nullable(),
   paleoLonLat: LonLatSchema.nullable(),
   sourceUrl: HttpUrlSchema,
@@ -100,11 +100,12 @@ export const OccurrenceLeadSchema = z.object({
 });
 
 export const SpecimenLeadSchema = z.object({
+  specimenId: z.string().min(1).optional(),
   catalogNumber: z.string().min(1),
-  repository: z.string().min(1),
+  repository: z.string().min(1).nullable(),
   locality: z.string().min(1),
-  formation: z.string().min(1),
-  ageRangeMa: AgeRangeMaSchema,
+  formation: z.string().min(1).nullable(),
+  ageRangeMa: AgeRangeMaSchema.nullable(),
   coordinatesLonLat: LonLatSchema.nullable(),
   coordinateProvenance: CoordinateProvenanceSchema,
   sourceUrl: HttpUrlSchema,
@@ -117,6 +118,7 @@ export const SeedSourceEntrySchema = z.object({
   url: HttpUrlSchema,
   doi: DoiSchema.optional(),
   year: z.number().int().min(1800).max(2100).optional(),
+  provider: z.enum(['openalex', 'crossref', 'europepmc', 'explicit_url']).optional(),
   oaStatus: OaStatusSchema,
   retrievedContentLevel: RetrievedContentLevelSchema,
   pdfExtractionStatus: PdfExtractionStatusSchema,
@@ -136,7 +138,7 @@ export const MediaCandidateSchema = z.object({
   sourceName: z.string().min(1),
   creator: z.string().min(1),
   license: z.string().min(1),
-  licenseUrl: HttpUrlSchema,
+  licenseUrl: HttpUrlSchema.nullable(),
   kind: z.enum([
     'paleoart',
     'fossil_photo',
@@ -153,8 +155,8 @@ export const SeedDossierSchema = z.object({
   binomialName: z.string().min(1),
   targetSnapshotId: SlugSchema,
   targetRegionSlug: SlugSchema,
-  ageRangeMa: AgeRangeMaSchema,
-  ageStats: DossierAgeStatsSchema,
+  ageRangeMa: AgeRangeMaSchema.nullable(),
+  ageStats: DossierAgeStatsSchema.nullable(),
   geoCompatibility: GeoCompatibilitySchema,
   formations: z.array(z.string().min(1)),
   occurrenceLeads: z.array(OccurrenceLeadSchema),

@@ -4,6 +4,7 @@ import path from 'node:path';
 import type {
   ModelConfig,
   PipelineStage,
+  VerificationVerdict,
   WorkItemState,
   WorkItemStatus,
   WorkflowKind,
@@ -36,6 +37,7 @@ export interface SpeciesRunRecord {
   stageDigests: Partial<Record<PipelineStage, string>>;
   revisionCount: number;
   followUpRounds: number;
+  verificationVerdict?: VerificationVerdict;
   interruptedAtStage?: PipelineStage;
 }
 

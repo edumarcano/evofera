@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SeedDossierSchema } from '../../../scripts/research/schemas/dossier';
 import { buildSeedDossier } from '../../../scripts/research/ingest/dossier';
 import { ingestLiterature, scorePaleontologyWork } from '../../../scripts/research/ingest/literature';
 import { isVerifiableOpenLicense, searchOpenMedia } from '../../../scripts/research/ingest/media';
@@ -612,7 +613,25 @@ describe('media open-license filter and dossier orchestration', () => {
           ],
         });
       }
-      if (url.includes('specs/list.json') || url.includes('colls/list.json')) {
+      if (url.includes('specs/list.json')) {
+        return Response.json({
+          records: [
+            {
+              oid: 'spm:5001',
+              smi: 'FMNH PR 2081',
+              sre: 'Field Museum of Natural History',
+              occ: '1',
+              cid: '10',
+              sfm: 'Hell Creek',
+              cc2: 'US',
+              stp: 'SD',
+              lng: -102.9,
+              lat: 45.2,
+            },
+          ],
+        });
+      }
+      if (url.includes('colls/list.json')) {
         return Response.json({ records: [] });
       }
       if (url.startsWith('https://api.openalex.org/works')) {
@@ -624,8 +643,31 @@ describe('media open-license filter and dossier orchestration', () => {
       if (url.includes('europepmc/webservices/rest/search')) {
         return Response.json({ resultList: { result: [] } });
       }
-      if (url.includes('commons.wikimedia.org')) {
-        return Response.json({ query: { search: [] } });
+      if (url.includes('commons.wikimedia.org') && url.includes('list=search')) {
+        return Response.json({ query: { search: [{ title: 'File:Sue_TRex.jpg' }] } });
+      }
+      if (url.includes('commons.wikimedia.org') && url.includes('prop=imageinfo')) {
+        return Response.json({
+          query: {
+            pages: {
+              '1': {
+                title: 'File:Sue_TRex.jpg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/sue-trex.jpg',
+                    descriptionurl: 'https://commons.wikimedia.org/wiki/File:Sue_TRex.jpg',
+                    mime: 'image/jpeg',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      Artist: { value: 'Museum Photographer' },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        });
       }
       if (url.includes('api.phylopic.org')) {
         return Response.json({ items: [] });
@@ -663,12 +705,39 @@ describe('media open-license filter and dossier orchestration', () => {
       }
     );
 
-    expect(result.dossier.speciesSlug).toBe('tyrannosaurus-rex');
-    expect(result.dossier.geoCompatibility.status).toBe('compatible');
-    expect(result.dossier.sources).toHaveLength(1);
-    expect(result.dossier.sources[0].accessStatus).toBe('open_access');
-    expect(result.dossier.sources[0].pdfExtractionStatus).toBe('extracted_full_text');
-    expect(result.dossier.sources[0].excerpt.length).toBeLessThanOrEqual(240);
+    // Canonical SeedDossierSchema validation
+    const canonicalParsed = SeedDossierSchema.parse(result.dossier);
+    expect(canonicalParsed.speciesSlug).toBe('tyrannosaurus-rex');
+    expect(canonicalParsed.ageRangeMa).toEqual([68, 66]);
+    expect(canonicalParsed.ageStats).toEqual({
+      fullSpanMa: [68, 66],
+      primaryWindowMa: [68, 66],
+      outlierCount: 0,
+    });
+    expect(canonicalParsed.geoCompatibility.status).toBe('compatible');
+    expect(canonicalParsed.geoCompatibility.paleoWithinBounds).toBe(true);
+    expect(canonicalParsed.geoCompatibility.reason.length).toBeGreaterThan(0);
+    expect(canonicalParsed.formations).toEqual(
+      expect.arrayContaining(['Hell Creek', 'Lance', 'Scollard'])
+    );
+    expect(canonicalParsed.occurrenceLeads).toHaveLength(3);
+    expect(canonicalParsed.specimenLeads).toHaveLength(1);
+    expect(canonicalParsed.specimenLeads[0]?.coordinateProvenance).toMatchObject({
+      basis: 'pbdb_verified',
+      sourceUrl: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=5001',
+    });
+    expect(canonicalParsed.sources).toHaveLength(1);
+    expect(canonicalParsed.sources[0]?.accessStatus).toBe('open_access');
+    expect(canonicalParsed.sources[0]?.pdfExtractionStatus).toBe('extracted_full_text');
+    expect(canonicalParsed.sources[0]?.contentSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(canonicalParsed.sources[0]?.extractedCharCount).toBeGreaterThan(0);
+    expect(canonicalParsed.sources[0]?.excerpt.length).toBeLessThanOrEqual(240);
+    expect(canonicalParsed.mediaCandidates).toHaveLength(1);
+    expect(canonicalParsed.mediaCandidates[0]).toMatchObject({
+      sourceName: 'Wikimedia Commons',
+      license: 'CC BY 4.0',
+      isConceptIllustration: false,
+    });
 
     const diskContent = fs.readFileSync(result.dossierPath!, 'utf8');
     expect(diskContent).not.toContain('secret-oa-key-123');

@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { z } from 'zod';
+import {
+  SeedDossierSchema,
+  type MediaCandidate as CanonicalMediaCandidate,
+  type OccurrenceLead as CanonicalOccurrenceLead,
+  type SeedDossier,
+  type SeedSourceEntry,
+  type SpecimenLead as CanonicalSpecimenLead,
+} from '../schemas/dossier';
 import { assessGeoCompatibility } from './geo-compat';
 import { redactSecrets } from './http-cache';
 import { stripUnsafeText, wrapUntrustedEvidence } from './primary-fetch';
@@ -10,119 +17,14 @@ import {
   type IngestSourcesOptions,
 } from './sources';
 
+export { SeedDossierSchema, type SeedDossier };
+
 export const DEFAULT_DOSSIERS_DIR = path.resolve(
   process.cwd(),
   '.cache',
   'research',
   'dossiers'
 );
-
-const SlugSchema = z.string().regex(/^[a-z0-9-]+$/);
-const AgeRangeMaSchema = z
-  .tuple([z.number().positive(), z.number().nonnegative()])
-  .refine(([olderMa, youngerMa]) => olderMa >= youngerMa, {
-    message: 'ageRangeMa must be ordered [olderMa, youngerMa] with olderMa >= youngerMa',
-  });
-const LonLatSchema = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
-
-export const DossierAgeStatsSchema = z.object({
-  fullSpanMa: AgeRangeMaSchema,
-  primaryWindowMa: AgeRangeMaSchema,
-  outlierCount: z.number().int().nonnegative(),
-});
-
-export const DossierGeoCompatibilitySchema = z.object({
-  status: z.enum(['compatible', 'incompatible', 'insufficient_evidence']),
-  targetSnapshotId: SlugSchema,
-  targetRegionSlug: SlugSchema,
-  stratigraphicOverlap: z.boolean().nullable(),
-  primaryWindowMa: AgeRangeMaSchema.nullable(),
-  profileAgeRangeMa: AgeRangeMaSchema,
-  matchedCountries: z.array(z.string()),
-  unmatchedCountries: z.array(z.string()),
-  matchedFormations: z.array(z.string()),
-  paleoCoordMatchCount: z.number().int().nonnegative(),
-  paleoCoordTotalCount: z.number().int().nonnegative(),
-  paleoCoordMatchRatio: z.number().min(0).max(1).nullable(),
-  occurrenceCount: z.number().int().nonnegative(),
-  reasons: z.array(z.string().min(1)).min(1),
-});
-
-export const DossierOccurrenceLeadSchema = z.object({
-  occurrenceId: z.string().min(1),
-  collectionId: z.string().nullable(),
-  taxonName: z.string().nullable(),
-  formation: z.string().nullable(),
-  country: z.string().nullable(),
-  state: z.string().nullable(),
-  county: z.string().nullable(),
-  ageRangeMa: AgeRangeMaSchema.nullable(),
-  coordsLonLat: LonLatSchema.nullable(),
-  paleoCoordsLonLat: LonLatSchema.nullable(),
-  ref: z.string().nullable(),
-});
-
-export const DossierSpecimenLeadSchema = z.object({
-  specimenId: z.string().min(1),
-  catalogNumber: z.string().min(1),
-  repository: z.string().nullable(),
-  formation: z.string().nullable(),
-  country: z.string().nullable(),
-  state: z.string().nullable(),
-  ageRangeMa: AgeRangeMaSchema.nullable(),
-  coordsLonLat: LonLatSchema.nullable(),
-  paleoCoordsLonLat: LonLatSchema.nullable(),
-  sourceUrl: z.string().url(),
-});
-
-export const DossierSourceEntrySchema = z.object({
-  id: SlugSchema,
-  title: z.string().min(1),
-  url: z.string().url(),
-  doi: z.string().regex(/^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/).optional(),
-  year: z.number().int().min(1800).max(2100).optional(),
-  provider: z.enum(['openalex', 'crossref', 'europepmc', 'explicit_url']),
-  oaStatus: z.enum(['open', 'closed', 'unknown']),
-  retrievedContentLevel: z.enum(['full_text', 'abstract', 'metadata_only']),
-  pdfExtractionStatus: z.enum([
-    'extracted_full_text',
-    'partially_extracted',
-    'scanned_image_only',
-    'encrypted_or_corrupt',
-    'fetch_blocked_or_paywalled',
-    'not_applicable',
-  ]),
-  accessStatus: z.enum(['open_access', 'abstract_only', 'paywalled', 'metadata_only']),
-  excerpt: z.string().min(1).max(1600),
-  sha256: z.string().optional(),
-});
-
-export const DossierMediaCandidateSchema = z.object({
-  source: z.enum(['wikimedia', 'phylopic']),
-  title: z.string().min(1),
-  url: z.string().url(),
-  descriptionUrl: z.string().url().optional(),
-  licenseShortName: z.string().min(1),
-  licenseUrl: z.string().url().nullable(),
-  attribution: z.string().min(1),
-  mimeType: z.string().optional(),
-});
-
-export const SeedDossierSchema = z.object({
-  speciesSlug: SlugSchema,
-  binomialName: z.string().min(1),
-  targetSnapshotId: SlugSchema,
-  targetRegionSlug: SlugSchema,
-  ageStats: DossierAgeStatsSchema.nullable(),
-  geoCompatibility: DossierGeoCompatibilitySchema,
-  occurrenceLeads: z.array(DossierOccurrenceLeadSchema),
-  specimenLeads: z.array(DossierSpecimenLeadSchema),
-  sources: z.array(DossierSourceEntrySchema),
-  mediaCandidates: z.array(DossierMediaCandidateSchema),
-  createdAt: z.string().datetime(),
-});
-
-export type SeedDossier = z.infer<typeof SeedDossierSchema>;
 
 export interface TaxonDossierTarget {
   speciesSlug: string;
@@ -155,6 +57,33 @@ export interface BuildSeedDossierResult {
   diagnostics: BuildSeedDossierDiagnostics;
 }
 
+function toMediaSlug(input: string, usedIds: Set<string>, fallback: string): string {
+  const base =
+    input
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 64) || fallback;
+  let id = base;
+  let suffix = 2;
+  while (usedIds.has(id)) {
+    id = `${base.slice(0, 56)}-${suffix}`;
+    suffix += 1;
+  }
+  usedIds.add(id);
+  return id;
+}
+
+function buildOccurrenceUrl(occurrenceId: string, collectionId: string | null): string {
+  if (/^\d+$/.test(occurrenceId)) {
+    return `https://paleobiodb.org/classic/basicOccurrenceSearch?occurrence_no=${occurrenceId}`;
+  }
+  if (collectionId && /^\d+$/.test(collectionId)) {
+    return `https://paleobiodb.org/classic/basicCollectionSearch?collection_no=${collectionId}`;
+  }
+  return 'https://paleobiodb.org/';
+}
+
 export async function buildSeedDossier(
   target: TaxonDossierTarget,
   options: BuildSeedDossierOptions = {}
@@ -174,13 +103,14 @@ export async function buildSeedDossier(
       extraSecrets,
     }));
 
-  const geoCompatibility = assessGeoCompatibility(
+  const geoAssessment = assessGeoCompatibility(
     ingested.pbdb,
     target.targetSnapshotId,
     target.targetRegionSlug
   );
 
-  const sanitizedSources = ingested.sources.map((src) => {
+  const sanitizedSources: SeedSourceEntry[] = ingested.sources.map((src) => {
+    const cleanTitle = stripUnsafeText(redactSecrets(src.title, extraSecrets));
     const cleanExcerpt = stripUnsafeText(redactSecrets(src.excerpt, extraSecrets));
     const boundedExcerpt =
       cleanExcerpt.length > maxExcerptChars
@@ -188,25 +118,121 @@ export async function buildSeedDossier(
         : cleanExcerpt;
 
     return {
-      ...src,
-      title: stripUnsafeText(redactSecrets(src.title, extraSecrets)),
+      id: src.id,
+      title: cleanTitle,
       url: redactSecrets(src.url, extraSecrets),
-      excerpt: boundedExcerpt || `Metadata record for ${src.title}.`,
+      ...(src.doi ? { doi: src.doi } : {}),
+      ...(src.year !== undefined ? { year: src.year } : {}),
+      provider: src.provider,
+      oaStatus: src.oaStatus,
+      retrievedContentLevel: src.retrievedContentLevel,
+      pdfExtractionStatus: src.pdfExtractionStatus,
+      accessStatus: src.accessStatus,
+      contentSha256: src.sha256 ?? null,
+      extractedCharCount: src.extractedCharCount,
+      excerpt: boundedExcerpt || `Metadata record for ${cleanTitle}.`,
     };
   });
+
+  const occurrenceLeads: CanonicalOccurrenceLead[] = ingested.pbdb.occurrenceLeads.map((occ) => {
+    const localityParts = [occ.county, occ.state, occ.country, occ.formation].filter(
+      (part): part is string => Boolean(part && part.trim().length > 0)
+    );
+    const localityName =
+      localityParts.length > 0
+        ? localityParts.join(', ')
+        : occ.taxonName ?? `PBDB occurrence ${occ.occurrenceId}`;
+    return {
+      id: occ.occurrenceId,
+      collectionNo: occ.collectionId,
+      localityName,
+      country: occ.country,
+      formation: occ.formation,
+      ageRangeMa: occ.ageRangeMa,
+      coordinatesLonLat: occ.coordsLonLat,
+      paleoLonLat: occ.paleoCoordsLonLat,
+      sourceUrl: buildOccurrenceUrl(occ.occurrenceId, occ.collectionId),
+      notes: occ.ref,
+    };
+  });
+
+  const specimenLeads: CanonicalSpecimenLead[] = ingested.pbdb.specimenLeads.map((spec) => {
+    const localityParts = [spec.state, spec.country].filter(
+      (part): part is string => Boolean(part && part.trim().length > 0)
+    );
+    const locality =
+      localityParts.length > 0
+        ? localityParts.join(', ')
+        : spec.formation ?? 'Unspecified PBDB locality';
+    return {
+      specimenId: spec.specimenId,
+      catalogNumber: spec.catalogNumber,
+      repository: spec.repository,
+      locality,
+      formation: spec.formation,
+      ageRangeMa: spec.ageRangeMa,
+      coordinatesLonLat: spec.coordsLonLat,
+      coordinateProvenance:
+        spec.coordsLonLat !== null
+          ? {
+              basis: 'pbdb_verified',
+              sourceUrl: spec.sourceUrl,
+              note: 'Coordinates reported by Paleobiology Database specimen/occurrence record.',
+            }
+          : {
+              basis: 'unavailable',
+              sourceUrl: null,
+              note: 'No coordinates reported in PBDB specimen record.',
+            },
+      sourceUrl: spec.sourceUrl,
+      preservedMaterial: null,
+    };
+  });
+
+  const usedMediaIds = new Set<string>();
+  const mediaCandidates: CanonicalMediaCandidate[] = ingested.mediaCandidates.map((mc, idx) => ({
+    id: toMediaSlug(`${mc.source}-${mc.title}`, usedMediaIds, `media-${idx + 1}`),
+    title: stripUnsafeText(mc.title),
+    url: mc.url,
+    sourceName: mc.source === 'wikimedia' ? 'Wikimedia Commons' : 'PhyloPic',
+    creator: stripUnsafeText(mc.attribution),
+    license: mc.licenseShortName,
+    licenseUrl: mc.licenseUrl,
+    kind: mc.source === 'phylopic' ? 'silhouette' : 'fossil_photo',
+    isConceptIllustration: false,
+    notes: mc.descriptionUrl ?? null,
+  }));
 
   const dossier = SeedDossierSchema.parse({
     speciesSlug: target.speciesSlug,
     binomialName: target.binomialName,
     targetSnapshotId: target.targetSnapshotId,
     targetRegionSlug: target.targetRegionSlug,
+    ageRangeMa: ingested.pbdb.ageStats?.primaryWindowMa ?? null,
     ageStats: ingested.pbdb.ageStats,
-    geoCompatibility,
-    occurrenceLeads: ingested.pbdb.occurrenceLeads,
-    specimenLeads: ingested.pbdb.specimenLeads,
+    geoCompatibility: {
+      status: geoAssessment.status,
+      matchedCountries: geoAssessment.matchedCountries,
+      matchedFormations: geoAssessment.matchedFormations,
+      paleoWithinBounds:
+        geoAssessment.paleoCoordTotalCount > 0
+          ? geoAssessment.paleoCoordMatchCount > 0
+          : null,
+      reason: geoAssessment.reasons.join(' '),
+      stratigraphicOverlap: geoAssessment.stratigraphicOverlap,
+      unmatchedCountries: geoAssessment.unmatchedCountries,
+      paleoCoordMatchCount: geoAssessment.paleoCoordMatchCount,
+      paleoCoordTotalCount: geoAssessment.paleoCoordTotalCount,
+      paleoCoordMatchRatio: geoAssessment.paleoCoordMatchRatio,
+      occurrenceCount: geoAssessment.occurrenceCount,
+      reasons: geoAssessment.reasons,
+    },
+    formations: ingested.pbdb.formations,
+    occurrenceLeads,
+    specimenLeads,
     sources: sanitizedSources,
-    mediaCandidates: ingested.mediaCandidates,
-    createdAt: new Date().toISOString(),
+    mediaCandidates,
+    generatedAt: new Date().toISOString(),
   });
 
   let dossierPath: string | null = null;
@@ -238,6 +264,6 @@ export async function buildSeedDossier(
 
 export function formatDossierEvidenceBlocks(dossier: SeedDossier): string[] {
   return dossier.sources.map((src) =>
-    wrapUntrustedEvidence(src.id, src.sha256 ?? 'metadata', src.excerpt)
+    wrapUntrustedEvidence(src.id, src.contentSha256 ?? 'metadata', src.excerpt)
   );
 }

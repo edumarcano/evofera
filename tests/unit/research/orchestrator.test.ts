@@ -363,6 +363,166 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     );
   });
 
+  it('runs runRevisionCycle on resume when interrupted after verify returned needs_revision and guards localize_es/integrate', async () => {
+    const firstRunStages: string[] = [];
+    let verifyCalls = 0;
+
+    const firstEngine = new OrchestratorEngine(async (ctx) => {
+      firstRunStages.push(ctx.stage);
+      if (ctx.stage === 'synthesize') {
+        return makeSuccessOutcome(ctx, { verifiedSourceDigest: 'digest-v1' });
+      }
+      if (ctx.stage === 'verify') {
+        verifyCalls += 1;
+        return makeSuccessOutcome(ctx, {
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v1',
+          verdict: verifyCalls === 1 ? 'needs_revision' : 'pass',
+        });
+      }
+      if (ctx.stage === 'revise') {
+        return makeSuccessOutcome(ctx, { verifiedSourceDigest: 'digest-v2' });
+      }
+      return makeSuccessOutcome(ctx, {
+        verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v2',
+        localizedBundleDigest: `loc-${ctx.verifiedSourceDigest ?? 'digest-v2'}`,
+      });
+    });
+
+    const interruptedRun = await firstEngine.run({
+      runId: 'run-interrupt-after-needs-revision',
+      runsDir: tmpDir,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+      simulateInterruptAfterStage: {
+        speciesSlug: 'tyrannosaurus-rex',
+        stage: 'verify',
+      },
+    });
+
+    expect(interruptedRun.status).toBe('interrupted');
+    expect(firstRunStages).toEqual([
+      'ingest',
+      'synthesize',
+      'provenance_check',
+      'verify',
+    ]);
+    expect(interruptedRun.state.species['tyrannosaurus-rex']?.workItem).toMatchObject({
+      status: 'verified',
+      verdict: 'needs_revision',
+    });
+
+    const resumedStages: string[] = [];
+    const resumeEngine = new OrchestratorEngine(async (ctx) => {
+      resumedStages.push(ctx.stage);
+      if (ctx.stage === 'verify') {
+        verifyCalls += 1;
+        return makeSuccessOutcome(ctx, {
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v2',
+          verdict: 'pass',
+        });
+      }
+      if (ctx.stage === 'revise') {
+        return makeSuccessOutcome(ctx, { verifiedSourceDigest: 'digest-v2' });
+      }
+      return makeSuccessOutcome(ctx, {
+        verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v2',
+        localizedBundleDigest: `loc-${ctx.verifiedSourceDigest ?? 'digest-v2'}`,
+      });
+    });
+
+    const resumed = await resumeEngine.run({
+      runId: 'run-interrupt-after-needs-revision',
+      resume: true,
+      runsDir: tmpDir,
+    });
+
+    expect(resumed.status).toBe('completed');
+    // Must NOT skip straight to localize_es: must run revise -> provenance_check -> verify -> localize_es -> integrate
+    expect(resumedStages).toEqual([
+      'revise',
+      'provenance_check',
+      'verify',
+      'localize_es',
+      'integrate',
+    ]);
+    expect(resumed.state.species['tyrannosaurus-rex']?.revisionCount).toBe(1);
+    expect(resumed.state.species['tyrannosaurus-rex']?.workItem.status).toBe('integrated');
+
+    // Also verify revisionCount is NOT pre-incremented if revise fails
+    const failedReviseEngine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'verify') {
+        return makeSuccessOutcome(ctx, { verdict: 'needs_revision' });
+      }
+      if (ctx.stage === 'revise') {
+        return {
+          ok: false,
+          failureKind: 'schema_error',
+          nextState: {
+            status: 'failed',
+            speciesSlug: ctx.speciesSlug,
+            failedStage: 'revise',
+            errorCode: 'SCHEMA_ERROR',
+            message: 'Revise output failed schema validation.',
+            retryCount: 0,
+            ownerInterventionRequired: false,
+            updatedAt: new Date().toISOString(),
+          },
+        };
+      }
+      return makeSuccessOutcome(ctx);
+    });
+
+    const failedRevise = await failedReviseEngine.run({
+      runId: 'run-revise-failed-count',
+      runsDir: tmpDir,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+    expect(failedRevise.status).toBe('partial_failure');
+    expect(failedRevise.state.species['tyrannosaurus-rex']?.revisionCount).toBe(0);
+
+    // Guard check: localize_es refuses to run without passing verification verdict
+    const unverifiedState = createInitialRunState({
+      runId: 'run-guard-localize',
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+    unverifiedState.species['tyrannosaurus-rex']!.workItem = {
+      status: 'verified',
+      speciesSlug: 'tyrannosaurus-rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      verificationReportPath: '/tmp/verify.json',
+      verdict: 'needs_revision',
+      revisionCount: 0,
+      verifiedSourceDigest: 'digest-v1',
+      updatedAt: new Date().toISOString(),
+    };
+    saveRunStateAtomic(unverifiedState, tmpDir);
+
+    let localizeCalled = false;
+    const guardEngine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'localize_es' || ctx.stage === 'integrate') {
+        localizeCalled = true;
+      }
+      return makeSuccessOutcome(ctx);
+    });
+
+    const guarded = await guardEngine.run({
+      runId: 'run-guard-localize',
+      resume: true,
+      stages: ['localize_es', 'integrate'],
+      runsDir: tmpDir,
+    });
+    expect(localizeCalled).toBe(false);
+    expect(guarded.status).toBe('blocked');
+    expect(guarded.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
+      'blocked_verification_failed'
+    );
+  });
+
   it('enforces all 4 strict pass_with_caveats eligibility rules via evaluateCaveatsEligibility', () => {
     const baseReport: VerificationReport = {
       speciesSlug: 'spinosaurus-aegyptiacus',
@@ -383,7 +543,7 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
           sourceId: 'paywalled-1996',
           url: 'https://example.org/paywalled',
           accessStatus: 'paywalled',
-          retrievedContentLevel: 'unavailable',
+          retrievedContentLevel: 'metadata_only',
           inspected: false,
           note: 'Paywall prevented full text verification.',
         },
@@ -459,6 +619,43 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(r4.eligible).toBe(false);
     expect(r4.rules[3].passed).toBe(false);
     expect(r4.effectiveVerdict).toBe('fail');
+
+    // Partial claim-check coverage (1 of 3 expected claims) must be rejected
+    const partialCoverageReport = structuredClone(baseReport);
+    partialCoverageReport.claimChecks = [baseReport.claimChecks[0]!];
+    const partialByCount = evaluateCaveatsEligibility(partialCoverageReport, {
+      ...validProvenance,
+      expectedClaimCount: 3,
+    });
+    expect(partialByCount.eligible).toBe(false);
+    expect(partialByCount.rules[0].passed).toBe(false);
+    expect(partialByCount.effectiveVerdict).toBe('needs_revision');
+
+    const partialByPaths = evaluateCaveatsEligibility(partialCoverageReport, {
+      ...validProvenance,
+      expectedClaimPaths: [
+        'story.chapters[0].claims[0]',
+        'story.chapters[1].claims[0]',
+        'story.chapters[2].claims[0]',
+      ],
+    });
+    expect(partialByPaths.eligible).toBe(false);
+    expect(partialByPaths.rules[0].passed).toBe(false);
+
+    // Media licenseErrors > 0 must be rejected
+    const licenseFailed = evaluateCaveatsEligibility(baseReport, {
+      ...validProvenance,
+      licenseErrors: 1,
+    });
+    expect(licenseFailed.eligible).toBe(false);
+    expect(licenseFailed.rules[3].passed).toBe(false);
+
+    // Abstract-only retrieved content still satisfies minimum_inspected_accessible_sources
+    const abstractReport = structuredClone(baseReport);
+    abstractReport.sourceAccess[0]!.retrievedContentLevel = 'abstract';
+    const abstractPassing = evaluateCaveatsEligibility(abstractReport, validProvenance);
+    expect(abstractPassing.eligible).toBe(true);
+    expect(abstractPassing.rules[1].passed).toBe(true);
   });
 
   it('enforces BudgetTracker caps, appends telemetry.jsonl, retries transient_transport once, and halts on auth_error / blocked_rate_limit with failure-summary.json', async () => {

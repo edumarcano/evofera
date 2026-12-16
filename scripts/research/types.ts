@@ -48,32 +48,23 @@ export interface ResearchCitation {
   year?: number;
 }
 
-export type OaStatus =
-  | 'gold'
-  | 'green'
-  | 'hybrid'
-  | 'bronze'
-  | 'closed'
-  | 'unknown';
+export type OaStatus = 'open' | 'closed' | 'unknown';
 
-export type RetrievedContentLevel =
-  | 'full_text'
-  | 'abstract_only'
-  | 'metadata_only'
-  | 'unavailable';
+export type RetrievedContentLevel = 'full_text' | 'abstract' | 'metadata_only';
 
 export type PdfExtractionStatus =
-  | 'not_attempted'
-  | 'extracted'
-  | 'failed'
-  | 'paywalled'
-  | 'skipped';
+  | 'extracted_full_text'
+  | 'partially_extracted'
+  | 'scanned_image_only'
+  | 'encrypted_or_corrupt'
+  | 'fetch_blocked_or_paywalled'
+  | 'not_applicable';
 
 export type AccessStatus =
   | 'open_access'
-  | 'paywalled'
   | 'abstract_only'
-  | 'unavailable';
+  | 'paywalled'
+  | 'metadata_only';
 
 export type CoordinateProvenanceBasis =
   | 'source_reported'

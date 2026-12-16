@@ -5,6 +5,7 @@ import type {
   ModelConfig,
   PipelineStage,
   RunTelemetryRecord,
+  VerificationVerdict,
   WorkItemState,
   WorkItemStatus,
   WorkflowKind,
@@ -208,11 +209,36 @@ function getExpectedDigestForStage(
   }
 }
 
+function isPassingVerdict(verdict?: VerificationVerdict): boolean {
+  return verdict === 'pass' || verdict === 'pass_with_caveats';
+}
+
+function hasPassingVerificationVerdict(record: SpeciesRunRecord): boolean {
+  if (record.workItem.status === 'verified') {
+    return isPassingVerdict(record.workItem.verdict);
+  }
+  if (record.verificationVerdict !== undefined) {
+    return isPassingVerdict(record.verificationVerdict);
+  }
+  if (
+    (record.workItem.status === 'localized' || record.workItem.status === 'integrated') &&
+    record.completedStages.includes('verify') &&
+    record.verifiedSourceDigest !== null &&
+    record.stageDigests.verify === record.verifiedSourceDigest
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function canSkipCompletedStage(
   stage: PipelineStage,
   record: SpeciesRunRecord
 ): boolean {
   if (!record.completedStages.includes(stage)) {
+    return false;
+  }
+  if ((stage === 'localize_es' || stage === 'integrate') && !hasPassingVerificationVerdict(record)) {
     return false;
   }
   if (stage === 'ingest' || stage === 'assess_impact') {
@@ -240,6 +266,7 @@ function invalidateDownstreamDigests(record: SpeciesRunRecord): void {
     delete record.stageDigests[stage];
   }
   record.localizedBundleDigest = null;
+  delete record.verificationVerdict;
 }
 
 function describeWorkItemFailure(workItem: WorkItemState): FailureSummaryEntry | null {
@@ -576,6 +603,9 @@ export class OrchestratorEngine {
         }
 
         record.workItem = outcome.nextState;
+        if (outcome.nextState.status === 'verified') {
+          record.verificationVerdict = outcome.nextState.verdict;
+        }
 
         if (!outcome.ok || isTerminalBlockedOrFailed(outcome.nextState)) {
           if (isRunHaltingStatus(outcome.nextState, outcome.failureKind)) {
@@ -591,6 +621,7 @@ export class OrchestratorEngine {
         }
 
         if (stage === 'revise') {
+          record.revisionCount += 1;
           invalidateDownstreamDigests(record);
           if (record.completedStages.includes('synthesize') && record.verifiedSourceDigest) {
             record.stageDigests.synthesize = record.verifiedSourceDigest;
@@ -672,8 +703,6 @@ export class OrchestratorEngine {
           return { resolved: false };
         }
 
-        record.revisionCount += 1;
-
         const reviseExec = await invokeStageWithGuards(record, 'revise');
         const reviseStatus = await recordStageOutcome(
           record,
@@ -746,7 +775,39 @@ export class OrchestratorEngine {
           return;
         }
         if (canSkipCompletedStage(stage, record)) {
+          if (stage === 'verify') {
+            const { resolved } = await runRevisionCycle(record);
+            if (!resolved || interrupted || halted) {
+              return;
+            }
+          }
           continue;
+        }
+
+        if (
+          (stage === 'localize_es' || stage === 'integrate') &&
+          !hasPassingVerificationVerdict(record)
+        ) {
+          const verdict: VerificationVerdict =
+            record.workItem.status === 'verified'
+              ? record.workItem.verdict
+              : (record.verificationVerdict ?? 'fail');
+          await withCheckpointLock(() => {
+            record.workItem = {
+              status: 'blocked_verification_failed',
+              speciesSlug: record.speciesSlug,
+              targetSnapshotId: record.targetSnapshotId,
+              verificationReportPath:
+                record.workItem.status === 'verified'
+                  ? record.workItem.verificationReportPath
+                  : '',
+              verdict,
+              revisionCount: record.revisionCount,
+              reason: `Cannot run ${stage} without a passing verification verdict (status=${record.workItem.status}, verdict=${verdict}).`,
+              updatedAt: new Date().toISOString(),
+            };
+          });
+          return;
         }
 
         const exec = await invokeStageWithGuards(record, stage);

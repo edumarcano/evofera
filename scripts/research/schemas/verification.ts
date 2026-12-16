@@ -157,9 +157,18 @@ export interface ProvenanceSummary {
   groundedCitations: number;
   ungroundedCitations: number;
   coordinateErrors: number;
+  licenseErrors?: number;
+  expectedClaimCount?: number;
+  expectedClaimPaths?: string[];
   snapshotCompatible: boolean;
   geoCompatible: boolean;
   notes?: string[];
+}
+
+export interface CaveatsEligibilityOptions {
+  expectedClaimPaths?: readonly string[];
+  expectedClaimCount?: number;
+  licenseErrors?: number;
 }
 
 export type CaveatsRuleName =
@@ -189,16 +198,35 @@ export interface CaveatsEligibilityResult {
 /**
  * Enforces all 4 strict `pass_with_caveats` eligibility rules:
  * 1. No `unsupported_or_contradicted`, `overstated_certainty`, or `understated_certainty` claims,
+ *    100% expected claim-check coverage (when expectedClaimPaths/expectedClaimCount provided),
  *    and no blocking issues or snapshot/geo incompatibilities in the report.
- * 2. At least one accessible primary source was inspected with retrieved text (`full_text` or `abstract_only`).
+ * 2. At least one accessible primary source was inspected with retrieved text (`full_text` or `abstract`).
  * 3. Every `source_inaccessible` claim is hedged (neither current nor recommended evidence level is `observed`).
  * 4. Provenance integrity holds (`provenanceSummary.passed`, zero ungrounded citations, zero coordinate errors,
- *    and snapshot + geo compatibility confirmed).
+ *    zero license errors, and snapshot + geo compatibility confirmed).
  */
 export function evaluateCaveatsEligibility(
   report: VerificationReport,
-  provenanceSummary: ProvenanceSummary
+  provenanceSummary: ProvenanceSummary,
+  options?: CaveatsEligibilityOptions
 ): CaveatsEligibilityResult {
+  const expectedClaimPaths =
+    options?.expectedClaimPaths ?? provenanceSummary.expectedClaimPaths;
+  const expectedClaimCount =
+    options?.expectedClaimCount ?? provenanceSummary.expectedClaimCount;
+  const licenseErrors =
+    options?.licenseErrors ?? provenanceSummary.licenseErrors ?? 0;
+
+  const checkedClaimPaths = new Set(report.claimChecks.map((c) => c.claimPath));
+  const missingClaimPaths = expectedClaimPaths
+    ? expectedClaimPaths.filter((p) => !checkedClaimPaths.has(p))
+    : [];
+  const claimCountSufficient =
+    expectedClaimCount === undefined ||
+    (report.claimChecks.length >= expectedClaimCount &&
+      checkedClaimPaths.size >= expectedClaimCount);
+  const claimCoverageComplete = missingClaimPaths.length === 0 && claimCountSufficient;
+
   const badStatusClaims = report.claimChecks.filter(
     (c) =>
       c.verificationStatus === 'unsupported_or_contradicted' ||
@@ -209,13 +237,14 @@ export function evaluateCaveatsEligibility(
     report.snapshotCompatible &&
     report.geoCompatible &&
     report.blockingIssues.length === 0 &&
-    badStatusClaims.length === 0;
+    badStatusClaims.length === 0 &&
+    claimCoverageComplete;
   const rule1: CaveatsRuleEvaluation = {
     rule: 'no_unsupported_or_miscalibrated_claims',
     passed: rule1Passed,
     reason: rule1Passed
-      ? 'All claims are supported or hedged inaccessible with zero blocking issues.'
-      : `Disallowed verification issues found: blockingIssues=${report.blockingIssues.length}, miscalibratedOrUnsupported=${badStatusClaims.length}, snapshotCompatible=${report.snapshotCompatible}, geoCompatible=${report.geoCompatible}.`,
+      ? 'All expected claims are checked and supported or hedged inaccessible with zero blocking issues.'
+      : `Disallowed verification issues found: blockingIssues=${report.blockingIssues.length}, miscalibratedOrUnsupported=${badStatusClaims.length}, missingClaimPaths=${missingClaimPaths.length}, checkedClaims=${checkedClaimPaths.size}, expectedClaimCount=${expectedClaimCount ?? 'unspecified'}, snapshotCompatible=${report.snapshotCompatible}, geoCompatible=${report.geoCompatible}.`,
   };
 
   const inspectedIds = new Set(report.inspectedSourceIds);
@@ -224,7 +253,7 @@ export function evaluateCaveatsEligibility(
       src.inspected &&
       inspectedIds.has(src.sourceId) &&
       (src.retrievedContentLevel === 'full_text' ||
-        src.retrievedContentLevel === 'abstract_only')
+        src.retrievedContentLevel === 'abstract')
   );
   const rule2Passed =
     inspectedIds.size > 0 && accessibleInspectedSources.length > 0;
@@ -255,6 +284,7 @@ export function evaluateCaveatsEligibility(
     provenanceSummary.passed &&
     provenanceSummary.ungroundedCitations === 0 &&
     provenanceSummary.coordinateErrors === 0 &&
+    licenseErrors === 0 &&
     provenanceSummary.snapshotCompatible &&
     provenanceSummary.geoCompatible &&
     provenanceSummary.totalCitations > 0 &&
@@ -263,8 +293,8 @@ export function evaluateCaveatsEligibility(
     rule: 'provenance_integrity',
     passed: rule4Passed,
     reason: rule4Passed
-      ? 'All citations and specimen coordinates passed provenance checks.'
-      : `Provenance gate failed (passed=${provenanceSummary.passed}, ungrounded=${provenanceSummary.ungroundedCitations}, coordErrors=${provenanceSummary.coordinateErrors}, snapshotCompatible=${provenanceSummary.snapshotCompatible}, geoCompatible=${provenanceSummary.geoCompatible}).`,
+      ? 'All citations, specimen coordinates, and media licenses passed provenance checks.'
+      : `Provenance gate failed (passed=${provenanceSummary.passed}, ungrounded=${provenanceSummary.ungroundedCitations}, coordErrors=${provenanceSummary.coordinateErrors}, licenseErrors=${licenseErrors}, snapshotCompatible=${provenanceSummary.snapshotCompatible}, geoCompatible=${provenanceSummary.geoCompatible}).`,
   };
 
   const rules = [rule1, rule2, rule3, rule4] as const;

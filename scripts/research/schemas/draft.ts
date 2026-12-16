@@ -212,24 +212,49 @@ const StrictCoordinateProvenanceSchema = z.object({
   note: z.string().nullable(),
 });
 
-const StrictFossilSpecimenSchema = z.object({
-  id: z.string(),
-  catalogNumber: z.string(),
-  nickname: z.string().nullable(),
-  speciesSlug: z.string(),
-  repository: z.string(),
-  localityLabel: StrictLocalizedTextSchema,
-  formation: z.string(),
-  ageRangeMa: z.tuple([z.number(), z.number()]),
-  localityPrecision: z.enum(['county', 'formation', 'verified_site', 'unmapped']),
-  coordinatesLonLat: z.tuple([z.number(), z.number()]).nullable(),
-  coordinateProvenance: StrictCoordinateProvenanceSchema,
-  preservedMaterial: StrictLocalizedTextSchema,
-  reconstructedNote: StrictLocalizedTextSchema,
-  revealsNote: StrictLocalizedTextSchema,
-  mediaId: z.string().nullable(),
-  scientificEvaluation: StrictScientificEvaluationSchema,
-});
+const StrictFossilSpecimenSchema = z
+  .object({
+    id: z.string(),
+    catalogNumber: z.string(),
+    nickname: z.string().nullable(),
+    speciesSlug: z.string(),
+    repository: z.string(),
+    localityLabel: StrictLocalizedTextSchema,
+    formation: z.string(),
+    ageRangeMa: z.tuple([z.number(), z.number()]),
+    localityPrecision: z.enum(['county', 'formation', 'verified_site', 'unmapped']),
+    coordinatesLonLat: z.tuple([z.number(), z.number()]).nullable(),
+    coordinateProvenance: StrictCoordinateProvenanceSchema,
+    preservedMaterial: StrictLocalizedTextSchema,
+    reconstructedNote: StrictLocalizedTextSchema,
+    revealsNote: StrictLocalizedTextSchema,
+    mediaId: z.string().nullable(),
+    scientificEvaluation: StrictScientificEvaluationSchema,
+  })
+  .superRefine((spec, ctx) => {
+    const isMapped =
+      spec.localityPrecision !== 'unmapped' || spec.coordinatesLonLat !== null;
+    if (!isMapped) {
+      return;
+    }
+    if (spec.coordinateProvenance.basis === 'unavailable') {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'Mapped specimen cannot have coordinateProvenance.basis="unavailable".',
+        path: ['coordinateProvenance', 'basis'],
+      });
+    }
+    const normalizedUrl = normalizeOptionalString(spec.coordinateProvenance.sourceUrl);
+    if (!normalizedUrl || !HttpUrlSchema.safeParse(normalizedUrl).success) {
+      ctx.addIssue({
+        code: 'custom',
+        message:
+          'Mapped specimen must provide a non-empty HTTP(S) coordinateProvenance.sourceUrl.',
+        path: ['coordinateProvenance', 'sourceUrl'],
+      });
+    }
+  });
 
 /**
  * OpenAI-strict intermediate synthesis schema.
@@ -275,16 +300,57 @@ export const SpecimenCoordinateProvenanceRecordSchema = z.object({
   coordinateProvenance: CoordinateProvenanceSchema,
 });
 
-export const ResearchDraftSchema = z.object({
-  speciesSlug: SlugSchema,
-  targetSnapshotId: SlugSchema,
-  summary: SpeciesCollectionSummarySchema,
-  story: SpeciesStoryRecordSchema,
-  specimens: z.array(FossilSpecimenSchema),
-  specimenCoordinateProvenance: z.array(SpecimenCoordinateProvenanceRecordSchema).optional(),
-  citations: z.array(ResearchCitationSchema).min(1),
-  doiCoverage: DoiCoverageSchema,
-});
+export const ResearchDraftSchema = z
+  .object({
+    speciesSlug: SlugSchema,
+    targetSnapshotId: SlugSchema,
+    summary: SpeciesCollectionSummarySchema,
+    story: SpeciesStoryRecordSchema,
+    specimens: z.array(FossilSpecimenSchema),
+    specimenCoordinateProvenance: z.array(SpecimenCoordinateProvenanceRecordSchema).optional(),
+    citations: z.array(ResearchCitationSchema).min(1),
+    doiCoverage: DoiCoverageSchema,
+  })
+  .superRefine((draft, ctx) => {
+    const provenanceById = new Map(
+      (draft.specimenCoordinateProvenance ?? []).map((entry) => [
+        entry.specimenId,
+        entry.coordinateProvenance,
+      ])
+    );
+
+    for (const spec of draft.specimens) {
+      const isMapped =
+        spec.localityPrecision !== 'unmapped' || spec.coordinatesLonLat !== undefined;
+      if (!isMapped) {
+        continue;
+      }
+
+      const provenance = provenanceById.get(spec.id);
+      if (!provenance) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Mapped specimen "${spec.id}" is missing a specimenCoordinateProvenance entry.`,
+          path: ['specimenCoordinateProvenance'],
+        });
+        continue;
+      }
+      if (provenance.basis === 'unavailable') {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Mapped specimen "${spec.id}" cannot have coordinateProvenance.basis="unavailable".`,
+          path: ['specimenCoordinateProvenance'],
+        });
+      }
+      if (!provenance.sourceUrl || !HttpUrlSchema.safeParse(provenance.sourceUrl).success) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Mapped specimen "${spec.id}" must provide a non-empty HTTP(S) coordinateProvenance.sourceUrl.`,
+          path: ['specimenCoordinateProvenance'],
+        });
+      }
+    }
+  });
 
 export type ResearchDraft = z.infer<typeof ResearchDraftSchema>;
 export type DoiCoverage = z.infer<typeof DoiCoverageSchema>;

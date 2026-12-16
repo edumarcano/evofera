@@ -25,6 +25,7 @@ import {
 } from '../../../scripts/research/runners/types';
 import { SeedDossierSchema } from '../../../scripts/research/schemas/dossier';
 import {
+  ResearchDraftSchema,
   StrictSynthesisDraftSchema,
   mapStrictDraftToResearchDraft,
   type StrictSynthesisDraft,
@@ -203,9 +204,9 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
           url: 'https://doi.org/10.1139/e00-001',
           doi: '10.1139/e00-001',
           year: 2000,
-          oaStatus: 'green',
+          oaStatus: 'open',
           retrievedContentLevel: 'full_text',
-          pdfExtractionStatus: 'extracted',
+          pdfExtractionStatus: 'extracted_full_text',
           accessStatus: 'open_access',
           contentSha256: 'a'.repeat(64),
           extractedCharCount: 4200,
@@ -214,7 +215,7 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
       ],
       mediaCandidates: [],
     });
-    expect(dossier.sources[0]?.oaStatus).toBe('green');
+    expect(dossier.sources[0]?.oaStatus).toBe('open');
 
     const strictDraft: StrictSynthesisDraft = {
       speciesSlug: 'albertosaurus-sarcophagus',
@@ -359,6 +360,55 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
       /non-null url or doi/i
     );
 
+    // Mapped specimen missing coordinateProvenance.sourceUrl or using basis='unavailable' must be rejected
+    const mappedMissingUrlDraft = structuredClone(strictDraft);
+    mappedMissingUrlDraft.specimens[0]!.localityPrecision = 'county';
+    mappedMissingUrlDraft.specimens[0]!.coordinatesLonLat = [-112.5, 51.8];
+    mappedMissingUrlDraft.specimens[0]!.coordinateProvenance = {
+      basis: 'pbdb_verified',
+      sourceUrl: null,
+      note: 'PBDB locality missing URL.',
+    };
+    expect(() => mapStrictDraftToResearchDraft(mappedMissingUrlDraft)).toThrow(
+      /coordinateProvenance\.sourceUrl/i
+    );
+
+    const mappedUnavailableBasisDraft = structuredClone(strictDraft);
+    mappedUnavailableBasisDraft.specimens[0]!.localityPrecision = 'verified_site';
+    mappedUnavailableBasisDraft.specimens[0]!.coordinatesLonLat = [-112.5, 51.8];
+    mappedUnavailableBasisDraft.specimens[0]!.coordinateProvenance = {
+      basis: 'unavailable',
+      sourceUrl: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=123',
+      note: 'Invalid unavailable basis for mapped specimen.',
+    };
+    expect(() => mapStrictDraftToResearchDraft(mappedUnavailableBasisDraft)).toThrow(
+      /unavailable/i
+    );
+
+    const validMappedDraft = structuredClone(strictDraft);
+    validMappedDraft.specimens[0]!.localityPrecision = 'verified_site';
+    validMappedDraft.specimens[0]!.coordinatesLonLat = [-112.5, 51.8];
+    validMappedDraft.specimens[0]!.coordinateProvenance = {
+      basis: 'pbdb_verified',
+      sourceUrl: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=123',
+      note: 'PBDB specimen record.',
+    };
+    const validMappedResearchDraft = mapStrictDraftToResearchDraft(validMappedDraft);
+    expect(validMappedResearchDraft.specimens[0]?.coordinatesLonLat).toEqual([-112.5, 51.8]);
+
+    // Direct ResearchDraftSchema rejection when specimenCoordinateProvenance is missing or unavailable
+    const badResearchDraftMissingProv = structuredClone(validMappedResearchDraft);
+    badResearchDraftMissingProv.specimenCoordinateProvenance = [];
+    expect(() => ResearchDraftSchema.parse(badResearchDraftMissingProv)).toThrow(
+      /specimenCoordinateProvenance/i
+    );
+
+    const badResearchDraftNullUrl = structuredClone(validMappedResearchDraft);
+    badResearchDraftNullUrl.specimenCoordinateProvenance![0]!.coordinateProvenance.sourceUrl = null;
+    expect(() => ResearchDraftSchema.parse(badResearchDraftNullUrl)).toThrow(
+      /coordinateProvenance\.sourceUrl/i
+    );
+
     expect(
       ClaimTraceabilitySchema.parse({
         schemaVersion: 1,
@@ -395,10 +445,10 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
             url: 'https://doi.org/10.1139/e00-001',
             doi: '10.1139/e00-001',
             year: 2000,
-            oaStatus: 'green',
+            oaStatus: 'open',
             accessStatus: 'open_access',
             retrievedContentLevel: 'full_text',
-            pdfExtractionStatus: 'extracted',
+            pdfExtractionStatus: 'extracted_full_text',
             contentSha256: 'a'.repeat(64),
             extractedCharCount: 4200,
             cacheRelativePath: 'sources/currie-2000.txt',

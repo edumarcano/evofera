@@ -3,15 +3,9 @@ import dns from 'node:dns/promises';
 import net from 'node:net';
 import { extractText, getDocumentProxy, inspectPages } from 'unpdf';
 
-export type PdfExtractionStatus =
-  | 'extracted_full_text'
-  | 'partially_extracted'
-  | 'scanned_image_only'
-  | 'encrypted_or_corrupt'
-  | 'fetch_blocked_or_paywalled'
-  | 'not_applicable';
+import type { PdfExtractionStatus, RetrievedContentLevel } from '../types';
 
-export type RetrievedContentLevel = 'full_text' | 'abstract' | 'metadata_only';
+export type { PdfExtractionStatus, RetrievedContentLevel };
 
 export type LookupAddress = {
   address: string;
