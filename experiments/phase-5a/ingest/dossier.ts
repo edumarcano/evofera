@@ -99,8 +99,14 @@ export async function buildSeedDossier(
     fetchPbdbData(taxon.binomialName, options),
     fetchOpenAlexWorks(taxon.binomialName, options),
     fetchCrossrefWorks(taxon.binomialName, options),
-    searchWikimediaCommons(taxon.binomialName, options),
-    searchPhylopicImages(taxon.binomialName, options),
+    searchWikimediaCommons(taxon.binomialName, options).catch(() => ({
+      candidates: [],
+      rejectedCount: 0,
+    })),
+    searchPhylopicImages(taxon.binomialName, options).catch(() => ({
+      candidates: [],
+      rejectedCount: 0,
+    })),
   ]);
 
   let ageRangeMa: [number, number] | null = null;

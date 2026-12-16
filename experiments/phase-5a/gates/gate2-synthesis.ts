@@ -45,7 +45,12 @@ const {
 } = require('../workspace.ts') as typeof WorkspaceMod;
 
 export interface BuildSeedDossierModule {
-  buildSeedDossier: (taxon: SynthesisTaxonTarget) => Promise<SeedDossier> | SeedDossier;
+  buildSeedDossier: (
+    taxon: SynthesisTaxonTarget
+  ) =>
+    | Promise<SeedDossier | { dossier: SeedDossier; diagnostics?: Record<string, unknown>; dossierPath?: string }>
+    | SeedDossier
+    | { dossier: SeedDossier; diagnostics?: Record<string, unknown>; dossierPath?: string };
 }
 
 export type Gate2Arm = 'armA' | 'armB';
@@ -214,8 +219,12 @@ export async function runGate2(options?: {
   if (!dryRun) {
     const buildSeedDossier = loadBuildSeedDossier();
     for (const taxon of taxa) {
-      const rawDossier = await Promise.resolve(buildSeedDossier(taxon));
-      const dossier = SeedDossierSchema.parse(rawDossier);
+      const rawResult = await Promise.resolve(buildSeedDossier(taxon));
+      const candidateDossier =
+        rawResult && typeof rawResult === 'object' && 'dossier' in rawResult
+          ? rawResult.dossier
+          : rawResult;
+      const dossier = SeedDossierSchema.parse(candidateDossier);
       const dossierPath = path.join(dossiersDir, `${taxon.speciesSlug}.json`);
       fs.writeFileSync(dossierPath, `${JSON.stringify(dossier, null, 2)}\n`, 'utf8');
       dossierBySlug.set(taxon.speciesSlug, dossier);
@@ -383,7 +392,6 @@ export async function runGate2(options?: {
                 ? buildArmAPrompt(JSON.stringify(dossier, null, 2), taxon)
                 : buildArmBPrompt(taxon);
 
-            synthesisCalls += 1;
             const req: CodexRunnerRequest = {
               runId: `g2-${taxon.speciesSlug}-${arm}`,
               gate: 'gate-2',
@@ -401,6 +409,7 @@ export async function runGate2(options?: {
             };
 
             const outcome = await invokeWithRetry(codex, req, budget.maxRetries);
+            synthesisCalls += outcome.attempts;
             const res = outcome.result;
             if (res.quotaSignal.rateLimited) rateLimited = true;
             if (res.quotaSignal.remainingPct !== null) {

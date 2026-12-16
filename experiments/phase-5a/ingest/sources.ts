@@ -181,7 +181,7 @@ async function fetchWithCacheAndRetry<T>(
 
       if (response.status === 429 || (response.status >= 500 && response.status <= 599)) {
         const retryAfterMs = parseRetryAfterMs(response.headers.get('retry-after'));
-        const delayMs = retryAfterMs ?? baseDelayMs * Math.pow(2, attempt);
+        const delayMs = Math.min(10_000, retryAfterMs ?? baseDelayMs * Math.pow(2, attempt));
         lastError = new Error(
           redactSecrets(
             `HTTP ${response.status} from ${source} (${canonicalUrl})`,
@@ -510,7 +510,11 @@ export async function fetchOpenAlexWorks(
 
     let fullTextExcerpt: string | null = null;
     if (pmcid) {
-      fullTextExcerpt = await fetchEuropePmcFullTextXml(pmcid, options);
+      fullTextExcerpt = await fetchEuropePmcFullTextXml(pmcid, {
+        ...options,
+        timeoutMs: Math.min(options.timeoutMs ?? 8_000, 8_000),
+        maxRetries: Math.min(options.maxRetries ?? 1, 1),
+      });
     }
 
     const abstractText =
@@ -765,16 +769,29 @@ export async function searchPhylopicImages(
   binomialName: string,
   options: SourceFetchOptions = {}
 ): Promise<MediaSearchResult> {
-  const url = `https://api.phylopic.org/images?filter_name=${encodeURIComponent(
+  const indexUrl = `https://api.phylopic.org/images?filter_name=${encodeURIComponent(
     binomialName
-  )}&embed_items=true&page=0`;
+  )}`;
 
-  const { body } = await fetchWithCacheAndRetry<{
+  const { body: indexBody } = await fetchWithCacheAndRetry<{
+    build?: number;
     _embedded?: { items?: Array<Record<string, unknown>> };
     items?: Array<Record<string, unknown>>;
-  }>('phylopic', url, 'json', options);
+  }>('phylopic', indexUrl, 'json', options);
 
-  const items = body._embedded?.items ?? body.items ?? [];
+  let items = indexBody._embedded?.items ?? indexBody.items;
+  if (!items && typeof indexBody.build === 'number') {
+    const pageUrl = `https://api.phylopic.org/images?build=${indexBody.build}&filter_name=${encodeURIComponent(
+      binomialName
+    )}&embed_items=true&page=0`;
+    const { body: pageBody } = await fetchWithCacheAndRetry<{
+      _embedded?: { items?: Array<Record<string, unknown>> };
+      items?: Array<Record<string, unknown>>;
+    }>('phylopic', pageUrl, 'json', options);
+    items = pageBody._embedded?.items ?? pageBody.items;
+  }
+
+  items = items ?? [];
   const candidates: MediaCandidate[] = [];
   let rejectedCount = 0;
 
@@ -791,13 +808,11 @@ export async function searchPhylopicImages(
     const rasterFiles = links.rasterFiles as Array<Record<string, unknown>> | undefined;
     const vectorFile = links.vectorFile as Record<string, unknown> | undefined;
     const sourceFile = links.sourceFile as Record<string, unknown> | undefined;
-    const selfLink = links.self as Record<string, unknown> | undefined;
 
     const imageUrl =
       asNonEmptyString(rasterFiles?.[0]?.href) ??
       asNonEmptyString(vectorFile?.href) ??
       asNonEmptyString(sourceFile?.href) ??
-      asNonEmptyString(selfLink?.href) ??
       asNonEmptyString(item.url);
 
     if (!imageUrl) {
