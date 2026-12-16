@@ -1,3 +1,4 @@
+import type { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -442,5 +443,272 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     const jsonOut = JSON.parse(stdoutBuf) as { status: string; runId: string };
     expect(jsonOut.runId).toBe('cli-run-1');
     expect(jsonOut.status).toBe('completed');
+  });
+
+  it('invokes process.execPath against non-.cmd next binary in cliMain integrate --verify-build', async () => {
+    const root = makeTempDir('evofera-cli-verify-build-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const publicDir = path.join(root, 'public');
+
+    const staged = await runAddSpeciesWorkflow({
+      runId: 'cli-verify-build-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      runner: new SimulatedPipelineRunner(),
+      fetchImpl: createFixtureFetchImpl(),
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      publicDir,
+      useCache: false,
+    });
+    expect(staged.status).toBe('completed');
+
+    const spawnCalls: Array<{
+      command: string;
+      args: readonly string[];
+      env: NodeJS.ProcessEnv | undefined;
+    }> = [];
+    const fakeSpawnSync = ((command: string, args: readonly string[], options?: { env?: NodeJS.ProcessEnv }) => {
+      spawnCalls.push({ command, args, env: options?.env });
+      return {
+        pid: 1234,
+        output: [null, '', ''],
+        stdout: '',
+        stderr: '',
+        status: 0,
+        signal: null,
+      };
+    }) as unknown as typeof spawnSync;
+
+    let stdoutBuf = '';
+    const exitCode = await cliMain(
+      ['integrate', '--run', 'cli-verify-build-run', '--verify-build', '--json'],
+      {
+        runsRoot,
+        bundlesDir,
+        evidenceRoot,
+        publicDir,
+        spawnSyncFn: fakeSpawnSync,
+        stdout: (t) => {
+          stdoutBuf += t;
+        },
+        stderr: () => {},
+      }
+    );
+
+    expect(exitCode).toBe(0);
+    const out = JSON.parse(stdoutBuf) as {
+      ok: boolean;
+      buildVerification?: { ok: boolean; detail: string };
+    };
+    expect(out.ok).toBe(true);
+    expect(out.buildVerification?.ok).toBe(true);
+    expect(spawnCalls).toHaveLength(2);
+
+    const tscCall = spawnCalls[0]!;
+    expect(tscCall.command).toBe(process.execPath);
+    expect(tscCall.command.toLowerCase().endsWith('.cmd')).toBe(false);
+    expect(tscCall.args[1]).toBe(
+      path.resolve(process.cwd(), 'node_modules/typescript/bin/tsc')
+    );
+    expect(tscCall.args[2]).toBe('--noEmit');
+
+    const nextCall = spawnCalls[1]!;
+    const expectedNextBin = path.resolve(process.cwd(), 'node_modules/next/dist/bin/next');
+    expect(nextCall.command).toBe(process.execPath);
+    expect(nextCall.command.toLowerCase().endsWith('.cmd')).toBe(false);
+    expect(nextCall.args).toEqual([expectedNextBin, 'build']);
+    expect(fs.existsSync(expectedNextBin)).toBe(true);
+    expect(nextCall.env?.NODE_OPTIONS).toBeTruthy();
+    expect(nextCall.env?.RAYON_NUM_THREADS).toBeTruthy();
+  });
+
+  it('preserves persistedConfig flags when cliMain resume omits boolean flags', async () => {
+    const omittedParsed = parseCliArgs(['resume', '--run', 'r1', '--retry-failed']);
+    expect(omittedParsed.strictNoCaveats).toBeUndefined();
+    expect(omittedParsed.promote).toBeUndefined();
+    expect(omittedParsed.stageOnly).toBeUndefined();
+    expect(omittedParsed.allowUpdate).toBeUndefined();
+
+    const root = makeTempDir('evofera-cli-preserve-flags-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+
+    let failLocalizeOnce = true;
+    const flakyRunner = new SimulatedPipelineRunner((req) => {
+      if (req.stage === 'localize_es' && failLocalizeOnce) {
+        failLocalizeOnce = false;
+        return {
+          ok: false,
+          failureKind: 'schema_error',
+          exitCode: 1,
+          durationMs: 5,
+          rawStdout: '',
+          rawStderr: 'Simulated localize failure',
+          inputTokens: 100,
+          outputTokens: 0,
+          cachedTokens: 0,
+          totalTokens: 100,
+          quotaSignal: { remainingPct: null, rateLimited: false },
+          measurementSource: 'measured',
+          configUnchanged: true,
+          ownerInterventionRequired: false,
+          error: 'Simulated localize failure',
+        } satisfies HeadlessRunnerResult;
+      }
+      return undefined;
+    });
+
+    const addExit = await cliMain(
+      [
+        'add',
+        '--run',
+        'cli-preserve-flags-run',
+        '--binomial',
+        'Allosaurus fragilis',
+        '--snapshot',
+        'late-jurassic-150ma',
+        '--region',
+        'morrison-basin',
+        '--stage-only',
+        '--strict-no-caveats',
+        '--json',
+      ],
+      {
+        runner: flakyRunner,
+        fetchImpl: createFixtureFetchImpl(),
+        lookupImpl: publicDnsLookup,
+        runsRoot,
+        cacheRoot,
+        bundlesDir,
+        evidenceRoot,
+        stdout: () => {},
+        stderr: () => {},
+      }
+    );
+    expect(addExit).toBe(1);
+
+    let resumeStdout = '';
+    const resumeExit = await cliMain(
+      ['resume', '--run', 'cli-preserve-flags-run', '--retry-failed', '--json'],
+      {
+        runner: flakyRunner,
+        fetchImpl: createFixtureFetchImpl(),
+        lookupImpl: publicDnsLookup,
+        runsRoot,
+        cacheRoot,
+        bundlesDir,
+        evidenceRoot,
+        stdout: (t) => {
+          resumeStdout += t;
+        },
+        stderr: () => {},
+      }
+    );
+    expect(resumeExit).toBe(0);
+
+    const resumeOut = JSON.parse(resumeStdout) as {
+      status: string;
+      promotions: Array<{ mode: string }>;
+    };
+    expect(resumeOut.status).toBe('completed');
+    expect(resumeOut.promotions).toHaveLength(1);
+    expect(resumeOut.promotions[0]?.mode).toBe('stage_only');
+    expect(fs.existsSync(bundlesDir)).toBe(false);
+
+    const persistedConfig = JSON.parse(
+      fs.readFileSync(path.join(runsRoot, 'cli-preserve-flags-run', 'run-config.json'), 'utf8')
+    ) as {
+      stageOnly: boolean;
+      strictNoCaveats: boolean;
+      promote: boolean;
+      allowUpdate: boolean;
+    };
+    expect(persistedConfig.stageOnly).toBe(true);
+    expect(persistedConfig.strictNoCaveats).toBe(true);
+    expect(persistedConfig.promote).toBe(false);
+    expect(persistedConfig.allowUpdate).toBe(false);
+  });
+
+  it('includes revise stage when resuming an interrupted investigate_paper --apply-update run', async () => {
+    const root = makeTempDir('evofera-wf-investigate-resume-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const auditDir = path.join(root, 'audits');
+    const paperFile = path.join(root, 'paper.txt');
+    fs.writeFileSync(
+      paperFile,
+      'New empirical Hell Creek specimen USNM 555000 measurements refine Tyrannosaurus rex bite force.',
+      'utf8'
+    );
+
+    const runner = new SimulatedPipelineRunner((req) => {
+      if (req.stage === 'assess_impact') {
+        return {
+          updateWarranted: true,
+          affectedSpeciesSlugs: ['tyrannosaurus-rex'],
+          rationale: 'New specimen measurement refines bite-force evidence.',
+          affectedChapters: ['bite-mechanics'],
+          suggestedActions: ['Update bite-force claim in Tyrannosaurus rex story.'],
+        };
+      }
+      return undefined;
+    });
+
+    const interrupted = await runInvestigatePaperWorkflow({
+      runId: 'investigate-resume-revise',
+      filePath: paperFile,
+      speciesSlug: 'tyrannosaurus-rex',
+      applyUpdate: true,
+      runner,
+      fetchImpl: createFixtureFetchImpl(),
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      auditDir,
+      useCache: false,
+      simulateInterruptAfterStage: {
+        speciesSlug: 'tyrannosaurus-rex',
+        stage: 'assess_impact',
+      },
+    });
+    expect(interrupted.status).toBe('interrupted');
+
+    const resumed = await resumeRun('investigate-resume-revise', {
+      runner,
+      fetchImpl: createFixtureFetchImpl(),
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      auditDir,
+      useCache: false,
+    });
+
+    expect(resumed.status).toBe('completed');
+    expect(resumed.executedStages.map((s) => s.stage)).toEqual([
+      'revise',
+      'provenance_check',
+      'verify',
+      'localize_es',
+      'integrate',
+    ]);
+    expect(resumed.promotions).toHaveLength(1);
+    expect(resumed.promotions[0]?.mode).toBe('stage_only');
   });
 });
