@@ -547,7 +547,34 @@ export class OrchestratorEngine {
             previousVerifiedDigest !== null &&
             digestUpdates.verifiedSourceDigest !== previousVerifiedDigest
           ) {
-            invalidateDownstreamDigests(record);
+            if (stage === 'verify') {
+              const downstreamOfVerify = new Set<PipelineStage>([
+                'localize_es',
+                'integrate',
+              ]);
+              record.completedStages = record.completedStages.filter(
+                (s) => !downstreamOfVerify.has(s)
+              );
+              for (const ds of downstreamOfVerify) {
+                delete record.stageDigests[ds];
+              }
+              record.localizedBundleDigest = null;
+              delete record.verificationVerdict;
+              if (
+                digestUpdates.verifiedSourceDigest !== null &&
+                record.completedStages.includes('synthesize')
+              ) {
+                record.stageDigests.synthesize = digestUpdates.verifiedSourceDigest;
+              }
+              if (
+                digestUpdates.verifiedSourceDigest !== null &&
+                record.completedStages.includes('provenance_check')
+              ) {
+                record.stageDigests.provenance_check = digestUpdates.verifiedSourceDigest;
+              }
+            } else {
+              invalidateDownstreamDigests(record);
+            }
           }
           record.verifiedSourceDigest = digestUpdates.verifiedSourceDigest;
         }
