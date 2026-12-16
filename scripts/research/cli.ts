@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   CONTENT_REGISTRY,
   validateContentRegistryStructure,
@@ -67,9 +68,9 @@ export interface ParsedCliArgs {
   maxRevisions?: number;
   maxCalls?: number;
   maxTokens?: number;
-  strictNoCaveats: boolean;
-  promote: boolean;
-  stageOnly: boolean;
+  strictNoCaveats?: boolean;
+  promote?: boolean;
+  stageOnly?: boolean;
   manifest?: string;
   concurrency?: number;
   species?: string;
@@ -81,7 +82,7 @@ export interface ParsedCliArgs {
   run?: string;
   retryFailed: boolean;
   verifyBuild: boolean;
-  allowUpdate: boolean;
+  allowUpdate?: boolean;
   json: boolean;
 }
 
@@ -122,6 +123,7 @@ export interface CliRuntimeDeps {
   registry?: ContentRegistry;
   codexHealthCheck?: () => Promise<HeadlessRunnerHealth>;
   verifyBuildFn?: () => { ok: boolean; detail: string };
+  spawnSyncFn?: typeof spawnSync;
   stdout?: (text: string) => void;
   stderr?: (text: string) => void;
 }
@@ -194,14 +196,10 @@ export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
   const parsed: ParsedCliArgs = {
     command: rawCommand as CliCommand,
     sourceUrls: [],
-    strictNoCaveats: false,
-    promote: false,
-    stageOnly: false,
     applyFix: false,
     applyUpdate: false,
     retryFailed: false,
     verifyBuild: false,
-    allowUpdate: false,
     json: false,
   };
 
@@ -419,32 +417,47 @@ export async function runHealthCheck(
   };
 }
 
-function defaultVerifyBuild(): { ok: boolean; detail: string } {
-  const env = {
+const DEFAULT_REPO_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  '..'
+);
+
+export function defaultVerifyBuild(options: {
+  repoRoot?: string;
+  spawnSyncFn?: typeof spawnSync;
+} = {}): { ok: boolean; detail: string } {
+  const repoRoot = options.repoRoot ?? DEFAULT_REPO_ROOT;
+  const runSpawnSync = options.spawnSyncFn ?? spawnSync;
+  const env: NodeJS.ProcessEnv = {
     ...process.env,
     NODE_OPTIONS: process.env.NODE_OPTIONS || '--max-old-space-size=512',
     RAYON_NUM_THREADS: process.env.RAYON_NUM_THREADS || '1',
   };
-  const tscRes = spawnSync(
+  const tscBin = path.resolve(repoRoot, 'node_modules/typescript/bin/tsc');
+  const tscRes = runSpawnSync(
     process.execPath,
-    ['--max-old-space-size=512', './node_modules/typescript/bin/tsc', '--noEmit'],
-    { encoding: 'utf8', env }
+    ['--max-old-space-size=512', tscBin, '--noEmit'],
+    { cwd: repoRoot, encoding: 'utf8', env }
   );
   if (tscRes.status !== 0) {
+    const detailText = tscRes.stderr || tscRes.stdout || tscRes.error?.message || '';
     return {
       ok: false,
-      detail: `tsc failed (exit ${String(tscRes.status)}): ${tscRes.stderr || tscRes.stdout}`,
+      detail: `tsc failed (exit ${String(tscRes.status)}): ${detailText}`,
     };
   }
-  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const buildRes = spawnSync(npmCmd, ['run', 'build'], {
+  const nextBin = path.resolve(repoRoot, 'node_modules/next/dist/bin/next');
+  const buildRes = runSpawnSync(process.execPath, [nextBin, 'build'], {
+    cwd: repoRoot,
     encoding: 'utf8',
     env,
   });
   if (buildRes.status !== 0) {
+    const detailText = buildRes.stderr || buildRes.stdout || buildRes.error?.message || '';
     return {
       ok: false,
-      detail: `next build failed (exit ${String(buildRes.status)}): ${buildRes.stderr || buildRes.stdout}`,
+      detail: `next build failed (exit ${String(buildRes.status)}): ${detailText}`,
     };
   }
   return { ok: true, detail: 'tsc and static next build succeeded' };
@@ -568,7 +581,9 @@ function runIntegrateCommand(
 
   let buildVerification: { ok: boolean; detail: string } | undefined;
   if (args.verifyBuild && !args.stageOnly) {
-    buildVerification = (deps.verifyBuildFn ?? defaultVerifyBuild)();
+    buildVerification = deps.verifyBuildFn
+      ? deps.verifyBuildFn()
+      : defaultVerifyBuild({ spawnSyncFn: deps.spawnSyncFn });
     if (!buildVerification.ok) {
       return { ok: false, promotions, buildVerification };
     }
@@ -621,10 +636,12 @@ export async function main(
     maxRevisions: args.maxRevisions,
     maxCalls: args.maxCalls,
     maxTokens: args.maxTokens,
-    strictNoCaveats: args.strictNoCaveats,
-    promote: args.promote,
-    stageOnly: args.stageOnly,
-    allowUpdate: args.allowUpdate,
+    ...(args.strictNoCaveats !== undefined
+      ? { strictNoCaveats: args.strictNoCaveats }
+      : {}),
+    ...(args.promote !== undefined ? { promote: args.promote } : {}),
+    ...(args.stageOnly !== undefined ? { stageOnly: args.stageOnly } : {}),
+    ...(args.allowUpdate !== undefined ? { allowUpdate: args.allowUpdate } : {}),
   };
 
   try {

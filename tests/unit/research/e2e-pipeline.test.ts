@@ -31,23 +31,51 @@ afterEach(() => {
 });
 
 describe('Phase 5B Packet 6: Offline E2E Pipeline & CLI Regression Matrix', () => {
-  it('executes real Node 24 subprocess `node scripts/research/cli.mjs health --json`', () => {
+  it('executes real Node subprocess `node scripts/research/cli.mjs health --json` with portable codex stub', () => {
+    const stubBinDir = makeTempDir('evofera-codex-stub-');
+    const unixStubPath = path.join(stubBinDir, 'codex');
+    fs.writeFileSync(unixStubPath, '#!/usr/bin/env sh\necho "codex-cli 0.178.0"\n', 'utf8');
+    if (process.platform !== 'win32') {
+      fs.chmodSync(unixStubPath, 0o755);
+    }
+    fs.writeFileSync(
+      path.join(stubBinDir, 'codex.cmd'),
+      '@echo off\r\necho codex-cli 0.178.0\r\n',
+      'utf8'
+    );
+
+    const existingPath = process.env.PATH ?? process.env.Path ?? '';
+    const childEnv: NodeJS.ProcessEnv = { ...process.env };
+    delete childEnv.Path;
+    delete childEnv.PATH;
+    childEnv.PATH = `${stubBinDir}${path.delimiter}${existingPath}`;
+
     const cliEntry = path.resolve(process.cwd(), 'scripts', 'research', 'cli.mjs');
     const proc = spawnSync(process.execPath, [cliEntry, 'health', '--json'], {
       cwd: process.cwd(),
       encoding: 'utf8',
+      env: childEnv,
     });
 
-    expect(proc.status).toBe(0);
     const parsed = JSON.parse(proc.stdout) as {
       ok: boolean;
       checks: Record<string, { ok: boolean; detail: string }>;
     };
-    expect(parsed.ok).toBe(true);
-    expect(parsed.checks.node?.ok).toBe(true);
+    expect(parsed.checks.codex?.ok).toBe(true);
     expect(parsed.checks.strictSchemas?.ok).toBe(true);
     expect(parsed.checks.unpdf?.ok).toBe(true);
     expect(parsed.checks.contentRegistry?.ok).toBe(true);
+
+    const nodeMajor = Number(process.versions.node.split('.')[0] ?? 0);
+    if (nodeMajor >= 24) {
+      expect(proc.status).toBe(0);
+      expect(parsed.ok).toBe(true);
+      expect(parsed.checks.node?.ok).toBe(true);
+    } else {
+      expect(proc.status).toBe(1);
+      expect(parsed.ok).toBe(false);
+      expect(parsed.checks.node?.ok).toBe(false);
+    }
   });
 
   it('exercises end-to-end add -> synthesize -> verify(followup) -> revise -> localize_es -> stage_only -> buildContentRegistry and crash-resume recovery', async () => {

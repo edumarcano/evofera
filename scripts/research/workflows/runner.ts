@@ -1408,6 +1408,7 @@ function buildStagesForConfig(config: PersistedRunConfig): readonly PipelineStag
     return [
       'ingest',
       'assess_impact',
+      'revise',
       'provenance_check',
       'verify',
       'localize_es',
