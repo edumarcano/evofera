@@ -321,7 +321,7 @@ export function parseAgyStreamJson(
     parsedOutput = parsedFinal.ok ? parsedFinal.value : finalText;
   }
 
-  const combinedErrorSurface = [stderr, ...errorMessages, ...nonJsonLines, finalText ?? '']
+  const combinedErrorSurface = [stderr, ...errorMessages, ...nonJsonLines]
     .filter(Boolean)
     .join('\n');
   const { failureKind, rateLimited } = classifyFailureKind(
@@ -559,11 +559,15 @@ function runSpawnedCommand(
       windowsHide: true,
     });
 
+    let killFallbackTimer: NodeJS.Timeout | undefined;
     const timer =
       timeoutMs > 0
         ? setTimeout(() => {
             timedOut = true;
             killProcessTree(child);
+            killFallbackTimer = setTimeout(() => {
+              finish(null);
+            }, 1_500);
           }, timeoutMs)
         : undefined;
 
@@ -574,6 +578,9 @@ function runSpawnedCommand(
       settled = true;
       if (timer) {
         clearTimeout(timer);
+      }
+      if (killFallbackTimer) {
+        clearTimeout(killFallbackTimer);
       }
       resolve({
         exitCode,
@@ -769,10 +776,14 @@ export class AgyRunner implements HeadlessRunner {
       }
 
       const parsed = parseAgyStreamJson(res.stdout, res.stderr, res.exitCode);
+      const schemaMissingOrUnparsed =
+        Boolean(request.outputSchemaPath) &&
+        parsed.ok &&
+        (parsed.parsedOutput === undefined || typeof parsed.parsedOutput === 'string');
 
       return {
-        ok: parsed.ok,
-        failureKind: parsed.failureKind,
+        ok: schemaMissingOrUnparsed ? false : parsed.ok,
+        failureKind: schemaMissingOrUnparsed ? 'schema' : parsed.failureKind,
         exitCode: res.exitCode,
         durationMs: res.durationMs,
         rawStdout: res.stdout,
@@ -783,7 +794,11 @@ export class AgyRunner implements HeadlessRunner {
         cachedTokens: parsed.cachedTokens,
         quotaSignal: parsed.quotaSignal,
         measurementSource: parsed.measurementSource,
-        ...(parsed.error ? { error: parsed.error } : {}),
+        ...(schemaMissingOrUnparsed
+          ? { error: 'Expected JSON output matching outputSchemaPath, but received non-JSON text.' }
+          : parsed.error
+            ? { error: parsed.error }
+            : {}),
       };
     } finally {
       if (settingsPath) {

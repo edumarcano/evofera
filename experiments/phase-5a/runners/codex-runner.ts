@@ -275,7 +275,7 @@ export function parseCodexJsonlOutput(
     }
   }
 
-  const combinedDiagnostics = [...errorMessages, stdout].join('\n');
+  const combinedDiagnostics = errorMessages.join('\n');
   const rateLimited = matchesAny(combinedDiagnostics, RATE_LIMIT_PATTERNS);
   const authError = matchesAny(combinedDiagnostics, AUTH_ERROR_PATTERNS);
   const transientError = matchesAny(combinedDiagnostics, TRANSIENT_ERROR_PATTERNS);
@@ -351,7 +351,8 @@ function classifyFailure(
     };
   }
 
-  const stderrRateLimited = matchesAny(rawStderr, RATE_LIMIT_PATTERNS);
+  const nonZeroOrExplicitError = exitCode !== 0 || parsed.errorMessages.length > 0;
+  const stderrRateLimited = nonZeroOrExplicitError && matchesAny(rawStderr, RATE_LIMIT_PATTERNS);
   if (parsed.rateLimited || stderrRateLimited) {
     return {
       ok: false,
@@ -360,7 +361,7 @@ function classifyFailure(
     };
   }
 
-  const stderrAuth = matchesAny(rawStderr, AUTH_ERROR_PATTERNS);
+  const stderrAuth = nonZeroOrExplicitError && matchesAny(rawStderr, AUTH_ERROR_PATTERNS);
   if (parsed.authError || stderrAuth) {
     return {
       ok: false,
