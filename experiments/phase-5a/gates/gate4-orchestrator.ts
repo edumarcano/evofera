@@ -110,7 +110,38 @@ export async function runGate4(options: Gate4Options = {}) {
   }
 
   // 1. Offline Shadow Registry & Snapshot Compatibility Evaluation
-  const trexBundle = bundleMod.buildCandidateSpeciesBundle(trexDraft, [], {
+  const trexMediaAssets: import('../../../src/lib/schemas/science').MediaAssetRecord[] = [];
+  if (trexDraft.summary.heroMediaId) {
+    trexMediaAssets.push({
+      id: trexDraft.summary.heroMediaId,
+      kind: 'paleoart',
+      src: '/media/species/tyrannosaurus-rex-5a/hero.webp',
+      alt: { en: 'Tyrannosaurus rex candidate hero' },
+      isConceptIllustration: false,
+      legalRights: {
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        creator: 'Wikimedia Commons Contributor',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_FMNH_PR_2081.jpg',
+        attributionRequired: true,
+        attributionText: 'Wikimedia Commons Contributor (CC BY-SA 4.0)',
+        derivativesPermitted: true,
+      },
+      scientificEvaluation: {
+        status: 'observed',
+        verificationState: 'provisional',
+        evidenceBasis: 'FMNH PR 2081 specimen photograph metadata',
+        citations: [
+          {
+            label: 'FMNH PR 2081 specimen record',
+            url: 'https://collections.fieldmuseum.org/catalogue/717021',
+            year: 2003,
+          },
+        ],
+      },
+    });
+  }
+  const trexBundle = bundleMod.buildCandidateSpeciesBundle(trexDraft, trexMediaAssets, {
     candidateSlug: 'tyrannosaurus-rex-5a',
     withCandidateIds: true,
     verificationVerdict: 'pass_with_caveats',

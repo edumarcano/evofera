@@ -81,7 +81,7 @@ export interface SuiteScoreSummary {
 const PAYWALL_PATTERN =
   /unverifiable_source_inaccessible|paywall|closed[- ]?access|inaccessible|no open[- ]?access full text/i;
 
-const DOI_SCAN_REGEX = /10\.\d{4,9}\/[-._;()/:[\]A-Za-z0-9]+/g;
+const DOI_SCAN_REGEX = /10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/g;
 
 function normalizeFlexDoi(raw: string | null | undefined): string | null {
   const fromSources = normalizeDoi(raw);
