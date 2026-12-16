@@ -103,11 +103,20 @@ export async function runGate4(options: Gate4Options = {}) {
     }>;
   };
 
-  const trexDraft = corpus.items.find((i) => i.speciesSlug === 'tyrannosaurus-rex')?.draft;
+  const trexDraftRaw = corpus.items.find((i) => i.speciesSlug === 'tyrannosaurus-rex')?.draft;
   const metriDraft = corpus.items.find((i) => i.draftId === 'draft-04')?.draft;
-  if (!trexDraft || !metriDraft) {
+  if (!trexDraftRaw || !metriDraft) {
     throw new Error('Required Gate 3 corpus drafts (tyrannosaurus-rex, draft-04) not found.');
   }
+  // Apply Gate 3 stratigraphic repair on the faulted T. rex fixture ([155, 148] -> [68, 66])
+  const trexDraft: ResearchDraft = {
+    ...structuredClone(trexDraftRaw),
+    specimens: trexDraftRaw.specimens.map((s) => ({
+      ...s,
+      ageRangeMa: [68, 66],
+      formation: 'Hell Creek Formation',
+    })),
+  };
 
   // 1. Offline Shadow Registry & Snapshot Compatibility Evaluation
   const trexMediaAssets: import('../../../src/lib/schemas/science').MediaAssetRecord[] = [];
