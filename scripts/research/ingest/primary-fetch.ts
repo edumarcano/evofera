@@ -722,16 +722,246 @@ export interface SelectRelevantPassagesOptions {
   maxChars?: number;
 }
 
+const BOILERPLATE_LINE_RE =
+  /^(?:biorxiv|medrxiv|arxiv|preprint\b|this version posted|the copyright holder|all rights reserved|no reuse allowed|available under a cc-by|not certified by peer review|downloaded from|citation:|academic editor:|received:|accepted:|published:|funding:|competing interests:|data availability:|copyright\s*[©(])/i;
+
+const PALEOBIOLOGY_DIET_TERMS: ReadonlyArray<RegExp> = [
+  /\bherbiv[a-z]*/i,
+  /\bcarniv[a-z]*/i,
+  /\bomniv[a-z]*/i,
+  /\bdiet[a-z]*/i,
+  /\bfeeding\b/i,
+  /\btrophic\b/i,
+  /\b(?:tooth|teeth)\b/i,
+  /\bdentition\b/i,
+  /\bjaw[a-z]*/i,
+  /\bbite[a-z]*/i,
+];
+
+const ANATOMY_FUNCTION_TERMS: ReadonlyArray<RegExp> = [
+  /\bskull[a-z]*/i,
+  /\bcrani(?:al|um|a)\b/i,
+  /\bpostcrani[a-z]*/i,
+  /\bskelet[a-z]*/i,
+  /\bvertebra[a-z]*/i,
+  /\blimb[a-z]*/i,
+  /\blocomot[a-z]*/i,
+  /\bbiomechanic[a-z]*/i,
+  /\bontogen[a-z]*/i,
+  /\bgrowth\b/i,
+  /\bhistolog[a-z]*/i,
+  /\barmor[a-z]*/i,
+  /\bosteoderm[a-z]*/i,
+  /\bcrest[a-z]*/i,
+  /\bfrill[a-z]*/i,
+  /\bhorn[a-z]*/i,
+  /\btail[a-z]*/i,
+  /\bfeather[a-z]*/i,
+  /\bphylogen[a-z]*/i,
+  /\btaxonom[a-z]*/i,
+];
+
+const SPECIMEN_STRAT_TERMS: ReadonlyArray<RegExp> = [
+  /\bholotype\b/i,
+  /\bspecimen[a-z]*/i,
+  /\bformation\b/i,
+  /\bmember\b/i,
+  /\bstage\b/i,
+  /\bmaastrichtian\b/i,
+  /\bjurassic\b/i,
+  /\btriassic\b/i,
+  /\bcretaceous\b/i,
+  /\bcampanian\b/i,
+  /\bkimmeridgian\b/i,
+  /\btithonian\b/i,
+  /\bcarnian\b/i,
+  /\bnorian\b/i,
+];
+
+const MUSEUM_CODE_RE =
+  /\b(?:AMNH|FMNH|MOR|USNM|ROM|TMP|UALVP|CM|CMN|YPM|NHMUK|BMNH|IVPP|MPC|SMNS|MB\.R|UCMP|LACM|BHI)\s*[A-Z0-9-]*\d+\b/;
+
+function escapePassageRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function stripBoilerplateHeaders(text: string, minRemainingChars: number): string {
+  const lines = text.split('\n');
+  const lineCounts = new Map<string, number>();
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.length >= 8 && trimmed.length <= 100) {
+      lineCounts.set(trimmed, (lineCounts.get(trimmed) ?? 0) + 1);
+    }
+  }
+
+  // Drop repetitive running headers/footers appearing 3+ times.
+  const withoutRunning = lines.filter((line) => {
+    const trimmed = line.trim();
+    return (lineCounts.get(trimmed) ?? 0) < 3;
+  });
+
+  // Drop leading preprint / journal front-matter boilerplate lines.
+  let startIdx = 0;
+  while (startIdx < withoutRunning.length && startIdx < 30) {
+    const trimmed = withoutRunning[startIdx].trim();
+    if (trimmed.length === 0 || BOILERPLATE_LINE_RE.test(trimmed)) {
+      startIdx += 1;
+      continue;
+    }
+    break;
+  }
+
+  const candidate = stripUnsafeText(withoutRunning.slice(startIdx).join('\n'));
+  return candidate.length >= minRemainingChars ? candidate : text;
+}
+
+function snapToWordBoundary(text: string, target: number, direction: 'forward' | 'backward'): number {
+  if (target <= 0) return 0;
+  if (target >= text.length) return text.length;
+  const maxDrift = 36;
+  if (direction === 'backward') {
+    for (let i = target; i >= Math.max(0, target - maxDrift); i -= 1) {
+      if (/\s/.test(text[i])) return i;
+    }
+    return target;
+  }
+  for (let i = target; i <= Math.min(text.length, target + maxDrift); i += 1) {
+    if (/\s/.test(text[i])) return i + 1;
+  }
+  return target;
+}
+
 /**
- * Selects high-signal, source-located passages from extracted document text.
- * (Coordinated stub replaced by Packet 5B windowed passage selector.)
+ * Selects high-signal, source-located passages from extracted document text
+ * using overlapping ~450-char windows scored generically across dinosaur taxa.
  */
 export function selectRelevantPassages(
   text: string,
   options: SelectRelevantPassagesOptions
 ): string {
-  const maxChars = options.maxChars ?? 2800;
-  const trimmed = text.trim();
-  if (trimmed.length <= maxChars) return trimmed;
-  return `${trimmed.slice(0, Math.max(0, maxChars - 3)).trimEnd()}...`;
+  const maxChars = Math.max(120, options.maxChars ?? 2800);
+  const normalized = stripUnsafeText(text);
+  if (!normalized) return '';
+  if (normalized.length <= maxChars) return normalized;
+
+  const cleaned = stripBoilerplateHeaders(
+    normalized,
+    Math.min(normalized.length, Math.max(600, Math.floor(maxChars * 0.5)))
+  );
+  if (cleaned.length <= maxChars) return cleaned;
+
+  // Locate opening abstract / intro lead (~500 chars)
+  const headSlice = cleaned.slice(0, Math.min(cleaned.length, 2400));
+  const sectionMatch = headSlice.match(/\b(?:abstract|introduction)\b[:.\s-]*/i);
+  const leadStart =
+    sectionMatch &&
+    sectionMatch.index !== undefined &&
+    cleaned.length - sectionMatch.index > maxChars
+      ? sectionMatch.index
+      : 0;
+  const leadTargetEnd = Math.min(cleaned.length, leadStart + 500);
+  const leadEnd =
+    leadTargetEnd >= cleaned.length
+      ? cleaned.length
+      : snapToWordBoundary(cleaned, leadTargetEnd, 'backward');
+  const leadText = cleaned.slice(leadStart, leadEnd).trim();
+  const leadBlock = `[chars ${leadStart}–${leadEnd}] ${leadText}`;
+
+  if (leadBlock.length >= maxChars) {
+    return `${leadBlock.slice(0, maxChars - 3).trimEnd()}...`;
+  }
+
+  // Build target taxon regexes and extra terms
+  const parts = options.binomialName.trim().split(/\s+/).filter(Boolean);
+  const genus = parts[0] ?? options.binomialName.trim();
+  const species = parts[1] ?? '';
+  const fullBinomialRe = species
+    ? new RegExp(`\\b${escapePassageRegex(genus)}\\s+${escapePassageRegex(species)}\\b`, 'i')
+    : new RegExp(`\\b${escapePassageRegex(genus)}\\b`, 'i');
+  const abbrevBinomialRe = species
+    ? new RegExp(`\\b${escapePassageRegex(genus[0])}\\.?\\s+${escapePassageRegex(species)}\\b`, 'i')
+    : null;
+  const genusRe = genus ? new RegExp(`\\b${escapePassageRegex(genus)}\\b`, 'i') : null;
+
+  const extraRegexes = (options.extraTerms ?? [])
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 3)
+    .map((t) => new RegExp(`\\b${escapePassageRegex(t)}\\b`, 'i'));
+
+  // Partition into overlapping ~450-char windows
+  const WINDOW_SIZE = 450;
+  const STRIDE = 225;
+  interface ScoredWindow {
+    start: number;
+    end: number;
+    text: string;
+    score: number;
+  }
+  const candidates: ScoredWindow[] = [];
+
+  for (let rawStart = 0; rawStart < cleaned.length; rawStart += STRIDE) {
+    const start = rawStart === 0 ? 0 : snapToWordBoundary(cleaned, rawStart, 'forward');
+    const rawEnd = Math.min(cleaned.length, start + WINDOW_SIZE);
+    const end = rawEnd >= cleaned.length ? cleaned.length : snapToWordBoundary(cleaned, rawEnd, 'backward');
+    if (end <= start) continue;
+    // Skip windows overlapping the opening lead
+    if (start < leadEnd && end > leadStart) continue;
+
+    const slice = cleaned.slice(start, end).trim();
+    if (slice.length < 100 && end < cleaned.length) continue;
+
+    let score = 0;
+    if (fullBinomialRe.test(slice)) score += 6;
+    else if (abbrevBinomialRe && abbrevBinomialRe.test(slice)) score += 4;
+    else if (genusRe && genusRe.test(slice)) score += 3;
+
+    for (const re of extraRegexes) {
+      if (re.test(slice)) score += 3;
+    }
+    for (const re of PALEOBIOLOGY_DIET_TERMS) {
+      if (re.test(slice)) score += 2;
+    }
+    for (const re of ANATOMY_FUNCTION_TERMS) {
+      if (re.test(slice)) score += 2;
+    }
+    for (const re of SPECIMEN_STRAT_TERMS) {
+      if (re.test(slice)) score += 2;
+    }
+    if (MUSEUM_CODE_RE.test(slice)) {
+      score += 3;
+    }
+
+    // Penalize bibliography/reference-list-heavy windows
+    const yearMatches = slice.match(/\((?:19|20)\d{2}\)/g);
+    if ((yearMatches?.length ?? 0) >= 4 || (/\bet al\./i.test(slice) && /\bpp\.\s*\d+/i.test(slice))) {
+      score -= 4;
+    }
+
+    candidates.push({ start, end, text: slice, score });
+  }
+
+  candidates.sort((a, b) => b.score - a.score || a.start - b.start);
+
+  const SEPARATOR = '\n...\n';
+  const selected: ScoredWindow[] = [];
+  let usedChars = leadBlock.length;
+
+  for (const win of candidates) {
+    const overlaps = selected.some((sel) => win.start < sel.end && win.end > sel.start);
+    if (overlaps) continue;
+    const formatted = `[chars ${win.start}–${win.end}] ${win.text}`;
+    if (usedChars + SEPARATOR.length + formatted.length > maxChars) continue;
+    selected.push(win);
+    usedChars += SEPARATOR.length + formatted.length;
+  }
+
+  selected.sort((a, b) => a.start - b.start);
+  const assembled = [
+    leadBlock,
+    ...selected.map((win) => `[chars ${win.start}–${win.end}] ${win.text}`),
+  ].join(SEPARATOR);
+
+  if (assembled.length <= maxChars) return assembled;
+  return `${assembled.slice(0, maxChars - 3).trimEnd()}...`;
 }

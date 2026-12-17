@@ -68,6 +68,56 @@ export function getCacheFilePath(
   return path.join(cacheRoot, namespace, `${key}.json`);
 }
 
+function extractJsonErrorEnvelope(
+  body: unknown
+): { message: string; retryable: boolean } | null {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return null;
+  }
+  const record = body as Record<string, unknown>;
+  let message: string | null = null;
+
+  if (record.error) {
+    if (typeof record.error === 'string') {
+      message = record.error.trim() || 'Unknown API error';
+    } else if (typeof record.error === 'object' && record.error !== null) {
+      const errObj = record.error as Record<string, unknown>;
+      const parts = [
+        asNonEmptyString(errObj.code),
+        asNonEmptyString(errObj.info ?? errObj.message ?? errObj.detail),
+      ].filter((part): part is string => part !== null);
+      message = parts.length > 0 ? parts.join(': ') : JSON.stringify(record.error);
+    } else {
+      message = String(record.error);
+    }
+  } else if (Array.isArray(record.errors) && record.errors.length > 0) {
+    const first = record.errors[0];
+    if (typeof first === 'string') {
+      message = first.trim() || 'Unknown API error';
+    } else if (first && typeof first === 'object') {
+      const errObj = first as Record<string, unknown>;
+      const parts = [
+        asNonEmptyString(errObj.code),
+        asNonEmptyString(errObj.info ?? errObj.message ?? errObj.detail ?? errObj.title),
+      ].filter((part): part is string => part !== null);
+      message = parts.length > 0 ? parts.join(': ') : JSON.stringify(first);
+    } else {
+      message = String(first);
+    }
+  }
+
+  if (!message) {
+    return null;
+  }
+
+  const retryable =
+    /cirrussearch-too-busy-error|too[-_\s]?busy|rate[-_\s]?limit|maxlag|readonly|timeout|timed?\s*out|temporar|unavailable|overloaded|try\s+again|internal_api_error/i.test(
+      message
+    );
+
+  return { message, retryable };
+}
+
 function parseRetryAfterMs(headerValue: string | null): number | null {
   if (!headerValue) return null;
   const seconds = Number(headerValue);
@@ -105,7 +155,11 @@ export async function fetchWithCacheAndRetry<T>(
       const raw = fs.readFileSync(cachePath, 'utf8');
       const parsed = JSON.parse(raw) as CacheEnvelope<T>;
       if (parsed && 'body' in parsed) {
-        return { body: parsed.body, fromCache: true, cachePath };
+        if (responseType === 'json' && extractJsonErrorEnvelope(parsed.body) !== null) {
+          // Treat cached JSON error envelopes as cache misses requiring re-fetch.
+        } else {
+          return { body: parsed.body, fromCache: true, cachePath };
+        }
       }
     } catch {
       // Corrupt cache entry; fall through to re-fetch.
@@ -156,6 +210,22 @@ export async function fetchWithCacheAndRetry<T>(
         responseType === 'json'
           ? ((await response.json()) as T)
           : ((await response.text()) as unknown as T);
+
+      if (responseType === 'json') {
+        const errorEnvelope = extractJsonErrorEnvelope(body);
+        if (errorEnvelope) {
+          const envelopeError = new Error(
+            redactSecrets(
+              `Upstream API error from ${namespace} (${canonicalUrl}): ${errorEnvelope.message}`,
+              extraSecrets
+            )
+          );
+          if (!errorEnvelope.retryable) {
+            envelopeError.name = 'NonRetryableHttpError';
+          }
+          throw envelopeError;
+        }
+      }
 
       if (useCache) {
         fs.mkdirSync(path.dirname(cachePath), { recursive: true });

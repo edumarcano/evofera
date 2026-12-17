@@ -36,6 +36,7 @@ export interface PbdbSpecimenLead {
   coordsLonLat: [number, number] | null;
   paleoCoordsLonLat: [number, number] | null;
   sourceUrl: string;
+  preservedMaterial: string | null;
 }
 
 export interface PbdbCollectionSummary {
@@ -194,10 +195,10 @@ export function computePbdbAgeStats(
 
 function buildPbdbSpecimenUrl(specimenId: string | null, collectionId: string | null): string {
   if (specimenId && /^\d+$/.test(specimenId)) {
-    return `https://paleobiodb.org/classic/displaySpecimen?specimen_no=${specimenId}`;
+    return `https://paleobiodb.org/data1.2/specs/single.json?id=${specimenId}&show=coords,loc,strat,ages,ref,attr`;
   }
   if (collectionId && /^\d+$/.test(collectionId)) {
-    return `https://paleobiodb.org/classic/basicCollectionSearch?collection_no=${collectionId}`;
+    return `https://paleobiodb.org/data1.2/colls/single.json?id=${collectionId}&show=loc,paleoloc,strat,ages,ref`;
   }
   return 'https://paleobiodb.org/';
 }
@@ -208,9 +209,9 @@ export async function fetchPbdbData(
 ): Promise<PbdbIngestResult> {
   const encoded = encodeURIComponent(binomialName);
   const taxaUrl = `https://paleobiodb.org/data1.2/taxa/list.json?name=${encoded}&show=attr,app,size`;
-  const occsUrl = `https://paleobiodb.org/data1.2/occs/list.json?base_name=${encoded}&show=coords,loc,strat,time,ref,geo,paleoloc&pgm=scotese`;
-  const specsUrl = `https://paleobiodb.org/data1.2/specs/list.json?base_name=${encoded}&show=coords,loc,strat,time,ref,attr`;
-  const collsUrl = `https://paleobiodb.org/data1.2/colls/list.json?base_name=${encoded}&show=coords,loc,strat,time,ref,geo,paleoloc&pgm=scotese`;
+  const occsUrl = `https://paleobiodb.org/data1.2/occs/list.json?base_name=${encoded}&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese`;
+  const specsUrl = `https://paleobiodb.org/data1.2/specs/list.json?base_name=${encoded}&show=coords,loc,strat,ages,ref,attr`;
+  const collsUrl = `https://paleobiodb.org/data1.2/colls/list.json?base_name=${encoded}&show=loc,paleoloc,strat,ages,ref&pgm=scotese`;
 
   const [taxaRes, occsRes, specsRes, collsRes] = await Promise.all([
     fetchWithCacheAndRetry<{ records?: Array<Record<string, unknown>> }>(
@@ -379,6 +380,12 @@ export async function fetchPbdbData(
       linkedColl?.paleoCoordsLonLat ??
       null;
 
+    const smp = asNonEmptyString(spec.smp ?? spec.specimen_part);
+    const sms = asNonEmptyString(spec.sms ?? spec.specimen_side);
+    const smt = asNonEmptyString(spec.smt);
+    const materialParts = [smp, sms, smt].filter((part): part is string => part !== null);
+    const preservedMaterial = materialParts.length > 0 ? materialParts.join(', ') : null;
+
     if (formation) formationsSet.add(formation);
 
     const dedupeKey = `${specimenId}:${catalogNumber.toLowerCase()}`;
@@ -396,6 +403,7 @@ export async function fetchPbdbData(
       coordsLonLat,
       paleoCoordsLonLat,
       sourceUrl: buildPbdbSpecimenUrl(specimenId, collectionId),
+      preservedMaterial,
     });
   }
 

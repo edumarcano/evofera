@@ -2,6 +2,7 @@ import type {
   AccessStatus,
   OaStatus,
   PdfExtractionStatus,
+  ProviderDiagnostic,
   RetrievedContentLevel,
 } from '../types';
 import {
@@ -9,11 +10,13 @@ import {
   asNumber,
   fetchWithCacheAndRetry,
   normalizeDoi,
+  redactSecrets,
   type HttpCacheOptions,
 } from './http-cache';
 import {
   extractTextFromHtmlOrXml,
   fetchSafePrimarySource,
+  selectRelevantPassages,
   stripUnsafeText,
   type DnsLookupFn,
 } from './primary-fetch';
@@ -52,6 +55,7 @@ export interface LiteratureRejection {
 export interface LiteratureIngestResult {
   works: LiteratureWork[];
   rejected: LiteratureRejection[];
+  diagnostics: ProviderDiagnostic[];
 }
 
 export interface LiteratureFetchOptions extends HttpCacheOptions {
@@ -62,10 +66,13 @@ export interface LiteratureFetchOptions extends HttpCacheOptions {
   lookupImpl?: DnsLookupFn;
   maxPdfBytes?: number;
   maxExcerptChars?: number;
+  maxFullTextExcerptChars?: number;
+  extraTerms?: string[];
 }
 
 interface RawCandidateWork {
   id: string;
+  rawSourceId?: string;
   provider: LiteratureProvider;
   title: string;
   doi: string | null;
@@ -138,15 +145,35 @@ function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function scorePaleontologyWork(
+interface PaleontologyWorkEvaluation {
+  accepted: boolean;
+  score: number;
+  reason: string;
+  hasFullBinomial: boolean;
+  hasAbbrevBinomial: boolean;
+  hasGenus: boolean;
+  paleoHits: number;
+  negativeHits: number;
+}
+
+function evaluatePaleontologyWork(
   binomialName: string,
   title: string,
   abstractText: string | null,
   journal: string | null
-): { accepted: boolean; score: number; reason: string } {
+): PaleontologyWorkEvaluation {
   const cleanTitle = title.trim();
   if (cleanTitle.length < 10 || FRAGMENT_TITLE_RE.test(cleanTitle) || /^[\d.\s-]+$/.test(cleanTitle)) {
-    return { accepted: false, score: -10, reason: 'figure_or_fragment' };
+    return {
+      accepted: false,
+      score: -10,
+      reason: 'figure_or_fragment',
+      hasFullBinomial: false,
+      hasAbbrevBinomial: false,
+      hasGenus: false,
+      paleoHits: 0,
+      negativeHits: 0,
+    };
   }
 
   const parts = binomialName.trim().split(/\s+/).filter(Boolean);
@@ -166,10 +193,6 @@ export function scorePaleontologyWork(
   const hasAbbrevBinomial = abbrevBinomialRe ? abbrevBinomialRe.test(corpus) : false;
   const hasGenus = genusRe.test(corpus);
 
-  if (!hasFullBinomial && !hasAbbrevBinomial && !hasGenus) {
-    return { accepted: false, score: -5, reason: 'taxon_mismatch' };
-  }
-
   let paleoHits = 0;
   for (const term of PALEO_POSITIVE_TERMS) {
     if (term.test(corpus)) {
@@ -184,11 +207,29 @@ export function scorePaleontologyWork(
     }
   }
 
+  if (!hasFullBinomial && !hasAbbrevBinomial && !hasGenus) {
+    return {
+      accepted: false,
+      score: -5,
+      reason: 'taxon_mismatch',
+      hasFullBinomial,
+      hasAbbrevBinomial,
+      hasGenus,
+      paleoHits,
+      negativeHits: matchedNegatives.length,
+    };
+  }
+
   if (matchedNegatives.length > 0 && (paleoHits === 0 || matchedNegatives.length >= paleoHits)) {
     return {
       accepted: false,
       score: -matchedNegatives.length * 4 + paleoHits,
       reason: `rejected_domain:${matchedNegatives.join(',')}`,
+      hasFullBinomial,
+      hasAbbrevBinomial,
+      hasGenus,
+      paleoHits,
+      negativeHits: matchedNegatives.length,
     };
   }
 
@@ -197,15 +238,48 @@ export function scorePaleontologyWork(
       accepted: false,
       score: 0,
       reason: 'ambiguous_taxon_without_paleo_context',
+      hasFullBinomial,
+      hasAbbrevBinomial,
+      hasGenus,
+      paleoHits,
+      negativeHits: matchedNegatives.length,
     };
   }
 
   const score = (hasFullBinomial ? 4 : 2) + paleoHits * 2 - matchedNegatives.length * 4;
   if (score < 2) {
-    return { accepted: false, score, reason: 'low_paleo_relevance' };
+    return {
+      accepted: false,
+      score,
+      reason: 'low_paleo_relevance',
+      hasFullBinomial,
+      hasAbbrevBinomial,
+      hasGenus,
+      paleoHits,
+      negativeHits: matchedNegatives.length,
+    };
   }
 
-  return { accepted: true, score, reason: 'accepted' };
+  return {
+    accepted: true,
+    score,
+    reason: 'accepted',
+    hasFullBinomial,
+    hasAbbrevBinomial,
+    hasGenus,
+    paleoHits,
+    negativeHits: matchedNegatives.length,
+  };
+}
+
+export function scorePaleontologyWork(
+  binomialName: string,
+  title: string,
+  abstractText: string | null,
+  journal: string | null
+): { accepted: boolean; score: number; reason: string } {
+  const result = evaluatePaleontologyWork(binomialName, title, abstractText, journal);
+  return { accepted: result.accepted, score: result.score, reason: result.reason };
 }
 
 export function reconstructOpenAlexAbstract(
@@ -342,7 +416,7 @@ export async function searchCrossrefWorks(
   const quoted = `"${binomialName.trim()}"`;
   const url = `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(
     quoted
-  )}&filter=${encodeURIComponent('type:journal-article,book-chapter')}&rows=${limit}`;
+  )}&filter=${encodeURIComponent('type:journal-article,type:book-chapter')}&rows=${limit}`;
 
   const { body } = await fetchWithCacheAndRetry<{
     message?: { items?: Array<Record<string, unknown>> };
@@ -412,11 +486,14 @@ export async function searchEuropePmcWorks(
   const quoted = `"${binomialName.trim()}"`;
   const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(
     quoted
-  )}&resultType=core&format=json&pageSize=${limit}`;
+  )}&resultType=lite&format=json&pageSize=${limit}`;
 
   const { body } = await fetchWithCacheAndRetry<{
     resultList?: { result?: Array<Record<string, unknown>> };
-  }>('europepmc', url, 'json', options);
+  }>('europepmc', url, 'json', {
+    ...options,
+    timeoutMs: options.timeoutMs ?? 20_000,
+  });
 
   const results = body.resultList?.result ?? [];
   const candidates: RawCandidateWork[] = [];
@@ -464,6 +541,7 @@ export async function searchEuropePmcWorks(
 
     candidates.push({
       id: pmcid ? `epmc:${pmcid}` : `epmc-${asNonEmptyString(item.id) ?? i + 1}`,
+      rawSourceId: asNonEmptyString(item.id) ?? undefined,
       provider: 'europepmc',
       title,
       doi,
@@ -514,6 +592,126 @@ async function fetchJatsXmlText(
   }
 }
 
+async function fetchEuropePmcCoreAbstract(
+  itemId: string | undefined,
+  pmcid: string | null,
+  options: LiteratureFetchOptions
+): Promise<string | null> {
+  const query = pmcid
+    ? `PMCID:${pmcid.toUpperCase().startsWith('PMC') ? pmcid.toUpperCase() : `PMC${pmcid}`}`
+    : itemId
+      ? `EXT_ID:${itemId}`
+      : null;
+  if (!query) return null;
+
+  const url = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(
+    query
+  )}&resultType=core&format=json&pageSize=1`;
+
+  try {
+    const { body } = await fetchWithCacheAndRetry<{
+      resultList?: { result?: Array<Record<string, unknown>> };
+    }>('europepmc', url, 'json', {
+      ...options,
+      timeoutMs: Math.min(options.timeoutMs ?? 10_000, 10_000),
+      maxRetries: Math.min(options.maxRetries ?? 1, 1),
+    });
+    const first = body.resultList?.result?.[0];
+    return first ? stripInlineMarkup(asNonEmptyString(first.abstractText)) : null;
+  } catch {
+    return null;
+  }
+}
+
+interface FullTextResolution {
+  resolvedFullText: boolean;
+  fullText: string | null;
+  oaStatus: OaStatus;
+  pdfExtractionStatus: PdfExtractionStatus;
+  sha256?: string;
+  fetchBlockedOrPaywalled: boolean;
+  fetchesUsed: number;
+}
+
+async function tryResolveWorkFullText(
+  item: RawCandidateWork,
+  providers: Set<LiteratureProvider>,
+  options: LiteratureFetchOptions
+): Promise<FullTextResolution> {
+  let fetchesUsed = 0;
+  let oaStatus = item.oaStatus;
+  let pdfExtractionStatus: PdfExtractionStatus = 'not_applicable';
+  let sha256: string | undefined;
+  let fetchBlockedOrPaywalled = false;
+
+  if (item.pmcid && (item.oaStatus === 'open' || item.hasJatsFullTextHint || providers.has('europepmc'))) {
+    fetchesUsed += 1;
+    const jats = await fetchJatsXmlText(item.pmcid, options);
+    if (jats && jats.contentLevel === 'full_text') {
+      return {
+        resolvedFullText: true,
+        fullText: jats.text,
+        oaStatus: 'open',
+        pdfExtractionStatus: 'not_applicable',
+        fetchBlockedOrPaywalled: false,
+        fetchesUsed,
+      };
+    }
+  }
+
+  if (item.pdfUrl) {
+    fetchesUsed += 1;
+    try {
+      const fetched = await fetchSafePrimarySource(item.pdfUrl, {
+        fetchImpl: options.fetchImpl,
+        lookupImpl: options.lookupImpl,
+        timeoutMs: options.timeoutMs,
+        maxBytes: options.maxPdfBytes,
+        userAgent: options.userAgent,
+      });
+      sha256 = fetched.sha256;
+      pdfExtractionStatus = fetched.pdfExtractionStatus;
+
+      const usablePdfText =
+        (fetched.pdfExtractionStatus === 'extracted_full_text' ||
+          fetched.pdfExtractionStatus === 'partially_extracted') &&
+        fetched.text.replace(/\s+/g, '').length >= 15;
+
+      const usableHtmlFullText =
+        !fetched.isPdf &&
+        fetched.pdfExtractionStatus === 'not_applicable' &&
+        fetched.retrievedContentLevel === 'full_text';
+
+      if (usablePdfText || usableHtmlFullText) {
+        return {
+          resolvedFullText: true,
+          fullText: fetched.text,
+          oaStatus: oaStatus === 'unknown' ? 'open' : oaStatus,
+          pdfExtractionStatus,
+          sha256,
+          fetchBlockedOrPaywalled: false,
+          fetchesUsed,
+        };
+      }
+
+      fetchBlockedOrPaywalled = fetched.pdfExtractionStatus === 'fetch_blocked_or_paywalled';
+    } catch {
+      pdfExtractionStatus = 'fetch_blocked_or_paywalled';
+      fetchBlockedOrPaywalled = true;
+    }
+  }
+
+  return {
+    resolvedFullText: false,
+    fullText: null,
+    oaStatus,
+    pdfExtractionStatus,
+    sha256,
+    fetchBlockedOrPaywalled,
+    fetchesUsed,
+  };
+}
+
 function clipExcerpt(text: string, maxChars: number): string {
   const clean = stripUnsafeText(text);
   if (clean.length <= maxChars) return clean;
@@ -524,10 +722,37 @@ export async function ingestLiterature(
   binomialName: string,
   options: LiteratureFetchOptions = {}
 ): Promise<LiteratureIngestResult> {
+  const extraSecrets = [options.apiKey, process.env.OPENALEX_API_KEY];
+  const diagnostics: ProviderDiagnostic[] = [];
+
+  const runProvider = async (
+    provider: LiteratureProvider,
+    fn: () => Promise<RawCandidateWork[]>
+  ): Promise<RawCandidateWork[]> => {
+    try {
+      const results = await fn();
+      diagnostics.push({
+        provider,
+        status: results.length > 0 ? 'ok' : 'empty',
+        resultCount: results.length,
+      });
+      return results;
+    } catch (err) {
+      const rawMessage = err instanceof Error ? err.message : String(err);
+      const message = stripUnsafeText(redactSecrets(rawMessage, extraSecrets)) || `${provider} search failed`;
+      diagnostics.push({
+        provider,
+        status: 'error',
+        message,
+      });
+      return [];
+    }
+  };
+
   const [openAlexRaw, crossrefRaw, europePmcRaw] = await Promise.all([
-    searchOpenAlexWorks(binomialName, options).catch(() => [] as RawCandidateWork[]),
-    searchCrossrefWorks(binomialName, options).catch(() => [] as RawCandidateWork[]),
-    searchEuropePmcWorks(binomialName, options).catch(() => [] as RawCandidateWork[]),
+    runProvider('openalex', () => searchOpenAlexWorks(binomialName, options)),
+    runProvider('crossref', () => searchCrossrefWorks(binomialName, options)),
+    runProvider('europepmc', () => searchEuropePmcWorks(binomialName, options)),
   ]);
 
   const allRaw = [...openAlexRaw, ...europePmcRaw, ...crossrefRaw];
@@ -539,10 +764,16 @@ export async function ingestLiterature(
     domainScore: number;
   }
 
+  interface ProvisionalCandidate {
+    candidate: RawCandidateWork;
+    paleoHits: number;
+  }
+
   const byDoi = new Map<string, MergedBucket>();
   const byPmcid = new Map<string, MergedBucket>();
   const byTitleYear = new Map<string, MergedBucket>();
   const buckets: MergedBucket[] = [];
+  const provisionalCandidates: ProvisionalCandidate[] = [];
 
   const mergeIntoBucket = (bucket: MergedBucket, candidate: RawCandidateWork, score: number): void => {
     bucket.providers.add(candidate.provider);
@@ -554,6 +785,9 @@ export async function ingestLiterature(
       bucket.primary.publicationYear = candidate.publicationYear;
     }
     if (!bucket.primary.journal && candidate.journal) bucket.primary.journal = candidate.journal;
+    if (!bucket.primary.rawSourceId && candidate.rawSourceId) {
+      bucket.primary.rawSourceId = candidate.rawSourceId;
+    }
     if (
       (!bucket.primary.abstractText ||
         (candidate.abstractText && candidate.abstractText.length > bucket.primary.abstractText.length)) &&
@@ -572,13 +806,22 @@ export async function ingestLiterature(
   };
 
   for (const candidate of allRaw) {
-    const verdict = scorePaleontologyWork(
+    const verdict = evaluatePaleontologyWork(
       binomialName,
       candidate.title,
       candidate.abstractText,
       candidate.journal
     );
     if (!verdict.accepted) {
+      if (
+        verdict.reason === 'taxon_mismatch' &&
+        Boolean(candidate.pmcid || candidate.pdfUrl) &&
+        verdict.paleoHits >= 1 &&
+        verdict.negativeHits === 0
+      ) {
+        provisionalCandidates.push({ candidate, paleoHits: verdict.paleoHits });
+        continue;
+      }
       rejected.push({
         provider: candidate.provider,
         title: candidate.title,
@@ -619,8 +862,11 @@ export async function ingestLiterature(
 
   const shouldFetchFullText = options.fetchFullText ?? true;
   const maxFullTextFetches = options.maxFullTextFetches ?? 10;
-  const maxExcerptChars = options.maxExcerptChars ?? 1600;
+  const maxProvisionalFullTextChecks = 4;
+  const fullTextMaxChars = options.maxFullTextExcerptChars ?? options.maxExcerptChars ?? 2800;
+  const abstractMaxChars = Math.min(options.maxExcerptChars ?? 1600, 1600);
   let fullTextFetchesUsed = 0;
+  let coreAbstractChecksUsed = 0;
 
   const works: LiteratureWork[] = [];
 
@@ -645,79 +891,53 @@ export async function ingestLiterature(
     let sha256: string | undefined;
 
     if (shouldFetchFullText && fullTextFetchesUsed < maxFullTextFetches) {
-      let resolvedFullText = false;
+      const resolved = await tryResolveWorkFullText(item, bucket.providers, options);
+      fullTextFetchesUsed += resolved.fetchesUsed;
+      sha256 = resolved.sha256;
+      pdfExtractionStatus = resolved.pdfExtractionStatus;
 
-      if (item.pmcid && (item.oaStatus === 'open' || item.hasJatsFullTextHint || bucket.providers.has('europepmc'))) {
-        fullTextFetchesUsed += 1;
-        const jats = await fetchJatsXmlText(item.pmcid, options);
-        if (jats && jats.contentLevel === 'full_text') {
-          resolvedFullText = true;
-          oaStatus = 'open';
-          retrievedContentLevel = 'full_text';
-          pdfExtractionStatus = 'not_applicable';
-          accessStatus = 'open_access';
-          extractedCharCount = jats.text.length;
-          excerpt = clipExcerpt(jats.text, maxExcerptChars);
-        }
-      }
-
-      if (!resolvedFullText && item.pdfUrl) {
-        fullTextFetchesUsed += 1;
-        try {
-          const fetched = await fetchSafePrimarySource(item.pdfUrl, {
-            fetchImpl: options.fetchImpl,
-            lookupImpl: options.lookupImpl,
-            timeoutMs: options.timeoutMs,
-            maxBytes: options.maxPdfBytes,
-            userAgent: options.userAgent,
-          });
-          sha256 = fetched.sha256;
-          pdfExtractionStatus = fetched.pdfExtractionStatus;
-
-          const usablePdfText =
-            (fetched.pdfExtractionStatus === 'extracted_full_text' ||
-              fetched.pdfExtractionStatus === 'partially_extracted') &&
-            fetched.text.replace(/\s+/g, '').length >= 15;
-
-          const usableHtmlFullText =
-            !fetched.isPdf &&
-            fetched.pdfExtractionStatus === 'not_applicable' &&
-            fetched.retrievedContentLevel === 'full_text';
-
-          if (usablePdfText || usableHtmlFullText) {
-            retrievedContentLevel = 'full_text';
-            accessStatus = 'open_access';
-            extractedCharCount = fetched.text.length;
-            excerpt = clipExcerpt(fetched.text, maxExcerptChars);
-          } else {
-            // Do NOT mark accessStatus = 'open_access' when full text could not be extracted.
-            if (item.abstractText) {
-              retrievedContentLevel = 'abstract';
-              accessStatus = 'abstract_only';
-            } else if (
-              fetched.pdfExtractionStatus === 'fetch_blocked_or_paywalled' ||
-              oaStatus === 'closed'
-            ) {
-              retrievedContentLevel = 'metadata_only';
-              accessStatus = 'paywalled';
-            } else {
-              retrievedContentLevel = 'metadata_only';
-              accessStatus = 'metadata_only';
-            }
-          }
-        } catch {
-          pdfExtractionStatus = 'fetch_blocked_or_paywalled';
-          if (item.abstractText) {
-            retrievedContentLevel = 'abstract';
-            accessStatus = 'abstract_only';
-          } else {
-            retrievedContentLevel = 'metadata_only';
-            accessStatus = oaStatus === 'closed' ? 'paywalled' : 'metadata_only';
-          }
+      if (resolved.resolvedFullText && resolved.fullText) {
+        oaStatus = resolved.oaStatus;
+        retrievedContentLevel = 'full_text';
+        accessStatus = 'open_access';
+        extractedCharCount = resolved.fullText.length;
+        excerpt = selectRelevantPassages(resolved.fullText, {
+          binomialName,
+          extraTerms: options.extraTerms,
+          maxChars: fullTextMaxChars,
+        });
+      } else if (resolved.fetchesUsed > 0) {
+        if (item.abstractText) {
+          retrievedContentLevel = 'abstract';
+          accessStatus = 'abstract_only';
+        } else if (resolved.fetchBlockedOrPaywalled || oaStatus === 'closed') {
+          retrievedContentLevel = 'metadata_only';
+          accessStatus = 'paywalled';
+        } else {
+          retrievedContentLevel = 'metadata_only';
+          accessStatus = 'metadata_only';
         }
       }
     }
 
+    // Fetch individual EuropePMC resultType=core abstract only when needed for top hits lacking abstract/XML.
+    if (
+      retrievedContentLevel !== 'full_text' &&
+      !item.abstractText &&
+      bucket.providers.has('europepmc') &&
+      coreAbstractChecksUsed < 5
+    ) {
+      coreAbstractChecksUsed += 1;
+      const coreAbstract = await fetchEuropePmcCoreAbstract(item.rawSourceId, item.pmcid, options);
+      if (coreAbstract) {
+        retrievedContentLevel = 'abstract';
+        accessStatus = 'abstract_only';
+        extractedCharCount = coreAbstract.length;
+        excerpt = clipExcerpt(coreAbstract, abstractMaxChars);
+      }
+    }
+
+    const finalLimit = retrievedContentLevel === 'full_text' ? fullTextMaxChars : abstractMaxChars;
     works.push({
       id: item.id,
       provider: item.provider,
@@ -735,10 +955,110 @@ export async function ingestLiterature(
       accessStatus,
       domainScore: bucket.domainScore,
       extractedCharCount,
-      excerpt: clipExcerpt(excerpt, maxExcerptChars),
+      excerpt: clipExcerpt(excerpt, finalLimit),
       ...(sha256 ? { sha256 } : {}),
     });
   }
 
-  return { works, rejected };
+  // Evaluate provisional OA candidates (up to maxProvisionalFullTextChecks = 4)
+  provisionalCandidates.sort((a, b) => b.paleoHits - a.paleoHits);
+  let provisionalChecksUsed = 0;
+
+  for (const { candidate } of provisionalCandidates) {
+    if (!shouldFetchFullText || provisionalChecksUsed >= maxProvisionalFullTextChecks) {
+      rejected.push({
+        provider: candidate.provider,
+        title: candidate.title,
+        doi: candidate.doi,
+        reason: 'taxon_mismatch',
+      });
+      continue;
+    }
+
+    const doiKey = candidate.doi ? candidate.doi.toLowerCase() : null;
+    const pmcKey = candidate.pmcid ? candidate.pmcid.toUpperCase() : null;
+    const titleKey = normalizeTitleKey(candidate.title, candidate.publicationYear);
+    if (
+      (doiKey && byDoi.has(doiKey)) ||
+      (pmcKey && byPmcid.has(pmcKey)) ||
+      byTitleYear.has(titleKey)
+    ) {
+      continue;
+    }
+
+    provisionalChecksUsed += 1;
+    const resolved = await tryResolveWorkFullText(
+      candidate,
+      new Set([candidate.provider]),
+      options
+    );
+    if (!resolved.resolvedFullText || !resolved.fullText) {
+      rejected.push({
+        provider: candidate.provider,
+        title: candidate.title,
+        doi: candidate.doi,
+        reason: 'taxon_mismatch',
+      });
+      continue;
+    }
+
+    const fullVerdict = evaluatePaleontologyWork(
+      binomialName,
+      candidate.title,
+      resolved.fullText,
+      candidate.journal
+    );
+    const admitted =
+      (fullVerdict.hasFullBinomial ||
+        fullVerdict.hasAbbrevBinomial ||
+        (fullVerdict.hasGenus && fullVerdict.paleoHits >= 2)) &&
+      (fullVerdict.negativeHits === 0 || fullVerdict.paleoHits > fullVerdict.negativeHits);
+
+    if (!admitted) {
+      rejected.push({
+        provider: candidate.provider,
+        title: candidate.title,
+        doi: candidate.doi,
+        reason: 'taxon_mismatch',
+      });
+      continue;
+    }
+
+    const excerpt = selectRelevantPassages(resolved.fullText, {
+      binomialName,
+      extraTerms: options.extraTerms,
+      maxChars: fullTextMaxChars,
+    });
+    const provisionalBucket: MergedBucket = {
+      primary: { ...candidate },
+      providers: new Set([candidate.provider]),
+      domainScore: fullVerdict.score,
+    };
+    if (doiKey) byDoi.set(doiKey, provisionalBucket);
+    if (pmcKey) byPmcid.set(pmcKey, provisionalBucket);
+    byTitleYear.set(titleKey, provisionalBucket);
+
+    works.push({
+      id: candidate.id,
+      provider: candidate.provider,
+      providers: [candidate.provider],
+      title: candidate.title,
+      doi: candidate.doi,
+      pmcid: candidate.pmcid,
+      url: candidate.url,
+      pdfUrl: candidate.pdfUrl,
+      publicationYear: candidate.publicationYear,
+      journal: candidate.journal,
+      oaStatus: resolved.oaStatus,
+      retrievedContentLevel: 'full_text',
+      pdfExtractionStatus: resolved.pdfExtractionStatus,
+      accessStatus: 'open_access',
+      domainScore: fullVerdict.score,
+      extractedCharCount: resolved.fullText.length,
+      excerpt: clipExcerpt(excerpt, fullTextMaxChars),
+      ...(resolved.sha256 ? { sha256: resolved.sha256 } : {}),
+    });
+  }
+
+  return { works, rejected, diagnostics };
 }
