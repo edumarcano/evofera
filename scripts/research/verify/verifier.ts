@@ -28,6 +28,7 @@ import {
   type CaveatsEligibilityResult,
   type VerificationReport,
 } from '../schemas/verification';
+import type { BudgetCheckResult } from '../telemetry/budget';
 import type { ModelConfig, RunTelemetryRecord, VerificationVerdict } from '../types';
 import {
   collectExpectedClaimPaths,
@@ -68,8 +69,11 @@ export interface VerifySpeciesDraftOptions {
   evidence?: VerificationEvidenceBundle;
   maxFollowUpRounds?: number;
   maxFollowUpRequests?: number;
+  priorFollowUpRoundsUsed?: number;
   maxRetries?: number;
   timeoutMs?: number;
+  budgetCheck?: () => BudgetCheckResult;
+  onCallTelemetry?: (record: RunTelemetryRecord) => void;
 }
 
 export interface VerifySpeciesDraftResult {
@@ -210,9 +214,9 @@ export function buildVerificationPrompt(
     '   - `verificationStatus` evaluates verification against retrieved evidence: `"verified_supported" | "source_inaccessible" | "overstated_certainty" | "understated_certainty" | "unsupported_or_contradicted"`.',
     '   - `recommendedEvidenceLevel` evaluates epistemic support: `"observed" | "inferred" | "uncertain" | "model_reconstruction"`.',
     '   - If a claim is supported by accessible retrieved evidence, emit `verificationStatus: "verified_supported"` and retain its calibrated `recommendedEvidenceLevel` (do NOT downgrade accessible `"observed"` or `"inferred"` claims to `"uncertain"`).',
-    '   - If a claim relies on paywalled/inaccessible full text (`accessStatus === "paywalled"` or `"metadata_only"` without retrieved text), emit `verificationStatus: "source_inaccessible"` and ensure `recommendedEvidenceLevel` is hedged (NEVER `"observed"`).',
+    '   - If a claim relies on paywalled/inaccessible full text (`accessStatus === "paywalled"` or `"metadata_only"` without retrieved text) and its retrieved excerpt omits the claim, emit `verificationStatus: "source_inaccessible"` (and blocking if unsupported across all retrieved sources) regardless of hedged wording, and ensure `recommendedEvidenceLevel` is hedged (NEVER `"observed"`).',
     '   - If a claim asserts consensus or certainty contradicted by peer-reviewed counter-evidence or not supported by the source, emit `verificationStatus: "overstated_certainty"` or `"unsupported_or_contradicted"`.',
-    '   - If a claim is already appropriately hedged as `"uncertain"` on a genuinely unresolved debate, verify it as `"verified_supported"` with `recommendedEvidenceLevel: "uncertain"`.',
+    '   - Legitimate scientific uncertainty (`"uncertain"` or `"inferred"`) still requires accessible retrieved evidence establishing the uncertainty or debate; when accessible sources document that debate, verify it as `"verified_supported"` with `recommendedEvidenceLevel: "uncertain"` (or `"inferred"`).',
     '3. Inspect specimen locality coordinates, geological formations, and `specimenCoordinateProvenance` against PBDB and primary URLs; flag ungrounded coordinates or snapshot/region mismatches.',
     '4. Inspect all `mediaAssets[]` for open-license compliance (`CC0`, `Public Domain`, `CC BY`, `CC BY-SA`; reject `CC BY-NC`, `CC BY-ND`, `All Rights Reserved`, and `placeholder` + `observed`).',
     allowFollowUp
@@ -290,7 +294,7 @@ function extractClaimMetadataByPath(
   };
 
   map.set('summary.scientificEvaluation', {
-    textEn: `${draft.summary.hook.en} ${draft.summary.distinguishingFeature.en}`.trim(),
+    textEn: `${draft.summary.hook.en} ${draft.summary.distinguishingFeature.en} [dietCategory: ${draft.summary.dietCategory}] ${draft.summary.ecologicalSummary.en}`.trim(),
     ...collectRefs(draft.summary.scientificEvaluation.citations),
   });
 
@@ -476,6 +480,8 @@ export async function verifySpeciesDraft(
       DEFAULT_MAX_FOLLOW_UP_ROUNDS
     )
   );
+  const priorFollowUpRoundsUsed = Math.max(0, options.priorFollowUpRoundsUsed ?? 0);
+  const remainingFollowUpRounds = Math.max(0, maxFollowUpRounds - priorFollowUpRoundsUsed);
   const maxFollowUpRequests = Math.max(
     0,
     Math.min(
@@ -495,12 +501,40 @@ export async function verifySpeciesDraft(
 
   const strictSchema = toStrictOpenAiJsonSchema(StrictVerificationReportSchema);
   const telemetry: RunTelemetryRecord[] = [];
+  const pushTelemetry = (record: RunTelemetryRecord) => {
+    telemetry.push(record);
+    options.onCallTelemetry?.(record);
+  };
   let followUpRoundsExecuted = 0;
   let followUpRequestsExecuted = 0;
 
+  if (options.budgetCheck) {
+    const preRunBudget = options.budgetCheck();
+    if (!preRunBudget.allowed) {
+      return {
+        ok: false,
+        verdict: 'fail',
+        promotionEligible: false,
+        provenanceSummary,
+        evidence,
+        verifiedSourceDigest: computeVerifiedSourceDigest(
+          draft,
+          evidence.sourcesManifestDigest,
+          mediaAssets
+        ),
+        followUpRoundsExecuted,
+        followUpRequestsExecuted,
+        telemetry,
+        failureKind: 'rate_limit',
+        ownerInterventionRequired: true,
+        error: preRunBudget.reason,
+      };
+    }
+  }
+
   const initialPrompt = buildVerificationPrompt(draft, evidence, {
     mediaAssets,
-    allowFollowUp: maxFollowUpRounds >= 1,
+    allowFollowUp: remainingFollowUpRounds >= 1,
     maxFollowUpRequests,
   });
 
@@ -521,7 +555,7 @@ export async function verifySpeciesDraft(
   );
 
   if (!initialRun.result.ok) {
-    telemetry.push(
+    pushTelemetry(
       buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, false)
     );
     return {
@@ -547,11 +581,11 @@ export async function verifySpeciesDraft(
   let report: VerificationReport;
   try {
     report = parseStrictVerificationOutput(initialRun.result);
-    telemetry.push(
+    pushTelemetry(
       buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, true)
     );
   } catch (err) {
-    telemetry.push(
+    pushTelemetry(
       buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, false)
     );
     return {
@@ -575,18 +609,50 @@ export async function verifySpeciesDraft(
   }
 
   if (
-    maxFollowUpRounds >= 1 &&
+    remainingFollowUpRounds >= 1 &&
     report.followUpRequests &&
     report.followUpRequests.length > 0
   ) {
+    if (options.budgetCheck) {
+      const round1Budget = options.budgetCheck();
+      if (!round1Budget.allowed) {
+        return {
+          ok: false,
+          verdict: 'fail',
+          promotionEligible: false,
+          provenanceSummary,
+          evidence,
+          verifiedSourceDigest: computeVerifiedSourceDigest(
+            draft,
+            evidence.sourcesManifestDigest,
+            mediaAssets
+          ),
+          followUpRoundsExecuted,
+          followUpRequestsExecuted,
+          telemetry,
+          failureKind: 'rate_limit',
+          ownerInterventionRequired: true,
+          error: round1Budget.reason,
+        };
+      }
+    }
+
+    const existingDois = [
+      ...evidence.doiChecks.map((d) => d.doi),
+      ...evidence.counterEvidence
+        .map((c) => c.doi)
+        .filter((d): d is string => Boolean(d)),
+    ];
+
     const followUp = await executeFollowUpRequests(report.followUpRequests, {
       ...options.retrieveOptions,
       maxRequests: maxFollowUpRequests,
       maxRounds: maxFollowUpRounds,
-      round: 1,
-      roundsExecutedSoFar: followUpRoundsExecuted,
+      round: priorFollowUpRoundsUsed + 1,
+      roundsExecutedSoFar: priorFollowUpRoundsUsed + followUpRoundsExecuted,
       speciesSlug: draft.speciesSlug,
       binomialName: draft.summary.binomialName,
+      existingDois,
     });
 
     followUpRoundsExecuted = 1;
@@ -622,7 +688,7 @@ export async function verifySpeciesDraft(
     );
 
     if (!followUpRun.result.ok) {
-      telemetry.push(
+      pushTelemetry(
         buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, followUpRun.result, false)
       );
       return {
@@ -649,11 +715,11 @@ export async function verifySpeciesDraft(
 
     try {
       report = parseStrictVerificationOutput(followUpRun.result);
-      telemetry.push(
+      pushTelemetry(
         buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, followUpRun.result, true)
       );
     } catch (err) {
-      telemetry.push(
+      pushTelemetry(
         buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, followUpRun.result, false)
       );
       return {

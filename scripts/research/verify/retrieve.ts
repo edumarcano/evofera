@@ -22,6 +22,7 @@ import { fetchPbdbData, type PbdbIngestResult } from '../ingest/pbdb';
 import {
   extractTextFromHtmlOrXml,
   fetchSafePrimarySource,
+  selectRelevantPassages,
   stripUnsafeText,
   wrapUntrustedEvidence,
   type DnsLookupFn,
@@ -147,6 +148,7 @@ export interface FollowUpRetrieveOptions extends VerifyRetrieveOptions {
   roundsExecutedSoFar?: number;
   speciesSlug?: string;
   binomialName?: string;
+  existingDois?: readonly string[] | ReadonlySet<string>;
 }
 
 export interface FollowUpItemOutcome {
@@ -169,6 +171,7 @@ export interface FollowUpRetrieveResult {
   groundedSourceUrls: string[];
   doiChecks: DoiVerificationRecord[];
   primaryUrlChecks: PrimaryUrlCheckRecord[];
+  notes: string[];
 }
 
 interface VerifyCacheEnvelope<T> {
@@ -450,6 +453,121 @@ function clipExcerpt(text: string, maxChars: number): string {
   return `${cleaned.slice(0, maxChars - 3).trimEnd()}...`;
 }
 
+function resolveFullTextMaxChars(
+  maxExcerptChars: number,
+  options: VerifyRetrieveOptions
+): number {
+  if (options.maxExcerptChars !== undefined) {
+    return Math.min(options.maxExcerptChars, 2800);
+  }
+  return Math.max(maxExcerptChars, 2800);
+}
+
+function extractPassageOrClip(
+  rawText: string,
+  retrievedContentLevel: RetrievedContentLevel,
+  binomialName: string | undefined,
+  maxExcerptChars: number,
+  options: VerifyRetrieveOptions
+): string {
+  if (retrievedContentLevel === 'full_text') {
+    const fullTextMaxChars = resolveFullTextMaxChars(maxExcerptChars, options);
+    const passages = selectRelevantPassages(rawText, {
+      binomialName: binomialName ?? 'dinosaur',
+      maxChars: fullTextMaxChars,
+    });
+    if (passages.length > 0) {
+      return passages;
+    }
+    return clipExcerpt(rawText, fullTextMaxChars);
+  }
+  return clipExcerpt(rawText, maxExcerptChars);
+}
+
+function isLegacyPbdbClassicUrl(rawUrl: string): boolean {
+  return /^https?:\/\/(?:www\.)?paleobiodb\.org\/classic\//i.test(rawUrl.trim());
+}
+
+function isPbdbData12JsonUrl(rawUrl: string): boolean {
+  return /^https?:\/\/(?:www\.)?paleobiodb\.org\/data1\.2\/.*\.json(?:[?#]|$)/i.test(
+    rawUrl.trim()
+  );
+}
+
+function formatPbdbData12JsonSummary(
+  rawText: string,
+  sourceUrl: string
+): { text: string; recordCount: number } | null {
+  try {
+    const parsed = JSON.parse(rawText) as {
+      records?: Array<Record<string, unknown>>;
+    };
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.records)) {
+      return null;
+    }
+    const records = parsed.records;
+    if (records.length === 0) {
+      return {
+        text: `PBDB Data1.2 JSON (${sourceUrl}): 0 records returned.`,
+        recordCount: 0,
+      };
+    }
+
+    const lines = records.slice(0, 10).map((rec, idx) => {
+      const oid = asNonEmptyString(rec.oid) ?? (typeof rec.idn === 'number' ? String(rec.idn) : null);
+      const taxon = asNonEmptyString(rec.tna) ?? asNonEmptyString(rec.idn);
+      const coll =
+        asNonEmptyString(rec.cid) ??
+        (typeof rec.cln === 'number' ? String(rec.cln) : asNonEmptyString(rec.cln));
+      const interval = asNonEmptyString(rec.oei);
+      const maxMa = asNumber(rec.eag);
+      const minMa = asNumber(rec.lag);
+      const formation = asNonEmptyString(rec.sfm) ?? asNonEmptyString(rec.fm);
+      const country = asNonEmptyString(rec.cc2);
+      const state = asNonEmptyString(rec.stp);
+      const lng = asNumber(rec.lng);
+      const lat = asNumber(rec.lat);
+      const ref = asNonEmptyString(rec.ref) ?? asNonEmptyString(rec.tit);
+      const parts = [
+        `#${idx + 1}`,
+        oid ? `id=${oid}` : null,
+        taxon ? `taxon=${stripUnsafeText(taxon)}` : null,
+        coll ? `collection=${coll}` : null,
+        interval ? `interval=${stripUnsafeText(interval)}` : null,
+        maxMa !== null && minMa !== null ? `ageMa=${maxMa}-${minMa}` : null,
+        formation ? `formation=${stripUnsafeText(formation)}` : null,
+        country || state ? `location=${[state, country].filter(Boolean).join(', ')}` : null,
+        lng !== null && lat !== null ? `coords=[${lng}, ${lat}]` : null,
+        ref ? `ref=${stripUnsafeText(ref)}` : null,
+      ].filter(Boolean);
+      return parts.join(' | ');
+    });
+
+    const header = `PBDB Data1.2 JSON (${records.length} record(s) from ${sourceUrl}):`;
+    return {
+      text: `${header}\n${lines.join('\n')}`,
+      recordCount: records.length,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function buildFollowUpSearchQuery(
+  kind: FollowUpRequestInput['kind'],
+  target: string,
+  binomialName?: string
+): string {
+  const cleanedTarget = target
+    .replace(/\s*\/\s*PBDB\b.*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (kind === 'verify_specimen' && binomialName) {
+    return `${binomialName.trim()} ${cleanedTarget}`.trim();
+  }
+  return cleanedTarget || target.trim();
+}
+
 function normalizeYear(raw: unknown): number | undefined {
   const n = asNumber(raw);
   if (n === null) return undefined;
@@ -710,7 +828,8 @@ async function resolveDoiEntry(
   doi: string,
   options: VerifyRetrieveOptions,
   usedIds: Set<string>,
-  maxExcerptChars: number
+  maxExcerptChars: number,
+  binomialName?: string
 ): Promise<{
   record: DoiVerificationRecord;
   manifestEntry?: SourcesManifest['sources'][number];
@@ -849,7 +968,13 @@ async function resolveDoiEntry(
           contentSha256 = sha256Text(epmcRes.body);
           extractedCharCount = extracted.text.length;
           cacheRelativePath = epmcRes.cacheRelativePath;
-          excerpt = clipExcerpt(extracted.text, maxExcerptChars);
+          excerpt = extractPassageOrClip(
+            extracted.text,
+            retrievedContentLevel,
+            binomialName,
+            maxExcerptChars,
+            options
+          );
         }
       }
     } catch {
@@ -870,7 +995,13 @@ async function resolveDoiEntry(
       retrievedContentLevel = 'full_text';
       contentSha256 = fetched.payload.sha256 || sha256Text(fetched.payload.text);
       extractedCharCount = fetched.payload.text.length;
-      excerpt = clipExcerpt(fetched.payload.text, maxExcerptChars);
+      excerpt = extractPassageOrClip(
+        fetched.payload.text,
+        'full_text',
+        binomialName,
+        maxExcerptChars,
+        options
+      );
     }
   }
 
@@ -903,10 +1034,16 @@ async function resolveDoiEntry(
     retrievedAt: now,
   };
 
+  const finalExcerptMaxChars =
+    retrievedContentLevel === 'full_text'
+      ? resolveFullTextMaxChars(maxExcerptChars, options)
+      : maxExcerptChars;
+  const finalExcerpt = clipExcerpt(excerpt, finalExcerptMaxChars);
+
   const evidenceBlock = wrapUntrustedEvidence(
     sourceId,
     contentSha256 ?? 'metadata',
-    `Title: ${title} | DOI: ${doi} | Access: ${accessStatus} (${retrievedContentLevel})\n${clipExcerpt(excerpt, maxExcerptChars)}`
+    `Title: ${title} | DOI: ${doi} | Access: ${accessStatus} (${retrievedContentLevel})\n${finalExcerpt}`
   );
 
   return {
@@ -925,7 +1062,7 @@ async function resolveDoiEntry(
       pdfExtractionStatus,
       contentSha256,
       extractedCharCount,
-      excerpt: clipExcerpt(excerpt, maxExcerptChars),
+      excerpt: finalExcerpt,
       sourceId,
     },
     manifestEntry,
@@ -951,26 +1088,85 @@ async function resolvePrimaryUrlEntry(
     usedIds,
     'primary-url'
   );
+
+  if (isLegacyPbdbClassicUrl(rawUrl)) {
+    const errorReason =
+      'Deprecated legacy paleobiodb.org/classic/ URL; use paleobiodb.org/data1.2/*.json API instead.';
+    const excerpt = `Primary URL (${rawUrl}) rejected: ${errorReason}`;
+    const evidenceBlock = wrapUntrustedEvidence(
+      sourceId,
+      'deprecated-pbdb-classic',
+      `URL: ${rawUrl} | Status: deprecated | Access: metadata_only\n${excerpt}`
+    );
+    return {
+      record: {
+        url: rawUrl,
+        finalUrl: rawUrl,
+        resolved: false,
+        status: null,
+        oaStatus: 'unknown',
+        accessStatus: 'metadata_only',
+        retrievedContentLevel: 'metadata_only',
+        pdfExtractionStatus: 'not_applicable',
+        contentSha256: null,
+        extractedCharCount: 0,
+        excerpt,
+        sourceId,
+        errorReason,
+      },
+      evidenceBlock,
+      groundedUrls: [],
+    };
+  }
+
   const fetched = await fetchPrimaryWithVerifyCache(rawUrl, options);
   const classified = classifyPrimaryPayloadAccess(fetched.payload);
   const resolved = fetched.ok;
+
+  let displayText = fetched.payload.text;
+  let oaStatus = classified.oaStatus;
+  let accessStatus = classified.accessStatus;
+  let retrievedContentLevel = classified.retrievedContentLevel;
+
+  if (
+    resolved &&
+    (isPbdbData12JsonUrl(rawUrl) || isPbdbData12JsonUrl(fetched.payload.finalUrl))
+  ) {
+    const pbdbFormatted = formatPbdbData12JsonSummary(
+      fetched.payload.text,
+      fetched.payload.finalUrl || rawUrl
+    );
+    if (pbdbFormatted) {
+      displayText = pbdbFormatted.text;
+      if (pbdbFormatted.recordCount > 0) {
+        oaStatus = 'open';
+        accessStatus = 'open_access';
+        retrievedContentLevel = 'full_text';
+      } else {
+        oaStatus = 'open';
+        accessStatus = 'metadata_only';
+        retrievedContentLevel = 'metadata_only';
+      }
+    }
+  }
+
   const contentSha256 =
     fetched.payload.sha256 && /^[a-f0-9]{64}$/.test(fetched.payload.sha256)
       ? fetched.payload.sha256
-      : fetched.payload.text.length > 0
-        ? sha256Text(fetched.payload.text)
+      : displayText.length > 0
+        ? sha256Text(displayText)
         : null;
   const extractedCharCount =
-    classified.retrievedContentLevel === 'full_text' ||
-    classified.retrievedContentLevel === 'abstract'
-      ? fetched.payload.text.length
+    retrievedContentLevel === 'full_text' ||
+    retrievedContentLevel === 'abstract'
+      ? displayText.length
       : 0;
   const excerpt =
-    fetched.payload.text.length > 0
-      ? clipExcerpt(fetched.payload.text, maxExcerptChars)
+    displayText.length > 0
+      ? clipExcerpt(displayText, maxExcerptChars)
       : fetched.payload.errorReason
         ? `Primary URL (${rawUrl}) could not be verified: ${fetched.payload.errorReason}`
-        : `Primary URL (${rawUrl}) yielded ${classified.retrievedContentLevel}.`;
+        : `Primary URL (${rawUrl}) yielded ${retrievedContentLevel}.`;
 
   const title = stripUnsafeText(
     labelHint ||
@@ -984,9 +1180,9 @@ async function resolvePrimaryUrlEntry(
         id: sourceId,
         title,
         url: fetched.payload.finalUrl,
-        oaStatus: classified.oaStatus,
-        accessStatus: classified.accessStatus,
-        retrievedContentLevel: classified.retrievedContentLevel,
+        oaStatus,
+        accessStatus,
+        retrievedContentLevel,
         pdfExtractionStatus: fetched.payload.pdfExtractionStatus,
         contentSha256,
         extractedCharCount,
@@ -998,7 +1194,7 @@ async function resolvePrimaryUrlEntry(
   const evidenceBlock = wrapUntrustedEvidence(
     sourceId,
     contentSha256 ?? 'metadata',
-    `URL: ${fetched.payload.finalUrl} | Status: ${fetched.payload.status} | Access: ${classified.accessStatus}\n${excerpt}`
+    `URL: ${fetched.payload.finalUrl} | Status: ${fetched.payload.status} | Access: ${accessStatus}\n${excerpt}`
   );
 
   const groundedUrls = resolved
@@ -1015,9 +1211,9 @@ async function resolvePrimaryUrlEntry(
       finalUrl: fetched.payload.finalUrl,
       resolved,
       status: fetched.payload.status || null,
-      oaStatus: classified.oaStatus,
-      accessStatus: classified.accessStatus,
-      retrievedContentLevel: classified.retrievedContentLevel,
+      oaStatus,
+      accessStatus,
+      retrievedContentLevel,
       pdfExtractionStatus: fetched.payload.pdfExtractionStatus,
       contentSha256,
       extractedCharCount,
@@ -1149,7 +1345,13 @@ async function searchCounterEvidence(
             retrievedContentLevel = extracted.contentLevel;
             contentSha256 = sha256Text(xmlRes.body);
             extractedCharCount = extracted.text.length;
-            excerpt = clipExcerpt(extracted.text, maxExcerptChars);
+            excerpt = extractPassageOrClip(
+              extracted.text,
+              retrievedContentLevel,
+              binomialName,
+              maxExcerptChars,
+              options
+            );
             cacheRelativePath = xmlRes.cacheRelativePath;
           }
         }
@@ -1158,7 +1360,12 @@ async function searchCounterEvidence(
       }
     }
 
-    const clippedExcerpt = clipExcerpt(excerpt, maxExcerptChars);
+    const clippedExcerpt = clipExcerpt(
+      excerpt,
+      retrievedContentLevel === 'full_text'
+        ? resolveFullTextMaxChars(maxExcerptChars, options)
+        : maxExcerptChars
+    );
     records.push({
       sourceId,
       provider: 'openalex',
@@ -1264,7 +1471,13 @@ async function searchCounterEvidence(
             retrievedContentLevel = extracted.contentLevel;
             contentSha256 = sha256Text(xmlRes.body);
             extractedCharCount = extracted.text.length;
-            excerpt = clipExcerpt(extracted.text, maxExcerptChars);
+            excerpt = extractPassageOrClip(
+              extracted.text,
+              retrievedContentLevel,
+              binomialName,
+              maxExcerptChars,
+              options
+            );
             cacheRelativePath = xmlRes.cacheRelativePath;
           }
         }
@@ -1273,7 +1486,12 @@ async function searchCounterEvidence(
       }
     }
 
-    const clippedExcerpt = clipExcerpt(excerpt, maxExcerptChars);
+    const clippedExcerpt = clipExcerpt(
+      excerpt,
+      retrievedContentLevel === 'full_text'
+        ? resolveFullTextMaxChars(maxExcerptChars, options)
+        : maxExcerptChars
+    );
     records.push({
       sourceId,
       provider: 'europepmc',
@@ -1452,7 +1670,13 @@ export async function retrieveVerificationEvidence(
         })),
       Promise.all(
         dois.map((doi) =>
-          resolveDoiEntry(doi, scopedOptions, usedIds, maxExcerptChars)
+          resolveDoiEntry(
+            doi,
+            scopedOptions,
+            usedIds,
+            maxExcerptChars,
+            draft.summary.binomialName
+          )
         )
       ),
       Promise.all(
@@ -1610,6 +1834,7 @@ export async function executeFollowUpRequests(
       groundedSourceUrls: [],
       doiChecks: [],
       primaryUrlChecks: [],
+      notes: [],
     };
   }
 
@@ -1620,8 +1845,29 @@ export async function executeFollowUpRequests(
       DEFAULT_MAX_FOLLOW_UP_REQUESTS
     )
   );
-  const boundedRequests = requests.slice(0, maxRequests);
-  const truncatedCount = Math.max(0, requests.length - boundedRequests.length);
+  const seenDois = new Set<string>(
+    Array.from(options.existingDois ?? []).map((d) => d.toLowerCase())
+  );
+  const notes: string[] = [];
+  const dedupedRequests: FollowUpRequestInput[] = [];
+  for (const req of requests) {
+    if (req.kind === 'check_doi') {
+      const normalized = extractStrictDoi(req.target.trim());
+      if (normalized && seenDois.has(normalized.toLowerCase())) {
+        notes.push(
+          `Skipped duplicate follow-up check_doi for already-inspected DOI "${normalized}".`
+        );
+        continue;
+      }
+      if (normalized) {
+        seenDois.add(normalized.toLowerCase());
+      }
+    }
+    dedupedRequests.push(req);
+  }
+
+  const boundedRequests = dedupedRequests.slice(0, maxRequests);
+  const truncatedCount = Math.max(0, dedupedRequests.length - boundedRequests.length);
   const maxExcerptChars = options.maxExcerptChars ?? 1600;
   const scopedOptions: VerifyRetrieveOptions = { ...options, cacheDir };
   const usedIds = new Set<string>();
@@ -1669,7 +1915,13 @@ export async function executeFollowUpRequests(
         continue;
       }
 
-      const resolved = await resolveDoiEntry(doi, scopedOptions, usedIds, maxExcerptChars);
+      const resolved = await resolveDoiEntry(
+        doi,
+        scopedOptions,
+        usedIds,
+        maxExcerptChars,
+        options.binomialName
+      );
       doiChecks.push(resolved.record);
       if (resolved.manifestEntry) sources.push(resolved.manifestEntry);
       if (resolved.evidenceBlock) evidenceBlocks.push(resolved.evidenceBlock);
@@ -1734,10 +1986,7 @@ export async function executeFollowUpRequests(
     }
 
     // `search_source` or non-URL `verify_specimen`: query OpenAlex + Europe PMC into isolated verify cache
-    const queryText =
-      req.kind === 'verify_specimen' && options.binomialName
-        ? `"${options.binomialName}" "${target}"`
-        : target;
+    const queryText = buildFollowUpSearchQuery(req.kind, target, options.binomialName);
     const apiKey = options.apiKey ?? process.env.OPENALEX_API_KEY;
     const oaCanonical = `https://api.openalex.org/works?search=${encodeURIComponent(
       queryText
@@ -1757,58 +2006,155 @@ export async function executeFollowUpRequests(
         'json',
         scopedOptions,
         oaRequest
-      ).catch(() => ({ status: 0, body: null, fromCache: false, cacheRelativePath: '' })),
+      ).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        notes.push(`Follow-up OpenAlex search error for "${queryText}": ${msg}`);
+        return { status: 0, body: null, fromCache: false, cacheRelativePath: '' };
+      }),
       fetchVerifyCached<{ resultList?: { result?: Array<Record<string, unknown>> } }>(
         'europepmc',
         epmcUrl,
         'json',
         scopedOptions
-      ).catch(() => ({ status: 0, body: null, fromCache: false, cacheRelativePath: '' })),
+      ).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        notes.push(`Follow-up Europe PMC search error for "${queryText}": ${msg}`);
+        return { status: 0, body: null, fromCache: false, cacheRelativePath: '' };
+      }),
     ]);
+
+    if (oaRes.status >= 400) {
+      notes.push(`Follow-up OpenAlex search returned HTTP ${oaRes.status} for "${queryText}".`);
+    }
+    if (epmcRes.status >= 400) {
+      notes.push(`Follow-up Europe PMC search returned HTTP ${epmcRes.status} for "${queryText}".`);
+    }
 
     const itemSourceIds: string[] = [];
     let bestUrl: string | null = null;
     let bestAccess: AccessStatus | 'unresolvable' = 'metadata_only';
     let bestLevel: RetrievedContentLevel = 'metadata_only';
+    const levelRank: Record<RetrievedContentLevel, number> = {
+      metadata_only: 0,
+      abstract: 1,
+      full_text: 2,
+    };
 
-    for (const work of (oaRes.body?.results ?? []).slice(0, 2)) {
+    for (const work of (oaRes.body?.results ?? []).slice(0, 3)) {
       const title = stripUnsafeText(asNonEmptyString(work.title ?? work.display_name) ?? '');
       if (!title) continue;
       const doi = normalizeDoi(work.doi);
+      if (doi && seenDois.has(doi.toLowerCase())) {
+        notes.push(`Skipped duplicate OpenAlex follow-up hit for already-inspected DOI "${doi}".`);
+        continue;
+      }
+      if (doi) seenDois.add(doi.toLowerCase());
+
       const bestOa = work.best_oa_location as Record<string, unknown> | undefined;
+      const primaryLoc = work.primary_location as Record<string, unknown> | undefined;
+      const oaPdfUrl = asNonEmptyString(bestOa?.pdf_url) ?? asNonEmptyString(primaryLoc?.pdf_url);
       const url =
         asNonEmptyString(bestOa?.landing_page_url ?? bestOa?.url_for_landing_page) ??
+        asNonEmptyString(primaryLoc?.landing_page_url) ??
         (doi ? `https://doi.org/${doi}` : asNonEmptyString(work.id) ?? 'https://openalex.org');
       const abstractText = reconstructOpenAlexAbstract(
         work.abstract_inverted_index as Record<string, number[]> | undefined
       );
       const isOa = Boolean((work.open_access as Record<string, unknown> | undefined)?.is_oa);
-      const oaStatus: OaStatus = isOa ? 'open' : 'closed';
-      const accessStatus: AccessStatus = abstractText
+      let oaStatus: OaStatus = isOa ? 'open' : 'closed';
+      let accessStatus: AccessStatus = abstractText
         ? isOa
           ? 'abstract_only'
           : 'paywalled'
         : 'metadata_only';
-      const retrievedContentLevel: RetrievedContentLevel = abstractText
+      let retrievedContentLevel: RetrievedContentLevel = abstractText
         ? 'abstract'
         : 'metadata_only';
+      let pdfExtractionStatus: PdfExtractionStatus = 'not_applicable';
       const sourceId = makeSlug(`followup-oa-${title}`, usedIds, 'followup-oa');
-      const contentSha256 = abstractText ? sha256Text(abstractText) : null;
-      const excerpt = clipExcerpt(
+      let contentSha256 = abstractText ? sha256Text(abstractText) : null;
+      let extractedCharCount = abstractText ? abstractText.length : 0;
+      let cacheRelativePath = oaRes.cacheRelativePath || null;
+      let excerpt = clipExcerpt(
         abstractText ?? `Follow-up OpenAlex match: ${title}.`,
         maxExcerptChars
       );
 
+      const pmcid = extractPmcidFromWork(work);
+      if (pmcid) {
+        const epmcXmlUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/${encodeURIComponent(
+          pmcid
+        )}/fullTextXML`;
+        try {
+          const xmlRes = await fetchVerifyCached<string>(
+            'europepmc',
+            epmcXmlUrl,
+            'text',
+            scopedOptions
+          );
+          if (xmlRes.body) {
+            const extracted = extractTextFromHtmlOrXml(xmlRes.body, 'application/xml');
+            if (!extracted.paywalled && extracted.text.length > 0) {
+              oaStatus = 'open';
+              accessStatus =
+                extracted.contentLevel === 'full_text' ? 'open_access' : 'abstract_only';
+              retrievedContentLevel = extracted.contentLevel;
+              contentSha256 = sha256Text(xmlRes.body);
+              extractedCharCount = extracted.text.length;
+              cacheRelativePath = xmlRes.cacheRelativePath;
+              excerpt = extractPassageOrClip(
+                extracted.text,
+                retrievedContentLevel,
+                options.binomialName ?? queryText,
+                maxExcerptChars,
+                scopedOptions
+              );
+            }
+          }
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          notes.push(`Follow-up Europe PMC fullTextXML failed for ${pmcid}: ${msg}`);
+        }
+      }
+
+      if (retrievedContentLevel !== 'full_text' && oaPdfUrl && isOa) {
+        const fetched = await fetchPrimaryWithVerifyCache(oaPdfUrl, scopedOptions);
+        pdfExtractionStatus = fetched.payload.pdfExtractionStatus;
+        if (fetched.cacheRelativePath) {
+          cacheRelativePath = fetched.cacheRelativePath;
+        }
+        const classified = classifyPrimaryPayloadAccess(fetched.payload);
+        if (classified.retrievedContentLevel === 'full_text') {
+          oaStatus = 'open';
+          accessStatus = 'open_access';
+          retrievedContentLevel = 'full_text';
+          contentSha256 = fetched.payload.sha256 || sha256Text(fetched.payload.text);
+          extractedCharCount = fetched.payload.text.length;
+          excerpt = extractPassageOrClip(
+            fetched.payload.text,
+            'full_text',
+            options.binomialName ?? queryText,
+            maxExcerptChars,
+            scopedOptions
+          );
+        } else if (fetched.payload.errorReason) {
+          notes.push(
+            `Follow-up OA PDF fetch did not yield full text (${oaPdfUrl}): ${fetched.payload.errorReason}`
+          );
+        }
+      }
+
       itemSourceIds.push(sourceId);
       if (!bestUrl && isValidHttpUrl(url)) bestUrl = url;
-      if (retrievedContentLevel === 'abstract') {
-        bestLevel = 'abstract';
+      if (levelRank[retrievedContentLevel] > levelRank[bestLevel]) {
+        bestLevel = retrievedContentLevel;
         bestAccess = accessStatus;
       }
 
       if (isValidHttpUrl(url)) {
         groundedSourceUrls.push(url);
         if (doi) groundedSourceUrls.push(`https://doi.org/${doi}`);
+        if (oaPdfUrl && isValidHttpUrl(oaPdfUrl)) groundedSourceUrls.push(oaPdfUrl);
         sources.push({
           id: sourceId,
           title,
@@ -1820,10 +2166,10 @@ export async function executeFollowUpRequests(
           oaStatus,
           accessStatus,
           retrievedContentLevel,
-          pdfExtractionStatus: 'not_applicable',
+          pdfExtractionStatus,
           contentSha256,
-          extractedCharCount: abstractText ? abstractText.length : 0,
-          cacheRelativePath: oaRes.cacheRelativePath || null,
+          extractedCharCount,
+          cacheRelativePath,
           retrievedAt: new Date().toISOString(),
         });
       }
@@ -1837,10 +2183,18 @@ export async function executeFollowUpRequests(
       );
     }
 
-    for (const item of (epmcRes.body?.resultList?.result ?? []).slice(0, 2)) {
+    for (const item of (epmcRes.body?.resultList?.result ?? []).slice(0, 3)) {
       const title = stripUnsafeText(asNonEmptyString(item.title) ?? '');
       if (!title) continue;
       const doi = normalizeDoi(item.doi);
+      if (doi && seenDois.has(doi.toLowerCase())) {
+        notes.push(
+          `Skipped duplicate Europe PMC follow-up hit for already-inspected DOI "${doi}".`
+        );
+        continue;
+      }
+      if (doi) seenDois.add(doi.toLowerCase());
+
       const pmcidRaw = asNonEmptyString(item.pmcid);
       const pmcid = pmcidRaw
         ? pmcidRaw.toUpperCase().startsWith('PMC')
@@ -1854,26 +2208,64 @@ export async function executeFollowUpRequests(
         ? stripUnsafeText(String(item.abstractText))
         : null;
       const isOpen = String(item.isOpenAccess ?? '').toUpperCase() === 'Y';
-      const oaStatus: OaStatus = isOpen ? 'open' : 'closed';
-      const accessStatus: AccessStatus = abstractText
+      let oaStatus: OaStatus = isOpen ? 'open' : 'closed';
+      let accessStatus: AccessStatus = abstractText
         ? isOpen
           ? 'abstract_only'
           : 'paywalled'
         : 'metadata_only';
-      const retrievedContentLevel: RetrievedContentLevel = abstractText
+      let retrievedContentLevel: RetrievedContentLevel = abstractText
         ? 'abstract'
         : 'metadata_only';
       const sourceId = makeSlug(`followup-epmc-${title}`, usedIds, 'followup-epmc');
-      const contentSha256 = abstractText ? sha256Text(abstractText) : null;
-      const excerpt = clipExcerpt(
+      let contentSha256 = abstractText ? sha256Text(abstractText) : null;
+      let extractedCharCount = abstractText ? abstractText.length : 0;
+      let cacheRelativePath = epmcRes.cacheRelativePath || null;
+      let excerpt = clipExcerpt(
         abstractText ?? `Follow-up Europe PMC match: ${title}.`,
         maxExcerptChars
       );
 
+      if (pmcid && isOpen) {
+        const fullXmlUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/${encodeURIComponent(
+          pmcid
+        )}/fullTextXML`;
+        try {
+          const xmlRes = await fetchVerifyCached<string>(
+            'europepmc',
+            fullXmlUrl,
+            'text',
+            scopedOptions
+          );
+          if (xmlRes.body) {
+            const extracted = extractTextFromHtmlOrXml(xmlRes.body, 'application/xml');
+            if (!extracted.paywalled && extracted.text.length > 0) {
+              oaStatus = 'open';
+              accessStatus =
+                extracted.contentLevel === 'full_text' ? 'open_access' : 'abstract_only';
+              retrievedContentLevel = extracted.contentLevel;
+              contentSha256 = sha256Text(xmlRes.body);
+              extractedCharCount = extracted.text.length;
+              cacheRelativePath = xmlRes.cacheRelativePath;
+              excerpt = extractPassageOrClip(
+                extracted.text,
+                retrievedContentLevel,
+                options.binomialName ?? queryText,
+                maxExcerptChars,
+                scopedOptions
+              );
+            }
+          }
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          notes.push(`Follow-up Europe PMC fullTextXML failed for ${pmcid}: ${msg}`);
+        }
+      }
+
       itemSourceIds.push(sourceId);
       if (!bestUrl && isValidHttpUrl(url)) bestUrl = url;
-      if (retrievedContentLevel === 'abstract') {
-        bestLevel = 'abstract';
+      if (levelRank[retrievedContentLevel] > levelRank[bestLevel]) {
+        bestLevel = retrievedContentLevel;
         bestAccess = accessStatus;
       }
 
@@ -1891,8 +2283,8 @@ export async function executeFollowUpRequests(
           retrievedContentLevel,
           pdfExtractionStatus: 'not_applicable',
           contentSha256,
-          extractedCharCount: abstractText ? abstractText.length : 0,
-          cacheRelativePath: epmcRes.cacheRelativePath || null,
+          extractedCharCount,
+          cacheRelativePath,
           retrievedAt: new Date().toISOString(),
         });
       }
@@ -1927,6 +2319,7 @@ export async function executeFollowUpRequests(
     groundedSourceUrls: Array.from(new Set(groundedSourceUrls)),
     doiChecks,
     primaryUrlChecks,
+    notes,
   };
 }
 
@@ -1966,6 +2359,7 @@ export function mergeVerificationEvidence(
     evidenceBlocks: [...base.evidenceBlocks, ...followUp.evidenceBlocks],
     notes: [
       ...base.notes,
+      ...followUp.notes,
       `Follow-up round executed ${followUp.executedCount} request(s) (${followUp.truncatedCount} truncated).`,
     ],
   };

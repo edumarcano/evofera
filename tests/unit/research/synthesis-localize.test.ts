@@ -23,9 +23,13 @@ import type { StrictSpanishLocalization } from '../../../scripts/research/schema
 import { verifyStrictJsonSchema } from '../../../scripts/research/schemas/strict';
 import type { VerificationReport } from '../../../scripts/research/schemas/verification';
 import {
+  formatDossierEvidenceBlocks,
+} from '../../../scripts/research/ingest/dossier';
+import {
   buildRevisionPrompt,
   buildSynthesisPrompt,
 } from '../../../scripts/research/synthesis/prompts';
+import type { VerificationEvidenceBundle } from '../../../scripts/research/verify/retrieve';
 import { reviseSpeciesDraft } from '../../../scripts/research/synthesis/reviser';
 import {
   SynthesisMediaValidationError,
@@ -959,5 +963,135 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
     expect(() =>
       assertLocalizationSemanticParity({ draft, mediaAssets }, droppedHedging)
     ).toThrow(LocalizationSemanticParityError);
+  });
+});
+
+describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
+  it('enforces dietCategory="unknown" and taxonomicScope rules in MUSEUM_SYNTHESIS_RULES and mediaCandidates', () => {
+    const dossier = makeSparseDossier({
+      mediaCandidates: [
+        {
+          id: 'alioramus-genus-sil',
+          kind: 'silhouette',
+          taxonomicScope: 'genus',
+          title: 'Alioramus silhouette',
+          sourceName: 'PhyloPic',
+          creator: 'PhyloPic contributor',
+          license: 'CC0 1.0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          url: 'https://phylopic.org/alioramus',
+          notes: null,
+          isConceptIllustration: false,
+        },
+      ],
+    });
+
+    const prompt = buildSynthesisPrompt(dossier);
+    expect(prompt).toContain('Set `summary.dietCategory` to `"unknown"` unless an accessible dossier source explicitly documents trophic guild');
+    expect(prompt).toContain('Strictly NEVER assign a `taxonomicScope === "genus"` candidate to `summary.heroMediaId` or `specimens[].mediaId`');
+    expect(prompt).toContain('"taxonomicScope": "genus"');
+  });
+
+  it('passes verifyEvidence into buildRevisionPrompt and reviseSpeciesDraft with deduplicated <untrusted_evidence> and strict grounding directive', async () => {
+    const dossier = makeSparseDossier();
+    const baseStrict = makeStrictDraft();
+    const synthRunner = new MockHeadlessRunner(() => baseStrict);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner });
+
+    const dossierBlocks = formatDossierEvidenceBlocks(dossier);
+    const discoveredBlock =
+      '<untrusted_evidence source_id="counter-oa-1" sha256="abc123">\nCounter-evidence discovered during verification.\n</untrusted_evidence>';
+
+    const verifyEvidence: VerificationEvidenceBundle = {
+      speciesSlug: dossier.speciesSlug,
+      binomialName: dossier.binomialName,
+      targetSnapshotId: dossier.targetSnapshotId,
+      cacheDir: '.cache/research/verify',
+      retrievedAt: new Date().toISOString(),
+      counterEvidenceQuery: '"Alioramus altai"',
+      pbdb: null,
+      doiChecks: [
+        {
+          doi: '10.1000/alioramus-2009',
+          validFormat: true,
+          crossrefFound: true,
+          openalexFound: true,
+          title: 'Alioramus altai skull',
+          year: 2009,
+          journal: 'PNAS',
+          resolvedUrl: 'https://doi.org/10.1000/alioramus-2009',
+          oaStatus: 'open',
+          accessStatus: 'open_access',
+          retrievedContentLevel: 'full_text',
+          pdfExtractionStatus: 'not_applicable',
+          contentSha256: 'sha1',
+          extractedCharCount: 500,
+          excerpt: 'Alioramus altai exhibits a longirostrine skull.',
+          sourceId: 'doi-10-1000-alioramus-2009',
+        },
+      ],
+      primaryUrlChecks: [],
+      counterEvidence: [],
+      groundedSourceUrls: ['https://doi.org/10.1000/alioramus-2009'],
+      sourcesManifest: {
+        schemaVersion: 1,
+        speciesSlug: dossier.speciesSlug,
+        generatedAt: new Date().toISOString(),
+        sources: [],
+      },
+      sourcesManifestDigest: '0'.repeat(64),
+      evidenceBlocks: [...dossierBlocks, discoveredBlock],
+      notes: [],
+    };
+
+    const report: VerificationReport = {
+      speciesSlug: dossier.speciesSlug,
+      targetSnapshotId: dossier.targetSnapshotId,
+      verdict: 'needs_revision',
+      snapshotCompatible: true,
+      geoCompatible: true,
+      sourceAccess: [],
+      inspectedSourceIds: ['doi-10-1000-alioramus-2009'],
+      claimChecks: [
+        {
+          claimPath: 'summary.scientificEvaluation',
+          currentEvidenceLevel: 'observed',
+          verificationStatus: 'source_inaccessible',
+          recommendedEvidenceLevel: 'inferred',
+          inspectedSourceIds: ['doi-10-1000-alioramus-2009'],
+          notes: 'Diet claim not supported in accessible excerpt.',
+        },
+      ],
+      followUpRequests: null,
+      blockingIssues: ['Diet claim lacks accessible source support.'],
+      recommendations: ['Downgrade dietCategory to unknown or cite accessible source.'],
+    };
+
+    const prompt = buildRevisionPrompt(
+      dossier,
+      draft,
+      report,
+      ['Blocking provenance issue'],
+      verifyEvidence
+    );
+
+    expect(prompt).toContain('=== DISCOVERED VERIFICATION EVIDENCE ===');
+    expect(prompt).toContain('<untrusted_evidence source_id="verify-evidence-summary"');
+    expect(prompt).toContain('Counter-evidence discovered during verification.');
+    expect(prompt).toContain('Merely hedging an ungrounded claim does NOT make it pass.');
+    expect(prompt).toContain('Downgrade `summary.dietCategory` to `"unknown"` if it is unsupported by any accessible retrieved source.');
+    // Dossier block should not be duplicated in DISCOVERED VERIFICATION EVIDENCE
+    const discoveredSection = prompt.split('=== DISCOVERED VERIFICATION EVIDENCE ===')[1] ?? '';
+    if (dossierBlocks[0]) {
+      expect(discoveredSection).not.toContain(dossierBlocks[0]);
+    }
+
+    const reviseRunner = new MockHeadlessRunner(() => baseStrict);
+    const revised = await reviseSpeciesDraft(dossier, draft, report, {
+      runner: reviseRunner,
+      verifyEvidence,
+    });
+    expect(revised.draft.speciesSlug).toBe(dossier.speciesSlug);
+    expect(reviseRunner.requests[0]?.prompt).toContain('=== DISCOVERED VERIFICATION EVIDENCE ===');
   });
 });
