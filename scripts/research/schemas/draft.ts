@@ -190,7 +190,7 @@ const StrictSpeciesSummarySchema = z.object({
   binomialName: z.string(),
   commonLabel: StrictLocalizedTextSchema.nullable(),
   cladeLabel: StrictLocalizedTextSchema,
-  dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore']),
+  dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore', 'unknown']),
   ageRangeMa: z.tuple([z.number(), z.number()]),
   regionSlugs: z.array(z.string()),
   hook: StrictLocalizedTextSchema,

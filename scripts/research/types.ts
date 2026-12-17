@@ -83,6 +83,15 @@ export type GeoCompatibilityStatus =
   | 'incompatible'
   | 'insufficient_evidence';
 
+export type ProviderDiagnosticStatus = 'ok' | 'error' | 'empty';
+
+export interface ProviderDiagnostic {
+  provider: string;
+  status: ProviderDiagnosticStatus;
+  message?: string;
+  resultCount?: number;
+}
+
 export type VerificationVerdict =
   | 'pass'
   | 'pass_with_caveats'

@@ -208,7 +208,7 @@ export const SpeciesCollectionSummarySchema = z.object({
   binomialName: z.string().min(1),
   commonLabel: LocalizedTextSchema.optional(),
   cladeLabel: LocalizedTextSchema,
-  dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore']),
+  dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore', 'unknown']),
   ageRangeMa: AgeRangeMaSchema,
   regionSlugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
   hook: LocalizedTextSchema,

@@ -147,7 +147,15 @@ export const MediaCandidateSchema = z.object({
     'silhouette',
   ]),
   isConceptIllustration: z.boolean(),
+  taxonomicScope: z.enum(['species', 'genus']).default('species'),
   notes: z.string().min(1).nullable(),
+});
+
+export const ProviderDiagnosticSchema = z.object({
+  provider: z.string().min(1),
+  status: z.enum(['ok', 'error', 'empty']),
+  message: z.string().min(1).optional(),
+  resultCount: z.number().int().nonnegative().optional(),
 });
 
 export const SeedDossierSchema = z.object({
@@ -163,12 +171,16 @@ export const SeedDossierSchema = z.object({
   specimenLeads: z.array(SpecimenLeadSchema),
   sources: z.array(SeedSourceEntrySchema).min(1),
   mediaCandidates: z.array(MediaCandidateSchema),
+  providerDiagnostics: z.array(ProviderDiagnosticSchema).optional(),
   generatedAt: z.string().min(1).optional(),
   notes: z.string().min(1).optional(),
 });
 
-export type SeedDossier = z.infer<typeof SeedDossierSchema>;
+export type MediaCandidate = z.input<typeof MediaCandidateSchema>;
+export type SeedDossier = Omit<z.infer<typeof SeedDossierSchema>, 'mediaCandidates'> & {
+  mediaCandidates: MediaCandidate[];
+};
 export type SeedSourceEntry = z.infer<typeof SeedSourceEntrySchema>;
 export type OccurrenceLead = z.infer<typeof OccurrenceLeadSchema>;
 export type SpecimenLead = z.infer<typeof SpecimenLeadSchema>;
-export type MediaCandidate = z.infer<typeof MediaCandidateSchema>;
+export type ProviderDiagnostic = z.infer<typeof ProviderDiagnosticSchema>;
