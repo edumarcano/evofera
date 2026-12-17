@@ -1,3 +1,4 @@
+import type { ProviderDiagnostic } from '../types';
 import {
   normalizeDoi,
   redactSecrets,
@@ -23,6 +24,7 @@ import {
 } from './pbdb';
 import {
   fetchSafePrimarySource,
+  selectRelevantPassages,
   stripUnsafeText,
   type DnsLookupFn,
   type PdfExtractionStatus,
@@ -77,6 +79,7 @@ export interface IngestSourcesBundle {
   rejectedLiterature: LiteratureRejection[];
   mediaCandidates: MediaCandidate[];
   rejectedMediaCount: number;
+  providerDiagnostics: ProviderDiagnostic[];
 }
 
 function toSlug(input: string, fallback: string): string {
@@ -122,6 +125,7 @@ const ACCESS_RANK: Record<AccessStatus, number> = {
 
 async function ingestExplicitSourceLead(
   input: string | ExplicitSourceLeadInput,
+  binomialName: string,
   options: IngestSourcesOptions,
   maxExcerptChars: number
 ): Promise<IngestedSourceRecord> {
@@ -169,8 +173,15 @@ async function ingestExplicitSourceLead(
     ? `Primary URL (${sanitizedUrl}) could not yield full text: ${fetched.errorReason}`
     : `Primary URL (${sanitizedUrl}) yielded ${fetched.pdfExtractionStatus} (${fetched.retrievedContentLevel}).`;
 
+  const selectedText = hasUsableFullText
+    ? selectRelevantPassages(fetched.text, {
+        binomialName,
+        maxChars: maxExcerptChars,
+      })
+    : fetched.text;
+
   const excerpt = clipAndSanitizeExcerpt(
-    fetched.text.length > 0 ? fetched.text : fallbackExcerpt,
+    selectedText.length > 0 ? selectedText : fallbackExcerpt,
     maxExcerptChars,
     options.extraSecrets
   );
@@ -201,7 +212,8 @@ export async function ingestSpeciesSources(
   binomialName: string,
   options: IngestSourcesOptions = {}
 ): Promise<IngestSourcesBundle> {
-  const maxExcerptChars = options.maxExcerptChars ?? 1200;
+  const fullTextMaxChars = options.maxExcerptChars ?? 2800;
+  const abstractMaxChars = Math.min(options.maxExcerptChars ?? 1600, 1600);
   const extraSecrets = [
     ...(options.extraSecrets ?? []),
     options.literature?.apiKey,
@@ -230,7 +242,8 @@ export async function ingestSpeciesSources(
       fetchImpl: options.fetchImpl,
       sleepImpl: options.sleepImpl,
       lookupImpl: options.lookupImpl,
-      maxExcerptChars,
+      maxExcerptChars: options.maxExcerptChars,
+      maxFullTextExcerptChars: fullTextMaxChars,
       ...options.literature,
     }),
     searchOpenMedia(binomialName, {
@@ -249,7 +262,12 @@ export async function ingestSpeciesSources(
   const explicitLeads = options.sourceUrls ?? [];
   const explicitRecords: IngestedSourceRecord[] = [];
   for (const lead of explicitLeads) {
-    const record = await ingestExplicitSourceLead(lead, { ...options, extraSecrets }, maxExcerptChars);
+    const record = await ingestExplicitSourceLead(
+      lead,
+      binomialName,
+      { ...options, extraSecrets },
+      fullTextMaxChars
+    );
     explicitRecords.push(record);
   }
 
@@ -259,12 +277,14 @@ export async function ingestSpeciesSources(
     const cleanUrl = redactSecrets(entry.url, extraSecrets);
     if (!isValidHttpUrl(cleanUrl)) return;
 
+    const perEntryMax =
+      entry.retrievedContentLevel === 'full_text' ? fullTextMaxChars : abstractMaxChars;
     const key = entry.doi ? `doi:${entry.doi.toLowerCase()}` : `url:${cleanUrl.toLowerCase()}`;
     const sanitizedEntry: Omit<IngestedSourceRecord, 'id'> & { rawTitle: string } = {
       ...entry,
       url: cleanUrl,
       title: stripUnsafeText(redactSecrets(entry.title, extraSecrets)),
-      excerpt: clipAndSanitizeExcerpt(entry.excerpt, maxExcerptChars, extraSecrets),
+      excerpt: clipAndSanitizeExcerpt(entry.excerpt, perEntryMax, extraSecrets),
       rawTitle: entry.title,
     };
 
@@ -343,11 +363,22 @@ export async function ingestSpeciesSources(
     };
   });
 
+  const providerDiagnostics: ProviderDiagnostic[] = [
+    ...literatureResult.diagnostics,
+    ...(mediaResult.diagnostics ?? []),
+  ].map((diag) => ({
+    ...diag,
+    ...(diag.message
+      ? { message: stripUnsafeText(redactSecrets(diag.message, extraSecrets)) || 'Provider error' }
+      : {}),
+  }));
+
   return {
     pbdb,
     sources,
     rejectedLiterature: literatureResult.rejected,
     mediaCandidates: mediaResult.candidates,
     rejectedMediaCount: mediaResult.rejectedCount,
+    providerDiagnostics,
   };
 }

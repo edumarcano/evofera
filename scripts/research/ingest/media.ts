@@ -1,6 +1,8 @@
+import type { ProviderDiagnostic } from '../types';
 import {
   asNonEmptyString,
   fetchWithCacheAndRetry,
+  redactSecrets,
   type HttpCacheOptions,
 } from './http-cache';
 
@@ -13,11 +15,13 @@ export interface MediaCandidate {
   licenseUrl: string | null;
   attribution: string;
   mimeType?: string;
+  taxonomicScope?: 'species' | 'genus';
 }
 
 export interface MediaSearchResult {
   candidates: MediaCandidate[];
   rejectedCount: number;
+  diagnostics?: ProviderDiagnostic[];
 }
 
 export interface MediaFetchOptions extends HttpCacheOptions {
@@ -175,6 +179,7 @@ export async function searchWikimediaCommons(
       licenseShortName: licenseShortName || 'Open license',
       licenseUrl,
       attribution,
+      taxonomicScope: 'species',
       ...(info.mime ? { mimeType: info.mime } : {}),
     });
   }
@@ -182,12 +187,14 @@ export async function searchWikimediaCommons(
   return { candidates, rejectedCount };
 }
 
-export async function searchPhylopicImages(
-  binomialName: string,
+async function queryPhylopicByName(
+  queryName: string,
+  taxonomicScope: 'species' | 'genus',
   options: MediaFetchOptions = {}
 ): Promise<MediaSearchResult> {
+  const normalizedQuery = queryName.trim().toLowerCase();
   const indexUrl = `https://api.phylopic.org/images?filter_name=${encodeURIComponent(
-    binomialName
+    normalizedQuery
   )}`;
 
   const { body: indexBody } = await fetchWithCacheAndRetry<{
@@ -199,7 +206,7 @@ export async function searchPhylopicImages(
   let items = indexBody._embedded?.items ?? indexBody.items;
   if (!items && typeof indexBody.build === 'number') {
     const pageUrl = `https://api.phylopic.org/images?build=${indexBody.build}&filter_name=${encodeURIComponent(
-      binomialName
+      normalizedQuery
     )}&embed_items=true&page=0`;
     const { body: pageBody } = await fetchWithCacheAndRetry<{
       _embedded?: { items?: Array<Record<string, unknown>> };
@@ -246,36 +253,85 @@ export async function searchPhylopicImages(
           ? 'CC BY-SA'
           : 'CC BY';
 
+    const selfLink = links.self as Record<string, unknown> | undefined;
+    const title =
+      asNonEmptyString(selfLink?.title ?? item.specific ?? item.uuid ?? item.title) ??
+      `${queryName} silhouette`;
+
     candidates.push({
       source: 'phylopic',
-      title: asNonEmptyString(item.title ?? item.specific ?? item.uuid) ?? `${binomialName} silhouette`,
+      title,
       url: imageUrl,
       licenseShortName,
       licenseUrl,
       attribution: asNonEmptyString(item.attribution) ?? 'PhyloPic contributor',
+      taxonomicScope,
     });
   }
 
   return { candidates, rejectedCount };
 }
 
+export async function searchPhylopicImages(
+  binomialName: string,
+  options: MediaFetchOptions = {}
+): Promise<MediaSearchResult> {
+  const speciesResult = await queryPhylopicByName(binomialName, 'species', options);
+  if (speciesResult.candidates.length > 0) {
+    return speciesResult;
+  }
+
+  const genus = binomialName.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+  const normalizedBinomial = binomialName.trim().toLowerCase();
+  if (!genus || genus === normalizedBinomial) {
+    return speciesResult;
+  }
+
+  const genusResult = await queryPhylopicByName(genus, 'genus', options);
+  return {
+    candidates: genusResult.candidates,
+    rejectedCount: speciesResult.rejectedCount + genusResult.rejectedCount,
+  };
+}
+
 export async function searchOpenMedia(
   binomialName: string,
   options: MediaFetchOptions = {}
 ): Promise<MediaSearchResult> {
+  const diagnostics: ProviderDiagnostic[] = [];
+
+  const runMediaProvider = async (
+    provider: 'wikimedia' | 'phylopic',
+    fn: () => Promise<MediaSearchResult>
+  ): Promise<MediaSearchResult> => {
+    try {
+      const result = await fn();
+      diagnostics.push({
+        provider,
+        status: result.candidates.length > 0 ? 'ok' : 'empty',
+        resultCount: result.candidates.length,
+      });
+      return result;
+    } catch (err) {
+      const rawMessage = err instanceof Error ? err.message : String(err);
+      const message = redactSecrets(rawMessage).trim() || `${provider} search failed`;
+      diagnostics.push({
+        provider,
+        status: 'error',
+        message,
+      });
+      return { candidates: [], rejectedCount: 0 };
+    }
+  };
+
   const [wikimedia, phylopic] = await Promise.all([
-    searchWikimediaCommons(binomialName, options).catch(() => ({
-      candidates: [] as MediaCandidate[],
-      rejectedCount: 0,
-    })),
-    searchPhylopicImages(binomialName, options).catch(() => ({
-      candidates: [] as MediaCandidate[],
-      rejectedCount: 0,
-    })),
+    runMediaProvider('wikimedia', () => searchWikimediaCommons(binomialName, options)),
+    runMediaProvider('phylopic', () => searchPhylopicImages(binomialName, options)),
   ]);
 
   return {
     candidates: [...wikimedia.candidates, ...phylopic.candidates],
     rejectedCount: wikimedia.rejectedCount + phylopic.rejectedCount,
+    diagnostics,
   };
 }
