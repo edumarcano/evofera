@@ -6,6 +6,8 @@ import { searchAtlasContent } from '@/lib/search/atlas-search';
 import { TimelineBar } from '@/components/map/TimelineBar';
 import { SearchDialog } from '@/components/search/SearchDialog';
 import { AboutDirectoryView } from '@/components/about/AboutDirectoryView';
+import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
+import type { SpeciesCollectionSummary } from '@/lib/schemas/science';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/about',
@@ -44,6 +46,46 @@ describe('Atlas Search index & SearchDialog', () => {
 
     const dietEsMatch = searchAtlasContent('Carnívoro', { locale: 'es' });
     expect(dietEsMatch.species.some((item) => item.id === 'tyrannosaurus-rex')).toBe(true);
+  });
+
+  it('matches and renders unknown dietCategory cleanly in EN and ES', () => {
+    const unknownSpecies: SpeciesCollectionSummary = {
+      slug: 'test-unknown-taxon',
+      binomialName: 'Testodon enigmaticus',
+      cladeLabel: { en: 'Dinosauria', es: 'Dinosauria' },
+      dietCategory: 'unknown',
+      ageRangeMa: [70, 68],
+      regionSlugs: ['western-north-america'],
+      hook: { en: 'Fragmentary taxon with uncertain diet.' },
+      distinguishingFeature: { en: 'Diagnostic jaw fragment.' },
+      ecologicalSummary: { en: 'Late Cretaceous floodplain.' },
+      scientificEvaluation: {
+        status: 'uncertain',
+        verificationState: 'provisional',
+        evidenceBasis: 'Insufficient craniodental material.',
+        citations: [{ label: 'PBDB' }],
+      },
+    };
+    const testRegistry = {
+      ...CONTENT_REGISTRY,
+      speciesSummaries: [...CONTENT_REGISTRY.speciesSummaries, unknownSpecies],
+    };
+
+    const enMatch = searchAtlasContent('unknown', { locale: 'en', registry: testRegistry });
+    expect(enMatch.species.some((item) => item.id === 'test-unknown-taxon')).toBe(true);
+
+    const esMatch = searchAtlasContent('Desconocido', { locale: 'es', registry: testRegistry });
+    expect(esMatch.species.some((item) => item.id === 'test-unknown-taxon')).toBe(true);
+
+    const { rerender } = render(
+      <SpeciesCollectionCard species={unknownSpecies} locale="en" snapshotMa={70} />
+    );
+    expect(screen.getByTestId('species-card-test-unknown-taxon').textContent).toContain('Unknown');
+
+    rerender(<SpeciesCollectionCard species={unknownSpecies} locale="es" snapshotMa={70} />);
+    expect(screen.getByTestId('species-card-test-unknown-taxon').textContent).toContain(
+      'Desconocido'
+    );
   });
 
   it('opens SearchDialog, filters live, clears input, and closes on Escape', () => {

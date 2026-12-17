@@ -6,10 +6,16 @@ import {
   FossilSpecimenSchema,
   MediaAssetRecordSchema,
   ScientificEvaluationSchema,
+  SpeciesCollectionSummarySchema,
   StoryChapterSchema,
   StoryClaimSchema,
   ageRangesOverlap,
 } from '@/lib/schemas/science';
+import { uiCopyEn, uiCopyEs } from '@/content/locales/en';
+import {
+  MediaCandidateSchema,
+  ProviderDiagnosticSchema,
+} from '../../scripts/research/schemas/dossier';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
@@ -478,5 +484,63 @@ describe('Explore URL context preservation', () => {
       parseExploreState(new URLSearchParams('ma=-5&region=../../etc/passwd&locale=fr'))
     ).toEqual({});
     expect(buildExploreUrl('/', { ma: -5, region: '../bad' })).toBe('/');
+  });
+});
+
+describe('Phase 5B Packet 5A: unknown diet category and scoped media/diagnostic contracts', () => {
+  it('accepts unknown dietCategory in SpeciesCollectionSummarySchema and exposes EN/ES diet labels', () => {
+    const parsed = SpeciesCollectionSummarySchema.parse({
+      slug: 'chilesaurus-diegosuarezi',
+      binomialName: 'Chilesaurus diegosuarezi',
+      cladeLabel: { en: 'Theropoda', es: 'Theropoda' },
+      dietCategory: 'unknown',
+      ageRangeMa: [148, 145],
+      regionSlugs: ['toqui-patagonia'],
+      hook: { en: 'Enigmatic Jurassic dinosaur with mosaic traits.' },
+      distinguishingFeature: { en: 'Spatulate teeth and herbivore-like pelvis.' },
+      ecologicalSummary: { en: 'Known from the Toqui Formation.' },
+      scientificEvaluation: {
+        status: 'uncertain',
+        verificationState: 'provisional',
+        evidenceBasis: 'Active debate over trophic ecology.',
+        citations: [{ label: 'Novas et al. 2015' }],
+      },
+    });
+    expect(parsed.dietCategory).toBe('unknown');
+    expect(uiCopyEn.diets.unknown).toEqual({ en: 'Unknown', es: 'Desconocido' });
+    expect(uiCopyEs.diets.unknown).toEqual({ en: 'Unknown', es: 'Desconocido' });
+  });
+
+  it('defaults MediaCandidateSchema taxonomicScope to species, accepts genus, and validates ProviderDiagnosticSchema', () => {
+    const baseCandidate = {
+      id: 'chilesaurus-photo',
+      title: 'Chilesaurus specimen',
+      url: 'https://commons.wikimedia.org/wiki/File:Chilesaurus.jpg',
+      sourceName: 'Wikimedia Commons',
+      creator: 'Test Contributor',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      kind: 'fossil_photo' as const,
+      isConceptIllustration: false,
+      notes: null,
+    };
+
+    const defaulted = MediaCandidateSchema.parse(baseCandidate);
+    expect(defaulted.taxonomicScope).toBe('species');
+
+    const genusScoped = MediaCandidateSchema.parse({
+      ...baseCandidate,
+      taxonomicScope: 'genus',
+    });
+    expect(genusScoped.taxonomicScope).toBe('genus');
+
+    expect(
+      ProviderDiagnosticSchema.parse({
+        provider: 'openalex',
+        status: 'empty',
+        message: 'No OA records matched.',
+        resultCount: 0,
+      })
+    ).toMatchObject({ provider: 'openalex', status: 'empty', resultCount: 0 });
   });
 });
