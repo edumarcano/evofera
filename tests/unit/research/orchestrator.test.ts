@@ -957,4 +957,99 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(resumed.status).toBe('completed');
     expect(seenPriorRounds).toEqual([0, 1]);
   });
+
+  it('resumes with --retry-failed after revise hits blocked_rate_limit following needs_revision', async () => {
+    let verifyCount = 0;
+    let reviseCount = 0;
+    const resumedStages: string[] = [];
+    let isResumed = false;
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (isResumed) {
+        resumedStages.push(ctx.stage);
+      }
+      if (ctx.stage === 'verify') {
+        verifyCount += 1;
+        return makeSuccessOutcome(ctx, {
+          verdict: verifyCount === 1 ? 'needs_revision' : 'pass',
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        });
+      }
+      if (ctx.stage === 'revise') {
+        reviseCount += 1;
+        if (reviseCount === 1) {
+          return {
+            ok: false,
+            failureKind: 'rate_limit',
+            ownerInterventionRequired: true,
+            nextState: {
+              status: 'blocked_rate_limit',
+              speciesSlug: ctx.speciesSlug,
+              blockedStage: 'revise',
+              reason: 'Rate limited during revise.',
+              ownerInterventionRequired: true,
+              updatedAt: new Date().toISOString(),
+            },
+          };
+        }
+        return makeSuccessOutcome(ctx, {
+          verifiedSourceDigest: 'digest-v1',
+        });
+      }
+      return makeSuccessOutcome(ctx, {
+        verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        localizedBundleDigest: 'loc-v1',
+      });
+    });
+
+    const first = await engine.run({
+      runId: 'run-retry-revise-deadlock',
+      runsDir: tmpDir,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+    expect(first.status).toBe('blocked');
+    expect(first.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
+      'blocked_rate_limit'
+    );
+    expect(first.state.species['tyrannosaurus-rex']?.verificationVerdict).toBe(
+      'needs_revision'
+    );
+
+    // Simulate resume --retry-failed resetting workItem to pending
+    first.state.species['tyrannosaurus-rex']!.workItem = {
+      status: 'pending',
+      speciesSlug: 'tyrannosaurus-rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      updatedAt: new Date().toISOString(),
+    };
+    first.state.ownerInterventionRequired = false;
+    delete first.state.haltedReason;
+    const { saveRunStateAtomic } = await import(
+      '../../../scripts/research/orchestrator/state'
+    );
+    saveRunStateAtomic(first.state, tmpDir);
+
+    isResumed = true;
+    const resumed = await engine.run({
+      runId: 'run-retry-revise-deadlock',
+      resume: true,
+      runsDir: tmpDir,
+    });
+    expect(resumed.status).toBe('completed');
+    expect(resumed.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
+      'integrated'
+    );
+    expect(resumed.state.species['tyrannosaurus-rex']?.verificationVerdict).toBe(
+      'pass'
+    );
+    expect(resumedStages).toEqual([
+      'revise',
+      'provenance_check',
+      'verify',
+      'localize_es',
+      'integrate',
+    ]);
+  });
 });

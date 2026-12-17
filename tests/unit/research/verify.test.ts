@@ -15,6 +15,7 @@ import { verifyStrictJsonSchema } from '../../../scripts/research/schemas/strict
 import { runProvenanceGate } from '../../../scripts/research/verify/provenance-gate';
 import {
   assertIsolatedVerifyCacheDir,
+  collectPbdbGroundedUrls,
   executeFollowUpRequests,
   retrieveVerificationEvidence,
 } from '../../../scripts/research/verify/retrieve';
@@ -1447,5 +1448,46 @@ describe('Phase 5B Packet 5C verify retrieval & provenance gate regressions', ()
     expect(transientGate.transientAccessErrors).toBe(1);
     expect(transientGate.ungroundedCitations).toBe(0);
     expect(transientGate.transientAccessFailures[0]).toContain('transient_access_failure');
+  });
+
+  it('collectPbdbGroundedUrls emits PBDB data1.2 single.json URLs and zero /classic/ URLs', () => {
+    const urls = collectPbdbGroundedUrls({
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      taxonId: '54833',
+      specimenLeads: [
+        {
+          specimenId: '101',
+          catalogNumber: 'CM 9380',
+          sourceUrl: 'https://paleobiodb.org/data1.2/specs/single.json?id=101',
+        },
+      ],
+      occurrenceLeads: [
+        {
+          occurrenceId: '202',
+          collectionId: '303',
+          locality: 'Hell Creek',
+        },
+      ],
+      collections: [
+        {
+          collectionId: '404',
+          name: 'Hell Creek Coll',
+        },
+      ],
+      notes: [],
+    } as unknown as Parameters<typeof collectPbdbGroundedUrls>[0]);
+
+    expect(urls).toContain(
+      'https://paleobiodb.org/data1.2/occs/single.json?id=202&show=coords,loc,strat,ages,ref'
+    );
+    expect(urls).toContain(
+      'https://paleobiodb.org/data1.2/colls/single.json?id=303&show=loc,paleoloc,strat,ages,ref'
+    );
+    expect(urls).toContain(
+      'https://paleobiodb.org/data1.2/colls/single.json?id=404&show=loc,paleoloc,strat,ages,ref'
+    );
+    expect(urls.every((u) => !u.includes('/classic/'))).toBe(true);
   });
 });

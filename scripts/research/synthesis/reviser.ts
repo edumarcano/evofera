@@ -31,6 +31,7 @@ export interface ReviseSpeciesOptions {
   provenanceIssues?: readonly ProvenanceIssueInput[];
   verifyEvidence?: VerificationEvidenceBundle;
   mediaAssets?: readonly { id: string }[];
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface ReviseSpeciesResult {
@@ -87,6 +88,7 @@ export async function reviseSpeciesDraft(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
   const revisedDraft = mapStrictDraftToResearchDraft(outcome.parsed);

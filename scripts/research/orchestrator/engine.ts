@@ -650,6 +650,8 @@ export class OrchestratorEngine {
         record.workItem = outcome.nextState;
         if (outcome.nextState.status === 'verified') {
           record.verificationVerdict = outcome.nextState.verdict;
+        } else if (stage === 'verify' && !outcome.ok) {
+          delete record.verificationVerdict;
         }
 
         if (outcome.requiresRevision) {
@@ -735,7 +737,8 @@ export class OrchestratorEngine {
         !halted &&
         (needsProvenanceRevision ||
           (record.workItem.status === 'verified' &&
-            record.workItem.verdict === 'needs_revision'))
+            record.workItem.verdict === 'needs_revision') ||
+          record.verificationVerdict === 'needs_revision')
       ) {
         const triggeredByProvenance = needsProvenanceRevision;
         needsProvenanceRevision = false;

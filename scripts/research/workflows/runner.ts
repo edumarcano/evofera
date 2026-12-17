@@ -899,6 +899,7 @@ async function executeWorkflowStage(
   const impactPath = path.join(artifactsDir, 'impact-assessment.json');
   const revDir = getRevisionArtifactsDir(artifactsDir, ctx.revisionCount);
   const revEvidencePath = path.join(revDir, 'verify-evidence.json');
+  const revProvenanceEvidencePath = path.join(revDir, 'provenance-evidence.json');
   const revEvidenceMetaPath = path.join(revDir, '.verify-evidence-meta.json');
 
   const retrieveOpts = {
@@ -927,7 +928,7 @@ async function executeWorkflowStage(
       const rev0Dir = getRevisionArtifactsDir(artifactsDir, 0);
       writeImmutableRevisionArtifact(rev0Dir, 'draft.json', regSpecies.draft);
       writeImmutableRevisionArtifact(rev0Dir, 'media-assets.json', regSpecies.mediaAssets);
-      writeImmutableRevisionArtifact(rev0Dir, 'verify-evidence.json', evidence);
+      writeImmutableRevisionArtifact(rev0Dir, 'provenance-evidence.json', evidence);
       writeImmutableRevisionArtifact(
         rev0Dir,
         'sources-manifest.json',
@@ -1020,6 +1021,7 @@ async function executeWorkflowStage(
   }
 
   if (ctx.stage === 'assess_impact') {
+    let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
     try {
       const pub = wf.config.publication ?? {};
       const impactRes = await assessPublicationImpact({
@@ -1036,6 +1038,9 @@ async function executeWorkflowStage(
         fetchOptions: {
           fetchImpl: wf.fetchImpl,
           lookupImpl: wf.lookupImpl,
+        },
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
         },
       });
       wf.impactResults.push(impactRes);
@@ -1083,7 +1088,7 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err);
+      return buildStageFailureOutcome(ctx, err, stageTelemetry);
     }
   }
 
@@ -1100,6 +1105,9 @@ async function executeWorkflowStage(
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
         promptOptions: { workflow: ctx.workflow },
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
+        },
       });
       stageTelemetry = synthRes.telemetry;
       const mediaAssets = buildMediaAssetsForDraft(synthRes.draft, dossier);
@@ -1141,13 +1149,14 @@ async function executeWorkflowStage(
     let evidence =
       evidenceMeta?.revisionCount === ctx.revisionCount &&
       evidenceMeta?.draftDigest === draftDigest
-        ? readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath)
+        ? readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+          readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath)
         : null;
     if (!evidence) {
       evidence = await retrieveVerificationEvidence(draft, retrieveOpts);
       atomicWriteJsonFile(evidencePath, evidence);
       atomicWriteJsonFile(manifestPath, evidence.sourcesManifest);
-      writeImmutableRevisionArtifact(revDir, 'verify-evidence.json', evidence);
+      writeImmutableRevisionArtifact(revDir, 'provenance-evidence.json', evidence);
       writeImmutableRevisionArtifact(
         revDir,
         'sources-manifest.json',
@@ -1251,7 +1260,9 @@ async function executeWorkflowStage(
     const existingEvidence =
       evidenceMeta?.revisionCount === ctx.revisionCount &&
       evidenceMeta?.draftDigest === draftDigest
-        ? readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ?? undefined
+        ? readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+          readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
+          undefined
         : undefined;
 
     let lastVerifyTelemetry: RunTelemetryRecord | undefined;
@@ -1410,7 +1421,10 @@ async function executeWorkflowStage(
       );
       const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
       const impact = readJsonIfExists<AssessPublicationImpactResult>(impactPath);
-      const existingReport = readJsonIfExists<VerificationReport>(reportPath);
+      const existingReport =
+        readJsonIfExists<VerificationReport>(
+          path.join(revDir, 'verification-report.json')
+        ) ?? readJsonIfExists<VerificationReport>(reportPath);
       const report = existingReport
         ? VerificationReportSchema.parse(existingReport)
         : VerificationReportSchema.parse({
@@ -1443,6 +1457,7 @@ async function executeWorkflowStage(
         ) ?? readJsonIfExists<ProvenanceGateResult>(provenancePath);
       const priorEvidence =
         readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+        readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
         readJsonIfExists<VerificationEvidenceBundle>(evidencePath) ??
         undefined;
       const provenanceIssues = [...(provenance?.blockingIssues ?? [])];
@@ -1462,6 +1477,9 @@ async function executeWorkflowStage(
         maxRetries: 0,
         provenanceIssues,
         verifyEvidence: priorEvidence,
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
+        },
       });
       stageTelemetry = reviseRes.telemetry;
 
@@ -1493,6 +1511,7 @@ async function executeWorkflowStage(
   }
 
   if (ctx.stage === 'localize_es') {
+    let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
     try {
       const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
       const mediaAssets = z
@@ -1512,6 +1531,9 @@ async function executeWorkflowStage(
         modelOverrides: wf.modelOverrides,
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
+        },
       });
 
       atomicWriteJsonFile(bundlePath, locRes.bundle);
@@ -1532,7 +1554,7 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err);
+      return buildStageFailureOutcome(ctx, err, stageTelemetry);
     }
   }
 
@@ -2229,7 +2251,7 @@ export async function runInvestigatePaperWorkflow(
       const rev0Dir = getRevisionArtifactsDir(artifactsDir, 0);
       writeImmutableRevisionArtifact(rev0Dir, 'draft.json', regSpecies.draft);
       writeImmutableRevisionArtifact(rev0Dir, 'media-assets.json', regSpecies.mediaAssets);
-      writeImmutableRevisionArtifact(rev0Dir, 'verify-evidence.json', evidence);
+      writeImmutableRevisionArtifact(rev0Dir, 'provenance-evidence.json', evidence);
       writeImmutableRevisionArtifact(
         rev0Dir,
         'sources-manifest.json',
