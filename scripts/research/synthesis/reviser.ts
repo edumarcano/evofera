@@ -12,6 +12,7 @@ import {
 } from '../schemas/draft';
 import type { VerificationReport } from '../schemas/verification';
 import type { ModelConfig, PipelineStage, RunTelemetryRecord } from '../types';
+import type { VerificationEvidenceBundle } from '../verify/retrieve';
 import { buildRevisionPrompt, type ProvenanceIssueInput } from './prompts';
 import {
   computeDraftDigest,
@@ -28,6 +29,7 @@ export interface ReviseSpeciesOptions {
   timeoutMs?: number;
   maxRetries?: number;
   provenanceIssues?: readonly ProvenanceIssueInput[];
+  verifyEvidence?: VerificationEvidenceBundle;
   mediaAssets?: readonly { id: string }[];
 }
 
@@ -68,7 +70,8 @@ export async function reviseSpeciesDraft(
     dossier,
     priorDraft,
     verificationReport,
-    provenanceIssues
+    provenanceIssues,
+    options.verifyEvidence
   );
   const runId = options.runId ?? `revise-${dossier.speciesSlug}`;
 

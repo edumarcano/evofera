@@ -15,6 +15,10 @@ import {
 
 export interface ProvenanceGateOptions {
   mediaAssets?: readonly MediaAssetRecord[];
+  mediaCandidates?: ReadonlyArray<{ id: string; taxonomicScope?: 'species' | 'genus' }>;
+  mediaTaxonomicScopeById?:
+    | ReadonlyMap<string, 'species' | 'genus'>
+    | Readonly<Record<string, 'species' | 'genus'>>;
   evidence?: VerificationEvidenceBundle;
   groundedSourceUrls?: readonly string[];
   resolvedDois?: readonly string[] | ReadonlySet<string>;
@@ -28,6 +32,8 @@ export interface ProvenanceGateOptions {
 export interface ProvenanceGateResult extends ProvenanceSummary {
   licenseErrors: number;
   crossReferenceErrors: number;
+  transientAccessErrors: number;
+  transientAccessFailures: string[];
   expectedClaimPaths: string[];
   expectedClaimCount: number;
   blockingIssues: string[];
@@ -51,6 +57,31 @@ function isValidPersistentHttpsUrl(rawUrl: string): boolean {
 
 function isDoiOrgUrl(rawUrl: string): boolean {
   return /^https?:\/\/(?:dx\.)?doi\.org\//i.test(rawUrl.trim());
+}
+
+function isTransientAccessFailure(
+  status: number | null | undefined,
+  errorReason?: string
+): boolean {
+  if (status === 429 || (typeof status === 'number' && status >= 500 && status <= 599)) {
+    return true;
+  }
+  if (!errorReason) return false;
+  return /\b(?:429|5\d{2}|timeout|timed out|aborted|abort|econnreset|etimedout|eai_again|temporarily unavailable|rate limit)\b/i.test(
+    errorReason
+  );
+}
+
+function hasGenusScopeDisclosure(asset: MediaAssetRecord): boolean {
+  const texts = [
+    asset.scientificEvaluation.evidenceBasis,
+    asset.scientificEvaluation.notes?.en,
+    asset.caption?.en,
+    asset.alt.en,
+  ].filter((t): t is string => Boolean(t && t.trim().length > 0));
+  return texts.some((t) =>
+    /\b(?:genus|genus-level|congeneric|representative)\b/i.test(t)
+  );
 }
 
 /**
@@ -170,7 +201,10 @@ export function runProvenanceGate(
   const unresolvedDoiSet = new Set<string>(
     Array.from(options.unresolvedDois ?? []).map((d) => d.toLowerCase())
   );
-  const primaryCheckByUrl = new Map<string, { resolved: boolean; errorReason?: string }>();
+  const primaryCheckByUrl = new Map<
+    string,
+    { resolved: boolean; status: number | null; errorReason?: string }
+  >();
 
   if (options.evidence) {
     for (const check of options.evidence.doiChecks) {
@@ -183,11 +217,13 @@ export function runProvenanceGate(
     for (const check of options.evidence.primaryUrlChecks) {
       primaryCheckByUrl.set(normalizeUrlForMatch(check.url), {
         resolved: check.resolved,
+        status: check.status,
         errorReason: check.errorReason,
       });
       if (check.finalUrl) {
         primaryCheckByUrl.set(normalizeUrlForMatch(check.finalUrl), {
           resolved: check.resolved,
+          status: check.status,
           errorReason: check.errorReason,
         });
       }
@@ -200,6 +236,8 @@ export function runProvenanceGate(
   let totalCitations = 0;
   let groundedCitations = 0;
   let ungroundedCitations = 0;
+  let transientAccessErrors = 0;
+  const transientAccessFailures: string[] = [];
 
   for (const cit of rawCitations) {
     const rawDoi = cit.doi?.trim();
@@ -212,6 +250,7 @@ export function runProvenanceGate(
     totalCitations += 1;
 
     let citationOk = true;
+    let isTransientFailure = false;
     let failureReason = '';
 
     if (!rawDoi && !rawUrl) {
@@ -252,7 +291,12 @@ export function runProvenanceGate(
           const primaryCheck = primaryCheckByUrl.get(normalizeUrlForMatch(rawUrl));
           if (primaryCheck && !primaryCheck.resolved) {
             citationOk = false;
-            failureReason = `Citation URL "${rawUrl}" at ${cit.location} failed primary fetch verification (${primaryCheck.errorReason ?? 'unreachable'}).`;
+            if (isTransientAccessFailure(primaryCheck.status, primaryCheck.errorReason)) {
+              isTransientFailure = true;
+              failureReason = `[transient_access_failure] Temporary source-access failure (not fabricated provenance) for citation URL "${rawUrl}" at ${cit.location} (${primaryCheck.errorReason ?? `HTTP ${primaryCheck.status ?? 'unknown'}`}).`;
+            } else {
+              failureReason = `Citation URL "${rawUrl}" at ${cit.location} failed primary fetch verification (${primaryCheck.errorReason ?? 'unreachable'}).`;
+            }
           }
         }
       }
@@ -260,15 +304,38 @@ export function runProvenanceGate(
 
     if (citationOk) {
       groundedCitations += 1;
+    } else if (isTransientFailure) {
+      transientAccessErrors += 1;
+      transientAccessFailures.push(failureReason);
+      blockingIssues.push(failureReason);
+      notes.push(failureReason);
     } else {
       ungroundedCitations += 1;
       blockingIssues.push(failureReason);
     }
   }
 
-  // 2. Media license & placeholder+observed policy checks
+  // 2. Media license, taxonomicScope & placeholder+observed policy checks
   let licenseErrors = 0;
   const mediaAssets = options.mediaAssets ?? [];
+  const scopeByMediaId = new Map<string, 'species' | 'genus'>();
+  for (const cand of options.mediaCandidates ?? []) {
+    if (cand.taxonomicScope) {
+      scopeByMediaId.set(cand.id, cand.taxonomicScope);
+    }
+  }
+  if (options.mediaTaxonomicScopeById) {
+    if (options.mediaTaxonomicScopeById instanceof Map) {
+      for (const [id, scope] of options.mediaTaxonomicScopeById.entries()) {
+        scopeByMediaId.set(id, scope);
+      }
+    } else {
+      for (const [id, scope] of Object.entries(options.mediaTaxonomicScopeById)) {
+        scopeByMediaId.set(id, scope);
+      }
+    }
+  }
+
   for (const asset of mediaAssets) {
     const openOk = isVerifiableOpenLicense(
       asset.legalRights.license,
@@ -299,6 +366,16 @@ export function runProvenanceGate(
       licenseErrors += 1;
       blockingIssues.push(
         `Concept illustration "${asset.id}" cannot claim verified/observed status.`
+      );
+    }
+
+    if (
+      scopeByMediaId.get(asset.id) === 'genus' &&
+      asset.scientificEvaluation.status === 'observed'
+    ) {
+      licenseErrors += 1;
+      blockingIssues.push(
+        `Genus-level media asset "${asset.id}" (taxonomicScope="genus") cannot claim scientificEvaluation.status="observed".`
       );
     }
   }
@@ -487,9 +564,9 @@ export function runProvenanceGate(
     }
   }
 
+  const assetById = new Map(mediaAssets.map((a) => [a.id, a]));
   if (options.mediaAssets !== undefined) {
-    const assetIdSet = new Set(mediaAssets.map((a) => a.id));
-    if (draft.summary.heroMediaId && !assetIdSet.has(draft.summary.heroMediaId)) {
+    if (draft.summary.heroMediaId && !assetById.has(draft.summary.heroMediaId)) {
       crossReferenceErrors += 1;
       blockingIssues.push(
         `summary.heroMediaId "${draft.summary.heroMediaId}" was not found in mediaAssets.`
@@ -497,7 +574,7 @@ export function runProvenanceGate(
     }
     if (
       draft.summary.silhouetteMediaId &&
-      !assetIdSet.has(draft.summary.silhouetteMediaId)
+      !assetById.has(draft.summary.silhouetteMediaId)
     ) {
       crossReferenceErrors += 1;
       blockingIssues.push(
@@ -505,7 +582,7 @@ export function runProvenanceGate(
       );
     }
     draft.story.chapters.forEach((chapter, cIdx) => {
-      if (chapter.mediaId && !assetIdSet.has(chapter.mediaId)) {
+      if (chapter.mediaId && !assetById.has(chapter.mediaId)) {
         crossReferenceErrors += 1;
         blockingIssues.push(
           `story.chapters[${cIdx}].mediaId "${chapter.mediaId}" was not found in mediaAssets.`
@@ -513,13 +590,52 @@ export function runProvenanceGate(
       }
     });
     draft.specimens.forEach((spec, sIdx) => {
-      if (spec.mediaId && !assetIdSet.has(spec.mediaId)) {
+      if (spec.mediaId && !assetById.has(spec.mediaId)) {
         crossReferenceErrors += 1;
         blockingIssues.push(
           `specimens[${sIdx}].mediaId "${spec.mediaId}" was not found in mediaAssets.`
         );
       }
     });
+  }
+
+  // Enforce taxonomicScope restrictions for heroMediaId, specimens[].mediaId, and silhouetteMediaId
+  if (
+    draft.summary.heroMediaId &&
+    scopeByMediaId.get(draft.summary.heroMediaId) === 'genus'
+  ) {
+    crossReferenceErrors += 1;
+    blockingIssues.push(
+      `summary.heroMediaId "${draft.summary.heroMediaId}" references a genus-level candidate (taxonomicScope="genus"), which is not permitted as species hero media.`
+    );
+  }
+  draft.specimens.forEach((spec, sIdx) => {
+    if (spec.mediaId && scopeByMediaId.get(spec.mediaId) === 'genus') {
+      crossReferenceErrors += 1;
+      blockingIssues.push(
+        `specimens[${sIdx}].mediaId "${spec.mediaId}" references a genus-level candidate (taxonomicScope="genus"), which is not permitted for specimen media.`
+      );
+    }
+  });
+  if (
+    draft.summary.silhouetteMediaId &&
+    scopeByMediaId.get(draft.summary.silhouetteMediaId) === 'genus'
+  ) {
+    const silAsset = assetById.get(draft.summary.silhouetteMediaId);
+    if (!silAsset) {
+      crossReferenceErrors += 1;
+      blockingIssues.push(
+        `summary.silhouetteMediaId "${draft.summary.silhouetteMediaId}" references a genus-level candidate (taxonomicScope="genus") without a corresponding mediaAsset record disclosing genus-level scope.`
+      );
+    } else if (
+      silAsset.scientificEvaluation.status === 'observed' ||
+      !hasGenusScopeDisclosure(silAsset)
+    ) {
+      crossReferenceErrors += 1;
+      blockingIssues.push(
+        `Genus-level silhouette "${draft.summary.silhouetteMediaId}" is only allowed when scientificEvaluation.status !== "observed" and provenance/caption discloses genus-level scope.`
+      );
+    }
   }
 
   const specimenIdSet = new Set(draft.specimens.map((s) => s.id));
@@ -542,6 +658,7 @@ export function runProvenanceGate(
   const passed =
     blockingIssues.length === 0 &&
     ungroundedCitations === 0 &&
+    transientAccessErrors === 0 &&
     coordinateErrors === 0 &&
     licenseErrors === 0 &&
     crossReferenceErrors === 0 &&
@@ -557,6 +674,8 @@ export function runProvenanceGate(
     coordinateErrors,
     licenseErrors,
     crossReferenceErrors,
+    transientAccessErrors,
+    transientAccessFailures,
     expectedClaimCount,
     expectedClaimPaths,
     snapshotCompatible,
