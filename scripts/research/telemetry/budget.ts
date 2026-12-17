@@ -64,7 +64,12 @@ export function readCumulativeTelemetryUsage(
     if (!trimmed) {
       continue;
     }
-    const entry = JSON.parse(trimmed) as Partial<RunTelemetryRecord>;
+    let entry: Partial<RunTelemetryRecord>;
+    try {
+      entry = JSON.parse(trimmed) as Partial<RunTelemetryRecord>;
+    } catch {
+      continue;
+    }
     calls += 1;
     tokens += computeEntryTokens({
       totalTokens: typeof entry.totalTokens === 'number' ? entry.totalTokens : null,

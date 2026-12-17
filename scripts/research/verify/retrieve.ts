@@ -1602,7 +1602,7 @@ function collectDraftCitations(draft: ResearchDraft): {
   };
 }
 
-function collectPbdbGroundedUrls(pbdb: PbdbIngestResult | null): string[] {
+export function collectPbdbGroundedUrls(pbdb: PbdbIngestResult | null): string[] {
   if (!pbdb) return [];
   const urls = new Set<string>();
   for (const spec of pbdb.specimenLeads) {
@@ -1613,19 +1613,19 @@ function collectPbdbGroundedUrls(pbdb: PbdbIngestResult | null): string[] {
   for (const occ of pbdb.occurrenceLeads) {
     if (/^\d+$/.test(occ.occurrenceId)) {
       urls.add(
-        `https://paleobiodb.org/classic/basicOccurrenceSearch?occurrence_no=${occ.occurrenceId}`
+        `https://paleobiodb.org/data1.2/occs/single.json?id=${occ.occurrenceId}&show=coords,loc,strat,ages,ref`
       );
     }
     if (occ.collectionId && /^\d+$/.test(occ.collectionId)) {
       urls.add(
-        `https://paleobiodb.org/classic/basicCollectionSearch?collection_no=${occ.collectionId}`
+        `https://paleobiodb.org/data1.2/colls/single.json?id=${occ.collectionId}&show=loc,paleoloc,strat,ages,ref`
       );
     }
   }
   for (const coll of pbdb.collections) {
     if (/^\d+$/.test(coll.collectionId)) {
       urls.add(
-        `https://paleobiodb.org/classic/basicCollectionSearch?collection_no=${coll.collectionId}`
+        `https://paleobiodb.org/data1.2/colls/single.json?id=${coll.collectionId}&show=loc,paleoloc,strat,ages,ref`
       );
     }
   }

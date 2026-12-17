@@ -76,6 +76,7 @@ export interface StrictRunnerStageOptions<TSchema extends z.ZodType> {
   modelConfigOptions?: ResolveModelConfigOptions;
   timeoutMs?: number;
   maxRetries?: number;
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface StrictRunnerStageOutcome<T> {
@@ -201,19 +202,22 @@ export async function executeStrictRunnerStage<TSchema extends z.ZodType>(
     });
   }
 
+  const telemetry = buildStageTelemetry({
+    runId: options.runId,
+    stage: options.stage,
+    role: options.role,
+    speciesSlug: options.speciesSlug,
+    modelConfig,
+    runnerResult: result,
+    schemaValid: true,
+  });
+  options.onCallTelemetry?.(telemetry);
+
   return {
     parsed: parsedResult.data,
     modelConfig,
     runnerResult: result,
-    telemetry: buildStageTelemetry({
-      runId: options.runId,
-      stage: options.stage,
-      role: options.role,
-      speciesSlug: options.speciesSlug,
-      modelConfig,
-      runnerResult: result,
-      schemaValid: true,
-    }),
+    telemetry,
     attempts,
   };
 }
@@ -305,6 +309,7 @@ export interface SynthesizeSpeciesOptions {
   maxRetries?: number;
   promptOptions?: SynthesisPromptOptions;
   mediaAssets?: readonly { id: string }[];
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface SynthesizeSpeciesResult {
@@ -340,6 +345,7 @@ export async function synthesizeSpecies(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
   const draft = mapStrictDraftToResearchDraft(outcome.parsed);

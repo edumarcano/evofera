@@ -297,6 +297,7 @@ export interface AssessPublicationImpactOptions extends PublicationEvidenceInput
   modelConfigOptions?: ResolveModelConfigOptions;
   timeoutMs?: number;
   maxRetries?: number;
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface AssessPublicationImpactResult {
@@ -349,6 +350,7 @@ export async function assessPublicationImpact(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
   const raw = outcome.parsed;

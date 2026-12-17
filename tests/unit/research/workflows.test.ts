@@ -1044,4 +1044,160 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     expect(runConfig.budgetExtensions?.[0]?.historicalCalls).toBe(1);
     expect(runConfig.budgetExtensions?.[0]?.historicalTokens).toBe(150);
   });
+
+  it('records telemetry on post-runner validation failure and skips truncated JSONL lines', async () => {
+    const root = makeTempDir('evofera-wf-post-val-telemetry-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const fetchImpl = createFixtureFetchImpl();
+
+    const badValidationRunner = new SimulatedPipelineRunner();
+    const origInvoke = badValidationRunner.invoke.bind(badValidationRunner);
+    badValidationRunner.invoke = async (req) => {
+      const res = await origInvoke(req);
+      if (req.stage === 'synthesize' && res.ok && res.parsedOutput) {
+        const mutated = structuredClone(res.parsedOutput) as Record<string, unknown>;
+        mutated.speciesSlug = 'wrong-species-slug';
+        return {
+          ...res,
+          inputTokens: 120,
+          outputTokens: 80,
+          totalTokens: 200,
+          parsedOutput: mutated,
+        };
+      }
+      return res;
+    };
+
+    const res = await runAddSpeciesWorkflow({
+      runId: 'post-val-telemetry-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      maxCalls: 5,
+      maxTokens: 50000,
+      runner: badValidationRunner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      useCache: false,
+    });
+
+    expect(res.status).toBe('partial_failure');
+    const telemetryPath = path.join(runsRoot, 'post-val-telemetry-run', 'telemetry.jsonl');
+    expect(readCumulativeTelemetryUsage(telemetryPath)).toEqual({
+      calls: 1,
+      tokens: 200,
+    });
+
+    // Defensive JSONL parse: truncated trailing line should be safely skipped
+    fs.appendFileSync(telemetryPath, '{"runId":"truncated-crash-line', 'utf8');
+    expect(readCumulativeTelemetryUsage(telemetryPath)).toEqual({
+      calls: 1,
+      tokens: 200,
+    });
+  });
+
+  it('writes post-follow-up verify evidence to revisions/rev-0/verify-evidence.json and passes it to revise', async () => {
+    const root = makeTempDir('evofera-wf-followup-handoff-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const baseFetch = createFixtureFetchImpl();
+    const followUpUrl = 'https://journal.example.org/followup-evidence';
+    const followUpMarker = 'UNIQUE_FOLLOWUP_EVIDENCE_MARKER_98765';
+
+    const fetchImpl: typeof fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url === followUpUrl) {
+        return new Response(
+          `<html><body><p>${followUpMarker} Allosaurus Morrison evidence.</p></body></html>`,
+          { status: 200, headers: { 'content-type': 'text/html' } }
+        );
+      }
+      return baseFetch(input, init);
+    };
+
+    const runner = new SimulatedPipelineRunner();
+    const origInvoke = runner.invoke.bind(runner);
+    let verifyCalls = 0;
+    let revisePrompt = '';
+    runner.invoke = async (req) => {
+      if (req.stage === 'revise') {
+        revisePrompt = req.prompt;
+      }
+      const res = await origInvoke(req);
+      if (req.stage === 'verify' && res.ok && res.parsedOutput) {
+        verifyCalls += 1;
+        if (verifyCalls === 1) {
+          const parsed = structuredClone(res.parsedOutput) as Record<string, unknown>;
+          parsed.verdict = 'needs_revision';
+          parsed.followUpRequests = [
+            {
+              kind: 'fetch_url',
+              target: followUpUrl,
+              reason: 'Inspect follow-up Morrison journal paper.',
+            },
+          ];
+          return { ...res, parsedOutput: parsed };
+        }
+        if (verifyCalls === 2) {
+          const parsed = structuredClone(res.parsedOutput) as Record<string, unknown>;
+          parsed.verdict = 'needs_revision';
+          parsed.followUpRequests = null;
+          parsed.blockingIssues = ['Revise based on follow-up evidence.'];
+          return { ...res, parsedOutput: parsed };
+        }
+      }
+      return res;
+    };
+
+    const res = await runAddSpeciesWorkflow({
+      runId: 'followup-handoff-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      maxRevisions: 2,
+      runner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      useCache: false,
+    });
+
+    expect(res.status).toBe('completed');
+    const rev0Dir = path.join(
+      runsRoot,
+      'followup-handoff-run',
+      'artifacts',
+      'allosaurus-fragilis',
+      'revisions',
+      'rev-0'
+    );
+    const provEvidence = JSON.parse(
+      fs.readFileSync(path.join(rev0Dir, 'provenance-evidence.json'), 'utf8')
+    ) as { evidenceBlocks: Array<{ sourceId: string; excerpt?: string }> };
+    const verifyEvidence = JSON.parse(
+      fs.readFileSync(path.join(rev0Dir, 'verify-evidence.json'), 'utf8')
+    ) as { evidenceBlocks: Array<{ sourceId: string; excerpt?: string }> };
+
+    expect(
+      provEvidence.evidenceBlocks.some((b) => JSON.stringify(b).includes(followUpMarker))
+    ).toBe(false);
+    expect(
+      verifyEvidence.evidenceBlocks.some((b) => JSON.stringify(b).includes(followUpMarker))
+    ).toBe(true);
+    expect(revisePrompt).toContain(followUpMarker);
+  });
 });
