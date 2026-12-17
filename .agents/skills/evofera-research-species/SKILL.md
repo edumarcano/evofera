@@ -25,13 +25,13 @@ Confirm Node `>= 24`, `codex --version`, strict JSON schema export, `unpdf`, and
 | Add and promote live | `npm run research -- add --binomial "Allosaurus fragilis" --snapshot late-jurassic-150ma --region morrison-basin --promote` |
 | Batch add from manifest | `npm run research -- batch --manifest path/to/manifest.json --concurrency 2 --stage-only` |
 | Inspect run progress | `npm run research -- status --run <runId> --json` |
-| Resume after crash or failure | `npm run research -- resume --run <runId> --retry-failed` |
+| Resume after crash or failure | `npm run research -- resume --run <runId> --retry-failed [--extend-calls 5 --extend-tokens 50000]` |
 | Promote a staged run live | `npm run research -- integrate --run <runId> --verify-build` |
 
 ## Guardrails
 
-- Keep `concurrency <= 2` (`DEFAULT_MAX_CONCURRENCY = 2`) and respect budget caps (`--max-calls`, `--max-tokens`, `--max-revisions`).
-- Prefer `--stage-only` first so candidate bundles and evidence land under `tmp/pipeline-runs/<runId>/staged/<slug>/` for review before live promotion.
+- Keep `concurrency <= 2` (`DEFAULT_MAX_CONCURRENCY = 2`) and respect budget caps (`--max-calls`, `--max-tokens`, `--max-revisions`). Use `--extend-calls` / `--extend-tokens` on `resume` to add budget above historical `telemetry.jsonl` usage without clobbering `initialBudget`.
+- Prefer `--stage-only` first so candidate bundles and evidence land under `tmp/pipeline-runs/<runId>/staged/<slug>/` for review before live promotion. Per-revision artifacts are preserved immutably under `tmp/pipeline-runs/<runId>/artifacts/<slug>/revisions/rev-<n>/`.
 - Use `--strict-no-caveats` when `pass_with_caveats` is unacceptable and only `"pass"` should promote.
 - Use `--allow-update` only when intentionally replacing an existing bundle under `src/content/bundles/<slug>.json`.
 - Live promotion acquires `src/content/bundles/.integrate.lock`, validates digests and `buildContentRegistry`, writes `src/content/bundles/<slug>.json` + `src/content/bundles/index.ts`, and writes sanitized evidence under `research/evidence/<slug>/`.

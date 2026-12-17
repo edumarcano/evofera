@@ -177,5 +177,53 @@ describe('Phase 5B Packet 6: Offline E2E Pipeline & CLI Regression Matrix', () =
     expect(
       shadowRegistry.speciesSummaries.find((s) => s.slug === 'allosaurus-fragilis')
     ).toEqual(stagedBundle.summary);
+
+    // Verify immutable per-revision artifacts in rev-0 and rev-1
+    const artifactsDir = path.join(
+      runsRoot,
+      'e2e-crash-resume',
+      'artifacts',
+      'allosaurus-fragilis'
+    );
+    const rev0Dir = path.join(artifactsDir, 'revisions', 'rev-0');
+    const rev1Dir = path.join(artifactsDir, 'revisions', 'rev-1');
+
+    for (const fileName of [
+      'draft.json',
+      'media-assets.json',
+      'provenance-report.json',
+      'verify-evidence.json',
+      'sources-manifest.json',
+      'verification-report.json',
+      'claim-traceability.json',
+    ]) {
+      expect(fs.existsSync(path.join(rev0Dir, fileName))).toBe(true);
+      expect(fs.existsSync(path.join(rev1Dir, fileName))).toBe(true);
+    }
+
+    const rev0Report = JSON.parse(
+      fs.readFileSync(path.join(rev0Dir, 'verification-report.json'), 'utf8')
+    ) as { verdict: string };
+    const rev1Report = JSON.parse(
+      fs.readFileSync(path.join(rev1Dir, 'verification-report.json'), 'utf8')
+    ) as { verdict: string };
+    expect(rev0Report.verdict).toBe('needs_revision');
+    expect(rev1Report.verdict).toBe('pass_with_caveats');
+
+    // rev-0 draft and rev-1 draft remain distinct and immutable
+    const rev0DraftRaw = fs.readFileSync(path.join(rev0Dir, 'draft.json'), 'utf8');
+    const rev1DraftRaw = fs.readFileSync(path.join(rev1Dir, 'draft.json'), 'utf8');
+    expect(rev0DraftRaw).toBeTruthy();
+    expect(rev1DraftRaw).toBeTruthy();
+
+    // revise-1 received rev-0 verify evidence in its prompt
+    const reviseReq = matrixRunner.requests.find((r) => r.stage === 'revise');
+    expect(reviseReq?.prompt).toMatch(/Verification Evidence/i);
+
+    // Per-revision followUpRoundsByRevision persisted in state.json
+    const speciesState = resumed.state.species['allosaurus-fragilis'];
+    expect(speciesState?.revisionCount).toBe(1);
+    expect(speciesState?.followUpRounds).toBe(1);
+    expect(speciesState?.followUpRoundsByRevision).toEqual({ 0: 1 });
   });
 });

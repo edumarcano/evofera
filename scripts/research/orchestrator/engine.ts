@@ -90,6 +90,7 @@ export interface StageExecutionContext {
   verifiedSourceDigest: string | null;
   localizedBundleDigest: string | null;
   revisionCount: number;
+  priorFollowUpRoundsUsed?: number;
 }
 
 export interface StageExecutionOutcome {
@@ -99,6 +100,8 @@ export interface StageExecutionOutcome {
   failureKind?: RunnerFailureKind;
   retryExhausted?: boolean;
   ownerInterventionRequired?: boolean;
+  requiresRevision?: boolean;
+  followUpRoundsExecuted?: number;
   verifiedSourceDigest?: string | null;
   localizedBundleDigest?: string | null;
   telemetry?: Omit<RunTelemetryRecord, 'timestamp'>;
@@ -454,6 +457,8 @@ export class OrchestratorEngine {
             verifiedSourceDigest: record.verifiedSourceDigest,
             localizedBundleDigest: record.localizedBundleDigest,
             revisionCount: record.revisionCount,
+            priorFollowUpRoundsUsed:
+              record.followUpRoundsByRevision?.[record.revisionCount] ?? 0,
           });
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
@@ -582,6 +587,19 @@ export class OrchestratorEngine {
           record.localizedBundleDigest = digestUpdates.localizedBundleDigest;
         }
 
+        if (
+          typeof outcome.followUpRoundsExecuted === 'number' &&
+          outcome.followUpRoundsExecuted > 0
+        ) {
+          const revKey = record.revisionCount;
+          const prevForRev = record.followUpRoundsByRevision?.[revKey] ?? 0;
+          record.followUpRounds += outcome.followUpRoundsExecuted;
+          record.followUpRoundsByRevision = {
+            ...(record.followUpRoundsByRevision ?? {}),
+            [revKey]: prevForRev + outcome.followUpRoundsExecuted,
+          };
+        }
+
         if (outcome.failureKind === 'auth_error') {
           const message =
             outcome.nextState.status === 'failed'
@@ -632,6 +650,11 @@ export class OrchestratorEngine {
         record.workItem = outcome.nextState;
         if (outcome.nextState.status === 'verified') {
           record.verificationVerdict = outcome.nextState.verdict;
+        }
+
+        if (outcome.requiresRevision) {
+          // Deterministic provenance/pre-verify revision trigger: do not mark stage completed.
+          return;
         }
 
         if (!outcome.ok || isTerminalBlockedOrFailed(outcome.nextState)) {
@@ -703,14 +726,20 @@ export class OrchestratorEngine {
     };
 
     const runRevisionCycle = async (
-      record: SpeciesRunRecord
+      record: SpeciesRunRecord,
+      initialNeedsProvenanceRevision = false
     ): Promise<{ resolved: boolean }> => {
+      let needsProvenanceRevision = initialNeedsProvenanceRevision;
       while (
         !interrupted &&
         !halted &&
-        record.workItem.status === 'verified' &&
-        record.workItem.verdict === 'needs_revision'
+        (needsProvenanceRevision ||
+          (record.workItem.status === 'verified' &&
+            record.workItem.verdict === 'needs_revision'))
       ) {
+        const triggeredByProvenance = needsProvenanceRevision;
+        needsProvenanceRevision = false;
+
         if (record.revisionCount >= maxRevisions) {
           await withCheckpointLock(() => {
             record.workItem = {
@@ -720,10 +749,14 @@ export class OrchestratorEngine {
               verificationReportPath:
                 record.workItem.status === 'verified'
                   ? record.workItem.verificationReportPath
-                  : '',
+                  : record.workItem.status === 'provenance_checked'
+                    ? record.workItem.provenanceReportPath
+                    : '',
               verdict: 'needs_revision',
               revisionCount: record.revisionCount,
-              reason: `Exceeded maxRevisions (${maxRevisions}) with needs_revision verdict.`,
+              reason: triggeredByProvenance
+                ? `Exceeded maxRevisions (${maxRevisions}) after deterministic provenance gate failures.`
+                : `Exceeded maxRevisions (${maxRevisions}) with needs_revision verdict.`,
               updatedAt: new Date().toISOString(),
             };
           });
@@ -741,22 +774,38 @@ export class OrchestratorEngine {
           return { resolved: false };
         }
 
-        const recheckStages: PipelineStage[] = stages.includes('provenance_check')
-          ? ['provenance_check', 'verify']
-          : ['verify'];
-
-        for (const recheckStage of recheckStages) {
+        if (stages.includes('provenance_check')) {
           if (interrupted || halted) {
             return { resolved: false };
           }
-          const exec = await invokeStageWithGuards(record, recheckStage);
-          const recStatus = await recordStageOutcome(
+          const provExec = await invokeStageWithGuards(record, 'provenance_check');
+          const provStatus = await recordStageOutcome(
             record,
-            recheckStage,
-            exec.outcome,
-            exec.attempts
+            'provenance_check',
+            provExec.outcome,
+            provExec.attempts
           );
-          if (recStatus.shouldStopSpecies || interrupted || halted) {
+          if (provStatus.shouldStopSpecies || interrupted || halted) {
+            return { resolved: false };
+          }
+          if (provExec.outcome.requiresRevision) {
+            needsProvenanceRevision = true;
+            continue;
+          }
+        }
+
+        if (stages.includes('verify')) {
+          if (interrupted || halted) {
+            return { resolved: false };
+          }
+          const verifyExec = await invokeStageWithGuards(record, 'verify');
+          const verifyStatus = await recordStageOutcome(
+            record,
+            'verify',
+            verifyExec.outcome,
+            verifyExec.attempts
+          );
+          if (verifyStatus.shouldStopSpecies || interrupted || halted) {
             return { resolved: false };
           }
         }
@@ -847,6 +896,13 @@ export class OrchestratorEngine {
 
         if (shouldStopSpecies || interrupted || halted) {
           return;
+        }
+
+        if (stage === 'provenance_check' && exec.outcome.requiresRevision) {
+          const { resolved } = await runRevisionCycle(record, true);
+          if (!resolved || interrupted || halted) {
+            return;
+          }
         }
 
         if (stage === 'verify') {

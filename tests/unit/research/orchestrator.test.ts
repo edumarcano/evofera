@@ -825,4 +825,136 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(authSummary?.ownerInterventionRequired).toBe(true);
     expect(authSummary?.entries[0]?.status).toBe('failed');
   });
+
+  it('enforces hard provenance gating with 0 verify calls before revise and blocks at maxRevisions', async () => {
+    let verifyCalls = 0;
+    let reviseCalls = 0;
+    const executed: string[] = [];
+
+    const gatedEngine = new OrchestratorEngine(async (ctx) => {
+      executed.push(`${ctx.stage}:rev${ctx.revisionCount}`);
+      if (ctx.stage === 'provenance_check') {
+        return {
+          ok: false,
+          requiresRevision: true,
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+          nextState: {
+            status: 'provenance_checked',
+            speciesSlug: ctx.speciesSlug,
+            targetSnapshotId: ctx.targetSnapshotId,
+            draftPath: 'draft.json',
+            provenanceReportPath: 'provenance-report.json',
+            verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+            updatedAt: new Date().toISOString(),
+          },
+        };
+      }
+      if (ctx.stage === 'revise') {
+        reviseCalls += 1;
+        return makeSuccessOutcome(ctx, {
+          verifiedSourceDigest: `digest-rev-${reviseCalls}`,
+        });
+      }
+      if (ctx.stage === 'verify') {
+        verifyCalls += 1;
+      }
+      return makeSuccessOutcome(ctx);
+    });
+
+    const blocked = await gatedEngine.run({
+      runId: 'run-provenance-gate-block',
+      runsDir: tmpDir,
+      maxRevisions: 1,
+      items: [
+        { speciesSlug: 'ankylosaurus-magniventris', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+
+    expect(verifyCalls).toBe(0);
+    expect(reviseCalls).toBe(1);
+    expect(executed).toEqual([
+      'ingest:rev0',
+      'synthesize:rev0',
+      'provenance_check:rev0',
+      'revise:rev0',
+      'provenance_check:rev1',
+    ]);
+    expect(blocked.status).toBe('blocked');
+    const rec = blocked.state.species['ankylosaurus-magniventris']!;
+    expect(rec.workItem.status).toBe('blocked_verification_failed');
+    expect(rec.revisionCount).toBe(1);
+    expect(rec.completedStages).not.toContain('provenance_check');
+  });
+
+  it('persists followUpRoundsByRevision across interrupted/failed verify and passes priorFollowUpRoundsUsed on resume', async () => {
+    const seenPriorRounds: number[] = [];
+    let attempt = 0;
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'verify') {
+        attempt += 1;
+        seenPriorRounds.push(ctx.priorFollowUpRoundsUsed ?? -1);
+        if (attempt === 1) {
+          return {
+            ok: false,
+            failureKind: 'rate_limit',
+            ownerInterventionRequired: true,
+            followUpRoundsExecuted: 1,
+            nextState: {
+              status: 'blocked_rate_limit',
+              speciesSlug: ctx.speciesSlug,
+              blockedStage: 'verify',
+              reason: 'Rate limited after follow-up round.',
+              ownerInterventionRequired: true,
+              updatedAt: new Date().toISOString(),
+            },
+          };
+        }
+        return makeSuccessOutcome(ctx, {
+          verdict: 'pass',
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        });
+      }
+      return makeSuccessOutcome(ctx, {
+        verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        localizedBundleDigest: 'loc-v0',
+      });
+    });
+
+    const first = await engine.run({
+      runId: 'run-followup-persist',
+      runsDir: tmpDir,
+      items: [
+        { speciesSlug: 'triceratops-horridus', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+    expect(first.status).toBe('blocked');
+    expect(first.state.species['triceratops-horridus']?.followUpRounds).toBe(1);
+    expect(
+      first.state.species['triceratops-horridus']?.followUpRoundsByRevision
+    ).toEqual({ 0: 1 });
+
+    // Clear blocked_rate_limit workItem like retryFailed does and resume
+    first.state.species['triceratops-horridus']!.workItem = {
+      status: 'provenance_checked',
+      speciesSlug: 'triceratops-horridus',
+      targetSnapshotId: 'maastrichtian-70ma',
+      draftPath: 'draft.json',
+      provenanceReportPath: 'provenance-report.json',
+      verifiedSourceDigest: 'digest-v0',
+      updatedAt: new Date().toISOString(),
+    };
+    const { saveRunStateAtomic } = await import(
+      '../../../scripts/research/orchestrator/state'
+    );
+    saveRunStateAtomic(first.state, tmpDir);
+
+    const resumed = await engine.run({
+      runId: 'run-followup-persist',
+      resume: true,
+      runsDir: tmpDir,
+    });
+    expect(resumed.status).toBe('completed');
+    expect(seenPriorRounds).toEqual([0, 1]);
+  });
 });
