@@ -5,7 +5,9 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { main as cliMain, parseCliArgs, runHealthCheck } from '../../../scripts/research/cli';
 import type { HeadlessRunnerResult } from '../../../scripts/research/runners/types';
+import type { ResearchDraft } from '../../../scripts/research/schemas/draft';
 import {
+  buildMediaAssetsForDraft,
   inspectRunStatus,
   resumeRun,
   runAddSpeciesWorkflow,
@@ -13,6 +15,7 @@ import {
   runBatchAddWorkflow,
   runInvestigatePaperWorkflow,
 } from '../../../scripts/research/workflows/runner';
+import { readCumulativeTelemetryUsage } from '../../../scripts/research/telemetry/budget';
 import {
   buildStrictVerificationForPrompt,
   createFixtureFetchImpl,
@@ -241,6 +244,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     expect(fixAudit.promotions).toHaveLength(1);
     expect(fixAudit.promotions[0]?.mode).toBe('stage_only');
     expect(fixAuditRunner.requests.map((r) => r.stage)).toEqual([
+      'revise',
       'verify',
       'revise',
       'verify',
@@ -710,5 +714,334 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     ]);
     expect(resumed.promotions).toHaveLength(1);
     expect(resumed.promotions[0]?.mode).toBe('stage_only');
+  });
+
+  it('enforces genus media safeguard in buildMediaAssetsForDraft', () => {
+    const baseDossier = {
+      speciesSlug: 'allosaurus-fragilis',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      ageRangeMa: [155, 145] as [number, number],
+      ageStats: null,
+      geoCompatibility: {
+        status: 'compatible' as const,
+        matchedCountries: ['US'],
+        matchedFormations: ['Morrison Formation'],
+        paleoWithinBounds: true,
+        reason: 'Compatible.',
+      },
+      formations: ['Morrison Formation'],
+      occurrenceLeads: [],
+      specimenLeads: [
+        {
+          specimenId: 'usnm-4734',
+          catalogNumber: 'USNM 4734',
+          repository: 'USNM',
+          locality: 'Garden Park',
+          formation: 'Morrison Formation',
+          ageRangeMa: [155, 145] as [number, number],
+          coordinatesLonLat: [-105.2, 38.5] as [number, number],
+          coordinateProvenance: {
+            basis: 'pbdb_verified' as const,
+            sourceUrl: 'https://paleobiodb.org/',
+            note: 'PBDB',
+          },
+          sourceUrl: 'https://paleobiodb.org/',
+          preservedMaterial: 'skeleton',
+        },
+      ],
+      sources: [
+        {
+          id: 'src-1',
+          title: 'Morrison Monograph',
+          url: 'https://example.org/paper',
+          oaStatus: 'open' as const,
+          retrievedContentLevel: 'full_text' as const,
+          pdfExtractionStatus: 'extracted_full_text' as const,
+          accessStatus: 'open_access' as const,
+          contentSha256: 'a'.repeat(64),
+          extractedCharCount: 500,
+          excerpt: 'Allosaurus fragilis Morrison Formation.',
+        },
+      ],
+      mediaCandidates: [
+        {
+          id: 'species-hero',
+          title: 'Allosaurus fragilis mount',
+          url: 'https://commons.wikimedia.org/wiki/File:Allosaurus.jpg',
+          sourceName: 'Wikimedia Commons',
+          creator: 'Museum',
+          license: 'CC BY 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+          kind: 'fossil_photo' as const,
+          isConceptIllustration: false,
+          taxonomicScope: 'species' as const,
+          notes: null,
+        },
+        {
+          id: 'genus-silhouette',
+          title: 'Allosaurus silhouette',
+          url: 'https://phylopic.org/images/allosaurus',
+          sourceName: 'PhyloPic',
+          creator: 'Artist',
+          license: 'CC0 1.0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          kind: 'silhouette' as const,
+          isConceptIllustration: false,
+          taxonomicScope: 'genus' as const,
+          notes: null,
+        },
+      ],
+    };
+
+    const validDraft: ResearchDraft = {
+      speciesSlug: 'allosaurus-fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      summary: {
+        slug: 'allosaurus-fragilis',
+        binomialName: 'Allosaurus fragilis',
+        cladeLabel: { en: 'Allosauroidea' },
+        regionSlugs: ['morrison-basin'],
+        ageRangeMa: [155, 145],
+        dietCategory: 'carnivore',
+        heroMediaId: 'species-hero',
+        silhouetteMediaId: 'genus-silhouette',
+        hook: { en: 'Apex Morrison theropod.' },
+        distinguishingFeature: { en: 'Distinctive brow horns.' },
+        ecologicalSummary: { en: 'Large predator of Morrison floodplains.' },
+        scientificEvaluation: {
+          status: 'observed',
+          verificationState: 'provisional',
+          evidenceBasis: 'Morrison fossils.',
+          citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+        },
+      },
+      story: {
+        speciesSlug: 'allosaurus-fragilis',
+        subtitle: { en: 'Morrison apex predator' },
+        overview: { en: 'Overview of Allosaurus fragilis.' },
+        chapters: [
+          {
+            id: 'ch-1',
+            kind: 'narrative',
+            title: { en: 'Anatomy' },
+            summary: { en: 'Summary' },
+            body: { en: 'Detailed narrative.' },
+            mediaId: 'genus-silhouette',
+            claims: [
+              {
+                text: { en: 'Theropod anatomy.' },
+                evidenceLevel: 'observed',
+                verificationState: 'provisional',
+                citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+              },
+            ],
+          },
+        ],
+      },
+      specimens: [
+        {
+          id: 'usnm-4734',
+          speciesSlug: 'allosaurus-fragilis',
+          catalogNumber: 'USNM 4734',
+          repository: 'USNM',
+          localityLabel: { en: 'Garden Park' },
+          formation: 'Morrison Formation',
+          ageRangeMa: [155, 145] as [number, number],
+          localityPrecision: 'verified_site',
+          coordinatesLonLat: [-105.2, 38.5],
+          mediaId: 'species-hero',
+          preservedMaterial: { en: 'skeleton' },
+          reconstructedNote: { en: 'Minor cranial reconstruction.' },
+          revealsNote: { en: 'Reveals Morrison theropod anatomy.' },
+          scientificEvaluation: {
+            status: 'observed' as const,
+            verificationState: 'provisional' as const,
+            evidenceBasis: 'PBDB',
+            citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+          },
+        },
+      ],
+      specimenCoordinateProvenance: [
+        {
+          specimenId: 'usnm-4734',
+          coordinateProvenance: {
+            basis: 'pbdb_verified' as const,
+            sourceUrl: 'https://paleobiodb.org/',
+            note: 'PBDB',
+          },
+        },
+      ],
+      citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+      doiCoverage: {
+        totalCitations: 1,
+        citationsWithDoi: 0,
+        citationsWithNonDoiUrl: 1,
+        coverageRatio: 0,
+      },
+    };
+
+    const assets = buildMediaAssetsForDraft(validDraft, baseDossier);
+    const genusAsset = assets.find((a) => a.id === 'genus-silhouette')!;
+    expect(genusAsset.scientificEvaluation.status).toBe('inferred');
+    expect(genusAsset.caption?.en).toMatch(/genus-level representative/i);
+    expect(genusAsset.scientificEvaluation.evidenceBasis).toMatch(/genus-level/i);
+
+    const badHeroDraft = structuredClone(validDraft);
+    badHeroDraft.summary.heroMediaId = 'genus-silhouette';
+    expect(() => buildMediaAssetsForDraft(badHeroDraft, baseDossier)).toThrow(
+      /heroMediaId/
+    );
+
+    const badSpecimenDraft = structuredClone(validDraft);
+    badSpecimenDraft.specimens[0]!.mediaId = 'genus-silhouette';
+    expect(() => buildMediaAssetsForDraft(badSpecimenDraft, baseDossier)).toThrow(
+      /specimens\[0\]\.mediaId/
+    );
+  });
+
+  it('preserves historical telemetry.jsonl usage across --extend-calls/--extend-tokens resume and rejects conflicting flags', async () => {
+    const root = makeTempDir('evofera-wf-budget-extend-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const fetchImpl = createFixtureFetchImpl();
+
+    const flakyRunner = new SimulatedPipelineRunner();
+
+    // Override invoke for first synthesize call to return a failed HeadlessRunnerResult with token usage
+    const origInvoke = flakyRunner.invoke.bind(flakyRunner);
+    let firstSynthesize = true;
+    flakyRunner.invoke = async (req) => {
+      if (req.stage === 'synthesize' && firstSynthesize) {
+        firstSynthesize = false;
+        return {
+          ok: false,
+          failureKind: 'timeout',
+          exitCode: null,
+          stdout: '',
+          stderr: 'timed out',
+          rawStdout: '',
+          rawStderr: '',
+          durationMs: 120,
+          inputTokens: 100,
+          outputTokens: 50,
+          cachedTokens: 0,
+          totalTokens: 150,
+          quotaSignal: { rateLimited: false, remainingPct: null },
+          measurementSource: 'measured',
+          configUnchanged: true,
+          ownerInterventionRequired: false,
+          error: 'Timed out after 120ms',
+        };
+      }
+      return origInvoke(req);
+    };
+
+    const initial = await runAddSpeciesWorkflow({
+      runId: 'budget-extend-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      maxCalls: 1,
+      maxTokens: 1000,
+      runner: flakyRunner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      useCache: false,
+    });
+    expect(initial.status).toBe('blocked');
+
+    const telemetryPath = path.join(runsRoot, 'budget-extend-run', 'telemetry.jsonl');
+    const usageAfterFail = readCumulativeTelemetryUsage(telemetryPath);
+    expect(usageAfterFail).toEqual({ calls: 1, tokens: 150 });
+
+    // Conflicting --max-calls + --extend-calls is rejected via CLI
+    let conflictStderr = '';
+    const conflictCode = await cliMain(
+      [
+        'resume',
+        '--run',
+        'budget-extend-run',
+        '--max-calls',
+        '5',
+        '--extend-calls',
+        '3',
+      ],
+      {
+        runsRoot,
+        stderr: (t) => {
+          conflictStderr += t;
+        },
+      }
+    );
+    expect(conflictCode).toBe(1);
+    expect(conflictStderr).toMatch(/Cannot specify both --max-calls and --extend-calls/);
+
+    // Resume via CLI with --retry-failed --extend-calls 5 --extend-tokens 50000
+    let resumeStdout = '';
+    let resumeStderr = '';
+    const resumeCode = await cliMain(
+      [
+        'resume',
+        '--run',
+        'budget-extend-run',
+        '--retry-failed',
+        '--extend-calls',
+        '5',
+        '--extend-tokens',
+        '50000',
+        '--json',
+      ],
+      {
+        runner: flakyRunner,
+        fetchImpl,
+        lookupImpl: publicDnsLookup,
+        runsRoot,
+        cacheRoot,
+        bundlesDir,
+        evidenceRoot,
+        stdout: (t) => {
+          resumeStdout += t;
+        },
+        stderr: (t) => {
+          resumeStderr += t;
+        },
+      }
+    );
+    expect(resumeStderr).toBe('');
+    expect(resumeCode).toBe(0);
+    const resumedJson = JSON.parse(resumeStdout) as { status: string };
+    expect(resumedJson.status).toBe('completed');
+
+    const usageAfterResume = readCumulativeTelemetryUsage(telemetryPath);
+    // 1 failed synthesize + 1 succeeded synthesize + 1 verify + 1 localize_es = 4 calls
+    expect(usageAfterResume.calls).toBe(4);
+    expect(usageAfterResume.tokens).toBeGreaterThan(150);
+
+    const runConfig = JSON.parse(
+      fs.readFileSync(path.join(runsRoot, 'budget-extend-run', 'run-config.json'), 'utf8')
+    ) as {
+      initialBudget?: { maxCalls: number; maxTokens: number };
+      budget: { maxCalls: number; maxTokens: number };
+      budgetExtensions?: Array<{
+        extendCalls?: number;
+        extendTokens?: number;
+        historicalCalls: number;
+        historicalTokens: number;
+      }>;
+    };
+    expect(runConfig.initialBudget).toEqual({ maxCalls: 1, maxTokens: 1000 });
+    expect(runConfig.budget).toEqual({ maxCalls: 6, maxTokens: 51000 });
+    expect(runConfig.budgetExtensions).toHaveLength(1);
+    expect(runConfig.budgetExtensions?.[0]?.historicalCalls).toBe(1);
+    expect(runConfig.budgetExtensions?.[0]?.historicalTokens).toBe(150);
   });
 });

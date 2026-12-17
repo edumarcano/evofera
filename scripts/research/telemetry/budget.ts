@@ -36,6 +36,46 @@ export interface BudgetUsageSnapshot {
   blockedReason?: string;
 }
 
+function computeEntryTokens(
+  entry: Pick<RunTelemetryRecord, 'totalTokens' | 'inputTokens' | 'outputTokens'>
+): number {
+  const callTokens =
+    entry.totalTokens !== null && entry.totalTokens !== undefined
+      ? entry.totalTokens
+      : entry.inputTokens !== null || entry.outputTokens !== null
+        ? (entry.inputTokens ?? 0) + (entry.outputTokens ?? 0)
+        : 0;
+  return Number.isFinite(callTokens) && callTokens > 0 ? callTokens : 0;
+}
+
+export function readCumulativeTelemetryUsage(
+  filePath: string = DEFAULT_TELEMETRY_PATH
+): { calls: number; tokens: number } {
+  if (!fs.existsSync(filePath)) {
+    return { calls: 0, tokens: 0 };
+  }
+
+  const raw = fs.readFileSync(filePath, 'utf8');
+  let calls = 0;
+  let tokens = 0;
+
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      continue;
+    }
+    const entry = JSON.parse(trimmed) as Partial<RunTelemetryRecord>;
+    calls += 1;
+    tokens += computeEntryTokens({
+      totalTokens: typeof entry.totalTokens === 'number' ? entry.totalTokens : null,
+      inputTokens: typeof entry.inputTokens === 'number' ? entry.inputTokens : null,
+      outputTokens: typeof entry.outputTokens === 'number' ? entry.outputTokens : null,
+    });
+  }
+
+  return { calls, tokens };
+}
+
 export function appendTelemetryRecord(
   record: Omit<RunTelemetryRecord, 'timestamp'> & { timestamp?: string },
   filePath: string = DEFAULT_TELEMETRY_PATH
@@ -119,13 +159,8 @@ export class BudgetTracker {
     const entry = appendTelemetryRecord(record, this.telemetryPath);
 
     this.calls += 1;
-    const callTokens =
-      entry.totalTokens !== null
-        ? entry.totalTokens
-        : entry.inputTokens !== null || entry.outputTokens !== null
-          ? (entry.inputTokens ?? 0) + (entry.outputTokens ?? 0)
-          : 0;
-    if (Number.isFinite(callTokens) && callTokens > 0) {
+    const callTokens = computeEntryTokens(entry);
+    if (callTokens > 0) {
       this.tokens += callTokens;
     }
 
