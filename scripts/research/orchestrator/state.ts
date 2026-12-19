@@ -37,6 +37,7 @@ export interface SpeciesRunRecord {
   stageDigests: Partial<Record<PipelineStage, string>>;
   revisionCount: number;
   followUpRounds: number;
+  followUpRoundsByRevision?: Record<number, number>;
   verificationVerdict?: VerificationVerdict;
   interruptedAtStage?: PipelineStage;
 }
@@ -182,6 +183,7 @@ export function createSpeciesRunRecord(
     stageDigests: {},
     revisionCount: 0,
     followUpRounds: 0,
+    followUpRoundsByRevision: {},
   };
 }
 

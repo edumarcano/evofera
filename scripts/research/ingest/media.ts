@@ -1,8 +1,16 @@
+import type { ProviderDiagnostic } from '../types';
 import {
   asNonEmptyString,
   fetchWithCacheAndRetry,
+  redactSecrets,
   type HttpCacheOptions,
 } from './http-cache';
+
+export type MediaCandidateKind =
+  | 'paleoart'
+  | 'fossil_photo'
+  | 'skeletal_diagram'
+  | 'silhouette';
 
 export interface MediaCandidate {
   source: 'wikimedia' | 'phylopic';
@@ -13,11 +21,15 @@ export interface MediaCandidate {
   licenseUrl: string | null;
   attribution: string;
   mimeType?: string;
+  taxonomicScope?: 'species' | 'genus';
+  kind: MediaCandidateKind;
+  isConceptIllustration: boolean;
 }
 
 export interface MediaSearchResult {
   candidates: MediaCandidate[];
   rejectedCount: number;
+  diagnostics?: ProviderDiagnostic[];
 }
 
 export interface MediaFetchOptions extends HttpCacheOptions {
@@ -96,6 +108,51 @@ function isImageMimeAllowed(mime: string | null | undefined): boolean {
   return lower.startsWith('image/');
 }
 
+const SKELETAL_DIAGRAM_RE =
+  /\b(?:skeletal\s+(?:diagram|drawing|illustration|schematic|reconstruction|figure|chart)|osteolog(?:y|ical)\s+(?:diagram|drawing|illustration|figure)|bone\s+(?:drawing|diagram|illustration)|anatomical\s+(?:diagram|drawing|illustration)|skull\s+(?:diagram|drawing))\b/i;
+
+const RECONSTRUCTION_RE =
+  /\b(?:restorations?|reconstruct(?:ions?|ed)|pala?eoart|artist['’]?s?\s+impression|paintings?|sketch|artwork|cgi|render(?:ing)?|models?|illustrations?|drawings?|diagrams?|sculpture|figurine|diorama|casts?|replicas?)\b/i;
+
+const DERIVED_IMAGE_RE =
+  /\b(?:art|watercolou?rs?|based\s+on|(?:adapted|derived|traced|copied)\s+from|inspired\s+by)\b/i;
+
+const SPECIMEN_PHOTO_RE =
+  /^(?:File:\s*)?(?:an?\s+)?photo(?:graph)?s?\s+of\s+(?:[\p{L}\d]+\s+){0,6}(?:fossils?|specimens?|holotype|paratype|lectotype|neotype)\b/iu;
+
+export function hasReconstructionMetadata(text: string): boolean {
+  const normalized = text.replace(/[_-]+/g, ' ');
+  return RECONSTRUCTION_RE.test(normalized) || DERIVED_IMAGE_RE.test(normalized) ||
+    /\bsilhouettes?\b/i.test(normalized) ||
+    SKELETAL_DIAGRAM_RE.test(normalized);
+}
+
+export function classifyWikimediaMedia(input: {
+  title?: string;
+  objectName?: string;
+  imageDescription?: string;
+  categories?: string;
+}): Pick<MediaCandidate, 'kind' | 'isConceptIllustration'> {
+  const subjects = [input.title, input.objectName, input.imageDescription]
+    .filter((v): v is string => typeof v === 'string')
+    .map(value => stripHtmlTags(value).replace(/[_-]+/g, ' '));
+  const combined = subjects.join(' ') + ' ' + stripHtmlTags(input.categories ?? '').replace(/[_-]+/g, ' ');
+  if (/\bsilhouettes?\b/i.test(combined)) {
+    return { kind: 'silhouette', isConceptIllustration: false };
+  }
+  if (SKELETAL_DIAGRAM_RE.test(combined)) {
+    return { kind: 'skeletal_diagram', isConceptIllustration: false };
+  }
+
+  // Categories alone describe related topics. Require explicit subject evidence
+  // for a specimen photograph and give conflicting reconstruction cues priority.
+  if (!hasReconstructionMetadata(combined) && subjects.some(field => SPECIMEN_PHOTO_RE.test(field))) {
+    return { kind: 'fossil_photo', isConceptIllustration: false };
+  }
+
+  return { kind: 'paleoart', isConceptIllustration: true };
+}
+
 export async function searchWikimediaCommons(
   binomialName: string,
   options: MediaFetchOptions = {}
@@ -167,14 +224,25 @@ export async function searchWikimediaCommons(
       'Wikimedia Commons contributor';
     const attribution = stripHtmlTags(rawAttribution) || 'Wikimedia Commons contributor';
 
+    const title = asNonEmptyString(page.title) ?? 'Wikimedia Commons file';
+    const classification = classifyWikimediaMedia({
+      title,
+      objectName: meta.ObjectName?.value,
+      imageDescription: meta.ImageDescription?.value,
+      categories: meta.Categories?.value,
+    });
+
     candidates.push({
       source: 'wikimedia',
-      title: asNonEmptyString(page.title) ?? 'Wikimedia Commons file',
+      title,
       url: info.url,
       descriptionUrl: asNonEmptyString(info.descriptionurl) ?? undefined,
       licenseShortName: licenseShortName || 'Open license',
       licenseUrl,
       attribution,
+      taxonomicScope: 'species',
+      kind: classification.kind,
+      isConceptIllustration: classification.isConceptIllustration,
       ...(info.mime ? { mimeType: info.mime } : {}),
     });
   }
@@ -182,12 +250,14 @@ export async function searchWikimediaCommons(
   return { candidates, rejectedCount };
 }
 
-export async function searchPhylopicImages(
-  binomialName: string,
+async function queryPhylopicByName(
+  queryName: string,
+  taxonomicScope: 'species' | 'genus',
   options: MediaFetchOptions = {}
 ): Promise<MediaSearchResult> {
+  const normalizedQuery = queryName.trim().toLowerCase();
   const indexUrl = `https://api.phylopic.org/images?filter_name=${encodeURIComponent(
-    binomialName
+    normalizedQuery
   )}`;
 
   const { body: indexBody } = await fetchWithCacheAndRetry<{
@@ -199,7 +269,7 @@ export async function searchPhylopicImages(
   let items = indexBody._embedded?.items ?? indexBody.items;
   if (!items && typeof indexBody.build === 'number') {
     const pageUrl = `https://api.phylopic.org/images?build=${indexBody.build}&filter_name=${encodeURIComponent(
-      binomialName
+      normalizedQuery
     )}&embed_items=true&page=0`;
     const { body: pageBody } = await fetchWithCacheAndRetry<{
       _embedded?: { items?: Array<Record<string, unknown>> };
@@ -246,36 +316,87 @@ export async function searchPhylopicImages(
           ? 'CC BY-SA'
           : 'CC BY';
 
+    const selfLink = links.self as Record<string, unknown> | undefined;
+    const title =
+      asNonEmptyString(selfLink?.title ?? item.specific ?? item.uuid ?? item.title) ??
+      `${queryName} silhouette`;
+
     candidates.push({
       source: 'phylopic',
-      title: asNonEmptyString(item.title ?? item.specific ?? item.uuid) ?? `${binomialName} silhouette`,
+      title,
       url: imageUrl,
       licenseShortName,
       licenseUrl,
       attribution: asNonEmptyString(item.attribution) ?? 'PhyloPic contributor',
+      taxonomicScope,
+      kind: 'silhouette',
+      isConceptIllustration: false,
     });
   }
 
   return { candidates, rejectedCount };
 }
 
+export async function searchPhylopicImages(
+  binomialName: string,
+  options: MediaFetchOptions = {}
+): Promise<MediaSearchResult> {
+  const speciesResult = await queryPhylopicByName(binomialName, 'species', options);
+  if (speciesResult.candidates.length > 0) {
+    return speciesResult;
+  }
+
+  const genus = binomialName.trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+  const normalizedBinomial = binomialName.trim().toLowerCase();
+  if (!genus || genus === normalizedBinomial) {
+    return speciesResult;
+  }
+
+  const genusResult = await queryPhylopicByName(genus, 'genus', options);
+  return {
+    candidates: genusResult.candidates,
+    rejectedCount: speciesResult.rejectedCount + genusResult.rejectedCount,
+  };
+}
+
 export async function searchOpenMedia(
   binomialName: string,
   options: MediaFetchOptions = {}
 ): Promise<MediaSearchResult> {
+  const diagnostics: ProviderDiagnostic[] = [];
+
+  const runMediaProvider = async (
+    provider: 'wikimedia' | 'phylopic',
+    fn: () => Promise<MediaSearchResult>
+  ): Promise<MediaSearchResult> => {
+    try {
+      const result = await fn();
+      diagnostics.push({
+        provider,
+        status: result.candidates.length > 0 ? 'ok' : 'empty',
+        resultCount: result.candidates.length,
+      });
+      return result;
+    } catch (err) {
+      const rawMessage = err instanceof Error ? err.message : String(err);
+      const message = redactSecrets(rawMessage).trim() || `${provider} search failed`;
+      diagnostics.push({
+        provider,
+        status: 'error',
+        message,
+      });
+      return { candidates: [], rejectedCount: 0 };
+    }
+  };
+
   const [wikimedia, phylopic] = await Promise.all([
-    searchWikimediaCommons(binomialName, options).catch(() => ({
-      candidates: [] as MediaCandidate[],
-      rejectedCount: 0,
-    })),
-    searchPhylopicImages(binomialName, options).catch(() => ({
-      candidates: [] as MediaCandidate[],
-      rejectedCount: 0,
-    })),
+    runMediaProvider('wikimedia', () => searchWikimediaCommons(binomialName, options)),
+    runMediaProvider('phylopic', () => searchPhylopicImages(binomialName, options)),
   ]);
 
   return {
     candidates: [...wikimedia.candidates, ...phylopic.candidates],
     rejectedCount: wikimedia.rejectedCount + phylopic.rejectedCount,
+    diagnostics,
   };
 }

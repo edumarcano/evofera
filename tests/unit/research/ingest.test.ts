@@ -3,14 +3,29 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SeedDossierSchema } from '../../../scripts/research/schemas/dossier';
-import { buildSeedDossier } from '../../../scripts/research/ingest/dossier';
-import { ingestLiterature, scorePaleontologyWork } from '../../../scripts/research/ingest/literature';
-import { isVerifiableOpenLicense, searchOpenMedia } from '../../../scripts/research/ingest/media';
+import { buildSeedDossier, formatDossierEvidenceBlocks } from '../../../scripts/research/ingest/dossier';
+import { fetchWithCacheAndRetry, getCacheFilePath } from '../../../scripts/research/ingest/http-cache';
+import {
+  extractCrossrefAuthors,
+  extractEuropePmcAuthors,
+  formatAuthorCitationLabel,
+  ingestLiterature,
+  scorePaleontologyWork,
+} from '../../../scripts/research/ingest/literature';
+import {
+  classifyWikimediaMedia,
+  hasReconstructionMetadata,
+  isVerifiableOpenLicense,
+  searchOpenMedia,
+  searchPhylopicImages,
+  searchWikimediaCommons,
+} from '../../../scripts/research/ingest/media';
 import { computePbdbAgeStats, fetchPbdbData } from '../../../scripts/research/ingest/pbdb';
 import {
   extractPdfTextFromBuffer,
   fetchSafePrimarySource,
   PrimaryFetchLimitError,
+  selectRelevantPassages,
   SsrfBlockedError,
   stripUnsafeText,
   wrapUntrustedEvidence,
@@ -375,11 +390,11 @@ describe('literature domain scoring, deduplication, and strict accessStatus clas
     expect(oaUrl).toContain('per-page=15');
 
     const crUrl = seenUrls.find((u) => u.startsWith('https://api.crossref.org/works'))!;
-    expect(decodeURIComponent(crUrl)).toContain('filter=type:journal-article,book-chapter');
+    expect(decodeURIComponent(crUrl)).toContain('filter=type:journal-article,type:book-chapter');
 
     const epmcUrl = seenUrls.find((u) => u.includes('europepmc/webservices/rest/search'))!;
     expect(decodeURIComponent(epmcUrl)).toContain('query="Tyrannosaurus rex"');
-    expect(epmcUrl).toContain('resultType=core');
+    expect(epmcUrl).toContain('resultType=lite');
     expect(epmcUrl).toContain('format=json');
 
     // Noise rejected & W1 deduplicated
@@ -562,7 +577,8 @@ describe('PBDB outlier isolation, leads extraction, and deterministic caching', 
       catalogNumber: 'FMNH PR 2081',
       repository: 'Field Museum of Natural History',
       formation: 'Hell Creek',
-      sourceUrl: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=5001',
+      sourceUrl:
+        'https://paleobiodb.org/data1.2/specs/single.json?id=5001&show=coords,loc,strat,ages,ref,attr',
     });
 
     // Cached files exist under <cacheDir>/pbdb
@@ -660,6 +676,7 @@ describe('media open-license filter and dossier orchestration', () => {
                     extmetadata: {
                       LicenseShortName: { value: 'CC BY 4.0' },
                       LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      ImageDescription: { value: 'Photograph of the Tyrannosaurus rex fossil specimen' },
                       Artist: { value: 'Museum Photographer' },
                     },
                   },
@@ -724,7 +741,8 @@ describe('media open-license filter and dossier orchestration', () => {
     expect(canonicalParsed.specimenLeads).toHaveLength(1);
     expect(canonicalParsed.specimenLeads[0]?.coordinateProvenance).toMatchObject({
       basis: 'pbdb_verified',
-      sourceUrl: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=5001',
+      sourceUrl:
+        'https://paleobiodb.org/data1.2/specs/single.json?id=5001&show=coords,loc,strat,ages,ref,attr',
     });
     expect(canonicalParsed.sources).toHaveLength(1);
     expect(canonicalParsed.sources[0]?.accessStatus).toBe('open_access');
@@ -736,6 +754,7 @@ describe('media open-license filter and dossier orchestration', () => {
     expect(canonicalParsed.mediaCandidates[0]).toMatchObject({
       sourceName: 'Wikimedia Commons',
       license: 'CC BY 4.0',
+      kind: 'fossil_photo',
       isConceptIllustration: false,
     });
 
@@ -791,5 +810,734 @@ describe('media open-license filter and dossier orchestration', () => {
     });
     expect(mediaRes.candidates).toHaveLength(1);
     expect(mediaRes.rejectedCount).toBe(1);
+  });
+});
+
+describe('Packet 5B: cache validation, provider diagnostics, PBDB Data1.2, passages, provisional OA, and PhyloPic scope', () => {
+  it('does not cache JSON error envelopes, treats cached error envelopes as misses, and retries cirrussearch-too-busy-error', async () => {
+    const cacheDir = makeTempDir('evofera-err-cache-');
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Spinosaurus';
+    const cachePath = getCacheFilePath(cacheDir, 'wikimedia', url, 'json');
+
+    // 1. Pre-seed cache with an error envelope and verify it is treated as a cache miss
+    fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+    fs.writeFileSync(
+      cachePath,
+      JSON.stringify({
+        cachedAt: '2026-01-01T00:00:00.000Z',
+        source: 'wikimedia',
+        url,
+        status: 200,
+        body: { error: { code: 'badvalue', info: 'stale cached error' } },
+      }),
+      'utf8'
+    );
+
+    let attempts = 0;
+    const retryThenSucceed = vi.fn(async () => {
+      attempts += 1;
+      if (attempts === 1) {
+        return Response.json({
+          error: { code: 'cirrussearch-too-busy-error', info: 'Search backend busy' },
+        });
+      }
+      return Response.json({ query: { search: [{ title: 'File:Spinosaurus.jpg' }] } });
+    });
+
+    const res = await fetchWithCacheAndRetry<{ query?: { search?: Array<{ title: string }> } }>(
+      'wikimedia',
+      url,
+      'json',
+      {
+        cacheDir,
+        useCache: true,
+        maxRetries: 2,
+        baseDelayMs: 1,
+        sleepImpl: async () => undefined,
+        fetchImpl: retryThenSucceed,
+      }
+    );
+
+    expect(res.fromCache).toBe(false);
+    expect(attempts).toBe(2);
+    expect(res.body.query?.search?.[0]?.title).toBe('File:Spinosaurus.jpg');
+
+    // 2. Permanent JSON error envelope (record.errors) is never written to cache
+    const pbdbUrl = 'https://paleobiodb.org/data1.2/occs/list.json?base_name=BadTaxon';
+    const pbdbCachePath = getCacheFilePath(cacheDir, 'pbdb', pbdbUrl, 'json');
+    const errorFetch = vi.fn(async () =>
+      Response.json({ errors: ['Unknown parameter "time"'] })
+    );
+
+    await expect(
+      fetchWithCacheAndRetry('pbdb', pbdbUrl, 'json', {
+        cacheDir,
+        useCache: true,
+        maxRetries: 1,
+        sleepImpl: async () => undefined,
+        fetchImpl: errorFetch,
+      })
+    ).rejects.toThrow(/Unknown parameter/);
+    expect(fs.existsSync(pbdbCachePath)).toBe(false);
+  });
+
+  it('surfaces provider errors as structured ProviderDiagnostic entries in literature, media, and SeedDossier', async () => {
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('taxa/list.json')) {
+        return Response.json({ records: [{ oid: '1', nam: 'Triceratops horridus', fea: 68, lea: 66 }] });
+      }
+      if (url.includes('occs/list.json')) {
+        return Response.json({ records: [{ oid: '1', cid: '10', sfm: 'Hell Creek', cc2: 'US', eag: 68, lag: 66 }] });
+      }
+      if (url.includes('specs/list.json') || url.includes('colls/list.json')) {
+        return Response.json({ records: [] });
+      }
+      if (url.startsWith('https://api.openalex.org/works')) {
+        return new Response('Rate limited', { status: 500 });
+      }
+      if (url.startsWith('https://api.crossref.org/works')) {
+        return Response.json({ error: 'Crossref upstream failure' });
+      }
+      if (url.includes('europepmc/webservices/rest/search')) {
+        return Response.json({ resultList: { result: [] } });
+      }
+      if (url.includes('commons.wikimedia.org')) {
+        return Response.json({ error: { code: 'cirrussearch-too-busy-error', info: 'Too busy' } });
+      }
+      if (url.includes('api.phylopic.org')) {
+        return Response.json({ errors: ['PhyloPic unavailable'] });
+      }
+      if (url === 'https://example.org/triceratops.txt') {
+        return new Response('Triceratops horridus Hell Creek Formation cranial frill.', {
+          status: 200,
+          headers: { 'content-type': 'text/plain' },
+        });
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    const result = await buildSeedDossier(
+      {
+        speciesSlug: 'triceratops-horridus',
+        binomialName: 'Triceratops horridus',
+        targetSnapshotId: 'maastrichtian-70ma',
+        targetRegionSlug: 'western-north-america',
+      },
+      {
+        useCache: false,
+        writeToDisk: false,
+        maxRetries: 0,
+        sleepImpl: async () => undefined,
+        fetchImpl: mockFetch,
+        lookupImpl: publicDnsLookup,
+        sourceUrls: [{ url: 'https://example.org/triceratops.txt', title: 'Triceratops Note' }],
+      }
+    );
+
+    const diags = result.dossier.providerDiagnostics ?? [];
+    expect(diags.find((d) => d.provider === 'openalex')?.status).toBe('error');
+    expect(diags.find((d) => d.provider === 'crossref')?.status).toBe('error');
+    expect(diags.find((d) => d.provider === 'europepmc')?.status).toBe('empty');
+    expect(diags.find((d) => d.provider === 'wikimedia')?.status).toBe('error');
+    expect(diags.find((d) => d.provider === 'phylopic')?.status).toBe('error');
+  });
+
+  it('uses PBDB Data1.2 show=ages, omits coords on colls/list.json, emits single.json URLs, and retains preservedMaterial', async () => {
+    const seenUrls: string[] = [];
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      seenUrls.push(url);
+      if (url.includes('taxa/list.json')) {
+        return Response.json({ records: [{ oid: '38613', nam: 'Triceratops horridus', fea: 68, lea: 66 }] });
+      }
+      if (url.includes('occs/list.json')) {
+        return Response.json({
+          records: [
+            { oid: 'occ:701', cid: 'col:801', tna: 'Triceratops horridus', sfm: 'Hell Creek', cc2: 'US', eag: 68, lag: 66 },
+          ],
+        });
+      }
+      if (url.includes('specs/list.json')) {
+        return Response.json({
+          records: [
+            {
+              oid: 'spm:9001',
+              smi: 'USNM 1201',
+              sre: 'Smithsonian Institution',
+              occ: 'occ:701',
+              cid: 'col:801',
+              smp: 'skull',
+              sms: 'complete',
+              smt: 'holotype',
+            },
+          ],
+        });
+      }
+      if (url.includes('colls/list.json')) {
+        return Response.json({ records: [] });
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    const pbdb = await fetchPbdbData('Triceratops horridus', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+
+    const occsUrl = seenUrls.find((u) => u.includes('occs/list.json'))!;
+    const specsUrl = seenUrls.find((u) => u.includes('specs/list.json'))!;
+    const collsUrl = seenUrls.find((u) => u.includes('colls/list.json'))!;
+    expect(occsUrl).toContain('show=coords,loc,strat,ages,ref');
+    expect(occsUrl).not.toContain('time');
+    expect(specsUrl).toContain('show=coords,loc,strat,ages,ref,attr');
+    expect(specsUrl).not.toContain('time');
+    expect(collsUrl).toContain('show=loc,paleoloc,strat,ages,ref');
+    expect(collsUrl).not.toContain('coords');
+    expect(collsUrl).not.toContain('time');
+
+    expect(pbdb.specimenLeads[0]?.preservedMaterial).toBe('skull, complete, holotype');
+    expect(pbdb.specimenLeads[0]?.sourceUrl).toBe(
+      'https://paleobiodb.org/data1.2/specs/single.json?id=9001&show=coords,loc,strat,ages,ref,attr'
+    );
+
+    const dossierRes = await buildSeedDossier(
+      {
+        speciesSlug: 'triceratops-horridus',
+        binomialName: 'Triceratops horridus',
+        targetSnapshotId: 'maastrichtian-70ma',
+        targetRegionSlug: 'western-north-america',
+      },
+      {
+        writeToDisk: false,
+        preIngested: {
+          pbdb,
+          sources: [
+            {
+              id: 'src-1',
+              title: 'Triceratops Study',
+              url: 'https://example.org/triceratops',
+              provider: 'explicit_url',
+              oaStatus: 'open',
+              retrievedContentLevel: 'abstract',
+              pdfExtractionStatus: 'not_applicable',
+              accessStatus: 'abstract_only',
+              extractedCharCount: 40,
+              excerpt: 'Triceratops horridus Hell Creek Formation.',
+            },
+          ],
+          rejectedLiterature: [],
+          mediaCandidates: [],
+          rejectedMediaCount: 0,
+          providerDiagnostics: [],
+        },
+      }
+    );
+
+    expect(dossierRes.dossier.occurrenceLeads[0]?.sourceUrl).toBe(
+      'https://paleobiodb.org/data1.2/occs/single.json?id=701&show=coords,loc,strat,ages,ref'
+    );
+    expect(dossierRes.dossier.specimenLeads[0]?.preservedMaterial).toBe(
+      'skull, complete, holotype'
+    );
+  });
+
+  it('selects source-located windowed passages generically and enforces 28,000 aggregate dossier excerpt budget', async () => {
+    const boilerplate =
+      'bioRxiv preprint doi: https://doi.org/10.1101/2024.01.01; this version posted January 1, 2024.\n' +
+      'The copyright holder for this preprint is the author/funder. All rights reserved. No reuse allowed without permission.\n' +
+      'not certified by peer review.\n';
+    const intro =
+      'Abstract: Spinosaurus aegyptiacus is a large theropod dinosaur from the Cretaceous Kem Kem beds. ' +
+      'This paper examines cranial morphology, aquatic locomotion, and trophic ecology across North African specimens. '.repeat(4);
+    const filler = 'Standard sedimentological grain size measurements were recorded across random transects without taxonomic attribution. '.repeat(12);
+    const highSignal =
+      'Specimen FSAC-KK 11888 of Spinosaurus aegyptiacus preserves a specialized tail, dorsal vertebra neural spines, dentition, and jaw biomechanics indicating piscivorous feeding and diet adaptations in Cretaceous river systems. '.repeat(3);
+
+    const selected = selectRelevantPassages(`${boilerplate}${intro}${filler}${highSignal}${filler}`, {
+      binomialName: 'Spinosaurus aegyptiacus',
+      extraTerms: ['piscivorous', 'Kem Kem'],
+      maxChars: 1600,
+    });
+
+    expect(selected).not.toContain('bioRxiv preprint');
+    expect(selected).toContain('[chars 0–');
+    expect(selected).toMatch(/\[chars \d+–\d+\]/);
+    expect(selected).toContain('FSAC-KK 11888');
+    expect(selected.length).toBeLessThanOrEqual(1600);
+
+    // Aggregate <= 28,000 chars budget across 15 full-text sources
+    const manySources = Array.from({ length: 15 }, (_, idx) => ({
+      id: `source-${idx + 1}`,
+      title: `Dinosaur Paper ${idx + 1}`,
+      url: `https://example.org/paper-${idx + 1}`,
+      provider: 'openalex' as const,
+      oaStatus: 'open' as const,
+      retrievedContentLevel: 'full_text' as const,
+      pdfExtractionStatus: 'not_applicable' as const,
+      accessStatus: 'open_access' as const,
+      extractedCharCount: 5000,
+      excerpt: `[chars 0–500] ${'Spinosaurus aegyptiacus osteology and dentition evidence. '.repeat(45)}`,
+    }));
+
+    const budgeted = await buildSeedDossier(
+      {
+        speciesSlug: 'spinosaurus-aegyptiacus',
+        binomialName: 'Spinosaurus aegyptiacus',
+        targetSnapshotId: 'maastrichtian-70ma',
+        targetRegionSlug: 'western-north-america',
+      },
+      {
+        writeToDisk: false,
+        preIngested: {
+          pbdb: {
+            binomialName: 'Spinosaurus aegyptiacus',
+            taxonName: 'Spinosaurus aegyptiacus',
+            taxonId: '1',
+            rank: 'species',
+            attribution: null,
+            ageStats: null,
+            formations: [],
+            countries: [],
+            states: [],
+            occurrenceCount: 0,
+            collectionCount: 0,
+            specimenCount: 0,
+            occurrenceLeads: [],
+            specimenLeads: [],
+            collections: [],
+          },
+          sources: manySources,
+          rejectedLiterature: [],
+          mediaCandidates: [],
+          rejectedMediaCount: 0,
+          providerDiagnostics: [],
+        },
+      }
+    );
+
+    const totalExcerptChars = budgeted.dossier.sources.reduce((sum, s) => sum + s.excerpt.length, 0);
+    expect(totalExcerptChars).toBeLessThanOrEqual(28_000);
+  });
+
+  it('admits provisional OA candidates only when full text confirms taxon, caps checks at 4, and fetches EuropePMC core abstract fallback', async () => {
+    let provisionalFetchCount = 0;
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.startsWith('https://api.openalex.org/works')) {
+        return Response.json({
+          results: [
+            // Provisional #1: title/abstract omit taxon, has paleoHits >= 1, OA PDF confirms taxon
+            {
+              id: 'https://openalex.org/W-prov-admit',
+              title: 'Ornithischian osteoderm histology from Cretaceous formations',
+              doi: 'https://doi.org/10.1000/prov-admit',
+              publication_year: 2023,
+              open_access: { is_oa: true },
+              best_oa_location: { pdf_url: 'https://repo.example.org/prov-admit.html' },
+            },
+            // Provisional #2..5: title/abstract omit taxon, full text also lacks taxon (tests cap of 4)
+            ...Array.from({ length: 4 }, (_, i) => ({
+              id: `https://openalex.org/W-prov-reject-${i + 1}`,
+              title: `Dinosaur specimen osteology note ${i + 1}`,
+              doi: `https://doi.org/10.1000/prov-reject-${i + 1}`,
+              publication_year: 2022,
+              open_access: { is_oa: true },
+              best_oa_location: { pdf_url: `https://repo.example.org/prov-reject-${i + 1}.html` },
+            })),
+          ],
+        });
+      }
+      if (url.startsWith('https://api.crossref.org/works')) {
+        return Response.json({ message: { items: [] } });
+      }
+      if (url.includes('europepmc/webservices/rest/search') && url.includes('resultType=lite')) {
+        return Response.json({
+          resultList: {
+            result: [
+              {
+                id: '888',
+                doi: '10.1000/epmc-lite-hit',
+                title: 'Cranial anatomy of Stegosaurus stenops dinosaur fossils',
+                journalTitle: 'PeerJ',
+                pubYear: '2021',
+                isOpenAccess: 'N',
+              },
+            ],
+          },
+        });
+      }
+      if (url.includes('europepmc/webservices/rest/search') && url.includes('resultType=core')) {
+        return Response.json({
+          resultList: {
+            result: [
+              {
+                id: '888',
+                abstractText: 'Detailed cranial description of Stegosaurus stenops from the Morrison Formation.',
+              },
+            ],
+          },
+        });
+      }
+      if (url === 'https://repo.example.org/prov-admit.html') {
+        provisionalFetchCount += 1;
+        return new Response(
+          `<html><body><p>${'Stegosaurus stenops osteoderm histology and Jurassic Morrison Formation specimen data. '.repeat(20)}</p></body></html>`,
+          { status: 200, headers: { 'content-type': 'text/html' } }
+        );
+      }
+      if (url.startsWith('https://repo.example.org/prov-reject-')) {
+        provisionalFetchCount += 1;
+        return new Response(
+          `<html><body><p>${'Unrelated sauropod dinosaur vertebra description from Argentina. '.repeat(25)}</p></body></html>`,
+          { status: 200, headers: { 'content-type': 'text/html' } }
+        );
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    const result = await ingestLiterature('Stegosaurus stenops', {
+      useCache: false,
+      fetchImpl: mockFetch,
+      lookupImpl: publicDnsLookup,
+    });
+
+    expect(provisionalFetchCount).toBe(4);
+    const admitted = result.works.find((w) => w.doi === '10.1000/prov-admit');
+    expect(admitted).toBeDefined();
+    expect(admitted?.accessStatus).toBe('open_access');
+    expect(admitted?.retrievedContentLevel).toBe('full_text');
+
+    const epmcHit = result.works.find((w) => w.doi === '10.1000/epmc-lite-hit');
+    expect(epmcHit?.retrievedContentLevel).toBe('abstract');
+    expect(epmcHit?.excerpt).toContain('Morrison Formation');
+  });
+
+  it('normalizes PhyloPic queries to lowercase, extracts _links.self.title, and tags species vs genus fallback scope', async () => {
+    const seenUrls: string[] = [];
+    const phylopicFallbackFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      seenUrls.push(url);
+      if (url.includes('filter_name=stegosaurus%20stenops')) {
+        return Response.json({ items: [] });
+      }
+      if (url.includes('filter_name=stegosaurus')) {
+        return Response.json({
+          _embedded: {
+            items: [
+              {
+                uuid: 'abc-123',
+                _links: {
+                  self: { title: 'Stegosaurus silhouette' },
+                  license: { href: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+                  vectorFile: { href: 'https://images.phylopic.org/images/abc-123/vector.svg' },
+                },
+              },
+            ],
+          },
+        });
+      }
+      return Response.json({ items: [] });
+    });
+
+    const fallbackRes = await searchPhylopicImages('Stegosaurus stenops', {
+      useCache: false,
+      fetchImpl: phylopicFallbackFetch,
+    });
+
+    expect(seenUrls[0]).toContain('filter_name=stegosaurus%20stenops');
+    expect(seenUrls[1]).toContain('filter_name=stegosaurus');
+    expect(fallbackRes.candidates).toHaveLength(1);
+    expect(fallbackRes.candidates[0]?.title).toBe('Stegosaurus silhouette');
+    expect(fallbackRes.candidates[0]?.taxonomicScope).toBe('genus');
+
+    // Upstream error on species lookup must NOT trigger genus fallback
+    const errorUrls: string[] = [];
+    const phylopicErrorFetch = vi.fn(async (input: RequestInfo | URL) => {
+      errorUrls.push(String(input));
+      return new Response('Upstream error', { status: 500 });
+    });
+
+    await expect(
+      searchPhylopicImages('Stegosaurus stenops', {
+        useCache: false,
+        maxRetries: 0,
+        sleepImpl: async () => undefined,
+        fetchImpl: phylopicErrorFetch,
+      })
+    ).rejects.toThrow();
+    expect(errorUrls).toHaveLength(1);
+  });
+});
+
+describe('Phase 5B Packet 6A: media classification & bibliographic author extraction', () => {
+  it.each(['File:Taxon_digital_art.png', 'File:Taxon_watercolor.png', 'File:Taxon_paleo_art.jpg'])(
+    'detects artwork in %s even when it references a fossil photograph',
+    (title) => {
+      expect(classifyWikimediaMedia({
+        title,
+        imageDescription: 'Based on a photograph of the holotype specimen.',
+      })).toEqual({ kind: 'paleoart', isConceptIllustration: true });
+      expect(hasReconstructionMetadata(title)).toBe(true);
+    }
+  );
+
+  it('requires direct specimen photography evidence in a single field', () => {
+    for (const imageDescription of [
+      'Based on a photograph of the holotype specimen.',
+      'Photograph of the specimen adapted from the original.',
+      'Photo of the museum. The holotype is housed here.',
+      'Photo of the gallery.',
+    ]) {
+      expect(classifyWikimediaMedia({ title: 'File:Taxon_holotype.jpg', imageDescription }).kind)
+        .not.toBe('fossil_photo');
+    }
+  });
+
+  it('keeps fossil references in reconstruction metadata from implying a fossil photo', () => {
+    expect(classifyWikimediaMedia({
+      title: 'File:Ankylosaurus_magniventris_reconstruction.png',
+      imageDescription: 'Based on a photograph of the holotype specimen.',
+    }).kind).toBe('paleoart');
+    expect(classifyWikimediaMedia({ title: 'File:Taxon_silhouette.svg', categories: 'Fossils' }).kind).toBe('silhouette');
+    expect(classifyWikimediaMedia({ title: 'Skull cast in a museum display' }).kind).not.toBe('fossil_photo');
+  });
+
+  it('classifies Wikimedia reconstructions/ambiguous files as paleoart, skeletal diagrams, fossil photos, and PhyloPic as silhouette', async () => {
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('commons.wikimedia.org') && url.includes('list=search')) {
+        return Response.json({
+          query: {
+            search: [
+              { title: 'File:Taxon_life_restoration.png' },
+              { title: 'File:Taxon_skeletal_diagram.svg' },
+              { title: 'File:Taxon_holotype_skull.jpg' },
+              { title: 'File:Taxon_ambiguous_image.jpg' },
+            ],
+          },
+        });
+      }
+      if (url.includes('commons.wikimedia.org') && url.includes('prop=imageinfo')) {
+        return Response.json({
+          query: {
+            pages: {
+              '1': {
+                title: 'File:Taxon_life_restoration.png',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/restoration.png',
+                    mime: 'image/png',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      ImageDescription: { value: 'Artist life restoration of the dinosaur.' },
+                    },
+                  },
+                ],
+              },
+              '2': {
+                title: 'File:Taxon_skeletal_diagram.svg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/skeletal.svg',
+                    mime: 'image/svg+xml',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY-SA 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+                      ImageDescription: { value: 'Skeletal diagram showing preserved elements.' },
+                    },
+                  },
+                ],
+              },
+              '3': {
+                title: 'File:Taxon_holotype_skull.jpg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/holotype.jpg',
+                    mime: 'image/jpeg',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC0 1.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+                      ImageDescription: { value: 'Photograph of the holotype skull specimen in museum display.' },
+                    },
+                  },
+                ],
+              },
+              '4': {
+                title: 'File:Taxon_ambiguous_image.jpg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/ambiguous.jpg',
+                    mime: 'image/jpeg',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      ImageDescription: { value: 'A dinosaur from Late Cretaceous.' },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        });
+      }
+      if (url.includes('api.phylopic.org')) {
+        return Response.json({
+          _embedded: {
+            items: [
+              {
+                uuid: 'phy-1',
+                _links: {
+                  self: { title: 'Taxon silhouette' },
+                  license: { href: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+                  vectorFile: { href: 'https://images.phylopic.org/images/phy-1/vector.svg' },
+                },
+              },
+            ],
+          },
+        });
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    const wikiRes = await searchWikimediaCommons('Testosaurus rex', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+    expect(wikiRes.candidates).toHaveLength(4);
+    const byTitle = new Map(wikiRes.candidates.map((c) => [c.title, c]));
+
+    expect(byTitle.get('File:Taxon_life_restoration.png')).toMatchObject({
+      kind: 'paleoart',
+      isConceptIllustration: true,
+    });
+    expect(byTitle.get('File:Taxon_skeletal_diagram.svg')).toMatchObject({
+      kind: 'skeletal_diagram',
+      isConceptIllustration: false,
+    });
+    expect(byTitle.get('File:Taxon_holotype_skull.jpg')).toMatchObject({
+      kind: 'fossil_photo',
+      isConceptIllustration: false,
+    });
+    expect(byTitle.get('File:Taxon_ambiguous_image.jpg')).toMatchObject({
+      kind: 'paleoart',
+      isConceptIllustration: true,
+    });
+
+    const phyloRes = await searchPhylopicImages('Testosaurus rex', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+    expect(phyloRes.candidates[0]).toMatchObject({
+      kind: 'silhouette',
+      isConceptIllustration: false,
+    });
+  });
+
+  it('persists Crossref attribution through source merging into the seed dossier', async () => {
+    const { dossierPath } = await buildSeedDossier({
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      targetRegionSlug: 'western-north-america',
+    }, {
+      dossiersDir: makeTempDir('evofera-citation-'),
+      useCache: false,
+      maxRetries: 0,
+      fetchImpl: async (input) => {
+        const url = String(input);
+        const title = 'Osteology of Tyrannosaurus rex from the Hell Creek Formation';
+        if (url.startsWith('https://api.crossref.org/works')) {
+          return Response.json({ message: { items: [{
+            DOI: '10.1000/trex', title: [title], published: { 'date-parts': [[2020]] },
+            author: [{ family: 'de la Cruz' }, { name: 'Museum Research Group' }],
+          }] } });
+        }
+        if (url.startsWith('https://api.openalex.org/works')) {
+          return Response.json({ results: [{
+            title, doi: '10.1000/trex', publication_year: 2020,
+            authorships: [{ author: { display_name: 'A. de la Cruz' } }],
+          }] });
+        }
+        return Response.json({ records: [] });
+      },
+    });
+    const stored = SeedDossierSchema.parse(JSON.parse(fs.readFileSync(dossierPath!, 'utf8')));
+    expect(stored.sources[0]).toMatchObject({
+      authors: ['de la Cruz', 'Museum Research Group'],
+      citationLabel: 'de la Cruz and Museum Research Group, 2020',
+    });
+  });
+
+  it('extracts author surnames across providers, formats citationLabel, and surfaces them in SeedDossier evidence blocks', () => {
+    expect(
+      extractCrossrefAuthors({
+        author: [
+          { given: 'K.', family: 'Wiersma' },
+          { given: 'Randall B.', family: 'Irmis' },
+        ],
+      })
+    ).toEqual(['Wiersma', 'Irmis']);
+
+    expect(
+      extractEuropePmcAuthors({
+        authorList: {
+          author: [{ lastName: 'Brown', fullName: 'Barnum Brown' }],
+        },
+      })
+    ).toEqual(['Brown']);
+    expect(
+      extractEuropePmcAuthors({
+        authorString: 'Wiersma K, Irmis RB',
+      })
+    ).toEqual([]);
+
+    expect(extractCrossrefAuthors({ author: [{ given: 'Jane' }, { family: 'Brown' }] })).toEqual([]);
+    expect(formatAuthorCitationLabel(['Brown'], 1908)).toBe('Brown, 1908');
+    expect(formatAuthorCitationLabel(['Wiersma', 'Irmis'], 2018)).toBe('Wiersma and Irmis, 2018');
+    expect(formatAuthorCitationLabel(['Arbour', 'Currie', 'Evans'], 2018)).toBe('Arbour et al., 2018');
+
+    const blocks = formatDossierEvidenceBlocks({
+      speciesSlug: 'zuul-crurivastator',
+      binomialName: 'Zuul crurivastator',
+      targetSnapshotId: 'maastrichtian-70ma',
+      targetRegionSlug: 'western-north-america',
+      ageRangeMa: [76, 75],
+      ageStats: null,
+      geoCompatibility: {
+        status: 'compatible',
+        matchedCountries: ['United States'],
+        matchedFormations: ['Judith River'],
+        paleoWithinBounds: true,
+        reason: 'Matched',
+      },
+      formations: ['Judith River'],
+      occurrenceLeads: [],
+      specimenLeads: [],
+      sources: [
+        {
+          id: 'wiersma-irmis-2018',
+          title: 'A new ankylosaurid cranial specimen',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: 2018,
+          authors: ['Wiersma', 'Irmis'],
+          citationLabel: 'Wiersma and Irmis, 2018',
+          provider: 'crossref',
+          oaStatus: 'open',
+          retrievedContentLevel: 'abstract',
+          pdfExtractionStatus: 'not_applicable',
+          accessStatus: 'abstract_only',
+          contentSha256: null,
+          extractedCharCount: 42,
+          excerpt: 'Detailed cranial osteology of the specimen.',
+        },
+      ],
+      mediaCandidates: [],
+    });
+
+    expect(blocks[0]).toContain('Citation: Wiersma and Irmis, 2018');
+    expect(blocks[0]).toContain('Authors: Wiersma, Irmis');
   });
 });

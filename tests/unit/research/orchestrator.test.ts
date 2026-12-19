@@ -658,7 +658,7 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(abstractPassing.rules[1].passed).toBe(true);
   });
 
-  it('enforces BudgetTracker caps, appends telemetry.jsonl, retries transient_transport once, and halts on auth_error / blocked_rate_limit with failure-summary.json', async () => {
+  it('enforces BudgetTracker caps, appends telemetry.jsonl, retries transient_transport once, and halts on auth_error / blocked_budget_exhausted with failure-summary.json', async () => {
     const telemetryPath = path.join(tmpDir, 'telemetry.jsonl');
     const tracker = new BudgetTracker({
       maxCalls: 3,
@@ -714,15 +714,23 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     });
     expect(call2.budgetStatus).toMatchObject({
       allowed: false,
-      status: 'blocked_rate_limit',
+      status: 'blocked_budget_exhausted',
       code: 'TOKEN_CAP_REACHED',
+    });
+
+    const limited = new BudgetTracker({ maxCalls: 1, telemetryPath: path.join(tmpDir, 'limited.jsonl') });
+    expect(limited.recordCall({
+      ...call2.entry, quotaSignal: { remainingPct: 0, rateLimited: true },
+    }).budgetStatus).toMatchObject({ status: 'blocked_rate_limit', code: 'RATE_LIMITED' });
+    expect(new BudgetTracker({ maxCalls: 1, initialCalls: 1 }).canInvoke()).toMatchObject({
+      status: 'blocked_budget_exhausted', code: 'CALL_CAP_REACHED',
     });
 
     const lines = fs.readFileSync(telemetryPath, 'utf8').trim().split('\n');
     expect(lines).toHaveLength(2);
     expect(JSON.parse(lines[0]!).totalTokens).toBe(600);
 
-    // Orchestrator halted immediately by BudgetTracker cap -> blocked_rate_limit + failure-summary.json
+    // Orchestrator halted immediately by BudgetTracker cap -> blocked_budget_exhausted + failure-summary.json
     let stagesAttemptedAfterCap = 0;
     const capEngine = new OrchestratorEngine(async (ctx) => {
       stagesAttemptedAfterCap += 1;
@@ -739,11 +747,29 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(stagesAttemptedAfterCap).toBe(0);
     expect(capBlocked.status).toBe('blocked');
     expect(capBlocked.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
-      'blocked_rate_limit'
+      'blocked_budget_exhausted'
     );
     expect(
       fs.existsSync(getFailureSummaryPath('run-budget-halted', tmpDir))
     ).toBe(true);
+
+    // A verifier can finish a saved round without invoking another worker.
+    const resumedStages: string[] = [];
+    const resumed = await new OrchestratorEngine(async (ctx) => {
+      resumedStages.push(ctx.stage);
+      return makeSuccessOutcome(ctx);
+    }).run({
+      runId: 'run-budget-checkpoint',
+      runsDir: tmpDir,
+      budgetTracker: tracker,
+      verifyChecksBudgetPerCall: true,
+      stages: ['verify', 'localize_es'],
+      items: [{ speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' }],
+    });
+    expect(resumedStages).toEqual(['verify']);
+    expect(resumed.state.species['tyrannosaurus-rex']?.workItem).toMatchObject({
+      status: 'blocked_budget_exhausted', blockedStage: 'localize_es',
+    });
 
     // Retry transient_transport once in engine, then succeed
     let synthesizeAttempts = 0;
@@ -824,5 +850,232 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     const authSummary = loadFailureSummary('run-auth-halt', tmpDir);
     expect(authSummary?.ownerInterventionRequired).toBe(true);
     expect(authSummary?.entries[0]?.status).toBe('failed');
+  });
+
+  it('enforces hard provenance gating with 0 verify calls before revise and blocks at maxRevisions', async () => {
+    let verifyCalls = 0;
+    let reviseCalls = 0;
+    const executed: string[] = [];
+
+    const gatedEngine = new OrchestratorEngine(async (ctx) => {
+      executed.push(`${ctx.stage}:rev${ctx.revisionCount}`);
+      if (ctx.stage === 'provenance_check') {
+        return {
+          ok: false,
+          requiresRevision: true,
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+          nextState: {
+            status: 'provenance_checked',
+            speciesSlug: ctx.speciesSlug,
+            targetSnapshotId: ctx.targetSnapshotId,
+            draftPath: 'draft.json',
+            provenanceReportPath: 'provenance-report.json',
+            verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+            updatedAt: new Date().toISOString(),
+          },
+        };
+      }
+      if (ctx.stage === 'revise') {
+        reviseCalls += 1;
+        return makeSuccessOutcome(ctx, {
+          verifiedSourceDigest: `digest-rev-${reviseCalls}`,
+        });
+      }
+      if (ctx.stage === 'verify') {
+        verifyCalls += 1;
+      }
+      return makeSuccessOutcome(ctx);
+    });
+
+    const blocked = await gatedEngine.run({
+      runId: 'run-provenance-gate-block',
+      runsDir: tmpDir,
+      maxRevisions: 1,
+      items: [
+        { speciesSlug: 'ankylosaurus-magniventris', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+
+    expect(verifyCalls).toBe(0);
+    expect(reviseCalls).toBe(1);
+    expect(executed).toEqual([
+      'ingest:rev0',
+      'synthesize:rev0',
+      'provenance_check:rev0',
+      'revise:rev0',
+      'provenance_check:rev1',
+    ]);
+    expect(blocked.status).toBe('blocked');
+    const rec = blocked.state.species['ankylosaurus-magniventris']!;
+    expect(rec.workItem.status).toBe('blocked_verification_failed');
+    expect(rec.revisionCount).toBe(1);
+    expect(rec.completedStages).not.toContain('provenance_check');
+  });
+
+  it('persists followUpRoundsByRevision across interrupted/failed verify and passes priorFollowUpRoundsUsed on resume', async () => {
+    const seenPriorRounds: number[] = [];
+    let attempt = 0;
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'verify') {
+        attempt += 1;
+        seenPriorRounds.push(ctx.priorFollowUpRoundsUsed ?? -1);
+        if (attempt === 1) {
+          return {
+            ok: false,
+            failureKind: 'rate_limit',
+            ownerInterventionRequired: true,
+            followUpRoundsExecuted: 1,
+            nextState: {
+              status: 'blocked_rate_limit',
+              speciesSlug: ctx.speciesSlug,
+              blockedStage: 'verify',
+              reason: 'Rate limited after follow-up round.',
+              ownerInterventionRequired: true,
+              updatedAt: new Date().toISOString(),
+            },
+          };
+        }
+        return makeSuccessOutcome(ctx, {
+          verdict: 'pass',
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        });
+      }
+      return makeSuccessOutcome(ctx, {
+        verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        localizedBundleDigest: 'loc-v0',
+      });
+    });
+
+    const first = await engine.run({
+      runId: 'run-followup-persist',
+      runsDir: tmpDir,
+      items: [
+        { speciesSlug: 'triceratops-horridus', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+    expect(first.status).toBe('blocked');
+    expect(first.state.species['triceratops-horridus']?.followUpRounds).toBe(1);
+    expect(
+      first.state.species['triceratops-horridus']?.followUpRoundsByRevision
+    ).toEqual({ 0: 1 });
+
+    // Clear blocked_rate_limit workItem like retryFailed does and resume
+    first.state.species['triceratops-horridus']!.workItem = {
+      status: 'provenance_checked',
+      speciesSlug: 'triceratops-horridus',
+      targetSnapshotId: 'maastrichtian-70ma',
+      draftPath: 'draft.json',
+      provenanceReportPath: 'provenance-report.json',
+      verifiedSourceDigest: 'digest-v0',
+      updatedAt: new Date().toISOString(),
+    };
+    const { saveRunStateAtomic } = await import(
+      '../../../scripts/research/orchestrator/state'
+    );
+    saveRunStateAtomic(first.state, tmpDir);
+
+    const resumed = await engine.run({
+      runId: 'run-followup-persist',
+      resume: true,
+      runsDir: tmpDir,
+    });
+    expect(resumed.status).toBe('completed');
+    expect(seenPriorRounds).toEqual([0, 1]);
+  });
+
+  it('resumes with --retry-failed after revise hits blocked_rate_limit following needs_revision', async () => {
+    let verifyCount = 0;
+    let reviseCount = 0;
+    const resumedStages: string[] = [];
+    let isResumed = false;
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (isResumed) {
+        resumedStages.push(ctx.stage);
+      }
+      if (ctx.stage === 'verify') {
+        verifyCount += 1;
+        return makeSuccessOutcome(ctx, {
+          verdict: verifyCount === 1 ? 'needs_revision' : 'pass',
+          verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        });
+      }
+      if (ctx.stage === 'revise') {
+        reviseCount += 1;
+        if (reviseCount === 1) {
+          return {
+            ok: false,
+            failureKind: 'rate_limit',
+            ownerInterventionRequired: true,
+            nextState: {
+              status: 'blocked_rate_limit',
+              speciesSlug: ctx.speciesSlug,
+              blockedStage: 'revise',
+              reason: 'Rate limited during revise.',
+              ownerInterventionRequired: true,
+              updatedAt: new Date().toISOString(),
+            },
+          };
+        }
+        return makeSuccessOutcome(ctx, {
+          verifiedSourceDigest: 'digest-v1',
+        });
+      }
+      return makeSuccessOutcome(ctx, {
+        verifiedSourceDigest: ctx.verifiedSourceDigest ?? 'digest-v0',
+        localizedBundleDigest: 'loc-v1',
+      });
+    });
+
+    const first = await engine.run({
+      runId: 'run-retry-revise-deadlock',
+      runsDir: tmpDir,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+    expect(first.status).toBe('blocked');
+    expect(first.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
+      'blocked_rate_limit'
+    );
+    expect(first.state.species['tyrannosaurus-rex']?.verificationVerdict).toBe(
+      'needs_revision'
+    );
+
+    // Simulate resume --retry-failed resetting workItem to pending
+    first.state.species['tyrannosaurus-rex']!.workItem = {
+      status: 'pending',
+      speciesSlug: 'tyrannosaurus-rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      updatedAt: new Date().toISOString(),
+    };
+    first.state.ownerInterventionRequired = false;
+    delete first.state.haltedReason;
+    const { saveRunStateAtomic } = await import(
+      '../../../scripts/research/orchestrator/state'
+    );
+    saveRunStateAtomic(first.state, tmpDir);
+
+    isResumed = true;
+    const resumed = await engine.run({
+      runId: 'run-retry-revise-deadlock',
+      resume: true,
+      runsDir: tmpDir,
+    });
+    expect(resumed.status).toBe('completed');
+    expect(resumed.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
+      'integrated'
+    );
+    expect(resumed.state.species['tyrannosaurus-rex']?.verificationVerdict).toBe(
+      'pass'
+    );
+    expect(resumedStages).toEqual([
+      'revise',
+      'provenance_check',
+      'verify',
+      'localize_es',
+      'integrate',
+    ]);
   });
 });

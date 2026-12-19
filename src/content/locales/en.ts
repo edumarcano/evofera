@@ -312,6 +312,7 @@ const SHARED_DIETS: UiCopy['diets'] = {
   carnivore: { en: 'Carnivore', es: 'Carnívoro' },
   herbivore: { en: 'Herbivore', es: 'Herbívoro' },
   omnivore: { en: 'Omnivore', es: 'Omnívoro' },
+  unknown: { en: 'Unknown', es: 'Desconocido' },
 };
 
 export const uiCopyEn: UiCopy = {

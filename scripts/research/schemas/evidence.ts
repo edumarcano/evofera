@@ -83,6 +83,8 @@ export const SourcesManifestEntrySchema = z.object({
   url: HttpUrlSchema,
   doi: DoiSchema.optional(),
   year: z.number().int().min(1800).max(2100).optional(),
+  authors: z.array(z.string().min(1)).optional(),
+  citationLabel: z.string().min(1).optional(),
   oaStatus: OaStatusSchema,
   accessStatus: AccessStatusSchema,
   retrievedContentLevel: RetrievedContentLevelSchema,

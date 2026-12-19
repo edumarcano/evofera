@@ -10,6 +10,7 @@ import {
 } from '../schemas/dossier';
 import { assessGeoCompatibility } from './geo-compat';
 import { redactSecrets } from './http-cache';
+import { formatAuthorCitationLabel } from './literature';
 import { stripUnsafeText, wrapUntrustedEvidence } from './primary-fetch';
 import {
   ingestSpeciesSources,
@@ -76,19 +77,60 @@ function toMediaSlug(input: string, usedIds: Set<string>, fallback: string): str
 
 function buildOccurrenceUrl(occurrenceId: string, collectionId: string | null): string {
   if (/^\d+$/.test(occurrenceId)) {
-    return `https://paleobiodb.org/classic/basicOccurrenceSearch?occurrence_no=${occurrenceId}`;
+    return `https://paleobiodb.org/data1.2/occs/single.json?id=${occurrenceId}&show=coords,loc,strat,ages,ref`;
   }
   if (collectionId && /^\d+$/.test(collectionId)) {
-    return `https://paleobiodb.org/classic/basicCollectionSearch?collection_no=${collectionId}`;
+    return `https://paleobiodb.org/data1.2/colls/single.json?id=${collectionId}&show=loc,paleoloc,strat,ages,ref`;
   }
   return 'https://paleobiodb.org/';
+}
+
+const MAX_AGGREGATE_EXCERPT_CHARS = 28_000;
+
+function enforceAggregateExcerptBudget(sources: SeedSourceEntry[], maxTotalChars: number): SeedSourceEntry[] {
+  const totalChars = sources.reduce((sum, src) => sum + src.excerpt.length, 0);
+  if (totalChars <= maxTotalChars || sources.length === 0) {
+    return sources;
+  }
+
+  const ratio = maxTotalChars / totalChars;
+  const scaled = sources.map((src) => {
+    const targetLen = Math.max(80, Math.floor(src.excerpt.length * ratio));
+    if (src.excerpt.length <= targetLen) return src;
+    return {
+      ...src,
+      excerpt: `${src.excerpt.slice(0, Math.max(0, targetLen - 3)).trimEnd()}...`,
+    };
+  });
+
+  let runningTotal = scaled.reduce((sum, src) => sum + src.excerpt.length, 0);
+  for (let i = scaled.length - 1; i >= 0 && runningTotal > maxTotalChars; i -= 1) {
+    const excess = runningTotal - maxTotalChars;
+    const current = scaled[i].excerpt;
+    const minKeep = Math.min(current.length, 20);
+    const reducible = current.length - minKeep;
+    if (reducible <= 0) continue;
+    const trimBy = Math.min(excess, reducible);
+    const newLen = current.length - trimBy;
+    scaled[i] = {
+      ...scaled[i],
+      excerpt:
+        newLen > 3
+          ? `${current.slice(0, newLen - 3).trimEnd()}...`
+          : current.slice(0, newLen),
+    };
+    runningTotal -= current.length - scaled[i].excerpt.length;
+  }
+
+  return scaled;
 }
 
 export async function buildSeedDossier(
   target: TaxonDossierTarget,
   options: BuildSeedDossierOptions = {}
 ): Promise<BuildSeedDossierResult> {
-  const maxExcerptChars = Math.min(options.maxExcerptChars ?? 1200, 1600);
+  const fullTextMaxChars = options.maxExcerptChars ?? 2800;
+  const abstractMaxChars = Math.min(options.maxExcerptChars ?? 1600, 1600);
   const extraSecrets = [
     ...(options.extraSecrets ?? []),
     options.literature?.apiKey,
@@ -99,7 +141,7 @@ export async function buildSeedDossier(
     options.preIngested ??
     (await ingestSpeciesSources(target.binomialName, {
       ...options,
-      maxExcerptChars,
+      maxExcerptChars: options.maxExcerptChars,
       extraSecrets,
     }));
 
@@ -109,13 +151,20 @@ export async function buildSeedDossier(
     target.targetRegionSlug
   );
 
-  const sanitizedSources: SeedSourceEntry[] = ingested.sources.map((src) => {
+  const rawSanitizedSources: SeedSourceEntry[] = ingested.sources.map((src) => {
     const cleanTitle = stripUnsafeText(redactSecrets(src.title, extraSecrets));
     const cleanExcerpt = stripUnsafeText(redactSecrets(src.excerpt, extraSecrets));
+    const perSourceMax =
+      src.retrievedContentLevel === 'full_text' ? fullTextMaxChars : abstractMaxChars;
     const boundedExcerpt =
-      cleanExcerpt.length > maxExcerptChars
-        ? `${cleanExcerpt.slice(0, maxExcerptChars - 3).trimEnd()}...`
+      cleanExcerpt.length > perSourceMax
+        ? `${cleanExcerpt.slice(0, Math.max(0, perSourceMax - 3)).trimEnd()}...`
         : cleanExcerpt;
+
+    const authors = src.authors
+      ?.map((a) => stripUnsafeText(redactSecrets(a, extraSecrets)).trim())
+      .filter(Boolean);
+    const citationLabel = formatAuthorCitationLabel(authors, src.year);
 
     return {
       id: src.id,
@@ -123,6 +172,8 @@ export async function buildSeedDossier(
       url: redactSecrets(src.url, extraSecrets),
       ...(src.doi ? { doi: src.doi } : {}),
       ...(src.year !== undefined ? { year: src.year } : {}),
+      ...(authors && authors.length > 0 ? { authors } : {}),
+      ...(citationLabel ? { citationLabel } : {}),
       provider: src.provider,
       oaStatus: src.oaStatus,
       retrievedContentLevel: src.retrievedContentLevel,
@@ -133,6 +184,11 @@ export async function buildSeedDossier(
       excerpt: boundedExcerpt || `Metadata record for ${cleanTitle}.`,
     };
   });
+
+  const sanitizedSources = enforceAggregateExcerptBudget(
+    rawSanitizedSources,
+    MAX_AGGREGATE_EXCERPT_CHARS
+  );
 
   const occurrenceLeads: CanonicalOccurrenceLead[] = ingested.pbdb.occurrenceLeads.map((occ) => {
     const localityParts = [occ.county, occ.state, occ.country, occ.formation].filter(
@@ -185,7 +241,7 @@ export async function buildSeedDossier(
               note: 'No coordinates reported in PBDB specimen record.',
             },
       sourceUrl: spec.sourceUrl,
-      preservedMaterial: null,
+      preservedMaterial: spec.preservedMaterial ?? null,
     };
   });
 
@@ -198,8 +254,9 @@ export async function buildSeedDossier(
     creator: stripUnsafeText(mc.attribution),
     license: mc.licenseShortName,
     licenseUrl: mc.licenseUrl,
-    kind: mc.source === 'phylopic' ? 'silhouette' : 'fossil_photo',
-    isConceptIllustration: false,
+    kind: mc.kind,
+    isConceptIllustration: mc.isConceptIllustration,
+    taxonomicScope: mc.taxonomicScope ?? 'species',
     notes: mc.descriptionUrl ?? null,
   }));
 
@@ -232,6 +289,9 @@ export async function buildSeedDossier(
     specimenLeads,
     sources: sanitizedSources,
     mediaCandidates,
+    ...(ingested.providerDiagnostics && ingested.providerDiagnostics.length > 0
+      ? { providerDiagnostics: ingested.providerDiagnostics }
+      : {}),
     generatedAt: new Date().toISOString(),
   });
 
@@ -263,7 +323,19 @@ export async function buildSeedDossier(
 }
 
 export function formatDossierEvidenceBlocks(dossier: SeedDossier): string[] {
-  return dossier.sources.map((src) =>
-    wrapUntrustedEvidence(src.id, src.contentSha256 ?? 'metadata', src.excerpt)
-  );
+  return dossier.sources.map((src) => {
+    const headerParts: string[] = [];
+    if (src.citationLabel) {
+      headerParts.push(`Citation: ${src.citationLabel}`);
+    }
+    if (src.authors && src.authors.length > 0) {
+      headerParts.push(`Authors: ${src.authors.join(', ')}`);
+    }
+    if (src.year !== undefined) {
+      headerParts.push(`Year: ${src.year}`);
+    }
+    const body =
+      headerParts.length > 0 ? `[${headerParts.join(' | ')}]\n${src.excerpt}` : src.excerpt;
+    return wrapUntrustedEvidence(src.id, src.contentSha256 ?? 'metadata', body);
+  });
 }

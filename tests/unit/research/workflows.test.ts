@@ -5,7 +5,9 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { main as cliMain, parseCliArgs, runHealthCheck } from '../../../scripts/research/cli';
 import type { HeadlessRunnerResult } from '../../../scripts/research/runners/types';
+import type { ResearchDraft } from '../../../scripts/research/schemas/draft';
 import {
+  buildMediaAssetsForDraft,
   inspectRunStatus,
   resumeRun,
   runAddSpeciesWorkflow,
@@ -13,6 +15,7 @@ import {
   runBatchAddWorkflow,
   runInvestigatePaperWorkflow,
 } from '../../../scripts/research/workflows/runner';
+import { readCumulativeTelemetryUsage } from '../../../scripts/research/telemetry/budget';
 import {
   buildStrictVerificationForPrompt,
   createFixtureFetchImpl,
@@ -241,6 +244,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     expect(fixAudit.promotions).toHaveLength(1);
     expect(fixAudit.promotions[0]?.mode).toBe('stage_only');
     expect(fixAuditRunner.requests.map((r) => r.stage)).toEqual([
+      'revise',
       'verify',
       'revise',
       'verify',
@@ -710,5 +714,540 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     ]);
     expect(resumed.promotions).toHaveLength(1);
     expect(resumed.promotions[0]?.mode).toBe('stage_only');
+  });
+
+  it('enforces genus media safeguard in buildMediaAssetsForDraft', () => {
+    const baseDossier = {
+      speciesSlug: 'allosaurus-fragilis',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      ageRangeMa: [155, 145] as [number, number],
+      ageStats: null,
+      geoCompatibility: {
+        status: 'compatible' as const,
+        matchedCountries: ['US'],
+        matchedFormations: ['Morrison Formation'],
+        paleoWithinBounds: true,
+        reason: 'Compatible.',
+      },
+      formations: ['Morrison Formation'],
+      occurrenceLeads: [],
+      specimenLeads: [
+        {
+          specimenId: 'usnm-4734',
+          catalogNumber: 'USNM 4734',
+          repository: 'USNM',
+          locality: 'Garden Park',
+          formation: 'Morrison Formation',
+          ageRangeMa: [155, 145] as [number, number],
+          coordinatesLonLat: [-105.2, 38.5] as [number, number],
+          coordinateProvenance: {
+            basis: 'pbdb_verified' as const,
+            sourceUrl: 'https://paleobiodb.org/',
+            note: 'PBDB',
+          },
+          sourceUrl: 'https://paleobiodb.org/',
+          preservedMaterial: 'skeleton',
+        },
+      ],
+      sources: [
+        {
+          id: 'src-1',
+          title: 'Morrison Monograph',
+          url: 'https://example.org/paper',
+          oaStatus: 'open' as const,
+          retrievedContentLevel: 'full_text' as const,
+          pdfExtractionStatus: 'extracted_full_text' as const,
+          accessStatus: 'open_access' as const,
+          contentSha256: 'a'.repeat(64),
+          extractedCharCount: 500,
+          excerpt: 'Allosaurus fragilis Morrison Formation.',
+        },
+      ],
+      mediaCandidates: [
+        {
+          id: 'species-hero',
+          title: 'Allosaurus fragilis mount',
+          url: 'https://commons.wikimedia.org/wiki/File:Allosaurus.jpg',
+          sourceName: 'Wikimedia Commons',
+          creator: 'Museum',
+          license: 'CC BY 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+          kind: 'fossil_photo' as const,
+          isConceptIllustration: false,
+          taxonomicScope: 'species' as const,
+          notes: null,
+        },
+        {
+          id: 'genus-silhouette',
+          title: 'Allosaurus silhouette',
+          url: 'https://phylopic.org/images/allosaurus',
+          sourceName: 'PhyloPic',
+          creator: 'Artist',
+          license: 'CC0 1.0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          kind: 'silhouette' as const,
+          isConceptIllustration: false,
+          taxonomicScope: 'genus' as const,
+          notes: null,
+        },
+      ],
+    };
+
+    const validDraft: ResearchDraft = {
+      speciesSlug: 'allosaurus-fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      summary: {
+        slug: 'allosaurus-fragilis',
+        binomialName: 'Allosaurus fragilis',
+        cladeLabel: { en: 'Allosauroidea' },
+        regionSlugs: ['morrison-basin'],
+        ageRangeMa: [155, 145],
+        dietCategory: 'carnivore',
+        heroMediaId: 'species-hero',
+        silhouetteMediaId: 'genus-silhouette',
+        hook: { en: 'Apex Morrison theropod.' },
+        distinguishingFeature: { en: 'Distinctive brow horns.' },
+        ecologicalSummary: { en: 'Large predator of Morrison floodplains.' },
+        scientificEvaluation: {
+          status: 'observed',
+          verificationState: 'provisional',
+          evidenceBasis: 'Morrison fossils.',
+          citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+        },
+      },
+      story: {
+        speciesSlug: 'allosaurus-fragilis',
+        subtitle: { en: 'Morrison apex predator' },
+        overview: { en: 'Overview of Allosaurus fragilis.' },
+        chapters: [
+          {
+            id: 'ch-1',
+            kind: 'narrative',
+            title: { en: 'Anatomy' },
+            summary: { en: 'Summary' },
+            body: { en: 'Detailed narrative.' },
+            mediaId: 'genus-silhouette',
+            claims: [
+              {
+                text: { en: 'Theropod anatomy.' },
+                evidenceLevel: 'observed',
+                verificationState: 'provisional',
+                citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+              },
+            ],
+          },
+        ],
+      },
+      specimens: [
+        {
+          id: 'usnm-4734',
+          speciesSlug: 'allosaurus-fragilis',
+          catalogNumber: 'USNM 4734',
+          repository: 'USNM',
+          localityLabel: { en: 'Garden Park' },
+          formation: 'Morrison Formation',
+          ageRangeMa: [155, 145] as [number, number],
+          localityPrecision: 'verified_site',
+          coordinatesLonLat: [-105.2, 38.5],
+          mediaId: 'species-hero',
+          preservedMaterial: { en: 'skeleton' },
+          reconstructedNote: { en: 'Minor cranial reconstruction.' },
+          revealsNote: { en: 'Reveals Morrison theropod anatomy.' },
+          scientificEvaluation: {
+            status: 'observed' as const,
+            verificationState: 'provisional' as const,
+            evidenceBasis: 'PBDB',
+            citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+          },
+        },
+      ],
+      specimenCoordinateProvenance: [
+        {
+          specimenId: 'usnm-4734',
+          coordinateProvenance: {
+            basis: 'pbdb_verified' as const,
+            sourceUrl: 'https://paleobiodb.org/',
+            note: 'PBDB',
+          },
+        },
+      ],
+      citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+      doiCoverage: {
+        totalCitations: 1,
+        citationsWithDoi: 0,
+        citationsWithNonDoiUrl: 1,
+        coverageRatio: 0,
+      },
+    };
+
+    const assets = buildMediaAssetsForDraft(validDraft, baseDossier);
+    expect(assets.find((a) => a.id === 'species-hero')?.scientificEvaluation.status).toBe('observed');
+    for (const kind of ['silhouette', 'skeletal_diagram', 'paleoart'] as const) {
+      const [asset] = buildMediaAssetsForDraft(validDraft, {
+        ...baseDossier,
+        mediaCandidates: [
+          { ...baseDossier.mediaCandidates[0]!, kind, isConceptIllustration: kind === 'paleoart' },
+          baseDossier.mediaCandidates[1]!,
+        ],
+      });
+      expect(asset).toMatchObject({
+        id: 'species-hero',
+        kind,
+        scientificEvaluation: { status: 'model_reconstruction', verificationState: 'provisional' },
+        legalRights: { license: 'CC BY 4.0' },
+      });
+    }
+    const genusAsset = assets.find((a) => a.id === 'genus-silhouette')!;
+    expect(genusAsset.scientificEvaluation.status).toBe('inferred');
+    expect(genusAsset.caption?.en).toMatch(/genus-level representative/i);
+    expect(genusAsset.scientificEvaluation.evidenceBasis).toMatch(/genus-level/i);
+
+    const badHeroDraft = structuredClone(validDraft);
+    badHeroDraft.summary.heroMediaId = 'genus-silhouette';
+    expect(() => buildMediaAssetsForDraft(badHeroDraft, baseDossier)).toThrow(
+      /heroMediaId/
+    );
+
+    const badSpecimenDraft = structuredClone(validDraft);
+    badSpecimenDraft.specimens[0]!.mediaId = 'genus-silhouette';
+    expect(() => buildMediaAssetsForDraft(badSpecimenDraft, baseDossier)).toThrow(
+      /specimens\[0\]\.mediaId/
+    );
+  });
+
+  it('preserves historical telemetry.jsonl usage across --extend-calls/--extend-tokens resume and rejects conflicting flags', async () => {
+    const root = makeTempDir('evofera-wf-budget-extend-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const fetchImpl = createFixtureFetchImpl();
+
+    const flakyRunner = new SimulatedPipelineRunner();
+
+    // Override invoke for first synthesize call to return a failed HeadlessRunnerResult with token usage
+    const origInvoke = flakyRunner.invoke.bind(flakyRunner);
+    let firstSynthesize = true;
+    flakyRunner.invoke = async (req) => {
+      if (req.stage === 'synthesize' && firstSynthesize) {
+        firstSynthesize = false;
+        return {
+          ok: false,
+          failureKind: 'timeout',
+          exitCode: null,
+          stdout: '',
+          stderr: 'timed out',
+          rawStdout: '',
+          rawStderr: '',
+          durationMs: 120,
+          inputTokens: 100,
+          outputTokens: 50,
+          cachedTokens: 0,
+          totalTokens: 150,
+          quotaSignal: { rateLimited: false, remainingPct: null },
+          measurementSource: 'measured',
+          configUnchanged: true,
+          ownerInterventionRequired: false,
+          error: 'Timed out after 120ms',
+        };
+      }
+      return origInvoke(req);
+    };
+
+    const initial = await runAddSpeciesWorkflow({
+      runId: 'budget-extend-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      maxCalls: 1,
+      maxTokens: 1000,
+      runner: flakyRunner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      useCache: false,
+    });
+    expect(initial.status).toBe('blocked');
+
+    expect(initial.state.species['allosaurus-fragilis']?.workItem).toMatchObject({
+      status: 'blocked_budget_exhausted',
+      blockedStage: 'synthesize',
+      reason: 'Call budget cap reached (1/1).',
+    });
+    const telemetryPath = path.join(runsRoot, 'budget-extend-run', 'telemetry.jsonl');
+    const usageAfterFail = readCumulativeTelemetryUsage(telemetryPath);
+    expect(usageAfterFail).toEqual({ calls: 1, tokens: 150 });
+
+    // Conflicting --max-calls + --extend-calls is rejected via CLI
+    let conflictStderr = '';
+    const conflictCode = await cliMain(
+      [
+        'resume',
+        '--run',
+        'budget-extend-run',
+        '--max-calls',
+        '5',
+        '--extend-calls',
+        '3',
+      ],
+      {
+        runsRoot,
+        stderr: (t) => {
+          conflictStderr += t;
+        },
+      }
+    );
+    expect(conflictCode).toBe(1);
+    expect(conflictStderr).toMatch(/Cannot specify both --max-calls and --extend-calls/);
+
+    // Resume via CLI with --retry-failed --extend-calls 5 --extend-tokens 50000
+    let resumeStdout = '';
+    let resumeStderr = '';
+    const resumeCode = await cliMain(
+      [
+        'resume',
+        '--run',
+        'budget-extend-run',
+        '--retry-failed',
+        '--extend-calls',
+        '5',
+        '--extend-tokens',
+        '50000',
+        '--json',
+      ],
+      {
+        runner: flakyRunner,
+        fetchImpl,
+        lookupImpl: publicDnsLookup,
+        runsRoot,
+        cacheRoot,
+        bundlesDir,
+        evidenceRoot,
+        stdout: (t) => {
+          resumeStdout += t;
+        },
+        stderr: (t) => {
+          resumeStderr += t;
+        },
+      }
+    );
+    expect(resumeStderr).toBe('');
+    expect(resumeCode).toBe(0);
+    const resumedJson = JSON.parse(resumeStdout) as { status: string };
+    expect(resumedJson.status).toBe('completed');
+
+    const usageAfterResume = readCumulativeTelemetryUsage(telemetryPath);
+    // 1 failed synthesize + 1 succeeded synthesize + 1 verify + 1 localize_es = 4 calls
+    expect(usageAfterResume.calls).toBe(4);
+    expect(usageAfterResume.tokens).toBeGreaterThan(150);
+
+    const runConfig = JSON.parse(
+      fs.readFileSync(path.join(runsRoot, 'budget-extend-run', 'run-config.json'), 'utf8')
+    ) as {
+      initialBudget?: { maxCalls: number; maxTokens: number };
+      budget: { maxCalls: number; maxTokens: number };
+      budgetExtensions?: Array<{
+        extendCalls?: number;
+        extendTokens?: number;
+        historicalCalls: number;
+        historicalTokens: number;
+      }>;
+    };
+    expect(runConfig.initialBudget).toEqual({ maxCalls: 1, maxTokens: 1000 });
+    expect(runConfig.budget).toEqual({ maxCalls: 6, maxTokens: 51000 });
+    expect(runConfig.budgetExtensions).toHaveLength(1);
+    expect(runConfig.budgetExtensions?.[0]?.historicalCalls).toBe(1);
+    expect(runConfig.budgetExtensions?.[0]?.historicalTokens).toBe(150);
+  });
+
+  it('records telemetry on post-runner validation failure and skips truncated JSONL lines', async () => {
+    const root = makeTempDir('evofera-wf-post-val-telemetry-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const fetchImpl = createFixtureFetchImpl();
+
+    const badValidationRunner = new SimulatedPipelineRunner();
+    const origInvoke = badValidationRunner.invoke.bind(badValidationRunner);
+    badValidationRunner.invoke = async (req) => {
+      const res = await origInvoke(req);
+      if (req.stage === 'synthesize' && res.ok && res.parsedOutput) {
+        const mutated = structuredClone(res.parsedOutput) as Record<string, unknown>;
+        mutated.speciesSlug = 'wrong-species-slug';
+        return {
+          ...res,
+          inputTokens: 120,
+          outputTokens: 80,
+          totalTokens: 200,
+          parsedOutput: mutated,
+        };
+      }
+      return res;
+    };
+
+    const res = await runAddSpeciesWorkflow({
+      runId: 'post-val-telemetry-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      maxCalls: 5,
+      maxTokens: 50000,
+      runner: badValidationRunner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      useCache: false,
+    });
+
+    expect(res.status).toBe('partial_failure');
+    const telemetryPath = path.join(runsRoot, 'post-val-telemetry-run', 'telemetry.jsonl');
+    expect(readCumulativeTelemetryUsage(telemetryPath)).toEqual({
+      calls: 1,
+      tokens: 200,
+    });
+
+    // Defensive JSONL parse: truncated trailing line should be safely skipped
+    fs.appendFileSync(telemetryPath, '{"runId":"truncated-crash-line', 'utf8');
+    expect(readCumulativeTelemetryUsage(telemetryPath)).toEqual({
+      calls: 1,
+      tokens: 200,
+    });
+  });
+
+  it.each(['none', 'retry', 'change-model'])('hands follow-up evidence to revise on %s', async (mode) => {
+    const interrupt = mode !== 'none';
+    const changeModel = mode === 'change-model';
+    const root = makeTempDir('evofera-wf-followup-handoff-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const bundlesDir = path.join(root, 'bundles');
+    const evidenceRoot = path.join(root, 'evidence');
+    const baseFetch = createFixtureFetchImpl();
+    const followUpUrl = 'https://journal.example.org/followup-evidence';
+    const followUpMarker = 'UNIQUE_FOLLOWUP_EVIDENCE_MARKER_98765';
+
+    const fetchImpl: typeof fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url === followUpUrl) {
+        return new Response(
+          `<html><body><p>${followUpMarker} Allosaurus Morrison evidence.</p></body></html>`,
+          { status: 200, headers: { 'content-type': 'text/html' } }
+        );
+      }
+      return baseFetch(input, init);
+    };
+
+    const runner = new SimulatedPipelineRunner();
+    const origInvoke = runner.invoke.bind(runner);
+    let verifyCalls = 0;
+    const rounds: string[] = [];
+    let revisePrompt = '';
+    runner.invoke = async (req) => {
+      if (req.stage === 'revise') {
+        revisePrompt = req.prompt;
+      }
+      const res = await origInvoke(req);
+      if (req.stage === 'verify' && res.ok && res.parsedOutput) {
+        rounds.push(req.runId);
+        if (interrupt && rounds.length === 2) {
+          return { ...res, ok: false, failureKind: 'schema_error', error: 'Interrupted follow-up' };
+        }
+        verifyCalls += 1;
+        if (verifyCalls === 1) {
+          const parsed = structuredClone(res.parsedOutput) as Record<string, unknown>;
+          parsed.verdict = 'needs_revision';
+          parsed.followUpRequests = [
+            {
+              kind: 'fetch_url',
+              target: followUpUrl,
+              reason: 'Inspect follow-up Morrison journal paper.',
+            },
+          ];
+          return { ...res, parsedOutput: parsed };
+        }
+        if (verifyCalls === 2) {
+          const parsed = structuredClone(res.parsedOutput) as Record<string, unknown>;
+          parsed.verdict = 'needs_revision';
+          parsed.followUpRequests = null;
+          parsed.blockingIssues = ['Revise based on follow-up evidence.'];
+          return { ...res, parsedOutput: parsed };
+        }
+      }
+      return res;
+    };
+
+    let res = await runAddSpeciesWorkflow({
+      runId: 'followup-handoff-run',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      maxRevisions: 2,
+      runner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      bundlesDir,
+      evidenceRoot,
+      useCache: false,
+    });
+
+    if (interrupt) {
+      expect(res.status).toBe('partial_failure');
+      if (changeModel) {
+        // First-write archives from an earlier attempt must not override fresh results.
+        const dir = path.join(runsRoot, 'followup-handoff-run', 'artifacts', 'allosaurus-fragilis', 'revisions', 'rev-0');
+        const cp = JSON.parse(fs.readFileSync(path.join(dir, 'verify-checkpoint.json'), 'utf8'));
+        fs.writeFileSync(path.join(dir, 'verification-report.json'), JSON.stringify({
+          ...cp.report, blockingIssues: ['STALE REPORT'],
+        }));
+        fs.copyFileSync(path.join(dir, 'provenance-evidence.json'), path.join(dir, 'verify-evidence.json'));
+      }
+      res = await resumeRun('followup-handoff-run', {
+        ...(changeModel ? { modelOverrides: { verify: { model: 'different-verifier' } } } : {}),
+        retryFailed: true, runner, fetchImpl, lookupImpl: publicDnsLookup,
+        runsRoot, cacheRoot, bundlesDir, evidenceRoot, useCache: false,
+      });
+      expect(rounds[1]).toMatch(/round-1$/);
+      expect(rounds[2]).toBe(changeModel ? rounds[0] : rounds[1]);
+    }
+    expect(res.status).toBe('completed');
+    expect(res.state.species['allosaurus-fragilis']?.followUpRounds).toBe(1);
+    const rev0Dir = path.join(
+      runsRoot,
+      'followup-handoff-run',
+      'artifacts',
+      'allosaurus-fragilis',
+      'revisions',
+      'rev-0'
+    );
+    const provEvidence = JSON.parse(
+      fs.readFileSync(path.join(rev0Dir, 'provenance-evidence.json'), 'utf8')
+    ) as { evidenceBlocks: Array<{ sourceId: string; excerpt?: string }> };
+    const verifyEvidence = JSON.parse(
+      fs.readFileSync(path.join(rev0Dir, 'verify-evidence.json'), 'utf8')
+    ) as { evidenceBlocks: Array<{ sourceId: string; excerpt?: string }> };
+
+    expect(
+      provEvidence.evidenceBlocks.some((b) => JSON.stringify(b).includes(followUpMarker))
+    ).toBe(false);
+    expect(
+      verifyEvidence.evidenceBlocks.some((b) => JSON.stringify(b).includes(followUpMarker))
+    ).toBe(!changeModel);
+    expect(revisePrompt).not.toContain('STALE REPORT');
+    expect(revisePrompt).toContain('Revise based on follow-up evidence.');
+    expect(revisePrompt).toContain(followUpMarker);
   });
 });

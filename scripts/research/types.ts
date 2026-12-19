@@ -29,6 +29,7 @@ export type WorkItemStatus =
   | 'blocked_paywall'
   | 'blocked_verification_failed'
   | 'blocked_rate_limit'
+  | 'blocked_budget_exhausted'
   | 'failed';
 
 export type WorkerRole = 'research' | 'verify' | 'localize';
@@ -82,6 +83,15 @@ export type GeoCompatibilityStatus =
   | 'compatible'
   | 'incompatible'
   | 'insufficient_evidence';
+
+export type ProviderDiagnosticStatus = 'ok' | 'error' | 'empty';
+
+export interface ProviderDiagnostic {
+  provider: string;
+  status: ProviderDiagnosticStatus;
+  message?: string;
+  resultCount?: number;
+}
 
 export type VerificationVerdict =
   | 'pass'
@@ -209,6 +219,14 @@ export type WorkItemState =
     }
   | {
       status: 'blocked_rate_limit';
+      speciesSlug: string;
+      blockedStage: PipelineStage;
+      reason: string;
+      ownerInterventionRequired: boolean;
+      updatedAt: string;
+    }
+  | {
+      status: 'blocked_budget_exhausted';
       speciesSlug: string;
       blockedStage: PipelineStage;
       reason: string;

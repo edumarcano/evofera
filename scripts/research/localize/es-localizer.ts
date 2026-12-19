@@ -1903,6 +1903,7 @@ export interface LocalizeSpeciesOptions {
   modelConfigOptions?: ResolveModelConfigOptions;
   timeoutMs?: number;
   maxRetries?: number;
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface LocalizeSpeciesResult {
@@ -1969,6 +1970,7 @@ export async function localizeSpeciesToSpanish(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
   const strictLocalization = outcome.parsed;
