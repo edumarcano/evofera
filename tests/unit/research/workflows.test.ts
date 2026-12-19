@@ -883,6 +883,22 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     };
 
     const assets = buildMediaAssetsForDraft(validDraft, baseDossier);
+    expect(assets.find((a) => a.id === 'species-hero')?.scientificEvaluation.status).toBe('observed');
+    for (const kind of ['silhouette', 'skeletal_diagram', 'paleoart'] as const) {
+      const [asset] = buildMediaAssetsForDraft(validDraft, {
+        ...baseDossier,
+        mediaCandidates: [
+          { ...baseDossier.mediaCandidates[0]!, kind, isConceptIllustration: kind === 'paleoart' },
+          baseDossier.mediaCandidates[1]!,
+        ],
+      });
+      expect(asset).toMatchObject({
+        id: 'species-hero',
+        kind,
+        scientificEvaluation: { status: 'model_reconstruction', verificationState: 'provisional' },
+        legalRights: { license: 'CC BY 4.0' },
+      });
+    }
     const genusAsset = assets.find((a) => a.id === 'genus-silhouette')!;
     expect(genusAsset.scientificEvaluation.status).toBe('inferred');
     expect(genusAsset.caption?.en).toMatch(/genus-level representative/i);
@@ -959,6 +975,11 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     });
     expect(initial.status).toBe('blocked');
 
+    expect(initial.state.species['allosaurus-fragilis']?.workItem).toMatchObject({
+      status: 'blocked_budget_exhausted',
+      blockedStage: 'synthesize',
+      reason: 'Call budget cap reached (1/1).',
+    });
     const telemetryPath = path.join(runsRoot, 'budget-extend-run', 'telemetry.jsonl');
     const usageAfterFail = readCumulativeTelemetryUsage(telemetryPath);
     expect(usageAfterFail).toEqual({ calls: 1, tokens: 150 });
@@ -1104,7 +1125,9 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     });
   });
 
-  it('writes post-follow-up verify evidence to revisions/rev-0/verify-evidence.json and passes it to revise', async () => {
+  it.each(['none', 'retry', 'change-model'])('hands follow-up evidence to revise on %s', async (mode) => {
+    const interrupt = mode !== 'none';
+    const changeModel = mode === 'change-model';
     const root = makeTempDir('evofera-wf-followup-handoff-');
     const runsRoot = path.join(root, 'runs');
     const cacheRoot = path.join(root, 'cache');
@@ -1128,6 +1151,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     const runner = new SimulatedPipelineRunner();
     const origInvoke = runner.invoke.bind(runner);
     let verifyCalls = 0;
+    const rounds: string[] = [];
     let revisePrompt = '';
     runner.invoke = async (req) => {
       if (req.stage === 'revise') {
@@ -1135,6 +1159,10 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
       }
       const res = await origInvoke(req);
       if (req.stage === 'verify' && res.ok && res.parsedOutput) {
+        rounds.push(req.runId);
+        if (interrupt && rounds.length === 2) {
+          return { ...res, ok: false, failureKind: 'schema_error', error: 'Interrupted follow-up' };
+        }
         verifyCalls += 1;
         if (verifyCalls === 1) {
           const parsed = structuredClone(res.parsedOutput) as Record<string, unknown>;
@@ -1159,7 +1187,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
       return res;
     };
 
-    const res = await runAddSpeciesWorkflow({
+    let res = await runAddSpeciesWorkflow({
       runId: 'followup-handoff-run',
       binomialName: 'Allosaurus fragilis',
       targetSnapshotId: 'late-jurassic-150ma',
@@ -1176,7 +1204,27 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
       useCache: false,
     });
 
+    if (interrupt) {
+      expect(res.status).toBe('partial_failure');
+      if (changeModel) {
+        // First-write archives from an earlier attempt must not override fresh results.
+        const dir = path.join(runsRoot, 'followup-handoff-run', 'artifacts', 'allosaurus-fragilis', 'revisions', 'rev-0');
+        const cp = JSON.parse(fs.readFileSync(path.join(dir, 'verify-checkpoint.json'), 'utf8'));
+        fs.writeFileSync(path.join(dir, 'verification-report.json'), JSON.stringify({
+          ...cp.report, blockingIssues: ['STALE REPORT'],
+        }));
+        fs.copyFileSync(path.join(dir, 'provenance-evidence.json'), path.join(dir, 'verify-evidence.json'));
+      }
+      res = await resumeRun('followup-handoff-run', {
+        ...(changeModel ? { modelOverrides: { verify: { model: 'different-verifier' } } } : {}),
+        retryFailed: true, runner, fetchImpl, lookupImpl: publicDnsLookup,
+        runsRoot, cacheRoot, bundlesDir, evidenceRoot, useCache: false,
+      });
+      expect(rounds[1]).toMatch(/round-1$/);
+      expect(rounds[2]).toBe(changeModel ? rounds[0] : rounds[1]);
+    }
     expect(res.status).toBe('completed');
+    expect(res.state.species['allosaurus-fragilis']?.followUpRounds).toBe(1);
     const rev0Dir = path.join(
       runsRoot,
       'followup-handoff-run',
@@ -1197,7 +1245,9 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     ).toBe(false);
     expect(
       verifyEvidence.evidenceBlocks.some((b) => JSON.stringify(b).includes(followUpMarker))
-    ).toBe(true);
+    ).toBe(!changeModel);
+    expect(revisePrompt).not.toContain('STALE REPORT');
+    expect(revisePrompt).toContain('Revise based on follow-up evidence.');
     expect(revisePrompt).toContain(followUpMarker);
   });
 });

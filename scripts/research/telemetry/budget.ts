@@ -15,7 +15,13 @@ export type BudgetCheckResult =
   | {
       allowed: false;
       status: 'blocked_rate_limit';
-      code: 'CALL_CAP_REACHED' | 'TOKEN_CAP_REACHED' | 'RATE_LIMITED';
+      code: 'RATE_LIMITED';
+      reason: string;
+    }
+  | {
+      allowed: false;
+      status: 'blocked_budget_exhausted';
+      code: 'CALL_CAP_REACHED' | 'TOKEN_CAP_REACHED';
       reason: string;
     };
 
@@ -140,7 +146,7 @@ export class BudgetTracker {
     if (this.calls >= this.maxCalls) {
       return {
         allowed: false,
-        status: 'blocked_rate_limit',
+        status: 'blocked_budget_exhausted',
         code: 'CALL_CAP_REACHED',
         reason: `Call budget cap reached (${this.calls}/${this.maxCalls}).`,
       };
@@ -149,7 +155,7 @@ export class BudgetTracker {
     if (this.tokens >= this.maxTokens) {
       return {
         allowed: false,
-        status: 'blocked_rate_limit',
+        status: 'blocked_budget_exhausted',
         code: 'TOKEN_CAP_REACHED',
         reason: `Token budget cap reached (${this.tokens}/${this.maxTokens}).`,
       };

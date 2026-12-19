@@ -25,6 +25,7 @@ import {
   evaluateCaveatsEligibility,
   mapStrictVerificationReport,
   StrictVerificationReportSchema,
+  VerificationReportSchema,
   type CaveatsEligibilityResult,
   type VerificationReport,
 } from '../schemas/verification';
@@ -59,6 +60,19 @@ export interface VerifySpeciesDraftInput {
   runId?: string;
 }
 
+export interface VerifyRoundCheckpoint {
+  schemaVersion: 1;
+  evidenceInputDigest: string;
+  inputDigest: string;
+  payloadDigest: string;
+  phase: 'awaiting_retrieval' | 'awaiting_round_1' | 'complete';
+  report: VerificationReport;
+  followUpExecuted: boolean;
+  followUpOutcomes: FollowUpItemOutcome[];
+  followUpRequestsExecuted: number;
+  updatedEvidence: VerificationEvidenceBundle;
+}
+
 export interface VerifySpeciesDraftOptions {
   runner: HeadlessRunner;
   modelOverrides?: Partial<ModelConfig> | RoleModelOverrides;
@@ -72,6 +86,9 @@ export interface VerifySpeciesDraftOptions {
   priorFollowUpRoundsUsed?: number;
   maxRetries?: number;
   timeoutMs?: number;
+  revisionCount?: number;
+  checkpoint?: VerifyRoundCheckpoint;
+  onCheckpoint?: (cp: VerifyRoundCheckpoint) => void;
   budgetCheck?: () => BudgetCheckResult;
   onCallTelemetry?: (record: RunTelemetryRecord) => void;
 }
@@ -481,7 +498,6 @@ export async function verifySpeciesDraft(
     )
   );
   const priorFollowUpRoundsUsed = Math.max(0, options.priorFollowUpRoundsUsed ?? 0);
-  const remainingFollowUpRounds = Math.max(0, maxFollowUpRounds - priorFollowUpRoundsUsed);
   const maxFollowUpRequests = Math.max(
     0,
     Math.min(
@@ -490,8 +506,32 @@ export async function verifySpeciesDraft(
     )
   );
 
-  let evidence =
-    options.evidence ??
+  const evidenceInputDigest = canonicalSha256({
+    revisionCount: options.revisionCount ?? 0,
+    draft, mediaAssets, maxFollowUpRounds, maxFollowUpRequests,
+    evidence: options.evidence,
+  });
+  const inputDigest = canonicalSha256({ evidenceInputDigest, modelConfig });
+  const candidate = options.checkpoint;
+  let evidenceCheckpoint: VerifyRoundCheckpoint | undefined;
+  if (candidate?.schemaVersion === 1 && candidate.evidenceInputDigest === evidenceInputDigest) {
+    const { payloadDigest, ...payload } = candidate;
+    if (
+      payloadDigest === canonicalSha256(payload) &&
+      VerificationReportSchema.safeParse(candidate.report).success &&
+      candidate.report.speciesSlug === draft.speciesSlug &&
+      candidate.report.targetSnapshotId === draft.targetSnapshotId &&
+      ['awaiting_retrieval', 'awaiting_round_1', 'complete'].includes(candidate.phase)
+    ) {
+      evidenceCheckpoint = candidate;
+    }
+  }
+
+  // A model change requires a new verdict, but the same retrieved evidence remains usable.
+  const validCheckpoint = evidenceCheckpoint?.inputDigest === inputDigest ? evidenceCheckpoint : undefined;
+  const remainingFollowUpRounds = evidenceCheckpoint?.followUpExecuted
+    ? 0 : Math.max(0, maxFollowUpRounds - priorFollowUpRoundsUsed);
+  let evidence = evidenceCheckpoint?.updatedEvidence ?? options.evidence ??
     (await retrieveVerificationEvidence(draft, options.retrieveOptions));
   let provenanceSummary = runProvenanceGate(draft, {
     ...options.provenanceOptions,
@@ -505,12 +545,82 @@ export async function verifySpeciesDraft(
     telemetry.push(record);
     options.onCallTelemetry?.(record);
   };
-  let followUpRoundsExecuted = 0;
-  let followUpRequestsExecuted = 0;
+  let followUpRoundsExecuted = evidenceCheckpoint?.followUpExecuted && !priorFollowUpRoundsUsed ? 1 : 0;
+  let followUpRequestsExecuted = evidenceCheckpoint?.followUpRequestsExecuted ?? 0;
+  let followUpOutcomes = evidenceCheckpoint?.followUpOutcomes ?? [];
+  function saveCheckpoint(phase: VerifyRoundCheckpoint['phase']) {
+    if (!options.onCheckpoint) return;
+    const payload = {
+      schemaVersion: 1 as const,
+      evidenceInputDigest,
+      inputDigest,
+      phase,
+      report,
+      followUpExecuted: followUpRoundsExecuted > 0 || Boolean(evidenceCheckpoint?.followUpExecuted),
+      followUpOutcomes,
+      followUpRequestsExecuted,
+      updatedEvidence: evidence,
+    };
+    options.onCheckpoint({ ...payload, payloadDigest: canonicalSha256(payload) });
+  }
 
-  if (options.budgetCheck) {
-    const preRunBudget = options.budgetCheck();
-    if (!preRunBudget.allowed) {
+  let report: VerificationReport;
+  if (validCheckpoint) {
+    report = validCheckpoint.report;
+  } else {
+    if (options.budgetCheck) {
+      const preRunBudget = options.budgetCheck();
+      if (!preRunBudget.allowed) {
+        return {
+          ok: false,
+          verdict: 'fail',
+          promotionEligible: false,
+          provenanceSummary,
+          evidence,
+          verifiedSourceDigest: computeVerifiedSourceDigest(
+            draft,
+            evidence.sourcesManifestDigest,
+            mediaAssets
+          ),
+          followUpRoundsExecuted,
+          followUpRequestsExecuted,
+          telemetry,
+          failureKind:
+            preRunBudget.status === 'blocked_budget_exhausted'
+              ? 'budget_exhausted'
+              : 'rate_limit',
+          ownerInterventionRequired: true,
+          error: preRunBudget.reason,
+        };
+      }
+    }
+
+    const initialPrompt = buildVerificationPrompt(draft, evidence, {
+      mediaAssets,
+      allowFollowUp: remainingFollowUpRounds >= 1,
+      maxFollowUpRequests,
+    });
+
+    const initialRun = await invokeWithRetry(
+      options.runner,
+      {
+        runId: `${runId}-round-0`,
+        stage: 'verify',
+        role: 'verify',
+        speciesSlug: draft.speciesSlug,
+        prompt: initialPrompt,
+        model: modelConfig.model,
+        reasoningEffort: modelConfig.reasoningEffort,
+        timeoutMs,
+        outputSchema: strictSchema,
+      },
+      maxRetries
+    );
+
+    if (!initialRun.result.ok) {
+      pushTelemetry(
+        buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, false)
+      );
       return {
         ok: false,
         verdict: 'fail',
@@ -525,94 +635,50 @@ export async function verifySpeciesDraft(
         followUpRoundsExecuted,
         followUpRequestsExecuted,
         telemetry,
-        failureKind: 'rate_limit',
-        ownerInterventionRequired: true,
-        error: preRunBudget.reason,
+        failureKind: initialRun.result.failureKind,
+        ownerInterventionRequired: initialRun.result.ownerInterventionRequired,
+        error: initialRun.result.error ?? `Runner failed (${initialRun.result.failureKind})`,
+      };
+    }
+
+    try {
+      report = parseStrictVerificationOutput(initialRun.result);
+      pushTelemetry(
+        buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, true)
+      );
+    } catch (err) {
+      pushTelemetry(
+        buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, false)
+      );
+      return {
+        ok: false,
+        verdict: 'fail',
+        promotionEligible: false,
+        provenanceSummary,
+        evidence,
+        verifiedSourceDigest: computeVerifiedSourceDigest(
+          draft,
+          evidence.sourcesManifestDigest,
+          mediaAssets
+        ),
+        followUpRoundsExecuted,
+        followUpRequestsExecuted,
+        telemetry,
+        failureKind: 'schema_error',
+        ownerInterventionRequired: false,
+        error: err instanceof Error ? err.message : String(err),
       };
     }
   }
 
-  const initialPrompt = buildVerificationPrompt(draft, evidence, {
-    mediaAssets,
-    allowFollowUp: remainingFollowUpRounds >= 1,
-    maxFollowUpRequests,
-  });
-
-  const initialRun = await invokeWithRetry(
-    options.runner,
-    {
-      runId: `${runId}-round-0`,
-      stage: 'verify',
-      role: 'verify',
-      speciesSlug: draft.speciesSlug,
-      prompt: initialPrompt,
-      model: modelConfig.model,
-      reasoningEffort: modelConfig.reasoningEffort,
-      timeoutMs,
-      outputSchema: strictSchema,
-    },
-    maxRetries
-  );
-
-  if (!initialRun.result.ok) {
-    pushTelemetry(
-      buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, false)
-    );
-    return {
-      ok: false,
-      verdict: 'fail',
-      promotionEligible: false,
-      provenanceSummary,
-      evidence,
-      verifiedSourceDigest: computeVerifiedSourceDigest(
-        draft,
-        evidence.sourcesManifestDigest,
-        mediaAssets
-      ),
-      followUpRoundsExecuted,
-      followUpRequestsExecuted,
-      telemetry,
-      failureKind: initialRun.result.failureKind,
-      ownerInterventionRequired: initialRun.result.ownerInterventionRequired,
-      error: initialRun.result.error ?? `Runner failed (${initialRun.result.failureKind})`,
-    };
-  }
-
-  let report: VerificationReport;
-  try {
-    report = parseStrictVerificationOutput(initialRun.result);
-    pushTelemetry(
-      buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, true)
-    );
-  } catch (err) {
-    pushTelemetry(
-      buildTelemetryRecord(runId, draft.speciesSlug, modelConfig, initialRun.result, false)
-    );
-    return {
-      ok: false,
-      verdict: 'fail',
-      promotionEligible: false,
-      provenanceSummary,
-      evidence,
-      verifiedSourceDigest: computeVerifiedSourceDigest(
-        draft,
-        evidence.sourcesManifestDigest,
-        mediaAssets
-      ),
-      followUpRoundsExecuted,
-      followUpRequestsExecuted,
-      telemetry,
-      failureKind: 'schema_error',
-      ownerInterventionRequired: false,
-      error: err instanceof Error ? err.message : String(err),
-    };
-  }
-
   if (
-    remainingFollowUpRounds >= 1 &&
+    validCheckpoint?.phase !== 'complete' &&
+    (remainingFollowUpRounds >= 1 || validCheckpoint?.phase === 'awaiting_round_1') &&
     report.followUpRequests &&
     report.followUpRequests.length > 0
   ) {
+    if (!validCheckpoint) saveCheckpoint('awaiting_retrieval');
+
     if (options.budgetCheck) {
       const round1Budget = options.budgetCheck();
       if (!round1Budget.allowed) {
@@ -630,45 +696,53 @@ export async function verifySpeciesDraft(
           followUpRoundsExecuted,
           followUpRequestsExecuted,
           telemetry,
-          failureKind: 'rate_limit',
+          failureKind:
+            round1Budget.status === 'blocked_budget_exhausted'
+              ? 'budget_exhausted'
+              : 'rate_limit',
           ownerInterventionRequired: true,
           error: round1Budget.reason,
         };
       }
     }
 
-    const existingDois = [
-      ...evidence.doiChecks.map((d) => d.doi),
-      ...evidence.counterEvidence
-        .map((c) => c.doi)
-        .filter((d): d is string => Boolean(d)),
-    ];
+    if (validCheckpoint?.phase !== 'awaiting_round_1') {
+      const existingDois = [
+        ...evidence.doiChecks.map((d) => d.doi),
+        ...evidence.counterEvidence
+          .map((c) => c.doi)
+          .filter((d): d is string => Boolean(d)),
+      ];
 
-    const followUp = await executeFollowUpRequests(report.followUpRequests, {
-      ...options.retrieveOptions,
-      maxRequests: maxFollowUpRequests,
-      maxRounds: maxFollowUpRounds,
-      round: priorFollowUpRoundsUsed + 1,
-      roundsExecutedSoFar: priorFollowUpRoundsUsed + followUpRoundsExecuted,
-      speciesSlug: draft.speciesSlug,
-      binomialName: draft.summary.binomialName,
-      existingDois,
-    });
+      const followUp = await executeFollowUpRequests(report.followUpRequests, {
+        ...options.retrieveOptions,
+        maxRequests: maxFollowUpRequests,
+        maxRounds: maxFollowUpRounds,
+        round: priorFollowUpRoundsUsed + 1,
+        roundsExecutedSoFar: priorFollowUpRoundsUsed + followUpRoundsExecuted,
+        speciesSlug: draft.speciesSlug,
+        binomialName: draft.summary.binomialName,
+        existingDois,
+      });
 
-    followUpRoundsExecuted = 1;
-    followUpRequestsExecuted = followUp.executedCount;
-    evidence = mergeVerificationEvidence(evidence, followUp);
-    provenanceSummary = runProvenanceGate(draft, {
-      ...options.provenanceOptions,
-      mediaAssets,
-      evidence,
-    });
+      followUpRoundsExecuted = 1;
+      followUpRequestsExecuted = followUp.executedCount;
+      evidence = mergeVerificationEvidence(evidence, followUp);
+      provenanceSummary = runProvenanceGate(draft, {
+        ...options.provenanceOptions,
+        mediaAssets,
+        evidence,
+      });
+      followUpOutcomes = followUp.outcomes;
+
+      saveCheckpoint('awaiting_round_1');
+    }
 
     const finalPrompt = buildVerificationPrompt(draft, evidence, {
       mediaAssets,
       allowFollowUp: false,
       maxFollowUpRequests,
-      followUpOutcomes: followUp.outcomes,
+      followUpOutcomes,
     });
 
     const followUpRun = await invokeWithRetry(
@@ -742,6 +816,8 @@ export async function verifySpeciesDraft(
       };
     }
   }
+
+  if (validCheckpoint?.phase !== 'complete') saveCheckpoint('complete');
 
   const eligibility = evaluateCaveatsEligibility(report, provenanceSummary, {
     expectedClaimPaths: provenanceSummary.expectedClaimPaths,

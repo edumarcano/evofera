@@ -10,6 +10,7 @@ import {
 } from '../schemas/dossier';
 import { assessGeoCompatibility } from './geo-compat';
 import { redactSecrets } from './http-cache';
+import { formatAuthorCitationLabel } from './literature';
 import { stripUnsafeText, wrapUntrustedEvidence } from './primary-fetch';
 import {
   ingestSpeciesSources,
@@ -160,12 +161,19 @@ export async function buildSeedDossier(
         ? `${cleanExcerpt.slice(0, Math.max(0, perSourceMax - 3)).trimEnd()}...`
         : cleanExcerpt;
 
+    const authors = src.authors
+      ?.map((a) => stripUnsafeText(redactSecrets(a, extraSecrets)).trim())
+      .filter(Boolean);
+    const citationLabel = formatAuthorCitationLabel(authors, src.year);
+
     return {
       id: src.id,
       title: cleanTitle,
       url: redactSecrets(src.url, extraSecrets),
       ...(src.doi ? { doi: src.doi } : {}),
       ...(src.year !== undefined ? { year: src.year } : {}),
+      ...(authors && authors.length > 0 ? { authors } : {}),
+      ...(citationLabel ? { citationLabel } : {}),
       provider: src.provider,
       oaStatus: src.oaStatus,
       retrievedContentLevel: src.retrievedContentLevel,
@@ -246,8 +254,8 @@ export async function buildSeedDossier(
     creator: stripUnsafeText(mc.attribution),
     license: mc.licenseShortName,
     licenseUrl: mc.licenseUrl,
-    kind: mc.source === 'phylopic' ? 'silhouette' : 'fossil_photo',
-    isConceptIllustration: false,
+    kind: mc.kind,
+    isConceptIllustration: mc.isConceptIllustration,
     taxonomicScope: mc.taxonomicScope ?? 'species',
     notes: mc.descriptionUrl ?? null,
   }));
@@ -315,7 +323,19 @@ export async function buildSeedDossier(
 }
 
 export function formatDossierEvidenceBlocks(dossier: SeedDossier): string[] {
-  return dossier.sources.map((src) =>
-    wrapUntrustedEvidence(src.id, src.contentSha256 ?? 'metadata', src.excerpt)
-  );
+  return dossier.sources.map((src) => {
+    const headerParts: string[] = [];
+    if (src.citationLabel) {
+      headerParts.push(`Citation: ${src.citationLabel}`);
+    }
+    if (src.authors && src.authors.length > 0) {
+      headerParts.push(`Authors: ${src.authors.join(', ')}`);
+    }
+    if (src.year !== undefined) {
+      headerParts.push(`Year: ${src.year}`);
+    }
+    const body =
+      headerParts.length > 0 ? `[${headerParts.join(' | ')}]\n${src.excerpt}` : src.excerpt;
+    return wrapUntrustedEvidence(src.id, src.contentSha256 ?? 'metadata', body);
+  });
 }

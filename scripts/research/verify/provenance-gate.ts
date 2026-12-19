@@ -4,9 +4,10 @@ import {
   REGION_PROFILES,
 } from '../config/region-profiles';
 import { assessGeoCompatibility } from '../ingest/geo-compat';
-import { isVerifiableOpenLicense } from '../ingest/media';
+import { hasReconstructionMetadata, isVerifiableOpenLicense } from '../ingest/media';
 import type { ResearchDraft } from '../schemas/draft';
 import type { ProvenanceSummary } from '../schemas/verification';
+import { attributionKey, citationLookup } from './citations';
 import {
   extractStrictDoi,
   normalizeUrlForMatch,
@@ -44,6 +45,7 @@ interface RawCitationRef {
   label?: string;
   url?: string;
   doi?: string;
+  year?: number;
 }
 
 function isValidPersistentHttpsUrl(rawUrl: string): boolean {
@@ -145,6 +147,7 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
       label: cit.label,
       url: cit.url,
       doi: cit.doi,
+      year: cit.year,
     });
   });
 
@@ -153,6 +156,7 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
       location: `summary.scientificEvaluation.citations[${idx}]`,
       label: cit.label,
       url: cit.url,
+      year: cit.year,
     });
   });
 
@@ -163,6 +167,7 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
           location: `story.chapters[${cIdx}].claims[${clIdx}].citations[${citIdx}]`,
           label: cit.label,
           url: cit.url,
+          year: cit.year,
         });
       });
     });
@@ -174,6 +179,7 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
         location: `specimens[${sIdx}].scientificEvaluation.citations[${citIdx}]`,
         label: cit.label,
         url: cit.url,
+        year: cit.year,
       });
     });
   });
@@ -205,6 +211,7 @@ export function runProvenanceGate(
     string,
     { resolved: boolean; status: number | null; errorReason?: string }
   >();
+  const lookupCitation = citationLookup(options.evidence);
 
   if (options.evidence) {
     for (const check of options.evidence.doiChecks) {
@@ -242,7 +249,7 @@ export function runProvenanceGate(
   for (const cit of rawCitations) {
     const rawDoi = cit.doi?.trim();
     const rawUrl = cit.url?.trim();
-    const key = `${rawDoi ?? ''}|${rawUrl ?? ''}|${cit.label ?? ''}`;
+    const key = `${rawDoi ?? ''}|${rawUrl ?? ''}|${cit.label ?? ''}|${cit.year ?? ''}`;
     if (seenCitationKeys.has(key)) {
       continue;
     }
@@ -302,6 +309,14 @@ export function runProvenanceGate(
       }
     }
 
+    const attribution = lookupCitation(cit);
+    if (citationOk && attribution &&
+        (attributionKey(cit.label ?? '') !== attributionKey(attribution.label) ||
+          (cit.year !== undefined && cit.year !== attribution.year))) {
+      citationOk = false;
+      failureReason = `Citation attribution mismatch at ${cit.location}: "${cit.label ?? 'unlabeled'}" conflicts with authoritative source "${attribution.label}".`;
+    }
+
     if (citationOk) {
       groundedCitations += 1;
     } else if (isTransientFailure) {
@@ -352,9 +367,16 @@ export function runProvenanceGate(
       asset.scientificEvaluation.verificationState === 'placeholder' &&
       asset.scientificEvaluation.status === 'observed'
     ) {
-      licenseErrors += 1;
       blockingIssues.push(
         `Media asset "${asset.id}" illegally combines verificationState="placeholder" with status="observed".`
+      );
+    }
+
+    // Older dossiers assigned fossil_photo to every Wikimedia file.
+    if (asset.kind === 'fossil_photo' && asset.scientificEvaluation.status === 'observed' &&
+        hasReconstructionMetadata(asset.alt.en)) {
+      blockingIssues.push(
+        `Media asset "${asset.id}" has reconstruction metadata inconsistent with an observed fossil photo. Refresh the dossier.`
       );
     }
 
@@ -363,9 +385,19 @@ export function runProvenanceGate(
       (asset.scientificEvaluation.verificationState === 'verified' ||
         asset.scientificEvaluation.status === 'observed')
     ) {
-      licenseErrors += 1;
       blockingIssues.push(
         `Concept illustration "${asset.id}" cannot claim verified/observed status.`
+      );
+    }
+
+    if (
+      (asset.kind === 'paleoart' ||
+        asset.kind === 'silhouette' ||
+        asset.kind === 'skeletal_diagram') &&
+      asset.scientificEvaluation.status === 'observed'
+    ) {
+      blockingIssues.push(
+        `Media asset "${asset.id}" (kind="${asset.kind}") cannot claim scientificEvaluation.status="observed".`
       );
     }
 
@@ -373,7 +405,6 @@ export function runProvenanceGate(
       scopeByMediaId.get(asset.id) === 'genus' &&
       asset.scientificEvaluation.status === 'observed'
     ) {
-      licenseErrors += 1;
       blockingIssues.push(
         `Genus-level media asset "${asset.id}" (taxonomicScope="genus") cannot claim scientificEvaluation.status="observed".`
       );

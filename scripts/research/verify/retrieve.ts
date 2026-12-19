@@ -15,6 +15,9 @@ import {
   type HttpCacheOptions,
 } from '../ingest/http-cache';
 import {
+  extractCrossrefAuthors,
+  extractEuropePmcAuthors,
+  formatAuthorCitationLabel,
   reconstructOpenAlexAbstract,
   scorePaleontologyWork,
 } from '../ingest/literature';
@@ -73,6 +76,8 @@ export interface DoiVerificationRecord {
   title: string | null;
   year: number | null;
   journal: string | null;
+  authors?: string[];
+  citationLabel?: string;
   resolvedUrl: string | null;
   oaStatus: OaStatus;
   accessStatus: AccessStatus | 'unresolvable';
@@ -107,6 +112,8 @@ export interface CounterEvidenceRecord {
   doi: string | null;
   url: string;
   year: number | null;
+  authors?: string[];
+  citationLabel?: string;
   oaStatus: OaStatus;
   accessStatus: AccessStatus;
   retrievedContentLevel: RetrievedContentLevel;
@@ -647,6 +654,7 @@ function parseCrossrefWork(item: Record<string, unknown>): {
   journal: string | null;
   year: number | null;
   url: string | null;
+  authors: string[];
 } {
   const doi = normalizeDoi(item.DOI);
   const rawTitle = Array.isArray(item.title) ? item.title[0] : item.title;
@@ -663,7 +671,8 @@ function parseCrossrefWork(item: Record<string, unknown>): {
   const dateParts = dateObj?.['date-parts'] as number[][] | undefined;
   const year = normalizeYear(dateParts?.[0]?.[0]) ?? null;
   const url = asNonEmptyString(item.URL) ?? (doi ? `https://doi.org/${doi}` : null);
-  return { doi, title, journal, year, url };
+  const authors = extractCrossrefAuthors(item);
+  return { doi, title, journal, year, url, authors };
 }
 
 async function fetchPrimaryWithVerifyCache(
@@ -905,6 +914,9 @@ async function resolveDoiEntry(
         | Record<string, unknown>
         | undefined)?.display_name
     );
+  const authors = crossrefFound && crItem?.doi?.toLowerCase() === doi.toLowerCase()
+    ? crItem.authors : [];
+  const citationLabel = formatAuthorCitationLabel(authors, year);
 
   const oaObj = (oaWork?.open_access as Record<string, unknown> | undefined) ?? {};
   const isOa = oaObj.is_oa === true;
@@ -1024,6 +1036,8 @@ async function resolveDoiEntry(
     url: isValidHttpUrl(resolvedUrl) ? resolvedUrl : `https://doi.org/${doi}`,
     doi,
     ...(year !== null ? { year } : {}),
+    ...(authors.length > 0 ? { authors } : {}),
+    ...(citationLabel ? { citationLabel } : {}),
     oaStatus,
     accessStatus,
     retrievedContentLevel,
@@ -1043,7 +1057,7 @@ async function resolveDoiEntry(
   const evidenceBlock = wrapUntrustedEvidence(
     sourceId,
     contentSha256 ?? 'metadata',
-    `Title: ${title} | DOI: ${doi} | Access: ${accessStatus} (${retrievedContentLevel})\n${finalExcerpt}`
+    `Title: ${title} | DOI: ${doi}${citationLabel ? ` | Citation: ${citationLabel}` : ''} | Access: ${accessStatus} (${retrievedContentLevel})\n${finalExcerpt}`
   );
 
   return {
@@ -1055,6 +1069,8 @@ async function resolveDoiEntry(
       title,
       year,
       journal,
+      ...(authors.length > 0 ? { authors } : {}),
+      ...(citationLabel ? { citationLabel } : {}),
       resolvedUrl,
       oaStatus,
       accessStatus,
@@ -1231,6 +1247,26 @@ export function buildCounterEvidenceQuery(binomialName: string): string {
   return `"${binomialName.trim()}" AND (debate OR reassessment OR phylogeny OR critique OR ontogeny)`;
 }
 
+// Preserve structured authors even when a duplicate Europe PMC hit is skipped.
+function europePmcAttribution(
+  items: Record<string, unknown>[],
+  doi: string | null,
+  fallbackYear: unknown
+) {
+  const item = doi && items.find((hit) => normalizeDoi(hit.doi)?.toLowerCase() === doi.toLowerCase());
+  return structuredAttribution(item || undefined, fallbackYear);
+}
+
+function structuredAttribution(item: Record<string, unknown> | undefined, fallbackYear?: unknown) {
+  const authors = item ? extractEuropePmcAuthors(item) : [];
+  const year = normalizeYear(item?.pubYear) ?? normalizeYear(fallbackYear);
+  const citationLabel = formatAuthorCitationLabel(authors, year);
+  return {
+    ...(year ? { year } : {}),
+    ...(authors.length ? { authors, citationLabel } : {}),
+  };
+}
+
 async function searchCounterEvidence(
   binomialName: string,
   options: VerifyRetrieveOptions,
@@ -1312,7 +1348,12 @@ async function searchCounterEvidence(
     const oaObj = (work.open_access as Record<string, unknown> | undefined) ?? {};
     const isOa = oaObj.is_oa === true;
     const oaStatus: OaStatus = isOa ? 'open' : oaObj.is_oa === false ? 'closed' : 'unknown';
-    const year = normalizeYear(work.publication_year) ?? null;
+    const attribution = europePmcAttribution(
+      epmcRes.body?.resultList?.result ?? [], doi, work.publication_year
+    );
+    const displayNames = Array.isArray(work.authorships)
+      ? work.authorships.slice(0, 3).map((entry) => asNonEmptyString(entry?.author?.display_name)).filter(Boolean)
+      : [];
     const sourceId = makeSlug(`counter-oa-${title}`, usedIds, 'counter-oa');
 
     let accessStatus: AccessStatus = abstractText
@@ -1328,7 +1369,7 @@ async function searchCounterEvidence(
     let contentSha256 = abstractText ? sha256Text(abstractText) : null;
     let extractedCharCount = abstractText ? abstractText.length : 0;
     let excerpt =
-      abstractText ?? `Counter-evidence bibliographic hit: ${title} (${year ?? 'n.d.'}).`;
+      abstractText ?? `Counter-evidence bibliographic hit: ${title} (${attribution.year ?? 'n.d.'}).`;
     let cacheRelativePath = oaRes.cacheRelativePath || null;
 
     const pmcid = extractPmcidFromWork(work);
@@ -1372,7 +1413,8 @@ async function searchCounterEvidence(
       title,
       doi,
       url,
-      year,
+      year: attribution.year ?? null,
+      ...attribution,
       oaStatus,
       accessStatus,
       retrievedContentLevel,
@@ -1390,7 +1432,7 @@ async function searchCounterEvidence(
         title,
         url,
         ...(doi ? { doi } : {}),
-        ...(year !== null ? { year } : {}),
+        ...attribution,
         oaStatus,
         accessStatus,
         retrievedContentLevel,
@@ -1406,7 +1448,7 @@ async function searchCounterEvidence(
       wrapUntrustedEvidence(
         sourceId,
         contentSha256 ?? 'metadata',
-        `Counter-evidence (OpenAlex): ${title}${doi ? ` | DOI: ${doi}` : ''}\n${clippedExcerpt}`
+        `Counter-evidence (OpenAlex): ${title}${attribution.citationLabel ? ` | Citation (Europe PMC): ${attribution.citationLabel}` : ''}${displayNames.length ? ` | Author display names (up to 3): ${displayNames.join('; ')}` : ''}${doi ? ` | DOI: ${doi}` : ''}\n${clippedExcerpt}`
       )
     );
   }
@@ -1437,6 +1479,8 @@ async function searchCounterEvidence(
     const isOpen = String(item.isOpenAccess ?? '').toUpperCase() === 'Y';
     const oaStatus: OaStatus = isOpen ? 'open' : item.isOpenAccess ? 'closed' : 'unknown';
     const year = normalizeYear(item.pubYear) ?? null;
+    const authors = extractEuropePmcAuthors(item);
+    const citationLabel = formatAuthorCitationLabel(authors, year);
     const url =
       (pmcid ? `https://europepmc.org/article/PMC/${pmcid}` : null) ??
       (doi ? `https://doi.org/${doi}` : `https://europepmc.org/search?query=${encodeURIComponent(query)}`);
@@ -1499,6 +1543,8 @@ async function searchCounterEvidence(
       doi,
       url,
       year,
+      ...(authors.length > 0 ? { authors } : {}),
+      ...(citationLabel ? { citationLabel } : {}),
       oaStatus,
       accessStatus,
       retrievedContentLevel,
@@ -1517,6 +1563,8 @@ async function searchCounterEvidence(
         url,
         ...(doi ? { doi } : {}),
         ...(year !== null ? { year } : {}),
+        ...(authors.length > 0 ? { authors } : {}),
+        ...(citationLabel ? { citationLabel } : {}),
         oaStatus,
         accessStatus,
         retrievedContentLevel,
@@ -1532,7 +1580,7 @@ async function searchCounterEvidence(
       wrapUntrustedEvidence(
         sourceId,
         contentSha256 ?? 'metadata',
-        `Counter-evidence (Europe PMC): ${title}${doi ? ` | DOI: ${doi}` : ''}\n${clippedExcerpt}`
+        `Counter-evidence (Europe PMC): ${title}${citationLabel ? ` | Citation: ${citationLabel}` : ''}${doi ? ` | DOI: ${doi}` : ''}\n${clippedExcerpt}`
       )
     );
   }
@@ -2050,6 +2098,9 @@ export async function executeFollowUpRequests(
       }
       if (doi) seenDois.add(doi.toLowerCase());
 
+      const attribution = europePmcAttribution(
+        epmcRes.body?.resultList?.result ?? [], doi, work.publication_year
+      );
       const bestOa = work.best_oa_location as Record<string, unknown> | undefined;
       const primaryLoc = work.primary_location as Record<string, unknown> | undefined;
       const oaPdfUrl = asNonEmptyString(bestOa?.pdf_url) ?? asNonEmptyString(primaryLoc?.pdf_url);
@@ -2160,9 +2211,7 @@ export async function executeFollowUpRequests(
           title,
           url,
           ...(doi ? { doi } : {}),
-          ...(normalizeYear(work.publication_year)
-            ? { year: normalizeYear(work.publication_year) }
-            : {}),
+          ...attribution,
           oaStatus,
           accessStatus,
           retrievedContentLevel,
@@ -2178,7 +2227,7 @@ export async function executeFollowUpRequests(
         wrapUntrustedEvidence(
           sourceId,
           contentSha256 ?? 'metadata',
-          `Follow-up search (${req.kind}: ${target}): ${title}\n${excerpt}`
+          `Follow-up search (${req.kind}: ${target}): ${title}${attribution.citationLabel ? ` | Citation (Europe PMC): ${attribution.citationLabel}` : ''}\n${excerpt}`
         )
       );
     }
@@ -2195,6 +2244,7 @@ export async function executeFollowUpRequests(
       }
       if (doi) seenDois.add(doi.toLowerCase());
 
+      const attribution = structuredAttribution(item);
       const pmcidRaw = asNonEmptyString(item.pmcid);
       const pmcid = pmcidRaw
         ? pmcidRaw.toUpperCase().startsWith('PMC')
@@ -2277,7 +2327,7 @@ export async function executeFollowUpRequests(
           title,
           url,
           ...(doi ? { doi } : {}),
-          ...(normalizeYear(item.pubYear) ? { year: normalizeYear(item.pubYear) } : {}),
+          ...attribution,
           oaStatus,
           accessStatus,
           retrievedContentLevel,
@@ -2293,7 +2343,7 @@ export async function executeFollowUpRequests(
         wrapUntrustedEvidence(
           sourceId,
           contentSha256 ?? 'metadata',
-          `Follow-up Europe PMC (${req.kind}: ${target}): ${title}\n${excerpt}`
+          `Follow-up Europe PMC (${req.kind}: ${target}): ${title}${attribution.citationLabel ? ` | Citation: ${attribution.citationLabel}` : ''}\n${excerpt}`
         )
       );
     }

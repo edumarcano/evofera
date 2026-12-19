@@ -30,7 +30,7 @@ Confirm Node `>= 24`, `codex --version`, strict JSON schema export, `unpdf`, and
 
 ## Guardrails
 
-- Keep `concurrency <= 2` (`DEFAULT_MAX_CONCURRENCY = 2`) and respect budget caps (`--max-calls`, `--max-tokens`, `--max-revisions`). Use `--extend-calls` / `--extend-tokens` on `resume` to add budget above historical `telemetry.jsonl` usage without clobbering `initialBudget`.
+- Keep `concurrency <= 2` (`DEFAULT_MAX_CONCURRENCY = 2`) and respect budget caps (`--max-calls`, `--max-tokens`, `--max-revisions`). For `blocked_budget_exhausted`, obtain authorization before using `resume --retry-failed` with `--extend-calls` or `--extend-tokens` above recorded usage. For `blocked_rate_limit`, wait for provider availability before retrying.
 - Prefer `--stage-only` first so candidate bundles and evidence land under `tmp/pipeline-runs/<runId>/staged/<slug>/` for review before live promotion. Per-revision artifacts are preserved immutably under `tmp/pipeline-runs/<runId>/artifacts/<slug>/revisions/rev-<n>/`.
 - Use `--strict-no-caveats` when `pass_with_caveats` is unacceptable and only `"pass"` should promote.
 - Use `--allow-update` only when intentionally replacing an existing bundle under `src/content/bundles/<slug>.json`.

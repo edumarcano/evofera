@@ -99,7 +99,7 @@ import {
   retrieveVerificationEvidence,
   type VerificationEvidenceBundle,
 } from '../verify/retrieve';
-import { computeVerifiedSourceDigest, verifySpeciesDraft } from '../verify/verifier';
+import { computeVerifiedSourceDigest, verifySpeciesDraft, type VerifyRoundCheckpoint } from '../verify/verifier';
 
 export const DEFAULT_PIPELINE_RUNS_ROOT = path.resolve(
   process.cwd(),
@@ -423,6 +423,9 @@ export function buildMediaAssetsForDraft(
         : candidate.url;
     const isGenusScoped = candidate.taxonomicScope === 'genus';
 
+    const isReconstruction = candidate.isConceptIllustration ||
+      candidate.kind === 'paleoart' || candidate.kind === 'silhouette' ||
+      candidate.kind === 'skeletal_diagram';
     assets.push(
       MediaAssetRecordSchema.parse({
         id: candidate.id,
@@ -445,10 +448,7 @@ export function buildMediaAssetsForDraft(
           derivativesPermitted,
         },
         scientificEvaluation: {
-          status:
-            candidate.isConceptIllustration || isGenusScoped
-              ? 'inferred'
-              : 'observed',
+          status: isGenusScoped ? 'inferred' : isReconstruction ? 'model_reconstruction' : 'observed',
           verificationState: 'provisional',
           evidenceBasis: isGenusScoped
             ? `${candidate.sourceName} open-licensed media candidate (genus-level representative; not species-specific observation).`
@@ -1260,11 +1260,12 @@ async function executeWorkflowStage(
     const existingEvidence =
       evidenceMeta?.revisionCount === ctx.revisionCount &&
       evidenceMeta?.draftDigest === draftDigest
-        ? readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
-          readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
+        ? readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
+          readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
           undefined
         : undefined;
 
+    const checkpointPath = path.join(revDir, 'verify-checkpoint.json');
     let lastVerifyTelemetry: RunTelemetryRecord | undefined;
     let lastBudgetStatus: BudgetCheckResult | undefined;
 
@@ -1278,6 +1279,9 @@ async function executeWorkflowStage(
         runner: wf.runner,
         modelOverrides: wf.modelOverrides,
         evidence: existingEvidence,
+        revisionCount: ctx.revisionCount,
+        checkpoint: readJsonIfExists<VerifyRoundCheckpoint>(checkpointPath) ?? undefined,
+        onCheckpoint: (checkpoint) => atomicWriteJsonFile(checkpointPath, checkpoint),
         retrieveOptions: retrieveOpts,
         priorFollowUpRoundsUsed: ctx.priorFollowUpRoundsUsed ?? 0,
         maxRetries: 0,
@@ -1291,24 +1295,28 @@ async function executeWorkflowStage(
 
     if (!verifyRes.ok || !verifyRes.report || !verifyRes.claimTraceability) {
       if (
+        verifyRes.failureKind === 'budget_exhausted' ||
         verifyRes.failureKind === 'rate_limit' ||
         (lastBudgetStatus &&
           !lastBudgetStatus.allowed &&
           verifyRes.failureKind !== 'auth_error')
       ) {
+        const exhausted = verifyRes.failureKind === 'budget_exhausted' ||
+          (verifyRes.failureKind !== 'rate_limit' &&
+            lastBudgetStatus?.allowed === false && lastBudgetStatus.status === 'blocked_budget_exhausted');
         return {
           ok: false,
-          failureKind: 'rate_limit',
+          failureKind: exhausted ? 'budget_exhausted' : 'rate_limit',
           ownerInterventionRequired: true,
           followUpRoundsExecuted: verifyRes.followUpRoundsExecuted,
           nextState: {
-            status: 'blocked_rate_limit',
+            status: exhausted ? 'blocked_budget_exhausted' : 'blocked_rate_limit',
             speciesSlug: ctx.speciesSlug,
             blockedStage: 'verify',
             reason:
               lastBudgetStatus && !lastBudgetStatus.allowed
                 ? lastBudgetStatus.reason
-                : verifyRes.error ?? 'Verification rate limited.',
+                : verifyRes.error ?? 'Verification halted by invocation limit.',
             ownerInterventionRequired: true,
             updatedAt: now,
           },
@@ -1421,8 +1429,14 @@ async function executeWorkflowStage(
       );
       const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
       const impact = readJsonIfExists<AssessPublicationImpactResult>(impactPath);
-      const existingReport =
-        readJsonIfExists<VerificationReport>(
+      // The first-write archives may predate a verifier input change on resume.
+      // Only a completed checkpoint for this revision selects the active output pair.
+      const active = readJsonIfExists<VerifyRoundCheckpoint>(
+        path.join(revDir, 'verify-checkpoint.json')
+      )?.phase === 'complete';
+      const existingReport = active
+        ? requireJsonArtifact(reportPath, 'verification-report.json')
+        : readJsonIfExists<VerificationReport>(
           path.join(revDir, 'verification-report.json')
         ) ?? readJsonIfExists<VerificationReport>(reportPath);
       const report = existingReport
@@ -1455,8 +1469,9 @@ async function executeWorkflowStage(
         readJsonIfExists<ProvenanceGateResult>(
           path.join(revDir, 'provenance-report.json')
         ) ?? readJsonIfExists<ProvenanceGateResult>(provenancePath);
-      const priorEvidence =
-        readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+      const priorEvidence = active
+        ? requireJsonArtifact<VerificationEvidenceBundle>(evidencePath, 'verify-evidence.json')
+        : readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
         readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
         readJsonIfExists<VerificationEvidenceBundle>(evidencePath) ??
         undefined;
@@ -1747,6 +1762,7 @@ async function executeConfiguredRun(
     maxRetries: wf.config.maxRetries,
     runsDir: wf.runsRoot,
     budgetTracker: wf.budgetTracker,
+    verifyChecksBudgetPerCall: true,
     simulateInterruptAfterStage: options.simulateInterruptAfterStage,
   });
 
@@ -2492,6 +2508,7 @@ export async function resumeRun(
     for (const rec of Object.values(loadedState.species)) {
       if (
         rec.workItem.status === 'failed' ||
+        rec.workItem.status === 'blocked_budget_exhausted' ||
         rec.workItem.status === 'blocked_rate_limit'
       ) {
         rec.workItem = {

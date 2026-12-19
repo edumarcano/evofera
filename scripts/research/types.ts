@@ -29,6 +29,7 @@ export type WorkItemStatus =
   | 'blocked_paywall'
   | 'blocked_verification_failed'
   | 'blocked_rate_limit'
+  | 'blocked_budget_exhausted'
   | 'failed';
 
 export type WorkerRole = 'research' | 'verify' | 'localize';
@@ -218,6 +219,14 @@ export type WorkItemState =
     }
   | {
       status: 'blocked_rate_limit';
+      speciesSlug: string;
+      blockedStage: PipelineStage;
+      reason: string;
+      ownerInterventionRequired: boolean;
+      updatedAt: string;
+    }
+  | {
+      status: 'blocked_budget_exhausted';
       speciesSlug: string;
       blockedStage: PipelineStage;
       reason: string;

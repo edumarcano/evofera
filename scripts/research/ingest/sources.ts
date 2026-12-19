@@ -53,6 +53,7 @@ export interface IngestedSourceRecord {
   url: string;
   doi?: string;
   year?: number;
+  authors?: string[];
   provider: LiteratureProvider | 'explicit_url';
   oaStatus: OaStatus;
   retrievedContentLevel: RetrievedContentLevel;
@@ -320,6 +321,7 @@ export async function ingestSpeciesSources(
       ...(normalizeYear(work.publicationYear) !== undefined
         ? { year: normalizeYear(work.publicationYear) }
         : {}),
+      ...(work.authors ? { authors: work.authors } : {}),
       provider: work.provider,
       oaStatus: work.oaStatus,
       retrievedContentLevel: work.retrievedContentLevel,
@@ -352,6 +354,7 @@ export async function ingestSpeciesSources(
       url: entry.url,
       ...(entry.doi ? { doi: entry.doi } : {}),
       ...(entry.year !== undefined ? { year: entry.year } : {}),
+      ...(entry.authors ? { authors: entry.authors } : {}),
       provider: entry.provider,
       oaStatus: entry.oaStatus,
       retrievedContentLevel: entry.retrievedContentLevel,

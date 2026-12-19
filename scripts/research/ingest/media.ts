@@ -6,6 +6,12 @@ import {
   type HttpCacheOptions,
 } from './http-cache';
 
+export type MediaCandidateKind =
+  | 'paleoart'
+  | 'fossil_photo'
+  | 'skeletal_diagram'
+  | 'silhouette';
+
 export interface MediaCandidate {
   source: 'wikimedia' | 'phylopic';
   title: string;
@@ -16,6 +22,8 @@ export interface MediaCandidate {
   attribution: string;
   mimeType?: string;
   taxonomicScope?: 'species' | 'genus';
+  kind: MediaCandidateKind;
+  isConceptIllustration: boolean;
 }
 
 export interface MediaSearchResult {
@@ -100,6 +108,51 @@ function isImageMimeAllowed(mime: string | null | undefined): boolean {
   return lower.startsWith('image/');
 }
 
+const SKELETAL_DIAGRAM_RE =
+  /\b(?:skeletal\s+(?:diagram|drawing|illustration|schematic|reconstruction|figure|chart)|osteolog(?:y|ical)\s+(?:diagram|drawing|illustration|figure)|bone\s+(?:drawing|diagram|illustration)|anatomical\s+(?:diagram|drawing|illustration)|skull\s+(?:diagram|drawing))\b/i;
+
+const RECONSTRUCTION_RE =
+  /\b(?:restorations?|reconstruct(?:ions?|ed)|pala?eoart|artist['’]?s?\s+impression|paintings?|sketch|artwork|cgi|render(?:ing)?|models?|illustrations?|drawings?|diagrams?|sculpture|figurine|diorama|casts?|replicas?)\b/i;
+
+const DERIVED_IMAGE_RE =
+  /\b(?:art|watercolou?rs?|based\s+on|(?:adapted|derived|traced|copied)\s+from|inspired\s+by)\b/i;
+
+const SPECIMEN_PHOTO_RE =
+  /^(?:File:\s*)?(?:an?\s+)?photo(?:graph)?s?\s+of\s+(?:[\p{L}\d]+\s+){0,6}(?:fossils?|specimens?|holotype|paratype|lectotype|neotype)\b/iu;
+
+export function hasReconstructionMetadata(text: string): boolean {
+  const normalized = text.replace(/[_-]+/g, ' ');
+  return RECONSTRUCTION_RE.test(normalized) || DERIVED_IMAGE_RE.test(normalized) ||
+    /\bsilhouettes?\b/i.test(normalized) ||
+    SKELETAL_DIAGRAM_RE.test(normalized);
+}
+
+export function classifyWikimediaMedia(input: {
+  title?: string;
+  objectName?: string;
+  imageDescription?: string;
+  categories?: string;
+}): Pick<MediaCandidate, 'kind' | 'isConceptIllustration'> {
+  const subjects = [input.title, input.objectName, input.imageDescription]
+    .filter((v): v is string => typeof v === 'string')
+    .map(value => stripHtmlTags(value).replace(/[_-]+/g, ' '));
+  const combined = subjects.join(' ') + ' ' + stripHtmlTags(input.categories ?? '').replace(/[_-]+/g, ' ');
+  if (/\bsilhouettes?\b/i.test(combined)) {
+    return { kind: 'silhouette', isConceptIllustration: false };
+  }
+  if (SKELETAL_DIAGRAM_RE.test(combined)) {
+    return { kind: 'skeletal_diagram', isConceptIllustration: false };
+  }
+
+  // Categories alone describe related topics. Require explicit subject evidence
+  // for a specimen photograph and give conflicting reconstruction cues priority.
+  if (!hasReconstructionMetadata(combined) && subjects.some(field => SPECIMEN_PHOTO_RE.test(field))) {
+    return { kind: 'fossil_photo', isConceptIllustration: false };
+  }
+
+  return { kind: 'paleoart', isConceptIllustration: true };
+}
+
 export async function searchWikimediaCommons(
   binomialName: string,
   options: MediaFetchOptions = {}
@@ -171,15 +224,25 @@ export async function searchWikimediaCommons(
       'Wikimedia Commons contributor';
     const attribution = stripHtmlTags(rawAttribution) || 'Wikimedia Commons contributor';
 
+    const title = asNonEmptyString(page.title) ?? 'Wikimedia Commons file';
+    const classification = classifyWikimediaMedia({
+      title,
+      objectName: meta.ObjectName?.value,
+      imageDescription: meta.ImageDescription?.value,
+      categories: meta.Categories?.value,
+    });
+
     candidates.push({
       source: 'wikimedia',
-      title: asNonEmptyString(page.title) ?? 'Wikimedia Commons file',
+      title,
       url: info.url,
       descriptionUrl: asNonEmptyString(info.descriptionurl) ?? undefined,
       licenseShortName: licenseShortName || 'Open license',
       licenseUrl,
       attribution,
       taxonomicScope: 'species',
+      kind: classification.kind,
+      isConceptIllustration: classification.isConceptIllustration,
       ...(info.mime ? { mimeType: info.mime } : {}),
     });
   }
@@ -266,6 +329,8 @@ async function queryPhylopicByName(
       licenseUrl,
       attribution: asNonEmptyString(item.attribution) ?? 'PhyloPic contributor',
       taxonomicScope,
+      kind: 'silhouette',
+      isConceptIllustration: false,
     });
   }
 
