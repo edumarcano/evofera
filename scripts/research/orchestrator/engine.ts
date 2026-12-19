@@ -123,6 +123,8 @@ export interface OrchestratorRunOptions {
   maxRetries?: number;
   runsDir?: string;
   budgetTracker?: BudgetTracker;
+  /** The verifier checks before each invocation, allowing offline checkpoint replay. */
+  verifyChecksBudgetPerCall?: boolean;
   simulateInterruptAfterStage?: InterruptPoint;
 }
 
@@ -148,6 +150,7 @@ const TERMINAL_BLOCKED_OR_FAILED_STATUSES: ReadonlySet<WorkItemStatus> = new Set
   'blocked_paywall',
   'blocked_verification_failed',
   'blocked_rate_limit',
+  'blocked_budget_exhausted',
   'failed',
 ]);
 
@@ -161,6 +164,7 @@ function isRunHaltingStatus(
 ): boolean {
   if (
     workItem.status === 'blocked_rate_limit' ||
+    workItem.status === 'blocked_budget_exhausted' ||
     failureKind === 'rate_limit' ||
     failureKind === 'auth_error'
   ) {
@@ -312,6 +316,7 @@ function describeWorkItemFailure(workItem: WorkItemState): FailureSummaryEntry |
         ownerInterventionRequired: false,
         updatedAt: workItem.updatedAt,
       };
+    case 'blocked_budget_exhausted':
     case 'blocked_rate_limit':
       return {
         speciesSlug: workItem.speciesSlug,
@@ -415,17 +420,20 @@ export class OrchestratorEngine {
     }> => {
       if (options.budgetTracker) {
         const budgetDecision = options.budgetTracker.canInvoke();
-        if (!budgetDecision.allowed) {
+        if (!budgetDecision.allowed && !(
+          stage === 'verify' && options.verifyChecksBudgetPerCall &&
+          budgetDecision.status === 'blocked_budget_exhausted'
+        )) {
           const now = new Date().toISOString();
           return {
             haltedByBudget: true,
             attempts: 0,
             outcome: {
               ok: false,
-              failureKind: 'rate_limit',
+              failureKind: budgetDecision.code === 'RATE_LIMITED' ? 'rate_limit' : 'budget_exhausted',
               ownerInterventionRequired: true,
               nextState: {
-                status: 'blocked_rate_limit',
+                status: budgetDecision.status,
                 speciesSlug: record.speciesSlug,
                 blockedStage: stage,
                 reason: budgetDecision.reason,
@@ -487,10 +495,10 @@ export class OrchestratorEngine {
               attempts,
               outcome: {
                 ...outcome,
-                failureKind: 'rate_limit',
+                failureKind: budgetStatus.code === 'RATE_LIMITED' ? 'rate_limit' : 'budget_exhausted',
                 ownerInterventionRequired: true,
                 nextState: {
-                  status: 'blocked_rate_limit',
+                  status: budgetStatus.status,
                   speciesSlug: record.speciesSlug,
                   blockedStage: stage,
                   reason: budgetStatus.reason,
@@ -665,7 +673,9 @@ export class OrchestratorEngine {
             state.haltedReason =
               outcome.nextState.status === 'failed'
                 ? outcome.nextState.message
-                : 'Run halted.';
+                : outcome.nextState.status === 'blocked_budget_exhausted'
+                  ? outcome.nextState.reason
+                  : 'Run halted.';
             halted = true;
           }
           shouldStopSpecies = true;

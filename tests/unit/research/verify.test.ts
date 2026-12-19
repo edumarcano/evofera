@@ -12,6 +12,7 @@ import type {
 import type { ResearchDraft } from '../../../scripts/research/schemas/draft';
 import { ClaimTraceabilitySchema } from '../../../scripts/research/schemas/evidence';
 import { verifyStrictJsonSchema } from '../../../scripts/research/schemas/strict';
+import { citationLookup } from '../../../scripts/research/verify/citations';
 import { runProvenanceGate } from '../../../scripts/research/verify/provenance-gate';
 import {
   assertIsolatedVerifyCacheDir,
@@ -19,7 +20,10 @@ import {
   executeFollowUpRequests,
   retrieveVerificationEvidence,
 } from '../../../scripts/research/verify/retrieve';
-import { verifySpeciesDraft } from '../../../scripts/research/verify/verifier';
+import {
+  verifySpeciesDraft,
+  type VerifyRoundCheckpoint,
+} from '../../../scripts/research/verify/verifier';
 
 const tempDirs: string[] = [];
 function makeTempDir(prefix: string): string {
@@ -216,6 +220,7 @@ function createFixtureFetch(options: { unresolvableDoi?: boolean } = {}): {
         JSON.stringify({
           message: {
             DOI: '10.1038/trex-1905',
+            author: [{ family: 'Osborn' }],
             title: ['Tyrannosaurus and other Cretaceous carnivorous dinosaurs'],
             'container-title': ['Bulletin of the AMNH'],
             published: { 'date-parts': [[1905]] },
@@ -280,6 +285,12 @@ function createFixtureFetch(options: { unresolvableDoi?: boolean } = {}): {
         JSON.stringify({
           resultList: {
             result: [
+              {
+                title: 'Ontogeny and phylogeny reassessment of Tyrannosaurus rex',
+                doi: '10.1000/trex-ontogeny',
+                pubYear: '2024',
+                authorList: { author: [{ lastName: 'Researcher' }] },
+              },
               {
                 id: 'EPMC-1',
                 title: 'Critique of bite force reconstruction in Tyrannosaurus rex',
@@ -473,6 +484,9 @@ describe('verify/retrieve.ts isolated cache & bounded follow-up', () => {
     existsSpy.mockRestore();
     readSpy.mockRestore();
 
+    const sharedDoi = evidence.counterEvidence.filter((item) => item.doi === '10.1000/trex-ontogeny');
+    expect(sharedDoi).toHaveLength(1);
+    expect(sharedDoi[0]?.citationLabel).toBe('Researcher, 2024');
     expect(evidence.sourcesManifest.sources.length).toBeGreaterThan(0);
     expect(evidence.sourcesManifestDigest).toMatch(/^[a-f0-9]{64}$/);
     expect(evidence.counterEvidenceQuery).toBe(
@@ -611,7 +625,7 @@ describe('verify/provenance-gate.ts deterministic checks', () => {
 
     expect(result.passed).toBe(false);
     expect(result.ungroundedCitations).toBeGreaterThanOrEqual(1);
-    expect(result.licenseErrors).toBeGreaterThanOrEqual(4);
+    expect(result.licenseErrors).toBe(3);
     expect(result.coordinateErrors).toBe(1);
     expect(result.crossReferenceErrors).toBeGreaterThanOrEqual(2);
     expect(result.blockingIssues.some((msg) => msg.includes('Malformed DOI'))).toBe(true);
@@ -812,9 +826,11 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
       },
     };
 
+    const checkpoints: VerifyRoundCheckpoint[] = [];
     const result = await verifySpeciesDraft(
       { draft, mediaAssets, runId: 'run-pass-1' },
       {
+        onCheckpoint: (cp) => checkpoints.push(cp),
         runner: stubRunner,
         retrieveOptions: {
           cacheDir: verifyCacheDir,
@@ -835,7 +851,36 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
     expect(result.claimTraceability).toBeDefined();
     expect(ClaimTraceabilitySchema.safeParse(result.claimTraceability).success).toBe(true);
     expect(result.claimTraceability!.claims).toHaveLength(5);
+    expect(result.evidence?.doiChecks[0]?.citationLabel).toBe('Osborn, 1905');
     expect(result.telemetry).toHaveLength(2);
+
+    expect(checkpoints).toHaveLength(3);
+    const checkpoint = JSON.parse(JSON.stringify(checkpoints[2])) as VerifyRoundCheckpoint;
+    const resumed = await verifySpeciesDraft({ draft, mediaAssets }, { runner: stubRunner, checkpoint });
+    expect(resumed.report).toEqual(result.report);
+    expect(resumed.evidence).toEqual(result.evidence);
+    expect(resumed.telemetry).toEqual([]);
+    expect(callCount).toBe(2);
+
+    for (const change of [
+      { draft: { ...draft, summary: { ...draft.summary, hook: { en: 'Changed hook' } } } },
+      { mediaAssets: [] },
+      { revisionCount: 1 },
+      { modelOverrides: { model: 'another-model' } },
+      { evidence: result.evidence },
+      { checkpoint: { ...checkpoint, report: { ...checkpoint.report, verdict: 'fail' as const } } },
+    ]) {
+      const stale = await verifySpeciesDraft(
+        { draft, mediaAssets, ...change },
+        {
+          runner: stubRunner, checkpoint, ...change,
+          retrieveOptions: { cacheDir: verifyCacheDir, fetchImpl, lookupImpl: publicDnsLookup },
+          budgetCheck: () => ({ allowed: false, status: 'blocked_budget_exhausted', code: 'CALL_CAP_REACHED', reason: 'test' }),
+        }
+      );
+      expect(stale.ok).toBe(false);
+      expect(stale.error).toBe('test');
+    }
   });
 
   it('blocks with fail when evaluateCaveatsEligibility fails (unresolvable DOI despite optimistic model verdict)', async () => {
@@ -973,10 +1018,12 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
 
     // 1. budgetCheck allows round-0, then blocks mid-stage before round-1
     let budgetCalls = 0;
+    const checkpoints: VerifyRoundCheckpoint[] = [];
     const midStageBlocked = await verifySpeciesDraft(
       { draft, mediaAssets, runId: 'run-budget-mid' },
       {
         runner: round0WithFollowUpRunner,
+        onCheckpoint: (cp) => checkpoints.push(cp),
         retrieveOptions: {
           cacheDir: verifyCacheDir,
           fetchImpl,
@@ -988,7 +1035,7 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
           if (budgetCalls === 1) return { allowed: true };
           return {
             allowed: false,
-            status: 'blocked_rate_limit',
+            status: 'blocked_budget_exhausted',
             code: 'CALL_CAP_REACHED',
             reason: 'Call budget cap reached before round-1.',
           };
@@ -1000,11 +1047,24 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
     );
 
     expect(midStageBlocked.ok).toBe(false);
-    expect(midStageBlocked.failureKind).toBe('rate_limit');
+    expect(midStageBlocked.failureKind).toBe('budget_exhausted');
     expect(midStageBlocked.error).toContain('before round-1');
     expect(midStageBlocked.followUpRoundsExecuted).toBe(0);
     expect(round0Calls).toBe(1);
     expect(observedTelemetry).toHaveLength(1);
+
+    expect(checkpoints[0]?.phase).toBe('awaiting_retrieval');
+    const resumed = await verifySpeciesDraft(
+      { draft, mediaAssets, runId: 'run-budget-resume' },
+      {
+        runner: round0WithFollowUpRunner,
+        checkpoint: checkpoints[0],
+        retrieveOptions: { cacheDir: verifyCacheDir, fetchImpl, lookupImpl: publicDnsLookup },
+      }
+    );
+    expect(resumed.ok).toBe(true);
+    expect(resumed.followUpRoundsExecuted).toBe(1);
+    expect(round0Calls).toBe(2);
 
     // 2. priorFollowUpRoundsUsed: 1 disables follow-up even when runner emits followUpRequests
     const priorUsedRes = await verifySpeciesDraft(
@@ -1398,7 +1458,8 @@ describe('Phase 5B Packet 5C verify retrieval & provenance gate regressions', ()
     });
     expect(badHero.passed).toBe(false);
     expect(badHero.crossReferenceErrors).toBeGreaterThanOrEqual(2);
-    expect(badHero.licenseErrors).toBeGreaterThanOrEqual(1);
+    expect(badHero.licenseErrors).toBe(0);
+    expect(badHero.blockingIssues.some(issue => issue.includes('Genus-level media asset'))).toBe(true);
 
     // 3. Distinguish transient HTTP 429/503/timeout from 404/invalid URLs
     const transientGate = runProvenanceGate(draft, {
@@ -1489,5 +1550,191 @@ describe('Phase 5B Packet 5C verify retrieval & provenance gate regressions', ()
       'https://paleobiodb.org/data1.2/colls/single.json?id=404&show=loc,paleoloc,strat,ages,ref'
     );
     expect(urls.every((u) => !u.includes('/classic/'))).toBe(true);
+  });
+});
+
+describe('Phase 5B Packet 6A: media classification gate, citation attribution gate, and verify round checkpoints', () => {
+  it('blocks legacy Wikimedia reconstructions stored as observed fossil photos', () => {
+    const gate = runProvenanceGate(buildSampleDraft(), {
+      mediaAssets: [{
+        ...buildValidMediaAssets()[0]!,
+        alt: { en: 'File:Ankylosaurus_magniventris_reconstruction.png' },
+      }],
+      resolvedDois: ['10.1038/trex-1905'],
+    });
+    expect(gate.blockingIssues.some(issue => issue.includes('reconstruction metadata'))).toBe(true);
+  });
+
+  it('rejects observed status on paleoart, silhouette, and skeletal_diagram media assets', () => {
+    const draft = buildSampleDraft();
+    const baseMedia = buildValidMediaAssets()[0]!;
+
+    for (const kind of ['paleoart', 'silhouette', 'skeletal_diagram'] as const) {
+      const gate = runProvenanceGate(draft, {
+        mediaAssets: [
+          {
+            ...baseMedia,
+            kind,
+            isConceptIllustration: kind === 'paleoart',
+            scientificEvaluation: {
+              ...baseMedia.scientificEvaluation,
+              status: 'observed',
+              verificationState: 'provisional',
+            },
+          },
+        ],
+        resolvedDois: ['10.1038/trex-1905'],
+        groundedSourceUrls: [
+          'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+        ],
+      });
+      expect(gate.passed).toBe(false);
+      expect(gate.licenseErrors).toBe(0);
+      expect(
+        gate.blockingIssues.some((issue) => issue.includes(`kind="${kind}"`))
+      ).toBe(true);
+    }
+  });
+
+  it('does not attribute shared URL aliases or generic searches to a single work', () => {
+    const url = 'https://journal.example.org/volume';
+    const smith = { doi: '10.1000/smith', url, authors: ['Smith'], year: 2021 };
+    const brown = { doi: '10.1000/brown', url: url + '/', authors: ['Brown'], year: 2022 };
+    const incomplete = { ...brown, authors: undefined };
+    expect(citationLookup(undefined, [smith, incomplete])({ url })).toBeUndefined();
+    expect(citationLookup(undefined, [incomplete, smith])({ url })).toBeUndefined();
+    const lookup = citationLookup(undefined, [smith, brown, smith]);
+    expect(lookup({ url })).toBeUndefined();
+    expect(lookup(brown)).toEqual({ label: 'Brown, 2022', year: 2022 });
+    const search = 'https://europepmc.org/search?query=osteology';
+    expect(citationLookup(undefined, [{ ...smith, url: search }])({ url: search })).toBeUndefined();
+  });
+
+  it('preserves structured Europe PMC follow-up attribution for revision and verification', async () => {
+    const result = await executeFollowUpRequests(
+      [{ kind: 'search_source', target: 'osteology', reason: 'Find primary evidence.' }],
+      {
+        cacheDir: makeTempDir('evofera-verify-epmc-'),
+        maxRetries: 0,
+        fetchImpl: async (input) => String(input).includes('europepmc')
+          ? Response.json({ resultList: { result: [{
+              title: 'Osteology', pubYear: '2022', doi: '10.1000/brown',
+              authorList: { author: [{ lastName: 'Brown' }] },
+            }] } })
+          : Response.json({ results: [] }),
+      }
+    );
+    expect(result.sources[0]).toMatchObject({
+      authors: ['Brown'], year: 2022, citationLabel: 'Brown, 2022',
+    });
+    expect(result.evidenceBlocks[0]).toContain('Brown, 2022');
+  });
+
+  it('rejects citation attribution mismatch against authoritative evidence authors/year', () => {
+    const draft = buildSampleDraft({
+      citations: [
+        {
+          label: 'Arbour et al., 2018',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: 2018,
+        },
+      ],
+    });
+    draft.summary.scientificEvaluation.citations = [
+      {
+        label: 'Arbour et al., 2018',
+        url: 'https://doi.org/10.7717/peerj.5016',
+      },
+    ];
+    draft.story.chapters[0]!.claims[0]!.citations = [
+      {
+        label: 'Arbour et al., 2018',
+        url: 'https://doi.org/10.7717/peerj.5016',
+      },
+    ];
+    draft.specimens[0]!.scientificEvaluation.citations = [
+      {
+        label: 'Arbour et al., 2018',
+        url: 'https://doi.org/10.7717/peerj.5016',
+      },
+    ];
+
+    const gate = runProvenanceGate(draft, {
+      mediaAssets: buildValidMediaAssets(),
+      groundedSourceUrls: [
+        'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+      ],
+      evidence: {
+        speciesSlug: 'tyrannosaurus-rex',
+        binomialName: 'Tyrannosaurus rex',
+        targetSnapshotId: 'maastrichtian-70ma',
+        cacheDir: makeTempDir('evofera-verify-attr-'),
+        retrievedAt: new Date().toISOString(),
+        counterEvidenceQuery: '"Tyrannosaurus rex"',
+        pbdb: null,
+        doiChecks: [
+          {
+            doi: '10.7717/peerj.5016',
+            validFormat: true,
+            crossrefFound: true,
+            openalexFound: true,
+            title: 'Ankylosaurid cranial osteology',
+            year: 2018,
+            journal: 'PeerJ',
+            authors: ['Wiersma', 'Irmis'],
+            citationLabel: 'Wiersma and Irmis, 2018',
+            resolvedUrl: 'https://peerj.com/articles/5016/',
+            oaStatus: 'open',
+            accessStatus: 'open_access',
+            retrievedContentLevel: 'full_text',
+            pdfExtractionStatus: 'not_applicable',
+            contentSha256: 'a'.repeat(64),
+            extractedCharCount: 1200,
+            excerpt: 'Detailed description.',
+            sourceId: 'doi-10-7717-peerj-5016',
+          },
+        ],
+        primaryUrlChecks: [],
+        counterEvidence: [],
+        groundedSourceUrls: [
+          'https://doi.org/10.7717/peerj.5016',
+          'https://peerj.com/articles/5016/',
+        ],
+        sourcesManifest: {
+          schemaVersion: 1,
+          speciesSlug: 'tyrannosaurus-rex',
+          generatedAt: new Date().toISOString(),
+          sources: [
+            {
+              id: 'doi-10-7717-peerj-5016',
+              title: 'Ankylosaurid cranial osteology',
+              url: 'https://peerj.com/articles/5016/',
+              doi: '10.7717/peerj.5016',
+              year: 2018,
+              authors: ['Wiersma', 'Irmis'],
+              citationLabel: 'Wiersma and Irmis, 2018',
+              oaStatus: 'open',
+              accessStatus: 'open_access',
+              retrievedContentLevel: 'full_text',
+              pdfExtractionStatus: 'not_applicable',
+              contentSha256: 'a'.repeat(64),
+              extractedCharCount: 1200,
+              cacheRelativePath: null,
+              retrievedAt: new Date().toISOString(),
+            },
+          ],
+        },
+        sourcesManifestDigest: 'b'.repeat(64),
+        evidenceBlocks: [],
+        notes: [],
+      },
+    });
+
+    expect(gate.passed).toBe(false);
+    expect(gate.ungroundedCitations).toBeGreaterThanOrEqual(1);
+    expect(
+      gate.blockingIssues.some((issue) => issue.includes('Wiersma and Irmis, 2018'))
+    ).toBe(true);
   });
 });

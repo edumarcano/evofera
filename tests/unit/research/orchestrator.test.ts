@@ -658,7 +658,7 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(abstractPassing.rules[1].passed).toBe(true);
   });
 
-  it('enforces BudgetTracker caps, appends telemetry.jsonl, retries transient_transport once, and halts on auth_error / blocked_rate_limit with failure-summary.json', async () => {
+  it('enforces BudgetTracker caps, appends telemetry.jsonl, retries transient_transport once, and halts on auth_error / blocked_budget_exhausted with failure-summary.json', async () => {
     const telemetryPath = path.join(tmpDir, 'telemetry.jsonl');
     const tracker = new BudgetTracker({
       maxCalls: 3,
@@ -714,15 +714,23 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     });
     expect(call2.budgetStatus).toMatchObject({
       allowed: false,
-      status: 'blocked_rate_limit',
+      status: 'blocked_budget_exhausted',
       code: 'TOKEN_CAP_REACHED',
+    });
+
+    const limited = new BudgetTracker({ maxCalls: 1, telemetryPath: path.join(tmpDir, 'limited.jsonl') });
+    expect(limited.recordCall({
+      ...call2.entry, quotaSignal: { remainingPct: 0, rateLimited: true },
+    }).budgetStatus).toMatchObject({ status: 'blocked_rate_limit', code: 'RATE_LIMITED' });
+    expect(new BudgetTracker({ maxCalls: 1, initialCalls: 1 }).canInvoke()).toMatchObject({
+      status: 'blocked_budget_exhausted', code: 'CALL_CAP_REACHED',
     });
 
     const lines = fs.readFileSync(telemetryPath, 'utf8').trim().split('\n');
     expect(lines).toHaveLength(2);
     expect(JSON.parse(lines[0]!).totalTokens).toBe(600);
 
-    // Orchestrator halted immediately by BudgetTracker cap -> blocked_rate_limit + failure-summary.json
+    // Orchestrator halted immediately by BudgetTracker cap -> blocked_budget_exhausted + failure-summary.json
     let stagesAttemptedAfterCap = 0;
     const capEngine = new OrchestratorEngine(async (ctx) => {
       stagesAttemptedAfterCap += 1;
@@ -739,11 +747,29 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
     expect(stagesAttemptedAfterCap).toBe(0);
     expect(capBlocked.status).toBe('blocked');
     expect(capBlocked.state.species['tyrannosaurus-rex']?.workItem.status).toBe(
-      'blocked_rate_limit'
+      'blocked_budget_exhausted'
     );
     expect(
       fs.existsSync(getFailureSummaryPath('run-budget-halted', tmpDir))
     ).toBe(true);
+
+    // A verifier can finish a saved round without invoking another worker.
+    const resumedStages: string[] = [];
+    const resumed = await new OrchestratorEngine(async (ctx) => {
+      resumedStages.push(ctx.stage);
+      return makeSuccessOutcome(ctx);
+    }).run({
+      runId: 'run-budget-checkpoint',
+      runsDir: tmpDir,
+      budgetTracker: tracker,
+      verifyChecksBudgetPerCall: true,
+      stages: ['verify', 'localize_es'],
+      items: [{ speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' }],
+    });
+    expect(resumedStages).toEqual(['verify']);
+    expect(resumed.state.species['tyrannosaurus-rex']?.workItem).toMatchObject({
+      status: 'blocked_budget_exhausted', blockedStage: 'localize_es',
+    });
 
     // Retry transient_transport once in engine, then succeed
     let synthesizeAttempts = 0;

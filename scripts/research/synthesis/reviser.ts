@@ -5,7 +5,6 @@ import type {
 import type { HeadlessRunner, HeadlessRunnerResult } from '../runners/types';
 import type { SeedDossier } from '../schemas/dossier';
 import {
-  mapStrictDraftToResearchDraft,
   StrictSynthesisDraftSchema,
   type ResearchDraft,
   type StrictSynthesisDraft,
@@ -17,6 +16,7 @@ import { buildRevisionPrompt, type ProvenanceIssueInput } from './prompts';
 import {
   computeDraftDigest,
   executeStrictRunnerStage,
+  mapDraftWithAttribution,
   validateDraftIdentity,
   validateDraftMediaReferences,
 } from './synthesizer';
@@ -91,7 +91,11 @@ export async function reviseSpeciesDraft(
     onCallTelemetry: options.onCallTelemetry,
   });
 
-  const revisedDraft = mapStrictDraftToResearchDraft(outcome.parsed);
+  const revisedDraft = mapDraftWithAttribution(
+    outcome.parsed,
+    dossier.sources,
+    options.verifyEvidence
+  );
   validateDraftIdentity(revisedDraft, dossier);
   validateDraftMediaReferences(revisedDraft, dossier, options.mediaAssets);
 

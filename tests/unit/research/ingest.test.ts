@@ -3,10 +3,23 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SeedDossierSchema } from '../../../scripts/research/schemas/dossier';
-import { buildSeedDossier } from '../../../scripts/research/ingest/dossier';
+import { buildSeedDossier, formatDossierEvidenceBlocks } from '../../../scripts/research/ingest/dossier';
 import { fetchWithCacheAndRetry, getCacheFilePath } from '../../../scripts/research/ingest/http-cache';
-import { ingestLiterature, scorePaleontologyWork } from '../../../scripts/research/ingest/literature';
-import { isVerifiableOpenLicense, searchOpenMedia, searchPhylopicImages } from '../../../scripts/research/ingest/media';
+import {
+  extractCrossrefAuthors,
+  extractEuropePmcAuthors,
+  formatAuthorCitationLabel,
+  ingestLiterature,
+  scorePaleontologyWork,
+} from '../../../scripts/research/ingest/literature';
+import {
+  classifyWikimediaMedia,
+  hasReconstructionMetadata,
+  isVerifiableOpenLicense,
+  searchOpenMedia,
+  searchPhylopicImages,
+  searchWikimediaCommons,
+} from '../../../scripts/research/ingest/media';
 import { computePbdbAgeStats, fetchPbdbData } from '../../../scripts/research/ingest/pbdb';
 import {
   extractPdfTextFromBuffer,
@@ -663,6 +676,7 @@ describe('media open-license filter and dossier orchestration', () => {
                     extmetadata: {
                       LicenseShortName: { value: 'CC BY 4.0' },
                       LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      ImageDescription: { value: 'Photograph of the Tyrannosaurus rex fossil specimen' },
                       Artist: { value: 'Museum Photographer' },
                     },
                   },
@@ -740,6 +754,7 @@ describe('media open-license filter and dossier orchestration', () => {
     expect(canonicalParsed.mediaCandidates[0]).toMatchObject({
       sourceName: 'Wikimedia Commons',
       license: 'CC BY 4.0',
+      kind: 'fossil_photo',
       isConceptIllustration: false,
     });
 
@@ -1252,5 +1267,277 @@ describe('Packet 5B: cache validation, provider diagnostics, PBDB Data1.2, passa
       })
     ).rejects.toThrow();
     expect(errorUrls).toHaveLength(1);
+  });
+});
+
+describe('Phase 5B Packet 6A: media classification & bibliographic author extraction', () => {
+  it.each(['File:Taxon_digital_art.png', 'File:Taxon_watercolor.png', 'File:Taxon_paleo_art.jpg'])(
+    'detects artwork in %s even when it references a fossil photograph',
+    (title) => {
+      expect(classifyWikimediaMedia({
+        title,
+        imageDescription: 'Based on a photograph of the holotype specimen.',
+      })).toEqual({ kind: 'paleoart', isConceptIllustration: true });
+      expect(hasReconstructionMetadata(title)).toBe(true);
+    }
+  );
+
+  it('requires direct specimen photography evidence in a single field', () => {
+    for (const imageDescription of [
+      'Based on a photograph of the holotype specimen.',
+      'Photograph of the specimen adapted from the original.',
+      'Photo of the museum. The holotype is housed here.',
+      'Photo of the gallery.',
+    ]) {
+      expect(classifyWikimediaMedia({ title: 'File:Taxon_holotype.jpg', imageDescription }).kind)
+        .not.toBe('fossil_photo');
+    }
+  });
+
+  it('keeps fossil references in reconstruction metadata from implying a fossil photo', () => {
+    expect(classifyWikimediaMedia({
+      title: 'File:Ankylosaurus_magniventris_reconstruction.png',
+      imageDescription: 'Based on a photograph of the holotype specimen.',
+    }).kind).toBe('paleoart');
+    expect(classifyWikimediaMedia({ title: 'File:Taxon_silhouette.svg', categories: 'Fossils' }).kind).toBe('silhouette');
+    expect(classifyWikimediaMedia({ title: 'Skull cast in a museum display' }).kind).not.toBe('fossil_photo');
+  });
+
+  it('classifies Wikimedia reconstructions/ambiguous files as paleoart, skeletal diagrams, fossil photos, and PhyloPic as silhouette', async () => {
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('commons.wikimedia.org') && url.includes('list=search')) {
+        return Response.json({
+          query: {
+            search: [
+              { title: 'File:Taxon_life_restoration.png' },
+              { title: 'File:Taxon_skeletal_diagram.svg' },
+              { title: 'File:Taxon_holotype_skull.jpg' },
+              { title: 'File:Taxon_ambiguous_image.jpg' },
+            ],
+          },
+        });
+      }
+      if (url.includes('commons.wikimedia.org') && url.includes('prop=imageinfo')) {
+        return Response.json({
+          query: {
+            pages: {
+              '1': {
+                title: 'File:Taxon_life_restoration.png',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/restoration.png',
+                    mime: 'image/png',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      ImageDescription: { value: 'Artist life restoration of the dinosaur.' },
+                    },
+                  },
+                ],
+              },
+              '2': {
+                title: 'File:Taxon_skeletal_diagram.svg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/skeletal.svg',
+                    mime: 'image/svg+xml',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY-SA 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+                      ImageDescription: { value: 'Skeletal diagram showing preserved elements.' },
+                    },
+                  },
+                ],
+              },
+              '3': {
+                title: 'File:Taxon_holotype_skull.jpg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/holotype.jpg',
+                    mime: 'image/jpeg',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC0 1.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+                      ImageDescription: { value: 'Photograph of the holotype skull specimen in museum display.' },
+                    },
+                  },
+                ],
+              },
+              '4': {
+                title: 'File:Taxon_ambiguous_image.jpg',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/ambiguous.jpg',
+                    mime: 'image/jpeg',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY 4.0' },
+                      LicenseUrl: { value: 'https://creativecommons.org/licenses/by/4.0/' },
+                      ImageDescription: { value: 'A dinosaur from Late Cretaceous.' },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        });
+      }
+      if (url.includes('api.phylopic.org')) {
+        return Response.json({
+          _embedded: {
+            items: [
+              {
+                uuid: 'phy-1',
+                _links: {
+                  self: { title: 'Taxon silhouette' },
+                  license: { href: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+                  vectorFile: { href: 'https://images.phylopic.org/images/phy-1/vector.svg' },
+                },
+              },
+            ],
+          },
+        });
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    const wikiRes = await searchWikimediaCommons('Testosaurus rex', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+    expect(wikiRes.candidates).toHaveLength(4);
+    const byTitle = new Map(wikiRes.candidates.map((c) => [c.title, c]));
+
+    expect(byTitle.get('File:Taxon_life_restoration.png')).toMatchObject({
+      kind: 'paleoart',
+      isConceptIllustration: true,
+    });
+    expect(byTitle.get('File:Taxon_skeletal_diagram.svg')).toMatchObject({
+      kind: 'skeletal_diagram',
+      isConceptIllustration: false,
+    });
+    expect(byTitle.get('File:Taxon_holotype_skull.jpg')).toMatchObject({
+      kind: 'fossil_photo',
+      isConceptIllustration: false,
+    });
+    expect(byTitle.get('File:Taxon_ambiguous_image.jpg')).toMatchObject({
+      kind: 'paleoart',
+      isConceptIllustration: true,
+    });
+
+    const phyloRes = await searchPhylopicImages('Testosaurus rex', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+    expect(phyloRes.candidates[0]).toMatchObject({
+      kind: 'silhouette',
+      isConceptIllustration: false,
+    });
+  });
+
+  it('persists Crossref attribution through source merging into the seed dossier', async () => {
+    const { dossierPath } = await buildSeedDossier({
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      targetRegionSlug: 'western-north-america',
+    }, {
+      dossiersDir: makeTempDir('evofera-citation-'),
+      useCache: false,
+      maxRetries: 0,
+      fetchImpl: async (input) => {
+        const url = String(input);
+        const title = 'Osteology of Tyrannosaurus rex from the Hell Creek Formation';
+        if (url.startsWith('https://api.crossref.org/works')) {
+          return Response.json({ message: { items: [{
+            DOI: '10.1000/trex', title: [title], published: { 'date-parts': [[2020]] },
+            author: [{ family: 'de la Cruz' }, { name: 'Museum Research Group' }],
+          }] } });
+        }
+        if (url.startsWith('https://api.openalex.org/works')) {
+          return Response.json({ results: [{
+            title, doi: '10.1000/trex', publication_year: 2020,
+            authorships: [{ author: { display_name: 'A. de la Cruz' } }],
+          }] });
+        }
+        return Response.json({ records: [] });
+      },
+    });
+    const stored = SeedDossierSchema.parse(JSON.parse(fs.readFileSync(dossierPath!, 'utf8')));
+    expect(stored.sources[0]).toMatchObject({
+      authors: ['de la Cruz', 'Museum Research Group'],
+      citationLabel: 'de la Cruz and Museum Research Group, 2020',
+    });
+  });
+
+  it('extracts author surnames across providers, formats citationLabel, and surfaces them in SeedDossier evidence blocks', () => {
+    expect(
+      extractCrossrefAuthors({
+        author: [
+          { given: 'K.', family: 'Wiersma' },
+          { given: 'Randall B.', family: 'Irmis' },
+        ],
+      })
+    ).toEqual(['Wiersma', 'Irmis']);
+
+    expect(
+      extractEuropePmcAuthors({
+        authorList: {
+          author: [{ lastName: 'Brown', fullName: 'Barnum Brown' }],
+        },
+      })
+    ).toEqual(['Brown']);
+    expect(
+      extractEuropePmcAuthors({
+        authorString: 'Wiersma K, Irmis RB',
+      })
+    ).toEqual([]);
+
+    expect(extractCrossrefAuthors({ author: [{ given: 'Jane' }, { family: 'Brown' }] })).toEqual([]);
+    expect(formatAuthorCitationLabel(['Brown'], 1908)).toBe('Brown, 1908');
+    expect(formatAuthorCitationLabel(['Wiersma', 'Irmis'], 2018)).toBe('Wiersma and Irmis, 2018');
+    expect(formatAuthorCitationLabel(['Arbour', 'Currie', 'Evans'], 2018)).toBe('Arbour et al., 2018');
+
+    const blocks = formatDossierEvidenceBlocks({
+      speciesSlug: 'zuul-crurivastator',
+      binomialName: 'Zuul crurivastator',
+      targetSnapshotId: 'maastrichtian-70ma',
+      targetRegionSlug: 'western-north-america',
+      ageRangeMa: [76, 75],
+      ageStats: null,
+      geoCompatibility: {
+        status: 'compatible',
+        matchedCountries: ['United States'],
+        matchedFormations: ['Judith River'],
+        paleoWithinBounds: true,
+        reason: 'Matched',
+      },
+      formations: ['Judith River'],
+      occurrenceLeads: [],
+      specimenLeads: [],
+      sources: [
+        {
+          id: 'wiersma-irmis-2018',
+          title: 'A new ankylosaurid cranial specimen',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: 2018,
+          authors: ['Wiersma', 'Irmis'],
+          citationLabel: 'Wiersma and Irmis, 2018',
+          provider: 'crossref',
+          oaStatus: 'open',
+          retrievedContentLevel: 'abstract',
+          pdfExtractionStatus: 'not_applicable',
+          accessStatus: 'abstract_only',
+          contentSha256: null,
+          extractedCharCount: 42,
+          excerpt: 'Detailed cranial osteology of the specimen.',
+        },
+      ],
+      mediaCandidates: [],
+    });
+
+    expect(blocks[0]).toContain('Citation: Wiersma and Irmis, 2018');
+    expect(blocks[0]).toContain('Authors: Wiersma, Irmis');
   });
 });

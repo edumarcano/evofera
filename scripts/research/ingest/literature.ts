@@ -35,6 +35,7 @@ export interface LiteratureWork {
   pdfUrl: string | null;
   publicationYear: number | null;
   journal: string | null;
+  authors?: string[];
   oaStatus: OaStatus;
   retrievedContentLevel: RetrievedContentLevel;
   pdfExtractionStatus: PdfExtractionStatus;
@@ -81,6 +82,7 @@ interface RawCandidateWork {
   pdfUrl: string | null;
   publicationYear: number | null;
   journal: string | null;
+  authors?: string[];
   oaStatus: OaStatus;
   abstractText: string | null;
   hasJatsFullTextHint?: boolean;
@@ -309,6 +311,50 @@ function stripInlineMarkup(raw: string | null): string | null {
   return cleaned.length > 0 ? cleaned : null;
 }
 
+// Never promote a later author to first position when a record is incomplete.
+// Display names and initials alone cannot identify family names reliably.
+function structuredAuthors(entries: unknown, field: 'family' | 'lastName'): string[] {
+  if (!Array.isArray(entries)) return [];
+  const authors: string[] = [];
+  for (const entry of entries) {
+    const name = asNonEmptyString(entry?.[field]) ??
+      (field === 'family' ? asNonEmptyString(entry?.name) : null);
+    const clean = name && stripUnsafeText(name).trim();
+    if (!clean) return [];
+    authors.push(clean);
+  }
+  return authors;
+}
+
+export function extractCrossrefAuthors(item: Record<string, unknown>): string[] {
+  return structuredAuthors(item.author, 'family');
+}
+
+export function extractEuropePmcAuthors(item: Record<string, unknown>): string[] {
+  return structuredAuthors((item.authorList as { author?: unknown } | undefined)?.author, 'lastName');
+}
+
+export function formatAuthorCitationLabel(
+  authors: readonly string[] | undefined,
+  year: number | null | undefined
+): string | undefined {
+  if (!authors || authors.length === 0) return undefined;
+  const cleanAuthors = authors.map((a) => a.trim()).filter((a) => a.length > 0);
+  if (cleanAuthors.length === 0) return undefined;
+
+  const base =
+    cleanAuthors.length === 1
+      ? cleanAuthors[0]
+      : cleanAuthors.length === 2
+        ? `${cleanAuthors[0]} and ${cleanAuthors[1]}`
+        : `${cleanAuthors[0]} et al.`;
+
+  if (typeof year === 'number' && Number.isInteger(year)) {
+    return `${base}, ${year}`;
+  }
+  return base;
+}
+
 function extractPmcidFromOpenAlexWork(work: Record<string, unknown>): string | null {
   const ids = work.ids as Record<string, unknown> | undefined;
   const candidates: Array<unknown> = [
@@ -446,6 +492,7 @@ export async function searchCrossrefWorks(
     const year = asNumber(dateParts?.[0]?.[0]);
 
     const abstractText = stripInlineMarkup(asNonEmptyString(item.abstract));
+    const authors = extractCrossrefAuthors(item);
 
     const links = Array.isArray(item.link) ? (item.link as Array<Record<string, unknown>>) : [];
     const pdfLink = links.find(
@@ -470,6 +517,7 @@ export async function searchCrossrefWorks(
       pdfUrl,
       publicationYear: year !== null ? Math.trunc(year) : null,
       journal,
+      ...(authors.length > 0 ? { authors } : {}),
       oaStatus: 'unknown',
       abstractText,
     });
@@ -538,6 +586,7 @@ export async function searchEuropePmcWorks(
         asNonEmptyString((item.journalInfo as { journal?: { title?: string } } | undefined)?.journal?.title)
     );
     const abstractText = stripInlineMarkup(asNonEmptyString(item.abstractText));
+    const authors = extractEuropePmcAuthors(item);
 
     candidates.push({
       id: pmcid ? `epmc:${pmcid}` : `epmc-${asNonEmptyString(item.id) ?? i + 1}`,
@@ -550,6 +599,7 @@ export async function searchEuropePmcWorks(
       pdfUrl,
       publicationYear: year !== null ? Math.trunc(year) : null,
       journal,
+      ...(authors.length > 0 ? { authors } : {}),
       oaStatus,
       abstractText,
       hasJatsFullTextHint: Boolean(pmcid && (isOpen || String(item.inPMC ?? '').toUpperCase() === 'Y' || String(item.inEPMC ?? '').toUpperCase() === 'Y')),
@@ -785,6 +835,13 @@ export async function ingestLiterature(
       bucket.primary.publicationYear = candidate.publicationYear;
     }
     if (!bucket.primary.journal && candidate.journal) bucket.primary.journal = candidate.journal;
+    // Structured Crossref family names preserve compound surnames and group authors.
+    const sameDoi = candidate.doi && candidate.doi === bucket.primary.doi;
+    if (sameDoi && candidate.authors?.length &&
+        (!bucket.primary.authors?.length || candidate.provider === 'crossref')) {
+      if (candidate.publicationYear) bucket.primary.publicationYear = candidate.publicationYear;
+      bucket.primary.authors = candidate.authors;
+    }
     if (!bucket.primary.rawSourceId && candidate.rawSourceId) {
       bucket.primary.rawSourceId = candidate.rawSourceId;
     }
@@ -949,6 +1006,7 @@ export async function ingestLiterature(
       pdfUrl: item.pdfUrl,
       publicationYear: item.publicationYear,
       journal: item.journal,
+      ...(item.authors && item.authors.length > 0 ? { authors: item.authors } : {}),
       oaStatus,
       retrievedContentLevel,
       pdfExtractionStatus,
@@ -1049,6 +1107,7 @@ export async function ingestLiterature(
       pdfUrl: candidate.pdfUrl,
       publicationYear: candidate.publicationYear,
       journal: candidate.journal,
+      ...(candidate.authors && candidate.authors.length > 0 ? { authors: candidate.authors } : {}),
       oaStatus: resolved.oaStatus,
       retrievedContentLevel: 'full_text',
       pdfExtractionStatus: resolved.pdfExtractionStatus,

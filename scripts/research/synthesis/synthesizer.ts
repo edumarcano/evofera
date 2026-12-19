@@ -12,7 +12,7 @@ import {
   type HeadlessRunnerResult,
   type RunnerFailureKind,
 } from '../runners/types';
-import type { SeedDossier } from '../schemas/dossier';
+import type { SeedDossier, SeedSourceEntry } from '../schemas/dossier';
 import {
   mapStrictDraftToResearchDraft,
   StrictSynthesisDraftSchema,
@@ -27,6 +27,8 @@ import type {
   RunTelemetryRecord,
   WorkerRole,
 } from '../types';
+import { citationLookup } from '../verify/citations';
+import type { VerificationEvidenceBundle } from '../verify/retrieve';
 import { buildSynthesisPrompt, type SynthesisPromptOptions } from './prompts';
 
 export class SynthesisMediaValidationError extends Error {
@@ -226,6 +228,48 @@ export function computeDraftDigest(draft: ResearchDraft): string {
   return canonicalSha256(draft);
 }
 
+// Match citations before the application mapping drops DOI fields on nested references.
+export function mapDraftWithAttribution(
+  draft: StrictSynthesisDraft,
+  dossierSources: SeedSourceEntry[],
+  verifyEvidence?: VerificationEvidenceBundle
+): ResearchDraft {
+  const lookup = citationLookup(verifyEvidence, dossierSources);
+  const normalizeOne = (citation: StrictSynthesisDraft['citations'][number]) => {
+    const attribution = lookup(citation);
+    return attribution ? { ...citation, ...attribution } : citation;
+  };
+
+  return mapStrictDraftToResearchDraft({
+    ...draft,
+    citations: draft.citations.map(normalizeOne),
+    summary: {
+      ...draft.summary,
+      scientificEvaluation: {
+        ...draft.summary.scientificEvaluation,
+        citations: draft.summary.scientificEvaluation.citations.map(normalizeOne),
+      },
+    },
+    story: {
+      ...draft.story,
+      chapters: draft.story.chapters.map((chapter) => ({
+        ...chapter,
+        claims: chapter.claims.map((claim) => ({
+          ...claim,
+          citations: claim.citations.map(normalizeOne),
+        })),
+      })),
+    },
+    specimens: draft.specimens.map((spec) => ({
+      ...spec,
+      scientificEvaluation: {
+        ...spec.scientificEvaluation,
+        citations: spec.scientificEvaluation.citations.map(normalizeOne),
+      },
+    })),
+  });
+}
+
 /**
  * Verifies every referenced `heroMediaId`, `silhouetteMediaId`, chapter `mediaId`,
  * specimen `mediaId`, and optional `mediaAssets[].id` exists in `dossier.mediaCandidates`.
@@ -348,7 +392,7 @@ export async function synthesizeSpecies(
     onCallTelemetry: options.onCallTelemetry,
   });
 
-  const draft = mapStrictDraftToResearchDraft(outcome.parsed);
+  const draft = mapDraftWithAttribution(outcome.parsed, dossier.sources);
   validateDraftIdentity(draft, dossier);
   validateDraftMediaReferences(draft, dossier, options.mediaAssets);
 

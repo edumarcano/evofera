@@ -1086,12 +1086,80 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
       expect(discoveredSection).not.toContain(dossierBlocks[0]);
     }
 
-    const reviseRunner = new MockHeadlessRunner(() => baseStrict);
+    verifyEvidence.doiChecks[0]!.authors = ['Wiersma', 'Irmis'];
+    const reviseRunner = new MockHeadlessRunner(() => makeStrictDraft({
+      citations: [{ doi: '10.1000/alioramus-2009', url: null, label: 'Irmis and Brown, 2009', year: 2009 }],
+    }));
     const revised = await reviseSpeciesDraft(dossier, draft, report, {
       runner: reviseRunner,
       verifyEvidence,
     });
     expect(revised.draft.speciesSlug).toBe(dossier.speciesSlug);
+    expect(revised.draft.citations[0]?.label).toBe('Wiersma and Irmis, 2009');
     expect(reviseRunner.requests[0]?.prompt).toContain('=== DISCOVERED VERIFICATION EVIDENCE ===');
+  });
+
+  it('normalizes misattributed or bare DOI/URL citation labels to authoritative citationLabel in synthesis', async () => {
+    const dossier = makeSparseDossier();
+    dossier.sources = [
+      {
+        ...dossier.sources[0]!,
+        id: 'wiersma-irmis-2018',
+        title: 'Ankylosaurid cranial osteology',
+        url: 'https://doi.org/10.7717/peerj.5016',
+        doi: '10.7717/peerj.5016',
+        year: 2018,
+        authors: ['Wiersma', 'Irmis'],
+        citationLabel: 'Wiersma and Irmis, 2018',
+      },
+    ];
+
+    const strict = makeStrictDraft({
+      citations: [
+        {
+          label: 'Arbour et al., 2018',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: 2018,
+        },
+        {
+          label: '10.7717/peerj.5016',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: null,
+        },
+      ],
+    });
+    strict.summary.scientificEvaluation.citations = [
+      {
+        label: 'Wiersma and Irmis, 2020',
+        doi: null,
+        url: 'https://doi.org/10.7717/peerj.5016',
+        year: 2020,
+      },
+    ];
+
+    strict.story.chapters[0]!.claims[0]!.citations = [{
+      label: 'Arbour, 2018',
+      doi: '10.7717/PEERJ.5016',
+      url: 'https://example.org/article',
+      year: 2018,
+    }];
+
+    const { draft: normalized } = await synthesizeSpecies(dossier, {
+      runner: new MockHeadlessRunner(() => strict),
+    });
+    expect(normalized.story.chapters[0]!.claims[0]!.citations[0]).toMatchObject({
+      label: 'Wiersma and Irmis, 2018',
+      url: 'https://example.org/article',
+    });
+    expect(normalized.citations[0]?.label).toBe('Wiersma and Irmis, 2018');
+    expect(normalized.citations[0]?.year).toBe(2018);
+    expect(normalized.citations[1]?.label).toBe('Wiersma and Irmis, 2018');
+    expect(normalized.citations[1]?.year).toBe(2018);
+    expect(normalized.summary.scientificEvaluation.citations[0]?.label).toBe(
+      'Wiersma and Irmis, 2018'
+    );
+    expect(normalized.summary.scientificEvaluation.citations[0]?.year).toBe(2018);
   });
 });
