@@ -1207,4 +1207,58 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
     expect(prompt).toContain('replace `heroMediaId` / `silhouetteMediaId`');
     expect(prompt).toContain('set it to `null`');
   });
+
+  it('does not treat common English nouns after genus names as taxonomic binomials and accepts natural Spanish unresolved phrasing', () => {
+    const baseDraft = {
+      speciesSlug: 'ankylosaurus-magniventris',
+      targetSnapshotId: 'maastrichtian-70ma',
+      summary: {
+        slug: 'ankylosaurus-magniventris',
+        binomialName: 'Ankylosaurus magniventris',
+        cladeLabel: { en: 'Ankylosauridae', es: 'Ankylosauridae' },
+        dietCategory: 'herbivore' as const,
+        ageRangeMa: [72.2, 66.0] as [number, number],
+        regionSlugs: ['western-north-america'],
+        hook: { en: 'Armored dinosaur.', es: 'Dinosaurio acorazado.' },
+        distinguishingFeature: { en: 'Broad skull.', es: 'Cráneo ancho.' },
+        ecologicalSummary: {
+          en: 'Ankylosaurus fossils and Ankylosaurus specimens illuminate Ankylosaurus anatomy, though some ecological implications remain unresolved.',
+          es: 'Los fósiles de Ankylosaurus y los especímenes de Ankylosaurus iluminan la anatomía de Ankylosaurus, aunque algunas implicaciones ecológicas siguen abiertas.',
+        } as { en: string; es?: string },
+        scientificEvaluation: {
+          status: 'inferred' as const,
+          verificationState: 'provisional' as const,
+          evidenceBasis: 'Literature.',
+          citations: [{ label: 'Carpenter, 2004', url: 'https://doi.org/10.1139/e04-043' }],
+        },
+      },
+      story: {
+        speciesSlug: 'ankylosaurus-magniventris',
+        subtitle: { en: 'Armored dinosaur', es: 'Dinosaurio acorazado' },
+        overview: { en: 'Overview.', es: 'Resumen.' },
+        chapters: [],
+      },
+      specimens: [],
+      specimenCoordinateProvenance: [],
+      citations: [{ label: 'Carpenter, 2004', url: 'https://doi.org/10.1139/e04-043', doi: '10.1139/e04-043' }],
+      doiCoverage: { totalCitations: 1, citationsWithDoi: 1, citationsWithNonDoiUrl: 0, coverageRatio: 1 },
+    };
+    const enDraft = structuredClone(baseDraft);
+    const esDraft = structuredClone(baseDraft);
+    expect(() => assertLocalizationSemanticParity(enDraft, esDraft)).not.toThrow();
+
+    // Still rejects when an actual taxonomic binomial is altered/dropped
+    const enWithBinomial = structuredClone(baseDraft);
+    enWithBinomial.summary.ecologicalSummary = {
+      en: 'Ankylosaurus magniventris fossils are known from western North America.',
+    };
+    const esMissingBinomial = structuredClone(baseDraft);
+    esMissingBinomial.summary.ecologicalSummary = {
+      en: enWithBinomial.summary.ecologicalSummary.en,
+      es: 'Los fósiles de anquilosaurio se conocen del oeste de América del Norte.',
+    };
+    expect(() =>
+      assertLocalizationSemanticParity(enWithBinomial, esMissingBinomial)
+    ).toThrow(/taxonomic binomial "Ankylosaurus magniventris"/);
+  });
 });

@@ -1317,6 +1317,51 @@ function extractNumericKeys(text: string, isSpanish: boolean): Set<string> {
 const CATALOG_NUMBER_REGEX =
   /\b[A-Z]{2,8}(?:\s+[A-Z]{1,4}\.?){0,2}\s+\d+(?:[.\-/]\d+)*[A-Za-z]?\b/g;
 
+const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'if', 'of', 'in', 'on', 'at', 'by', 'for', 'with',
+  'from', 'into', 'onto', 'over', 'under', 'across', 'between', 'among', 'about', 'around',
+  'through', 'during', 'before', 'after', 'without', 'within', 'that', 'this', 'these',
+  'those', 'which', 'who', 'whose', 'where', 'when', 'while', 'than', 'then', 'also',
+  'only', 'just', 'still', 'often', 'sometimes', 'usually', 'most', 'more', 'some', 'many',
+  'both', 'all', 'any', 'each', 'few', 'other', 'such', 'like', 'not', 'no', 'very',
+  'is', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had', 'do', 'does',
+  'did', 'can', 'could', 'may', 'might', 'will', 'would', 'should', 'must',
+  'fossil', 'fossils', 'specimen', 'specimens', 'anatomy', 'anatomical', 'skeleton',
+  'skeletons', 'skeletal', 'skull', 'skulls', 'bone', 'bones', 'tooth', 'teeth', 'dental',
+  'dentition', 'jaw', 'jaws', 'mandible', 'armor', 'armour', 'osteoderm', 'osteoderms',
+  'plate', 'plates', 'spike', 'spikes', 'horn', 'horns', 'frill', 'crest', 'tail', 'club',
+  'limb', 'limbs', 'arm', 'arms', 'leg', 'legs', 'hand', 'foot', 'claw', 'claws', 'rib',
+  'ribs', 'vertebra', 'vertebrae', 'pelvis', 'hip', 'hips', 'shoulder', 'shoulders', 'neck',
+  'back', 'body', 'skin', 'scale', 'scales', 'feather', 'feathers', 'soft', 'tissue',
+  'brain', 'braincase', 'ear', 'eye', 'snout', 'beak', 'bite', 'feeding', 'diet', 'growth',
+  'size', 'mass', 'weight', 'length', 'height', 'width', 'shape', 'form', 'posture',
+  'locomotion', 'speed', 'behavior', 'behaviour', 'ecology', 'ecological', 'habitat',
+  'environment', 'ecosystem', 'range', 'distribution', 'record', 'records', 'occurrence',
+  'occurrences', 'collection', 'collections', 'locality', 'localities', 'formation',
+  'formations', 'deposit', 'deposits', 'site', 'sites', 'bed', 'beds', 'fauna', 'flora',
+  'assemblage', 'assemblages', 'horizon', 'age', 'material', 'remains', 'element',
+  'elements', 'fragment', 'fragments', 'individual', 'individuals', 'adult', 'adults',
+  'juvenile', 'juveniles', 'subadult', 'hatchling', 'species', 'genus', 'genera', 'taxon',
+  'taxa', 'clade', 'group', 'family', 'lineage', 'population', 'populations', 'history',
+  'discovery', 'description', 'redescription', 'study', 'studies', 'research', 'analysis',
+  'comparison', 'comparisons', 'taxonomy', 'systematics', 'phylogeny', 'evolution',
+  'morphology', 'variation', 'histology', 'ontogeny', 'biomechanics', 'paleobiology',
+  'reconstruction', 'restoration', 'illustration', 'drawing', 'model', 'models',
+  'silhouette', 'image', 'photo', 'cast', 'mount', 'replica', 'holotype', 'paratype',
+  'lectotype', 'neotype', 'evidence', 'data', 'track', 'tracks', 'trackway', 'footprint',
+  'footprints', 'egg', 'eggs', 'nest', 'nests', 'coprolite', 'features', 'feature',
+  'traits', 'trait', 'characters', 'character', 'proportions', 'measurements',
+  'lived', 'walked', 'moved', 'fed', 'ate', 'reached', 'measured', 'weighed', 'showed',
+  'shows', 'appears', 'seems', 'lacks', 'lacked', 'bears', 'bore', 'used', 'found',
+  'known', 'named', 'described', 'reported', 'identified', 'assigned', 'referred',
+  'placed', 'dated', 'preserved', 'recovered', 'discovered', 'collected', 'examined',
+  'studied', 'compared', 'interpreted', 'classified', 'represented', 'shown', 'depicted',
+  'large', 'small', 'broad', 'narrow', 'long', 'short', 'low', 'high', 'heavy', 'light',
+  'thick', 'thin', 'flat', 'wide', 'deep', 'distinct', 'similar', 'different', 'complete',
+  'incomplete', 'fragmentary', 'partial', 'older', 'younger', 'earlier', 'later',
+  'humerus', 'humeri', 'femur', 'femora', 'tibia', 'fibula', 'radius', 'ulna', 'scapula',
+]);
+
 const BINOMIAL_SUFFIX_REGEX =
   /\b(?:[A-Z][a-z]+(?:saurus|raptor|ceratops|venator|mimus|odon|gnathus|pelta|titan|nyx|pus|rex|dromaeus|lestes|therium|ornis|avis|ichthys)\s+[a-z]{3,}|[A-Z]\.\s+[a-z]{3,})\b/g;
 
@@ -1324,7 +1369,7 @@ const EN_HEDGE_REGEX =
   /\b(uncertain|uncertainty|unclear|unknown|unresolved|may|might|could|possibly|possible|perhaps|probably|probable|estimated|estimate|estimates|estimating|approximate|approximately|roughly|circa|hypothesized|hypothesize|hypothesis|hypotheses|suggested|suggests|suggest|inferred|infer|infers|debated|contested|controversial|tentative|tentatively|speculative|likely|unlikely|appears?\s+to|seems?\s+to|proposed|plausible)\b|~(?=\d)/i;
 
 const ES_HEDGE_REGEX =
-  /\b(inciert[oa]s?|incertidumbre|poco\s+clar[oa]|desconocid[oa]s?|sin\s+resolver|no\s+resuelt[oa]|puede|pueden|podr[ií]a|podr[ií]an|posible|posiblemente|tal\s+vez|quiz[aá]s?|probable|probablemente|estima|estiman|estimad[oa]s?|estimaci[oó]n|aproximad[oa]s?|aproximadamente|alrededor\s+de|unos|hip[oó]tesis|hipotetizad[oa]s?|hipot[eé]tic[oa]s?|sugiere|sugieren|sugerid[oa]s?|infiere|inferid[oa]s?|inferencia|debatid[oa]s?|debate|cuestionad[oa]s?|controvertid[oa]s?|controversial|contestad[oa]s?|disputad[oa]s?|tentativ[oa]s?|tentativamente|especulativ[oa]s?|plausible|parece|parecen|aparentemente|propuest[oa]s?|se\s+propone|reconstruye|reconstruid[oa]s?|modelad[oa]s?|presunt[oa]s?|cerca\s+de)\b|~(?=\d)/i;
+  /\b(inciert[oa]s?|incertidumbre|poco\s+clar[oa]|desconocid[oa]s?|sin\s+resolver|no\s+resuelt[oa]s?|por\s+resolver|sin\s+aclarar|sin\s+determinar|indeterminad[oa]s?|no\s+concluyentes?|(?:sigue|siguen|permanece|permanecen)\s+abiert[oa]s?|puede|pueden|podr[ií]a|podr[ií]an|posible|posiblemente|tal\s+vez|quiz[aá]s?|probable|probablemente|estima|estiman|estimad[oa]s?|estimaci[oó]n|aproximad[oa]s?|aproximadamente|alrededor\s+de|unos|hip[oó]tesis|hipotetizad[oa]s?|hipot[eé]tic[oa]s?|sugiere|sugieren|sugerid[oa]s?|infiere|inferid[oa]s?|inferencia|debatid[oa]s?|debate|cuestionad[oa]s?|controvertid[oa]s?|controversial|contestad[oa]s?|disputad[oa]s?|tentativ[oa]s?|tentativamente|especulativ[oa]s?|plausible|parece|parecen|aparentemente|propuest[oa]s?|se\s+propone|reconstruye|reconstruid[oa]s?|modelad[oa]s?|presunt[oa]s?|cerca\s+de)\b|~(?=\d)/i;
 
 const ES_ABSOLUTIST_CERTAINTY_REGEX =
   /\b(definitivamente|indudablemente|sin\s+(?:lugar\s+a\s+)?dudas?|indiscutiblemente|incuestionablemente|irrefutablemente|inequ[ií]vocamente|con\s+(?:total|absoluta)\s+certeza|es\s+un\s+hecho|hecho\s+(?:comprobado|demostrado)|demostrad[oa]\s+(?:con\s+certeza|definitivamente)|confirmad[oa]|se\s+ha\s+confirmado|est[aá]\s+confirmado|sin\s+ninguna\s+duda|absolutamente\s+segur[oa])\b/i;
@@ -1410,7 +1455,13 @@ export function assertLocalizationSemanticParity(
       }
     }
     for (const matched of pair.en.match(BINOMIAL_SUFFIX_REGEX) ?? []) {
-      expectedBinomials.add(matched.trim());
+      const candidate = matched.trim();
+      const parts = candidate.split(/\s+/);
+      const secondWord = parts[1]?.toLowerCase() ?? '';
+      if (NON_EPITHET_ENGLISH_WORDS.has(secondWord)) {
+        continue;
+      }
+      expectedBinomials.add(candidate);
     }
     for (const bin of expectedBinomials) {
       if (!pair.es.includes(bin)) {
