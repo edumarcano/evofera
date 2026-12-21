@@ -214,7 +214,7 @@ export const SpeciesCollectionSummarySchema = z.object({
   hook: LocalizedTextSchema,
   distinguishingFeature: LocalizedTextSchema,
   ecologicalSummary: LocalizedTextSchema,
-  heroMediaId: z.string().regex(/^[a-z0-9-]+$/),
+  heroMediaId: z.string().regex(/^[a-z0-9-]+$/).optional(),
   silhouetteMediaId: z.string().regex(/^[a-z0-9-]+$/).optional(),
   scientificEvaluation: ScientificEvaluationSchema,
 });
@@ -315,7 +315,7 @@ export const StoryChapterSchema = z.discriminatedUnion('kind', [
     ...BaseChapterFields,
     kind: z.literal('ecology'),
     coexistingTaxaNote: LocalizedTextSchema,
-    linkedSpeciesSlugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
+    linkedSpeciesSlugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]),
   }),
   z.object({
     ...BaseChapterFields,
@@ -351,8 +351,8 @@ export const FossilSpecimenSchema = z
     localityLabel: LocalizedTextSchema,
     formation: z.string().min(1),
     ageRangeMa: AgeRangeMaSchema,
-    localityPrecision: z.enum(['county', 'formation', 'verified_site']),
-    coordinatesLonLat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
+    localityPrecision: z.enum(['county', 'formation', 'verified_site', 'unmapped']),
+    coordinatesLonLat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(),
     preservedMaterial: LocalizedTextSchema,
     reconstructedNote: LocalizedTextSchema,
     revealsNote: LocalizedTextSchema,
@@ -360,6 +360,13 @@ export const FossilSpecimenSchema = z
     scientificEvaluation: ScientificEvaluationSchema,
   })
   .superRefine((val, ctx) => {
+    if ((val.localityPrecision === 'unmapped') !== (val.coordinatesLonLat === undefined)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Only unmapped specimens must omit coordinates.',
+        path: ['coordinatesLonLat'],
+      });
+    }
     if (
       val.localityPrecision === 'verified_site' &&
       val.scientificEvaluation.citations.every((c) => !c.url)
@@ -372,6 +379,23 @@ export const FossilSpecimenSchema = z
     }
   });
 export type FossilSpecimenRecord = z.infer<typeof FossilSpecimenSchema>;
+
+export const SpeciesBundleSchema = z.object({
+  schemaVersion: z.literal(1),
+  speciesSlug: SpeciesCollectionSummarySchema.shape.slug,
+  targetSnapshotId: PaleoSnapshotSchema.shape.id,
+  targetRegionSlug: AncientRegionSchema.shape.slug,
+  verifiedSourceDigest: z.string().min(1),
+  localizedBundleDigest: z.string().min(1),
+  verificationVerdict: z.enum(['pass', 'pass_with_caveats']),
+  locale: z.literal('en+es'),
+  summary: SpeciesCollectionSummarySchema,
+  story: SpeciesStoryRecordSchema,
+  specimens: z.array(FossilSpecimenSchema),
+  mediaAssets: z.array(MediaAssetRecordSchema),
+  evidenceDir: z.string().min(1),
+});
+export type SpeciesBundle = z.infer<typeof SpeciesBundleSchema>;
 
 export function ageRangesOverlap(
   a: readonly [number, number],

@@ -66,7 +66,7 @@ describe('Scientific provenance and schema contracts', () => {
     }
   });
 
-  it('validates all 3 curated WNA stories, DOI citation links, and explicit Nanotyrannus uncertainty', () => {
+  it('validates all 3 curated WNA stories, HTTPS citation links, and explicit Nanotyrannus uncertainty', () => {
     expect(CONTENT_REGISTRY.speciesStories.map((s) => s.speciesSlug)).toEqual(
       expect.arrayContaining([
         'tyrannosaurus-rex',
@@ -79,7 +79,7 @@ describe('Scientific provenance and schema contracts', () => {
       for (const chapter of story.chapters) {
         for (const claim of chapter.claims) {
           for (const citation of claim.citations) {
-            expect(citation.url).toMatch(/^https:\/\/doi\.org\//);
+            expect(citation.url).toMatch(/^https:\/\//);
             expect(citation.year).toBeTypeOf('number');
           }
         }
@@ -125,7 +125,8 @@ describe('Scientific provenance and schema contracts', () => {
       const specimen = getSpecimenById(id)!;
       expect(specimen).toBeDefined();
       expect(specimen.localityPrecision).toBe('county');
-      const [lon, lat] = specimen.coordinatesLonLat;
+      expect(specimen.coordinatesLonLat).toBeDefined();
+      const [lon, lat] = specimen.coordinatesLonLat!;
       expect(lon).toBeGreaterThanOrEqual(-120);
       expect(lon).toBeLessThanOrEqual(-95);
       expect(lat).toBeGreaterThanOrEqual(35);

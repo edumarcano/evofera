@@ -248,6 +248,7 @@ export interface UiCopy {
       county: string;
       formation: string;
       verified_site: string;
+      unmapped: string;
     };
     fields: {
       repository: string;
@@ -255,6 +256,7 @@ export interface UiCopy {
       locality: string;
       ageRange: string;
       coordinates: string;
+      coordinatesUnavailable: string;
       precision: string;
     };
   };
@@ -551,6 +553,7 @@ export const uiCopyEn: UiCopy = {
       county: 'County Centroid (Exact site withheld)',
       formation: 'Formation Centroid',
       verified_site: 'Verified Locality',
+      unmapped: 'Unmapped',
     },
     fields: {
       repository: 'Repository',
@@ -558,6 +561,7 @@ export const uiCopyEn: UiCopy = {
       locality: 'Discovery Locality',
       ageRange: 'Stratigraphic Window',
       coordinates: 'Mapped Coordinates (Lon, Lat)',
+      coordinatesUnavailable: 'Coordinates unavailable',
       precision: 'Locality Precision',
     },
   },
@@ -863,6 +867,7 @@ export const uiCopyEs: UiCopy = {
       county: 'Centroide de condado (sitio exacto reservado)',
       formation: 'Centroide de formación',
       verified_site: 'Localidad verificada',
+      unmapped: 'Sin ubicación en el mapa',
     },
     fields: {
       repository: 'Repositorio',
@@ -870,6 +875,7 @@ export const uiCopyEs: UiCopy = {
       locality: 'Localidad de hallazgo',
       ageRange: 'Ventana estratigráfica',
       coordinates: 'Coordenadas mapeadas (Lon, Lat)',
+      coordinatesUnavailable: 'Coordenadas no disponibles',
       precision: 'Precisión de localidad',
     },
   },
