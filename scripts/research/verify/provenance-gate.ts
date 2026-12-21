@@ -1,0 +1,567 @@
+import type { MediaAssetRecord } from '../../../src/lib/schemas/science';
+import {
+  getRegionProfile,
+  REGION_PROFILES,
+} from '../config/region-profiles';
+import { assessGeoCompatibility } from '../ingest/geo-compat';
+import { isVerifiableOpenLicense } from '../ingest/media';
+import type { ResearchDraft } from '../schemas/draft';
+import type { ProvenanceSummary } from '../schemas/verification';
+import {
+  extractStrictDoi,
+  normalizeUrlForMatch,
+  type VerificationEvidenceBundle,
+} from './retrieve';
+
+export interface ProvenanceGateOptions {
+  mediaAssets?: readonly MediaAssetRecord[];
+  evidence?: VerificationEvidenceBundle;
+  groundedSourceUrls?: readonly string[];
+  resolvedDois?: readonly string[] | ReadonlySet<string>;
+  unresolvedDois?: readonly string[] | ReadonlySet<string>;
+  snapshotCompatible?: boolean;
+  geoCompatible?: boolean;
+  validSnapshotIds?: readonly string[];
+  validRegionSlugs?: readonly string[];
+}
+
+export interface ProvenanceGateResult extends ProvenanceSummary {
+  licenseErrors: number;
+  crossReferenceErrors: number;
+  expectedClaimPaths: string[];
+  expectedClaimCount: number;
+  blockingIssues: string[];
+}
+
+interface RawCitationRef {
+  location: string;
+  label?: string;
+  url?: string;
+  doi?: string;
+}
+
+function isValidPersistentHttpsUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+function isDoiOrgUrl(rawUrl: string): boolean {
+  return /^https?:\/\/(?:dx\.)?doi\.org\//i.test(rawUrl.trim());
+}
+
+/**
+ * Enumerates every inspectable claim/evidence path across `summary`, `story.chapters[].claims[]`,
+ * specialized chapter data arrays, `specimens[]`, and `mediaAssets[]`.
+ */
+export function collectExpectedClaimPaths(
+  draft: ResearchDraft,
+  mediaAssets: readonly MediaAssetRecord[] = []
+): string[] {
+  const paths: string[] = ['summary.scientificEvaluation'];
+
+  draft.story.chapters.forEach((chapter, cIdx) => {
+    chapter.claims.forEach((_claim, clIdx) => {
+      paths.push(`story.chapters[${cIdx}].claims[${clIdx}]`);
+    });
+
+    switch (chapter.kind) {
+      case 'comparison':
+        chapter.items.forEach((_item, iIdx) => {
+          paths.push(`story.chapters[${cIdx}].items[${iIdx}]`);
+        });
+        break;
+      case 'timeline_sequence':
+        chapter.stages.forEach((_stage, sIdx) => {
+          paths.push(`story.chapters[${cIdx}].stages[${sIdx}]`);
+        });
+        break;
+      case 'ontogeny':
+        chapter.stages.forEach((_stage, sIdx) => {
+          paths.push(`story.chapters[${cIdx}].stages[${sIdx}]`);
+        });
+        break;
+      case 'biomechanics':
+        chapter.measurements.forEach((_measurement, mIdx) => {
+          paths.push(`story.chapters[${cIdx}].measurements[${mIdx}]`);
+        });
+        break;
+      default:
+        break;
+    }
+  });
+
+  draft.specimens.forEach((_spec, sIdx) => {
+    paths.push(`specimens[${sIdx}]`);
+  });
+
+  mediaAssets.forEach((_asset, mIdx) => {
+    paths.push(`mediaAssets[${mIdx}]`);
+  });
+
+  return paths;
+}
+
+function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
+  const refs: RawCitationRef[] = [];
+
+  draft.citations.forEach((cit, idx) => {
+    refs.push({
+      location: `citations[${idx}]`,
+      label: cit.label,
+      url: cit.url,
+      doi: cit.doi,
+    });
+  });
+
+  draft.summary.scientificEvaluation.citations.forEach((cit, idx) => {
+    refs.push({
+      location: `summary.scientificEvaluation.citations[${idx}]`,
+      label: cit.label,
+      url: cit.url,
+    });
+  });
+
+  draft.story.chapters.forEach((chapter, cIdx) => {
+    chapter.claims.forEach((claim, clIdx) => {
+      claim.citations.forEach((cit, citIdx) => {
+        refs.push({
+          location: `story.chapters[${cIdx}].claims[${clIdx}].citations[${citIdx}]`,
+          label: cit.label,
+          url: cit.url,
+        });
+      });
+    });
+  });
+
+  draft.specimens.forEach((spec, sIdx) => {
+    spec.scientificEvaluation.citations.forEach((cit, citIdx) => {
+      refs.push({
+        location: `specimens[${sIdx}].scientificEvaluation.citations[${citIdx}]`,
+        label: cit.label,
+        url: cit.url,
+      });
+    });
+  });
+
+  return refs;
+}
+
+/**
+ * Deterministic provenance gate enforcing:
+ * - Valid DOIs / persistent `https://` URLs for all citations (rejecting malformed DOIs).
+ * - Open-license compliance (`isVerifiableOpenLicense`) and no `placeholder` + `observed`.
+ * - Bounded specimen coordinates AND grounded `coordinateProvenance.sourceUrl`.
+ * - Internal cross-reference integrity (`heroMediaId`, `speciesSlug`, `snapshotId`/`regionSlugs`).
+ */
+export function runProvenanceGate(
+  draft: ResearchDraft,
+  options: ProvenanceGateOptions = {}
+): ProvenanceGateResult {
+  const blockingIssues: string[] = [];
+  const notes: string[] = [];
+
+  const resolvedDoiSet = new Set<string>(
+    Array.from(options.resolvedDois ?? []).map((d) => d.toLowerCase())
+  );
+  const unresolvedDoiSet = new Set<string>(
+    Array.from(options.unresolvedDois ?? []).map((d) => d.toLowerCase())
+  );
+  const primaryCheckByUrl = new Map<string, { resolved: boolean; errorReason?: string }>();
+
+  if (options.evidence) {
+    for (const check of options.evidence.doiChecks) {
+      if (check.accessStatus === 'unresolvable') {
+        unresolvedDoiSet.add(check.doi.toLowerCase());
+      } else {
+        resolvedDoiSet.add(check.doi.toLowerCase());
+      }
+    }
+    for (const check of options.evidence.primaryUrlChecks) {
+      primaryCheckByUrl.set(normalizeUrlForMatch(check.url), {
+        resolved: check.resolved,
+        errorReason: check.errorReason,
+      });
+      if (check.finalUrl) {
+        primaryCheckByUrl.set(normalizeUrlForMatch(check.finalUrl), {
+          resolved: check.resolved,
+          errorReason: check.errorReason,
+        });
+      }
+    }
+  }
+
+  // 1. Citation grounding & malformed DOI checks
+  const rawCitations = collectAllCitations(draft);
+  const seenCitationKeys = new Set<string>();
+  let totalCitations = 0;
+  let groundedCitations = 0;
+  let ungroundedCitations = 0;
+
+  for (const cit of rawCitations) {
+    const rawDoi = cit.doi?.trim();
+    const rawUrl = cit.url?.trim();
+    const key = `${rawDoi ?? ''}|${rawUrl ?? ''}|${cit.label ?? ''}`;
+    if (seenCitationKeys.has(key)) {
+      continue;
+    }
+    seenCitationKeys.add(key);
+    totalCitations += 1;
+
+    let citationOk = true;
+    let failureReason = '';
+
+    if (!rawDoi && !rawUrl) {
+      citationOk = false;
+      failureReason = `Citation at ${cit.location} ("${cit.label ?? 'unlabeled'}") has neither a DOI nor an https:// URL.`;
+    }
+
+    let extractedDoi: string | null = null;
+    if (citationOk && rawDoi) {
+      extractedDoi = extractStrictDoi(rawDoi);
+      if (!extractedDoi) {
+        citationOk = false;
+        failureReason = `Malformed DOI "${rawDoi}" at ${cit.location}.`;
+      } else if (unresolvedDoiSet.has(extractedDoi.toLowerCase())) {
+        citationOk = false;
+        failureReason = `DOI "${extractedDoi}" at ${cit.location} failed independent resolution (404/unresolvable).`;
+      }
+    }
+
+    if (citationOk && rawUrl) {
+      if (isDoiOrgUrl(rawUrl)) {
+        const urlDoi = extractStrictDoi(rawUrl);
+        if (!urlDoi) {
+          citationOk = false;
+          failureReason = `Malformed DOI URL "${rawUrl}" at ${cit.location}.`;
+        } else if (unresolvedDoiSet.has(urlDoi.toLowerCase())) {
+          citationOk = false;
+          failureReason = `DOI URL "${rawUrl}" at ${cit.location} is unresolvable.`;
+        } else if (rawDoi && extractedDoi && urlDoi.toLowerCase() !== extractedDoi.toLowerCase()) {
+          citationOk = false;
+          failureReason = `Mismatched DOI "${rawDoi}" vs URL "${rawUrl}" at ${cit.location}.`;
+        }
+      } else {
+        if (!isValidPersistentHttpsUrl(rawUrl)) {
+          citationOk = false;
+          failureReason = `Citation URL "${rawUrl}" at ${cit.location} must be a persistent https:// URL.`;
+        } else {
+          const primaryCheck = primaryCheckByUrl.get(normalizeUrlForMatch(rawUrl));
+          if (primaryCheck && !primaryCheck.resolved) {
+            citationOk = false;
+            failureReason = `Citation URL "${rawUrl}" at ${cit.location} failed primary fetch verification (${primaryCheck.errorReason ?? 'unreachable'}).`;
+          }
+        }
+      }
+    }
+
+    if (citationOk) {
+      groundedCitations += 1;
+    } else {
+      ungroundedCitations += 1;
+      blockingIssues.push(failureReason);
+    }
+  }
+
+  // 2. Media license & placeholder+observed policy checks
+  let licenseErrors = 0;
+  const mediaAssets = options.mediaAssets ?? [];
+  for (const asset of mediaAssets) {
+    const openOk = isVerifiableOpenLicense(
+      asset.legalRights.license,
+      asset.legalRights.licenseUrl
+    );
+    if (!openOk) {
+      licenseErrors += 1;
+      blockingIssues.push(
+        `Media asset "${asset.id}" has disallowed or non-open license "${asset.legalRights.license}" (${asset.legalRights.licenseUrl}).`
+      );
+    }
+
+    if (
+      asset.scientificEvaluation.verificationState === 'placeholder' &&
+      asset.scientificEvaluation.status === 'observed'
+    ) {
+      licenseErrors += 1;
+      blockingIssues.push(
+        `Media asset "${asset.id}" illegally combines verificationState="placeholder" with status="observed".`
+      );
+    }
+
+    if (
+      asset.isConceptIllustration &&
+      (asset.scientificEvaluation.verificationState === 'verified' ||
+        asset.scientificEvaluation.status === 'observed')
+    ) {
+      licenseErrors += 1;
+      blockingIssues.push(
+        `Concept illustration "${asset.id}" cannot claim verified/observed status.`
+      );
+    }
+  }
+
+  // Also reject placeholder + observed in summary, claims, and specimens
+  if (
+    draft.summary.scientificEvaluation.verificationState === 'placeholder' &&
+    draft.summary.scientificEvaluation.status === 'observed'
+  ) {
+    blockingIssues.push(
+      'summary.scientificEvaluation illegally combines verificationState="placeholder" with status="observed".'
+    );
+  }
+  draft.story.chapters.forEach((chapter, cIdx) => {
+    chapter.claims.forEach((claim, clIdx) => {
+      if (
+        claim.verificationState === 'placeholder' &&
+        claim.evidenceLevel === 'observed'
+      ) {
+        blockingIssues.push(
+          `story.chapters[${cIdx}].claims[${clIdx}] illegally combines verificationState="placeholder" with evidenceLevel="observed".`
+        );
+      }
+    });
+  });
+  draft.specimens.forEach((spec, sIdx) => {
+    if (
+      spec.scientificEvaluation.verificationState === 'placeholder' &&
+      spec.scientificEvaluation.status === 'observed'
+    ) {
+      blockingIssues.push(
+        `specimens[${sIdx}] ("${spec.id}") illegally combines verificationState="placeholder" with status="observed".`
+      );
+    }
+  });
+
+  // 3. Specimen coordinates & grounded coordinateProvenance.sourceUrl checks
+  let coordinateErrors = 0;
+  const groundedUrlSet = new Set<string>([
+    ...(options.groundedSourceUrls ?? []).map(normalizeUrlForMatch),
+    ...(options.evidence?.groundedSourceUrls ?? []).map(normalizeUrlForMatch),
+  ]);
+
+  const provenanceById = new Map(
+    (draft.specimenCoordinateProvenance ?? []).map((entry) => [
+      entry.specimenId,
+      entry.coordinateProvenance,
+    ])
+  );
+
+  for (const spec of draft.specimens) {
+    if (spec.localityPrecision === 'unmapped') {
+      if (spec.coordinatesLonLat !== undefined) {
+        coordinateErrors += 1;
+        blockingIssues.push(
+          `Unmapped specimen "${spec.id}" must not specify coordinatesLonLat.`
+        );
+      }
+      continue;
+    }
+
+    if (
+      !spec.coordinatesLonLat ||
+      spec.coordinatesLonLat.length !== 2 ||
+      !Number.isFinite(spec.coordinatesLonLat[0]) ||
+      !Number.isFinite(spec.coordinatesLonLat[1]) ||
+      spec.coordinatesLonLat[0] < -180 ||
+      spec.coordinatesLonLat[0] > 180 ||
+      spec.coordinatesLonLat[1] < -90 ||
+      spec.coordinatesLonLat[1] > 90
+    ) {
+      coordinateErrors += 1;
+      blockingIssues.push(
+        `Mapped specimen "${spec.id}" has missing or out-of-bounds coordinatesLonLat.`
+      );
+      continue;
+    }
+
+    const prov = provenanceById.get(spec.id);
+    if (!prov || prov.basis === 'unavailable' || !prov.sourceUrl) {
+      coordinateErrors += 1;
+      blockingIssues.push(
+        `Mapped specimen "${spec.id}" is missing grounded coordinateProvenance.sourceUrl.`
+      );
+      continue;
+    }
+
+    const normalizedProvUrl = normalizeUrlForMatch(prov.sourceUrl);
+    if (!groundedUrlSet.has(normalizedProvUrl)) {
+      coordinateErrors += 1;
+      blockingIssues.push(
+        `Mapped specimen "${spec.id}" coordinateProvenance.sourceUrl "${prov.sourceUrl}" does not match any inspected/grounded source URL.`
+      );
+    }
+  }
+
+  // 4. Internal cross-reference & snapshot/region compatibility checks
+  let crossReferenceErrors = 0;
+  if (draft.summary.slug !== draft.speciesSlug) {
+    crossReferenceErrors += 1;
+    blockingIssues.push(
+      `summary.slug "${draft.summary.slug}" does not match draft.speciesSlug "${draft.speciesSlug}".`
+    );
+  }
+  if (draft.story.speciesSlug !== draft.speciesSlug) {
+    crossReferenceErrors += 1;
+    blockingIssues.push(
+      `story.speciesSlug "${draft.story.speciesSlug}" does not match draft.speciesSlug "${draft.speciesSlug}".`
+    );
+  }
+  for (const spec of draft.specimens) {
+    if (spec.speciesSlug !== draft.summary.slug) {
+      crossReferenceErrors += 1;
+      blockingIssues.push(
+        `Specimen "${spec.id}" speciesSlug "${spec.speciesSlug}" does not match summary.slug "${draft.summary.slug}".`
+      );
+    }
+  }
+
+  const validSnapshots = new Set(
+    options.validSnapshotIds ?? REGION_PROFILES.map((p) => p.snapshotId)
+  );
+  const validRegions = new Set(
+    options.validRegionSlugs ?? REGION_PROFILES.map((p) => p.regionSlug)
+  );
+
+  let snapshotCompatible = options.snapshotCompatible ?? true;
+  let geoCompatible = options.geoCompatible ?? true;
+
+  if (!validSnapshots.has(draft.targetSnapshotId)) {
+    crossReferenceErrors += 1;
+    snapshotCompatible = false;
+    blockingIssues.push(
+      `Unknown targetSnapshotId "${draft.targetSnapshotId}".`
+    );
+  }
+
+  if (draft.summary.regionSlugs.length === 0) {
+    crossReferenceErrors += 1;
+    geoCompatible = false;
+    blockingIssues.push('summary.regionSlugs must contain at least one region slug.');
+  } else {
+    for (const regionSlug of draft.summary.regionSlugs) {
+      if (!validRegions.has(regionSlug)) {
+        crossReferenceErrors += 1;
+        geoCompatible = false;
+        blockingIssues.push(`Unknown regionSlug "${regionSlug}" in summary.regionSlugs.`);
+      }
+    }
+
+    const usingDefaultProfiles =
+      !options.validSnapshotIds && !options.validRegionSlugs;
+    if (usingDefaultProfiles && validSnapshots.has(draft.targetSnapshotId)) {
+      const hasMatchingProfile = draft.summary.regionSlugs.some((slug) =>
+        Boolean(getRegionProfile(draft.targetSnapshotId, slug))
+      );
+      if (!hasMatchingProfile) {
+        crossReferenceErrors += 1;
+        geoCompatible = false;
+        blockingIssues.push(
+          `No regionSlug in [${draft.summary.regionSlugs.join(', ')}] belongs to snapshot "${draft.targetSnapshotId}".`
+        );
+      } else if (options.evidence?.pbdb) {
+        const primaryRegion = draft.summary.regionSlugs.find((slug) =>
+          Boolean(getRegionProfile(draft.targetSnapshotId, slug))
+        );
+        if (primaryRegion) {
+          const geo = assessGeoCompatibility(
+            options.evidence.pbdb,
+            draft.targetSnapshotId,
+            primaryRegion
+          );
+          if (geo.status === 'incompatible') {
+            geoCompatible = false;
+            if (geo.stratigraphicOverlap === false) {
+              snapshotCompatible = false;
+            }
+            blockingIssues.push(
+              `Independent PBDB geo-compatibility failed for ${draft.targetSnapshotId}/${primaryRegion}: ${geo.reasons.join(' ')}`
+            );
+          } else {
+            notes.push(...geo.reasons);
+          }
+        }
+      }
+    }
+  }
+
+  if (options.mediaAssets !== undefined) {
+    const assetIdSet = new Set(mediaAssets.map((a) => a.id));
+    if (draft.summary.heroMediaId && !assetIdSet.has(draft.summary.heroMediaId)) {
+      crossReferenceErrors += 1;
+      blockingIssues.push(
+        `summary.heroMediaId "${draft.summary.heroMediaId}" was not found in mediaAssets.`
+      );
+    }
+    if (
+      draft.summary.silhouetteMediaId &&
+      !assetIdSet.has(draft.summary.silhouetteMediaId)
+    ) {
+      crossReferenceErrors += 1;
+      blockingIssues.push(
+        `summary.silhouetteMediaId "${draft.summary.silhouetteMediaId}" was not found in mediaAssets.`
+      );
+    }
+    draft.story.chapters.forEach((chapter, cIdx) => {
+      if (chapter.mediaId && !assetIdSet.has(chapter.mediaId)) {
+        crossReferenceErrors += 1;
+        blockingIssues.push(
+          `story.chapters[${cIdx}].mediaId "${chapter.mediaId}" was not found in mediaAssets.`
+        );
+      }
+    });
+    draft.specimens.forEach((spec, sIdx) => {
+      if (spec.mediaId && !assetIdSet.has(spec.mediaId)) {
+        crossReferenceErrors += 1;
+        blockingIssues.push(
+          `specimens[${sIdx}].mediaId "${spec.mediaId}" was not found in mediaAssets.`
+        );
+      }
+    });
+  }
+
+  const specimenIdSet = new Set(draft.specimens.map((s) => s.id));
+  draft.story.chapters.forEach((chapter, cIdx) => {
+    if (chapter.kind === 'fossil_evidence') {
+      for (const specId of chapter.specimenIds) {
+        if (!specimenIdSet.has(specId)) {
+          crossReferenceErrors += 1;
+          blockingIssues.push(
+            `story.chapters[${cIdx}] references missing specimenId "${specId}".`
+          );
+        }
+      }
+    }
+  });
+
+  const expectedClaimPaths = collectExpectedClaimPaths(draft, mediaAssets);
+  const expectedClaimCount = expectedClaimPaths.length;
+
+  const passed =
+    blockingIssues.length === 0 &&
+    ungroundedCitations === 0 &&
+    coordinateErrors === 0 &&
+    licenseErrors === 0 &&
+    crossReferenceErrors === 0 &&
+    snapshotCompatible &&
+    geoCompatible &&
+    totalCitations > 0;
+
+  return {
+    passed,
+    totalCitations,
+    groundedCitations,
+    ungroundedCitations,
+    coordinateErrors,
+    licenseErrors,
+    crossReferenceErrors,
+    expectedClaimCount,
+    expectedClaimPaths,
+    snapshotCompatible,
+    geoCompatible,
+    blockingIssues,
+    ...(notes.length > 0 ? { notes } : {}),
+  };
+}
