@@ -39,7 +39,10 @@ import {
   type AssessPublicationImpactResult,
   type ImpactAssessment,
 } from '../investigate/impact';
-import { localizeSpeciesToSpanish } from '../localize/es-localizer';
+import {
+  LocalizationSemanticParityError,
+  localizeSpeciesToSpanish,
+} from '../localize/es-localizer';
 import {
   clampConcurrency,
   OrchestratorEngine,
@@ -1596,6 +1599,7 @@ async function executeWorkflowStage(
 
   if (ctx.stage === 'localize_es') {
     let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
+    let lastBudgetStatus: BudgetCheckResult | undefined;
     try {
       const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
       const mediaAssets = z
@@ -1615,10 +1619,45 @@ async function executeWorkflowStage(
         modelOverrides: wf.modelOverrides,
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
+        budgetCheck: () => wf.budgetTracker.canInvoke(),
+        onRawLocalization: (raw) => {
+          atomicWriteJsonFile(path.join(artifactsDir, 'localization-raw.json'), raw);
+          atomicWriteJsonFile(path.join(revDir, 'localization-raw.json'), raw);
+        },
+        onHedgeAssessment: (assessment) => {
+          atomicWriteJsonFile(
+            path.join(artifactsDir, 'localization-parity-review.json'),
+            assessment
+          );
+          atomicWriteJsonFile(
+            path.join(revDir, 'localization-parity-review.json'),
+            assessment
+          );
+        },
         onCallTelemetry: (t) => {
           stageTelemetry = t;
+          lastBudgetStatus = wf.budgetTracker.recordCall(t).budgetStatus;
         },
       });
+
+      if (stageTelemetry?.quotaSignal.rateLimited) {
+        return {
+          ok: false,
+          failureKind: 'rate_limit',
+          ownerInterventionRequired: true,
+          nextState: {
+            status: 'blocked_rate_limit',
+            speciesSlug: ctx.speciesSlug,
+            blockedStage: 'localize_es',
+            reason:
+              lastBudgetStatus && !lastBudgetStatus.allowed
+                ? lastBudgetStatus.reason
+                : 'Rate limit signal received during Spanish localization.',
+            ownerInterventionRequired: true,
+            updatedAt: now,
+          },
+        };
+      }
 
       atomicWriteJsonFile(bundlePath, locRes.bundle);
 
@@ -1626,7 +1665,6 @@ async function executeWorkflowStage(
         ok: true,
         verifiedSourceDigest: locRes.verifiedSourceDigest,
         localizedBundleDigest: locRes.localizedBundleDigest,
-        telemetry: locRes.telemetry,
         nextState: {
           status: 'localized',
           speciesSlug: ctx.speciesSlug,
@@ -1638,11 +1676,16 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      const { telemetry: _recordedTelemetry, ...outcome } = buildStageFailureOutcome(
+        ctx,
+        err,
+        stageTelemetry
+      );
       if (
-        stageTelemetry?.exitCode === 0 &&
-        stageTelemetry?.schemaValid === true &&
-        outcome.failureKind === 'unknown'
+        err instanceof LocalizationSemanticParityError ||
+        (stageTelemetry?.exitCode === 0 &&
+          stageTelemetry?.schemaValid === true &&
+          outcome.failureKind === 'unknown')
       ) {
         return {
           ...outcome,

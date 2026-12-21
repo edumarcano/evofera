@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { z } from 'zod';
 import {
   SpeciesBundleSchema,
   type EvidenceLevel,
@@ -19,6 +20,7 @@ import {
 } from '../schemas/localization';
 import type { VerificationReport } from '../schemas/verification';
 import { executeStrictRunnerStage } from '../synthesis/synthesizer';
+import type { BudgetCheckResult } from '../telemetry/budget';
 import type { ModelConfig, RunTelemetryRecord } from '../types';
 
 export class LocalizationInvarianceError extends Error {
@@ -1374,6 +1376,43 @@ const ES_HEDGE_REGEX =
 const ES_ABSOLUTIST_CERTAINTY_REGEX =
   /\b(definitivamente|indudablemente|sin\s+(?:lugar\s+a\s+)?dudas?|indiscutiblemente|incuestionablemente|irrefutablemente|inequ[ií]vocamente|con\s+(?:total|absoluta)\s+certeza|es\s+un\s+hecho|hecho\s+(?:comprobado|demostrado)|demostrad[oa]\s+(?:con\s+certeza|definitivamente)|confirmad[oa]|se\s+ha\s+confirmado|est[aá]\s+confirmado|sin\s+ninguna\s+duda|absolutamente\s+segur[oa])\b/i;
 
+export interface HedgeSuspectField {
+  path: string;
+  evidenceLevel?: EvidenceLevel;
+  en: string;
+  es: string;
+}
+
+export interface HedgeEquivalenceAssessmentItem {
+  path: string;
+  evidenceLevel?: EvidenceLevel;
+  en: string;
+  es: string;
+  uncertaintyPreserved: boolean;
+  rationale: string;
+}
+
+export interface HedgeEquivalenceAssessment {
+  assessedAt: string;
+  modelConfig: ModelConfig;
+  items: HedgeEquivalenceAssessmentItem[];
+}
+
+export const StrictHedgeAssessmentSchema = z.object({
+  items: z.array(
+    z.object({
+      path: z.string().min(1),
+      uncertaintyPreserved: z.boolean(),
+      rationale: z.string().min(1),
+    })
+  ),
+});
+
+export interface LocalizationSemanticParityIssues {
+  hardViolations: string[];
+  hedgeSuspects: HedgeSuspectField[];
+}
+
 function buildExpectedBinomials(en: NormalizedEnglishSource): string[] {
   const names = new Set<string>();
   const binomial = en.summary.binomialName.trim();
@@ -1388,14 +1427,13 @@ function buildExpectedBinomials(en: NormalizedEnglishSource): string[] {
 }
 
 /**
- * Deterministic semantic parity check: verifies numeric values, scientific units
- * (`Ma`, `kN`, `m`, `%`), specimen catalog numbers, taxonomic binomials, and
- * uncertainty/hedging parity between English source fields and Spanish translations.
+ * Separates deterministic hard semantic parity violations from regex-based
+ * hedging/uncertainty suspects that warrant semantic equivalence assessment.
  */
-export function assertLocalizationSemanticParity(
+export function findLocalizationSemanticParityIssues(
   enDraft: LocalizationDraftLike,
   esPayload: LocalizationTargetPayload
-): void {
+): LocalizationSemanticParityIssues {
   const en = normalizeEnglishSource(enDraft);
   const pairs = isStrictSpanishLocalization(esPayload)
     ? collectParityPairsFromStrict(en, StrictSpanishLocalizationSchema.parse(esPayload))
@@ -1405,30 +1443,31 @@ export function assertLocalizationSemanticParity(
     .map((s) => s.catalogNumber.trim())
     .filter((c) => c.length > 0);
   const knownBinomials = buildExpectedBinomials(en);
-  const violations: string[] = [];
+  const hardViolations: string[] = [];
+  const hedgeSuspects: HedgeSuspectField[] = [];
 
   for (const pair of pairs) {
     const enNumeric = extractNumericKeys(pair.en, false);
     const esNumeric = extractNumericKeys(pair.es, true);
     for (const numKey of enNumeric) {
       if (!esNumeric.has(numKey)) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: numeric value "${numKey}" from English text is missing or altered in Spanish.`
         );
       }
     }
 
     if (/\bMa\b/.test(pair.en) && !/\bMa\b/.test(pair.es)) {
-      violations.push(`${pair.path}: scientific unit "Ma" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: scientific unit "Ma" missing in Spanish.`);
     }
     if (/\bkN\b/.test(pair.en) && !/\bkN\b/.test(pair.es)) {
-      violations.push(`${pair.path}: scientific unit "kN" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: scientific unit "kN" missing in Spanish.`);
     }
     if (/(?:\d|[\d.,–-])\s*m\b/.test(pair.en) && !/(?:\bmetros?\b|(?:\d|[\d.,–-])\s*m\b)/i.test(pair.es)) {
-      violations.push(`${pair.path}: length unit "m" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: length unit "m" missing in Spanish.`);
     }
     if (/%/.test(pair.en) && !/(?:%|\bpor\s+ciento\b)/i.test(pair.es)) {
-      violations.push(`${pair.path}: percentage unit "%" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: percentage unit "%" missing in Spanish.`);
     }
 
     const expectedCatalogs = new Set<string>();
@@ -1442,7 +1481,7 @@ export function assertLocalizationSemanticParity(
     }
     for (const cat of expectedCatalogs) {
       if (!pair.es.includes(cat)) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: specimen catalog number "${cat}" missing or altered in Spanish.`
         );
       }
@@ -1465,7 +1504,7 @@ export function assertLocalizationSemanticParity(
     }
     for (const bin of expectedBinomials) {
       if (!pair.es.includes(bin)) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: taxonomic binomial "${bin}" missing or altered in Spanish.`
         );
       }
@@ -1480,20 +1519,71 @@ export function assertLocalizationSemanticParity(
     if (isHedgedEvidenceLevel || enHasHedge) {
       const absolutistMatch = pair.es.match(ES_ABSOLUTIST_CERTAINTY_REGEX);
       if (absolutistMatch) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: certainty escalation detected in Spanish ("${absolutistMatch[0]}") for ${pair.evidenceLevel ?? 'hedged'} English content.`
         );
       } else if (enHasHedge && !ES_HEDGE_REGEX.test(pair.es)) {
-        violations.push(
-          `${pair.path}: English hedging/uncertainty markers were dropped in Spanish translation.`
-        );
+        hedgeSuspects.push({
+          path: pair.path,
+          ...(pair.evidenceLevel ? { evidenceLevel: pair.evidenceLevel } : {}),
+          en: pair.en,
+          es: pair.es,
+        });
       }
     }
   }
 
+  return { hardViolations, hedgeSuspects };
+}
+
+/**
+ * Deterministic semantic parity check: verifies numeric values, scientific units
+ * (`Ma`, `kN`, `m`, `%`), specimen catalog numbers, taxonomic binomials, and
+ * uncertainty/hedging parity between English source fields and Spanish translations.
+ */
+export function assertLocalizationSemanticParity(
+  enDraft: LocalizationDraftLike,
+  esPayload: LocalizationTargetPayload
+): void {
+  const { hardViolations, hedgeSuspects } = findLocalizationSemanticParityIssues(
+    enDraft,
+    esPayload
+  );
+  const violations = [
+    ...hardViolations,
+    ...hedgeSuspects.map(
+      (s) =>
+        `${s.path}: English hedging/uncertainty markers were dropped in Spanish translation.`
+    ),
+  ];
+
   if (violations.length > 0) {
     throw new LocalizationSemanticParityError(violations);
   }
+}
+
+export function buildHedgeEquivalencePrompt(
+  speciesSlug: string,
+  suspects: readonly HedgeSuspectField[]
+): string {
+  const payload = suspects.map((s) => ({
+    path: s.path,
+    evidenceLevel: s.evidenceLevel ?? null,
+    en: s.en,
+    es: s.es,
+  }));
+
+  return [
+    `Assess epistemic uncertainty and hedging equivalence for Spanish (es) translations of "${speciesSlug}".`,
+    'For EACH item below, decide whether the Spanish translation preserves the English hedging, uncertainty, and epistemic caution WITHOUT escalating certainty or turning tentative/inferred claims into established facts.',
+    'Rules:',
+    '1. Natural Spanish paraphrases of uncertainty (e.g., "aún no están del todo establecidas", "aún quedan incógnitas", "sigue siendo objeto de debate", "faltan pruebas directas") DO preserve uncertainty (`uncertaintyPreserved: true`).',
+    '2. Dropping uncertainty or presenting a hedged/inferred English statement as an unqualified fact DOES NOT preserve uncertainty (`uncertaintyPreserved: false`).',
+    '3. Return exactly one item in `items` for EVERY input `path`, preserving `path` verbatim, with a concise factual `rationale`.',
+    '4. Output ONLY valid JSON conforming strictly to StrictHedgeAssessmentSchema.',
+    '',
+    JSON.stringify(payload, null, 2),
+  ].join('\n');
 }
 
 export function buildSpanishLocalizationPrompt(
@@ -1954,6 +2044,9 @@ export interface LocalizeSpeciesOptions {
   modelConfigOptions?: ResolveModelConfigOptions;
   timeoutMs?: number;
   maxRetries?: number;
+  budgetCheck?: () => BudgetCheckResult;
+  onRawLocalization?: (localization: StrictSpanishLocalization) => void;
+  onHedgeAssessment?: (assessment: HedgeEquivalenceAssessment) => void;
   onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
@@ -1966,12 +2059,14 @@ export interface LocalizeSpeciesResult {
   runnerResult: HeadlessRunnerResult;
   telemetry: Omit<RunTelemetryRecord, 'timestamp'>;
   attempts: number;
+  hedgeAssessment?: HedgeEquivalenceAssessment;
 }
 
 /**
  * Translates a verified English `ResearchDraft` (+ optional `mediaAssets`) into
- * Spanish, runs deterministic structural invariance and semantic parity gates,
- * and assembles a validated bilingual `SpeciesBundle`.
+ * Spanish, runs deterministic structural invariance and semantic parity gates
+ * (with batched semantic uncertainty assessment for regex-suspect fields), and
+ * assembles a validated bilingual `SpeciesBundle`.
  */
 export async function localizeSpeciesToSpanish(
   draft: ResearchDraft,
@@ -2025,10 +2120,93 @@ export async function localizeSpeciesToSpanish(
   });
 
   const strictLocalization = outcome.parsed;
+  options.onRawLocalization?.(strictLocalization);
+
   const enSource = { draft, mediaAssets };
 
   assertLocalizationStructuralInvariance(enSource, strictLocalization);
-  assertLocalizationSemanticParity(enSource, strictLocalization);
+  const { hardViolations, hedgeSuspects } = findLocalizationSemanticParityIssues(
+    enSource,
+    strictLocalization
+  );
+  if (hardViolations.length > 0) {
+    throw new LocalizationSemanticParityError(hardViolations);
+  }
+
+  let hedgeAssessment: HedgeEquivalenceAssessment | undefined;
+  if (hedgeSuspects.length > 0) {
+    if (options.budgetCheck) {
+      const budgetDecision = options.budgetCheck();
+      if (!budgetDecision.allowed) {
+        const suspectPaths = hedgeSuspects.map((s) => s.path).join(', ');
+        throw new LocalizationSemanticParityError([
+          `Cannot semantically assess hedging equivalence due to budget limit (${budgetDecision.reason}). Suspect paths: ${suspectPaths}.`,
+        ]);
+      }
+    }
+
+    const hedgePrompt = buildHedgeEquivalencePrompt(
+      draft.speciesSlug,
+      hedgeSuspects
+    );
+    const hedgeOutcome = await executeStrictRunnerStage({
+      runner: options.runner,
+      runId: `${runId}-hedge-check`,
+      stage: 'localize_es',
+      role: 'localize',
+      speciesSlug: draft.speciesSlug,
+      prompt: hedgePrompt,
+      schema: StrictHedgeAssessmentSchema,
+      modelOverrides: options.modelOverrides,
+      modelConfigOptions: options.modelConfigOptions,
+      timeoutMs: options.timeoutMs,
+      maxRetries: 0,
+      onCallTelemetry: options.onCallTelemetry,
+    });
+
+    const returnedByPath = new Map(
+      hedgeOutcome.parsed.items.map((item) => [item.path, item])
+    );
+
+    const assessedItems: HedgeEquivalenceAssessmentItem[] = [];
+    const hedgeViolations: string[] = [];
+
+    for (const suspect of hedgeSuspects) {
+      const evaluated = returnedByPath.get(suspect.path);
+      if (!evaluated) {
+        assessedItems.push({
+          ...suspect,
+          uncertaintyPreserved: false,
+          rationale: 'Missing from semantic hedge assessment response.',
+        });
+        hedgeViolations.push(
+          `${suspect.path}: missing from semantic hedge assessment response. EN: "${suspect.en}" | ES: "${suspect.es}"`
+        );
+        continue;
+      }
+      assessedItems.push({
+        ...suspect,
+        uncertaintyPreserved: evaluated.uncertaintyPreserved,
+        rationale: evaluated.rationale,
+      });
+      if (!evaluated.uncertaintyPreserved) {
+        hedgeViolations.push(
+          `${suspect.path}: uncertainty not preserved (${evaluated.rationale}). EN: "${suspect.en}" | ES: "${suspect.es}"`
+        );
+      }
+    }
+
+    hedgeAssessment = {
+      assessedAt: new Date().toISOString(),
+      modelConfig: hedgeOutcome.modelConfig,
+      items: assessedItems,
+    };
+    options.onHedgeAssessment?.(hedgeAssessment);
+
+    if (hedgeViolations.length > 0) {
+      throw new LocalizationSemanticParityError(hedgeViolations);
+    }
+  }
 
   const localizedContent = applySpanishLocalizationToBundleContent(
     draft,
@@ -2068,7 +2246,10 @@ export async function localizeSpeciesToSpanish(
   });
 
   assertLocalizationStructuralInvariance(enSource, bundle);
-  assertLocalizationSemanticParity(enSource, bundle);
+  const finalIssues = findLocalizationSemanticParityIssues(enSource, bundle);
+  if (finalIssues.hardViolations.length > 0) {
+    throw new LocalizationSemanticParityError(finalIssues.hardViolations);
+  }
 
   return {
     bundle,
@@ -2079,5 +2260,6 @@ export async function localizeSpeciesToSpanish(
     runnerResult: outcome.runnerResult,
     telemetry: outcome.telemetry,
     attempts: outcome.attempts,
+    ...(hedgeAssessment ? { hedgeAssessment } : {}),
   };
 }

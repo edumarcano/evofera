@@ -7,9 +7,11 @@ import { assessPublicationImpact } from '../../../scripts/research/investigate/i
 import {
   assertLocalizationSemanticParity,
   assertLocalizationStructuralInvariance,
+  findLocalizationSemanticParityIssues,
   LocalizationInvarianceError,
   LocalizationSemanticParityError,
   localizeSpeciesToSpanish,
+  type HedgeEquivalenceAssessment,
 } from '../../../scripts/research/localize/es-localizer';
 import type {
   HeadlessRunner,
@@ -963,6 +965,193 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
     expect(() =>
       assertLocalizationSemanticParity({ draft, mediaAssets }, droppedHedging)
     ).toThrow(LocalizationSemanticParityError);
+  });
+
+  it('persists raw localization via onRawLocalization even when hardViolations fail with 0 semantic calls', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const hardViolationPayload = structuredClone(cleanEsPayload);
+    hardViolationPayload.story.overview =
+      'Tyrannosaurus rex vivió entre 68 y 66 millones y alcanzó ~12 m de longitud corporal adulta.';
+    hardViolationPayload.story.chapters[0].claims[0] =
+      'El adulto de Tyrannosaurus rex definitivamente generó ~35 kN de fuerza de mordida (95%), lo cual está confirmado sin duda.';
+
+    let capturedRaw: StrictSpanishLocalization | undefined;
+    let capturedAssessment: HedgeEquivalenceAssessment | undefined;
+    const locRunner = new MockHeadlessRunner(() => hardViolationPayload);
+
+    await expect(
+      localizeSpeciesToSpanish(draft, makePassingVerificationReport('tyrannosaurus-rex'), {
+        mediaAssets,
+        runner: locRunner,
+        onRawLocalization: (raw) => {
+          capturedRaw = raw;
+        },
+        onHedgeAssessment: (assessment) => {
+          capturedAssessment = assessment;
+        },
+      })
+    ).rejects.toThrow(LocalizationSemanticParityError);
+
+    expect(capturedRaw).toEqual(hardViolationPayload);
+    expect(capturedAssessment).toBeUndefined();
+    expect(locRunner.requests).toHaveLength(1);
+  });
+
+  it('batches paraphrased Spanish uncertainty not in ES_HEDGE_REGEX into one semantic assessment call and succeeds when uncertaintyPreserved is true', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const paraphrasedPayload = structuredClone(cleanEsPayload);
+    paraphrasedPayload.story.chapters[0].summary =
+      'El espécimen FMNH PR 2081 preserva un cráneo masivo, pero la fuerza máxima de mordida aún no está del todo establecida.';
+    paraphrasedPayload.story.chapters[0].claims[0] =
+      'El adulto de Tyrannosaurus rex alcanzó una fuerza de mordida de 35 kN (intervalo de confianza del 95%), aunque sobre la fuerza de los tejidos blandos mandibulares aún quedan incógnitas.';
+
+    const preIssues = findLocalizationSemanticParityIssues(
+      { draft, mediaAssets },
+      paraphrasedPayload
+    );
+    expect(preIssues.hardViolations).toEqual([]);
+    expect(preIssues.hedgeSuspects.map((s) => s.path)).toEqual([
+      'story.chapters[0].summary',
+      'story.chapters[0].claims[0]',
+    ]);
+
+    let capturedAssessment: HedgeEquivalenceAssessment | undefined;
+    const locRunner = new MockHeadlessRunner((req) => {
+      if (req.runId.endsWith('-hedge-check')) {
+        return {
+          items: [
+            {
+              path: 'story.chapters[0].summary',
+              uncertaintyPreserved: true,
+              rationale: '"aún no está del todo establecida" preserves epistemic caution.',
+            },
+            {
+              path: 'story.chapters[0].claims[0]',
+              uncertaintyPreserved: true,
+              rationale: '"aún quedan incógnitas" preserves uncertainty.',
+            },
+          ],
+        };
+      }
+      return paraphrasedPayload;
+    });
+
+    const result = await localizeSpeciesToSpanish(
+      draft,
+      makePassingVerificationReport('tyrannosaurus-rex'),
+      {
+        mediaAssets,
+        runner: locRunner,
+        onHedgeAssessment: (assessment) => {
+          capturedAssessment = assessment;
+        },
+      }
+    );
+
+    expect(locRunner.requests).toHaveLength(2);
+    expect(locRunner.requests[1].runId).toMatch(/-hedge-check$/);
+    expect(capturedAssessment?.items).toHaveLength(2);
+    expect(capturedAssessment?.items.every((item) => item.uncertaintyPreserved)).toBe(true);
+    expect(result.hedgeAssessment).toEqual(capturedAssessment);
+    expect(result.bundle.story.chapters[0].summary.es).toContain('aún no está del todo establecida');
+  });
+
+  it('rejects genuine uncertainty loss when semantic assessor returns uncertaintyPreserved: false and still persists raw localization', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const droppedUncertaintyPayload = structuredClone(cleanEsPayload);
+    droppedUncertaintyPayload.story.chapters[0].claims[0] =
+      'El adulto de Tyrannosaurus rex generó 35 kN de fuerza de mordida (95%) con los tejidos blandos mandibulares.';
+
+    let capturedRaw: StrictSpanishLocalization | undefined;
+    let capturedAssessment: HedgeEquivalenceAssessment | undefined;
+    const locRunner = new MockHeadlessRunner((req) => {
+      if (req.runId.endsWith('-hedge-check')) {
+        return {
+          items: [
+            {
+              path: 'story.chapters[0].claims[0]',
+              uncertaintyPreserved: false,
+              rationale: 'Spanish states bite force as an unqualified fact.',
+            },
+          ],
+        };
+      }
+      return droppedUncertaintyPayload;
+    });
+
+    let caughtError: unknown;
+    try {
+      await localizeSpeciesToSpanish(
+        draft,
+        makePassingVerificationReport('tyrannosaurus-rex'),
+        {
+          mediaAssets,
+          runner: locRunner,
+          onRawLocalization: (raw) => {
+            capturedRaw = raw;
+          },
+          onHedgeAssessment: (assessment) => {
+            capturedAssessment = assessment;
+          },
+        }
+      );
+    } catch (err) {
+      caughtError = err;
+    }
+
+    expect(caughtError).toBeInstanceOf(LocalizationSemanticParityError);
+    expect((caughtError as Error).message).toContain('story.chapters[0].claims[0]');
+    expect((caughtError as Error).message).toContain(
+      'Spanish states bite force as an unqualified fact.'
+    );
+    expect(capturedRaw).toEqual(droppedUncertaintyPayload);
+    expect(capturedAssessment?.items[0]?.uncertaintyPreserved).toBe(false);
+    expect(locRunner.requests).toHaveLength(2);
+  });
+
+  it('blocks semantic hedge assessment when budgetCheck returns allowed: false and lists suspect paths', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const suspectPayload = structuredClone(cleanEsPayload);
+    suspectPayload.story.chapters[0].summary =
+      'El espécimen FMNH PR 2081 preserva un cráneo masivo, pero la fuerza máxima de mordida aún no está del todo establecida.';
+
+    const locRunner = new MockHeadlessRunner(() => suspectPayload);
+    let caughtError: unknown;
+    try {
+      await localizeSpeciesToSpanish(
+        draft,
+        makePassingVerificationReport('tyrannosaurus-rex'),
+        {
+          mediaAssets,
+          runner: locRunner,
+          budgetCheck: () => ({
+            allowed: false,
+            code: 'CALL_CAP_REACHED',
+            status: 'blocked_budget_exhausted',
+            reason: 'maxCalls limit reached',
+          }),
+        }
+      );
+    } catch (err) {
+      caughtError = err;
+    }
+
+    expect(caughtError).toBeInstanceOf(LocalizationSemanticParityError);
+    expect((caughtError as Error).message).toContain('budget limit');
+    expect((caughtError as Error).message).toContain('story.chapters[0].summary');
+    expect(locRunner.requests).toHaveLength(1);
   });
 });
 
