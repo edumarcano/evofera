@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { z } from 'zod';
 import {
   SpeciesBundleSchema,
   type EvidenceLevel,
@@ -19,6 +20,7 @@ import {
 } from '../schemas/localization';
 import type { VerificationReport } from '../schemas/verification';
 import { executeStrictRunnerStage } from '../synthesis/synthesizer';
+import type { BudgetCheckResult } from '../telemetry/budget';
 import type { ModelConfig, RunTelemetryRecord } from '../types';
 
 export class LocalizationInvarianceError extends Error {
@@ -1317,6 +1319,51 @@ function extractNumericKeys(text: string, isSpanish: boolean): Set<string> {
 const CATALOG_NUMBER_REGEX =
   /\b[A-Z]{2,8}(?:\s+[A-Z]{1,4}\.?){0,2}\s+\d+(?:[.\-/]\d+)*[A-Za-z]?\b/g;
 
+const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'if', 'of', 'in', 'on', 'at', 'by', 'for', 'with',
+  'from', 'into', 'onto', 'over', 'under', 'across', 'between', 'among', 'about', 'around',
+  'through', 'during', 'before', 'after', 'without', 'within', 'that', 'this', 'these',
+  'those', 'which', 'who', 'whose', 'where', 'when', 'while', 'than', 'then', 'also',
+  'only', 'just', 'still', 'often', 'sometimes', 'usually', 'most', 'more', 'some', 'many',
+  'both', 'all', 'any', 'each', 'few', 'other', 'such', 'like', 'not', 'no', 'very',
+  'is', 'are', 'was', 'were', 'be', 'been', 'being', 'has', 'have', 'had', 'do', 'does',
+  'did', 'can', 'could', 'may', 'might', 'will', 'would', 'should', 'must',
+  'fossil', 'fossils', 'specimen', 'specimens', 'anatomy', 'anatomical', 'skeleton',
+  'skeletons', 'skeletal', 'skull', 'skulls', 'bone', 'bones', 'tooth', 'teeth', 'dental',
+  'dentition', 'jaw', 'jaws', 'mandible', 'armor', 'armour', 'osteoderm', 'osteoderms',
+  'plate', 'plates', 'spike', 'spikes', 'horn', 'horns', 'frill', 'crest', 'tail', 'club',
+  'limb', 'limbs', 'arm', 'arms', 'leg', 'legs', 'hand', 'foot', 'claw', 'claws', 'rib',
+  'ribs', 'vertebra', 'vertebrae', 'pelvis', 'hip', 'hips', 'shoulder', 'shoulders', 'neck',
+  'back', 'body', 'skin', 'scale', 'scales', 'feather', 'feathers', 'soft', 'tissue',
+  'brain', 'braincase', 'ear', 'eye', 'snout', 'beak', 'bite', 'feeding', 'diet', 'growth',
+  'size', 'mass', 'weight', 'length', 'height', 'width', 'shape', 'form', 'posture',
+  'locomotion', 'speed', 'behavior', 'behaviour', 'ecology', 'ecological', 'habitat',
+  'environment', 'ecosystem', 'range', 'distribution', 'record', 'records', 'occurrence',
+  'occurrences', 'collection', 'collections', 'locality', 'localities', 'formation',
+  'formations', 'deposit', 'deposits', 'site', 'sites', 'bed', 'beds', 'fauna', 'flora',
+  'assemblage', 'assemblages', 'horizon', 'age', 'material', 'remains', 'element',
+  'elements', 'fragment', 'fragments', 'individual', 'individuals', 'adult', 'adults',
+  'juvenile', 'juveniles', 'subadult', 'hatchling', 'species', 'genus', 'genera', 'taxon',
+  'taxa', 'clade', 'group', 'family', 'lineage', 'population', 'populations', 'history',
+  'discovery', 'description', 'redescription', 'study', 'studies', 'research', 'analysis',
+  'comparison', 'comparisons', 'taxonomy', 'systematics', 'phylogeny', 'evolution',
+  'morphology', 'variation', 'histology', 'ontogeny', 'biomechanics', 'paleobiology',
+  'reconstruction', 'restoration', 'illustration', 'drawing', 'model', 'models',
+  'silhouette', 'image', 'photo', 'cast', 'mount', 'replica', 'holotype', 'paratype',
+  'lectotype', 'neotype', 'evidence', 'data', 'track', 'tracks', 'trackway', 'footprint',
+  'footprints', 'egg', 'eggs', 'nest', 'nests', 'coprolite', 'features', 'feature',
+  'traits', 'trait', 'characters', 'character', 'proportions', 'measurements',
+  'lived', 'walked', 'moved', 'fed', 'ate', 'reached', 'measured', 'weighed', 'showed',
+  'shows', 'appears', 'seems', 'lacks', 'lacked', 'bears', 'bore', 'used', 'found',
+  'known', 'named', 'described', 'reported', 'identified', 'assigned', 'referred',
+  'placed', 'dated', 'preserved', 'recovered', 'discovered', 'collected', 'examined',
+  'studied', 'compared', 'interpreted', 'classified', 'represented', 'shown', 'depicted',
+  'large', 'small', 'broad', 'narrow', 'long', 'short', 'low', 'high', 'heavy', 'light',
+  'thick', 'thin', 'flat', 'wide', 'deep', 'distinct', 'similar', 'different', 'complete',
+  'incomplete', 'fragmentary', 'partial', 'older', 'younger', 'earlier', 'later',
+  'humerus', 'humeri', 'femur', 'femora', 'tibia', 'fibula', 'radius', 'ulna', 'scapula',
+]);
+
 const BINOMIAL_SUFFIX_REGEX =
   /\b(?:[A-Z][a-z]+(?:saurus|raptor|ceratops|venator|mimus|odon|gnathus|pelta|titan|nyx|pus|rex|dromaeus|lestes|therium|ornis|avis|ichthys)\s+[a-z]{3,}|[A-Z]\.\s+[a-z]{3,})\b/g;
 
@@ -1324,10 +1371,47 @@ const EN_HEDGE_REGEX =
   /\b(uncertain|uncertainty|unclear|unknown|unresolved|may|might|could|possibly|possible|perhaps|probably|probable|estimated|estimate|estimates|estimating|approximate|approximately|roughly|circa|hypothesized|hypothesize|hypothesis|hypotheses|suggested|suggests|suggest|inferred|infer|infers|debated|contested|controversial|tentative|tentatively|speculative|likely|unlikely|appears?\s+to|seems?\s+to|proposed|plausible)\b|~(?=\d)/i;
 
 const ES_HEDGE_REGEX =
-  /\b(inciert[oa]s?|incertidumbre|poco\s+clar[oa]|desconocid[oa]s?|sin\s+resolver|no\s+resuelt[oa]|puede|pueden|podr[ií]a|podr[ií]an|posible|posiblemente|tal\s+vez|quiz[aá]s?|probable|probablemente|estima|estiman|estimad[oa]s?|estimaci[oó]n|aproximad[oa]s?|aproximadamente|alrededor\s+de|unos|hip[oó]tesis|hipotetizad[oa]s?|hipot[eé]tic[oa]s?|sugiere|sugieren|sugerid[oa]s?|infiere|inferid[oa]s?|inferencia|debatid[oa]s?|debate|cuestionad[oa]s?|controvertid[oa]s?|controversial|contestad[oa]s?|disputad[oa]s?|tentativ[oa]s?|tentativamente|especulativ[oa]s?|plausible|parece|parecen|aparentemente|propuest[oa]s?|se\s+propone|reconstruye|reconstruid[oa]s?|modelad[oa]s?|presunt[oa]s?|cerca\s+de)\b|~(?=\d)/i;
+  /\b(inciert[oa]s?|incertidumbre|poco\s+clar[oa]|desconocid[oa]s?|sin\s+resolver|no\s+resuelt[oa]s?|por\s+resolver|sin\s+aclarar|sin\s+determinar|indeterminad[oa]s?|no\s+concluyentes?|(?:sigue|siguen|permanece|permanecen)\s+abiert[oa]s?|puede|pueden|podr[ií]a|podr[ií]an|posible|posiblemente|tal\s+vez|quiz[aá]s?|probable|probablemente|estima|estiman|estimad[oa]s?|estimaci[oó]n|aproximad[oa]s?|aproximadamente|alrededor\s+de|unos|hip[oó]tesis|hipotetizad[oa]s?|hipot[eé]tic[oa]s?|sugiere|sugieren|sugerid[oa]s?|infiere|inferid[oa]s?|inferencia|debatid[oa]s?|debate|cuestionad[oa]s?|controvertid[oa]s?|controversial|contestad[oa]s?|disputad[oa]s?|tentativ[oa]s?|tentativamente|especulativ[oa]s?|plausible|parece|parecen|aparentemente|propuest[oa]s?|se\s+propone|reconstruye|reconstruid[oa]s?|modelad[oa]s?|presunt[oa]s?|cerca\s+de)\b|~(?=\d)/i;
 
 const ES_ABSOLUTIST_CERTAINTY_REGEX =
   /\b(definitivamente|indudablemente|sin\s+(?:lugar\s+a\s+)?dudas?|indiscutiblemente|incuestionablemente|irrefutablemente|inequ[ií]vocamente|con\s+(?:total|absoluta)\s+certeza|es\s+un\s+hecho|hecho\s+(?:comprobado|demostrado)|demostrad[oa]\s+(?:con\s+certeza|definitivamente)|confirmad[oa]|se\s+ha\s+confirmado|est[aá]\s+confirmado|sin\s+ninguna\s+duda|absolutamente\s+segur[oa])\b/i;
+
+export interface HedgeSuspectField {
+  path: string;
+  evidenceLevel?: EvidenceLevel;
+  en: string;
+  es: string;
+}
+
+export interface HedgeEquivalenceAssessmentItem {
+  path: string;
+  evidenceLevel?: EvidenceLevel;
+  en: string;
+  es: string;
+  uncertaintyPreserved: boolean;
+  rationale: string;
+}
+
+export interface HedgeEquivalenceAssessment {
+  assessedAt: string;
+  modelConfig: ModelConfig;
+  items: HedgeEquivalenceAssessmentItem[];
+}
+
+export const StrictHedgeAssessmentSchema = z.object({
+  items: z.array(
+    z.object({
+      path: z.string().min(1),
+      uncertaintyPreserved: z.boolean(),
+      rationale: z.string().min(1),
+    })
+  ),
+});
+
+export interface LocalizationSemanticParityIssues {
+  hardViolations: string[];
+  hedgeSuspects: HedgeSuspectField[];
+}
 
 function buildExpectedBinomials(en: NormalizedEnglishSource): string[] {
   const names = new Set<string>();
@@ -1343,14 +1427,13 @@ function buildExpectedBinomials(en: NormalizedEnglishSource): string[] {
 }
 
 /**
- * Deterministic semantic parity check: verifies numeric values, scientific units
- * (`Ma`, `kN`, `m`, `%`), specimen catalog numbers, taxonomic binomials, and
- * uncertainty/hedging parity between English source fields and Spanish translations.
+ * Separates deterministic hard semantic parity violations from regex-based
+ * hedging/uncertainty suspects that warrant semantic equivalence assessment.
  */
-export function assertLocalizationSemanticParity(
+export function findLocalizationSemanticParityIssues(
   enDraft: LocalizationDraftLike,
   esPayload: LocalizationTargetPayload
-): void {
+): LocalizationSemanticParityIssues {
   const en = normalizeEnglishSource(enDraft);
   const pairs = isStrictSpanishLocalization(esPayload)
     ? collectParityPairsFromStrict(en, StrictSpanishLocalizationSchema.parse(esPayload))
@@ -1360,30 +1443,31 @@ export function assertLocalizationSemanticParity(
     .map((s) => s.catalogNumber.trim())
     .filter((c) => c.length > 0);
   const knownBinomials = buildExpectedBinomials(en);
-  const violations: string[] = [];
+  const hardViolations: string[] = [];
+  const hedgeSuspects: HedgeSuspectField[] = [];
 
   for (const pair of pairs) {
     const enNumeric = extractNumericKeys(pair.en, false);
     const esNumeric = extractNumericKeys(pair.es, true);
     for (const numKey of enNumeric) {
       if (!esNumeric.has(numKey)) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: numeric value "${numKey}" from English text is missing or altered in Spanish.`
         );
       }
     }
 
     if (/\bMa\b/.test(pair.en) && !/\bMa\b/.test(pair.es)) {
-      violations.push(`${pair.path}: scientific unit "Ma" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: scientific unit "Ma" missing in Spanish.`);
     }
     if (/\bkN\b/.test(pair.en) && !/\bkN\b/.test(pair.es)) {
-      violations.push(`${pair.path}: scientific unit "kN" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: scientific unit "kN" missing in Spanish.`);
     }
     if (/(?:\d|[\d.,–-])\s*m\b/.test(pair.en) && !/(?:\bmetros?\b|(?:\d|[\d.,–-])\s*m\b)/i.test(pair.es)) {
-      violations.push(`${pair.path}: length unit "m" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: length unit "m" missing in Spanish.`);
     }
     if (/%/.test(pair.en) && !/(?:%|\bpor\s+ciento\b)/i.test(pair.es)) {
-      violations.push(`${pair.path}: percentage unit "%" missing in Spanish.`);
+      hardViolations.push(`${pair.path}: percentage unit "%" missing in Spanish.`);
     }
 
     const expectedCatalogs = new Set<string>();
@@ -1397,7 +1481,7 @@ export function assertLocalizationSemanticParity(
     }
     for (const cat of expectedCatalogs) {
       if (!pair.es.includes(cat)) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: specimen catalog number "${cat}" missing or altered in Spanish.`
         );
       }
@@ -1410,11 +1494,17 @@ export function assertLocalizationSemanticParity(
       }
     }
     for (const matched of pair.en.match(BINOMIAL_SUFFIX_REGEX) ?? []) {
-      expectedBinomials.add(matched.trim());
+      const candidate = matched.trim();
+      const parts = candidate.split(/\s+/);
+      const secondWord = parts[1]?.toLowerCase() ?? '';
+      if (NON_EPITHET_ENGLISH_WORDS.has(secondWord)) {
+        continue;
+      }
+      expectedBinomials.add(candidate);
     }
     for (const bin of expectedBinomials) {
       if (!pair.es.includes(bin)) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: taxonomic binomial "${bin}" missing or altered in Spanish.`
         );
       }
@@ -1429,20 +1519,71 @@ export function assertLocalizationSemanticParity(
     if (isHedgedEvidenceLevel || enHasHedge) {
       const absolutistMatch = pair.es.match(ES_ABSOLUTIST_CERTAINTY_REGEX);
       if (absolutistMatch) {
-        violations.push(
+        hardViolations.push(
           `${pair.path}: certainty escalation detected in Spanish ("${absolutistMatch[0]}") for ${pair.evidenceLevel ?? 'hedged'} English content.`
         );
       } else if (enHasHedge && !ES_HEDGE_REGEX.test(pair.es)) {
-        violations.push(
-          `${pair.path}: English hedging/uncertainty markers were dropped in Spanish translation.`
-        );
+        hedgeSuspects.push({
+          path: pair.path,
+          ...(pair.evidenceLevel ? { evidenceLevel: pair.evidenceLevel } : {}),
+          en: pair.en,
+          es: pair.es,
+        });
       }
     }
   }
 
+  return { hardViolations, hedgeSuspects };
+}
+
+/**
+ * Deterministic semantic parity check: verifies numeric values, scientific units
+ * (`Ma`, `kN`, `m`, `%`), specimen catalog numbers, taxonomic binomials, and
+ * uncertainty/hedging parity between English source fields and Spanish translations.
+ */
+export function assertLocalizationSemanticParity(
+  enDraft: LocalizationDraftLike,
+  esPayload: LocalizationTargetPayload
+): void {
+  const { hardViolations, hedgeSuspects } = findLocalizationSemanticParityIssues(
+    enDraft,
+    esPayload
+  );
+  const violations = [
+    ...hardViolations,
+    ...hedgeSuspects.map(
+      (s) =>
+        `${s.path}: English hedging/uncertainty markers were dropped in Spanish translation.`
+    ),
+  ];
+
   if (violations.length > 0) {
     throw new LocalizationSemanticParityError(violations);
   }
+}
+
+export function buildHedgeEquivalencePrompt(
+  speciesSlug: string,
+  suspects: readonly HedgeSuspectField[]
+): string {
+  const payload = suspects.map((s) => ({
+    path: s.path,
+    evidenceLevel: s.evidenceLevel ?? null,
+    en: s.en,
+    es: s.es,
+  }));
+
+  return [
+    `Assess epistemic uncertainty and hedging equivalence for Spanish (es) translations of "${speciesSlug}".`,
+    'For EACH item below, decide whether the Spanish translation preserves the English hedging, uncertainty, and epistemic caution WITHOUT escalating certainty or turning tentative/inferred claims into established facts.',
+    'Rules:',
+    '1. Natural Spanish paraphrases of uncertainty (e.g., "aún no están del todo establecidas", "aún quedan incógnitas", "sigue siendo objeto de debate", "faltan pruebas directas") DO preserve uncertainty (`uncertaintyPreserved: true`).',
+    '2. Dropping uncertainty or presenting a hedged/inferred English statement as an unqualified fact DOES NOT preserve uncertainty (`uncertaintyPreserved: false`).',
+    '3. Return exactly one item in `items` for EVERY input `path`, preserving `path` verbatim, with a concise factual `rationale`.',
+    '4. Output ONLY valid JSON conforming strictly to StrictHedgeAssessmentSchema.',
+    '',
+    JSON.stringify(payload, null, 2),
+  ].join('\n');
 }
 
 export function buildSpanishLocalizationPrompt(
@@ -1903,6 +2044,10 @@ export interface LocalizeSpeciesOptions {
   modelConfigOptions?: ResolveModelConfigOptions;
   timeoutMs?: number;
   maxRetries?: number;
+  budgetCheck?: () => BudgetCheckResult;
+  onRawLocalization?: (localization: StrictSpanishLocalization) => void;
+  onHedgeAssessment?: (assessment: HedgeEquivalenceAssessment) => void;
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface LocalizeSpeciesResult {
@@ -1914,12 +2059,14 @@ export interface LocalizeSpeciesResult {
   runnerResult: HeadlessRunnerResult;
   telemetry: Omit<RunTelemetryRecord, 'timestamp'>;
   attempts: number;
+  hedgeAssessment?: HedgeEquivalenceAssessment;
 }
 
 /**
  * Translates a verified English `ResearchDraft` (+ optional `mediaAssets`) into
- * Spanish, runs deterministic structural invariance and semantic parity gates,
- * and assembles a validated bilingual `SpeciesBundle`.
+ * Spanish, runs deterministic structural invariance and semantic parity gates
+ * (with batched semantic uncertainty assessment for regex-suspect fields), and
+ * assembles a validated bilingual `SpeciesBundle`.
  */
 export async function localizeSpeciesToSpanish(
   draft: ResearchDraft,
@@ -1969,13 +2116,97 @@ export async function localizeSpeciesToSpanish(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
   const strictLocalization = outcome.parsed;
+  options.onRawLocalization?.(strictLocalization);
+
   const enSource = { draft, mediaAssets };
 
   assertLocalizationStructuralInvariance(enSource, strictLocalization);
-  assertLocalizationSemanticParity(enSource, strictLocalization);
+  const { hardViolations, hedgeSuspects } = findLocalizationSemanticParityIssues(
+    enSource,
+    strictLocalization
+  );
+  if (hardViolations.length > 0) {
+    throw new LocalizationSemanticParityError(hardViolations);
+  }
+
+  let hedgeAssessment: HedgeEquivalenceAssessment | undefined;
+  if (hedgeSuspects.length > 0) {
+    if (options.budgetCheck) {
+      const budgetDecision = options.budgetCheck();
+      if (!budgetDecision.allowed) {
+        const suspectPaths = hedgeSuspects.map((s) => s.path).join(', ');
+        throw new LocalizationSemanticParityError([
+          `Cannot semantically assess hedging equivalence due to budget limit (${budgetDecision.reason}). Suspect paths: ${suspectPaths}.`,
+        ]);
+      }
+    }
+
+    const hedgePrompt = buildHedgeEquivalencePrompt(
+      draft.speciesSlug,
+      hedgeSuspects
+    );
+    const hedgeOutcome = await executeStrictRunnerStage({
+      runner: options.runner,
+      runId: `${runId}-hedge-check`,
+      stage: 'localize_es',
+      role: 'localize',
+      speciesSlug: draft.speciesSlug,
+      prompt: hedgePrompt,
+      schema: StrictHedgeAssessmentSchema,
+      modelOverrides: options.modelOverrides,
+      modelConfigOptions: options.modelConfigOptions,
+      timeoutMs: options.timeoutMs,
+      maxRetries: 0,
+      onCallTelemetry: options.onCallTelemetry,
+    });
+
+    const returnedByPath = new Map(
+      hedgeOutcome.parsed.items.map((item) => [item.path, item])
+    );
+
+    const assessedItems: HedgeEquivalenceAssessmentItem[] = [];
+    const hedgeViolations: string[] = [];
+
+    for (const suspect of hedgeSuspects) {
+      const evaluated = returnedByPath.get(suspect.path);
+      if (!evaluated) {
+        assessedItems.push({
+          ...suspect,
+          uncertaintyPreserved: false,
+          rationale: 'Missing from semantic hedge assessment response.',
+        });
+        hedgeViolations.push(
+          `${suspect.path}: missing from semantic hedge assessment response. EN: "${suspect.en}" | ES: "${suspect.es}"`
+        );
+        continue;
+      }
+      assessedItems.push({
+        ...suspect,
+        uncertaintyPreserved: evaluated.uncertaintyPreserved,
+        rationale: evaluated.rationale,
+      });
+      if (!evaluated.uncertaintyPreserved) {
+        hedgeViolations.push(
+          `${suspect.path}: uncertainty not preserved (${evaluated.rationale}). EN: "${suspect.en}" | ES: "${suspect.es}"`
+        );
+      }
+    }
+
+    hedgeAssessment = {
+      assessedAt: new Date().toISOString(),
+      modelConfig: hedgeOutcome.modelConfig,
+      items: assessedItems,
+    };
+    options.onHedgeAssessment?.(hedgeAssessment);
+
+    if (hedgeViolations.length > 0) {
+      throw new LocalizationSemanticParityError(hedgeViolations);
+    }
+  }
 
   const localizedContent = applySpanishLocalizationToBundleContent(
     draft,
@@ -2015,7 +2246,10 @@ export async function localizeSpeciesToSpanish(
   });
 
   assertLocalizationStructuralInvariance(enSource, bundle);
-  assertLocalizationSemanticParity(enSource, bundle);
+  const finalIssues = findLocalizationSemanticParityIssues(enSource, bundle);
+  if (finalIssues.hardViolations.length > 0) {
+    throw new LocalizationSemanticParityError(finalIssues.hardViolations);
+  }
 
   return {
     bundle,
@@ -2026,5 +2260,6 @@ export async function localizeSpeciesToSpanish(
     runnerResult: outcome.runnerResult,
     telemetry: outcome.telemetry,
     attempts: outcome.attempts,
+    ...(hedgeAssessment ? { hedgeAssessment } : {}),
   };
 }

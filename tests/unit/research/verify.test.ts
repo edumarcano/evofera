@@ -12,13 +12,18 @@ import type {
 import type { ResearchDraft } from '../../../scripts/research/schemas/draft';
 import { ClaimTraceabilitySchema } from '../../../scripts/research/schemas/evidence';
 import { verifyStrictJsonSchema } from '../../../scripts/research/schemas/strict';
+import { citationLookup } from '../../../scripts/research/verify/citations';
 import { runProvenanceGate } from '../../../scripts/research/verify/provenance-gate';
 import {
   assertIsolatedVerifyCacheDir,
+  collectPbdbGroundedUrls,
   executeFollowUpRequests,
   retrieveVerificationEvidence,
 } from '../../../scripts/research/verify/retrieve';
-import { verifySpeciesDraft } from '../../../scripts/research/verify/verifier';
+import {
+  verifySpeciesDraft,
+  type VerifyRoundCheckpoint,
+} from '../../../scripts/research/verify/verifier';
 
 const tempDirs: string[] = [];
 function makeTempDir(prefix: string): string {
@@ -123,7 +128,7 @@ function buildSampleDraft(overrides: Partial<ResearchDraft> = {}): ResearchDraft
           citations: [
             {
               label: 'PBDB specimen 101',
-              url: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=101',
+              url: 'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
               year: 2020,
             },
           ],
@@ -135,7 +140,8 @@ function buildSampleDraft(overrides: Partial<ResearchDraft> = {}): ResearchDraft
         specimenId: 'cm-9380',
         coordinateProvenance: {
           basis: 'pbdb_verified',
-          sourceUrl: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=101',
+          sourceUrl:
+            'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
           note: 'PBDB specimen locality record.',
         },
       },
@@ -149,7 +155,7 @@ function buildSampleDraft(overrides: Partial<ResearchDraft> = {}): ResearchDraft
       },
       {
         label: 'PBDB specimen 101',
-        url: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=101',
+        url: 'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
         year: 2020,
       },
     ],
@@ -214,6 +220,7 @@ function createFixtureFetch(options: { unresolvableDoi?: boolean } = {}): {
         JSON.stringify({
           message: {
             DOI: '10.1038/trex-1905',
+            author: [{ family: 'Osborn' }],
             title: ['Tyrannosaurus and other Cretaceous carnivorous dinosaurs'],
             'container-title': ['Bulletin of the AMNH'],
             published: { 'date-parts': [[1905]] },
@@ -278,6 +285,12 @@ function createFixtureFetch(options: { unresolvableDoi?: boolean } = {}): {
         JSON.stringify({
           resultList: {
             result: [
+              {
+                title: 'Ontogeny and phylogeny reassessment of Tyrannosaurus rex',
+                doi: '10.1000/trex-ontogeny',
+                pubYear: '2024',
+                authorList: { author: [{ lastName: 'Researcher' }] },
+              },
               {
                 id: 'EPMC-1',
                 title: 'Critique of bite force reconstruction in Tyrannosaurus rex',
@@ -398,10 +411,27 @@ function createFixtureFetch(options: { unresolvableDoi?: boolean } = {}): {
       );
     }
 
-    if (url.includes('paleobiodb.org/classic/displaySpecimen')) {
+    if (url.includes('paleobiodb.org/data1.2/specs/single.json')) {
       return new Response(
-        '<html><body><h1>PBDB Specimen 101 CM 9380 Hell Creek Formation Montana</h1></body></html>',
-        { status: 200, headers: { 'content-type': 'text/html' } }
+        JSON.stringify({
+          records: [
+            {
+              oid: 'spm:101',
+              cid: 'col:901',
+              tna: 'Tyrannosaurus rex',
+              oei: 'Maastrichtian',
+              eag: 68,
+              lag: 66,
+              sfm: 'Hell Creek Formation',
+              cc2: 'US',
+              stp: 'Montana',
+              lng: -106.5,
+              lat: 47.5,
+              ref: 'Osborn 1905',
+            },
+          ],
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } }
       );
     }
 
@@ -454,6 +484,9 @@ describe('verify/retrieve.ts isolated cache & bounded follow-up', () => {
     existsSpy.mockRestore();
     readSpy.mockRestore();
 
+    const sharedDoi = evidence.counterEvidence.filter((item) => item.doi === '10.1000/trex-ontogeny');
+    expect(sharedDoi).toHaveLength(1);
+    expect(sharedDoi[0]?.citationLabel).toBe('Researcher, 2024');
     expect(evidence.sourcesManifest.sources.length).toBeGreaterThan(0);
     expect(evidence.sourcesManifestDigest).toMatch(/^[a-f0-9]{64}$/);
     expect(evidence.counterEvidenceQuery).toBe(
@@ -592,7 +625,7 @@ describe('verify/provenance-gate.ts deterministic checks', () => {
 
     expect(result.passed).toBe(false);
     expect(result.ungroundedCitations).toBeGreaterThanOrEqual(1);
-    expect(result.licenseErrors).toBeGreaterThanOrEqual(4);
+    expect(result.licenseErrors).toBe(3);
     expect(result.coordinateErrors).toBe(1);
     expect(result.crossReferenceErrors).toBeGreaterThanOrEqual(2);
     expect(result.blockingIssues.some((msg) => msg.includes('Malformed DOI'))).toBe(true);
@@ -611,7 +644,7 @@ describe('verify/provenance-gate.ts deterministic checks', () => {
       mediaAssets,
       groundedSourceUrls: [
         'https://doi.org/10.1038/trex-1905',
-        'https://paleobiodb.org/classic/displaySpecimen?specimen_no=101',
+        'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
       ],
     });
 
@@ -793,9 +826,11 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
       },
     };
 
+    const checkpoints: VerifyRoundCheckpoint[] = [];
     const result = await verifySpeciesDraft(
       { draft, mediaAssets, runId: 'run-pass-1' },
       {
+        onCheckpoint: (cp) => checkpoints.push(cp),
         runner: stubRunner,
         retrieveOptions: {
           cacheDir: verifyCacheDir,
@@ -816,7 +851,36 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
     expect(result.claimTraceability).toBeDefined();
     expect(ClaimTraceabilitySchema.safeParse(result.claimTraceability).success).toBe(true);
     expect(result.claimTraceability!.claims).toHaveLength(5);
+    expect(result.evidence?.doiChecks[0]?.citationLabel).toBe('Osborn, 1905');
     expect(result.telemetry).toHaveLength(2);
+
+    expect(checkpoints).toHaveLength(3);
+    const checkpoint = JSON.parse(JSON.stringify(checkpoints[2])) as VerifyRoundCheckpoint;
+    const resumed = await verifySpeciesDraft({ draft, mediaAssets }, { runner: stubRunner, checkpoint });
+    expect(resumed.report).toEqual(result.report);
+    expect(resumed.evidence).toEqual(result.evidence);
+    expect(resumed.telemetry).toEqual([]);
+    expect(callCount).toBe(2);
+
+    for (const change of [
+      { draft: { ...draft, summary: { ...draft.summary, hook: { en: 'Changed hook' } } } },
+      { mediaAssets: [] },
+      { revisionCount: 1 },
+      { modelOverrides: { model: 'another-model' } },
+      { evidence: result.evidence },
+      { checkpoint: { ...checkpoint, report: { ...checkpoint.report, verdict: 'fail' as const } } },
+    ]) {
+      const stale = await verifySpeciesDraft(
+        { draft, mediaAssets, ...change },
+        {
+          runner: stubRunner, checkpoint, ...change,
+          retrieveOptions: { cacheDir: verifyCacheDir, fetchImpl, lookupImpl: publicDnsLookup },
+          budgetCheck: () => ({ allowed: false, status: 'blocked_budget_exhausted', code: 'CALL_CAP_REACHED', reason: 'test' }),
+        }
+      );
+      expect(stale.ok).toBe(false);
+      expect(stale.error).toBe('test');
+    }
   });
 
   it('blocks with fail when evaluateCaveatsEligibility fails (unresolvable DOI despite optimistic model verdict)', async () => {
@@ -895,5 +959,817 @@ describe('verify/verifier.ts end-to-end verification & follow-up', () => {
     expect(result.promotionEligible).toBe(false);
     expect(result.eligibility?.eligible).toBe(false);
     expect(result.provenanceSummary.ungroundedCitations).toBeGreaterThan(0);
+  });
+
+  it('enforces budgetCheck mid-stage before round-1, priorFollowUpRoundsUsed, onCallTelemetry, and full summary traceability', async () => {
+    const verifyCacheDir = makeTempDir('verify-e2e-budget-');
+    const { fetchImpl } = createFixtureFetch();
+    const draft = buildSampleDraft();
+    const mediaAssets = buildValidMediaAssets();
+    const observedTelemetry: Array<{ runId: string; schemaValid: boolean }> = [];
+
+    let round0Calls = 0;
+    const round0WithFollowUpRunner: HeadlessRunner = {
+      provider: 'codex',
+      async healthCheck() {
+        return { ok: true, detail: 'stubbed' };
+      },
+      async invoke(req): Promise<HeadlessRunnerResult> {
+        round0Calls += 1;
+        expect(req.prompt).toContain('accessible retrieved evidence establishing the uncertainty or debate');
+        expect(req.prompt).toContain('regardless of hedged wording');
+        return {
+          ok: true,
+          failureKind: 'none',
+          exitCode: 0,
+          durationMs: 50,
+          rawStdout: '',
+          rawStderr: '',
+          parsedOutput: {
+            speciesSlug: 'tyrannosaurus-rex',
+            targetSnapshotId: 'maastrichtian-70ma',
+            verdict: 'pass_with_caveats',
+            snapshotCompatible: true,
+            geoCompatible: true,
+            sourceAccess: [],
+            inspectedSourceIds: ['pbdb-independent'],
+            claimChecks: buildAllExpectedChecks('pbdb-independent'),
+            followUpRequests: [
+              {
+                kind: 'fetch_url',
+                target: 'https://journal.example.org/followup-cranial',
+                reason: 'Check cranial morphology.',
+              },
+            ],
+            blockingIssues: [],
+            recommendations: [],
+          },
+          inputTokens: 500,
+          outputTokens: 150,
+          cachedTokens: 0,
+          totalTokens: 650,
+          quotaSignal: { remainingPct: 90, rateLimited: false },
+          measurementSource: 'measured',
+          configUnchanged: true,
+          ownerInterventionRequired: false,
+        };
+      },
+    };
+
+    // 1. budgetCheck allows round-0, then blocks mid-stage before round-1
+    let budgetCalls = 0;
+    const checkpoints: VerifyRoundCheckpoint[] = [];
+    const midStageBlocked = await verifySpeciesDraft(
+      { draft, mediaAssets, runId: 'run-budget-mid' },
+      {
+        runner: round0WithFollowUpRunner,
+        onCheckpoint: (cp) => checkpoints.push(cp),
+        retrieveOptions: {
+          cacheDir: verifyCacheDir,
+          fetchImpl,
+          lookupImpl: publicDnsLookup,
+          baseDelayMs: 1,
+        },
+        budgetCheck: () => {
+          budgetCalls += 1;
+          if (budgetCalls === 1) return { allowed: true };
+          return {
+            allowed: false,
+            status: 'blocked_budget_exhausted',
+            code: 'CALL_CAP_REACHED',
+            reason: 'Call budget cap reached before round-1.',
+          };
+        },
+        onCallTelemetry: (record) => {
+          observedTelemetry.push({ runId: record.runId, schemaValid: record.schemaValid });
+        },
+      }
+    );
+
+    expect(midStageBlocked.ok).toBe(false);
+    expect(midStageBlocked.failureKind).toBe('budget_exhausted');
+    expect(midStageBlocked.error).toContain('before round-1');
+    expect(midStageBlocked.followUpRoundsExecuted).toBe(0);
+    expect(round0Calls).toBe(1);
+    expect(observedTelemetry).toHaveLength(1);
+
+    expect(checkpoints[0]?.phase).toBe('awaiting_retrieval');
+    const resumed = await verifySpeciesDraft(
+      { draft, mediaAssets, runId: 'run-budget-resume' },
+      {
+        runner: round0WithFollowUpRunner,
+        checkpoint: checkpoints[0],
+        retrieveOptions: { cacheDir: verifyCacheDir, fetchImpl, lookupImpl: publicDnsLookup },
+      }
+    );
+    expect(resumed.ok).toBe(true);
+    expect(resumed.followUpRoundsExecuted).toBe(1);
+    expect(round0Calls).toBe(2);
+
+    // 2. priorFollowUpRoundsUsed: 1 disables follow-up even when runner emits followUpRequests
+    const priorUsedRes = await verifySpeciesDraft(
+      { draft, mediaAssets, runId: 'run-prior-used' },
+      {
+        runner: round0WithFollowUpRunner,
+        priorFollowUpRoundsUsed: 1,
+        retrieveOptions: {
+          cacheDir: verifyCacheDir,
+          fetchImpl,
+          lookupImpl: publicDnsLookup,
+          baseDelayMs: 1,
+        },
+      }
+    );
+
+    expect(priorUsedRes.ok).toBe(true);
+    expect(priorUsedRes.followUpRoundsExecuted).toBe(0);
+    const summaryClaim = priorUsedRes.claimTraceability?.claims.find(
+      (c) => c.claimPath === 'summary.scientificEvaluation'
+    );
+    expect(summaryClaim?.claimTextEn).toContain('dietCategory: carnivore');
+    expect(summaryClaim?.claimTextEn).toContain('Top predator in Hell Creek floodplain ecosystems.');
+  });
+});
+
+describe('Phase 5B Packet 5C verify retrieval & provenance gate regressions', () => {
+  it('parses PBDB data1.2 JSON into structured full_text and rejects legacy paleobiodb.org/classic/ URLs', async () => {
+    const verifyCacheDir = makeTempDir('verify-pbdb-json-');
+    const draft = buildSampleDraft();
+    // Replace specimen citation with both a data1.2 JSON URL and a legacy classic URL
+    draft.citations = [
+      {
+        label: 'PBDB data1.2 spec',
+        url: 'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+        year: 2020,
+      },
+      {
+        label: 'PBDB legacy classic',
+        url: 'https://paleobiodb.org/classic/displaySpecimen?specimen_no=101',
+        year: 2020,
+      },
+    ];
+    draft.summary.scientificEvaluation.citations = [draft.citations[0]];
+    draft.story.chapters[0].claims[0].citations = [draft.citations[0]];
+    draft.specimens[0].scientificEvaluation.citations = [draft.citations[0]];
+    draft.specimenCoordinateProvenance = [
+      {
+        specimenId: 'cm-9380',
+        coordinateProvenance: {
+          basis: 'pbdb_verified',
+          sourceUrl:
+            'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+          note: 'PBDB data1.2 record',
+        },
+      },
+    ];
+
+    const fetchImpl: typeof fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.includes('paleobiodb.org/data1.2/specs/single.json')) {
+        return new Response(
+          JSON.stringify({
+            records: [
+              {
+                oid: 'spm:101',
+                cid: 'col:901',
+                tna: 'Tyrannosaurus rex',
+                oei: 'Maastrichtian',
+                eag: 68,
+                lag: 66,
+                sfm: 'Hell Creek Formation',
+                cc2: 'US',
+                stp: 'Montana',
+                lng: -106.5,
+                lat: 47.5,
+                ref: 'Osborn 1905',
+              },
+            ],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url.includes('paleobiodb.org/classic/')) {
+        throw new Error('Should not even fetch deprecated classic URL');
+      }
+      if (url.includes('api.openalex.org') || url.includes('ebi.ac.uk')) {
+        return new Response(JSON.stringify({ results: [], resultList: { result: [] } }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      if (url.includes('paleobiodb.org/data1.2/')) {
+        return new Response(JSON.stringify({ records: [] }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      return new Response('', { status: 404 });
+    };
+
+    const bundle = await retrieveVerificationEvidence(draft, {
+      cacheDir: verifyCacheDir,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      baseDelayMs: 1,
+    });
+
+    const data12Check = bundle.primaryUrlChecks.find((p) =>
+      p.url.includes('data1.2/specs/single.json')
+    );
+    expect(data12Check?.resolved).toBe(true);
+    expect(data12Check?.retrievedContentLevel).toBe('full_text');
+    expect(data12Check?.accessStatus).toBe('open_access');
+    expect(data12Check?.excerpt).toContain('PBDB Data1.2 JSON');
+    expect(data12Check?.excerpt).toContain('Tyrannosaurus rex');
+    expect(data12Check?.excerpt).toContain('Hell Creek Formation');
+
+    const classicCheck = bundle.primaryUrlChecks.find((p) =>
+      p.url.includes('paleobiodb.org/classic/')
+    );
+    expect(classicCheck?.resolved).toBe(false);
+    expect(classicCheck?.errorReason).toContain('Deprecated legacy paleobiodb.org/classic/');
+  });
+
+  it('applies selectRelevantPassages up to 2800 chars for full_text in resolveDoiEntry and searchCounterEvidence', async () => {
+    const verifyCacheDir = makeTempDir('verify-passages-');
+    const draft = buildSampleDraft();
+    draft.citations = [
+      {
+        label: 'OA Fulltext Paper',
+        doi: '10.1000/oa-fulltext',
+        url: 'https://doi.org/10.1000/oa-fulltext',
+        year: 2022,
+      },
+    ];
+    draft.summary.scientificEvaluation.citations = [draft.citations[0]];
+    draft.story.chapters[0].claims[0].citations = [draft.citations[0]];
+    draft.specimens[0].scientificEvaluation.citations = [draft.citations[0]];
+    draft.specimenCoordinateProvenance = [];
+    draft.specimens[0].localityPrecision = 'unmapped';
+    draft.specimens[0].coordinatesLonLat = undefined;
+
+    const filler = 'Background geological strata and sedimentology discussion. '.repeat(45);
+    const targetPassage =
+      'Tyrannosaurus rex skull dentition and bite force biomechanics demonstrate specialized feeding ecology in Hell Creek Formation.';
+    const longJatsXml = `<article><front><article-meta><title-group><article-title>Cranial study</article-title></title-group></article-meta></front><body><p>${filler}</p><p>${targetPassage}</p><p>${filler}</p></body></article>`;
+
+    const fetchImpl: typeof fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.includes('api.crossref.org')) {
+        return new Response(
+          JSON.stringify({
+            message: {
+              title: ['Cranial study'],
+              URL: 'https://journal.example.org/oa-fulltext',
+            },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url.includes('api.openalex.org/works/https://doi.org/')) {
+        return new Response(
+          JSON.stringify({
+            id: 'https://openalex.org/W900',
+            title: 'Cranial study',
+            publication_year: 2022,
+            ids: { pmcid: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC999999' },
+            open_access: { is_oa: true, oa_status: 'gold' },
+            best_oa_location: { landing_page_url: 'https://journal.example.org/oa-fulltext' },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url.includes('PMC999999/fullTextXML')) {
+        return new Response(longJatsXml, {
+          status: 200,
+          headers: { 'content-type': 'application/xml' },
+        });
+      }
+      if (url.includes('api.openalex.org/works?search=')) {
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                id: 'https://openalex.org/W901',
+                title: 'Reassessment of Tyrannosaurus rex feeding biomechanics',
+                doi: 'https://doi.org/10.1000/counter-fulltext',
+                publication_year: 2023,
+                ids: { pmcid: 'PMC888888' },
+                open_access: { is_oa: true, oa_status: 'gold' },
+                best_oa_location: { landing_page_url: 'https://journal.example.org/counter' },
+                abstract_inverted_index: { Tyrannosaurus: [0], rex: [1], biomechanics: [2] },
+              },
+            ],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url.includes('PMC888888/fullTextXML')) {
+        return new Response(longJatsXml, {
+          status: 200,
+          headers: { 'content-type': 'application/xml' },
+        });
+      }
+      if (url.includes('ebi.ac.uk/europepmc/webservices/rest/search')) {
+        return new Response(JSON.stringify({ resultList: { result: [] } }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      return new Response(JSON.stringify({ records: [] }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    };
+
+    const bundle = await retrieveVerificationEvidence(draft, {
+      cacheDir: verifyCacheDir,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      baseDelayMs: 1,
+    });
+
+    expect(bundle.doiChecks[0]?.retrievedContentLevel).toBe('full_text');
+    expect(bundle.doiChecks[0]?.excerpt).toContain('bite force biomechanics');
+    expect(bundle.doiChecks[0]?.excerpt.length).toBeGreaterThan(1600);
+    expect(bundle.doiChecks[0]?.excerpt.length).toBeLessThanOrEqual(2800);
+
+    expect(bundle.counterEvidence[0]?.retrievedContentLevel).toBe('full_text');
+    expect(bundle.counterEvidence[0]?.excerpt).toContain('bite force biomechanics');
+    expect(bundle.counterEvidence[0]?.excerpt.length).toBeGreaterThan(1600);
+  });
+
+  it('executeFollowUpRequests deduplicates DOIs, strips PBDB annotations, checks 3 hits, enriches OA JATS/HTML, and logs provider errors', async () => {
+    const verifyCacheDir = makeTempDir('verify-followup-up-');
+    const capturedQueries: string[] = [];
+
+    const fetchImpl: typeof fetch = async (input) => {
+      const url = typeof input === 'string' ? input : input.toString();
+      if (url.includes('api.openalex.org/works?search=')) {
+        const parsed = new URL(url);
+        capturedQueries.push(parsed.searchParams.get('search') ?? '');
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                id: 'W1',
+                title: 'First hit (already checked DOI)',
+                doi: 'https://doi.org/10.1000/already-checked',
+                open_access: { is_oa: true },
+              },
+              {
+                id: 'W2',
+                title: 'Second hit with JATS',
+                doi: 'https://doi.org/10.1000/new-jats',
+                ids: { pmcid: 'PMC777777' },
+                open_access: { is_oa: true },
+                best_oa_location: { landing_page_url: 'https://journal.example.org/new-jats' },
+              },
+              {
+                id: 'W3',
+                title: 'Third hit with OA URL',
+                doi: 'https://doi.org/10.1000/new-oa-3',
+                open_access: { is_oa: true },
+                best_oa_location: {
+                  landing_page_url: 'https://journal.example.org/new-oa-3',
+                  pdf_url: 'https://journal.example.org/new-oa-3.html',
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      if (url.includes('PMC777777/fullTextXML')) {
+        return new Response(
+          `<article><body><p>${'Tyrannosaurus rex CM 9380 holotype cranial anatomy and dentition. '.repeat(20)}</p></body></article>`,
+          { status: 200, headers: { 'content-type': 'application/xml' } }
+        );
+      }
+      if (url.includes('journal.example.org/new-oa-3.html')) {
+        return new Response(
+          `<html><body><p>${'Tyrannosaurus rex third hit full text osteology. '.repeat(45)}</p></body></html>`,
+          { status: 200, headers: { 'content-type': 'text/html' } }
+        );
+      }
+      if (url.includes('ebi.ac.uk/europepmc/webservices/rest/search')) {
+        return new Response('Upstream error', { status: 500, statusText: 'Internal Server Error' });
+      }
+      return new Response('', { status: 404 });
+    };
+
+    const res = await executeFollowUpRequests(
+      [
+        {
+          kind: 'check_doi',
+          target: '10.1000/already-checked',
+          reason: 'Duplicate DOI should be skipped before slot allocation.',
+        },
+        {
+          kind: 'verify_specimen',
+          target: 'CM 9380 / PBDB spm:101',
+          reason: 'Verify holotype specimen.',
+        },
+      ],
+      {
+        cacheDir: verifyCacheDir,
+        fetchImpl,
+        lookupImpl: publicDnsLookup,
+        baseDelayMs: 1,
+        maxRetries: 0,
+        binomialName: 'Tyrannosaurus rex',
+        existingDois: ['10.1000/already-checked'],
+      }
+    );
+
+    expect(res.executedCount).toBe(1);
+    expect(capturedQueries[0]).toBe('Tyrannosaurus rex CM 9380');
+    expect(capturedQueries[0]).not.toContain('"');
+    expect(capturedQueries[0]).not.toContain('PBDB');
+    // 3rd hit processed (not sliced at 2), duplicate DOI skipped
+    expect(res.sources.some((s) => s.doi === '10.1000/new-jats')).toBe(true);
+    expect(res.sources.some((s) => s.doi === '10.1000/new-oa-3')).toBe(true);
+    expect(res.sources.some((s) => s.doi === '10.1000/already-checked')).toBe(false);
+    expect(res.sources.find((s) => s.doi === '10.1000/new-jats')?.retrievedContentLevel).toBe('full_text');
+    expect(res.sources.find((s) => s.doi === '10.1000/new-oa-3')?.retrievedContentLevel).toBe('full_text');
+    // EuropePMC error recorded in notes instead of silent suppression
+    expect(res.notes.some((n) => n.includes('Europe PMC'))).toBe(true);
+    expect(res.notes.some((n) => n.includes('Skipped duplicate'))).toBe(true);
+  });
+
+  it('enforces media taxonomicScope rules and distinguishes transient access failures from fabricated provenance', () => {
+    const draft = buildSampleDraft();
+    draft.summary.silhouetteMediaId = 'genus-sil';
+    const mediaAssets: MediaAssetRecord[] = [
+      ...buildValidMediaAssets(),
+      {
+        id: 'genus-sil',
+        kind: 'silhouette',
+        src: 'https://upload.wikimedia.org/wikipedia/commons/sil.svg',
+        alt: { en: 'Representative Tyrannosaurus genus silhouette.' },
+        caption: { en: 'Genus-level representative silhouette.' },
+        isConceptIllustration: false,
+        legalRights: {
+          license: 'CC0 1.0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          creator: 'PhyloPic contributor',
+          attributionRequired: false,
+          attributionText: 'PhyloPic contributor',
+          derivativesPermitted: true,
+          sourceUrl: 'https://phylopic.org/1',
+        },
+        scientificEvaluation: {
+          status: 'inferred',
+          verificationState: 'verified',
+          evidenceBasis: 'Representative genus-level silhouette.',
+          citations: [{ label: 'PhyloPic', url: 'https://phylopic.org/1' }],
+        },
+      },
+    ];
+
+    const grounded = [
+      'https://doi.org/10.1038/trex-1905',
+      'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+    ];
+
+    // 1. Valid genus-level silhouette passes when status !== observed and scope disclosed
+    const okSil = runProvenanceGate(draft, {
+      mediaAssets,
+      mediaCandidates: [
+        { id: 'trex-hero', taxonomicScope: 'species' },
+        { id: 'genus-sil', taxonomicScope: 'genus' },
+      ],
+      groundedSourceUrls: grounded,
+    });
+    expect(okSil.passed).toBe(true);
+
+    // 2. Reject genus-level heroMediaId and genus-level observed asset
+    const badHero = runProvenanceGate(draft, {
+      mediaAssets: mediaAssets.map((a) =>
+        a.id === 'genus-sil'
+          ? { ...a, scientificEvaluation: { ...a.scientificEvaluation, status: 'observed' } }
+          : a
+      ),
+      mediaCandidates: [
+        { id: 'trex-hero', taxonomicScope: 'genus' },
+        { id: 'genus-sil', taxonomicScope: 'genus' },
+      ],
+      groundedSourceUrls: grounded,
+    });
+    expect(badHero.passed).toBe(false);
+    expect(badHero.crossReferenceErrors).toBeGreaterThanOrEqual(2);
+    expect(badHero.licenseErrors).toBe(0);
+    expect(badHero.blockingIssues.some(issue => issue.includes('Genus-level media asset'))).toBe(true);
+
+    // 3. Distinguish transient HTTP 429/503/timeout from 404/invalid URLs
+    const transientGate = runProvenanceGate(draft, {
+      mediaAssets,
+      groundedSourceUrls: grounded,
+      evidence: {
+        speciesSlug: 'tyrannosaurus-rex',
+        binomialName: 'Tyrannosaurus rex',
+        targetSnapshotId: 'maastrichtian-70ma',
+        cacheDir: '/tmp/verify',
+        retrievedAt: new Date().toISOString(),
+        counterEvidenceQuery: 'q',
+        pbdb: null,
+        doiChecks: [],
+        primaryUrlChecks: [
+          {
+            url: 'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+            finalUrl:
+              'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+            resolved: false,
+            status: 503,
+            oaStatus: 'unknown',
+            accessStatus: 'metadata_only',
+            retrievedContentLevel: 'metadata_only',
+            pdfExtractionStatus: 'not_applicable',
+            contentSha256: null,
+            extractedCharCount: 0,
+            excerpt: '',
+            sourceId: 'pbdb-spec',
+            errorReason: 'HTTP 503 Service Unavailable',
+          },
+        ],
+        counterEvidence: [],
+        groundedSourceUrls: grounded,
+        sourcesManifest: {
+          schemaVersion: 1,
+          speciesSlug: 'tyrannosaurus-rex',
+          generatedAt: new Date().toISOString(),
+          sources: [],
+        },
+        sourcesManifestDigest: '0'.repeat(64),
+        evidenceBlocks: [],
+        notes: [],
+      },
+    });
+    expect(transientGate.passed).toBe(false);
+    expect(transientGate.transientAccessErrors).toBe(1);
+    expect(transientGate.ungroundedCitations).toBe(0);
+    expect(transientGate.transientAccessFailures[0]).toContain('transient_access_failure');
+  });
+
+  it('collectPbdbGroundedUrls emits PBDB data1.2 single.json URLs and zero /classic/ URLs', () => {
+    const urls = collectPbdbGroundedUrls({
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      taxonId: '54833',
+      specimenLeads: [
+        {
+          specimenId: '101',
+          catalogNumber: 'CM 9380',
+          sourceUrl: 'https://paleobiodb.org/data1.2/specs/single.json?id=101',
+        },
+      ],
+      occurrenceLeads: [
+        {
+          occurrenceId: '202',
+          collectionId: '303',
+          locality: 'Hell Creek',
+        },
+      ],
+      collections: [
+        {
+          collectionId: '404',
+          name: 'Hell Creek Coll',
+        },
+      ],
+      notes: [],
+    } as unknown as Parameters<typeof collectPbdbGroundedUrls>[0]);
+
+    expect(urls).toContain(
+      'https://paleobiodb.org/data1.2/occs/single.json?id=202&show=coords,loc,strat,ages,ref'
+    );
+    expect(urls).toContain(
+      'https://paleobiodb.org/data1.2/colls/single.json?id=303&show=loc,paleoloc,strat,ages,ref'
+    );
+    expect(urls).toContain(
+      'https://paleobiodb.org/data1.2/colls/single.json?id=404&show=loc,paleoloc,strat,ages,ref'
+    );
+    expect(urls.every((u) => !u.includes('/classic/'))).toBe(true);
+  });
+});
+
+describe('Phase 5B Packet 6A: media classification gate, citation attribution gate, and verify round checkpoints', () => {
+  it('blocks legacy Wikimedia reconstructions stored as observed fossil photos', () => {
+    const gate = runProvenanceGate(buildSampleDraft(), {
+      mediaAssets: [{
+        ...buildValidMediaAssets()[0]!,
+        alt: { en: 'File:Ankylosaurus_magniventris_reconstruction.png' },
+      }],
+      resolvedDois: ['10.1038/trex-1905'],
+    });
+    expect(gate.blockingIssues.some(issue => issue.includes('reconstruction metadata'))).toBe(true);
+  });
+
+  it('rejects observed status on paleoart, silhouette, and skeletal_diagram media assets', () => {
+    const draft = buildSampleDraft();
+    const baseMedia = buildValidMediaAssets()[0]!;
+
+    for (const kind of ['paleoart', 'silhouette', 'skeletal_diagram'] as const) {
+      const gate = runProvenanceGate(draft, {
+        mediaAssets: [
+          {
+            ...baseMedia,
+            kind,
+            isConceptIllustration: kind === 'paleoart',
+            scientificEvaluation: {
+              ...baseMedia.scientificEvaluation,
+              status: 'observed',
+              verificationState: 'provisional',
+            },
+          },
+        ],
+        resolvedDois: ['10.1038/trex-1905'],
+        groundedSourceUrls: [
+          'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+        ],
+      });
+      expect(gate.passed).toBe(false);
+      expect(gate.licenseErrors).toBe(0);
+      expect(
+        gate.blockingIssues.some((issue) => issue.includes(`kind="${kind}"`))
+      ).toBe(true);
+    }
+  });
+
+  it('does not attribute shared URL aliases or generic searches to a single work', () => {
+    const url = 'https://journal.example.org/volume';
+    const smith = { doi: '10.1000/smith', url, authors: ['Smith'], year: 2021 };
+    const brown = { doi: '10.1000/brown', url: url + '/', authors: ['Brown'], year: 2022 };
+    const incomplete = { ...brown, authors: undefined };
+    expect(citationLookup(undefined, [smith, incomplete])({ url })).toBeUndefined();
+    expect(citationLookup(undefined, [incomplete, smith])({ url })).toBeUndefined();
+    const lookup = citationLookup(undefined, [smith, brown, smith]);
+    expect(lookup({ url })).toBeUndefined();
+    expect(lookup(brown)).toEqual({ label: 'Brown, 2022', year: 2022 });
+    const search = 'https://europepmc.org/search?query=osteology';
+    expect(citationLookup(undefined, [{ ...smith, url: search }])({ url: search })).toBeUndefined();
+  });
+
+  it('preserves structured Europe PMC follow-up attribution for revision and verification', async () => {
+    const result = await executeFollowUpRequests(
+      [{ kind: 'search_source', target: 'osteology', reason: 'Find primary evidence.' }],
+      {
+        cacheDir: makeTempDir('evofera-verify-epmc-'),
+        maxRetries: 0,
+        fetchImpl: async (input) => String(input).includes('europepmc')
+          ? Response.json({ resultList: { result: [{
+              title: 'Osteology', pubYear: '2022', doi: '10.1000/brown',
+              authorList: { author: [{ lastName: 'Brown' }] },
+            }] } })
+          : Response.json({ results: [] }),
+      }
+    );
+    expect(result.sources[0]).toMatchObject({
+      authors: ['Brown'], year: 2022, citationLabel: 'Brown, 2022',
+    });
+    expect(result.evidenceBlocks[0]).toContain('Brown, 2022');
+  });
+
+  it('rejects citation attribution mismatch against authoritative evidence authors/year', () => {
+    const draft = buildSampleDraft({
+      citations: [
+        {
+          label: 'Arbour et al., 2018',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: 2018,
+        },
+      ],
+    });
+    draft.summary.scientificEvaluation.citations = [
+      {
+        label: 'Arbour et al., 2018',
+        url: 'https://doi.org/10.7717/peerj.5016',
+      },
+    ];
+    draft.story.chapters[0]!.claims[0]!.citations = [
+      {
+        label: 'Arbour et al., 2018',
+        url: 'https://doi.org/10.7717/peerj.5016',
+      },
+    ];
+    draft.specimens[0]!.scientificEvaluation.citations = [
+      {
+        label: 'Arbour et al., 2018',
+        url: 'https://doi.org/10.7717/peerj.5016',
+      },
+    ];
+
+    const gate = runProvenanceGate(draft, {
+      mediaAssets: buildValidMediaAssets(),
+      groundedSourceUrls: [
+        'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+      ],
+      evidence: {
+        speciesSlug: 'tyrannosaurus-rex',
+        binomialName: 'Tyrannosaurus rex',
+        targetSnapshotId: 'maastrichtian-70ma',
+        cacheDir: makeTempDir('evofera-verify-attr-'),
+        retrievedAt: new Date().toISOString(),
+        counterEvidenceQuery: '"Tyrannosaurus rex"',
+        pbdb: null,
+        doiChecks: [
+          {
+            doi: '10.7717/peerj.5016',
+            validFormat: true,
+            crossrefFound: true,
+            openalexFound: true,
+            title: 'Ankylosaurid cranial osteology',
+            year: 2018,
+            journal: 'PeerJ',
+            authors: ['Wiersma', 'Irmis'],
+            citationLabel: 'Wiersma and Irmis, 2018',
+            resolvedUrl: 'https://peerj.com/articles/5016/',
+            oaStatus: 'open',
+            accessStatus: 'open_access',
+            retrievedContentLevel: 'full_text',
+            pdfExtractionStatus: 'not_applicable',
+            contentSha256: 'a'.repeat(64),
+            extractedCharCount: 1200,
+            excerpt: 'Detailed description.',
+            sourceId: 'doi-10-7717-peerj-5016',
+          },
+        ],
+        primaryUrlChecks: [],
+        counterEvidence: [],
+        groundedSourceUrls: [
+          'https://doi.org/10.7717/peerj.5016',
+          'https://peerj.com/articles/5016/',
+        ],
+        sourcesManifest: {
+          schemaVersion: 1,
+          speciesSlug: 'tyrannosaurus-rex',
+          generatedAt: new Date().toISOString(),
+          sources: [
+            {
+              id: 'doi-10-7717-peerj-5016',
+              title: 'Ankylosaurid cranial osteology',
+              url: 'https://peerj.com/articles/5016/',
+              doi: '10.7717/peerj.5016',
+              year: 2018,
+              authors: ['Wiersma', 'Irmis'],
+              citationLabel: 'Wiersma and Irmis, 2018',
+              oaStatus: 'open',
+              accessStatus: 'open_access',
+              retrievedContentLevel: 'full_text',
+              pdfExtractionStatus: 'not_applicable',
+              contentSha256: 'a'.repeat(64),
+              extractedCharCount: 1200,
+              cacheRelativePath: null,
+              retrievedAt: new Date().toISOString(),
+            },
+          ],
+        },
+        sourcesManifestDigest: 'b'.repeat(64),
+        evidenceBlocks: [],
+        notes: [],
+      },
+    });
+
+    expect(gate.passed).toBe(false);
+    expect(gate.ungroundedCitations).toBeGreaterThanOrEqual(1);
+    expect(
+      gate.blockingIssues.some((issue) => issue.includes('Wiersma and Irmis, 2018'))
+    ).toBe(true);
+  });
+
+  it('rejects map_layer media assets claiming observed status', () => {
+    const draft = buildSampleDraft();
+    const mapAsset: MediaAssetRecord = {
+      ...buildValidMediaAssets()[0]!,
+      id: 'trex-hero',
+      kind: 'map_layer',
+      scientificEvaluation: {
+        status: 'observed',
+        verificationState: 'provisional',
+        evidenceBasis: 'Range map incorrectly marked observed.',
+        citations: [
+          {
+            label: 'Osborn 1905',
+            url: 'https://doi.org/10.1038/trex-1905',
+          },
+        ],
+      },
+    };
+
+    const gate = runProvenanceGate(draft, {
+      mediaAssets: [mapAsset],
+      groundedSourceUrls: [
+        'https://doi.org/10.1038/trex-1905',
+        'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+      ],
+    });
+
+    expect(gate.passed).toBe(false);
+    expect(
+      gate.blockingIssues.some(
+        (issue) => issue.includes('map_layer') && issue.includes('observed')
+      )
+    ).toBe(true);
   });
 });

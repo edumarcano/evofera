@@ -68,6 +68,8 @@ export interface ParsedCliArgs {
   maxRevisions?: number;
   maxCalls?: number;
   maxTokens?: number;
+  extendCalls?: number;
+  extendTokens?: number;
   strictNoCaveats?: boolean;
   promote?: boolean;
   stageOnly?: boolean;
@@ -160,6 +162,8 @@ const VALUE_FLAGS: ReadonlySet<string> = new Set([
   'max-revisions',
   'max-calls',
   'max-tokens',
+  'extend-calls',
+  'extend-tokens',
   'manifest',
   'concurrency',
   'species',
@@ -291,6 +295,12 @@ export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
         break;
       case 'max-tokens':
         parsed.maxTokens = parsePositiveIntArg(value, flagName);
+        break;
+      case 'extend-calls':
+        parsed.extendCalls = parsePositiveIntArg(value, flagName);
+        break;
+      case 'extend-tokens':
+        parsed.extendTokens = parsePositiveIntArg(value, flagName);
         break;
       case 'manifest':
         parsed.manifest = value;
@@ -645,6 +655,14 @@ export async function main(
   };
 
   try {
+    if (
+      args.command !== 'resume' &&
+      (args.extendCalls !== undefined || args.extendTokens !== undefined)
+    ) {
+      throw new CliUsageError(
+        '--extend-calls and --extend-tokens are only valid with the resume command.'
+      );
+    }
     switch (args.command) {
       case 'health': {
         const result = await runHealthCheck({
@@ -751,9 +769,21 @@ export async function main(
         if (!args.run) {
           throw new CliUsageError('resume requires --run <runId>.');
         }
+        if (args.maxCalls !== undefined && args.extendCalls !== undefined) {
+          throw new CliUsageError(
+            'Cannot specify both --max-calls and --extend-calls on resume.'
+          );
+        }
+        if (args.maxTokens !== undefined && args.extendTokens !== undefined) {
+          throw new CliUsageError(
+            'Cannot specify both --max-tokens and --extend-tokens on resume.'
+          );
+        }
         const res = await resumeRun(args.run, {
           ...sharedOpts,
           retryFailed: args.retryFailed,
+          extendCalls: args.extendCalls,
+          extendTokens: args.extendTokens,
         });
         writeOutput(stdout, args.json, res, [
           `Resumed ${res.runId}: ${res.status}`,

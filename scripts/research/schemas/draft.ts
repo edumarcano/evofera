@@ -30,6 +30,9 @@ function normalizeDoi(value: string | null): string | undefined {
   if (!trimmed) {
     return undefined;
   }
+  if (/^(?:none|n\/a|na|null|unknown|unavailable|no[-_\s]?doi|-)$/i.test(trimmed)) {
+    return undefined;
+  }
   return trimmed
     .replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
     .replace(/^doi:\s*/i, '')
@@ -190,7 +193,7 @@ const StrictSpeciesSummarySchema = z.object({
   binomialName: z.string(),
   commonLabel: StrictLocalizedTextSchema.nullable(),
   cladeLabel: StrictLocalizedTextSchema,
-  dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore']),
+  dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore', 'unknown']),
   ageRangeMa: z.tuple([z.number(), z.number()]),
   regionSlugs: z.array(z.string()),
   hook: StrictLocalizedTextSchema,

@@ -12,7 +12,7 @@ import {
   type HeadlessRunnerResult,
   type RunnerFailureKind,
 } from '../runners/types';
-import type { SeedDossier } from '../schemas/dossier';
+import type { SeedDossier, SeedSourceEntry } from '../schemas/dossier';
 import {
   mapStrictDraftToResearchDraft,
   StrictSynthesisDraftSchema,
@@ -27,6 +27,8 @@ import type {
   RunTelemetryRecord,
   WorkerRole,
 } from '../types';
+import { citationLookup } from '../verify/citations';
+import type { VerificationEvidenceBundle } from '../verify/retrieve';
 import { buildSynthesisPrompt, type SynthesisPromptOptions } from './prompts';
 
 export class SynthesisMediaValidationError extends Error {
@@ -76,6 +78,7 @@ export interface StrictRunnerStageOptions<TSchema extends z.ZodType> {
   modelConfigOptions?: ResolveModelConfigOptions;
   timeoutMs?: number;
   maxRetries?: number;
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface StrictRunnerStageOutcome<T> {
@@ -201,25 +204,70 @@ export async function executeStrictRunnerStage<TSchema extends z.ZodType>(
     });
   }
 
+  const telemetry = buildStageTelemetry({
+    runId: options.runId,
+    stage: options.stage,
+    role: options.role,
+    speciesSlug: options.speciesSlug,
+    modelConfig,
+    runnerResult: result,
+    schemaValid: true,
+  });
+  options.onCallTelemetry?.(telemetry);
+
   return {
     parsed: parsedResult.data,
     modelConfig,
     runnerResult: result,
-    telemetry: buildStageTelemetry({
-      runId: options.runId,
-      stage: options.stage,
-      role: options.role,
-      speciesSlug: options.speciesSlug,
-      modelConfig,
-      runnerResult: result,
-      schemaValid: true,
-    }),
+    telemetry,
     attempts,
   };
 }
 
 export function computeDraftDigest(draft: ResearchDraft): string {
   return canonicalSha256(draft);
+}
+
+// Match citations before the application mapping drops DOI fields on nested references.
+export function mapDraftWithAttribution(
+  draft: StrictSynthesisDraft,
+  dossierSources: SeedSourceEntry[],
+  verifyEvidence?: VerificationEvidenceBundle
+): ResearchDraft {
+  const lookup = citationLookup(verifyEvidence, dossierSources);
+  const normalizeOne = (citation: StrictSynthesisDraft['citations'][number]) => {
+    const attribution = lookup(citation);
+    return attribution ? { ...citation, ...attribution } : citation;
+  };
+
+  return mapStrictDraftToResearchDraft({
+    ...draft,
+    citations: draft.citations.map(normalizeOne),
+    summary: {
+      ...draft.summary,
+      scientificEvaluation: {
+        ...draft.summary.scientificEvaluation,
+        citations: draft.summary.scientificEvaluation.citations.map(normalizeOne),
+      },
+    },
+    story: {
+      ...draft.story,
+      chapters: draft.story.chapters.map((chapter) => ({
+        ...chapter,
+        claims: chapter.claims.map((claim) => ({
+          ...claim,
+          citations: claim.citations.map(normalizeOne),
+        })),
+      })),
+    },
+    specimens: draft.specimens.map((spec) => ({
+      ...spec,
+      scientificEvaluation: {
+        ...spec.scientificEvaluation,
+        citations: spec.scientificEvaluation.citations.map(normalizeOne),
+      },
+    })),
+  });
 }
 
 /**
@@ -305,6 +353,7 @@ export interface SynthesizeSpeciesOptions {
   maxRetries?: number;
   promptOptions?: SynthesisPromptOptions;
   mediaAssets?: readonly { id: string }[];
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface SynthesizeSpeciesResult {
@@ -340,9 +389,10 @@ export async function synthesizeSpecies(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
-  const draft = mapStrictDraftToResearchDraft(outcome.parsed);
+  const draft = mapDraftWithAttribution(outcome.parsed, dossier.sources);
   validateDraftIdentity(draft, dossier);
   validateDraftMediaReferences(draft, dossier, options.mediaAssets);
 

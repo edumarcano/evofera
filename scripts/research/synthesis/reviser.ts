@@ -5,17 +5,18 @@ import type {
 import type { HeadlessRunner, HeadlessRunnerResult } from '../runners/types';
 import type { SeedDossier } from '../schemas/dossier';
 import {
-  mapStrictDraftToResearchDraft,
   StrictSynthesisDraftSchema,
   type ResearchDraft,
   type StrictSynthesisDraft,
 } from '../schemas/draft';
 import type { VerificationReport } from '../schemas/verification';
 import type { ModelConfig, PipelineStage, RunTelemetryRecord } from '../types';
+import type { VerificationEvidenceBundle } from '../verify/retrieve';
 import { buildRevisionPrompt, type ProvenanceIssueInput } from './prompts';
 import {
   computeDraftDigest,
   executeStrictRunnerStage,
+  mapDraftWithAttribution,
   validateDraftIdentity,
   validateDraftMediaReferences,
 } from './synthesizer';
@@ -28,7 +29,9 @@ export interface ReviseSpeciesOptions {
   timeoutMs?: number;
   maxRetries?: number;
   provenanceIssues?: readonly ProvenanceIssueInput[];
+  verifyEvidence?: VerificationEvidenceBundle;
   mediaAssets?: readonly { id: string }[];
+  onCallTelemetry?: (telemetry: Omit<RunTelemetryRecord, 'timestamp'>) => void;
 }
 
 export interface ReviseSpeciesResult {
@@ -68,7 +71,8 @@ export async function reviseSpeciesDraft(
     dossier,
     priorDraft,
     verificationReport,
-    provenanceIssues
+    provenanceIssues,
+    options.verifyEvidence
   );
   const runId = options.runId ?? `revise-${dossier.speciesSlug}`;
 
@@ -84,9 +88,14 @@ export async function reviseSpeciesDraft(
     modelConfigOptions: options.modelConfigOptions,
     timeoutMs: options.timeoutMs,
     maxRetries: options.maxRetries,
+    onCallTelemetry: options.onCallTelemetry,
   });
 
-  const revisedDraft = mapStrictDraftToResearchDraft(outcome.parsed);
+  const revisedDraft = mapDraftWithAttribution(
+    outcome.parsed,
+    dossier.sources,
+    options.verifyEvidence
+  );
   validateDraftIdentity(revisedDraft, dossier);
   validateDraftMediaReferences(revisedDraft, dossier, options.mediaAssets);
 

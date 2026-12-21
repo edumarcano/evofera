@@ -15,7 +15,13 @@ export type BudgetCheckResult =
   | {
       allowed: false;
       status: 'blocked_rate_limit';
-      code: 'CALL_CAP_REACHED' | 'TOKEN_CAP_REACHED' | 'RATE_LIMITED';
+      code: 'RATE_LIMITED';
+      reason: string;
+    }
+  | {
+      allowed: false;
+      status: 'blocked_budget_exhausted';
+      code: 'CALL_CAP_REACHED' | 'TOKEN_CAP_REACHED';
       reason: string;
     };
 
@@ -34,6 +40,51 @@ export interface BudgetUsageSnapshot {
   maxTokens: number;
   rateLimited: boolean;
   blockedReason?: string;
+}
+
+function computeEntryTokens(
+  entry: Pick<RunTelemetryRecord, 'totalTokens' | 'inputTokens' | 'outputTokens'>
+): number {
+  const callTokens =
+    entry.totalTokens !== null && entry.totalTokens !== undefined
+      ? entry.totalTokens
+      : entry.inputTokens !== null || entry.outputTokens !== null
+        ? (entry.inputTokens ?? 0) + (entry.outputTokens ?? 0)
+        : 0;
+  return Number.isFinite(callTokens) && callTokens > 0 ? callTokens : 0;
+}
+
+export function readCumulativeTelemetryUsage(
+  filePath: string = DEFAULT_TELEMETRY_PATH
+): { calls: number; tokens: number } {
+  if (!fs.existsSync(filePath)) {
+    return { calls: 0, tokens: 0 };
+  }
+
+  const raw = fs.readFileSync(filePath, 'utf8');
+  let calls = 0;
+  let tokens = 0;
+
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      continue;
+    }
+    let entry: Partial<RunTelemetryRecord>;
+    try {
+      entry = JSON.parse(trimmed) as Partial<RunTelemetryRecord>;
+    } catch {
+      continue;
+    }
+    calls += 1;
+    tokens += computeEntryTokens({
+      totalTokens: typeof entry.totalTokens === 'number' ? entry.totalTokens : null,
+      inputTokens: typeof entry.inputTokens === 'number' ? entry.inputTokens : null,
+      outputTokens: typeof entry.outputTokens === 'number' ? entry.outputTokens : null,
+    });
+  }
+
+  return { calls, tokens };
 }
 
 export function appendTelemetryRecord(
@@ -95,7 +146,7 @@ export class BudgetTracker {
     if (this.calls >= this.maxCalls) {
       return {
         allowed: false,
-        status: 'blocked_rate_limit',
+        status: 'blocked_budget_exhausted',
         code: 'CALL_CAP_REACHED',
         reason: `Call budget cap reached (${this.calls}/${this.maxCalls}).`,
       };
@@ -104,7 +155,7 @@ export class BudgetTracker {
     if (this.tokens >= this.maxTokens) {
       return {
         allowed: false,
-        status: 'blocked_rate_limit',
+        status: 'blocked_budget_exhausted',
         code: 'TOKEN_CAP_REACHED',
         reason: `Token budget cap reached (${this.tokens}/${this.maxTokens}).`,
       };
@@ -119,13 +170,8 @@ export class BudgetTracker {
     const entry = appendTelemetryRecord(record, this.telemetryPath);
 
     this.calls += 1;
-    const callTokens =
-      entry.totalTokens !== null
-        ? entry.totalTokens
-        : entry.inputTokens !== null || entry.outputTokens !== null
-          ? (entry.inputTokens ?? 0) + (entry.outputTokens ?? 0)
-          : 0;
-    if (Number.isFinite(callTokens) && callTokens > 0) {
+    const callTokens = computeEntryTokens(entry);
+    if (callTokens > 0) {
       this.tokens += callTokens;
     }
 

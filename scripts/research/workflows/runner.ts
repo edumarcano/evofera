@@ -39,7 +39,10 @@ import {
   type AssessPublicationImpactResult,
   type ImpactAssessment,
 } from '../investigate/impact';
-import { localizeSpeciesToSpanish } from '../localize/es-localizer';
+import {
+  LocalizationSemanticParityError,
+  localizeSpeciesToSpanish,
+} from '../localize/es-localizer';
 import {
   clampConcurrency,
   OrchestratorEngine,
@@ -78,8 +81,18 @@ import {
 } from '../schemas/verification';
 import { reviseSpeciesDraft } from '../synthesis/reviser';
 import { StageRunnerError, synthesizeSpecies } from '../synthesis/synthesizer';
-import { BudgetTracker } from '../telemetry/budget';
-import type { PipelineStage, ResearchCitation, WorkflowKind, WorkItemStatus } from '../types';
+import {
+  BudgetTracker,
+  readCumulativeTelemetryUsage,
+  type BudgetCheckResult,
+} from '../telemetry/budget';
+import type {
+  PipelineStage,
+  ResearchCitation,
+  RunTelemetryRecord,
+  WorkflowKind,
+  WorkItemStatus,
+} from '../types';
 import {
   runProvenanceGate,
   type ProvenanceGateResult,
@@ -89,7 +102,7 @@ import {
   retrieveVerificationEvidence,
   type VerificationEvidenceBundle,
 } from '../verify/retrieve';
-import { computeVerifiedSourceDigest, verifySpeciesDraft } from '../verify/verifier';
+import { computeVerifiedSourceDigest, verifySpeciesDraft, type VerifyRoundCheckpoint } from '../verify/verifier';
 
 export const DEFAULT_PIPELINE_RUNS_ROOT = path.resolve(
   process.cwd(),
@@ -143,6 +156,18 @@ export interface PersistedSpeciesTarget {
   sourceUrls?: Array<string | ExplicitSourceLeadInput>;
 }
 
+export interface BudgetExtensionRecord {
+  extendedAt: string;
+  extendCalls?: number;
+  extendTokens?: number;
+  previousMaxCalls: number;
+  previousMaxTokens: number;
+  newMaxCalls: number;
+  newMaxTokens: number;
+  historicalCalls: number;
+  historicalTokens: number;
+}
+
 interface PersistedRunConfig {
   schemaVersion: 1;
   runId: string;
@@ -167,6 +192,11 @@ interface PersistedRunConfig {
     maxCalls: number;
     maxTokens: number;
   };
+  initialBudget?: {
+    maxCalls: number;
+    maxTokens: number;
+  };
+  budgetExtensions?: BudgetExtensionRecord[];
 }
 
 export interface SharedWorkflowOptions {
@@ -227,6 +257,8 @@ export interface InvestigatePaperWorkflowInput extends SharedWorkflowOptions {
 
 export interface ResumeWorkflowOptions extends SharedWorkflowOptions {
   retryFailed?: boolean;
+  extendCalls?: number;
+  extendTokens?: number;
 }
 
 export interface WorkflowExecutionResult {
@@ -285,6 +317,25 @@ function getSpeciesArtifactsDir(
   return path.join(getRunDir(runId, runsRoot), 'artifacts', speciesSlug);
 }
 
+function getRevisionArtifactsDir(
+  artifactsDir: string,
+  revisionIndex: number
+): string {
+  return path.join(artifactsDir, 'revisions', `rev-${revisionIndex}`);
+}
+
+function writeImmutableRevisionArtifact(
+  revisionDir: string,
+  fileName: string,
+  data: unknown
+): string {
+  const targetPath = path.join(revisionDir, fileName);
+  if (!fs.existsSync(targetPath)) {
+    atomicWriteJsonFile(targetPath, data);
+  }
+  return targetPath;
+}
+
 function getRunConfigPath(runsRoot: string, runId: string): string {
   return path.join(getRunDir(runId, runsRoot), 'run-config.json');
 }
@@ -335,6 +386,27 @@ export function buildMediaAssetsForDraft(
   }
 
   const candidateById = new Map(dossier.mediaCandidates.map((c) => [c.id, c]));
+
+  const assertNotGenusBoundToPrimary = (
+    id: string | undefined,
+    fieldPath: string
+  ) => {
+    if (!id) {
+      return;
+    }
+    const candidate = candidateById.get(id);
+    if (candidate?.taxonomicScope === 'genus') {
+      throw new Error(
+        `Draft "${draft.speciesSlug}" cannot bind genus-level media candidate "${id}" to ${fieldPath}.`
+      );
+    }
+  };
+
+  assertNotGenusBoundToPrimary(draft.summary.heroMediaId, 'summary.heroMediaId');
+  draft.specimens.forEach((spec, idx) => {
+    assertNotGenusBoundToPrimary(spec.mediaId, `specimens[${idx}].mediaId`);
+  });
+
   const assets: MediaAssetRecord[] = [];
 
   for (const id of referencedIds) {
@@ -352,6 +424,35 @@ export function buildMediaAssetsForDraft(
       candidate.notes && /^https?:\/\//.test(candidate.notes)
         ? candidate.notes
         : candidate.url;
+    const isGenusScoped = candidate.taxonomicScope === 'genus';
+
+    const isReconstruction =
+      candidate.isConceptIllustration ||
+      candidate.kind === 'paleoart' ||
+      candidate.kind === 'silhouette' ||
+      candidate.kind === 'skeletal_diagram';
+    const isMapLayer = candidate.kind === 'map_layer';
+    const scientificStatus =
+      isGenusScoped || isMapLayer
+        ? 'inferred'
+        : isReconstruction
+          ? 'model_reconstruction'
+          : 'observed';
+    const kindLabel =
+      candidate.kind === 'paleoart'
+        ? 'life reconstruction / paleoart'
+        : candidate.kind === 'silhouette'
+          ? 'silhouette'
+          : candidate.kind === 'skeletal_diagram'
+            ? 'skeletal diagram'
+            : candidate.kind === 'map_layer'
+              ? 'distribution/range map'
+              : candidate.kind === 'fossil_photo'
+                ? 'fossil specimen photograph'
+                : 'open-licensed media';
+    const evidenceBasis = isGenusScoped
+      ? `${candidate.sourceName} ${kindLabel} (genus-level representative; not species-specific observation).`
+      : `${candidate.sourceName} ${kindLabel}.`;
 
     assets.push(
       MediaAssetRecordSchema.parse({
@@ -359,7 +460,11 @@ export function buildMediaAssetsForDraft(
         kind: candidate.kind,
         src: candidate.url,
         alt: { en: candidate.title },
-        caption: { en: `${candidate.title} (${candidate.sourceName})` },
+        caption: {
+          en: isGenusScoped
+            ? `${candidate.title} (${candidate.sourceName}; genus-level representative)`
+            : `${candidate.title} (${candidate.sourceName})`,
+        },
         isConceptIllustration: candidate.isConceptIllustration,
         legalRights: {
           license: candidate.license,
@@ -371,9 +476,9 @@ export function buildMediaAssetsForDraft(
           derivativesPermitted,
         },
         scientificEvaluation: {
-          status: candidate.isConceptIllustration ? 'inferred' : 'observed',
+          status: scientificStatus,
           verificationState: 'provisional',
-          evidenceBasis: `${candidate.sourceName} open-licensed media candidate.`,
+          evidenceBasis,
           citations: [{ label: candidate.sourceName, url: sourceUrl }],
         },
       })
@@ -716,24 +821,10 @@ function writeAuditArtifacts(params: {
   return { auditJsonPath, auditMarkdownPath };
 }
 
-function recordTelemetryOverflow(
-  budgetTracker: BudgetTracker | undefined,
-  telemetryList: Parameters<BudgetTracker['recordCall']>[0][]
-): Parameters<BudgetTracker['recordCall']>[0] | undefined {
-  if (telemetryList.length === 0) {
-    return undefined;
-  }
-  if (budgetTracker && telemetryList.length > 1) {
-    for (const extra of telemetryList.slice(0, -1)) {
-      budgetTracker.recordCall(extra);
-    }
-  }
-  return telemetryList[telemetryList.length - 1];
-}
-
 function buildStageFailureOutcome(
   ctx: StageExecutionContext,
-  err: unknown
+  err: unknown,
+  fallbackTelemetry?: Omit<RunTelemetryRecord, 'timestamp'>
 ): StageExecutionOutcome {
   const now = new Date().toISOString();
   if (err instanceof StageRunnerError) {
@@ -776,6 +867,7 @@ function buildStageFailureOutcome(
     ok: false,
     failureKind: 'unknown',
     ownerInterventionRequired: false,
+    ...(fallbackTelemetry ? { telemetry: fallbackTelemetry } : {}),
     nextState: {
       status: 'failed',
       speciesSlug: ctx.speciesSlug,
@@ -831,6 +923,10 @@ async function executeWorkflowStage(
   const manifestPath = path.join(artifactsDir, 'sources-manifest.json');
   const bundlePath = path.join(artifactsDir, 'bundle.json');
   const impactPath = path.join(artifactsDir, 'impact-assessment.json');
+  const revDir = getRevisionArtifactsDir(artifactsDir, ctx.revisionCount);
+  const revEvidencePath = path.join(revDir, 'verify-evidence.json');
+  const revProvenanceEvidencePath = path.join(revDir, 'provenance-evidence.json');
+  const revEvidenceMetaPath = path.join(revDir, '.verify-evidence-meta.json');
 
   const retrieveOpts = {
     cacheDir: verifyCacheDir,
@@ -852,7 +948,22 @@ async function executeWorkflowStage(
       atomicWriteJsonFile(draftPath, regSpecies.draft);
       atomicWriteJsonFile(mediaPath, regSpecies.mediaAssets);
       atomicWriteJsonFile(evidencePath, evidence);
+      atomicWriteJsonFile(manifestPath, evidence.sourcesManifest);
       atomicWriteJsonFile(seedDossierPath, dossier);
+
+      const rev0Dir = getRevisionArtifactsDir(artifactsDir, 0);
+      writeImmutableRevisionArtifact(rev0Dir, 'draft.json', regSpecies.draft);
+      writeImmutableRevisionArtifact(rev0Dir, 'media-assets.json', regSpecies.mediaAssets);
+      writeImmutableRevisionArtifact(rev0Dir, 'provenance-evidence.json', evidence);
+      writeImmutableRevisionArtifact(
+        rev0Dir,
+        'sources-manifest.json',
+        evidence.sourcesManifest
+      );
+      writeImmutableRevisionArtifact(rev0Dir, '.verify-evidence-meta.json', {
+        revisionCount: 0,
+        draftDigest: canonicalSha256(regSpecies.draft),
+      });
 
       return {
         ok: true,
@@ -936,6 +1047,7 @@ async function executeWorkflowStage(
   }
 
   if (ctx.stage === 'assess_impact') {
+    let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
     try {
       const pub = wf.config.publication ?? {};
       const impactRes = await assessPublicationImpact({
@@ -952,6 +1064,9 @@ async function executeWorkflowStage(
         fetchOptions: {
           fetchImpl: wf.fetchImpl,
           lookupImpl: wf.lookupImpl,
+        },
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
         },
       });
       wf.impactResults.push(impactRes);
@@ -999,11 +1114,27 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
   if (ctx.stage === 'synthesize') {
+    let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
     try {
       const dossier = SeedDossierSchema.parse(
         requireJsonArtifact(seedDossierPath, 'seed-dossier.json')
@@ -1015,10 +1146,18 @@ async function executeWorkflowStage(
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
         promptOptions: { workflow: ctx.workflow },
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
+        },
       });
+      stageTelemetry = synthRes.telemetry;
       const mediaAssets = buildMediaAssetsForDraft(synthRes.draft, dossier);
       atomicWriteJsonFile(draftPath, synthRes.draft);
       atomicWriteJsonFile(mediaPath, mediaAssets);
+
+      const rev0Dir = getRevisionArtifactsDir(artifactsDir, 0);
+      writeImmutableRevisionArtifact(rev0Dir, 'draft.json', synthRes.draft);
+      writeImmutableRevisionArtifact(rev0Dir, 'media-assets.json', mediaAssets);
 
       return {
         ok: true,
@@ -1034,7 +1173,22 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
@@ -1043,20 +1197,97 @@ async function executeWorkflowStage(
     const mediaAssets = z
       .array(MediaAssetRecordSchema)
       .parse(requireJsonArtifact(mediaPath, 'media-assets.json'));
-    let evidence = readJsonIfExists<VerificationEvidenceBundle>(evidencePath);
+    const dossier = readJsonIfExists<SeedDossier>(seedDossierPath);
+    const draftDigest = canonicalSha256(draft);
+    const evidenceMeta = readJsonIfExists<{ revisionCount: number; draftDigest: string }>(
+      revEvidenceMetaPath
+    );
+    let evidence =
+      evidenceMeta?.revisionCount === ctx.revisionCount &&
+      evidenceMeta?.draftDigest === draftDigest
+        ? readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+          readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath)
+        : null;
     if (!evidence) {
       evidence = await retrieveVerificationEvidence(draft, retrieveOpts);
       atomicWriteJsonFile(evidencePath, evidence);
+      atomicWriteJsonFile(manifestPath, evidence.sourcesManifest);
+      writeImmutableRevisionArtifact(revDir, 'provenance-evidence.json', evidence);
+      writeImmutableRevisionArtifact(
+        revDir,
+        'sources-manifest.json',
+        evidence.sourcesManifest
+      );
+      writeImmutableRevisionArtifact(revDir, '.verify-evidence-meta.json', {
+        revisionCount: ctx.revisionCount,
+        draftDigest,
+      });
     }
     const provenanceReport = runProvenanceGate(draft, {
       mediaAssets,
+      mediaCandidates: dossier?.mediaCandidates,
       evidence,
     });
     atomicWriteJsonFile(provenancePath, provenanceReport);
+    writeImmutableRevisionArtifact(revDir, 'provenance-report.json', provenanceReport);
 
     const verifiedSourceDigest =
       ctx.verifiedSourceDigest ??
       computeVerifiedSourceDigest(draft, evidence.sourcesManifestDigest, mediaAssets);
+
+    if (!provenanceReport.snapshotCompatible) {
+      return {
+        ok: false,
+        verifiedSourceDigest,
+        nextState: {
+          status: 'blocked_snapshot_mismatch',
+          speciesSlug: ctx.speciesSlug,
+          expectedSnapshotId: ctx.targetSnapshotId,
+          observedAgeRangeMa: draft.summary.ageRangeMa,
+          reason:
+            provenanceReport.blockingIssues.join('; ') ||
+            `Draft snapshot "${draft.targetSnapshotId}" is incompatible with target "${ctx.targetSnapshotId}".`,
+          updatedAt: now,
+        },
+      };
+    }
+
+    if (!provenanceReport.geoCompatible) {
+      return {
+        ok: false,
+        verifiedSourceDigest,
+        nextState: {
+          status: 'blocked_geo_incompatibility',
+          speciesSlug: ctx.speciesSlug,
+          targetSnapshotId: ctx.targetSnapshotId,
+          targetRegionSlug:
+            ctx.targetRegionSlug ?? draft.summary.regionSlugs[0] ?? 'unknown',
+          reason:
+            provenanceReport.blockingIssues.join('; ') ||
+            'Draft geographic provenance is incompatible with target region.',
+          updatedAt: now,
+        },
+      };
+    }
+
+    const isReadOnlyAudit =
+      ctx.workflow === 'audit_existing' && !wf.config.applyFix;
+    if (!provenanceReport.passed && !isReadOnlyAudit) {
+      return {
+        ok: false,
+        requiresRevision: true,
+        verifiedSourceDigest,
+        nextState: {
+          status: 'provenance_checked',
+          speciesSlug: ctx.speciesSlug,
+          targetSnapshotId: ctx.targetSnapshotId,
+          draftPath,
+          provenanceReportPath: provenancePath,
+          verifiedSourceDigest,
+          updatedAt: now,
+        },
+      };
+    }
 
     return {
       ok: true,
@@ -1078,7 +1309,21 @@ async function executeWorkflowStage(
     const mediaAssets = z
       .array(MediaAssetRecordSchema)
       .parse(requireJsonArtifact(mediaPath, 'media-assets.json'));
-    const existingEvidence = readJsonIfExists<VerificationEvidenceBundle>(evidencePath) ?? undefined;
+    const draftDigest = canonicalSha256(draft);
+    const evidenceMeta = readJsonIfExists<{ revisionCount: number; draftDigest: string }>(
+      revEvidenceMetaPath
+    );
+    const existingEvidence =
+      evidenceMeta?.revisionCount === ctx.revisionCount &&
+      evidenceMeta?.draftDigest === draftDigest
+        ? readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
+          readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+          undefined
+        : undefined;
+
+    const checkpointPath = path.join(revDir, 'verify-checkpoint.json');
+    let lastVerifyTelemetry: RunTelemetryRecord | undefined;
+    let lastBudgetStatus: BudgetCheckResult | undefined;
 
     const verifyRes = await verifySpeciesDraft(
       {
@@ -1090,25 +1335,45 @@ async function executeWorkflowStage(
         runner: wf.runner,
         modelOverrides: wf.modelOverrides,
         evidence: existingEvidence,
+        revisionCount: ctx.revisionCount,
+        checkpoint: readJsonIfExists<VerifyRoundCheckpoint>(checkpointPath) ?? undefined,
+        onCheckpoint: (checkpoint) => atomicWriteJsonFile(checkpointPath, checkpoint),
         retrieveOptions: retrieveOpts,
+        priorFollowUpRoundsUsed: ctx.priorFollowUpRoundsUsed ?? 0,
         maxRetries: 0,
+        budgetCheck: () => wf.budgetTracker.canInvoke(),
+        onCallTelemetry: (rec) => {
+          lastVerifyTelemetry = rec;
+          lastBudgetStatus = wf.budgetTracker.recordCall(rec).budgetStatus;
+        },
       }
     );
 
-    const lastTelemetry = recordTelemetryOverflow(wf.budgetTracker, verifyRes.telemetry);
-
     if (!verifyRes.ok || !verifyRes.report || !verifyRes.claimTraceability) {
-      if (verifyRes.failureKind === 'rate_limit') {
+      if (
+        verifyRes.failureKind === 'budget_exhausted' ||
+        verifyRes.failureKind === 'rate_limit' ||
+        (lastBudgetStatus &&
+          !lastBudgetStatus.allowed &&
+          lastBudgetStatus.code === 'RATE_LIMITED' &&
+          verifyRes.failureKind !== 'auth_error')
+      ) {
+        const exhausted = verifyRes.failureKind === 'budget_exhausted' ||
+          (verifyRes.failureKind !== 'rate_limit' &&
+            lastBudgetStatus?.allowed === false && lastBudgetStatus.status === 'blocked_budget_exhausted');
         return {
           ok: false,
-          failureKind: 'rate_limit',
+          failureKind: exhausted ? 'budget_exhausted' : 'rate_limit',
           ownerInterventionRequired: true,
-          telemetry: lastTelemetry,
+          followUpRoundsExecuted: verifyRes.followUpRoundsExecuted,
           nextState: {
-            status: 'blocked_rate_limit',
+            status: exhausted ? 'blocked_budget_exhausted' : 'blocked_rate_limit',
             speciesSlug: ctx.speciesSlug,
             blockedStage: 'verify',
-            reason: verifyRes.error ?? 'Verification rate limited.',
+            reason:
+              lastBudgetStatus && !lastBudgetStatus.allowed
+                ? lastBudgetStatus.reason
+                : verifyRes.error ?? 'Verification halted by invocation limit.',
             ownerInterventionRequired: true,
             updatedAt: now,
           },
@@ -1118,7 +1383,7 @@ async function executeWorkflowStage(
         ok: false,
         failureKind: verifyRes.failureKind ?? 'unknown',
         ownerInterventionRequired: Boolean(verifyRes.ownerInterventionRequired),
-        telemetry: lastTelemetry,
+        followUpRoundsExecuted: verifyRes.followUpRoundsExecuted,
         nextState: {
           status: 'failed',
           speciesSlug: ctx.speciesSlug,
@@ -1132,10 +1397,47 @@ async function executeWorkflowStage(
       };
     }
 
+    if (lastVerifyTelemetry?.quotaSignal.rateLimited) {
+      return {
+        ok: false,
+        failureKind: 'rate_limit',
+        ownerInterventionRequired: true,
+        followUpRoundsExecuted: verifyRes.followUpRoundsExecuted,
+        nextState: {
+          status: 'blocked_rate_limit',
+          speciesSlug: ctx.speciesSlug,
+          blockedStage: 'verify',
+          reason:
+            lastBudgetStatus && !lastBudgetStatus.allowed
+              ? lastBudgetStatus.reason
+              : 'Rate limit signal received during verification.',
+          ownerInterventionRequired: true,
+          updatedAt: now,
+        },
+      };
+    }
+
     atomicWriteJsonFile(evidencePath, verifyRes.evidence);
     atomicWriteJsonFile(manifestPath, verifyRes.evidence.sourcesManifest);
     atomicWriteJsonFile(reportPath, verifyRes.report);
     atomicWriteJsonFile(traceabilityPath, verifyRes.claimTraceability);
+
+    writeImmutableRevisionArtifact(revDir, 'verify-evidence.json', verifyRes.evidence);
+    writeImmutableRevisionArtifact(
+      revDir,
+      'sources-manifest.json',
+      verifyRes.evidence.sourcesManifest
+    );
+    writeImmutableRevisionArtifact(revDir, 'verification-report.json', verifyRes.report);
+    writeImmutableRevisionArtifact(
+      revDir,
+      'claim-traceability.json',
+      verifyRes.claimTraceability
+    );
+    writeImmutableRevisionArtifact(revDir, '.verify-evidence-meta.json', {
+      revisionCount: ctx.revisionCount,
+      draftDigest,
+    });
 
     if (ctx.workflow === 'audit_existing') {
       const updateJustified =
@@ -1147,7 +1449,7 @@ async function executeWorkflowStage(
         return {
           ok: true,
           verifiedSourceDigest: verifyRes.verifiedSourceDigest,
-          telemetry: lastTelemetry,
+          followUpRoundsExecuted: verifyRes.followUpRoundsExecuted,
           nextState: {
             status: 'no_update_justified',
             speciesSlug: ctx.speciesSlug,
@@ -1162,7 +1464,7 @@ async function executeWorkflowStage(
     return {
       ok: true,
       verifiedSourceDigest: verifyRes.verifiedSourceDigest,
-      telemetry: lastTelemetry,
+      followUpRoundsExecuted: verifyRes.followUpRoundsExecuted,
       nextState: {
         status: 'verified',
         speciesSlug: ctx.speciesSlug,
@@ -1177,13 +1479,23 @@ async function executeWorkflowStage(
   }
 
   if (ctx.stage === 'revise') {
+    let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
     try {
       const dossier = SeedDossierSchema.parse(
         requireJsonArtifact(seedDossierPath, 'seed-dossier.json')
       );
       const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
       const impact = readJsonIfExists<AssessPublicationImpactResult>(impactPath);
-      const existingReport = readJsonIfExists<VerificationReport>(reportPath);
+      // The first-write archives may predate a verifier input change on resume.
+      // Only a completed checkpoint for this revision selects the active output pair.
+      const active = readJsonIfExists<VerifyRoundCheckpoint>(
+        path.join(revDir, 'verify-checkpoint.json')
+      )?.phase === 'complete';
+      const existingReport = active
+        ? requireJsonArtifact(reportPath, 'verification-report.json')
+        : readJsonIfExists<VerificationReport>(
+          path.join(revDir, 'verification-report.json')
+        ) ?? readJsonIfExists<VerificationReport>(reportPath);
       const report = existingReport
         ? VerificationReportSchema.parse(existingReport)
         : VerificationReportSchema.parse({
@@ -1210,7 +1522,16 @@ async function executeWorkflowStage(
             blockingIssues: impact ? [impact.assessment.rationale] : [],
             recommendations: impact?.assessment.suggestedActions ?? [],
           });
-      const provenance = readJsonIfExists<ProvenanceGateResult>(provenancePath);
+      const provenance =
+        readJsonIfExists<ProvenanceGateResult>(
+          path.join(revDir, 'provenance-report.json')
+        ) ?? readJsonIfExists<ProvenanceGateResult>(provenancePath);
+      const priorEvidence = active
+        ? requireJsonArtifact<VerificationEvidenceBundle>(evidencePath, 'verify-evidence.json')
+        : readJsonIfExists<VerificationEvidenceBundle>(revEvidencePath) ??
+        readJsonIfExists<VerificationEvidenceBundle>(revProvenanceEvidencePath) ??
+        readJsonIfExists<VerificationEvidenceBundle>(evidencePath) ??
+        undefined;
       const provenanceIssues = [...(provenance?.blockingIssues ?? [])];
       if (ctx.workflow === 'investigate_paper' && impact?.assessment.suggestedActions.length) {
         provenanceIssues.push(
@@ -1227,12 +1548,20 @@ async function executeWorkflowStage(
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
         provenanceIssues,
+        verifyEvidence: priorEvidence,
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
+        },
       });
+      stageTelemetry = reviseRes.telemetry;
 
       const mediaAssets = buildMediaAssetsForDraft(reviseRes.draft, dossier);
       atomicWriteJsonFile(draftPath, reviseRes.draft);
       atomicWriteJsonFile(mediaPath, mediaAssets);
-      fs.rmSync(evidencePath, { force: true });
+
+      const nextRevDir = getRevisionArtifactsDir(artifactsDir, ctx.revisionCount + 1);
+      writeImmutableRevisionArtifact(nextRevDir, 'draft.json', reviseRes.draft);
+      writeImmutableRevisionArtifact(nextRevDir, 'media-assets.json', mediaAssets);
 
       return {
         ok: true,
@@ -1249,11 +1578,28 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
   if (ctx.stage === 'localize_es') {
+    let stageTelemetry: Omit<RunTelemetryRecord, 'timestamp'> | undefined;
+    let lastBudgetStatus: BudgetCheckResult | undefined;
     try {
       const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
       const mediaAssets = z
@@ -1273,7 +1619,45 @@ async function executeWorkflowStage(
         modelOverrides: wf.modelOverrides,
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
+        budgetCheck: () => wf.budgetTracker.canInvoke(),
+        onRawLocalization: (raw) => {
+          atomicWriteJsonFile(path.join(artifactsDir, 'localization-raw.json'), raw);
+          atomicWriteJsonFile(path.join(revDir, 'localization-raw.json'), raw);
+        },
+        onHedgeAssessment: (assessment) => {
+          atomicWriteJsonFile(
+            path.join(artifactsDir, 'localization-parity-review.json'),
+            assessment
+          );
+          atomicWriteJsonFile(
+            path.join(revDir, 'localization-parity-review.json'),
+            assessment
+          );
+        },
+        onCallTelemetry: (t) => {
+          stageTelemetry = t;
+          lastBudgetStatus = wf.budgetTracker.recordCall(t).budgetStatus;
+        },
       });
+
+      if (stageTelemetry?.quotaSignal.rateLimited) {
+        return {
+          ok: false,
+          failureKind: 'rate_limit',
+          ownerInterventionRequired: true,
+          nextState: {
+            status: 'blocked_rate_limit',
+            speciesSlug: ctx.speciesSlug,
+            blockedStage: 'localize_es',
+            reason:
+              lastBudgetStatus && !lastBudgetStatus.allowed
+                ? lastBudgetStatus.reason
+                : 'Rate limit signal received during Spanish localization.',
+            ownerInterventionRequired: true,
+            updatedAt: now,
+          },
+        };
+      }
 
       atomicWriteJsonFile(bundlePath, locRes.bundle);
 
@@ -1281,7 +1665,6 @@ async function executeWorkflowStage(
         ok: true,
         verifiedSourceDigest: locRes.verifiedSourceDigest,
         localizedBundleDigest: locRes.localizedBundleDigest,
-        telemetry: locRes.telemetry,
         nextState: {
           status: 'localized',
           speciesSlug: ctx.speciesSlug,
@@ -1293,7 +1676,27 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err);
+      const { telemetry: _recordedTelemetry, ...outcome } = buildStageFailureOutcome(
+        ctx,
+        err,
+        stageTelemetry
+      );
+      if (
+        err instanceof LocalizationSemanticParityError ||
+        (stageTelemetry?.exitCode === 0 &&
+          stageTelemetry?.schemaValid === true &&
+          outcome.failureKind === 'unknown')
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
@@ -1427,6 +1830,7 @@ function buildEngineContext(
   const cacheRoot = options.cacheRoot ?? DEFAULT_RESEARCH_CACHE_DIR;
   const auditDir = options.auditDir ?? DEFAULT_AUDITS_DIR;
   const telemetryPath = path.join(getRunDir(config.runId, runsRoot), 'telemetry.jsonl');
+  const historicalUsage = readCumulativeTelemetryUsage(telemetryPath);
 
   const budgetTracker =
     options.budgetTracker ??
@@ -1434,6 +1838,8 @@ function buildEngineContext(
       maxCalls: config.budget.maxCalls,
       maxTokens: config.budget.maxTokens,
       telemetryPath,
+      initialCalls: historicalUsage.calls,
+      initialTokens: historicalUsage.tokens,
     });
 
   return {
@@ -1483,6 +1889,7 @@ async function executeConfiguredRun(
     maxRetries: wf.config.maxRetries,
     runsDir: wf.runsRoot,
     budgetTracker: wf.budgetTracker,
+    verifyChecksBudgetPerCall: true,
     simulateInterruptAfterStage: options.simulateInterruptAfterStage,
   });
 
@@ -1526,6 +1933,10 @@ export async function runAddSpeciesWorkflow(
     maxConcurrency: 1,
     maxRetries: input.maxRetries ?? defaults.maxRetries,
     budget: {
+      maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
+      maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
+    },
+    initialBudget: {
       maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
       maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
     },
@@ -1610,6 +2021,10 @@ export async function runBatchAddWorkflow(
       maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
       maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
     },
+    initialBudget: {
+      maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
+      maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
+    },
   };
 
   const wf = buildEngineContext(config, input);
@@ -1677,6 +2092,10 @@ export async function runAuditExistingWorkflow(
     maxConcurrency: clampConcurrency(input.maxConcurrency ?? 1),
     maxRetries: input.maxRetries ?? defaults.maxRetries,
     budget: {
+      maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
+      maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
+    },
+    initialBudget: {
       maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
       maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
     },
@@ -1799,6 +2218,10 @@ export async function runInvestigatePaperWorkflow(
     maxConcurrency: clampConcurrency(input.maxConcurrency ?? 1),
     maxRetries: input.maxRetries ?? defaults.maxRetries,
     budget: {
+      maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
+      maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
+    },
+    initialBudget: {
       maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
       maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
     },
@@ -1960,8 +2383,27 @@ export async function runInvestigatePaperWorkflow(
       );
       atomicWriteJsonFile(path.join(artifactsDir, 'draft.json'), regSpecies.draft);
       atomicWriteJsonFile(path.join(artifactsDir, 'media-assets.json'), regSpecies.mediaAssets);
+      atomicWriteJsonFile(path.join(artifactsDir, 'verify-evidence.json'), evidence);
+      atomicWriteJsonFile(
+        path.join(artifactsDir, 'sources-manifest.json'),
+        evidence.sourcesManifest
+      );
       atomicWriteJsonFile(path.join(artifactsDir, 'seed-dossier.json'), dossier);
       atomicWriteJsonFile(path.join(artifactsDir, 'impact-assessment.json'), impactRes);
+
+      const rev0Dir = getRevisionArtifactsDir(artifactsDir, 0);
+      writeImmutableRevisionArtifact(rev0Dir, 'draft.json', regSpecies.draft);
+      writeImmutableRevisionArtifact(rev0Dir, 'media-assets.json', regSpecies.mediaAssets);
+      writeImmutableRevisionArtifact(rev0Dir, 'provenance-evidence.json', evidence);
+      writeImmutableRevisionArtifact(
+        rev0Dir,
+        'sources-manifest.json',
+        evidence.sourcesManifest
+      );
+      writeImmutableRevisionArtifact(rev0Dir, '.verify-evidence-meta.json', {
+        revisionCount: 0,
+        draftDigest: canonicalSha256(regSpecies.draft),
+      });
 
       return {
         ok: true,
@@ -2088,6 +2530,13 @@ export async function resumeRun(
   runId: string,
   options: ResumeWorkflowOptions = {}
 ): Promise<WorkflowExecutionResult> {
+  if (options.maxCalls !== undefined && options.extendCalls !== undefined) {
+    throw new Error('Cannot specify both maxCalls and extendCalls when resuming a run.');
+  }
+  if (options.maxTokens !== undefined && options.extendTokens !== undefined) {
+    throw new Error('Cannot specify both maxTokens and extendTokens when resuming a run.');
+  }
+
   const runsRoot = options.runsRoot ?? DEFAULT_PIPELINE_RUNS_ROOT;
   const loadedState = loadRunState(runId, runsRoot);
   if (!loadedState) {
@@ -2098,6 +2547,50 @@ export async function resumeRun(
     getRunConfigPath(runsRoot, runId)
   );
   const defaults = resolvePipelineConfig();
+  const telemetryPath = path.join(getRunDir(runId, runsRoot), 'telemetry.jsonl');
+  const historicalUsage = readCumulativeTelemetryUsage(telemetryPath);
+
+  const baseMaxCalls = persistedConfig?.budget.maxCalls ?? defaults.budget.maxCalls;
+  const baseMaxTokens = persistedConfig?.budget.maxTokens ?? defaults.budget.maxTokens;
+  const initialBudget =
+    persistedConfig?.initialBudget ??
+    persistedConfig?.budget ?? {
+      maxCalls: baseMaxCalls,
+      maxTokens: baseMaxTokens,
+    };
+
+  const resolvedMaxCalls =
+    options.maxCalls ??
+    (options.extendCalls !== undefined
+      ? Math.max(baseMaxCalls, historicalUsage.calls) + options.extendCalls
+      : baseMaxCalls);
+  const resolvedMaxTokens =
+    options.maxTokens ??
+    (options.extendTokens !== undefined
+      ? Math.max(baseMaxTokens, historicalUsage.tokens) + options.extendTokens
+      : baseMaxTokens);
+
+  const budgetExtensions: BudgetExtensionRecord[] = [
+    ...(persistedConfig?.budgetExtensions ?? []),
+  ];
+  if (
+    resolvedMaxCalls !== baseMaxCalls ||
+    resolvedMaxTokens !== baseMaxTokens ||
+    options.extendCalls !== undefined ||
+    options.extendTokens !== undefined
+  ) {
+    budgetExtensions.push({
+      extendedAt: new Date().toISOString(),
+      ...(options.extendCalls !== undefined ? { extendCalls: options.extendCalls } : {}),
+      ...(options.extendTokens !== undefined ? { extendTokens: options.extendTokens } : {}),
+      previousMaxCalls: baseMaxCalls,
+      previousMaxTokens: baseMaxTokens,
+      newMaxCalls: resolvedMaxCalls,
+      newMaxTokens: resolvedMaxTokens,
+      historicalCalls: historicalUsage.calls,
+      historicalTokens: historicalUsage.tokens,
+    });
+  }
 
   const speciesTargets: Record<string, PersistedSpeciesTarget> =
     persistedConfig?.speciesTargets ?? {};
@@ -2129,10 +2622,11 @@ export async function resumeRun(
       options.maxConcurrency ?? persistedConfig?.maxConcurrency ?? defaults.maxConcurrency,
     maxRetries: options.maxRetries ?? persistedConfig?.maxRetries ?? defaults.maxRetries,
     budget: {
-      maxCalls: options.maxCalls ?? persistedConfig?.budget.maxCalls ?? defaults.budget.maxCalls,
-      maxTokens:
-        options.maxTokens ?? persistedConfig?.budget.maxTokens ?? defaults.budget.maxTokens,
+      maxCalls: resolvedMaxCalls,
+      maxTokens: resolvedMaxTokens,
     },
+    initialBudget,
+    ...(budgetExtensions.length > 0 ? { budgetExtensions } : {}),
   };
 
   if (options.retryFailed) {
@@ -2141,6 +2635,7 @@ export async function resumeRun(
     for (const rec of Object.values(loadedState.species)) {
       if (
         rec.workItem.status === 'failed' ||
+        rec.workItem.status === 'blocked_budget_exhausted' ||
         rec.workItem.status === 'blocked_rate_limit'
       ) {
         rec.workItem = {

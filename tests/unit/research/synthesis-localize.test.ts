@@ -7,9 +7,11 @@ import { assessPublicationImpact } from '../../../scripts/research/investigate/i
 import {
   assertLocalizationSemanticParity,
   assertLocalizationStructuralInvariance,
+  findLocalizationSemanticParityIssues,
   LocalizationInvarianceError,
   LocalizationSemanticParityError,
   localizeSpeciesToSpanish,
+  type HedgeEquivalenceAssessment,
 } from '../../../scripts/research/localize/es-localizer';
 import type {
   HeadlessRunner,
@@ -23,9 +25,13 @@ import type { StrictSpanishLocalization } from '../../../scripts/research/schema
 import { verifyStrictJsonSchema } from '../../../scripts/research/schemas/strict';
 import type { VerificationReport } from '../../../scripts/research/schemas/verification';
 import {
+  formatDossierEvidenceBlocks,
+} from '../../../scripts/research/ingest/dossier';
+import {
   buildRevisionPrompt,
   buildSynthesisPrompt,
 } from '../../../scripts/research/synthesis/prompts';
+import type { VerificationEvidenceBundle } from '../../../scripts/research/verify/retrieve';
 import { reviseSpeciesDraft } from '../../../scripts/research/synthesis/reviser';
 import {
   SynthesisMediaValidationError,
@@ -959,5 +965,489 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
     expect(() =>
       assertLocalizationSemanticParity({ draft, mediaAssets }, droppedHedging)
     ).toThrow(LocalizationSemanticParityError);
+  });
+
+  it('persists raw localization via onRawLocalization even when hardViolations fail with 0 semantic calls', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const hardViolationPayload = structuredClone(cleanEsPayload);
+    hardViolationPayload.story.overview =
+      'Tyrannosaurus rex vivió entre 68 y 66 millones y alcanzó ~12 m de longitud corporal adulta.';
+    hardViolationPayload.story.chapters[0].claims[0] =
+      'El adulto de Tyrannosaurus rex definitivamente generó ~35 kN de fuerza de mordida (95%), lo cual está confirmado sin duda.';
+
+    let capturedRaw: StrictSpanishLocalization | undefined;
+    let capturedAssessment: HedgeEquivalenceAssessment | undefined;
+    const locRunner = new MockHeadlessRunner(() => hardViolationPayload);
+
+    await expect(
+      localizeSpeciesToSpanish(draft, makePassingVerificationReport('tyrannosaurus-rex'), {
+        mediaAssets,
+        runner: locRunner,
+        onRawLocalization: (raw) => {
+          capturedRaw = raw;
+        },
+        onHedgeAssessment: (assessment) => {
+          capturedAssessment = assessment;
+        },
+      })
+    ).rejects.toThrow(LocalizationSemanticParityError);
+
+    expect(capturedRaw).toEqual(hardViolationPayload);
+    expect(capturedAssessment).toBeUndefined();
+    expect(locRunner.requests).toHaveLength(1);
+  });
+
+  it('batches paraphrased Spanish uncertainty not in ES_HEDGE_REGEX into one semantic assessment call and succeeds when uncertaintyPreserved is true', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const paraphrasedPayload = structuredClone(cleanEsPayload);
+    paraphrasedPayload.story.chapters[0].summary =
+      'El espécimen FMNH PR 2081 preserva un cráneo masivo, pero la fuerza máxima de mordida aún no está del todo establecida.';
+    paraphrasedPayload.story.chapters[0].claims[0] =
+      'El adulto de Tyrannosaurus rex alcanzó una fuerza de mordida de 35 kN (intervalo de confianza del 95%), aunque sobre la fuerza de los tejidos blandos mandibulares aún quedan incógnitas.';
+
+    const preIssues = findLocalizationSemanticParityIssues(
+      { draft, mediaAssets },
+      paraphrasedPayload
+    );
+    expect(preIssues.hardViolations).toEqual([]);
+    expect(preIssues.hedgeSuspects.map((s) => s.path)).toEqual([
+      'story.chapters[0].summary',
+      'story.chapters[0].claims[0]',
+    ]);
+
+    let capturedAssessment: HedgeEquivalenceAssessment | undefined;
+    const locRunner = new MockHeadlessRunner((req) => {
+      if (req.runId.endsWith('-hedge-check')) {
+        return {
+          items: [
+            {
+              path: 'story.chapters[0].summary',
+              uncertaintyPreserved: true,
+              rationale: '"aún no está del todo establecida" preserves epistemic caution.',
+            },
+            {
+              path: 'story.chapters[0].claims[0]',
+              uncertaintyPreserved: true,
+              rationale: '"aún quedan incógnitas" preserves uncertainty.',
+            },
+          ],
+        };
+      }
+      return paraphrasedPayload;
+    });
+
+    const result = await localizeSpeciesToSpanish(
+      draft,
+      makePassingVerificationReport('tyrannosaurus-rex'),
+      {
+        mediaAssets,
+        runner: locRunner,
+        onHedgeAssessment: (assessment) => {
+          capturedAssessment = assessment;
+        },
+      }
+    );
+
+    expect(locRunner.requests).toHaveLength(2);
+    expect(locRunner.requests[1].runId).toMatch(/-hedge-check$/);
+    expect(capturedAssessment?.items).toHaveLength(2);
+    expect(capturedAssessment?.items.every((item) => item.uncertaintyPreserved)).toBe(true);
+    expect(result.hedgeAssessment).toEqual(capturedAssessment);
+    expect(result.bundle.story.chapters[0].summary.es).toContain('aún no está del todo establecida');
+  });
+
+  it('rejects genuine uncertainty loss when semantic assessor returns uncertaintyPreserved: false and still persists raw localization', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const droppedUncertaintyPayload = structuredClone(cleanEsPayload);
+    droppedUncertaintyPayload.story.chapters[0].claims[0] =
+      'El adulto de Tyrannosaurus rex generó 35 kN de fuerza de mordida (95%) con los tejidos blandos mandibulares.';
+
+    let capturedRaw: StrictSpanishLocalization | undefined;
+    let capturedAssessment: HedgeEquivalenceAssessment | undefined;
+    const locRunner = new MockHeadlessRunner((req) => {
+      if (req.runId.endsWith('-hedge-check')) {
+        return {
+          items: [
+            {
+              path: 'story.chapters[0].claims[0]',
+              uncertaintyPreserved: false,
+              rationale: 'Spanish states bite force as an unqualified fact.',
+            },
+          ],
+        };
+      }
+      return droppedUncertaintyPayload;
+    });
+
+    let caughtError: unknown;
+    try {
+      await localizeSpeciesToSpanish(
+        draft,
+        makePassingVerificationReport('tyrannosaurus-rex'),
+        {
+          mediaAssets,
+          runner: locRunner,
+          onRawLocalization: (raw) => {
+            capturedRaw = raw;
+          },
+          onHedgeAssessment: (assessment) => {
+            capturedAssessment = assessment;
+          },
+        }
+      );
+    } catch (err) {
+      caughtError = err;
+    }
+
+    expect(caughtError).toBeInstanceOf(LocalizationSemanticParityError);
+    expect((caughtError as Error).message).toContain('story.chapters[0].claims[0]');
+    expect((caughtError as Error).message).toContain(
+      'Spanish states bite force as an unqualified fact.'
+    );
+    expect(capturedRaw).toEqual(droppedUncertaintyPayload);
+    expect(capturedAssessment?.items[0]?.uncertaintyPreserved).toBe(false);
+    expect(locRunner.requests).toHaveLength(2);
+  });
+
+  it('blocks semantic hedge assessment when budgetCheck returns allowed: false and lists suspect paths', async () => {
+    const { dossier, strictDraft, mediaAssets, cleanEsPayload } = makeLocalizationInput();
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner, mediaAssets });
+
+    const suspectPayload = structuredClone(cleanEsPayload);
+    suspectPayload.story.chapters[0].summary =
+      'El espécimen FMNH PR 2081 preserva un cráneo masivo, pero la fuerza máxima de mordida aún no está del todo establecida.';
+
+    const locRunner = new MockHeadlessRunner(() => suspectPayload);
+    let caughtError: unknown;
+    try {
+      await localizeSpeciesToSpanish(
+        draft,
+        makePassingVerificationReport('tyrannosaurus-rex'),
+        {
+          mediaAssets,
+          runner: locRunner,
+          budgetCheck: () => ({
+            allowed: false,
+            code: 'CALL_CAP_REACHED',
+            status: 'blocked_budget_exhausted',
+            reason: 'maxCalls limit reached',
+          }),
+        }
+      );
+    } catch (err) {
+      caughtError = err;
+    }
+
+    expect(caughtError).toBeInstanceOf(LocalizationSemanticParityError);
+    expect((caughtError as Error).message).toContain('budget limit');
+    expect((caughtError as Error).message).toContain('story.chapters[0].summary');
+    expect(locRunner.requests).toHaveLength(1);
+  });
+});
+
+describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
+  it('enforces dietCategory="unknown" and taxonomicScope rules in MUSEUM_SYNTHESIS_RULES and mediaCandidates', () => {
+    const dossier = makeSparseDossier({
+      mediaCandidates: [
+        {
+          id: 'alioramus-genus-sil',
+          kind: 'silhouette',
+          taxonomicScope: 'genus',
+          title: 'Alioramus silhouette',
+          sourceName: 'PhyloPic',
+          creator: 'PhyloPic contributor',
+          license: 'CC0 1.0',
+          licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+          url: 'https://phylopic.org/alioramus',
+          notes: null,
+          isConceptIllustration: false,
+        },
+      ],
+    });
+
+    const prompt = buildSynthesisPrompt(dossier);
+    expect(prompt).toContain('Set `summary.dietCategory` to `"unknown"` unless an accessible dossier source explicitly documents trophic guild');
+    expect(prompt).toContain('Strictly NEVER assign a `taxonomicScope === "genus"` candidate to `summary.heroMediaId` or `specimens[].mediaId`');
+    expect(prompt).toContain('"taxonomicScope": "genus"');
+  });
+
+  it('passes verifyEvidence into buildRevisionPrompt and reviseSpeciesDraft with deduplicated <untrusted_evidence> and strict grounding directive', async () => {
+    const dossier = makeSparseDossier();
+    const baseStrict = makeStrictDraft();
+    const synthRunner = new MockHeadlessRunner(() => baseStrict);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner });
+
+    const dossierBlocks = formatDossierEvidenceBlocks(dossier);
+    const discoveredBlock =
+      '<untrusted_evidence source_id="counter-oa-1" sha256="abc123">\nCounter-evidence discovered during verification.\n</untrusted_evidence>';
+
+    const verifyEvidence: VerificationEvidenceBundle = {
+      speciesSlug: dossier.speciesSlug,
+      binomialName: dossier.binomialName,
+      targetSnapshotId: dossier.targetSnapshotId,
+      cacheDir: '.cache/research/verify',
+      retrievedAt: new Date().toISOString(),
+      counterEvidenceQuery: '"Alioramus altai"',
+      pbdb: null,
+      doiChecks: [
+        {
+          doi: '10.1000/alioramus-2009',
+          validFormat: true,
+          crossrefFound: true,
+          openalexFound: true,
+          title: 'Alioramus altai skull',
+          year: 2009,
+          journal: 'PNAS',
+          resolvedUrl: 'https://doi.org/10.1000/alioramus-2009',
+          oaStatus: 'open',
+          accessStatus: 'open_access',
+          retrievedContentLevel: 'full_text',
+          pdfExtractionStatus: 'not_applicable',
+          contentSha256: 'sha1',
+          extractedCharCount: 500,
+          excerpt: 'Alioramus altai exhibits a longirostrine skull.',
+          sourceId: 'doi-10-1000-alioramus-2009',
+        },
+      ],
+      primaryUrlChecks: [],
+      counterEvidence: [],
+      groundedSourceUrls: ['https://doi.org/10.1000/alioramus-2009'],
+      sourcesManifest: {
+        schemaVersion: 1,
+        speciesSlug: dossier.speciesSlug,
+        generatedAt: new Date().toISOString(),
+        sources: [],
+      },
+      sourcesManifestDigest: '0'.repeat(64),
+      evidenceBlocks: [...dossierBlocks, discoveredBlock],
+      notes: [],
+    };
+
+    const report: VerificationReport = {
+      speciesSlug: dossier.speciesSlug,
+      targetSnapshotId: dossier.targetSnapshotId,
+      verdict: 'needs_revision',
+      snapshotCompatible: true,
+      geoCompatible: true,
+      sourceAccess: [],
+      inspectedSourceIds: ['doi-10-1000-alioramus-2009'],
+      claimChecks: [
+        {
+          claimPath: 'summary.scientificEvaluation',
+          currentEvidenceLevel: 'observed',
+          verificationStatus: 'source_inaccessible',
+          recommendedEvidenceLevel: 'inferred',
+          inspectedSourceIds: ['doi-10-1000-alioramus-2009'],
+          notes: 'Diet claim not supported in accessible excerpt.',
+        },
+      ],
+      followUpRequests: null,
+      blockingIssues: ['Diet claim lacks accessible source support.'],
+      recommendations: ['Downgrade dietCategory to unknown or cite accessible source.'],
+    };
+
+    const prompt = buildRevisionPrompt(
+      dossier,
+      draft,
+      report,
+      ['Blocking provenance issue'],
+      verifyEvidence
+    );
+
+    expect(prompt).toContain('=== DISCOVERED VERIFICATION EVIDENCE ===');
+    expect(prompt).toContain('<untrusted_evidence source_id="verify-evidence-summary"');
+    expect(prompt).toContain('Counter-evidence discovered during verification.');
+    expect(prompt).toContain('Merely hedging an ungrounded claim does NOT make it pass.');
+    expect(prompt).toContain('Downgrade `summary.dietCategory` to `"unknown"` if it is unsupported by any accessible retrieved source.');
+    // Dossier block should not be duplicated in DISCOVERED VERIFICATION EVIDENCE
+    const discoveredSection = prompt.split('=== DISCOVERED VERIFICATION EVIDENCE ===')[1] ?? '';
+    if (dossierBlocks[0]) {
+      expect(discoveredSection).not.toContain(dossierBlocks[0]);
+    }
+
+    verifyEvidence.doiChecks[0]!.authors = ['Wiersma', 'Irmis'];
+    const reviseRunner = new MockHeadlessRunner(() => makeStrictDraft({
+      citations: [{ doi: '10.1000/alioramus-2009', url: null, label: 'Irmis and Brown, 2009', year: 2009 }],
+    }));
+    const revised = await reviseSpeciesDraft(dossier, draft, report, {
+      runner: reviseRunner,
+      verifyEvidence,
+    });
+    expect(revised.draft.speciesSlug).toBe(dossier.speciesSlug);
+    expect(revised.draft.citations[0]?.label).toBe('Wiersma and Irmis, 2009');
+    expect(reviseRunner.requests[0]?.prompt).toContain('=== DISCOVERED VERIFICATION EVIDENCE ===');
+  });
+
+  it('normalizes misattributed or bare DOI/URL citation labels to authoritative citationLabel in synthesis', async () => {
+    const dossier = makeSparseDossier();
+    dossier.sources = [
+      {
+        ...dossier.sources[0]!,
+        id: 'wiersma-irmis-2018',
+        title: 'Ankylosaurid cranial osteology',
+        url: 'https://doi.org/10.7717/peerj.5016',
+        doi: '10.7717/peerj.5016',
+        year: 2018,
+        authors: ['Wiersma', 'Irmis'],
+        citationLabel: 'Wiersma and Irmis, 2018',
+      },
+    ];
+
+    const strict = makeStrictDraft({
+      citations: [
+        {
+          label: 'Arbour et al., 2018',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: 2018,
+        },
+        {
+          label: '10.7717/peerj.5016',
+          url: 'https://doi.org/10.7717/peerj.5016',
+          doi: '10.7717/peerj.5016',
+          year: null,
+        },
+      ],
+    });
+    strict.summary.scientificEvaluation.citations = [
+      {
+        label: 'Wiersma and Irmis, 2020',
+        doi: null,
+        url: 'https://doi.org/10.7717/peerj.5016',
+        year: 2020,
+      },
+    ];
+
+    strict.story.chapters[0]!.claims[0]!.citations = [{
+      label: 'Arbour, 2018',
+      doi: '10.7717/PEERJ.5016',
+      url: 'https://example.org/article',
+      year: 2018,
+    }];
+
+    const { draft: normalized } = await synthesizeSpecies(dossier, {
+      runner: new MockHeadlessRunner(() => strict),
+    });
+    expect(normalized.story.chapters[0]!.claims[0]!.citations[0]).toMatchObject({
+      label: 'Wiersma and Irmis, 2018',
+      url: 'https://example.org/article',
+    });
+    expect(normalized.citations[0]?.label).toBe('Wiersma and Irmis, 2018');
+    expect(normalized.citations[0]?.year).toBe(2018);
+    expect(normalized.citations[1]?.label).toBe('Wiersma and Irmis, 2018');
+    expect(normalized.citations[1]?.year).toBe(2018);
+    expect(normalized.summary.scientificEvaluation.citations[0]?.label).toBe(
+      'Wiersma and Irmis, 2018'
+    );
+    expect(normalized.summary.scientificEvaluation.citations[0]?.year).toBe(2018);
+  });
+
+  it('instructs buildRevisionPrompt to replace or clear flagged mediaAssets[]', () => {
+    const dossier = makeSparseDossier();
+    const draft: import('../../../scripts/research/schemas/draft').ResearchDraft = {
+      speciesSlug: 'alioramus-altai',
+      targetSnapshotId: 'maastrichtian-70ma',
+      summary: {
+        slug: 'alioramus-altai',
+        binomialName: 'Alioramus altai',
+        commonLabel: { en: 'Alioramus altai' },
+        cladeLabel: { en: 'Tyrannosauridae' },
+        dietCategory: 'carnivore',
+        ageRangeMa: [72.1, 66.0],
+        regionSlugs: ['western-north-america'],
+        hook: { en: 'Slender tyrannosaurid.' },
+        distinguishingFeature: { en: 'Long snout.' },
+        ecologicalSummary: { en: 'Predator.' },
+        scientificEvaluation: {
+          status: 'inferred',
+          verificationState: 'provisional',
+          evidenceBasis: 'Holotype.',
+          citations: [{ label: 'Brusatte et al., 2009', url: 'https://doi.org/10.1073/pnas.0906911106' }],
+        },
+      },
+      story: {
+        speciesSlug: 'alioramus-altai',
+        subtitle: { en: 'Slender skull' },
+        overview: { en: 'Overview.' },
+        chapters: [],
+      },
+      specimens: [],
+      specimenCoordinateProvenance: [],
+      citations: [{ label: 'Brusatte et al., 2009', url: 'https://doi.org/10.1073/pnas.0906911106', doi: '10.1073/pnas.0906911106' }],
+      doiCoverage: { totalCitations: 1, citationsWithDoi: 1, citationsWithNonDoiUrl: 0, coverageRatio: 1 },
+    };
+
+    const prompt = buildRevisionPrompt(dossier, draft, makePassingVerificationReport(), [
+      'Media asset flagged in verificationReport',
+    ]);
+
+    expect(prompt).toContain('mediaAssets[]');
+    expect(prompt).toContain('cannot be edited inline');
+    expect(prompt).toContain('replace `heroMediaId` / `silhouetteMediaId`');
+    expect(prompt).toContain('set it to `null`');
+  });
+
+  it('does not treat common English nouns after genus names as taxonomic binomials and accepts natural Spanish unresolved phrasing', () => {
+    const baseDraft = {
+      speciesSlug: 'ankylosaurus-magniventris',
+      targetSnapshotId: 'maastrichtian-70ma',
+      summary: {
+        slug: 'ankylosaurus-magniventris',
+        binomialName: 'Ankylosaurus magniventris',
+        cladeLabel: { en: 'Ankylosauridae', es: 'Ankylosauridae' },
+        dietCategory: 'herbivore' as const,
+        ageRangeMa: [72.2, 66.0] as [number, number],
+        regionSlugs: ['western-north-america'],
+        hook: { en: 'Armored dinosaur.', es: 'Dinosaurio acorazado.' },
+        distinguishingFeature: { en: 'Broad skull.', es: 'Cráneo ancho.' },
+        ecologicalSummary: {
+          en: 'Ankylosaurus fossils and Ankylosaurus specimens illuminate Ankylosaurus anatomy, though some ecological implications remain unresolved.',
+          es: 'Los fósiles de Ankylosaurus y los especímenes de Ankylosaurus iluminan la anatomía de Ankylosaurus, aunque algunas implicaciones ecológicas siguen abiertas.',
+        } as { en: string; es?: string },
+        scientificEvaluation: {
+          status: 'inferred' as const,
+          verificationState: 'provisional' as const,
+          evidenceBasis: 'Literature.',
+          citations: [{ label: 'Carpenter, 2004', url: 'https://doi.org/10.1139/e04-043' }],
+        },
+      },
+      story: {
+        speciesSlug: 'ankylosaurus-magniventris',
+        subtitle: { en: 'Armored dinosaur', es: 'Dinosaurio acorazado' },
+        overview: { en: 'Overview.', es: 'Resumen.' },
+        chapters: [],
+      },
+      specimens: [],
+      specimenCoordinateProvenance: [],
+      citations: [{ label: 'Carpenter, 2004', url: 'https://doi.org/10.1139/e04-043', doi: '10.1139/e04-043' }],
+      doiCoverage: { totalCitations: 1, citationsWithDoi: 1, citationsWithNonDoiUrl: 0, coverageRatio: 1 },
+    };
+    const enDraft = structuredClone(baseDraft);
+    const esDraft = structuredClone(baseDraft);
+    expect(() => assertLocalizationSemanticParity(enDraft, esDraft)).not.toThrow();
+
+    // Still rejects when an actual taxonomic binomial is altered/dropped
+    const enWithBinomial = structuredClone(baseDraft);
+    enWithBinomial.summary.ecologicalSummary = {
+      en: 'Ankylosaurus magniventris fossils are known from western North America.',
+    };
+    const esMissingBinomial = structuredClone(baseDraft);
+    esMissingBinomial.summary.ecologicalSummary = {
+      en: enWithBinomial.summary.ecologicalSummary.en,
+      es: 'Los fósiles de anquilosaurio se conocen del oeste de América del Norte.',
+    };
+    expect(() =>
+      assertLocalizationSemanticParity(enWithBinomial, esMissingBinomial)
+    ).toThrow(/taxonomic binomial "Ankylosaurus magniventris"/);
   });
 });

@@ -1,9 +1,11 @@
+import crypto from 'node:crypto';
 import { formatDossierEvidenceBlocks } from '../ingest/dossier';
-import { stripUnsafeText } from '../ingest/primary-fetch';
+import { stripUnsafeText, wrapUntrustedEvidence } from '../ingest/primary-fetch';
 import type { SeedDossier } from '../schemas/dossier';
 import type { ResearchDraft } from '../schemas/draft';
 import type { VerificationReport } from '../schemas/verification';
 import type { WorkflowKind } from '../types';
+import type { VerificationEvidenceBundle } from '../verify/retrieve';
 
 export interface SynthesisPromptOptions {
   workflow?: WorkflowKind;
@@ -32,10 +34,10 @@ const MUSEUM_SYNTHESIS_RULES = [
   '2. Choose story chapter `kind` values (`fossil_evidence`, `evidence_breakdown`, `ontogeny`, `biomechanics`, `ecology`, `adaptive_trait`, `comparison`, `timeline_sequence`, `narrative`) that genuinely fit the available evidence in the dossier. For each chapter, populate ONLY the payload object matching `kind` and set the other 8 kind-specific payload fields to `null`.',
   '3. Treat open taxonomic, ontogenetic, biomechanical, and paleoecological debates neutrally as open hypotheses when sources diverge or evidence is incomplete.',
   '4. Honest fossil scarcity: if no verifiable specimen exists in `specimenLeads` or inspected sources, emit `specimens: []` (empty array) and document the scarcity transparently in `fossil_evidence` (`specimenIds: []`) or `evidence_breakdown`.',
-  '5. Honest media scarcity: every non-null `summary.heroMediaId`, `summary.silhouetteMediaId`, chapter `mediaId`, and specimen `mediaId` MUST exactly match an `id` from `mediaCandidates` below. If no suitable open-licensed media candidate exists in `mediaCandidates`, set `summary.heroMediaId` to `null` (and unused `mediaId` / `silhouetteMediaId` fields to `null`). NEVER invent or guess media IDs.',
+  '5. Honest media scarcity & taxonomic scope: every non-null `summary.heroMediaId`, `summary.silhouetteMediaId`, chapter `mediaId`, and specimen `mediaId` MUST exactly match an `id` from `mediaCandidates` below. If no suitable open-licensed media candidate exists in `mediaCandidates`, set `summary.heroMediaId` to `null` (and unused `mediaId` / `silhouetteMediaId` fields to `null`). NEVER invent or guess media IDs. Strictly NEVER assign a `taxonomicScope === "genus"` candidate to `summary.heroMediaId` or `specimens[].mediaId`; genus-level candidates are only permitted on `summary.silhouetteMediaId` when provenance/caption discloses genus-level scope and status is not `"observed"`.',
   '6. Coordinate provenance discipline: if coordinates are absent or unverifiable in `specimenLeads` and inspected sources, set `localityPrecision: "unmapped"`, `coordinatesLonLat: null`, and `coordinateProvenance: { basis: "unavailable", sourceUrl: null, note: "<explanation>" }`. For ANY mapped specimen (`localityPrecision !== "unmapped"` or non-null `coordinatesLonLat`), `coordinateProvenance.basis` MUST NOT be `"unavailable"` and `coordinateProvenance.sourceUrl` MUST be a valid HTTP(S) URL grounding the coordinates.',
   '7. Stratigraphic and geographic integrity: keep `ageRangeMa` ordered `[olderMa, youngerMa]` with `olderMa >= youngerMa`, compatible with `targetSnapshotId`, and include `targetRegionSlug` in `summary.regionSlugs`.',
-  '8. Citations & epistemic calibration: every citation must provide a persistent HTTP(S) `url` and/or bare `doi` grounded in the dossier sources or PBDB records. Match `evidenceLevel` (`observed`, `inferred`, `uncertain`, `model_reconstruction`) to actual source backing; use `verificationState: "provisional"` for synthesized records awaiting independent verification and never pair `"placeholder"` with `"observed"`.',
+  '8. Citations, trophic guild & epistemic calibration: every citation must provide a persistent HTTP(S) `url` and/or bare `doi` (e.g. `10.1038/nature12345`) grounded in the dossier sources or PBDB records; set `doi` to `null` for non-DOI sources (such as PBDB URLs or pages without a DOI) and NEVER put URLs, `N/A`, `none`, or non-DOI strings in `doi`. Set `summary.dietCategory` to `"unknown"` unless an accessible dossier source explicitly documents trophic guild, and cite that supporting source on `summary.scientificEvaluation`. Match `evidenceLevel` (`observed`, `inferred`, `uncertain`, `model_reconstruction`) to actual source backing; use `verificationState: "provisional"` for synthesized records awaiting independent verification and never pair `"placeholder"` with `"observed"`.',
   '9. English-first synthesis: populate `.en` strings with clear museum prose and set all `.es` fields to `null` (Spanish localization runs in a separate post-verification stage). Use lowercase hyphenated slugs (`^[a-z0-9-]+$`) for all IDs.',
   '10. Output ONLY valid JSON matching the provided StrictSynthesisDraft JSON Schema.',
 ].join('\n');
@@ -55,6 +57,8 @@ function formatDossierContextSection(
     url: src.url,
     doi: src.doi ?? null,
     year: src.year ?? null,
+    authors: src.authors ?? null,
+    citationLabel: src.citationLabel ?? null,
     provider: src.provider ?? null,
     oaStatus: src.oaStatus,
     accessStatus: src.accessStatus,
@@ -67,6 +71,7 @@ function formatDossierContextSection(
     id: media.id,
     title: stripUnsafeText(media.title),
     kind: media.kind,
+    taxonomicScope: media.taxonomicScope,
     sourceName: media.sourceName,
     license: media.license,
     licenseUrl: media.licenseUrl,
@@ -160,6 +165,64 @@ export function buildSynthesisPrompt(
   return sections.join('\n');
 }
 
+function formatVerifyEvidenceSection(
+  dossier: SeedDossier,
+  verifyEvidence: VerificationEvidenceBundle
+): string {
+  const dossierBlocks = new Set(formatDossierEvidenceBlocks(dossier));
+  const nonDuplicateBlocks = verifyEvidence.evidenceBlocks.filter(
+    (block) => !dossierBlocks.has(block)
+  );
+
+  const summaryPayload = {
+    doiChecks: verifyEvidence.doiChecks.map((d) => ({
+      sourceId: d.sourceId,
+      doi: d.doi,
+      title: d.title,
+      year: d.year,
+      authors: d.authors ?? null,
+      citationLabel: d.citationLabel ?? null,
+      accessStatus: d.accessStatus,
+      retrievedContentLevel: d.retrievedContentLevel,
+      resolvedUrl: d.resolvedUrl,
+      excerpt: d.excerpt,
+    })),
+    primaryUrlChecks: verifyEvidence.primaryUrlChecks.map((p) => ({
+      sourceId: p.sourceId,
+      url: p.url,
+      finalUrl: p.finalUrl,
+      resolved: p.resolved,
+      status: p.status,
+      accessStatus: p.accessStatus,
+      retrievedContentLevel: p.retrievedContentLevel,
+      excerpt: p.excerpt,
+      ...(p.errorReason ? { errorReason: p.errorReason } : {}),
+    })),
+    counterEvidence: verifyEvidence.counterEvidence.map((c) => ({
+      sourceId: c.sourceId,
+      provider: c.provider,
+      title: c.title,
+      doi: c.doi,
+      url: c.url,
+      year: c.year,
+      authors: c.authors ?? null,
+      citationLabel: c.citationLabel ?? null,
+      accessStatus: c.accessStatus,
+      retrievedContentLevel: c.retrievedContentLevel,
+      excerpt: c.excerpt,
+    })),
+  };
+
+  const summaryJson = JSON.stringify(summaryPayload, null, 2);
+  const summarySha = crypto.createHash('sha256').update(summaryJson, 'utf8').digest('hex');
+
+  return [
+    '=== DISCOVERED VERIFICATION EVIDENCE ===',
+    wrapUntrustedEvidence('verify-evidence-summary', summarySha, summaryJson),
+    ...nonDuplicateBlocks,
+  ].join('\n');
+}
+
 /**
  * Builds a targeted revision prompt instructing the research worker to repair
  * only defects identified by independent verification and provenance checks.
@@ -168,7 +231,8 @@ export function buildRevisionPrompt(
   dossier: SeedDossier,
   priorDraft: ResearchDraft,
   verificationReport: VerificationReport,
-  provenanceIssues: readonly ProvenanceIssueInput[] = []
+  provenanceIssues: readonly ProvenanceIssueInput[] = [],
+  verifyEvidence?: VerificationEvidenceBundle
 ): string {
   const flaggedClaims = verificationReport.claimChecks.filter(
     (check) =>
@@ -181,18 +245,20 @@ export function buildRevisionPrompt(
       ? provenanceIssues.map(formatProvenanceIssueLine).join('\n')
       : 'None.';
 
-  return [
+  const sections = [
     'You are the scientific research reviser for Evofera.',
     `Target taxon: ${dossier.binomialName} (speciesSlug="${dossier.speciesSlug}", targetSnapshotId="${dossier.targetSnapshotId}", targetRegionSlug="${dossier.targetRegionSlug}").`,
     '',
     UNTRUSTED_DATA_GUARDRAIL,
     '',
     'REVISION DIRECTIVE:',
-    'Repair ONLY the defects flagged in the Verification Report and Provenance Issues below.',
+    'Repair the defects flagged in the Verification Report and Provenance Issues below while preserving meaningful, source-backed scientific content.',
     'Preserve already-verified claims, accurate citations, valid IDs, and chapter structure unless a flagged issue requires editing or removing them.',
-    '- For `overstated_certainty` or `source_inaccessible` claims, downgrade `evidenceLevel` to the recommended level (or `inferred`/`uncertain`) and hedge prose accordingly.',
-    '- For `unsupported_or_contradicted` claims, rewrite strictly from verified evidence in <untrusted_evidence> blocks or remove the unsupported claim.',
-    '- Fix any coordinate provenance, specimen mapping, or media ID issues without fabricating URLs, coordinates, or media IDs.',
+    '- Every claim listed in `blockingIssues[]`, flagged as `unsupported_or_contradicted`, or lacking accessible source support (`source_inaccessible` without accessible retrieved text) MUST be corrected and re-grounded in an accessible retrieved source (from the dossier or DISCOVERED VERIFICATION EVIDENCE), replaced with an observed/source-backed alternative, or removed. Merely hedging an ungrounded claim does NOT make it pass.',
+    '- Downgrade `summary.dietCategory` to `"unknown"` if it is unsupported by any accessible retrieved source.',
+    '- For `overstated_certainty` claims, calibrate `evidenceLevel` to the recommended level and align prose with the source’s actual certainty.',
+    '- Fix any coordinate provenance, specimen mapping, or media ID / `taxonomicScope` issues without fabricating URLs, coordinates, or media IDs.',
+    '- `mediaAssets[]` metadata is derived deterministically from the selected dossier candidate and cannot be edited inline: when a media asset is flagged in `verificationReport`, replace `heroMediaId` / `silhouetteMediaId` with another suitable dossier candidate or set it to `null` (omitting optional media) if no suitable asset is available.',
     '',
     MUSEUM_SYNTHESIS_RULES,
     '',
@@ -218,5 +284,11 @@ export function buildRevisionPrompt(
     JSON.stringify(priorDraft, null, 2),
     '',
     formatDossierContextSection(dossier),
-  ].join('\n');
+  ];
+
+  if (verifyEvidence) {
+    sections.push('', formatVerifyEvidenceSection(dossier, verifyEvidence));
+  }
+
+  return sections.join('\n');
 }

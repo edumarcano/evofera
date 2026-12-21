@@ -11,6 +11,7 @@ export type RunnerFailureKind =
   | 'none'
   | 'auth_error'
   | 'rate_limit'
+  | 'budget_exhausted'
   | 'transient_transport'
   | 'schema_error'
   | 'timeout'
