@@ -1078,4 +1078,220 @@ describe('Phase 5B Packet 2A: State Persistence, OrchestratorEngine, Caveats & B
       'integrate',
     ]);
   });
+
+  it('persists final-call output and continues into zero-LLM integrate on exact call-budget exhaustion, while blocking subsequent LLM calls', async () => {
+    const tracker = new BudgetTracker({
+      maxCalls: 3,
+      maxTokens: 100_000,
+      telemetryPath: path.join(tmpDir, 'exact-call-telemetry.jsonl'),
+    });
+    const outputFile = path.join(tmpDir, 'localized-bundle.json');
+    const makeCallTelemetry = (ctx: StageExecutionContext) => ({
+      runId: ctx.runId,
+      stage: ctx.stage,
+      role: (ctx.stage === 'verify'
+        ? 'verify'
+        : ctx.stage === 'localize_es'
+          ? 'localize'
+          : 'research') as 'research' | 'verify' | 'localize',
+      speciesSlug: ctx.speciesSlug,
+      provider: 'codex' as const,
+      model: 'gpt-6-luna',
+      reasoningEffort: 'medium' as const,
+      isolationMode: 'external_tmpdir' as const,
+      durationMs: 10,
+      inputTokens: 60,
+      outputTokens: 40,
+      cachedTokens: 0,
+      totalTokens: 100,
+      quotaSignal: { remainingPct: null, rateLimited: false },
+      measurementSource: 'measured' as const,
+      exitCode: 0,
+      schemaValid: true,
+      configUnchanged: true,
+      ownerInterventionRequired: false,
+    });
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'localize_es') {
+        fs.writeFileSync(outputFile, JSON.stringify({ localized: true }), 'utf8');
+      }
+      const isLlmStage =
+        ctx.stage === 'synthesize' ||
+        ctx.stage === 'verify' ||
+        ctx.stage === 'localize_es';
+      return {
+        ...makeSuccessOutcome(ctx, {
+          verdict: 'pass',
+          verifiedSourceDigest: 'digest-v1',
+          localizedBundleDigest: 'loc-v1',
+        }),
+        ...(isLlmStage ? { telemetry: makeCallTelemetry(ctx) } : {}),
+      };
+    });
+
+    const result = await engine.run({
+      runId: 'run-exact-call-budget',
+      runsDir: tmpDir,
+      budgetTracker: tracker,
+      maxConcurrency: 1,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+        { speciesSlug: 'triceratops-horridus', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+
+    expect(fs.existsSync(outputFile)).toBe(true);
+    expect(result.state.species['tyrannosaurus-rex']?.workItem.status).toBe('integrated');
+    expect(result.state.species['tyrannosaurus-rex']?.localizedBundleDigest).toBe('loc-v1');
+    expect(result.state.species['triceratops-horridus']?.workItem.status).toBe(
+      'blocked_budget_exhausted'
+    );
+    expect(tracker.getUsage().calls).toBe(3);
+  });
+
+  it('persists final-call output and continues into zero-LLM integrate on exact token-budget exhaustion', async () => {
+    const tracker = new BudgetTracker({
+      maxCalls: 10,
+      maxTokens: 300,
+      telemetryPath: path.join(tmpDir, 'exact-token-telemetry.jsonl'),
+    });
+    const outputFile = path.join(tmpDir, 'token-localized-bundle.json');
+    const makeCallTelemetry = (ctx: StageExecutionContext) => ({
+      runId: ctx.runId,
+      stage: ctx.stage,
+      role: (ctx.stage === 'verify'
+        ? 'verify'
+        : ctx.stage === 'localize_es'
+          ? 'localize'
+          : 'research') as 'research' | 'verify' | 'localize',
+      speciesSlug: ctx.speciesSlug,
+      provider: 'codex' as const,
+      model: 'gpt-6-luna',
+      reasoningEffort: 'medium' as const,
+      isolationMode: 'external_tmpdir' as const,
+      durationMs: 10,
+      inputTokens: 60,
+      outputTokens: 40,
+      cachedTokens: 0,
+      totalTokens: 100,
+      quotaSignal: { remainingPct: null, rateLimited: false },
+      measurementSource: 'measured' as const,
+      exitCode: 0,
+      schemaValid: true,
+      configUnchanged: true,
+      ownerInterventionRequired: false,
+    });
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'localize_es') {
+        fs.writeFileSync(outputFile, JSON.stringify({ localized: true }), 'utf8');
+      }
+      const isLlmStage =
+        ctx.stage === 'synthesize' ||
+        ctx.stage === 'verify' ||
+        ctx.stage === 'localize_es';
+      return {
+        ...makeSuccessOutcome(ctx, {
+          verdict: 'pass',
+          verifiedSourceDigest: 'digest-v1',
+          localizedBundleDigest: 'loc-v1',
+        }),
+        ...(isLlmStage ? { telemetry: makeCallTelemetry(ctx) } : {}),
+      };
+    });
+
+    const result = await engine.run({
+      runId: 'run-exact-token-budget',
+      runsDir: tmpDir,
+      budgetTracker: tracker,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+
+    expect(result.status).toBe('completed');
+    expect(fs.existsSync(outputFile)).toBe(true);
+    expect(result.state.species['tyrannosaurus-rex']?.workItem.status).toBe('integrated');
+    expect(tracker.getUsage().tokens).toBe(300);
+  });
+
+  it('preserves real validation failure error when the final allowed call fails at the call budget cap', async () => {
+    const tracker = new BudgetTracker({
+      maxCalls: 3,
+      maxTokens: 100_000,
+      telemetryPath: path.join(tmpDir, 'failure-mask-telemetry.jsonl'),
+    });
+    const makeCallTelemetry = (ctx: StageExecutionContext) => ({
+      runId: ctx.runId,
+      stage: ctx.stage,
+      role: (ctx.stage === 'verify'
+        ? 'verify'
+        : ctx.stage === 'localize_es'
+          ? 'localize'
+          : 'research') as 'research' | 'verify' | 'localize',
+      speciesSlug: ctx.speciesSlug,
+      provider: 'codex' as const,
+      model: 'gpt-6-luna',
+      reasoningEffort: 'medium' as const,
+      isolationMode: 'external_tmpdir' as const,
+      durationMs: 10,
+      inputTokens: 60,
+      outputTokens: 40,
+      cachedTokens: 0,
+      totalTokens: 100,
+      quotaSignal: { remainingPct: null, rateLimited: false },
+      measurementSource: 'measured' as const,
+      exitCode: 0,
+      schemaValid: true,
+      configUnchanged: true,
+      ownerInterventionRequired: false,
+    });
+
+    const engine = new OrchestratorEngine(async (ctx) => {
+      if (ctx.stage === 'localize_es') {
+        return {
+          ok: false,
+          failureKind: 'schema_error',
+          ownerInterventionRequired: false,
+          telemetry: makeCallTelemetry(ctx),
+          nextState: {
+            status: 'failed',
+            speciesSlug: ctx.speciesSlug,
+            failedStage: 'localize_es',
+            errorCode: 'SCHEMA_ERROR',
+            message: 'Localization semantic parity violation: missing Spanish field.',
+            retryCount: 0,
+            ownerInterventionRequired: false,
+            updatedAt: new Date().toISOString(),
+          },
+        };
+      }
+      const isLlmStage = ctx.stage === 'synthesize' || ctx.stage === 'verify';
+      return {
+        ...makeSuccessOutcome(ctx, {
+          verdict: 'pass',
+          verifiedSourceDigest: 'digest-v1',
+        }),
+        ...(isLlmStage ? { telemetry: makeCallTelemetry(ctx) } : {}),
+      };
+    });
+
+    const result = await engine.run({
+      runId: 'run-failure-preservation',
+      runsDir: tmpDir,
+      budgetTracker: tracker,
+      items: [
+        { speciesSlug: 'tyrannosaurus-rex', targetSnapshotId: 'maastrichtian-70ma' },
+      ],
+    });
+
+    expect(result.status).toBe('partial_failure');
+    const wi = result.state.species['tyrannosaurus-rex']?.workItem;
+    expect(wi?.status).toBe('failed');
+    if (wi?.status === 'failed') {
+      expect(wi.message).toContain('Localization semantic parity violation');
+    }
+    expect(tracker.getUsage().calls).toBe(3);
+  });
 });

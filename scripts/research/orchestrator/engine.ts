@@ -144,6 +144,21 @@ export interface OrchestratorRunResult {
   interruptedAtStage?: InterruptPoint;
 }
 
+const ZERO_LLM_STAGES: ReadonlySet<PipelineStage> = new Set([
+  'provenance_check',
+  'integrate',
+]);
+
+function isBudgetExemptStage(
+  stage: PipelineStage,
+  verifyChecksBudgetPerCall: boolean
+): boolean {
+  if (ZERO_LLM_STAGES.has(stage)) {
+    return true;
+  }
+  return stage === 'verify' && verifyChecksBudgetPerCall;
+}
+
 const TERMINAL_BLOCKED_OR_FAILED_STATUSES: ReadonlySet<WorkItemStatus> = new Set([
   'blocked_snapshot_mismatch',
   'blocked_geo_incompatibility',
@@ -420,10 +435,13 @@ export class OrchestratorEngine {
     }> => {
       if (options.budgetTracker) {
         const budgetDecision = options.budgetTracker.canInvoke();
-        if (!budgetDecision.allowed && !(
-          stage === 'verify' && options.verifyChecksBudgetPerCall &&
-          budgetDecision.status === 'blocked_budget_exhausted'
-        )) {
+        if (
+          !budgetDecision.allowed &&
+          !(
+            budgetDecision.status === 'blocked_budget_exhausted' &&
+            isBudgetExemptStage(stage, Boolean(options.verifyChecksBudgetPerCall))
+          )
+        ) {
           const now = new Date().toISOString();
           return {
             haltedByBudget: true,
@@ -489,13 +507,21 @@ export class OrchestratorEngine {
 
         if (options.budgetTracker && outcome.telemetry) {
           const { budgetStatus } = options.budgetTracker.recordCall(outcome.telemetry);
-          if (!budgetStatus.allowed && !outcome.ok && outcome.failureKind !== 'auth_error') {
+          if (
+            !budgetStatus.allowed &&
+            !outcome.ok &&
+            outcome.failureKind !== 'auth_error' &&
+            outcome.failureKind !== 'schema_error'
+          ) {
             return {
               haltedByBudget: true,
               attempts,
               outcome: {
                 ...outcome,
-                failureKind: budgetStatus.code === 'RATE_LIMITED' ? 'rate_limit' : 'budget_exhausted',
+                failureKind:
+                  budgetStatus.code === 'RATE_LIMITED'
+                    ? 'rate_limit'
+                    : 'budget_exhausted',
                 ownerInterventionRequired: true,
                 nextState: {
                   status: budgetStatus.status,

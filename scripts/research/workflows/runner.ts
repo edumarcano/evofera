@@ -1111,7 +1111,22 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err, stageTelemetry);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
@@ -1155,7 +1170,22 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err, stageTelemetry);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
@@ -1322,6 +1352,7 @@ async function executeWorkflowStage(
         verifyRes.failureKind === 'rate_limit' ||
         (lastBudgetStatus &&
           !lastBudgetStatus.allowed &&
+          lastBudgetStatus.code === 'RATE_LIMITED' &&
           verifyRes.failureKind !== 'auth_error')
       ) {
         const exhausted = verifyRes.failureKind === 'budget_exhausted' ||
@@ -1544,7 +1575,22 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err, stageTelemetry);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
@@ -1592,7 +1638,22 @@ async function executeWorkflowStage(
         },
       };
     } catch (err) {
-      return buildStageFailureOutcome(ctx, err, stageTelemetry);
+      const outcome = buildStageFailureOutcome(ctx, err, stageTelemetry);
+      if (
+        stageTelemetry?.exitCode === 0 &&
+        stageTelemetry?.schemaValid === true &&
+        outcome.failureKind === 'unknown'
+      ) {
+        return {
+          ...outcome,
+          failureKind: 'schema_error',
+          nextState:
+            outcome.nextState.status === 'failed'
+              ? { ...outcome.nextState, errorCode: 'POST_RUNNER_VALIDATION_ERROR' }
+              : outcome.nextState,
+        };
+      }
+      return outcome;
     }
   }
 
