@@ -22,6 +22,7 @@ __pycache__/
 
 # Raw paleomap source datasets, caches & temporary files
 .cache/
+.cache/research/
 *.zip
 *.nc
 *.tif
@@ -33,6 +34,7 @@ __pycache__/
 *.tmp
 *.bak
 tmp/
+tmp/pipeline-runs/
 
 # OS, IDE & test artifacts
 .DS_Store
