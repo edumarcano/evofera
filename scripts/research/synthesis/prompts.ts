@@ -258,6 +258,7 @@ export function buildRevisionPrompt(
     '- Downgrade `summary.dietCategory` to `"unknown"` if it is unsupported by any accessible retrieved source.',
     '- For `overstated_certainty` claims, calibrate `evidenceLevel` to the recommended level and align prose with the source’s actual certainty.',
     '- Fix any coordinate provenance, specimen mapping, or media ID / `taxonomicScope` issues without fabricating URLs, coordinates, or media IDs.',
+    '- `mediaAssets[]` metadata is derived deterministically from the selected dossier candidate and cannot be edited inline: when a media asset is flagged in `verificationReport`, replace `heroMediaId` / `silhouetteMediaId` with another suitable dossier candidate or set it to `null` (omitting optional media) if no suitable asset is available.',
     '',
     MUSEUM_SYNTHESIS_RULES,
     '',

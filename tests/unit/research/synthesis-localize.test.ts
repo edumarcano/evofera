@@ -1162,4 +1162,49 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
     );
     expect(normalized.summary.scientificEvaluation.citations[0]?.year).toBe(2018);
   });
+
+  it('instructs buildRevisionPrompt to replace or clear flagged mediaAssets[]', () => {
+    const dossier = makeSparseDossier();
+    const draft: import('../../../scripts/research/schemas/draft').ResearchDraft = {
+      speciesSlug: 'alioramus-altai',
+      targetSnapshotId: 'maastrichtian-70ma',
+      summary: {
+        slug: 'alioramus-altai',
+        binomialName: 'Alioramus altai',
+        commonLabel: { en: 'Alioramus altai' },
+        cladeLabel: { en: 'Tyrannosauridae' },
+        dietCategory: 'carnivore',
+        ageRangeMa: [72.1, 66.0],
+        regionSlugs: ['western-north-america'],
+        hook: { en: 'Slender tyrannosaurid.' },
+        distinguishingFeature: { en: 'Long snout.' },
+        ecologicalSummary: { en: 'Predator.' },
+        scientificEvaluation: {
+          status: 'inferred',
+          verificationState: 'provisional',
+          evidenceBasis: 'Holotype.',
+          citations: [{ label: 'Brusatte et al., 2009', url: 'https://doi.org/10.1073/pnas.0906911106' }],
+        },
+      },
+      story: {
+        speciesSlug: 'alioramus-altai',
+        subtitle: { en: 'Slender skull' },
+        overview: { en: 'Overview.' },
+        chapters: [],
+      },
+      specimens: [],
+      specimenCoordinateProvenance: [],
+      citations: [{ label: 'Brusatte et al., 2009', url: 'https://doi.org/10.1073/pnas.0906911106', doi: '10.1073/pnas.0906911106' }],
+      doiCoverage: { totalCitations: 1, citationsWithDoi: 1, citationsWithNonDoiUrl: 0, coverageRatio: 1 },
+    };
+
+    const prompt = buildRevisionPrompt(dossier, draft, makePassingVerificationReport(), [
+      'Media asset flagged in verificationReport',
+    ]);
+
+    expect(prompt).toContain('mediaAssets[]');
+    expect(prompt).toContain('cannot be edited inline');
+    expect(prompt).toContain('replace `heroMediaId` / `silhouetteMediaId`');
+    expect(prompt).toContain('set it to `null`');
+  });
 });

@@ -1540,4 +1540,186 @@ describe('Phase 5B Packet 6A: media classification & bibliographic author extrac
     expect(blocks[0]).toContain('Citation: Wiersma and Irmis, 2018');
     expect(blocks[0]).toContain('Authors: Wiersma, Irmis');
   });
+
+  it('distinguishes depicted subject from reference clauses and detects map_layer across taxa', () => {
+    // Life reconstructions referencing skeletal reconstructions stay paleoart
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Triceratops_horridus_life.png',
+        imageDescription:
+          'Life reconstruction of Triceratops horridus based on a skeletal reconstruction by a paleontologist.',
+      })
+    ).toEqual({ kind: 'paleoart', isConceptIllustration: true });
+
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Ankylosaurus_magniventris_2022.png',
+        imageDescription:
+          'Life restoration of Ankylosaurus magniventris, adapted from a skeletal diagram of the holotype.',
+      })
+    ).toEqual({ kind: 'paleoart', isConceptIllustration: true });
+
+    // True skeletal diagram / osteological drawing
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Tyrannosaurus_rex_skeleton.svg',
+        imageDescription: 'Skeletal diagram of Tyrannosaurus rex based on AMNH 5027.',
+      })
+    ).toEqual({ kind: 'skeletal_diagram', isConceptIllustration: false });
+
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Stegosaurus_osteology.png',
+        imageDescription: 'Osteological drawing of Stegosaurus dorsal vertebrae.',
+      })
+    ).toEqual({ kind: 'skeletal_diagram', isConceptIllustration: false });
+
+    // Distribution / range maps
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Allosaurus_distribution_map.png',
+        imageDescription: 'Range of Allosaurus in the Morrison Formation.',
+      })
+    ).toEqual({ kind: 'map_layer', isConceptIllustration: false });
+
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Ankylosaurus_map.gif',
+        imageDescription: 'Geographic localities in western North America.',
+      })
+    ).toEqual({ kind: 'map_layer', isConceptIllustration: false });
+
+    // Fossil specimen photograph
+    expect(
+      classifyWikimediaMedia({
+        title: 'File:Spinosaurus_holotype.jpg',
+        imageDescription: 'Photograph of Spinosaurus holotype specimen at the museum.',
+      })
+    ).toEqual({ kind: 'fossil_photo', isConceptIllustration: false });
+  });
+
+  it('appends distinct non-bot Wikimedia revision contributors to attribution and sets canonical PhyloPic descriptionUrl', async () => {
+    const requestedUrls: string[] = [];
+    const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      requestedUrls.push(url);
+
+      if (url.includes('commons.wikimedia.org') && url.includes('list=search')) {
+        return Response.json({
+          query: { search: [{ title: 'File:Triceratops_restoration.png' }] },
+        });
+      }
+      if (url.includes('commons.wikimedia.org') && url.includes('prop=imageinfo')) {
+        return Response.json({
+          query: {
+            pages: {
+              '42': {
+                title: 'File:Triceratops_restoration.png',
+                imageinfo: [
+                  {
+                    url: 'https://upload.wikimedia.org/triceratops-v2.png',
+                    descriptionurl:
+                      'https://commons.wikimedia.org/wiki/File:Triceratops_restoration.png',
+                    mime: 'image/png',
+                    user: 'RevisionArtist',
+                    comment: 'Updated frill proportions',
+                    extmetadata: {
+                      LicenseShortName: { value: 'CC BY-SA 4.0' },
+                      LicenseUrl: {
+                        value: 'https://creativecommons.org/licenses/by-sa/4.0/',
+                      },
+                      Artist: { value: 'OriginalArtist' },
+                      ImageDescription: {
+                        value:
+                          'Life reconstruction of Triceratops based on a skeletal reconstruction.',
+                      },
+                    },
+                  },
+                  {
+                    url: 'https://upload.wikimedia.org/triceratops-v1.png',
+                    mime: 'image/png',
+                    user: 'CleanupBot',
+                  },
+                  {
+                    url: 'https://upload.wikimedia.org/triceratops-v0.png',
+                    mime: 'image/png',
+                    user: 'CommonsDelinker',
+                  },
+                  {
+                    url: 'https://upload.wikimedia.org/triceratops-orig.png',
+                    mime: 'image/png',
+                    user: 'OriginalArtist',
+                  },
+                  {
+                    url: 'https://upload.wikimedia.org/triceratops-dup.png',
+                    mime: 'image/png',
+                    user: 'RevisionArtist',
+                  },
+                  {
+                    url: 'https://upload.wikimedia.org/triceratops-third.png',
+                    mime: 'image/png',
+                    user: 'ColoristUser',
+                  },
+                ],
+              },
+            },
+          },
+        });
+      }
+      if (url.includes('api.phylopic.org/images')) {
+        return Response.json({
+          _embedded: {
+            items: [
+              {
+                uuid: '12345678-abcd-ef01-2345-6789abcdef01',
+                attribution: 'Silhouette Author',
+                _links: {
+                  self: {
+                    href: 'https://api.phylopic.org/images/12345678-abcd-ef01-2345-6789abcdef01?build=123',
+                    title: 'Triceratops horridus',
+                  },
+                  license: {
+                    href: 'https://creativecommons.org/publicdomain/zero/1.0/',
+                    title: 'CC0 1.0',
+                  },
+                  vectorFile: {
+                    href: 'https://images.phylopic.org/images/12345678-abcd-ef01-2345-6789abcdef01/vector.svg',
+                  },
+                },
+              },
+            ],
+          },
+        });
+      }
+      return new Response('Not found', { status: 404 });
+    });
+
+    const wikiRes = await searchWikimediaCommons('Triceratops horridus', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+    const infoReq = requestedUrls.find((u) => u.includes('prop=imageinfo'))!;
+    expect(infoReq).toContain('iiprop=url|extmetadata|mime|user|comment');
+    expect(infoReq).toContain('iilimit=10');
+
+    expect(wikiRes.candidates).toHaveLength(1);
+    expect(wikiRes.candidates[0]).toMatchObject({
+      kind: 'paleoart',
+      isConceptIllustration: true,
+      url: 'https://upload.wikimedia.org/triceratops-v2.png',
+      attribution: 'OriginalArtist; revised by RevisionArtist, ColoristUser',
+    });
+
+    const phyloRes = await searchPhylopicImages('Triceratops horridus', {
+      useCache: false,
+      fetchImpl: mockFetch,
+    });
+    expect(phyloRes.candidates).toHaveLength(1);
+    expect(phyloRes.candidates[0]).toMatchObject({
+      url: 'https://images.phylopic.org/images/12345678-abcd-ef01-2345-6789abcdef01/vector.svg',
+      descriptionUrl: 'https://www.phylopic.org/images/12345678-abcd-ef01-2345-6789abcdef01',
+      kind: 'silhouette',
+      isConceptIllustration: false,
+    });
+  });
 });

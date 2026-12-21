@@ -10,6 +10,7 @@ export type MediaCandidateKind =
   | 'paleoart'
   | 'fossil_photo'
   | 'skeletal_diagram'
+  | 'map_layer'
   | 'silhouette';
 
 export interface MediaCandidate {
@@ -108,6 +109,17 @@ function isImageMimeAllowed(mime: string | null | undefined): boolean {
   return lower.startsWith('image/');
 }
 
+const REFERENCE_CLAUSE_SPLIT_RE =
+  /\b(?:based\s+on|derived\s+from|adapted\s+from|traced\s+from|copied\s+from|inspired\s+by|after\s+a\b|references?:|skeletal\s+by|skeleton\s+by)\b/i;
+
+const SILHOUETTE_RE = /\bsilhouettes?\b/i;
+
+const MAP_LAYER_RE =
+  /\b(?:(?:range|distribution|locality|fossil|paleo|palaeo|geographic(?:al)?)\s+maps?|paleomaps?|palaeomaps?|map\s+of\b|maps?\.(?:gif|png|jpe?g|svg))\b/i;
+
+const LIFE_RECONSTRUCTION_RE =
+  /\b(?:life\s+(?:reconstructions?|restorations?)|restorations?|reconstructions?|pala?eoart|artist['’]?s?\s+impression|paintings?|artwork|illustrations?|drawings?|cgi|render(?:ing)?|sculpture|models?|diorama)\b/i;
+
 const SKELETAL_DIAGRAM_RE =
   /\b(?:skeletal\s+(?:diagram|drawing|illustration|schematic|reconstruction|figure|chart)|osteolog(?:y|ical)\s+(?:diagram|drawing|illustration|figure)|bone\s+(?:drawing|diagram|illustration)|anatomical\s+(?:diagram|drawing|illustration)|skull\s+(?:diagram|drawing))\b/i;
 
@@ -120,10 +132,23 @@ const DERIVED_IMAGE_RE =
 const SPECIMEN_PHOTO_RE =
   /^(?:File:\s*)?(?:an?\s+)?photo(?:graph)?s?\s+of\s+(?:[\p{L}\d]+\s+){0,6}(?:fossils?|specimens?|holotype|paratype|lectotype|neotype)\b/iu;
 
+const BOT_USERNAME_RE = /(?:bot$|^(?:commonsdelinker|flickreviewr)$)/i;
+
+function normalizeMediaText(value: string): string {
+  return stripHtmlTags(value).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function extractSubjectDescription(imageDescription: string | undefined): string {
+  if (!imageDescription) return '';
+  const normalized = normalizeMediaText(imageDescription);
+  const splitIdx = normalized.search(REFERENCE_CLAUSE_SPLIT_RE);
+  return (splitIdx >= 0 ? normalized.slice(0, splitIdx) : normalized).trim();
+}
+
 export function hasReconstructionMetadata(text: string): boolean {
   const normalized = text.replace(/[_-]+/g, ' ');
   return RECONSTRUCTION_RE.test(normalized) || DERIVED_IMAGE_RE.test(normalized) ||
-    /\bsilhouettes?\b/i.test(normalized) ||
+    SILHOUETTE_RE.test(normalized) ||
     SKELETAL_DIAGRAM_RE.test(normalized);
 }
 
@@ -133,24 +158,87 @@ export function classifyWikimediaMedia(input: {
   imageDescription?: string;
   categories?: string;
 }): Pick<MediaCandidate, 'kind' | 'isConceptIllustration'> {
-  const subjects = [input.title, input.objectName, input.imageDescription]
-    .filter((v): v is string => typeof v === 'string')
-    .map(value => stripHtmlTags(value).replace(/[_-]+/g, ' '));
-  const combined = subjects.join(' ') + ' ' + stripHtmlTags(input.categories ?? '').replace(/[_-]+/g, ' ');
-  if (/\bsilhouettes?\b/i.test(combined)) {
+  const subjectDescription = extractSubjectDescription(input.imageDescription);
+  const fullImageDescription = normalizeMediaText(input.imageDescription ?? '');
+  const subjectFields = [input.title, input.objectName, subjectDescription]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map(normalizeMediaText)
+    .filter((v) => v.length > 0);
+  const subjectCombined = subjectFields.join(' ');
+  const categoriesNormalized = normalizeMediaText(input.categories ?? '');
+  const fullContext = `${subjectCombined} ${categoriesNormalized}`.trim();
+  const fullRawContext = `${[input.title, input.objectName, fullImageDescription]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map(normalizeMediaText)
+    .join(' ')} ${categoriesNormalized}`.trim();
+
+  const hasLifeReconstructionSubject = LIFE_RECONSTRUCTION_RE.test(subjectCombined);
+  const hasSkeletalSubject = SKELETAL_DIAGRAM_RE.test(subjectCombined);
+  const hasSpecimenPhotoSubject = subjectFields.some((field) => SPECIMEN_PHOTO_RE.test(field));
+
+  // 1. Silhouette
+  if (
+    SILHOUETTE_RE.test(subjectCombined) ||
+    (SILHOUETTE_RE.test(categoriesNormalized) &&
+      !hasLifeReconstructionSubject &&
+      !hasSpecimenPhotoSubject)
+  ) {
     return { kind: 'silhouette', isConceptIllustration: false };
   }
-  if (SKELETAL_DIAGRAM_RE.test(combined)) {
+
+  // 2. Map layer (range, distribution, locality, fossil, paleomap, or map.<ext>)
+  if (MAP_LAYER_RE.test(fullContext)) {
+    return { kind: 'map_layer', isConceptIllustration: false };
+  }
+
+  // 3. Life reconstruction / paleoart in subject fields (not skeletal/osteological diagram)
+  if (hasLifeReconstructionSubject && !hasSkeletalSubject) {
+    return { kind: 'paleoart', isConceptIllustration: true };
+  }
+
+  // 4. Skeletal / osteological diagram in subject fields (ignoring "based on ..." references)
+  if (hasSkeletalSubject) {
     return { kind: 'skeletal_diagram', isConceptIllustration: false };
   }
 
-  // Categories alone describe related topics. Require explicit subject evidence
-  // for a specimen photograph and give conflicting reconstruction cues priority.
-  if (!hasReconstructionMetadata(combined) && subjects.some(field => SPECIMEN_PHOTO_RE.test(field))) {
+  // 5. Explicit fossil specimen photograph in subject fields without reconstruction/derived cues
+  if (hasSpecimenPhotoSubject && !hasReconstructionMetadata(fullRawContext)) {
     return { kind: 'fossil_photo', isConceptIllustration: false };
   }
 
+  // 6. Conservative fallback
   return { kind: 'paleoart', isConceptIllustration: true };
+}
+
+function appendRevisionContributors(
+  primaryAttribution: string,
+  imageinfo: ReadonlyArray<{ user?: string }> | undefined
+): string {
+  if (!imageinfo || imageinfo.length === 0) {
+    return primaryAttribution;
+  }
+
+  const primaryLower = primaryAttribution.toLowerCase();
+  const seen = new Set<string>();
+  const extraContributors: string[] = [];
+
+  for (const rev of imageinfo) {
+    const user = asNonEmptyString(rev.user);
+    if (!user) continue;
+    const normalized = user.trim();
+    const lower = normalized.toLowerCase();
+    if (BOT_USERNAME_RE.test(normalized)) continue;
+    if (seen.has(lower)) continue;
+    seen.add(lower);
+    if (primaryLower.includes(lower)) continue;
+    extraContributors.push(normalized);
+  }
+
+  if (extraContributors.length === 0) {
+    return primaryAttribution;
+  }
+
+  return `${primaryAttribution}; revised by ${extraContributors.join(', ')}`;
 }
 
 export async function searchWikimediaCommons(
@@ -176,7 +264,7 @@ export async function searchWikimediaCommons(
 
   const infoUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(
     titles.join('|')
-  )}&prop=imageinfo&iiprop=url|extmetadata|mime&format=json`;
+  )}&prop=imageinfo&iiprop=url|extmetadata|mime|user|comment&iilimit=10&format=json`;
 
   const infoRes = await fetchWithCacheAndRetry<{
     query?: {
@@ -188,6 +276,8 @@ export async function searchWikimediaCommons(
             url?: string;
             descriptionurl?: string;
             mime?: string;
+            user?: string;
+            comment?: string;
             extmetadata?: Record<string, { value?: string }>;
           }>;
         }
@@ -222,7 +312,8 @@ export async function searchWikimediaCommons(
       meta.Artist?.value ??
       meta.Credit?.value ??
       'Wikimedia Commons contributor';
-    const attribution = stripHtmlTags(rawAttribution) || 'Wikimedia Commons contributor';
+    const primaryAttribution = stripHtmlTags(rawAttribution) || 'Wikimedia Commons contributor';
+    const attribution = appendRevisionContributors(primaryAttribution, page.imageinfo);
 
     const title = asNonEmptyString(page.title) ?? 'Wikimedia Commons file';
     const classification = classifyWikimediaMedia({
@@ -321,10 +412,27 @@ async function queryPhylopicByName(
       asNonEmptyString(selfLink?.title ?? item.specific ?? item.uuid ?? item.title) ??
       `${queryName} silhouette`;
 
+    const rawSelfHref = asNonEmptyString(selfLink?.href);
+    const uuid = asNonEmptyString(item.uuid);
+    let descriptionUrl: string | undefined;
+    if (uuid) {
+      descriptionUrl = `https://www.phylopic.org/images/${encodeURIComponent(uuid)}`;
+    } else if (rawSelfHref) {
+      const apiMatch = rawSelfHref.match(
+        /^https?:\/\/api\.phylopic\.org\/images\/([^/?#]+)/i
+      );
+      if (apiMatch) {
+        descriptionUrl = `https://www.phylopic.org/images/${apiMatch[1]}`;
+      } else if (/^https?:\/\/(?:www\.)?phylopic\.org\/images\//i.test(rawSelfHref)) {
+        descriptionUrl = rawSelfHref.replace(/^http:\/\//i, 'https://');
+      }
+    }
+
     candidates.push({
       source: 'phylopic',
       title,
       url: imageUrl,
+      ...(descriptionUrl ? { descriptionUrl } : {}),
       licenseShortName,
       licenseUrl,
       attribution: asNonEmptyString(item.attribution) ?? 'PhyloPic contributor',

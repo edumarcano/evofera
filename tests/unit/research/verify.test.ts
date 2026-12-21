@@ -1737,4 +1737,39 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
       gate.blockingIssues.some((issue) => issue.includes('Wiersma and Irmis, 2018'))
     ).toBe(true);
   });
+
+  it('rejects map_layer media assets claiming observed status', () => {
+    const draft = buildSampleDraft();
+    const mapAsset: MediaAssetRecord = {
+      ...buildValidMediaAssets()[0]!,
+      id: 'trex-hero',
+      kind: 'map_layer',
+      scientificEvaluation: {
+        status: 'observed',
+        verificationState: 'provisional',
+        evidenceBasis: 'Range map incorrectly marked observed.',
+        citations: [
+          {
+            label: 'Osborn 1905',
+            url: 'https://doi.org/10.1038/trex-1905',
+          },
+        ],
+      },
+    };
+
+    const gate = runProvenanceGate(draft, {
+      mediaAssets: [mapAsset],
+      groundedSourceUrls: [
+        'https://doi.org/10.1038/trex-1905',
+        'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+      ],
+    });
+
+    expect(gate.passed).toBe(false);
+    expect(
+      gate.blockingIssues.some(
+        (issue) => issue.includes('map_layer') && issue.includes('observed')
+      )
+    ).toBe(true);
+  });
 });

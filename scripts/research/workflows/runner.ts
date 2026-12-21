@@ -423,9 +423,34 @@ export function buildMediaAssetsForDraft(
         : candidate.url;
     const isGenusScoped = candidate.taxonomicScope === 'genus';
 
-    const isReconstruction = candidate.isConceptIllustration ||
-      candidate.kind === 'paleoart' || candidate.kind === 'silhouette' ||
+    const isReconstruction =
+      candidate.isConceptIllustration ||
+      candidate.kind === 'paleoart' ||
+      candidate.kind === 'silhouette' ||
       candidate.kind === 'skeletal_diagram';
+    const isMapLayer = candidate.kind === 'map_layer';
+    const scientificStatus =
+      isGenusScoped || isMapLayer
+        ? 'inferred'
+        : isReconstruction
+          ? 'model_reconstruction'
+          : 'observed';
+    const kindLabel =
+      candidate.kind === 'paleoart'
+        ? 'life reconstruction / paleoart'
+        : candidate.kind === 'silhouette'
+          ? 'silhouette'
+          : candidate.kind === 'skeletal_diagram'
+            ? 'skeletal diagram'
+            : candidate.kind === 'map_layer'
+              ? 'distribution/range map'
+              : candidate.kind === 'fossil_photo'
+                ? 'fossil specimen photograph'
+                : 'open-licensed media';
+    const evidenceBasis = isGenusScoped
+      ? `${candidate.sourceName} ${kindLabel} (genus-level representative; not species-specific observation).`
+      : `${candidate.sourceName} ${kindLabel}.`;
+
     assets.push(
       MediaAssetRecordSchema.parse({
         id: candidate.id,
@@ -448,11 +473,9 @@ export function buildMediaAssetsForDraft(
           derivativesPermitted,
         },
         scientificEvaluation: {
-          status: isGenusScoped ? 'inferred' : isReconstruction ? 'model_reconstruction' : 'observed',
+          status: scientificStatus,
           verificationState: 'provisional',
-          evidenceBasis: isGenusScoped
-            ? `${candidate.sourceName} open-licensed media candidate (genus-level representative; not species-specific observation).`
-            : `${candidate.sourceName} open-licensed media candidate.`,
+          evidenceBasis,
           citations: [{ label: candidate.sourceName, url: sourceUrl }],
         },
       })

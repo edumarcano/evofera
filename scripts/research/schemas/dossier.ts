@@ -145,6 +145,7 @@ export const MediaCandidateSchema = z.object({
     'paleoart',
     'fossil_photo',
     'skeletal_diagram',
+    'map_layer',
     'landscape',
     'silhouette',
   ]),

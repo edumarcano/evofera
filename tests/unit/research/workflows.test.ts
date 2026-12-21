@@ -1250,4 +1250,144 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     expect(revisePrompt).toContain('Revise based on follow-up evidence.');
     expect(revisePrompt).toContain(followUpMarker);
   });
+
+  it('classifies map_layer as inferred in buildMediaAssetsForDraft and handles empty mediaAssets cleanly', async () => {
+    const mapDossier = {
+      speciesSlug: 'allosaurus-fragilis',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      ageRangeMa: [155, 145] as [number, number],
+      ageStats: null,
+      geoCompatibility: {
+        status: 'compatible' as const,
+        matchedCountries: ['US'],
+        matchedFormations: ['Morrison Formation'],
+        paleoWithinBounds: true,
+        reason: 'Compatible.',
+      },
+      formations: ['Morrison Formation'],
+      occurrenceLeads: [],
+      specimenLeads: [],
+      sources: [
+        {
+          id: 'src-1',
+          title: 'Morrison Monograph',
+          url: 'https://example.org/paper',
+          oaStatus: 'open' as const,
+          retrievedContentLevel: 'full_text' as const,
+          pdfExtractionStatus: 'extracted_full_text' as const,
+          accessStatus: 'open_access' as const,
+          contentSha256: 'a'.repeat(64),
+          extractedCharCount: 500,
+          excerpt: 'Allosaurus fragilis Morrison Formation.',
+        },
+      ],
+      mediaCandidates: [
+        {
+          id: 'range-map',
+          title: 'Allosaurus distribution map',
+          url: 'https://upload.wikimedia.org/allosaurus-map.png',
+          sourceName: 'Wikimedia Commons',
+          creator: 'Cartographer',
+          license: 'CC BY 4.0',
+          licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+          kind: 'map_layer' as const,
+          isConceptIllustration: false,
+          taxonomicScope: 'species' as const,
+          notes: 'https://commons.wikimedia.org/wiki/File:Allosaurus_distribution_map.png',
+        },
+      ],
+    };
+
+    const draftWithMap: ResearchDraft = {
+      speciesSlug: 'allosaurus-fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      summary: {
+        slug: 'allosaurus-fragilis',
+        binomialName: 'Allosaurus fragilis',
+        commonLabel: { en: 'Allosaurus fragilis' },
+        cladeLabel: { en: 'Allosauridae' },
+        dietCategory: 'carnivore',
+        ageRangeMa: [155, 145],
+        regionSlugs: ['morrison-basin'],
+        hook: { en: 'Late Jurassic theropod.' },
+        distinguishingFeature: { en: 'Lacrimal horns.' },
+        ecologicalSummary: { en: 'Morrison predator.' },
+        heroMediaId: 'range-map',
+        scientificEvaluation: {
+          status: 'inferred',
+          verificationState: 'provisional',
+          evidenceBasis: 'Morrison literature.',
+          citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+        },
+      },
+      story: {
+        speciesSlug: 'allosaurus-fragilis',
+        subtitle: { en: 'Morrison Basin evidence' },
+        overview: { en: 'Overview.' },
+        chapters: [],
+      },
+      specimens: [],
+      specimenCoordinateProvenance: [],
+      citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
+      doiCoverage: { totalCitations: 1, citationsWithDoi: 0, citationsWithNonDoiUrl: 1, coverageRatio: 0 },
+    };
+
+    const mapAssets = buildMediaAssetsForDraft(draftWithMap, mapDossier);
+    expect(mapAssets).toHaveLength(1);
+    expect(mapAssets[0]).toMatchObject({
+      id: 'range-map',
+      kind: 'map_layer',
+      scientificEvaluation: {
+        status: 'inferred',
+        verificationState: 'provisional',
+      },
+    });
+    expect(mapAssets[0]!.scientificEvaluation.evidenceBasis).toContain('distribution/range map');
+
+    // Run add_species end-to-end with heroMediaId: null and silhouetteMediaId: null (mediaAssets: [])
+    const root = makeTempDir('evofera-wf-empty-media-');
+    const runner = new SimulatedPipelineRunner();
+    const origInvoke = runner.invoke.bind(runner);
+    runner.invoke = async (req) => {
+      const res = await origInvoke(req);
+      if (req.stage === 'synthesize' && res.ok && res.parsedOutput) {
+        const mutated = structuredClone(res.parsedOutput) as {
+          summary: { heroMediaId: string | null; silhouetteMediaId: string | null };
+          story: { chapters: Array<{ mediaId: string | null }> };
+          specimens: Array<{ mediaId: string | null }>;
+        };
+        mutated.summary.heroMediaId = null;
+        mutated.summary.silhouetteMediaId = null;
+        mutated.story.chapters.forEach((c) => {
+          c.mediaId = null;
+        });
+        mutated.specimens.forEach((s) => {
+          s.mediaId = null;
+        });
+        return { ...res, parsedOutput: mutated };
+      }
+      return res;
+    };
+
+    const emptyMediaRun = await runAddSpeciesWorkflow({
+      runId: 'run-empty-media',
+      binomialName: 'Allosaurus fragilis',
+      targetSnapshotId: 'late-jurassic-150ma',
+      targetRegionSlug: 'morrison-basin',
+      stageOnly: true,
+      runner,
+      fetchImpl: createFixtureFetchImpl(),
+      lookupImpl: publicDnsLookup,
+      runsRoot: path.join(root, 'runs'),
+      cacheRoot: path.join(root, 'cache'),
+      bundlesDir: path.join(root, 'bundles'),
+      evidenceRoot: path.join(root, 'evidence'),
+      useCache: false,
+    });
+
+    expect(emptyMediaRun.status).toBe('completed');
+    expect(emptyMediaRun.state.species['allosaurus-fragilis']?.workItem.status).toBe('integrated');
+  });
 });

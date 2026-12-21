@@ -393,7 +393,8 @@ export function runProvenanceGate(
     if (
       (asset.kind === 'paleoart' ||
         asset.kind === 'silhouette' ||
-        asset.kind === 'skeletal_diagram') &&
+        asset.kind === 'skeletal_diagram' ||
+        asset.kind === 'map_layer') &&
       asset.scientificEvaluation.status === 'observed'
     ) {
       blockingIssues.push(
