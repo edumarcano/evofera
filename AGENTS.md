@@ -30,11 +30,13 @@ Before making changes, read `.remora/standards/engineering.md`, `.remora/standar
 | :--- | :--- |
 | `src/app/` | Next.js App Router static routes (`/`, `/about`, `/ecosystems/[slug]`, `/species/[slug]`, `/fossil-record`), layout, fonts, and design tokens |
 | `src/components/` | Feature UI modules (`map/`, `collection/`, `story/`, `fossil/`, `search/`, `about/`, `layout/`, `ui/`) |
-| `src/content/` | Curated datasets and copy (`paleomap/`, `locales/`, `species/`, `stories/`, `specimens/`, `media/`, `registry.ts`) |
+| `src/content/` | Curated datasets and copy (`paleomap/`, `locales/`, `bundles/`, `species/`, `stories/`, `specimens/`, `media/`, `registry.ts`) |
 | `src/lib/` | Zod schemas (`schemas/`), client search (`search/`), URL state (`state/`), and dialog/motion helpers (`ui/`) |
 | `scripts/paleomap/` | Python pipeline generating `EPSG:8857` WebP tiles and GeoJSON overlays (`build_paleomap.py`, wrapper `build_paleomap_0a.py`) |
+| `scripts/research/` | Node 24 + TypeScript scientific research, verification, localization, and lock-safe bundle promotion pipeline (`npm run research`) |
+| `experiments/phase-5a/` | Preserved Phase 5A feasibility harness and offline test suite |
 | `public/` | Pre-built static paleomap `tiles/`, vector `data/paleomap/`, species `media/`, and self-hosted MapLibre `workers/` |
-| `tests/` | Vitest unit/schema/UI suites (`unit/`) and Playwright desktop/mobile E2E suites (`e2e/`) |
+| `tests/` | Vitest unit/schema/UI/pipeline suites (`unit/`, `unit/research/`) and Playwright desktop/mobile E2E suites (`e2e/`) |
 | `docs/evofera/` | Original design blueprint and unverified concept mockups |
 
 ## Engineering and Verification Commands
@@ -51,17 +53,17 @@ Commands verified on this repository (`out/` is the static export output):
 | Paleomap asset generation | `python scripts/paleomap/build_paleomap.py --snapshot all` | Downloads/caches CC BY 4.0 datasets into `.cache/paleomap/` (gitignored); supports `--snapshot {maastrichtian-70ma,late-jurassic-150ma,late-triassic-230ma}` and `--overlays-only`; set `OPENBLAS_NUM_THREADS=1` if needed |
 | Remora harness integrity | `python .remora/helpers/install.py --check --target .` | Supply `--source "<remora-checkout>"` to verify against a pinned external checkout |
 | Phase 5A harness tests | `npx vitest run --config experiments/phase-5a/vitest.config.ts` | Offline unit/contract tests for the preserved Phase 5A feasibility harness |
+| Phase 5B pipeline tests | `npx vitest run tests/unit/research` | Offline unit/workflow/promoter tests for `scripts/research/` (no live LLM calls) |
+| Research CLI health | `npm run research -- health --json` | Requires Node `>= 24`; checks `codex`, strict schemas, `unpdf`, and `CONTENT_REGISTRY` |
 
 Physical mobile device testing remains outstanding across phases.
 
 ## Current Scope Boundaries
 
-- **Completed and merged (`main`):** Phases 0A through 4 (Stack 1: PRs `#2`–`#6`; Stack 2: PRs `#7`, `#9`–`#12`, with `#8` folded into `#9`), delivering Ancient Earth multi-epoch exploration (`230 Ma`, `150 Ma`, `70 Ma`), Regional Collections, Warm Paper Species Stories, the MapLibre + Macrostrat Fossil Record explorer, search, `/about`, and full EN/ES UI localization.
-- **Completed feasibility milestone (Phase 5A, pending PR merge):** Experimental feasibility harness (`experiments/phase-5a/`) and sanitized report ([docs/evaluations/phase-5a-feasibility-report.md](docs/evaluations/phase-5a-feasibility-report.md)), preserved as reproducible engineering evidence.
-- **Approved architectural direction for Phase 5B (implementation not started):**
-  - Repository-owned TypeScript + Node 24 orchestration with an extensible runner interface (`codex` as the sole supported production scientific runner initially; no paid model APIs or mandatory cross-provider verification).
-  - Deterministic scientific data ingestion + supplementary independent evidence retrieval, strict intermediate model output schemas with local Zod validation, persistent non-DOI primary-source citations alongside DOIs, separate post-verification Spanish localization, and per-species canonical JSON bundles subject to static-export integration validation.
-  - Configurable provisional model defaults: Luna High for research, Astra Medium for independent verification, and Luna Medium for localization (provisional defaults, not empirically validated optimal configurations).
+- **Completed and merged (`main`):**
+  - Phases 0A through 4 (Stack 1: PRs `#2`–`#6`; Stack 2: PRs `#7`, `#9`–`#12`, with `#8` folded into `#9`), delivering Ancient Earth multi-epoch exploration (`230 Ma`, `150 Ma`, `70 Ma`), Regional Collections, Warm Paper Species Stories, the MapLibre + Macrostrat Fossil Record explorer, search, `/about`, and full EN/ES UI localization.
+  - Phase 5A (PR `#17`, `3163dde`): preserved experimental feasibility harness (`experiments/phase-5a/`) and sanitized report ([docs/evaluations/phase-5a-feasibility-report.md](docs/evaluations/phase-5a-feasibility-report.md)).
+  - Phase 5B (Stack PRs `#19`–`#23`, `87a87ca`): repository-owned Node 24 + TypeScript scientific research, verification, localization, and lock-safe bundle promotion pipeline (`scripts/research/`, `npm run research`), coding-agent skills under `.agents/skills/evofera-*`, and `PUBLISHED_SPECIES_BUNDLES` loader (`[]` initially). Provisional model defaults remain `gpt-6-luna` (high) for research, `gpt-6.3-astra` (medium) for verification, and `gpt-6-luna` (medium) for localization, with `codex` as the sole supported runner.
 - **Approved policy:** General mixed-media visual asset policy (prioritizing open-licensed paleoart alongside explicitly disclosed provisional reference-guided concept plates).
-- **Deferred validation & Issue #13 (Phase 6):** [Issue #13](https://github.com/edumarcano/evofera/issues/13) tracks the post-Phase 4 scientific audit and literature reconciliation (late-2025 *Nanotyrannus* framing, factual/stratigraphic review across the initial 7 showcase species, concept-art provenance upgrades, and remaining untranslated schema metadata strings) and will be addressed during Phase 6 pipeline validation after Phase 5B.
-- **Not yet authorized:** Phase 5B production pipeline implementation, automated species expansion, dedicated research monitoring UI, self-hosted PMTiles basemaps, and 3D globe mode.
+- **Deferred validation & Issue #13 (Phase 6):** [Issue #13](https://github.com/edumarcano/evofera/issues/13) tracks the post-Phase 4 scientific audit and literature reconciliation (late-2025 *Nanotyrannus* framing, factual/stratigraphic review across the initial 7 showcase species, concept-art provenance review, and remaining untranslated schema metadata strings). Phase 6 execution (controlled migration to unified `SpeciesBundle` JSON, *Ankylosaurus* cleanup/publication, and model comparison) is governed by owner-approved per-wave gates.
+- **Not yet authorized:** Unapproved live Codex waves beyond the owner-authorized *T. rex* canary, permanent increases to `DEFAULT_BUDGET_CAPS`, automated species expansion beyond Phase 6, dedicated research monitoring UI, self-hosted PMTiles basemaps, and 3D globe mode.

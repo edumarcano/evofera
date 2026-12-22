@@ -1,7 +1,7 @@
 # Phase 5A: Scientific Pipeline Feasibility Evaluation Report
 
 **Branch:** `feat/phase-5a-feasibility`  
-**Status:** Feasibility complete; awaiting owner review before Phase 5B authorization (no merges into `main`, no production content edits, [Issue #13](https://github.com/edumarcano/evofera/issues/13) deferred to Phase 6).
+**Status:** Historical snapshot (feasibility complete; merged into `main` via PR `#17`, `3163dde`). Phase 5B has since been implemented and merged via PRs `#19`–`#23` (`87a87ca`); [Issue #13](https://github.com/edumarcano/evofera/issues/13) remains tracked for Phase 6. All measured Phase 5A data below is preserved unchanged.
 
 ## 1. Executive Summary & Architectural Decision Matrix
 

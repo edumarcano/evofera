@@ -503,7 +503,7 @@ export const uiCopyEn: UiCopy = {
       recoveredSummary: 'Recovered Fossil Material',
       reconstructedSummary: 'Reconstructed Elements',
       specimensHeading: 'Referenced Specimens',
-      specimenPendingLabel: 'Catalog reference (specimen record pending Phase 3)',
+      specimenPendingLabel: 'Catalog reference (specimen record pending)',
       traitName: 'Adaptive Trait',
       evolutionaryContext: 'Evolutionary Context',
       claimsSummaryLabel: 'Supported Claims in This Chapter',
