@@ -65,6 +65,7 @@ export interface ParsedCliArgs {
   snapshot?: string;
   region?: string;
   sourceUrls: string[];
+  seedDossier?: string;
   maxRevisions?: number;
   maxCalls?: number;
   maxTokens?: number;
@@ -159,6 +160,7 @@ const VALUE_FLAGS: ReadonlySet<string> = new Set([
   'snapshot',
   'region',
   'source-url',
+  'seed-dossier',
   'max-revisions',
   'max-calls',
   'max-tokens',
@@ -286,6 +288,9 @@ export function parseCliArgs(argv: readonly string[]): ParsedCliArgs {
         break;
       case 'source-url':
         parsed.sourceUrls.push(value);
+        break;
+      case 'seed-dossier':
+        parsed.seedDossier = value;
         break;
       case 'max-revisions':
         parsed.maxRevisions = parsePositiveIntArg(value, flagName);
@@ -663,6 +668,9 @@ export async function main(
         '--extend-calls and --extend-tokens are only valid with the resume command.'
       );
     }
+    if (args.command !== 'add' && args.seedDossier !== undefined) {
+      throw new CliUsageError('--seed-dossier is only valid with the add command.');
+    }
     switch (args.command) {
       case 'health': {
         const result = await runHealthCheck({
@@ -684,6 +692,14 @@ export async function main(
             'add requires --binomial <name>, --snapshot <id>, and --region <slug>.'
           );
         }
+        if (args.seedDossier !== undefined && args.seedDossier.trim().length === 0) {
+          throw new CliUsageError('Flag "--seed-dossier" requires a non-empty path.');
+        }
+        if (args.seedDossier && args.sourceUrls.length > 0) {
+          throw new CliUsageError(
+            'Cannot combine --seed-dossier with --source-url.'
+          );
+        }
         const res = await runAddSpeciesWorkflow({
           ...sharedOpts,
           binomialName: args.binomial,
@@ -691,6 +707,7 @@ export async function main(
           targetSnapshotId: args.snapshot,
           targetRegionSlug: args.region,
           sourceUrls: args.sourceUrls.length > 0 ? args.sourceUrls : undefined,
+          seedDossierPath: args.seedDossier,
         });
         writeOutput(stdout, args.json, res, [
           `Run ${res.runId} (${res.workflow}): ${res.status}`,

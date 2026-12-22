@@ -197,6 +197,7 @@ interface PersistedRunConfig {
     maxTokens: number;
   };
   budgetExtensions?: BudgetExtensionRecord[];
+  seedDossierPath?: string;
 }
 
 export interface SharedWorkflowOptions {
@@ -234,6 +235,7 @@ export interface AddSpeciesWorkflowInput extends SharedWorkflowOptions {
   targetSnapshotId: string;
   targetRegionSlug: string;
   sourceUrls?: Array<string | ExplicitSourceLeadInput>;
+  seedDossierPath?: string;
 }
 
 export interface BatchAddWorkflowInput extends SharedWorkflowOptions {
@@ -373,7 +375,8 @@ function resolveLicenseUrlFallback(license: string, licenseUrl: string | null): 
 
 export function buildMediaAssetsForDraft(
   draft: ResearchDraft,
-  dossier: SeedDossier
+  dossier: SeedDossier,
+  existingMediaAssets?: ReadonlyMap<string, MediaAssetRecord> | readonly MediaAssetRecord[]
 ): MediaAssetRecord[] {
   const referencedIds = new Set<string>();
   if (draft.summary.heroMediaId) referencedIds.add(draft.summary.heroMediaId);
@@ -386,6 +389,12 @@ export function buildMediaAssetsForDraft(
   }
 
   const candidateById = new Map(dossier.mediaCandidates.map((c) => [c.id, c]));
+  const existingById: ReadonlyMap<string, MediaAssetRecord> =
+    existingMediaAssets instanceof Map
+      ? existingMediaAssets
+      : Array.isArray(existingMediaAssets)
+        ? new Map(existingMediaAssets.map((asset) => [asset.id, asset]))
+        : new Map<string, MediaAssetRecord>();
 
   const assertNotGenusBoundToPrimary = (
     id: string | undefined,
@@ -410,6 +419,11 @@ export function buildMediaAssetsForDraft(
   const assets: MediaAssetRecord[] = [];
 
   for (const id of referencedIds) {
+    const existing = existingById.get(id);
+    if (existing) {
+      assets.push(MediaAssetRecordSchema.parse(structuredClone(existing)));
+      continue;
+    }
     const candidate = candidateById.get(id);
     if (!candidate) {
       throw new Error(
@@ -987,35 +1001,82 @@ async function executeWorkflowStage(
       throw new Error(`Missing target specification for "${ctx.speciesSlug}".`);
     }
 
-    const dossierRes = await buildSeedDossier(
-      {
-        speciesSlug: target.speciesSlug,
-        binomialName: target.binomialName,
-        targetSnapshotId: target.targetSnapshotId,
-        targetRegionSlug: target.targetRegionSlug,
-      },
-      {
-        cacheDir: ingestCacheDir,
-        useCache: wf.useCache,
-        fetchImpl: wf.fetchImpl,
-        lookupImpl: wf.lookupImpl,
-        sourceUrls: target.sourceUrls,
-        writeToDisk: false,
+    let dossier: SeedDossier;
+    if (wf.config.seedDossierPath) {
+      const resolvedDossierPath = path.resolve(wf.config.seedDossierPath);
+      const rawText = fs.readFileSync(resolvedDossierPath, 'utf8');
+      dossier = SeedDossierSchema.parse(JSON.parse(rawText));
+      const mismatches: string[] = [];
+      if (dossier.speciesSlug !== target.speciesSlug) {
+        mismatches.push(
+          `speciesSlug="${dossier.speciesSlug}" (expected "${target.speciesSlug}")`
+        );
       }
-    );
+      if (dossier.targetSnapshotId !== target.targetSnapshotId) {
+        mismatches.push(
+          `targetSnapshotId="${dossier.targetSnapshotId}" (expected "${target.targetSnapshotId}")`
+        );
+      }
+      if (dossier.targetRegionSlug !== target.targetRegionSlug) {
+        mismatches.push(
+          `targetRegionSlug="${dossier.targetRegionSlug}" (expected "${target.targetRegionSlug}")`
+        );
+      }
+      if (mismatches.length > 0) {
+        throw new Error(
+          `Frozen seed dossier "${resolvedDossierPath}" does not match target "${target.speciesSlug}": ${mismatches.join(', ')}.`
+        );
+      }
+      fs.mkdirSync(path.dirname(seedDossierPath), { recursive: true });
+      const tmpPath = `${seedDossierPath}.tmp.${process.pid}.${crypto.randomBytes(6).toString('hex')}`;
+      try {
+        const fd = fs.openSync(tmpPath, 'w');
+        try {
+          fs.writeFileSync(fd, rawText, 'utf8');
+          fs.fsyncSync(fd);
+        } finally {
+          fs.closeSync(fd);
+        }
+        fs.renameSync(tmpPath, seedDossierPath);
+      } catch (err) {
+        try {
+          fs.rmSync(tmpPath, { force: true });
+        } catch {
+          // Best-effort cleanup of temp file.
+        }
+        throw err;
+      }
+    } else {
+      const dossierRes = await buildSeedDossier(
+        {
+          speciesSlug: target.speciesSlug,
+          binomialName: target.binomialName,
+          targetSnapshotId: target.targetSnapshotId,
+          targetRegionSlug: target.targetRegionSlug,
+        },
+        {
+          cacheDir: ingestCacheDir,
+          useCache: wf.useCache,
+          fetchImpl: wf.fetchImpl,
+          lookupImpl: wf.lookupImpl,
+          sourceUrls: target.sourceUrls,
+          writeToDisk: false,
+        }
+      );
+      dossier = dossierRes.dossier;
+      atomicWriteJsonFile(seedDossierPath, dossier);
+    }
 
-    atomicWriteJsonFile(seedDossierPath, dossierRes.dossier);
-
-    if (dossierRes.dossier.geoCompatibility.status === 'incompatible') {
-      if (dossierRes.dossier.geoCompatibility.stratigraphicOverlap === false) {
+    if (dossier.geoCompatibility.status === 'incompatible') {
+      if (dossier.geoCompatibility.stratigraphicOverlap === false) {
         return {
           ok: false,
           nextState: {
             status: 'blocked_snapshot_mismatch',
             speciesSlug: ctx.speciesSlug,
             expectedSnapshotId: target.targetSnapshotId,
-            observedAgeRangeMa: dossierRes.dossier.ageRangeMa ?? [0, 0],
-            reason: dossierRes.dossier.geoCompatibility.reason,
+            observedAgeRangeMa: dossier.ageRangeMa ?? [0, 0],
+            reason: dossier.geoCompatibility.reason,
             updatedAt: now,
           },
         };
@@ -1027,7 +1088,7 @@ async function executeWorkflowStage(
           speciesSlug: ctx.speciesSlug,
           targetSnapshotId: target.targetSnapshotId,
           targetRegionSlug: target.targetRegionSlug,
-          reason: dossierRes.dossier.geoCompatibility.reason,
+          reason: dossier.geoCompatibility.reason,
           updatedAt: now,
         },
       };
@@ -1040,7 +1101,7 @@ async function executeWorkflowStage(
         speciesSlug: ctx.speciesSlug,
         targetSnapshotId: target.targetSnapshotId,
         seedDossierPath,
-        sourceCount: dossierRes.dossier.sources.length,
+        sourceCount: dossier.sources.length,
         updatedAt: now,
       },
     };
@@ -1555,7 +1616,15 @@ async function executeWorkflowStage(
       });
       stageTelemetry = reviseRes.telemetry;
 
-      const mediaAssets = buildMediaAssetsForDraft(reviseRes.draft, dossier);
+      const existingMediaRaw = readJsonIfExists<unknown>(mediaPath);
+      const existingMediaAssets = existingMediaRaw
+        ? z.array(MediaAssetRecordSchema).parse(existingMediaRaw)
+        : undefined;
+      const mediaAssets = buildMediaAssetsForDraft(
+        reviseRes.draft,
+        dossier,
+        existingMediaAssets
+      );
       atomicWriteJsonFile(draftPath, reviseRes.draft);
       atomicWriteJsonFile(mediaPath, mediaAssets);
 
@@ -1940,6 +2009,7 @@ export async function runAddSpeciesWorkflow(
       maxCalls: input.maxCalls ?? defaults.budget.maxCalls,
       maxTokens: input.maxTokens ?? defaults.budget.maxTokens,
     },
+    ...(input.seedDossierPath ? { seedDossierPath: path.resolve(input.seedDossierPath) } : {}),
   };
 
   const wf = buildEngineContext(config, input);
