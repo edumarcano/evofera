@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "herrerasaurus-ischigualastensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "targetRegionSlug": "ischigualasto-basin",
+  "verifiedSourceDigest": "8b034f24065eb59220d786907db8f93ff9f6026ac0dba7cd950df16ccaa19a0c",
+  "localizedBundleDigest": "38a119e586b76e97e7f7f3f9e08095465d09be49bacd809bf21074dd1b04a055",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "herrerasaurus-ischigualastensis",
+    "binomialName": "Herrerasaurus ischigualastensis",
+    "commonLabel": {
+      "en": "Herrerasaurus",
+      "es": "Herrerasaurus"
+    },
+    "cladeLabel": {
+      "en": "Saurischia · Herrerasauridae",
+      "es": "Saurischia · Herrerasauridae"
+    },
+    "dietCategory": "carnivore",
+    "ageRangeMa": [
+      237,
+      227.3
+    ],
+    "regionSlugs": [
+      "ischigualasto-basin"
+    ],
+    "hook": {
+      "en": "A remarkably complete skeleton from Argentina reveals how one of the earliest known dinosaur predators moved and grasped.",
+      "es": "Un esqueleto notablemente completo de Argentina revela cómo se desplazaba y sujetaba objetos uno de los primeros dinosaurios depredadores conocidos."
+    },
+    "distinguishingFeature": {
+      "en": "Short forelimbs with a structure suited to grasping and raking complemented a two-legged stance.",
+      "es": "Las extremidades anteriores cortas, con una estructura apta para sujetar y desgarrar, complementaban una postura bípeda."
+    },
+    "ecologicalSummary": {
+      "en": "Herrerasaurus was a two-legged predator in the Late Triassic ecosystems of northwestern Argentina, where dinosaurs were already diversifying.",
+      "es": "Herrerasaurus era un depredador bípedo de los ecosistemas del Triásico tardío del noroeste de Argentina, donde los dinosaurios ya se estaban diversificando."
+    },
+    "heroMediaId": "herrerasaurus-ischigualastensis-paleoart",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": "Published skeletal evidence supports the interpretation of Herrerasaurus as a bipedal predator with short, specialized forelimbs. PBDB records establish its Argentine Ischigualasto occurrence and provide the broad age window used here. The regional chronology supports inclusion in the 230 Ma snapshot.",
+      "citations": [
+        {
+          "label": "Sereno and Novas, 1992",
+          "url": "https://doi.org/10.1126/science.258.5085.1137",
+          "year": 1992
+        },
+        {
+          "label": "Martinez et al., 2011",
+          "url": "https://doi.org/10.1126/science.1198467",
+          "year": 2011
+        },
+        {
+          "label": "Paleobiology Database. Herrerasaurus ischigualastensis occurrence records, Data Service 1.2.",
+          "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus%20ischigualastensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+          "year": 2026
+        },
+        {
+          "label": "Garcia et al., 2023",
+          "url": "https://doi.org/10.1002/ar.25342",
+          "year": 2023
+        }
+      ],
+      "notes": {
+        "en": "The age range represents the broad PBDB occurrence window. The exact duration of the species and its presence at precisely 230 Ma remain unresolved. Sereno and Novas interpreted Herrerasaurus as an early theropod. The exhibit uses its herrerasaurid affiliation without resolving its deeper evolutionary relationships. The hero image is a provisional AI-assisted model reconstruction credited to Evofera Concept Illustration (Reference-Guided), with a declared CC BY 4.0 license. Its appearance and licensing authority have not been independently verified.",
+        "es": "El intervalo de edad representa la amplia ventana de presencia registrada en PBDB. La duración exacta de la especie y su presencia precisamente en 230 Ma siguen sin resolverse. Sereno y Novas interpretaron Herrerasaurus como un terópodo temprano. La exhibición utiliza su afiliación con Herrerasauridae sin resolver sus relaciones evolutivas más profundas. La imagen principal es una reconstrucción provisional del modelo, asistida por IA, atribuida a Evofera Concept Illustration (Reference-Guided), con una licencia declarada CC BY 4.0. Su aspecto y la autoridad de la licencia no se han verificado de forma independiente."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "herrerasaurus-ischigualastensis",
+    "subtitle": {
+      "en": "A Carnian predator from Argentina’s Ischigualasto Basin",
+      "es": "Un depredador carniense de la cuenca de Ischigualasto, Argentina"
+    },
+    "overview": {
+      "en": "A skull and skeleton uncovered in Argentina gave paleontologists an unusually complete view of an early dinosaur. The proportions of its limbs suggest a predator that moved on two legs and used its short forelimbs to grasp and rake. The surrounding rock record places this animal within a wider story of dinosaur diversification.",
+      "es": "Un cráneo y un esqueleto hallados en Argentina ofrecieron a los paleontólogos una perspectiva inusualmente completa de un dinosaurio temprano. Las proporciones de sus extremidades sugieren que se desplazaba sobre dos patas y usaba las extremidades anteriores cortas para sujetar y desgarrar. El registro rocoso circundante sitúa a este animal en una historia más amplia de diversificación de los dinosaurios."
+    },
+    "chapters": [
+      {
+        "id": "herrerasaurus-intramandibular-hinge",
+        "title": {
+          "en": "Short arms built for grasping",
+          "es": "Brazos cortos adaptados para sujetar"
+        },
+        "summary": {
+          "en": "The forelimbs of Herrerasaurus were short, yet their anatomy suggests an active role in grasping and raking.",
+          "es": "Las extremidades anteriores de Herrerasaurus eran cortas, pero su anatomía sugiere que desempeñaban un papel activo al sujetar y desgarrar."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Sereno and Novas described a short forelimb in Herrerasaurus and interpreted its anatomy as specialized for grasping and raking.",
+              "es": "Sereno y Novas describieron una extremidad anterior corta en Herrerasaurus e interpretaron que su anatomía estaba especializada para sujetar y desgarrar."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno and Novas, 1992",
+                "url": "https://doi.org/10.1126/science.258.5085.1137",
+                "year": 1992
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Short forelimbs specialized for grasping and raking",
+          "es": "Extremidades anteriores cortas, especializadas para sujetar y desgarrar"
+        },
+        "evolutionaryContext": {
+          "en": "The skeleton suggests that Herrerasaurus walked on its hind legs, leaving its forelimbs free to grasp. This combination offers a glimpse of how early dinosaurs developed specialized ways of feeding. Exactly how Herrerasaurus handled prey remains uncertain.",
+          "es": "El esqueleto sugiere que Herrerasaurus caminaba sobre las patas traseras, lo que dejaba libres sus extremidades anteriores para sujetar. Esta combinación ofrece un vistazo a cómo los primeros dinosaurios desarrollaron formas especializadas de alimentarse. Sigue siendo incierto cómo manipulaba exactamente Herrerasaurus a sus presas."
+        }
+      },
+      {
+        "id": "ischigualasto-carnian-succession",
+        "title": {
+          "en": "Reading time in the rocks",
+          "es": "Leer el tiempo en las rocas"
+        },
+        "summary": {
+          "en": "Researchers combined radiometric dating with changes in fossil assemblages to reconstruct the history of the Ischigualasto Formation.",
+          "es": "Los investigadores combinaron datación radiométrica con cambios en los conjuntos fósiles para reconstruir la historia de la Formación Ischigualasto."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Martínez and colleagues used argon-40/argon-39 dating to bracket the Ischigualasto Formation and divided its fossil record into biozones.",
+              "es": "Martínez y sus colegas utilizaron datación argón-40/argón-39 para acotar la edad de la Formación Ischigualasto y dividieron su registro fósil en biozonas."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              }
+            ]
+          }
+        ],
+        "kind": "timeline_sequence",
+        "stages": [
+          {
+            "label": {
+              "en": "Carnian ecosystems, around 230 million years ago",
+              "es": "Ecosistemas carniense, hace alrededor de 230 millones de años"
+            },
+            "detail": {
+              "en": "In southwestern Pangaea, early dinosaurs already occupied prominent roles among land predators and small plant-eaters. The Ischigualasto fossils preserve part of this regional history.",
+              "es": "En el suroeste de Pangea, los primeros dinosaurios ya ocupaban un lugar destacado entre los depredadores terrestres y los pequeños herbívoros. Los fósiles de Ischigualasto conservan parte de esta historia regional."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "label": {
+              "en": "The later rise of dinosaurs",
+              "es": "El auge posterior de los dinosaurios"
+            },
+            "detail": {
+              "en": "The regional record suggests that different groups of non-dinosaurian plant-eaters disappeared in succession. Researchers found no corresponding rise in dinosaur diversity, complicating the idea that dinosaurs simply replaced them on their way to Early Jurassic dominance.",
+              "es": "El registro regional sugiere que distintos grupos de herbívoros no dinosaurianos desaparecieron de forma sucesiva. Los investigadores no encontraron un aumento correspondiente de la diversidad de dinosaurios, lo que complica la idea de que estos simplemente los reemplazaron al avanzar hacia su predominio en el Jurásico temprano."
+            },
+            "evidenceLevel": "inferred"
+          }
+        ]
+      },
+      {
+        "id": "ischigualasto-early-dinosaur-web",
+        "title": {
+          "en": "An ecosystem of early dinosaurs",
+          "es": "Un ecosistema de dinosaurios tempranos"
+        },
+        "summary": {
+          "en": "Herrerasaurus and Eoraptor offer two perspectives on the diversity of dinosaurs preserved in the Ischigualasto region.",
+          "es": "Herrerasaurus y Eoraptor ofrecen dos perspectivas de la diversidad de dinosaurios conservada en la región de Ischigualasto."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The Ischigualasto fossil record includes Herrerasaurus, interpreted as a bipedal predator, and Eoraptor, which Martínez and colleagues interpreted as an early sauropodomorph.",
+              "es": "El registro fósil de Ischigualasto incluye Herrerasaurus, interpretado como un depredador bípedo, y Eoraptor, que Martínez y sus colegas interpretaron como un sauropodomorfo temprano."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno and Novas, 1992",
+                "url": "https://doi.org/10.1126/science.258.5085.1137",
+                "year": 1992
+              },
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Both dinosaurs belong to the wider Ischigualasto fossil assemblage. The available evidence leaves the duration of their overlap and any direct ecological interactions unresolved.",
+          "es": "Ambos dinosaurios forman parte del conjunto fósil más amplio de Ischigualasto. La evidencia disponible no permite resolver cuánto tiempo coexistieron ni si hubo interacciones ecológicas directas entre ellos."
+        },
+        "linkedSpeciesSlugs": [
+          "eoraptor-lunensis"
+        ]
+      },
+      {
+        "id": "herrerasaurus-pvsj-407-record",
+        "title": {
+          "en": "From a skeleton to a catalog number",
+          "es": "Del esqueleto a un número de catálogo"
+        },
+        "summary": {
+          "en": "A complete skull and skeleton transformed our understanding of Herrerasaurus. Individual museum records help establish which bones can be traced to particular specimens.",
+          "es": "Un cráneo y un esqueleto completos transformaron nuestra comprensión de Herrerasaurus. Los registros individuales de museo ayudan a establecer qué huesos pueden atribuirse a especímenes concretos."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Sereno and Novas reported a complete skull and skeleton of Herrerasaurus ischigualastensis from Argentina’s Upper Triassic Ischigualasto Formation.",
+              "es": "Sereno y Novas informaron del hallazgo de un cráneo y un esqueleto completos de Herrerasaurus ischigualastensis en la Formación Ischigualasto del Triásico superior de Argentina."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno and Novas, 1992",
+                "url": "https://doi.org/10.1126/science.258.5085.1137",
+                "year": 1992
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "The published discovery documents both the skull and the rest of the skeleton at species level. A separate PBDB specimen lead associates PVSJ 407 with a humerus, the upper arm bone.",
+          "es": "La publicación del hallazgo documenta tanto el cráneo como el resto del esqueleto a nivel de especie. Un registro independiente de espécimen de PBDB asocia PVSJ 407 con un húmero, el hueso de la parte superior del brazo."
+        },
+        "reconstructedSummary": {
+          "en": "The accessible discovery abstract gives no catalog number, so the complete skeletal inventory cannot be assigned to PVSJ 407 from that account alone. The living animal’s coloration and soft-tissue appearance remain reconstructions.",
+          "es": "El resumen accesible del hallazgo no proporciona un número de catálogo, así que, basándose únicamente en ese relato, no puede atribuirse a PVSJ 407 el inventario esquelético completo. La coloración y el aspecto de los tejidos blandos del animal vivo siguen siendo reconstrucciones."
+        },
+        "specimenIds": [
+          "pvsj-407"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "pvsj-407",
+      "catalogNumber": "PVSJ 407",
+      "speciesSlug": "herrerasaurus-ischigualastensis",
+      "repository": "Museo de Ciencias Naturales, Universidad Nacional de San Juan (curated attribution, unverified)",
+      "localityLabel": {
+        "en": "Ischigualasto region, San Juan, Argentina (generalized map reference)",
+        "es": "Región de Ischigualasto, San Juan, Argentina (referencia cartográfica generalizada)"
+      },
+      "formation": "Ischigualasto Formation",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "localityPrecision": "formation",
+      "coordinatesLonLat": [
+        -68,
+        -30.07
+      ],
+      "preservedMaterial": {
+        "en": "A humerus is associated with PVSJ 407 in PBDB specimen lead 61827. The full skeletal inventory remains unverified in the supplied specimen evidence.",
+        "es": "En el registro de espécimen 61827 de PBDB, se asocia un húmero con PVSJ 407. El inventario esquelético completo sigue sin verificarse en la evidencia de especímenes proporcionada."
+      },
+      "reconstructedNote": {
+        "en": "The complete skeleton described for the species provides context for interpreting the arm bone. Its full inventory cannot be independently attributed to this catalog number from the supplied records.",
+        "es": "El esqueleto completo descrito para la especie aporta contexto para interpretar el hueso del brazo. A partir de los registros proporcionados, no puede atribuirse de forma independiente su inventario completo a este número de catálogo."
+      },
+      "revealsNote": {
+        "en": "The humerus provides a specimen-level connection to the forelimb anatomy of Herrerasaurus. The broader interpretation of grasping and raking comes from published skeletal research.",
+        "es": "El húmero establece una conexión a nivel de espécimen con la anatomía de las extremidades anteriores de Herrerasaurus. La interpretación más amplia de que sujetaba y desgarraba se basa en estudios publicados del esqueleto."
+      },
+      "scientificEvaluation": {
+        "status": "uncertain",
+        "verificationState": "provisional",
+        "evidenceBasis": "The supplied verification report identifies PBDB specimen lead 61827 as a humerus record for PVSJ 407. Its locality, coordinates, repository and age fields are unavailable. Formation and age here provide taxon-level context inherited from the occurrence dataset. The curated repository attribution awaits independent confirmation.",
+        "citations": [
+          {
+            "label": "Paleobiology Database. Specimen record 61827, PVSJ 407.",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=61827&show=coords,loc,strat,ages,ref,attr",
+            "year": 2026
+          },
+          {
+            "label": "Paleobiology Database. Herrerasaurus ischigualastensis occurrence records, Data Service 1.2.",
+            "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus%20ischigualastensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+            "year": 2026
+          },
+          {
+            "label": "Sereno and Novas, 1992",
+            "url": "https://doi.org/10.1126/science.258.5085.1137",
+            "year": 1992
+          }
+        ],
+        "notes": {
+          "en": "The map uses a rounded park reference point as a regional proxy. The specimen’s collection site and individual geological age remain unresolved. The PBDB specimen association comes from the supplied verification report and could not be independently retrieved during revision.",
+          "es": "El mapa utiliza como referencia regional aproximada un punto redondeado del parque. El sitio de recolección del espécimen y su edad geológica individual siguen sin resolverse. La asociación del espécimen con PBDB procede del informe de verificación proporcionado y no pudo recuperarse de forma independiente durante la revisión."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "herrerasaurus-ischigualastensis-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/herrerasaurus-ischigualastensis.webp",
+      "alt": {
+        "en": "Living reconstruction of Herrerasaurus ischigualastensis crossing a Late Triassic volcanic ash floodplain in southwestern Gondwana.",
+        "es": "Reconstrucción de Herrerasaurus ischigualastensis en vida, cruzando una llanura aluvial de ceniza volcánica del Triásico tardío en el suroeste de Gondwana."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "Provisional AI-generated concept illustration of Herrerasaurus ischigualastensis in the Carnian Ischigualasto Rift Valley.",
+        "es": "Ilustración conceptual provisional, generada con IA, de Herrerasaurus ischigualastensis en el valle de rift Ischigualasto durante el Carniense."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Evofera Concept Illustration (Reference-Guided)",
+        "sourceUrl": "https://doi.org/10.1126/science.258.5085.1137",
+        "attributionRequired": true,
+        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno & Novas (1992) PVSJ 407 cranial & postcranial descriptions.",
+        "derivativesPermitted": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": "Provisional reference-guided concept illustration grounded in PVSJ 407 skeletal proportions, intramandibular jaw joint, and grasping manual claws.",
+        "citations": [
+          {
+            "label": "Sereno, P. C., & Novas, F. E. (1992). The complete skull and skeleton of an early dinosaur. Science, 258(5085), 1137–1140.",
+            "url": "https://doi.org/10.1126/science.258.5085.1137",
+            "year": 1992
+          }
+        ],
+        "notes": {
+          "en": "Integumentary texture, coloration, and exact posture are inferred rather than preserved in Ischigualasto fossils.",
+          "es": "La textura del tegumento, la coloración y la postura exacta son inferidas, pues no se conservan en los fósiles de Ischigualasto."
+        }
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/herrerasaurus-ischigualastensis"
+}

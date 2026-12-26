@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "stegosaurus-stenops",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2026-12-26T18:11:31.876Z",
+  "draftSha256": "4075984f598535158be8d6c1c7df37aebcd2f6f32d5b729cafb2f9c706634a8b",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "One Stegosaurus skeleton preserves 17 plates. Another preserves 18. How many belonged on the living animal? Broad bony plates along the back and two pairs of tail spines distinguish the familiar silhouette of Stegosaurus stenops. [dietCategory: herbivore] This Late Jurassic Morrison Formation dinosaur was probably a plant eater. Studies of its skull and jaws suggest a relatively powerful bite, although its preferred plants and usual feeding height remain uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1017/S1477201908002459",
+        "https://doi.org/10.1371/journal.pone.0138352",
+        "https://doi.org/10.1038/srep26495",
+        "https://zenodo.org/records/4460690",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Stegosaurus%20stenops&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese"
+      ],
+      "citedDois": [
+        "10.1017/S1477201908002459",
+        "10.1371/journal.pone.0138352",
+        "10.1038/srep26495"
+      ],
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "paleobiology-database-2026-stegosaurus-stenops-occurrence-record",
+        "doi-10-1017-s1477201908002459",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-1038-srep26495",
+        "doi-10-5281-zenodo-4460690",
+        "counter-oa-a-new-phylogeny-of-stegosauria-dinosauria-ornithischi"
+      ],
+      "sourceSha256s": [
+        "034adfa2bef599b820cab42ffbd0150d6cf6cf07fd5bbb4ad2e33088bf989bcd",
+        "029affe24dfe09ccdc87ae52443e371a8a34e54e606181fff2229047f460ea7f",
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+        "06edfd008ff55994c73ac176fb36662f9d12c3a93dbe8f229337eb50b6f88e0c",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd",
+        "3eeb653cbaf0e2bc4a309b507623aea2c3f74c6e38352adecc26c9a363c086f2"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The two rows of armor characteristic of stegosaurs provide a framework for reconstructing the plates of Stegosaurus stenops. The precise placement of individual plates and the angles of the tail spines require interpretation.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1017/S1477201908002459",
+        "https://zenodo.org/records/4460690"
+      ],
+      "citedDois": [
+        "10.1017/S1477201908002459"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1017-s1477201908002459",
+        "doi-10-5281-zenodo-4460690",
+        "doi-10-1371-journal-pone-0138352"
+      ],
+      "sourceSha256s": [
+        "029affe24dfe09ccdc87ae52443e371a8a34e54e606181fff2229047f460ea7f",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd",
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "A group of armor bones attributed to one Stegosaurus stenops individual from Como Bluff, Wyoming, includes two pairs of tail spines.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://zenodo.org/records/4460690"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-5281-zenodo-4460690",
+        "galton-2020-dermal-armor-of-stegosaurus-from-the-morrison-format"
+      ],
+      "sourceSha256s": [
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd",
+        "d80985ffbef890c1561dd2a544725866669ab16912da4cc16bae139faf8e33d9"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Comparative studies of the skull and teeth support a plant-based diet for Stegosaurus stenops.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/srep26495"
+      ],
+      "citedDois": [
+        "10.1038/srep26495"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-srep26495",
+        "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+        "doi-10-1371-journal-pone-0123503"
+      ],
+      "sourceSha256s": [
+        "06edfd008ff55994c73ac176fb36662f9d12c3a93dbe8f229337eb50b6f88e0c",
+        "e7c0c466472e4802b036fd8a7141775b753a0a32cf75ba1a2dd741852cfe9e17"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Computer simulations of three dinosaur skulls estimated relatively high bite forces for Stegosaurus stenops.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/srep26495"
+      ],
+      "citedDois": [
+        "10.1038/srep26495"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-srep26495",
+        "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+        "counter-oa-muscle-moment-arm-analyses-applied-to-vertebrate-pale"
+      ],
+      "sourceSha256s": [
+        "06edfd008ff55994c73ac176fb36662f9d12c3a93dbe8f229337eb50b6f88e0c",
+        "05d06d62fd5dc2daf78d56b30f29ec018647a8dd0f145a7f767c1efdb15fd33e"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The articulated Garden Park holotype, USNM 4934, preserves 17 plates. The skeleton from near Shell, Wyoming, NHMUK PV R36730, preserves 18.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://zenodo.org/records/4460690",
+        "https://doi.org/10.1371/journal.pone.0123503",
+        "https://doi.org/10.1371/journal.pone.0138352"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0123503",
+        "10.1371/journal.pone.0138352"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5281-zenodo-4460690",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-1371-journal-pone-0123503",
+        "paleobiology-database-2026-specimen-record-18740-usnm-4934",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd",
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+        "e7c0c466472e4802b036fd8a7141775b753a0a32cf75ba1a2dd741852cfe9e17",
+        "7144cdb3d9a271ce806772b1cfd20bb7ea71a9f0eb7697c2b31b80e22e3ccefb"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The original skeletal description reconstructed a missing plate near the pelvis of the Wyoming animal. Other researchers have challenged the resulting total of 19 plates.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0138352",
+        "https://zenodo.org/records/4460690"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0138352"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690"
+      ],
+      "sourceSha256s": [
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Features of the Wyoming skeleton indicate that the animal had yet to reach full skeletal maturity when it died.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0138352"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0138352"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0138352",
+        "counter-oa-the-postcranial-skeleton-of-an-exceptionally-complete"
+      ],
+      "sourceSha256s": [
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "USNM PAL 4934 (Morrison Formation): A largely complete articulated skeleton of the Stegosaurus stenops holotype, including 17 dermal plates.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18740&show=coords,loc,strat,ages,ref,attr",
+        "https://doi.org/10.1371/journal.pone.0138352",
+        "https://zenodo.org/records/4460690"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0138352"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026-specimen-record-18740-usnm-4934",
+        "paleobiology-database-2026-stegosaurus-stenops-occurrence-record",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690"
+      ],
+      "sourceSha256s": [
+        "7144cdb3d9a271ce806772b1cfd20bb7ea71a9f0eb7697c2b31b80e22e3ccefb",
+        "034adfa2bef599b820cab42ffbd0150d6cf6cf07fd5bbb4ad2e33088bf989bcd",
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "NHMUK PV R36730 (Morrison Formation): An exceptionally complete skeleton with skull material, neck and trunk vertebrae, pelvic bones and 18 recovered dermal plates.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0138352",
+        "https://zenodo.org/records/4460690",
+        "https://doi.org/10.1371/journal.pone.0123503",
+        "https://stratigraphy.org/chart/",
+        "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs26/tigerweb_acs26_county_wy.html"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0138352",
+        "10.1371/journal.pone.0123503"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690",
+        "doi-10-1371-journal-pone-0123503",
+        "international-commission-on-stratigraphy-international-chronostr",
+        "ics-chart-2024-12",
+        "u-s-census-bureau-2026-tigerweb-wyoming-county-geographic-identi",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd",
+        "e7c0c466472e4802b036fd8a7141775b753a0a32cf75ba1a2dd741852cfe9e17",
+        "25f03ff07fcb644dc094196c145f6abfc413554055d92790539e063de8fdad1b",
+        "c1328ab82bb110afff8afdad5f9e5350d5b49ac353a886ddf1a9a012f73cf2b8"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "stegosaurus-stenops-paleoart: Living reconstruction of Stegosaurus stenops walking through Late Jurassic Morrison fern-conifer savanna.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0138352",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "stegosaurus-stenops-paleoart",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690"
+      ],
+      "sourceSha256s": [
+        "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd"
+      ]
+    }
+  ]
+}

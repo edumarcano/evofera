@@ -16,13 +16,9 @@ import {
   type SpeciesStoryRecord,
 } from '@/lib/schemas/science';
 import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
-import { MULTI_EPOCH_MEDIA_ASSETS } from '@/content/media/multi-epoch-media';
 import { FEASIBILITY_REGION_WNA, MAASTRICHTIAN_SNAPSHOT } from '@/content/paleomap/maastrichtian';
 import { JURASSIC_150MA_SNAPSHOT, MORRISON_REGION } from '@/content/paleomap/jurassic-150ma';
 import { ISCHIGUALASTO_REGION, TRIASSIC_230MA_SNAPSHOT } from '@/content/paleomap/triassic-230ma';
-import { MULTI_EPOCH_SPECIES_SUMMARIES } from '@/content/species/multi-epoch-summaries';
-import { MULTI_EPOCH_FOSSIL_SPECIMENS } from '@/content/specimens/multi-epoch-specimens';
-import { MULTI_EPOCH_SPECIES_STORIES } from '@/content/stories/multi-epoch-stories';
 
 export interface ContentRegistry {
   snapshots: PaleoSnapshotRecord[];
@@ -33,38 +29,36 @@ export interface ContentRegistry {
   mediaAssets: MediaAssetRecord[];
 }
 
-const legacy: ContentRegistry = {
-  snapshots: [MAASTRICHTIAN_SNAPSHOT, JURASSIC_150MA_SNAPSHOT, TRIASSIC_230MA_SNAPSHOT],
-  regions: [FEASIBILITY_REGION_WNA, MORRISON_REGION, ISCHIGUALASTO_REGION],
-  speciesSummaries: [...MULTI_EPOCH_SPECIES_SUMMARIES],
-  speciesStories: [...MULTI_EPOCH_SPECIES_STORIES],
-  specimens: [...MULTI_EPOCH_FOSSIL_SPECIMENS],
-  mediaAssets: [...MULTI_EPOCH_MEDIA_ASSETS],
-};
-
-function referencedMedia(records: Pick<ContentRegistry, 'speciesSummaries' | 'speciesStories' | 'specimens'>) {
-  return new Set([
-    ...records.speciesSummaries.flatMap((sp) => [sp.heroMediaId, sp.silhouetteMediaId]),
-    ...records.speciesStories.flatMap((story) => story.chapters.map((chapter) => chapter.mediaId)),
-    ...records.specimens.map((specimen) => specimen.mediaId),
-  ]);
-}
+const BASE_SNAPSHOTS: PaleoSnapshotRecord[] = [
+  MAASTRICHTIAN_SNAPSHOT,
+  JURASSIC_150MA_SNAPSHOT,
+  TRIASSIC_230MA_SNAPSHOT,
+];
+const BASE_REGIONS: AncientRegionRecord[] = [
+  FEASIBILITY_REGION_WNA,
+  MORRISON_REGION,
+  ISCHIGUALASTO_REGION,
+];
 
 export function buildContentRegistry(
   bundles: SpeciesBundle[] = PUBLISHED_SPECIES_BUNDLES
 ): ContentRegistry {
   const published = bundles.map((bundle) => SpeciesBundleSchema.parse(bundle));
   const slugs = new Set<string>();
-  const regions = legacy.regions.map((region) => ({
+  const regions = BASE_REGIONS.map((region) => ({
     ...region,
     featuredSpeciesSlugs: [...region.featuredSpeciesSlugs],
   }));
+
   for (const bundle of published) {
     const { speciesSlug, summary, story, specimens, targetRegionSlug, targetSnapshotId } = bundle;
     if (slugs.has(speciesSlug)) throw new Error('Duplicate bundle species slug: ' + speciesSlug);
     slugs.add(speciesSlug);
-    if (summary.slug !== speciesSlug || story.speciesSlug !== speciesSlug ||
-        specimens.some((specimen) => specimen.speciesSlug !== speciesSlug)) {
+    if (
+      summary.slug !== speciesSlug ||
+      story.speciesSlug !== speciesSlug ||
+      specimens.some((specimen) => specimen.speciesSlug !== speciesSlug)
+    ) {
       throw new Error('Inconsistent bundle species ownership: ' + speciesSlug);
     }
     const region = regions.find((item) => item.slug === targetRegionSlug);
@@ -76,32 +70,13 @@ export function buildContentRegistry(
     }
   }
 
-  const remaining = {
-    speciesSummaries: legacy.speciesSummaries.filter((sp) => !slugs.has(sp.slug)),
-    speciesStories: legacy.speciesStories.filter((story) => !slugs.has(story.speciesSlug)),
-    specimens: legacy.specimens.filter((specimen) => !slugs.has(specimen.speciesSlug)),
-  };
-  const additions = {
+  const registry: ContentRegistry = {
+    snapshots: [...BASE_SNAPSHOTS],
+    regions,
     speciesSummaries: published.map((bundle) => bundle.summary),
     speciesStories: published.map((bundle) => bundle.story),
     specimens: published.flatMap((bundle) => bundle.specimens),
-  };
-  const assets = published.flatMap((bundle) => bundle.mediaAssets);
-  const supplied = new Set(assets.map((asset) => asset.id));
-  const originalRefs = referencedMedia(legacy);
-  const remainingRefs = referencedMedia(remaining);
-  const bundleRefs = referencedMedia(additions);
-  const retained = legacy.mediaAssets.filter(({ id }) =>
-    !originalRefs.has(id) || remainingRefs.has(id) || (bundleRefs.has(id) && !supplied.has(id))
-  );
-
-  const registry = {
-    snapshots: [...legacy.snapshots],
-    regions,
-    speciesSummaries: [...remaining.speciesSummaries, ...additions.speciesSummaries],
-    speciesStories: [...remaining.speciesStories, ...additions.speciesStories],
-    specimens: [...remaining.specimens, ...additions.specimens],
-    mediaAssets: [...retained, ...assets],
+    mediaAssets: published.flatMap((bundle) => bundle.mediaAssets),
   };
   validateContentRegistryStructure(registry);
   return registry;

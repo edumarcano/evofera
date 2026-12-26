@@ -2,6 +2,9 @@ import type { SpeciesBundle } from '@/lib/schemas/science';
 import allosaurusFragilisBundle from './allosaurus-fragilis.json';
 import ankylosaurusMagniventrisBundle from './ankylosaurus-magniventris.json';
 import edmontosaurusAnnectensBundle from './edmontosaurus-annectens.json';
+import eoraptorLunensisBundle from './eoraptor-lunensis.json';
+import herrerasaurusIschigualastensisBundle from './herrerasaurus-ischigualastensis.json';
+import stegosaurusStenopsBundle from './stegosaurus-stenops.json';
 import triceratopsHorridusBundle from './triceratops-horridus.json';
 import tyrannosaurusRexBundle from './tyrannosaurus-rex.json';
 
@@ -9,6 +12,9 @@ export const PUBLISHED_SPECIES_BUNDLES: SpeciesBundle[] = [
   allosaurusFragilisBundle as SpeciesBundle,
   ankylosaurusMagniventrisBundle as SpeciesBundle,
   edmontosaurusAnnectensBundle as SpeciesBundle,
+  eoraptorLunensisBundle as SpeciesBundle,
+  herrerasaurusIschigualastensisBundle as SpeciesBundle,
+  stegosaurusStenopsBundle as SpeciesBundle,
   triceratopsHorridusBundle as SpeciesBundle,
   tyrannosaurusRexBundle as SpeciesBundle,
 ];

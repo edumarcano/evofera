@@ -1,0 +1,167 @@
+{
+  "speciesSlug": "stegosaurus-stenops",
+  "binomialName": "Stegosaurus stenops",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 1
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": null,
+    "reason": "Seeded from existing CONTENT_REGISTRY species and verification retrieval."
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "doi-10-1017-s1477201908002459",
+      "title": "Systematics and phylogeny of Stegosauria (Dinosauria: Ornithischia)",
+      "url": "https://doi.org/10.1017/s1477201908002459",
+      "doi": "10.1017/S1477201908002459",
+      "year": 2008,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "029affe24dfe09ccdc87ae52443e371a8a34e54e606181fff2229047f460ea7f",
+      "extractedCharCount": 1549,
+      "excerpt": "Verified source reference: Systematics and phylogeny of Stegosauria (Dinosauria: Ornithischia)."
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0138352",
+      "title": "The Postcranial Skeleton of an Exceptionally Complete Individual of the Plated Dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A.",
+      "url": "https://doi.org/10.1371/journal.pone.0138352",
+      "doi": "10.1371/journal.pone.0138352",
+      "year": 2015,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+      "extractedCharCount": 1188,
+      "excerpt": "Verified source reference: The Postcranial Skeleton of an Exceptionally Complete Individual of the Plated Dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A.."
+    },
+    {
+      "id": "counter-oa-a-new-phylogeny-of-stegosauria-dinosauria-ornithischi",
+      "title": "A new phylogeny of Stegosauria (Dinosauria, Ornithischia)",
+      "url": "https://doi.org/10.31233/osf.io/9atjd_v1",
+      "doi": "10.1111/pala.12291",
+      "year": 2017,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "3eeb653cbaf0e2bc4a309b507623aea2c3f74c6e38352adecc26c9a363c086f2",
+      "extractedCharCount": 1677,
+      "excerpt": "Verified source reference: A new phylogeny of Stegosauria (Dinosauria, Ornithischia)."
+    },
+    {
+      "id": "counter-oa-muscle-moment-arm-analyses-applied-to-vertebrate-pale",
+      "title": "Muscle moment arm analyses applied to vertebrate paleontology: a case study using Stegosaurus stenops Marsh, 1887",
+      "url": "https://research.brighton.ac.uk/en/publications/e910f41d-033e-45bf-a02b-b1404d82ec15",
+      "doi": "10.1080/02724634.2017.1361432",
+      "year": 2017,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "05d06d62fd5dc2daf78d56b30f29ec018647a8dd0f145a7f767c1efdb15fd33e",
+      "extractedCharCount": 1947,
+      "excerpt": "Verified source reference: Muscle moment arm analyses applied to vertebrate paleontology: a case study using Stegosaurus stenops Marsh, 1887."
+    },
+    {
+      "id": "counter-oa-the-postcranial-skeleton-of-an-exceptionally-complete",
+      "title": "The Postcranial Skeleton of an Exceptionally Complete Individual of the Plated Dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A.",
+      "url": "https://doi.org/10.1371/journal.pone.0138352",
+      "doi": "10.1371/journal.pone.0138352",
+      "year": 2015,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "784096dbe190b44a02c032c8a03428774dc428dfe98ee768726cc5e7b61b8577",
+      "extractedCharCount": 1188,
+      "excerpt": "Verified source reference: The Postcranial Skeleton of an Exceptionally Complete Individual of the Plated Dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A.."
+    },
+    {
+      "id": "counter-oa-evidence-for-sexual-dimorphism-in-the-plated-dinosaur",
+      "title": "Evidence for Sexual Dimorphism in the Plated Dinosaur Stegosaurus mjosi (Ornithischia, Stegosauria) from the Morrison Formation (Upper Jurassic) of Western USA",
+      "url": "https://doi.org/10.1371/journal.pone.0123503",
+      "doi": "10.1371/journal.pone.0123503",
+      "year": 2015,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "fc258155201b5c1421caea956df28684cf24c0db73bb69cd139440f7f79c3803",
+      "extractedCharCount": 2000,
+      "excerpt": "Verified source reference: Evidence for Sexual Dimorphism in the Plated Dinosaur Stegosaurus mjosi (Ornithischia, Stegosauria) from the Morrison Formation (Upper Jurassic) of Western USA."
+    },
+    {
+      "id": "counter-epmc-stegosaurus-stenops",
+      "title": "Stegosaurus stenops.",
+      "url": "https://doi.org/10.1038/s41559-024-02378-9",
+      "doi": "10.1038/s41559-024-02378-9",
+      "year": 2024,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Verified source reference: Stegosaurus stenops.."
+    },
+    {
+      "id": "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+      "title": "Decoupled form and function in disparate herbivorous dinosaur clades.",
+      "url": "https://europepmc.org/article/PMC/PMC4873811",
+      "doi": "10.1038/srep26495",
+      "year": 2016,
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": "4a7bc658de55cc9f66f3fb87e4491255686c58a08c7317b131503324ec00201f",
+      "extractedCharCount": 25698,
+      "excerpt": "Verified source reference: Decoupled form and function in disparate herbivorous dinosaur clades.."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "stegosaurus-stenops-paleoart",
+      "title": "Living reconstruction of Stegosaurus stenops walking through Late Jurassic Morrison fern-conifer savanna.",
+      "url": "https://doi.org/10.1371/journal.pone.0138352",
+      "sourceName": "Evofera Concept Illustration (Reference-Guided)",
+      "creator": "Evofera Concept Illustration (Reference-Guided)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://doi.org/10.1371/journal.pone.0138352"
+    }
+  ],
+  "generatedAt": "2026-12-26T15:04:03.957Z"
+}

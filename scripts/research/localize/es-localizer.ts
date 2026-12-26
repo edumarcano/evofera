@@ -1322,7 +1322,7 @@ const CATALOG_NUMBER_REGEX =
 const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
   'a', 'an', 'the', 'and', 'or', 'but', 'if', 'of', 'in', 'on', 'at', 'by', 'for', 'with',
   'from', 'into', 'onto', 'over', 'under', 'across', 'between', 'among', 'about', 'around',
-  'through', 'during', 'before', 'after', 'without', 'within', 'that', 'this', 'these',
+  'through', 'during', 'before', 'after', 'without', 'within', 'near', 'along', 'beside', 'below', 'above', 'that', 'this', 'these',
   'those', 'which', 'who', 'whose', 'where', 'when', 'while', 'than', 'then', 'also',
   'its', 'their', 'his', 'her', 'our', 'your',
   'only', 'just', 'still', 'often', 'sometimes', 'usually', 'most', 'more', 'some', 'many',
@@ -1356,7 +1356,7 @@ const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
   'traits', 'trait', 'characters', 'character', 'proportions', 'measurements',
   'lived', 'walked', 'moved', 'fed', 'ate', 'reached', 'measured', 'weighed', 'showed',
   'shows', 'appears', 'seems', 'offers', 'offer', 'lacks', 'lacked', 'bears', 'bore', 'used', 'found',
-  'pull', 'pulls', 'push', 'pushes', 'tear', 'tears', 'bites', 'strike', 'strikes', 'feeds', 'hunts',
+  'pull', 'pulls', 'push', 'pushes', 'tear', 'tears', 'bites', 'strike', 'strikes', 'feeds', 'hunts', 'belong', 'belongs',
   'known', 'named', 'described', 'reported', 'identified', 'assigned', 'referred',
   'placed', 'dated', 'preserved', 'recovered', 'discovered', 'collected', 'examined',
   'studied', 'compared', 'interpreted', 'classified', 'represented', 'shown', 'depicted',

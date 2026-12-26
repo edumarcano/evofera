@@ -1,0 +1,294 @@
+{
+  "speciesSlug": "eoraptor-lunensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval summary, specimen leads, source manifest and provenance precheck. The automated precheck does not independently establish coordinate derivation or asset licensing."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Confirms one Argentine Ischigualasto occurrence, the 233.6–227.3 Ma bracket and five records sharing PVSJ 512."
+    },
+    {
+      "sourceId": "doi-10-1038-361064a0",
+      "url": "https://doi.org/10.1038/361064a0",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Bibliographic metadata inspected. No abstract or article text was retrieved. Anatomical, phylogenetic and illustration-specific claims cannot be verified from this record."
+    },
+    {
+      "sourceId": "doi-10-1126-science-1198467",
+      "url": "http://hdl.handle.net/11336/69202",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract supports the basal sauropodomorph reassessment, biozonation, radiometric dating and regional ecological interpretation."
+    },
+    {
+      "sourceId": "doi-10-1002-ar-25319",
+      "url": "https://doi.org/10.1002/ar.25319",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly supports comparative robustness in some Eoraptor specimens. It provides no specimen-specific result for PVSJ 512."
+    },
+    {
+      "sourceId": "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eoraptor%20lunensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Occurrence 256434 in collection 24877 documents the Ischigualasto Formation, San Juan, Argentina, and the Tuvalian occurrence bracket."
+    },
+    {
+      "sourceId": "paleobiology-database-pvsj-512-specimen-record-56334",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Collection 24877. The accompanying specimen lead identifies the skull of holotype PVSJ 512."
+    },
+    {
+      "sourceId": "paleobiology-database-pvsj-512-specimen-record-56335",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Collection 24877. The accompanying specimen lead identifies the humerus of holotype PVSJ 512."
+    },
+    {
+      "sourceId": "paleobiology-database-pvsj-512-specimen-record-56336",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Collection 24877. The accompanying specimen lead identifies the radius of holotype PVSJ 512."
+    },
+    {
+      "sourceId": "paleobiology-database-pvsj-512-specimen-record-56337",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Collection 24877. The accompanying specimen lead identifies the femur of holotype PVSJ 512."
+    },
+    {
+      "sourceId": "paleobiology-database-pvsj-512-specimen-record-56338",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Collection 24877. The accompanying specimen lead identifies the tibia of holotype PVSJ 512."
+    },
+    {
+      "sourceId": "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles",
+      "url": "https://doi.org/10.1002/ar.25319",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Europe PMC indexes the same Moro study under 2024. Its abstract corroborates the robustness wording but supplies no independent phylogenetic counter-evidence."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1038-361064a0",
+    "doi-10-1126-science-1198467",
+    "doi-10-1002-ar-25319",
+    "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+    "paleobiology-database-pvsj-512-specimen-record-56334",
+    "paleobiology-database-pvsj-512-specimen-record-56335",
+    "paleobiology-database-pvsj-512-specimen-record-56336",
+    "paleobiology-database-pvsj-512-specimen-record-56337",
+    "paleobiology-database-pvsj-512-specimen-record-56338",
+    "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "doi-10-1126-science-1198467",
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles",
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "notes": "The scientific synthesis is supported, including the occurrence, five element records, proposed placement, comparative robustness and limits on dietary inference. The notes incorrectly identify 231.4–227.3 Ma as the regional display window. The documented regional window is 231.4–225.9 Ma. Its intersection with the PBDB bracket is 231.4–227.3 Ma. Snapshot compatibility remains established."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467",
+        "doi-10-1038-361064a0",
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+      ],
+      "notes": "The 2011 abstract explicitly supports the proposed basal sauropodomorph placement. The retrieved literature does not document competing placements or the extent of continuing phylogenetic uncertainty. The 1993 metadata cannot establish the earlier theropod interpretation. Restrict the claim to the attributed reassessment and its evidentiary limits unless accessible comparative evidence is supplied."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "notes": "The specimen leads explicitly identify the skull, femur and tibia. The supplied element records contain no detailed dental distribution, dietary determination or running-performance measurements."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+      ],
+      "notes": "Both retrieved versions of the Moro abstract explicitly report significantly greater robustness in some Eoraptor specimens relative to contemporaneous sauropodomorphs. The claim appropriately avoids extending that result to every individual."
+    },
+    {
+      "claimPath": "story.chapters[1].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "doi-10-1126-science-1198467"
+      ],
+      "notes": "The skull is documented. The supplied records lack the dental details needed to evaluate mixed feeding, and the regional ecological abstract does not resolve this species' diet. The item appropriately frames mixed feeding as a question."
+    },
+    {
+      "claimPath": "story.chapters[1].items[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+      ],
+      "notes": "The comparison is directly supported. Neither retrieved abstract identifies PVSJ 512 specifically or evaluates its running ability. The 2024 label appears in the Europe PMC record for the same DOI."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "pbdb-independent",
+        "doi-10-1126-science-1198467"
+      ],
+      "notes": "PBDB establishes the Argentine Ischigualasto occurrence. The 2011 abstract explicitly reports faunal biozonation and argon isotope dating of the formation."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "notes": "The abstract supports the attributed regional ecological interpretation around 230 Ma. It does not assign a specific feeding guild to Eoraptor in the retrieved text. The claim preserves that distinction."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "notes": "All five specimen leads identify PVSJ 512 as the holotype. They document the skull, humerus, radius, femur and tibia. The primary records agree on collection 24877, formation, province and country."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "notes": "The catalog number, holotype designation, skeletal elements, formation and broad age bracket are supported. The draft coordinates [-68.905, -31.101] correctly round PBDB's [-68.904999, -31.10111]. All records share one collection, so coordinate repetition provides no independent locality validation. The gazetteer_centroid basis is unsupported and conflicts with the accompanying disclaimer. County precision is also unsubstantiated and inconsistent with formation-level display notes. Regional compatibility is supported, while precise geographic placement remains unverified. The repository field is null in the retrieved leads."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-361064a0",
+        "doi-10-1126-science-1198467",
+        "verify-retrieval-summary",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "notes": "The declared CC BY 4.0 license is permitted and the reconstruction classification is appropriate. The cited 1993 article is available only as metadata. The retrieved evidence does not establish the approximately one-metre length, cursorial specialization, heterodont anatomy or active phylogenetic debate described in the asset metadata. The scientific DOI provides no asset-specific licensing evidence. Neither the image itself nor an independently verifiable rights declaration was supplied, preventing visual and licensing clearance."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the 230 Ma snapshot pairing. Record 231.4–225.9 Ma as the regional window and 231.4–227.3 Ma as its overlap with the PBDB occurrence bracket. Continue avoiding exact-age presence claims.",
+    "Restrict the phylogenetic narrative to the documented 2011 proposal until competing interpretations can be supported with accessible literature.",
+    "Describe the coordinates as rounded PBDB collection coordinates with independently unverified precision. Remove the unsupported centroid designation and align the structured locality precision with the available evidence.",
+    "Keep the five skeletal element records associated with one holotype. Preserve the provisional institutional attribution until repository documentation is available.",
+    "Standardize the Moro citation year across the draft while recognizing that the supplied 2023 and 2024 records share a DOI and represent one study.",
+    "Retain the observed robustness comparison and the cautious, evidence-limited treatment of diet and locomotion.",
+    "Remove unsupported anatomical specifics from the illustration metadata or substantiate them with accessible evidence. Retain model_reconstruction and clearly distinguish speculative appearance and behavior.",
+    "Require an asset-specific creator and rights declaration establishing the authority to release the illustration under CC BY 4.0, together with inspection of the actual image, before publication.",
+    "Owner-authorized migration disposition: retained curated legacy hero plate (model_reconstruction/provisional; local WebP not inspectable by headless verifier) and aligned silhouette/specimen calibration with verifier recommendations.",
+    "Raw rev-1 verifier note: The summary mislabels the overlap interval of 231.4–227.3 Ma as the complete regional window. The documented regional window is 231.4–225.9 Ma.",
+    "Raw rev-1 verifier note: The phylogenetic uncertainty narrative extends beyond the accessible evidence. The retrieved abstract establishes the 2011 reassessment, while the alternative placement and continuing debate lack accessible documentation.",
+    "Raw rev-1 verifier note: The specimen coordinate provenance asserts an undocumented gazetteer centroid. County-level locality precision is also unsupported and conflicts with the stated formation-level display precision.",
+    "Raw rev-1 verifier note: The hero illustration's anatomical justification depends on inaccessible literature for claims absent from the accessible evidence.",
+    "Raw rev-1 verifier note: The hero illustration lacks verifiable asset-specific CC BY 4.0 provenance. Its scientific reference DOI cannot establish rights to the illustration, and the image was unavailable for visual inspection.",
+    "Raw rev-1 verifier note: Disallowed verification issues found: blockingIssues=5, miscalibratedOrUnsupported=3, missingClaimPaths=0, checkedClaims=11, expectedClaimCount=11, snapshotCompatible=true, geoCompatible=true."
+  ]
+}
