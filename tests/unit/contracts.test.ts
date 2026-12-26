@@ -695,5 +695,35 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
         ],
       }).success
     ).toBe(false);
+
+    // Rejects mismatched metric/unit on scale_comparison
+    expect(
+      StoryWidgetSchema.safeParse({
+        id: 'bad-unit',
+        kind: 'scale_comparison',
+        title: { en: 'Bad' },
+        metric: 'mass_kg',
+        subjectMin: 100,
+        subjectMax: 200,
+        unit: 'm',
+        referenceObjectKey: 'compact_car',
+        analogyText: { en: 'Invalid unit' },
+        evidenceLevel: 'inferred',
+      }).success
+    ).toBe(false);
+
+    // Rejects duplicate skeletal zones on completeness_matrix
+    expect(
+      StoryWidgetSchema.safeParse({
+        id: 'bad-zones',
+        kind: 'completeness_matrix',
+        title: { en: 'Bad' },
+        zones: [
+          { zone: 'skull', status: 'recovered' },
+          { zone: 'skull', status: 'partial' },
+          { zone: 'tail', status: 'unknown' },
+        ],
+      }).success
+    ).toBe(false);
   });
 });

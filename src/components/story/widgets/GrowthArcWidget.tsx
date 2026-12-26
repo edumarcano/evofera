@@ -50,7 +50,7 @@ export function GrowthArcWidget({
               type="button"
               onClick={() => setSelectedIdx(idx)}
               aria-pressed={isSelected}
-              className={`group flex min-h-11 flex-col items-stretch rounded-xl border p-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
+              className={`group flex min-h-11 min-w-0 flex-col items-stretch overflow-hidden rounded-xl border p-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:p-2.5 ${
                 stage.uncertainZone
                   ? isSelected
                     ? 'border-dashed border-[#B58C4F] bg-[#B58C4F]/18'
@@ -73,7 +73,7 @@ export function GrowthArcWidget({
                   style={{ height: `${barHeightPct}%` }}
                 />
               </div>
-              <span className="mt-2 text-xs font-semibold leading-tight text-[#113536]">
+              <span className="mt-2 break-words hyphens-auto text-[11px] font-semibold leading-tight text-[#113536] sm:text-xs">
                 {resolveText(stage.label, locale)}
               </span>
               {stage.ageLabel && (

@@ -45,7 +45,7 @@ export function SpeciesCollectionCard({
       {/* Living-animal paleoart showcase */}
       <div
         className={`relative w-full overflow-hidden bg-[#061415] ${
-          variant === 'carousel' ? 'h-28' : 'aspect-video'
+          variant === 'carousel' ? 'h-24' : 'aspect-video'
         }`}
       >
         {heroMedia ? (
@@ -85,7 +85,7 @@ export function SpeciesCollectionCard({
       </div>
 
       {/* Natural history summary */}
-      <div className={`flex flex-1 flex-col ${variant === 'carousel' ? 'gap-2 p-3' : 'gap-2.5 p-4'}`}>
+      <div className={`flex flex-1 flex-col ${variant === 'carousel' ? 'gap-1.5 p-2.5' : 'gap-2.5 p-4'}`}>
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
             {resolveText(species.cladeLabel, locale)}
@@ -118,21 +118,19 @@ export function SpeciesCollectionCard({
           {resolveText(species.wowFact ?? species.hook, locale)}
         </p>
 
-        {species.quickStats && species.quickStats.length > 0 && (
+        {variant !== 'carousel' && species.quickStats && species.quickStats.length > 0 && (
           <div className="flex flex-wrap gap-1.5" data-testid={`species-quick-stats-${species.slug}`}>
-            {species.quickStats
-              .slice(0, variant === 'carousel' ? 1 : 2)
-              .map((stat, idx) => (
-                <span
-                  key={idx}
-                  className="inline-flex items-baseline gap-1 rounded-full border border-[#B58C4F]/45 bg-[#08181a]/75 px-2.5 py-0.5 text-[11px] text-[#ebd2a4]"
-                >
-                  <span className="font-semibold text-[#F5F1E9]">
-                    {resolveText(stat.value, locale)}
-                  </span>
-                  <span className="text-[#9ec2be]">{resolveText(stat.label, locale)}</span>
+            {species.quickStats.slice(0, 2).map((stat, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-baseline gap-1 rounded-full border border-[#B58C4F]/45 bg-[#08181a]/75 px-2.5 py-0.5 text-[11px] text-[#ebd2a4]"
+              >
+                <span className="font-semibold text-[#F5F1E9]">
+                  {resolveText(stat.value, locale)}
                 </span>
-              ))}
+                <span className="text-[#9ec2be]">{resolveText(stat.label, locale)}</span>
+              </span>
+            ))}
           </div>
         )}
 

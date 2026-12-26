@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "bfe8824b02b592109e1648d38292cf28073c416e4e0113239f7889a28b8b90b5",
+  "localizedBundleDigest": "ea9a725421d0714f5b2aedaaa02b5824864a6fdb6ad23e2df3e7530638e87a28",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -37,31 +37,31 @@
     "quickStats": [
       {
         "label": {
-          "en": "Age window",
-          "es": "Ventana temporal"
+          "en": "Hatchling mass",
+          "es": "Peso al nacer"
         },
         "value": {
-          "en": "72.2–66 Ma",
-          "es": "72.2–66 Ma"
+          "en": "~2.5 kg",
+          "es": "~2.5 kg"
         },
         "analogy": {
-          "en": "Core Lancian finds ~68–66 Ma",
-          "es": "Hallazgos principales ~68–66 Ma"
+          "en": "Lighter than a house cat (~4 kg)",
+          "es": "Menor que un gato doméstico (~4 kg)"
         },
-        "evidenceLevel": "observed"
+        "evidenceLevel": "inferred"
       },
       {
         "label": {
-          "en": "Hatchling → adult",
-          "es": "Cría → adulto"
+          "en": "Adult mass",
+          "es": "Masa adulta"
         },
         "value": {
-          "en": "~2.5 kg → 6–8+ t",
-          "es": "~2.5 kg → 6–8+ t"
+          "en": "6–8+ t",
+          "es": "6–8+ t"
         },
         "analogy": {
-          "en": "Smaller than a house cat to ~4–6 compact cars",
-          "es": "Menor que un gato doméstico hasta ~4–6 autos compactos"
+          "en": "Roughly 4–6 compact cars",
+          "es": "Aproximadamente 4–6 autos compactos"
         },
         "evidenceLevel": "inferred"
       },
@@ -75,7 +75,7 @@
           "es": "35–57 kN"
         },
         "analogy": {
-          "en": "Force of ~3.6–5.8 t resting on one tooth",
+          "en": "Force of ~3.6–5.8 t on one tooth",
           "es": "Fuerza de ~3.6–5.8 t sobre un solo diente"
         },
         "evidenceLevel": "model_reconstruction"

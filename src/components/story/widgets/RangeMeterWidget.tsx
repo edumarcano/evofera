@@ -7,9 +7,10 @@ import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
 
 type RangeMeterWidgetData = Extract<StoryWidget, { kind: 'range_meter' }>;
 
-function formatBound(value: number, locale: LocaleCode): string {
-  return value.toLocaleString(locale === 'es' ? 'es-ES' : 'en-US', {
-    maximumFractionDigits: value < 10 ? 1 : 0,
+function formatBound(value: number, decimals: number): string {
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   });
 }
 
@@ -36,12 +37,14 @@ export function RangeMeterWidget({
 
       <div className="mt-4 space-y-4">
         {widget.entries.map((entry, idx) => {
-          const leftPct = Math.max(0, Math.min(100, (entry.min / maxVal) * 100));
-          const spanPct = Math.max(3, Math.min(100 - leftPct, ((entry.max - entry.min) / maxVal) * 100));
+          const rawSpanPct = ((entry.max - entry.min) / maxVal) * 100;
+          const spanPct = Math.max(3, Math.min(100, rawSpanPct));
+          const leftPct = Math.max(0, Math.min(100 - spanPct, (entry.min / maxVal) * 100));
+          const decimals = Number.isInteger(entry.min) && Number.isInteger(entry.max) ? 0 : 1;
           const rangeText =
             entry.min === entry.max
-              ? `${formatBound(entry.min, locale)} ${widget.unit}`
-              : `${formatBound(entry.min, locale)}–${formatBound(entry.max, locale)} ${widget.unit}`;
+              ? `${formatBound(entry.min, decimals)} ${widget.unit}`
+              : `${formatBound(entry.min, decimals)}–${formatBound(entry.max, decimals)} ${widget.unit}`;
 
           return (
             <div key={idx} className="space-y-1.5">

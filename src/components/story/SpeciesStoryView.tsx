@@ -75,6 +75,19 @@ export function SpeciesStoryView({
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [drawerTarget, setDrawerTarget] = useState<DrawerTarget>(null);
 
+  const linkedSpeciesSlugs = useMemo(() => {
+    if (!story || !species) return [];
+    const seen = new Set<string>();
+    for (const ch of story.chapters) {
+      if (ch.kind === 'ecology') {
+        for (const s of ch.linkedSpeciesSlugs) {
+          if (s !== species.slug) seen.add(s);
+        }
+      }
+    }
+    return Array.from(seen);
+  }, [story, species]);
+
   if (!species) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center bg-[#08181a] px-6 text-center text-[#F5F1E9]">
@@ -169,19 +182,6 @@ export function SpeciesStoryView({
   const activeChapterMedia = activeChapter?.mediaId
     ? getMediaById(activeChapter.mediaId, registry)
     : undefined;
-
-  const linkedSpeciesSlugs = useMemo(() => {
-    if (!story) return [];
-    const seen = new Set<string>();
-    for (const ch of story.chapters) {
-      if (ch.kind === 'ecology') {
-        for (const s of ch.linkedSpeciesSlugs) {
-          if (s !== species.slug) seen.add(s);
-        }
-      }
-    }
-    return Array.from(seen);
-  }, [story, species.slug]);
 
   const fossilRecordHref = buildExploreUrl(
     '/fossil-record',
@@ -439,11 +439,11 @@ export function SpeciesStoryView({
           </div>
         </section>
 
-        {/* Sticky Chapter-Jump Strip */}
+        {/* Chapter-Jump Strip (sticky on lg+ where header stays single-row) */}
         {story && story.chapters.length > 1 && (
           <nav
             aria-label={copy.story.navigation.jumpToChapterAria}
-            className="sticky top-[7rem] z-10 mt-6 flex items-center gap-2 overflow-x-auto rounded-2xl border border-[#275653]/85 bg-[#08181a]/92 px-3 py-2 backdrop-blur-md md:top-[4.5rem]"
+            className="mt-6 flex items-center gap-2 overflow-x-auto rounded-2xl border border-[#275653]/85 bg-[#08181a]/92 px-3 py-2 backdrop-blur-md lg:sticky lg:top-[4.5rem] lg:z-10"
             data-testid="story-chapter-jump-nav"
           >
             {story.chapters.map((chapter, idx) => (

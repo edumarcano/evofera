@@ -31,8 +31,8 @@ function ReferenceIcon({ objectKey }: { objectKey: ReferenceObjectKey }) {
   }
 }
 
-function formatNumber(value: number, locale: LocaleCode): string {
-  return value.toLocaleString(locale === 'es' ? 'es-ES' : 'en-US', {
+function formatNumber(value: number): string {
+  return value.toLocaleString('en-US', {
     maximumFractionDigits: value < 10 ? 1 : 0,
   });
 }
@@ -57,8 +57,8 @@ export function ScaleComparisonWidget({
 
   const subjectRangeLabel =
     widget.subjectMin === widget.subjectMax
-      ? `${formatNumber(widget.subjectMin, locale)} ${widget.unit}`
-      : `${formatNumber(widget.subjectMin, locale)}–${formatNumber(widget.subjectMax, locale)} ${widget.unit}`;
+      ? `${formatNumber(widget.subjectMin)} ${widget.unit}`
+      : `${formatNumber(widget.subjectMin)}–${formatNumber(widget.subjectMax)} ${widget.unit}`;
 
   return (
     <div
@@ -127,7 +127,7 @@ export function ScaleComparisonWidget({
               </span>
             </span>
             <span className="tabular-nums font-semibold">
-              ~{formatNumber(refValue, locale)} {widget.unit}
+              ~{formatNumber(refValue)} {widget.unit}
             </span>
           </div>
           <div className="h-3 w-full overflow-hidden rounded-full bg-[#e9e3d5]">

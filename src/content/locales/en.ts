@@ -204,7 +204,6 @@ export interface UiCopy {
       specimenPendingLabel: string;
       traitName: string;
       evolutionaryContext: string;
-      claimsSummaryLabel: string;
     };
     navigation: {
       whyWeKnowThis: string;
@@ -547,7 +546,6 @@ export const uiCopyEn: UiCopy = {
       specimenPendingLabel: 'Catalog reference (specimen record pending)',
       traitName: 'Adaptive Trait',
       evolutionaryContext: 'Evolutionary Context',
-      claimsSummaryLabel: 'Supported Claims in This Chapter',
     },
     navigation: {
       whyWeKnowThis: 'Why do we know this?',
@@ -902,7 +900,6 @@ export const uiCopyEs: UiCopy = {
       specimenPendingLabel: 'Referencia de catálogo (registro pendiente)',
       traitName: 'Rasgo adaptativo',
       evolutionaryContext: 'Contexto evolutivo',
-      claimsSummaryLabel: 'Afirmaciones respaldadas en este capítulo',
     },
     navigation: {
       whyWeKnowThis: '¿Por qué sabemos esto?',

@@ -83,7 +83,7 @@ function ChapterFrame({
   return (
     <article
       id={`chapter-${chapter.id}`}
-      className={`min-w-0 scroll-mt-48 overflow-hidden rounded-3xl border bg-[#F5F1E9] p-5 text-[#182E2C] shadow-xl sm:p-8 md:scroll-mt-36 ${CHAPTER_ACCENT_CLASS[chapter.kind]}`}
+      className={`min-w-0 scroll-mt-32 overflow-hidden rounded-3xl border bg-[#F5F1E9] p-5 text-[#182E2C] shadow-xl sm:p-8 md:scroll-mt-36 ${CHAPTER_ACCENT_CLASS[chapter.kind]}`}
       data-testid={`story-chapter-${chapter.id}`}
       data-chapter-kind={chapter.kind}
     >

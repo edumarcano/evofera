@@ -63,6 +63,24 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page.locator('[data-testid="specimen-card-mor-1125"]')).toBeVisible();
   await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
+  // Verify T. rex visual-first pilot widgets, interactive toggles, jump strip, and explore-next bridge
+  await expect(page.locator('[data-testid="story-wow-fact"]')).toBeVisible();
+  await expect(page.locator('[data-testid="story-quick-stats"]')).toBeVisible();
+  await expect(page.locator('[data-testid="story-chapter-jump-nav"]')).toBeVisible();
+  await expect(page.locator('[data-testid="widget-scale-comparison-trex-adult-mass-vs-car"]')).toBeVisible();
+  await expect(page.locator('[data-testid="widget-range-meter-trex-bite-force-models"]')).toContainText('8.5–34.5 kN');
+  await expect(page.locator('[data-testid="widget-completeness-matrix-trex-adult-anatomy-overview"]')).toBeVisible();
+  await expect(page.locator('[data-testid="story-explore-next"]')).toBeVisible();
+
+  const bRexToggle = page.locator('[data-testid="reveal-toggle-trex-b-rex-bonus"]');
+  await expect(bRexToggle).toHaveAttribute('aria-expanded', 'false');
+  await bRexToggle.click();
+  await expect(bRexToggle).toHaveAttribute('aria-expanded', 'true');
+
+  const debateStage = page.locator('[data-testid="growth-arc-stage-trex-growth-curve-1"]');
+  await debateStage.click();
+  await expect(debateStage).toHaveAttribute('aria-pressed', 'true');
+
   // Open T. rex Nanotyrannus debate chapter Evidence Drawer & verify DOI citations
   await page.click('[data-testid="chapter-evidence-btn-growth-and-nanotyrannus-debate"]');
   const drawer = page.locator('[data-testid="evidence-drawer"]');
@@ -192,6 +210,7 @@ test('mobile half-sheet carousel exposes accessible T. rex story link and 360px 
   const carouselStoryLink = page
     .locator('[data-testid="mobile-species-carousel"] [data-testid="open-story-tyrannosaurus-rex"]');
   await expect(carouselStoryLink).toBeVisible();
+  await expect(carouselStoryLink).toBeInViewport();
   const box = await carouselStoryLink.boundingBox();
   expect(box).not.toBeNull();
   expect(box!.height).toBeGreaterThanOrEqual(44);

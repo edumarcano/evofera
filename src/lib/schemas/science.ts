@@ -255,7 +255,14 @@ export const StoryWidgetSchema = z.discriminatedUnion('kind', [
     .refine((v) => v.subjectMax >= v.subjectMin, {
       message: 'subjectMax must be greater than or equal to subjectMin',
       path: ['subjectMax'],
-    }),
+    })
+    .refine(
+      (v) => (v.metric === 'mass_kg' ? v.unit === 'kg' : v.unit === 'm'),
+      {
+        message: 'scale_comparison unit must match metric (mass_kg -> kg, length_m/height_m -> m)',
+        path: ['unit'],
+      }
+    ),
   z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     kind: z.literal('range_meter'),
@@ -301,22 +308,30 @@ export const StoryWidgetSchema = z.discriminatedUnion('kind', [
       .min(2),
     debateNote: LocalizedTextSchema.optional(),
   }),
-  z.object({
-    id: z.string().regex(/^[a-z0-9-]+$/),
-    kind: z.literal('completeness_matrix'),
-    title: LocalizedTextSchema,
-    specimenLabel: LocalizedTextSchema.optional(),
-    zones: z
-      .array(
-        z.object({
-          zone: SkeletalZoneSchema,
-          status: z.enum(['recovered', 'partial', 'unknown']),
-          note: LocalizedTextSchema.optional(),
-        })
-      )
-      .min(3),
-    summaryNote: LocalizedTextSchema.optional(),
-  }),
+  z
+    .object({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      kind: z.literal('completeness_matrix'),
+      title: LocalizedTextSchema,
+      specimenLabel: LocalizedTextSchema.optional(),
+      zones: z
+        .array(
+          z.object({
+            zone: SkeletalZoneSchema,
+            status: z.enum(['recovered', 'partial', 'unknown']),
+            note: LocalizedTextSchema.optional(),
+          })
+        )
+        .min(3),
+      summaryNote: LocalizedTextSchema.optional(),
+    })
+    .refine(
+      (v) => new Set(v.zones.map((z) => z.zone)).size === v.zones.length,
+      {
+        message: 'completeness_matrix zones must be unique',
+        path: ['zones'],
+      }
+    ),
   z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     kind: z.literal('reveal_card'),
