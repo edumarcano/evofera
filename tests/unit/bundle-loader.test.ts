@@ -7,6 +7,7 @@ import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { getUiCopy } from '@/content/locales/en';
 import { describe, expect, it } from 'vitest';
 import { findColocatedSpecimens, specimensToGeoJson } from '@/components/fossil/specimen-geo';
+import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
 import {
   buildContentRegistry,
   CONTENT_REGISTRY,
@@ -60,8 +61,8 @@ function bundle(speciesSlug = 'synthetic-species'): SpeciesBundle {
 describe('published species bundles', () => {
   it('adds a sparse species and appends it only to the new registry', () => {
     const added = bundle();
-    const baseline = buildContentRegistry([]);
-    const registry = buildContentRegistry([added]);
+    const baseline = buildContentRegistry(PUBLISHED_SPECIES_BUNDLES);
+    const registry = buildContentRegistry([...PUBLISHED_SPECIES_BUNDLES, added]);
     expect(getSpeciesBySlug(added.speciesSlug, registry)).toEqual(added.summary);
     expect(getStoryForSpecies(added.speciesSlug, registry)).toEqual(added.story);
     expect(getSpecimensForSpecies(added.speciesSlug, registry)).toEqual(added.specimens);
@@ -98,7 +99,11 @@ describe('published species bundles', () => {
     const other = bundle();
     const legacy = getSpeciesBySlug(legacySlug)!;
     other.story.chapters[0].mediaId = legacy.silhouetteMediaId;
-    const registry = buildContentRegistry([replacement, other]);
+    const registry = buildContentRegistry([
+      ...PUBLISHED_SPECIES_BUNDLES.filter((b) => b.speciesSlug !== legacySlug),
+      replacement,
+      other,
+    ]);
     expect(getSpeciesBySlug(legacySlug, registry)).toEqual(replacement.summary);
     expect(getStoryForSpecies(legacySlug, registry)).toEqual(replacement.story);
     expect(getSpecimensForSpecies(legacySlug, registry)).toEqual(replacement.specimens);
@@ -111,23 +116,35 @@ describe('published species bundles', () => {
 
   it('rejects duplicate slugs, specimen IDs and media IDs', () => {
     const first = bundle();
-    expect(() => buildContentRegistry([first, first])).toThrow(/Duplicate bundle species slug/);
+    expect(() => buildContentRegistry([...PUBLISHED_SPECIES_BUNDLES, first, first])).toThrow(
+      /Duplicate bundle species slug/
+    );
     const second = bundle('second-species');
     second.specimens[0].id = first.specimens[0].id;
-    expect(() => buildContentRegistry([first, second])).toThrow(/Duplicate specimen id/);
+    expect(() => buildContentRegistry([...PUBLISHED_SPECIES_BUNDLES, first, second])).toThrow(
+      /Duplicate specimen id/
+    );
     const third = bundle('third-species');
     const asset = { ...CONTENT_REGISTRY.mediaAssets[0], id: 'synthetic-art' };
     first.mediaAssets = [asset];
     third.mediaAssets = [asset];
-    expect(() => buildContentRegistry([first, third])).toThrow(/Duplicate media asset id/);
+    expect(() => buildContentRegistry([...PUBLISHED_SPECIES_BUNDLES, first, third])).toThrow(
+      /Duplicate media asset id/
+    );
   });
 
   it('rejects mismatched ownership and snapshot context', () => {
     const foreign = bundle();
     foreign.specimens[0].speciesSlug = legacySlug;
-    expect(() => buildContentRegistry([foreign])).toThrow(/ownership/);
-    expect(() => buildContentRegistry([{ ...bundle(), targetSnapshotId: 'late-jurassic-150ma' }]))
-      .toThrow(/snapshot/);
+    expect(() => buildContentRegistry([...PUBLISHED_SPECIES_BUNDLES, foreign])).toThrow(
+      /ownership/
+    );
+    expect(() =>
+      buildContentRegistry([
+        ...PUBLISHED_SPECIES_BUNDLES,
+        { ...bundle(), targetSnapshotId: 'late-jurassic-150ma' },
+      ])
+    ).toThrow(/snapshot/);
   });
 
   it('requires coordinates exactly for mapped specimens and never plots missing locations', () => {

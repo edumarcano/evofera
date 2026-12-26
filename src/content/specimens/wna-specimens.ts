@@ -171,54 +171,6 @@ export const WNA_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
     },
   },
   {
-    id: 'usnm-2100',
-    catalogNumber: 'USNM V 2100',
-    speciesSlug: 'triceratops-horridus',
-    repository: 'Smithsonian National Museum of Natural History (NMNH)',
-    localityLabel: {
-      en: 'Niobrara County (historically Converse County), Wyoming, USA',
-      es: 'Condado de Niobrara (históricamente condado de Converse), Wyoming, EE. UU.',
-    },
-    formation: 'Lance Formation',
-    ageRangeMa: [68, 66.5],
-    localityPrecision: 'county',
-    coordinatesLonLat: [-104.47, 43.06],
-    preservedMaterial: {
-      en: 'Well-preserved Triceratops horridus skull preserving the brow horns, orbits, and solid parietosquamosal frill, missing the anterior snout portion.',
-      es: 'Cráneo bien preservado de Triceratops horridus que conserva los cuernos supraorbitales, las órbitas y la gola parietoescamosa maciza, aunque falta la porción anterior del hocico.',
-    },
-    reconstructedNote: {
-      en: 'The missing anterior rostrum was restored in plaster, and the skull served as a primary cranial reference in early composite Smithsonian Triceratops mounts (USNM PAL 500000 composite framework).',
-      es: 'El rostro anterior faltante fue restaurado en yeso, y el cráneo sirvió como referencia craneal principal en los primeros montajes compuestos de Triceratops del Smithsonian (armazón compuesto USNM PAL 500000).',
-    },
-    revealsNote: {
-      en: 'Documents classic Triceratops horridus Lance Formation cranial proportions, brow-horn curvature, and solid frill anatomy.',
-      es: 'Documenta las proporciones craneales clásicas de Triceratops horridus de la Formación Lance, la curvatura de los cuernos supraorbitales y la anatomía de la gola maciza.',
-    },
-    scientificEvaluation: {
-      status: 'observed',
-      verificationState: 'verified',
-      evidenceBasis:
-        'Smithsonian NMNH specimen record (USNM V 2100) and ceratopsian ontogenetic literature; mapped at Niobrara County centroid precision.',
-      citations: [
-        {
-          label: 'Smithsonian National Museum of Natural History (NMNH) Catalog Record: USNM V 2100',
-          url: 'https://n2t.net/ark:/65665/3ad1ec3da-127e-400b-aaf9-8ec0a69b36e5',
-        },
-        {
-          label:
-            'Horner, J. R., & Goodwin, M. B. (2006). Major cranial changes during Triceratops ontogeny. Proc. R. Soc. B, 273(1602), 2757–2761.',
-          url: 'https://doi.org/10.1098/rspb.2006.3643',
-          year: 2006,
-        },
-      ],
-      notes: {
-        en: 'Coordinates represent the generalized Niobrara County centroid reflecting historic Converse County collection records.',
-        es: 'Las coordenadas representan el centroide generalizado del condado de Niobrara, reflejando registros históricos del condado de Converse.',
-      },
-    },
-  },
-  {
     id: 'ndgs-2000',
     catalogNumber: 'NDGS 2000',
     nickname: 'Dakota',

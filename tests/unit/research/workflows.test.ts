@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { CONTENT_REGISTRY } from '../../../src/content/registry';
 import { main as cliMain, parseCliArgs, runHealthCheck } from '../../../scripts/research/cli';
 import type { HeadlessRunnerResult } from '../../../scripts/research/runners/types';
 import type { ResearchDraft } from '../../../scripts/research/schemas/draft';
@@ -127,7 +128,9 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
       useCache: false,
     });
     expect(sparse.status).toBe('completed');
-    expect(sparse.promotions[0]?.registrySpeciesCount).toBe(8);
+    expect(sparse.promotions[0]?.registrySpeciesCount).toBe(
+      CONTENT_REGISTRY.speciesSummaries.length + 1
+    );
   });
 
   it('enforces bounded concurrency <= 2 and isolates blocked/failed taxa in batch_add', async () => {

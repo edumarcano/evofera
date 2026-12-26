@@ -1869,6 +1869,37 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
         year: 1996,
         expectedPass: false,
       },
+      {
+        label: "D'Anastasio et al., 2022",
+        doi: '10.1038/s41598-022-08033-2',
+        authors: ['D’Anastasio', 'Cilli', 'Bacchia'],
+        year: 2022,
+        expectedPass: true,
+      },
+      {
+        label:
+          'Maiorino et al., 2013. Is Torosaurus Triceratops? Geometric Morphometric Evidence of Late Maastrichtian Ceratopsid Dinosaurs.',
+        doi: '10.1371/journal.pone.0081608',
+        authors: ['Maiorino', 'Farke', 'Kotsakis'],
+        year: 2013,
+        expectedPass: true,
+      },
+      {
+        label:
+          'Maiorino et al., 2014. Wrong year without parentheses.',
+        doi: '10.1371/journal.pone.0081608',
+        authors: ['Maiorino', 'Farke', 'Kotsakis'],
+        year: 2013,
+        expectedPass: false,
+      },
+      {
+        label:
+          'Smith et al., 2013. Wrong author without parentheses.',
+        doi: '10.1371/journal.pone.0081608',
+        authors: ['Maiorino', 'Farke', 'Kotsakis'],
+        year: 2013,
+        expectedPass: false,
+      },
     ];
 
     for (const c of cases) {

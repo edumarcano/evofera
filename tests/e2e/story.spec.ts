@@ -102,9 +102,9 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   // Open Triceratops squamosal evidence drawer & verify Farke DOI citation
   await page.click('[data-testid="chapter-evidence-btn-squamosal-lesions-and-combat"]');
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByText(/Farke, A\. A\./)).toBeVisible();
+  await expect(drawer.getByText(/Farke.*2009/).first()).toBeVisible();
   await expect(
-    drawer.locator('a[href="https://doi.org/10.1371/journal.pone.0004252"]')
+    drawer.locator('a[href="https://doi.org/10.1371/journal.pone.0004252"]').first()
   ).toBeVisible();
   await page.click('[data-testid="close-evidence-drawer-btn"]');
   await expect(drawer).toBeHidden();

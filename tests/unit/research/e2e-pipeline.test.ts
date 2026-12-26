@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildContentRegistry } from '../../../src/content/registry';
+import { PUBLISHED_SPECIES_BUNDLES } from '../../../src/content/bundles';
+import { buildContentRegistry, CONTENT_REGISTRY } from '../../../src/content/registry';
 import { SpeciesBundleSchema, type SpeciesBundle } from '../../../src/lib/schemas/science';
 import { resumeRun, runAddSpeciesWorkflow } from '../../../scripts/research/workflows/runner';
 import {
@@ -172,8 +173,14 @@ describe('Phase 5B Packet 6: Offline E2E Pipeline & CLI Regression Matrix', () =
     expect(stagedBundle.locale).toBe('en+es');
 
     // Shadow validation with buildContentRegistry succeeds and replaces the matching species bundle cleanly
-    const shadowRegistry = buildContentRegistry([stagedBundle]);
-    expect(shadowRegistry.speciesSummaries).toHaveLength(7);
+    const nextBundles = [
+      ...PUBLISHED_SPECIES_BUNDLES.filter((b) => b.speciesSlug !== stagedBundle.speciesSlug),
+      stagedBundle,
+    ];
+    const shadowRegistry = buildContentRegistry(nextBundles);
+    expect(shadowRegistry.speciesSummaries).toHaveLength(
+      CONTENT_REGISTRY.speciesSummaries.length
+    );
     expect(
       shadowRegistry.speciesSummaries.find((s) => s.slug === 'allosaurus-fragilis')
     ).toEqual(stagedBundle.summary);

@@ -52,15 +52,24 @@ export function citationLookup(evidence?: VerificationEvidenceBundle, seed: Cita
   };
 }
 
-// Punctuation, conjunction and casing differences do not change attribution.
+// Punctuation, apostrophe variants, conjunction, diacritics and casing do not change attribution.
 export function attributionKey(label: string): string {
-  return label.toLowerCase().replace(/&/g, ' and ').replace(/[.,()]/g, ' ').replace(/\s+/g, ' ').trim();
+  return label
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[.,()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function normalizeSurnameTokens(raw: string): string {
   return raw
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
     .toLowerCase()
     .replace(/[^a-z0-9\s'-]+/g, ' ')
     .replace(/\s+/g, ' ')
@@ -111,7 +120,9 @@ export function citationMatchesAuthoritative(
     return true;
   }
 
-  const apaMatch = trimmed.match(/^(.+?)\s*\((\d{4})[a-z]?\)(?:\.|\s|$)/);
+  const apaMatch =
+    trimmed.match(/^(.+?)\s*\((\d{4})[a-z]?\)(?:\.|\s|$)/) ??
+    trimmed.match(/^(.+?),\s*(\d{4})[a-z]?(?:\.\s+|$)/);
   if (!apaMatch) return false;
 
   const citedYear = Number(apaMatch[2]);
