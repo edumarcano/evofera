@@ -10,6 +10,7 @@ Before making changes, read `.remora/standards/engineering.md`, `.remora/standar
 | :--- | :--- | :--- |
 | Product vision, surfaces, UX, and design system | [docs/evofera/Evofera_Experience_Design_Blueprint_v1.md](docs/evofera/Evofera_Experience_Design_Blueprint_v1.md) | Preserve intact; visual assets in `docs/evofera/assets/` are unverified concept inspiration only |
 | Architecture decisions, product rationale, phases, limitations, and open questions | [docs/architecture.md](docs/architecture.md) | Update when architectural status, rationale, or phase scope changes |
+| Product context, handoff notes, and proposed post-Phase 6 roadmap | [docs/roadmap.md](docs/roadmap.md) | Proposals only; confirm approved scope in [docs/architecture.md](docs/architecture.md) before starting a milestone |
 | Repository quickstart | [README.md](README.md) | Keep minimal; link to canonical owners instead of duplicating details |
 | Remora harness standards and installation manifest | `.remora/` and `.agents/skills/` | Managed by `.remora/helpers/install.py`; do not hand-edit managed files |
 
