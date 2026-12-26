@@ -1,0 +1,447 @@
+{
+  "speciesSlug": "triceratops-horridus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied retrieval statistics, provenance checks and source manifest inspected."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Triceratops%20horridus&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent retrieval reports 41 occurrences and six specimen leads, none corresponding to USNM V 2100."
+    },
+    {
+      "sourceId": "doi-10-1073-pnas-1313334111",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104892/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Supports stratigraphic succession, transitional morphologies and alternative evolutionary interpretations."
+    },
+    {
+      "sourceId": "doi-10-1098-rspb-2006-3643",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1635501/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Documents ten skulls, four developmental stages, horn orientation and frill changes."
+    },
+    {
+      "sourceId": "doi-10-1126-sciadv-1500055",
+      "url": "https://doi.org/10.1126/sciadv.1500055",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Documents dental tissues, fullers, herbivory and three-dimensional wear reconstruction."
+    },
+    {
+      "sourceId": "doi-10-1098-rspb-2010-1444",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Reports 343 specimens and distinguishes sediment associations from ecological interpretations."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-2010-483632",
+      "url": "https://doi.org/10.1080/02724634.2010.483632",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly describes the proposed late development of frill openings and Torosaurus synonymy."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0032623",
+      "url": "https://doi.org/10.1371/journal.pone.0032623",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Publisher text independently confirms mature and immature individuals in both genera and the competing taxonomic interpretation."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0081608",
+      "url": "https://doi.org/10.1371/journal.pone.0081608",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Retrieved full-text passages and corresponding abstract support distinct cranial growth trajectories."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0004252",
+      "url": "https://doi.org/10.1371/journal.pone.0004252",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Publisher PDF independently confirms whole-frill lesion counts. Retrieved methods also document species pooling and lesion categories."
+    },
+    {
+      "sourceId": "doi-10-1038-s41598-022-08033-2",
+      "url": "https://doi.org/10.1038/s41598-022-08033-2",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicitly documents Big John's right squamosal, healing tissue and possible combat trauma."
+    },
+    {
+      "sourceId": "doi-10-1016-j-cretres-2023-105738",
+      "url": "https://doi.org/10.1016/j.cretres.2023.105738",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Confirms the eastern Wyoming Lance Formation bonebed and growth-related limb histology."
+    },
+    {
+      "sourceId": "paleobiology-database-2026-triceratops-horridus-occurrences-api-",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Triceratops%20horridus&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied occurrence data support the regional assignment and broad database age window. They do not establish the proposed Smithsonian specimen locality."
+    },
+    {
+      "sourceId": "smithsonian-national-museum-of-natural-history-nmnh-catalog-reco",
+      "url": "https://collections.nmnh.si.edu/search/paleo/?ark=ark:/65665/3ad1ec3da127e400baaf98ec0a69b36e5",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The retrieved content is a general collections search interface. Specimen metadata and gazetteer coordinates are absent."
+    },
+    {
+      "sourceId": "counter-oa-is-torosaurus-triceratops-geometric-morphometric-evid",
+      "url": "https://doi.org/10.1371/journal.pone.0081608",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicitly supports Torosaurus as a distinct taxon."
+    },
+    {
+      "sourceId": "counter-oa-exploring-the-ceratopsid-growth-record-a-comprehensiv",
+      "url": "https://doi.org/10.1016/j.cretres.2023.105738",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate retrieval of the limb histology study. Its truncated final sentence cannot establish a definitive taxonomic resolution."
+    },
+    {
+      "sourceId": "counter-oa-torosaurus-is-not-triceratops-ontogeny-in-chasmosauri",
+      "url": "https://doi.org/10.1371/journal.pone.0032623",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate retrieval of the 2012 ontogenetic reassessment."
+    },
+    {
+      "sourceId": "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis",
+      "url": "https://doi.org/10.1002/ar.70117",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Documents variable cranial histology in a subadult and cautions against overly simple maturity indicators."
+    },
+    {
+      "sourceId": "counter-epmc-let-them-fight-using-finite-element-analysis-to-det",
+      "url": "https://europepmc.org/article/PMC/PMC13616199",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Biomechanical simulations support several possible combat behaviors without resolving a unique fighting technique."
+    },
+    {
+      "sourceId": "counter-epmc-histological-and-chemical-diagnosis-of-a-combat-les",
+      "url": "https://europepmc.org/article/PMC/PMC8990019",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate abstract corroborates traumatic healing and the conditional combat interpretation."
+    },
+    {
+      "sourceId": "triceratops-horridus-paleoart",
+      "url": "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The Commons record confirms TotalDino and CC BY 4.0 for the reference PNG. The separate Evofera WebP and its creation history were unavailable for inspection."
+    },
+    {
+      "sourceId": "triceratops-horridus-silhouette",
+      "url": "https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The indexed PhyloPic record for this UUID confirms the species, Marie Aimée ALLARD and CC0 1.0. The local SVG and asserted build number were not independently inspected."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1073-pnas-1313334111",
+    "doi-10-1098-rspb-2006-3643",
+    "doi-10-1126-sciadv-1500055",
+    "doi-10-1098-rspb-2010-1444",
+    "doi-10-1080-02724634-2010-483632",
+    "doi-10-1371-journal-pone-0032623",
+    "doi-10-1371-journal-pone-0081608",
+    "doi-10-1371-journal-pone-0004252",
+    "doi-10-1038-s41598-022-08033-2",
+    "doi-10-1016-j-cretres-2023-105738",
+    "paleobiology-database-2026-triceratops-horridus-occurrences-api-",
+    "smithsonian-national-museum-of-natural-history-nmnh-catalog-reco",
+    "counter-oa-is-torosaurus-triceratops-geometric-morphometric-evid",
+    "counter-oa-exploring-the-ceratopsid-growth-record-a-comprehensiv",
+    "counter-oa-torosaurus-is-not-triceratops-ontogeny-in-chasmosauri",
+    "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis",
+    "counter-epmc-let-them-fight-using-finite-element-analysis-to-det",
+    "counter-epmc-histological-and-chemical-diagnosis-of-a-combat-les",
+    "triceratops-horridus-paleoart",
+    "triceratops-horridus-silhouette"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026-triceratops-horridus-occurrences-api-",
+        "doi-10-1073-pnas-1313334111",
+        "doi-10-1098-rspb-2006-3643",
+        "doi-10-1126-sciadv-1500055",
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "notes": "The scientific synthesis is supported. The 41 occurrences, one outlier and 72.2–66 Ma primary database window match retrieval statistics. The regional 68–66 Ma window overlaps. Exact species endpoints and presence at 70 Ma remain unconfirmed. The separate statement that paleoart was omitted conflicts with the payload."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-1500055"
+      ],
+      "notes": "The dental study documents complex preserved tissues and recessed chewing surfaces."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-1500055"
+      ],
+      "notes": "The three-dimensional model reconstructs tissue-mediated wear and fuller formation. Reduced friction is the proposed functional consequence."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643",
+        "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis"
+      ],
+      "notes": "The reported growth series directly documents reversed horn curvature and progressive compression of marginal frill bones."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2010-483632",
+        "doi-10-1371-journal-pone-0032623",
+        "doi-10-1371-journal-pone-0081608",
+        "counter-oa-is-torosaurus-triceratops-geometric-morphometric-evid",
+        "counter-oa-torosaurus-is-not-triceratops-ontogeny-in-chasmosauri"
+      ],
+      "notes": "The paywalled paper's accessible abstract states the late-fenestration hypothesis. The 2012 publisher text confirms both maturity classes in both genera, and the 2013 morphometric analysis supports separation. The uncertainty is justified."
+    },
+    {
+      "claimPath": "story.chapters[1].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643"
+      ],
+      "notes": "The 38 cm skull, short straight horn cores and scalloped posterior frill are explicitly documented."
+    },
+    {
+      "claimPath": "story.chapters[1].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643",
+        "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis"
+      ],
+      "notes": "Posterior horn curvature and triangular epoccipitals are documented. The size disclaimer should remain scoped to this staging scheme."
+    },
+    {
+      "claimPath": "story.chapters[1].stages[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643",
+        "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis"
+      ],
+      "notes": "Straightening brow horns and compressed epoccipitals are documented subadult characters. No universal size cutoff is needed."
+    },
+    {
+      "claimPath": "story.chapters[1].stages[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643"
+      ],
+      "notes": "Approximately two-metre adult skulls, anterior horn curvature and elongated marginal bones are documented. Continued remodeling is a reasonable interpretation of their later merger with the frill."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0004252",
+        "doi-10-1038-s41598-022-08033-2",
+        "counter-epmc-let-them-fight-using-finite-element-analysis-to-det"
+      ],
+      "notes": "Lesion distribution supports possible intraspecific combat. Alternative injury causes and multiple biomechanically plausible behaviors remain possible."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0004252"
+      ],
+      "notes": "The publisher PDF reports 10 affected and 59 unaffected Triceratops specimens, with 3 affected and 84 unaffected Centrosaurus specimens. These yield 10/69 and 3/87. Species pooling and both lesion categories are documented."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-022-08033-2",
+        "counter-epmc-histological-and-chemical-diagnosis-of-a-combat-les"
+      ],
+      "notes": "Microscopy directly identified new and healing bone around Big John's irregular right squamosal opening."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "notes": "The sample size and all four reported lithological associations match the study. Preference here refers to fossil occurrence by rock type."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "notes": "The study proposes floodplain versus river-associated habitat partitioning and reduced competition. The draft appropriately preserves the group-level inference."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1313334111"
+      ],
+      "notes": "The authors explicitly discuss anagenesis and a possible branching event. Neither mechanism is asserted as uniquely established."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1313334111"
+      ],
+      "notes": "The relative placement of the two morphospecies and the middle-unit transitional forms matches the Montana study."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1016-j-cretres-2023-105738",
+        "counter-oa-exploring-the-ceratopsid-growth-record-a-comprehensiv"
+      ],
+      "notes": "The abstract explicitly documents T. horridus from an eastern Wyoming Lance Formation bonebed and varying limb-bone tissues associated with histological stages."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "smithsonian-national-museum-of-natural-history-nmnh-catalog-reco",
+        "pbdb-independent",
+        "paleobiology-database-2026-triceratops-horridus-occurrences-api-",
+        "doi-10-1098-rspb-2006-3643",
+        "doi-10-1016-j-cretres-2023-105738"
+      ],
+      "notes": "The Smithsonian interface supplies no catalog record for USNM V 2100. The six PBDB leads concern different specimens. Wyoming and the Lance Formation are regionally plausible, but the specimen identification, historical county assignment, 68–66.5 Ma range, preserved anatomy, plaster restoration and composite-mount association remain unverified. The coordinate pair [-104.47, 43.06] lacks a gazetteer source. The cited ARK cannot substantiate the claimed centroid."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "triceratops-horridus-paleoart",
+        "doi-10-1073-pnas-1313334111",
+        "doi-10-1098-rspb-2006-3643",
+        "doi-10-1371-journal-pone-0032623"
+      ],
+      "notes": "The [Commons reference](https://commons.wikimedia.org/wiki/File:Triceratops_TD.png) confirms TotalDino and an acceptable CC BY 4.0 license permitting adaptations with attribution. The separate Evofera WebP, generation history and licensing chain could not be inspected. Its reconstruction label is appropriate. The asset remains in the payload and heroMediaId despite the summary's omission statement."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "triceratops-horridus-silhouette"
+      ],
+      "notes": "The [PhyloPic record](https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b) identifies Triceratops horridus, Marie Aimée ALLARD and the permitted CC0 1.0 dedication. The taxonomic attribution and license are supported. Build 564 and local file equivalence remain unchecked."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Remove the unsupported Smithsonian specimen, coordinates and dependent chapter references from publication until specimen-level documentation and a genuine gazetteer citation are available. The supplied PBDB leads provide alternative documented material.",
+    "Remove the provisional paleoart and its heroMediaId or establish the WebP's provenance and reconcile the summary with the actual media selection. Preserve the verified CC BY attribution and indicate any adaptations.",
+    "Retain the CC0 silhouette and verify local SVG equivalence before asserting a specific API build.",
+    "Retain the regional snapshot pairing and clarify that 72.2–66 Ma describes the primary PBDB retrieval window. Avoid presenting 70 Ma as a confirmed species occurrence.",
+    "Preserve the calibrated scientific uncertainty around Torosaurus, combat behavior, habitat preferences and evolutionary mechanisms.",
+    "Owner disposition (Packet 7, Option A): USNM V 2100 retained as uncertain/provisional pending structured Smithsonian NMNH API access (ARK link returns search UI); coordinates [-104.47, 43.06] disclosed as generalized Niobrara County centroid.",
+    "Owner disposition (Packet 7, Q4): Legacy provisional reference-guided hero plate (triceratops-horridus.webp, model_reconstruction) retained; stale summary omission sentence corrected prior to localization; local WebP not inspected by headless verifier.",
+    "Raw rev-2 automated verifier returned verdict=needs_revision solely on USNM V 2100 search UI, county-centroid citation, and local WebP/stale-omission wording (0 miscalibrated/unsupported scientific claims across 20/20 checks)."
+  ]
+}

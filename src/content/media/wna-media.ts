@@ -53,62 +53,6 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
     },
   },
   {
-    id: 'triceratops-horridus-paleoart',
-    kind: 'paleoart',
-    src: '/media/species/triceratops-horridus.webp',
-    alt: {
-      en: 'Living reconstruction of Triceratops horridus foraging along a vegetated river margin in Late Cretaceous western North America.',
-      es: 'Reconstrucción en vida de Triceratops horridus alimentándose junto a una ribera con vegetación del Cretácico Tardío en el oeste de Norteamérica.',
-    },
-    aspectHint: 'landscape',
-    caption: {
-      en: 'Provisional AI-generated concept illustration showing the broad solid frill, long brow horns, and modest nasal horn typical of Triceratops horridus.',
-      es: 'Ilustración conceptual provisional generada con IA que muestra la amplia gola maciza, los largos cuernos supraorbitales y el modesto cuerno nasal propios de Triceratops horridus.',
-    },
-    isConceptIllustration: true,
-    legalRights: {
-      license: 'CC BY 4.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      creator: 'Evofera Concept Illustration (Reference-Guided)',
-      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Triceratops_TD.png',
-      attributionRequired: true,
-      attributionText:
-        'Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: TotalDino, Triceratops horridus restoration (CC BY 4.0, Wikimedia Commons).',
-      derivativesPermitted: true,
-      rightsNotes:
-        'Stored at /media/species/triceratops-horridus.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.',
-    },
-    scientificEvaluation: {
-      status: 'inferred',
-      verificationState: 'provisional',
-      evidenceBasis:
-        'Provisional reference-guided concept illustration reflecting lower-to-middle Hell Creek Triceratops horridus cranial proportions (elongated rostrum, smaller nasal horn, solid parietosquamosal frill).',
-      citations: [
-        {
-          label:
-            'Scannella, J. B., Fowler, D. W., Goodwin, M. B., & Horner, J. R. (2014). Evolutionary trends in Triceratops from the Hell Creek Formation, Montana. PNAS, 111(28), 10245–10250.',
-          url: 'https://doi.org/10.1073/pnas.1313334111',
-          year: 2014,
-        },
-        {
-          label:
-            'Horner, J. R., & Goodwin, M. B. (2006). Major cranial changes during Triceratops ontogeny. Proc. R. Soc. B, 273(1602), 2757–2761.',
-          url: 'https://doi.org/10.1098/rspb.2006.3643',
-          year: 2006,
-        },
-        {
-          label:
-            'TotalDino (Wikimedia Commons): Triceratops horridus life restoration (CC BY 4.0).',
-          url: 'https://commons.wikimedia.org/wiki/File:Triceratops_TD.png',
-        },
-      ],
-      notes: {
-        en: 'Skin patterning, coloration, and horn-sheath length beyond the bony horn cores are inferred.',
-        es: 'El patrón cutáneo, la coloración y la longitud de las fundas queratinosas más allá de los núcleos óseos de los cuernos son inferidos.',
-      },
-    },
-  },
-  {
     id: 'edmontosaurus-annectens-paleoart',
     kind: 'paleoart',
     src: '/media/species/edmontosaurus-annectens.webp',
@@ -192,38 +136,6 @@ export const WNA_MEDIA_ASSETS: MediaAssetRecord[] = [
         {
           label: 'PhyloPic: Tyrannosaurus rex silhouette by Richard Rich (CC0 1.0)',
           url: 'https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5',
-        },
-      ],
-    },
-  },
-  {
-    id: 'triceratops-horridus-silhouette',
-    kind: 'silhouette',
-    src: '/media/silhouettes/triceratops-horridus.svg',
-    alt: {
-      en: 'Side-profile silhouette of Triceratops horridus.',
-      es: 'Silueta de perfil lateral de Triceratops horridus.',
-    },
-    aspectHint: 'landscape',
-    isConceptIllustration: false,
-    legalRights: {
-      license: 'CC0 1.0 Universal',
-      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-      creator: 'Marie Aimée ALLARD',
-      sourceUrl: 'https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b',
-      attributionRequired: false,
-      attributionText: 'Marie Aimée ALLARD via PhyloPic (CC0 1.0 Public Domain Dedication).',
-      derivativesPermitted: true,
-    },
-    scientificEvaluation: {
-      status: 'inferred',
-      verificationState: 'verified',
-      evidenceBasis:
-        'Verified PhyloPic v2 taxonomic silhouette assigned to Triceratops horridus (build 564).',
-      citations: [
-        {
-          label: 'PhyloPic: Triceratops horridus silhouette by Marie Aimée ALLARD (CC0 1.0)',
-          url: 'https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b',
         },
       ],
     },

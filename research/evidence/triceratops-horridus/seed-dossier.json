@@ -1,0 +1,287 @@
+{
+  "speciesSlug": "triceratops-horridus",
+  "binomialName": "Triceratops horridus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "ageRangeMa": [
+    72.2,
+    66
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      83.6,
+      66
+    ],
+    "primaryWindowMa": [
+      72.2,
+      66
+    ],
+    "outlierCount": 1
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US",
+      "CA"
+    ],
+    "matchedFormations": [
+      "Hell Creek",
+      "Lance",
+      "Scollard",
+      "Laramie",
+      "Dinosaur Park",
+      "Evanston"
+    ],
+    "paleoWithinBounds": null,
+    "reason": "Seeded from existing CONTENT_REGISTRY species and verification retrieval."
+  },
+  "formations": [
+    "Hell Creek",
+    "Lance",
+    "Scollard",
+    "Laramie",
+    "Dinosaur Park",
+    "Evanston"
+  ],
+  "occurrenceLeads": [],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "doi-10-1073-pnas-1313334111",
+      "title": "Evolutionary trends in\n <i>Triceratops</i>\n from the Hell Creek Formation, Montana",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104892/",
+      "doi": "10.1073/pnas.1313334111",
+      "year": 2014,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "87882061dbd51ca8e4e0dc6c170ab067673d65c06b9fef2fa8b2786a3d7532ee",
+      "extractedCharCount": 1270,
+      "excerpt": "Verified source reference: Evolutionary trends in\n <i>Triceratops</i>\n from the Hell Creek Formation, Montana."
+    },
+    {
+      "id": "doi-10-1098-rspb-2006-3643",
+      "title": "Major cranial changes during\n <i>Triceratops</i>\n ontogeny",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1635501/",
+      "doi": "10.1098/rspb.2006.3643",
+      "year": 2006,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+      "extractedCharCount": 1486,
+      "excerpt": "Verified source reference: Major cranial changes during\n <i>Triceratops</i>\n ontogeny."
+    },
+    {
+      "id": "doi-10-1126-sciadv-1500055",
+      "title": "Wear biomechanics in the slicing dentition of the giant horned dinosaur\n <i>Triceratops</i>",
+      "url": "https://doi.org/10.1126/sciadv.1500055",
+      "doi": "10.1126/sciadv.1500055",
+      "year": 2015,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "40c9762e725731d9c229b7bd3ff7d43ddf97bb826181be86c30dc753bc2460ad",
+      "extractedCharCount": 1504,
+      "excerpt": "Verified source reference: Wear biomechanics in the slicing dentition of the giant horned dinosaur\n <i>Triceratops</i>."
+    },
+    {
+      "id": "doi-10-1098-rspb-2010-1444",
+      "title": "Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/",
+      "doi": "10.1098/rspb.2010.1444",
+      "year": 2010,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715",
+      "extractedCharCount": 1550,
+      "excerpt": "Verified source reference: Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America."
+    },
+    {
+      "id": "doi-10-1080-02724634-2010-483632",
+      "title": "<i>Torosaurus</i>Marsh, 1891, is<i>Triceratops</i>Marsh, 1889 (Ceratopsidae: Chasmosaurinae): synonymy through ontogeny",
+      "url": "https://doi.org/10.1080/02724634.2010.483632",
+      "doi": "10.1080/02724634.2010.483632",
+      "year": 2010,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "fed38af444e2e009d37f16d922067641fc2259e79a32f45e5fca7433bee4b4d8",
+      "extractedCharCount": 967,
+      "excerpt": "Verified source reference: <i>Torosaurus</i>Marsh, 1891, is<i>Triceratops</i>Marsh, 1889 (Ceratopsidae: Chasmosaurinae): synonymy through ontogeny."
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0032623",
+      "title": "Torosaurus Is Not Triceratops: Ontogeny in Chasmosaurine Ceratopsids as a Case Study in Dinosaur Taxonomy",
+      "url": "https://doi.org/10.1371/journal.pone.0032623",
+      "doi": "10.1371/journal.pone.0032623",
+      "year": 2012,
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "224d46eb3946044919e3652f465118b808187ad8a7d9fd8f0db5eee90fa8d84b",
+      "extractedCharCount": 51677,
+      "excerpt": "Verified source reference: Torosaurus Is Not Triceratops: Ontogeny in Chasmosaurine Ceratopsids as a Case Study in Dinosaur Taxonomy."
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0004252",
+      "title": "Evidence of Combat in Triceratops",
+      "url": "https://doi.org/10.1371/journal.pone.0004252",
+      "doi": "10.1371/journal.pone.0004252",
+      "year": 2009,
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "fd7a75846ebb77aa15458110f69d08f02e9a422da6ed08254faba2a67704b25a",
+      "extractedCharCount": 21398,
+      "excerpt": "Verified source reference: Evidence of Combat in Triceratops."
+    },
+    {
+      "id": "doi-10-1038-382706a0",
+      "title": "Bite-force estimation for Tyrannosaurus rex from tooth-marked bones",
+      "url": "https://doi.org/10.1038/382706a0",
+      "doi": "10.1038/382706a0",
+      "year": 1996,
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Verified source reference: Bite-force estimation for Tyrannosaurus rex from tooth-marked bones."
+    },
+    {
+      "id": "smithsonian-national-museum-of-natural-history-nmnh-catalog-reco",
+      "title": "Smithsonian National Museum of Natural History (NMNH) Catalog Record: USNM V 2100",
+      "url": "https://collections.nmnh.si.edu/search/paleo/?ark=ark:/65665/3ad1ec3da127e400baaf98ec0a69b36e5",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": "9bd9ea55e8c3eebdb51ab4d2230f1b02e63fa4a52667b85efc02e3bf4d91f9ce",
+      "extractedCharCount": 8187,
+      "excerpt": "Verified source reference: Smithsonian National Museum of Natural History (NMNH) Catalog Record: USNM V 2100."
+    },
+    {
+      "id": "counter-oa-is-torosaurus-triceratops-geometric-morphometric-evid",
+      "title": "Is Torosaurus Triceratops? Geometric Morphometric Evidence of Late Maastrichtian Ceratopsid Dinosaurs",
+      "url": "https://doi.org/10.1371/journal.pone.0081608",
+      "doi": "10.1371/journal.pone.0081608",
+      "year": 2013,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "7b567346a8d77c68f485a4f15507fa8ca032c8975d21dcf23c65b2588a449900",
+      "extractedCharCount": 1526,
+      "excerpt": "Verified source reference: Is Torosaurus Triceratops? Geometric Morphometric Evidence of Late Maastrichtian Ceratopsid Dinosaurs."
+    },
+    {
+      "id": "counter-oa-exploring-the-ceratopsid-growth-record-a-comprehensiv",
+      "title": "Exploring the ceratopsid growth record: A comprehensive osteohistological analysis of Triceratops (Ornithischia: Ceratopsidae) and its implications for growth and ontogeny",
+      "url": "https://doi.org/10.1016/j.cretres.2023.105738",
+      "doi": "10.1016/j.cretres.2023.105738",
+      "year": 2023,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "a424b39c85feb3e2654eca65dba9e8181c35b34acbf840f8220a627762f791ba",
+      "extractedCharCount": 1814,
+      "excerpt": "Verified source reference: Exploring the ceratopsid growth record: A comprehensive osteohistological analysis of Triceratops (Ornithischia: Ceratopsidae) and its implications for growth and ontogeny."
+    },
+    {
+      "id": "counter-oa-torosaurus-is-not-triceratops-ontogeny-in-chasmosauri",
+      "title": "Torosaurus Is Not Triceratops: Ontogeny in Chasmosaurine Ceratopsids as a Case Study in Dinosaur Taxonomy",
+      "url": "https://doi.org/10.1371/journal.pone.0032623",
+      "doi": "10.1371/journal.pone.0032623",
+      "year": 2012,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "aa7063e1212233f621886389b22a1a7b688b29a0729e69394f3600f2581377e2",
+      "extractedCharCount": 1934,
+      "excerpt": "Verified source reference: Torosaurus Is Not Triceratops: Ontogeny in Chasmosaurine Ceratopsids as a Case Study in Dinosaur Taxonomy."
+    },
+    {
+      "id": "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis",
+      "title": "An osteohistological analysis of Triceratops (Ornithischia: Ceratopsidae) cranial ornamentation",
+      "url": "https://doi.org/10.1002/ar.70117",
+      "doi": "10.1002/ar.70117",
+      "year": 2025,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "08edd0e3c08d3c503de0864bdf18706d89fecad835eb5b9526c6472ed9c41a2c",
+      "extractedCharCount": 1973,
+      "excerpt": "Verified source reference: An osteohistological analysis of Triceratops (Ornithischia: Ceratopsidae) cranial ornamentation."
+    },
+    {
+      "id": "counter-epmc-let-them-fight-using-finite-element-analysis-to-det",
+      "title": "Let them fight: using finite element analysis to determine combative evolutionary drivers of ceratopsian (Dinosauria: Ornithischia) horns.",
+      "url": "https://europepmc.org/article/PMC/PMC13616199",
+      "doi": "10.7717/peerj.21728",
+      "year": 2026,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "526ed1698f5300198a2d4723a7756f2a6aa8f4a00b80d613e1b4357c2be03692",
+      "extractedCharCount": 1888,
+      "excerpt": "Verified source reference: Let them fight: using finite element analysis to determine combative evolutionary drivers of ceratopsian (Dinosauria: Ornithischia) horns.."
+    },
+    {
+      "id": "counter-epmc-histological-and-chemical-diagnosis-of-a-combat-les",
+      "title": "Histological and chemical diagnosis of a combat lesion in Triceratops.",
+      "url": "https://europepmc.org/article/PMC/PMC8990019",
+      "doi": "10.1038/s41598-022-08033-2",
+      "year": 2022,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "7d81a9971efb431f8193586a5ebc73d0e62d5d3aceafbb3a5a32d6f2aceb1db6",
+      "extractedCharCount": 1312,
+      "excerpt": "Verified source reference: Histological and chemical diagnosis of a combat lesion in Triceratops.."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "triceratops-horridus-paleoart",
+      "title": "Living reconstruction of Triceratops horridus foraging along a vegetated river margin in Late Cretaceous western North America.",
+      "url": "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png",
+      "sourceName": "Evofera Concept Illustration (Reference-Guided)",
+      "creator": "Evofera Concept Illustration (Reference-Guided)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png"
+    },
+    {
+      "id": "triceratops-horridus-silhouette",
+      "title": "Side-profile silhouette of Triceratops horridus.",
+      "url": "https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b",
+      "sourceName": "Marie Aimée ALLARD",
+      "creator": "Marie Aimée ALLARD",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b"
+    }
+  ],
+  "generatedAt": "2026-12-26T14:36:55.656Z"
+}

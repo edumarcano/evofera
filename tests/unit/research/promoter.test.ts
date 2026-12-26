@@ -2,7 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { getSpeciesBySlug, getSpecimensForSpecies, getStoryForSpecies } from '../../../src/content/registry';
+import {
+  CONTENT_REGISTRY,
+  getSpeciesBySlug,
+  getSpecimensForSpecies,
+  getStoryForSpecies,
+} from '../../../src/content/registry';
 import { SpeciesBundleSchema, type MediaAssetRecord, type SpeciesBundle } from '../../../src/lib/schemas/science';
 import {
   acquireIntegrationLock,
@@ -390,7 +395,9 @@ describe('Phase 5B Packet 5: Lock-safe Promoter & Shadow Registry Validation', (
     const writtenDossier = fs.readFileSync(res.evidenceFiles.seedDossierPath, 'utf8');
     expect(writtenDossier).not.toContain('secret-token-123');
     expect(writtenDossier).not.toContain('my-secret-value');
-    expect(res.registrySpeciesCount).toBe(8);
+    expect(res.registrySpeciesCount).toBe(
+      CONTENT_REGISTRY.speciesSummaries.length + 1
+    );
   });
 
   it('promotes live with deterministic index.ts, sanitized evidence, and lock release', () => {
@@ -430,7 +437,9 @@ describe('Phase 5B Packet 5: Lock-safe Promoter & Shadow Registry Validation', (
       evidenceRoot,
       allowUpdate: true,
     });
-    expect(updated.registrySpeciesCount).toBe(8);
+    expect(updated.registrySpeciesCount).toBe(
+      CONTENT_REGISTRY.speciesSummaries.length + 1
+    );
   });
 
   it('rejects active advisory lockfile and breaks stale or dead-PID locks', () => {
@@ -594,6 +603,8 @@ describe('Phase 5B Packet 5: Lock-safe Promoter & Shadow Registry Validation', (
       evidenceRoot,
       publicDir,
     });
-    expect(okMedia.registrySpeciesCount).toBe(8);
+    expect(okMedia.registrySpeciesCount).toBe(
+      CONTENT_REGISTRY.speciesSummaries.length + 1
+    );
   });
 });

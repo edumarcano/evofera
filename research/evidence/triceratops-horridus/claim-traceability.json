@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "triceratops-horridus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2026-12-26T16:48:29.196Z",
+  "draftSha256": "194d0f2131a4d283bb92eb4eae04ecaedd9308606f682f1c133b77b72587834b",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "Its brow horns changed direction as it grew, and its teeth developed cutting surfaces through wear. Two prominent brow horns, a nasal horn and a massive bony frill give Triceratops its distinctive profile. The shape of the horns and frill changed considerably during growth. [dietCategory: herbivore] This Late Cretaceous herbivore had teeth suited to slicing tough vegetation. Regional fossil distributions suggest that horned dinosaurs often occupied floodplain habitats away from river channels.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1313334111",
+        "https://doi.org/10.1098/rspb.2006.3643",
+        "https://doi.org/10.1126/sciadv.1500055",
+        "https://doi.org/10.1098/rspb.2010.1444",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Triceratops%20horridus&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1313334111",
+        "10.1098/rspb.2006.3643",
+        "10.1126/sciadv.1500055",
+        "10.1098/rspb.2010.1444"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026-triceratops-horridus-occurrences-api-",
+        "doi-10-1073-pnas-1313334111",
+        "doi-10-1098-rspb-2006-3643",
+        "doi-10-1126-sciadv-1500055",
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "sourceSha256s": [
+        "8a81ed5f6b32312f1a6477093c5369776b24830f79ee3e116b1c5afee99753c5",
+        "87882061dbd51ca8e4e0dc6c170ab067673d65c06b9fef2fa8b2786a3d7532ee",
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+        "40c9762e725731d9c229b7bd3ff7d43ddf97bb826181be86c30dc753bc2460ad",
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Fossil Triceratops teeth preserve a complex arrangement of dental tissues and recessed areas along their cutting surfaces.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/sciadv.1500055"
+      ],
+      "citedDois": [
+        "10.1126/sciadv.1500055"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-1500055"
+      ],
+      "sourceSha256s": [
+        "40c9762e725731d9c229b7bd3ff7d43ddf97bb826181be86c30dc753bc2460ad"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "A three-dimensional wear model indicates that the tissues wore at different rates, producing recesses that reduced friction as the teeth sliced tough plant material.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/sciadv.1500055"
+      ],
+      "citedDois": [
+        "10.1126/sciadv.1500055"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-1500055"
+      ],
+      "sourceSha256s": [
+        "40c9762e725731d9c229b7bd3ff7d43ddf97bb826181be86c30dc753bc2460ad"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The Triceratops growth series includes juveniles with backward-curving brow horns and adults with forward-curving horns. The small bones bordering the frill become progressively flatter across the series.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2006.3643"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2006.3643"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643",
+        "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis"
+      ],
+      "sourceSha256s": [
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+        "08edd0e3c08d3c503de0864bdf18706d89fecad835eb5b9526c6472ed9c41a2c"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "One hypothesis proposes that openings developed in the frill of very old Triceratops, producing the appearance of Torosaurus. Other researchers identified both mature and immature individuals in each genus using skull features and bone fusion. An independent analysis of skull shape in 2013 also supported separate genera.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2010.483632",
+        "https://doi.org/10.1371/journal.pone.0032623",
+        "https://doi.org/10.1371/journal.pone.0081608"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2010.483632",
+        "10.1371/journal.pone.0032623",
+        "10.1371/journal.pone.0081608"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2010-483632",
+        "doi-10-1371-journal-pone-0032623",
+        "doi-10-1371-journal-pone-0081608",
+        "counter-oa-is-torosaurus-triceratops-geometric-morphometric-evid",
+        "counter-oa-torosaurus-is-not-triceratops-ontogeny-in-chasmosauri"
+      ],
+      "sourceSha256s": [
+        "fed38af444e2e009d37f16d922067641fc2259e79a32f45e5fca7433bee4b4d8",
+        "6322b0e2a3891d1cddb072c8ac69abe55bde2a2b8770279e4aaca5d35c1fd7df",
+        "d3dfc71cf5b9378b11af6455e2b4aab0b1693d04bbd6b8c5ee975fdcc659c1c1",
+        "7b567346a8d77c68f485a4f15507fa8ca032c8975d21dcf23c65b2588a449900"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].stages[0]",
+      "claimTextEn": "Baby (38 cm skull in the studied sample): The smallest skull had short, straight brow horns and a deeply scalloped rear edge to its frill.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2006.3643",
+        "https://doi.org/10.1080/02724634.2010.483632",
+        "https://doi.org/10.1371/journal.pone.0032623",
+        "https://doi.org/10.1371/journal.pone.0081608"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2006.3643",
+        "10.1080/02724634.2010.483632",
+        "10.1371/journal.pone.0032623",
+        "10.1371/journal.pone.0081608"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643"
+      ],
+      "sourceSha256s": [
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].stages[1]",
+      "claimTextEn": "Juvenile (No fixed skull-length threshold established): The brow horns curved backward. Small triangular bones called epoccipitals lined the frill margin in early juveniles.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2006.3643",
+        "https://doi.org/10.1080/02724634.2010.483632",
+        "https://doi.org/10.1371/journal.pone.0032623",
+        "https://doi.org/10.1371/journal.pone.0081608"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2006.3643",
+        "10.1080/02724634.2010.483632",
+        "10.1371/journal.pone.0032623",
+        "10.1371/journal.pone.0081608"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643",
+        "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis"
+      ],
+      "sourceSha256s": [
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+        "08edd0e3c08d3c503de0864bdf18706d89fecad835eb5b9526c6472ed9c41a2c"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].stages[2]",
+      "claimTextEn": "Subadult (No fixed skull-length threshold established): The brow horns straightened and the bones along the edge of the frill became flatter.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2006.3643",
+        "https://doi.org/10.1080/02724634.2010.483632",
+        "https://doi.org/10.1371/journal.pone.0032623",
+        "https://doi.org/10.1371/journal.pone.0081608"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2006.3643",
+        "10.1080/02724634.2010.483632",
+        "10.1371/journal.pone.0032623",
+        "10.1371/journal.pone.0081608"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643",
+        "counter-oa-an-osteohistological-analysis-of-triceratops-ornithis"
+      ],
+      "sourceSha256s": [
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+        "08edd0e3c08d3c503de0864bdf18706d89fecad835eb5b9526c6472ed9c41a2c"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].stages[3]",
+      "claimTextEn": "Adult (Skulls approximately 2 m long in the studied sample): Forward-curving brow horns and elongated, flattened epoccipitals characterize the adult skulls. Fusion of these bones into the frill margin suggests continued remodeling in older individuals.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2006.3643",
+        "https://doi.org/10.1080/02724634.2010.483632",
+        "https://doi.org/10.1371/journal.pone.0032623",
+        "https://doi.org/10.1371/journal.pone.0081608"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2006.3643",
+        "10.1080/02724634.2010.483632",
+        "10.1371/journal.pone.0032623",
+        "10.1371/journal.pone.0081608"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2006-3643"
+      ],
+      "sourceSha256s": [
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The distribution of skull lesions in Triceratops is consistent with combat between members of the same species. The evidence leaves the precise fighting behavior unresolved.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0004252",
+        "https://doi.org/10.1038/s41598-022-08033-2"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0004252",
+        "10.1038/s41598-022-08033-2"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0004252",
+        "doi-10-1038-s41598-022-08033-2",
+        "counter-epmc-let-them-fight-using-finite-element-analysis-to-det"
+      ],
+      "sourceSha256s": [
+        "858d61102aec11dd59039c14c4f6217acd783ece70cfc1e1ee66d94451584a37",
+        "7d81a9971efb431f8193586a5ebc73d0e62d5d3aceafbb3a5a32d6f2aceb1db6",
+        "526ed1698f5300198a2d4723a7756f2a6aa8f4a00b80d613e1b4357c2be03692"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "A comparison of the entire frill recorded lesions in 10 of 69 Triceratops specimens and 3 of 87 Centrosaurus specimens. The study combined Triceratops species and counted both reactive bone growth and fracture calluses.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0004252"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0004252"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0004252"
+      ],
+      "sourceSha256s": [
+        "858d61102aec11dd59039c14c4f6217acd783ece70cfc1e1ee66d94451584a37"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Microscopic examination of Big John's right squamosal, one of the bones forming the frill, revealed newly formed bone around an irregular opening.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-022-08033-2"
+      ],
+      "citedDois": [
+        "10.1038/s41598-022-08033-2"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-022-08033-2",
+        "counter-epmc-histological-and-chemical-diagnosis-of-a-combat-les"
+      ],
+      "sourceSha256s": [
+        "7d81a9971efb431f8193586a5ebc73d0e62d5d3aceafbb3a5a32d6f2aceb1db6"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "A study of 343 dinosaur specimens from Hell Creek and equivalent deposits found ceratopsians more often in mudstone, while hadrosaurs and Thescelosaurus were associated with sandstone. Tyrannosaurus rex showed no preference between the two rock types.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2010.1444"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2010.1444"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "sourceSha256s": [
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "These sediment associations suggest that ceratopsians favored floodplain habitats farther from rivers, while hadrosaurs spent more time near channels. Such differences may have reduced competition for food.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2010.1444"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2010.1444"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "sourceSha256s": [
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "The distribution of skull shapes through the Hell Creek Formation supports evolutionary change within Triceratops. Both transformation within a lineage and a possible branching event have been proposed.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1313334111"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1313334111"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1313334111"
+      ],
+      "sourceSha256s": [
+        "87882061dbd51ca8e4e0dc6c170ab067673d65c06b9fef2fa8b2786a3d7532ee"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "In the Montana sample, skulls assigned to T. horridus occur lower in the formation. T. prorsus occurs in the upper third, with intermediate skull shapes preserved in the middle unit.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1313334111"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1313334111"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1313334111"
+      ],
+      "sourceSha256s": [
+        "87882061dbd51ca8e4e0dc6c170ab067673d65c06b9fef2fa8b2786a3d7532ee"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "A bonebed in the Lance Formation of eastern Wyoming preserves T. horridus material. Microscopic study of Triceratops limb bones revealed differences in bone tissue associated with successive growth stages.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1016/j.cretres.2023.105738"
+      ],
+      "citedDois": [
+        "10.1016/j.cretres.2023.105738"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1016-j-cretres-2023-105738",
+        "counter-oa-exploring-the-ceratopsid-growth-record-a-comprehensiv"
+      ],
+      "sourceSha256s": [
+        "a424b39c85feb3e2654eca65dba9e8181c35b34acbf840f8220a627762f791ba"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "USNM V 2100 (Lance Formation): Well-preserved Triceratops horridus skull preserving the brow horns, orbits, and solid parietosquamosal frill, missing the anterior snout portion.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://n2t.net/ark:/65665/3ad1ec3da-127e-400b-aaf9-8ec0a69b36e5",
+        "https://doi.org/10.1098/rspb.2006.3643"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2006.3643"
+      ],
+      "inspectedSourceIds": [
+        "smithsonian-national-museum-of-natural-history-nmnh-catalog-reco",
+        "pbdb-independent",
+        "paleobiology-database-2026-triceratops-horridus-occurrences-api-",
+        "doi-10-1098-rspb-2006-3643",
+        "doi-10-1016-j-cretres-2023-105738"
+      ],
+      "sourceSha256s": [
+        "9bd9ea55e8c3eebdb51ab4d2230f1b02e63fa4a52667b85efc02e3bf4d91f9ce",
+        "8a81ed5f6b32312f1a6477093c5369776b24830f79ee3e116b1c5afee99753c5",
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+        "a424b39c85feb3e2654eca65dba9e8181c35b34acbf840f8220a627762f791ba"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "triceratops-horridus-paleoart: Living reconstruction of Triceratops horridus foraging along a vegetated river margin in Late Cretaceous western North America.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "triceratops-horridus-paleoart",
+        "doi-10-1073-pnas-1313334111",
+        "doi-10-1098-rspb-2006-3643",
+        "doi-10-1371-journal-pone-0032623"
+      ],
+      "sourceSha256s": [
+        "87882061dbd51ca8e4e0dc6c170ab067673d65c06b9fef2fa8b2786a3d7532ee",
+        "4b7e620f609e621d964d899c854b34ba9cb90543426c9b7e4949b8965cd09de1",
+        "6322b0e2a3891d1cddb072c8ac69abe55bde2a2b8770279e4aaca5d35c1fd7df"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "triceratops-horridus-silhouette: Side-profile silhouette of Triceratops horridus.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "triceratops-horridus-silhouette"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

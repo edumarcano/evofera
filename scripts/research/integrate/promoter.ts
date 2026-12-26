@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PUBLISHED_SPECIES_BUNDLES } from '../../../src/content/bundles';
 import {
   buildContentRegistry,
   type ContentRegistry,
@@ -692,7 +693,22 @@ export function promoteVerifiedSpecies(
       candidateBundle,
     ].sort((a, b) => a.speciesSlug.localeCompare(b.speciesSlug));
 
-    const shadowRegistry = buildContentRegistry(nextBundles);
+    // When promoting or staging against an isolated temp bundlesDir, shadow-validate
+    // against currently published bundles too so migrated species remain present.
+    const isCustomBundlesDir =
+      path.resolve(bundlesDir) !== path.resolve(DEFAULT_BUNDLES_DIR);
+    const shadowBundles = isCustomBundlesDir
+      ? [
+          ...PUBLISHED_SPECIES_BUNDLES.filter(
+            (b) =>
+              b.speciesSlug !== slug &&
+              !existingBundles.some((e) => e.speciesSlug === b.speciesSlug)
+          ),
+          ...nextBundles,
+        ].sort((a, b) => a.speciesSlug.localeCompare(b.speciesSlug))
+      : nextBundles;
+
+    const shadowRegistry = buildContentRegistry(shadowBundles);
 
     const bundleJson = `${JSON.stringify(candidateBundle, null, 2)}\n`;
     const dossierJson = `${JSON.stringify(validated.dossier, null, 2)}\n`;

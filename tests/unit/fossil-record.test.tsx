@@ -50,7 +50,7 @@ describe('Fossil specimen GeoJSON and co-location helpers', () => {
     const amnh = getSpecimenById('amnh-5060');
     expect(amnh).toBeDefined();
     const colocated = findColocatedSpecimens(amnh!, CONTENT_REGISTRY.specimens);
-    expect(colocated.map((s) => s.id)).toEqual(['usnm-2100', 'amnh-5060']);
+    expect([...colocated.map((s) => s.id)].sort()).toEqual(['amnh-5060', 'usnm-2100']);
 
     const pvsj407 = getSpecimenById('pvsj-407');
     expect(pvsj407).toBeDefined();
@@ -110,7 +110,7 @@ describe('SpecimenDetailTabs', () => {
     fireEvent.keyDown(screen.getByTestId('specimen-tab-reveals'), { key: 'End' });
     expect(screen.getByTestId('specimen-tabpanel-sources')).toBeTruthy();
     expect(document.activeElement).toBe(screen.getByTestId('specimen-tab-sources'));
-    expect(screen.getByText(/Horner, J\. R\., & Goodwin, M\. B\. \(2006\)/)).toBeTruthy();
+    expect(screen.getByText(/Horner.*Goodwin.*2006/)).toBeTruthy();
 
     // ArrowLeft -> Tab 3: What it reveals
     fireEvent.keyDown(screen.getByTestId('specimen-tab-sources'), { key: 'ArrowLeft' });

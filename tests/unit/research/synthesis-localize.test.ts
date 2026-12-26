@@ -1411,8 +1411,8 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
         hook: { en: 'Armored dinosaur.', es: 'Dinosaurio acorazado.' },
         distinguishingFeature: { en: 'Broad skull.', es: 'Cráneo ancho.' },
         ecologicalSummary: {
-          en: 'Ankylosaurus fossils and Ankylosaurus specimens illuminate Ankylosaurus anatomy. Ankylosaurus belonged to Ankylosauridae, Ankylosaurus possessed osteoderms, Ankylosaurus shared Hell Creek habitats, and how Ankylosaurus explored while Ankylosaurus walking remains unresolved.',
-          es: 'Los fósiles de Ankylosaurus y los especímenes de Ankylosaurus iluminan la anatomía de Ankylosaurus. Ankylosaurus perteneció a Ankylosauridae, Ankylosaurus poseía osteodermos, Ankylosaurus compartió hábitats de Hell Creek y cómo Ankylosaurus exploraba al caminar sigue sin resolver.',
+          en: 'Ankylosaurus fossils and Ankylosaurus specimens illuminate Ankylosaurus anatomy. Ankylosaurus belonged to Ankylosauridae, Ankylosaurus possessed osteoderms, Ankylosaurus shared Hell Creek habitats, and how Ankylosaurus explored while Ankylosaurus walking remains unresolved. Triceratops its frill, Triceratops offers clues, and Triceratops mounts show posture.',
+          es: 'Los fósiles de Ankylosaurus y los especímenes de Ankylosaurus iluminan la anatomía de Ankylosaurus. Ankylosaurus perteneció a Ankylosauridae, Ankylosaurus poseía osteodermos, Ankylosaurus compartió hábitats de Hell Creek y cómo Ankylosaurus exploraba al caminar sigue sin resolver. La gola de Triceratops, lo que Triceratops ofrece y los montajes de Triceratops muestran la postura.',
         } as { en: string; es?: string },
         scientificEvaluation: {
           status: 'inferred' as const,
