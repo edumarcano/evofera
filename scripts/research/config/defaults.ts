@@ -9,14 +9,15 @@ import type {
 } from '../types';
 
 /**
- * Provisional Phase 5B model defaults (not empirically validated optimal configurations).
- * Always resolved through `resolveModelConfig` so options, env vars, or JSON config can override them.
+ * Phase 6 calibrated model defaults (codex runner; owner-approved after the 4-way
+ * Ankylosaurus comparison and Waves C/D telemetry). Always resolved through
+ * `resolveModelConfig` so options, env vars, or JSON config can override them.
  */
 export const DEFAULT_MODEL_CONFIGS: Readonly<Record<WorkerRole, ModelConfig>> = {
   research: {
     provider: 'codex',
-    model: 'gpt-6-luna',
-    reasoningEffort: 'high',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'medium',
   },
   verify: {
     provider: 'codex',
@@ -49,7 +50,7 @@ export const DEFAULT_MAX_RETRIES = 1;
 
 export const DEFAULT_BUDGET_CAPS: Readonly<BudgetCaps> = {
   maxCalls: 24,
-  maxTokens: 600_000,
+  maxTokens: 1_500_000,
 };
 
 export const DEFAULT_PIPELINE_CONFIG: Readonly<PipelineConfig> = {

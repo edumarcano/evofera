@@ -2,7 +2,7 @@
 
 **Branch:** `docs/phase-6-closeout`  
 **Base:** `main` at `39f2201` (PRs `#24`, `#25`, `#27` through `#32` merged; [Issue #13](https://github.com/edumarcano/evofera/issues/13) closed via closeout)  
-**Scope:** Records Phase 6 live Codex telemetry, the four-way *Ankylosaurus* researcher comparison, species/specimen audit dispositions, *Nanotyrannus* framing reconciliation, `Q4` visual provenance review, bundle parity checks, operational lessons, and owner decisions pending on `scripts/research/config/defaults.ts`.
+**Scope:** Records Phase 6 live Codex telemetry, the four-way *Ankylosaurus* researcher comparison, species/specimen audit dispositions, *Nanotyrannus* framing reconciliation, `Q4` visual provenance review, bundle parity checks, operational lessons, and the owner-approved `scripts/research/config/defaults.ts` updates applied in PR `#33`.
 
 > **Validation vs. peer review:** Automated schema, build, parity, and LLM verification checks confirm structural integrity, citation grounding, and internal consistency. They do **not** constitute professional paleontological peer review.
 
@@ -18,7 +18,7 @@ Phase 6 delivered a single canonical `SpeciesBundle` JSON content architecture u
 | `Q2` | Option B (*Ankylosaurus* cleanup before publish) | Completed in PR `#29` (`82be268`). Mirrored `ankylosaurus-magniventris.webp` (`CC BY-SA 3.0`) and `ankylosaurus-magniventris.svg` (`CC0 1.0`), added ShareAlike attribution in `THIRD_PARTY_NOTICES.md`, and replaced hardcoded search counts with runtime registry counts. |
 | `Q3` | Option A (defer metadata i18n) | Deferred to a dedicated follow-up issue split out of Issue `#13` (`evidenceBasis`, `rightsNotes`, `attributionText`, `DatasetLicenseRecord.title`). |
 | `Q4` | Option A (opportunistic visual review) | Reviewed all `7` provisional AI concept plates. All `7` remain `model_reconstruction` / `provisional`; `stegosaurus-stenops.webp` keeps its upward-tilted tail-spike disclosure and is flagged as the primary candidate for a future open-licensed swap. |
-| `Q5` | Wave-gated ceilings + controlled comparison | Enforced per-wave owner approval pauses and left `scripts/research/config/defaults.ts` unchanged during Phase 6. Executed 4-way *Ankylosaurus* comparison with fixed `gpt-6.3-astra` (`medium`) verifier and `gpt-6-luna` (`medium`) localizer. |
+| `Q5` | Wave-gated ceilings + controlled comparison | Enforced per-wave owner approval pauses during Waves A–D and executed the 4-way *Ankylosaurus* comparison with fixed `gpt-6.3-astra` (`medium`) verifier and `gpt-6-luna` (`medium`) localizer. Following owner review, PR `#33` updated `defaults.ts` to `gpt-6.3-astra` (`medium`) research and `maxTokens: 1_500_000`. |
 | `Q6` | Standalone docs PR + manual physical mobile | Docs reconciliation landed first in PR `#24` (`51d9e90`). Physical iOS/Android hardware testing remains a separate manual release check outside automated CI exit criteria. |
 
 ### Merged Phase 6 Pull Requests
@@ -134,9 +134,9 @@ All `7` original AI-generated concept plates and the new *Ankylosaurus* Wikimedi
 
 ---
 
-## 8. Pipeline Lessons Learned and Recommendations for `defaults.ts`
+## 8. Pipeline Lessons Learned and Applied `defaults.ts` Updates
 
-`scripts/research/config/defaults.ts` was **not** modified during Phase 6. The empirical findings below inform an owner decision before the next live research wave:
+During wave execution (Packets 3 through 8), `scripts/research/config/defaults.ts` remained unchanged. After owner review of the empirical findings below, PR `#33` applied the approved defaults update.
 
 ### Observed Pipeline Friction
 
@@ -146,12 +146,12 @@ All `7` original AI-generated concept plates and the new *Ankylosaurus* Wikimedi
 4. **Heuristic ES parity checks:** `es-localizer.ts` required targeted `NON_EPITHET_ENGLISH_WORDS` and `ES_HEDGE_REGEX` additions (PRs `#28`, `#30`, `#31`, `#32`) to avoid false-positive English-epithet rejections on common verbs/prepositions and Spanish hedge phrases (`se desconoce`).
 5. **Telemetry caching gap:** Occasional runs reported `cachedTokens: 0` on calls that should match prompt prefixes, obscuring true uncached cost in budget tracking.
 
-### Recommended `scripts/research/config/defaults.ts` Changes (Pending Owner Approval)
+### Applied `scripts/research/config/defaults.ts` Updates (PR `#33`)
 
-| Setting | Current Default | Phase 6 Empirical Signal | Recommendation |
+| Setting | Prior Default | Phase 6 Empirical Signal | Applied Default |
 | :--- | :--- | :--- | :--- |
-| `DEFAULT_MODEL_CONFIGS.research` | `gpt-6-luna` (`high`) | `gpt-6.3-astra` (`medium`) won Arm D (`0` revisions, `21/21` supported, lowest uncached tokens) and completed Waves C/D cleanly. | Adopt `gpt-6.3-astra` (`medium`) **or** run periodic spot checks against `gpt-6.1-terra` (`high`) to retain model diversity with the verifier. |
-| `DEFAULT_MODEL_CONFIGS.verify` | `gpt-6.3-astra` (`medium`) | Caught spike-count typo, `Herrerasaurus` limb error, un-URLed books, and citation year drift. | Keep `gpt-6.3-astra` (`medium`). |
-| `DEFAULT_MODEL_CONFIGS.localize` | `gpt-6-luna` (`medium`) | Low token cost (`~15k` to `18k`/call) once heuristic regex fixes landed. | Keep `gpt-6-luna` (`medium`). |
-| `DEFAULT_BUDGET_CAPS.maxTokens` | `600,000` | Single citation-dense species migrations reached `825k` (`Edmontosaurus`), `1.20M` (`T. rex`), and `1.63M` (`Triceratops`). | Raise to `1,200,000` to `1,500,000` (keep `maxCalls` at `12` to `24` depending on revision tolerance). |
-| Physical mobile testing (`Q6`) | Unverified | Emulated Playwright viewports (`390x844`, `360x740`, `768x1024`) pass. | Run manual iOS/Android hardware verification as a separate release check. |
+| `DEFAULT_MODEL_CONFIGS.research` | `gpt-6-luna` (`high`) | `gpt-6.3-astra` (`medium`) won Arm D (`0` revisions, `21/21` supported, lowest uncached tokens) and completed Waves C/D cleanly. | `gpt-6.3-astra` (`medium`) (periodic spot checks against `gpt-6.1-terra` `high` remain optional for verifier diversity) |
+| `DEFAULT_MODEL_CONFIGS.verify` | `gpt-6.3-astra` (`medium`) | Caught spike-count typo, `Herrerasaurus` limb error, un-URLed books, and citation year drift. | `gpt-6.3-astra` (`medium`) (unchanged) |
+| `DEFAULT_MODEL_CONFIGS.localize` | `gpt-6-luna` (`medium`) | Low token cost (`~15k` to `18k`/call) once heuristic regex fixes landed. | `gpt-6-luna` (`medium`) (unchanged) |
+| `DEFAULT_BUDGET_CAPS.maxTokens` | `600,000` | Single citation-dense species migrations reached `825k` (`Edmontosaurus`), `1.20M` (`T. rex`), and `1.63M` (`Triceratops`). | `1,500,000` (`maxCalls: 24` unchanged) |
+| Physical mobile testing (`Q6`) | Unverified | Emulated Playwright viewports (`390x844`, `360x740`, `768x1024`) pass. | Manual iOS/Android hardware verification remains a separate release check |

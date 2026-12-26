@@ -417,8 +417,8 @@ describe('Phase 5B Packet 3B: Synthesis Prompts, Synthesizer, and Reviser', () =
     const result = await synthesizeSpecies(dossier, { runner });
     expect(result.modelConfig).toEqual({
       provider: 'codex',
-      model: 'gpt-6-luna',
-      reasoningEffort: 'high',
+      model: 'gpt-6.3-astra',
+      reasoningEffort: 'medium',
     });
     expect(result.draft.summary.heroMediaId).toBeUndefined();
     expect(result.draft.specimens).toHaveLength(1);
