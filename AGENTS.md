@@ -13,6 +13,8 @@ Before making changes, read `.remora/standards/engineering.md`, `.remora/standar
 | Repository quickstart | [README.md](README.md) | Keep minimal; link to canonical owners instead of duplicating details |
 | Remora harness standards and installation manifest | `.remora/` and `.agents/skills/` | Managed by `.remora/helpers/install.py`; do not hand-edit managed files |
 
+See [Evofera roadmap and agent handoff](docs/roadmap.md) for owner preferences, decision context and proposed post-Phase 6 priorities. Check approved scope in the architecture document before starting a milestone.
+
 ## Project Guardrails
 
 - **Static-export web architecture:** Keep the Next.js App Router application compatible with `output: 'export'` and zero runtime backend services. OpenLayers + `proj4` (`EPSG:8857`) powers Ancient Earth, and MapLibre GL JS powers the modern Fossil Record explorer.
