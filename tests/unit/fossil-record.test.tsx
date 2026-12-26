@@ -32,7 +32,10 @@ describe('Fossil specimen GeoJSON and co-location helpers', () => {
   it('converts verified specimens into GeoJSON Point features with precision metadata', () => {
     const geojson = specimensToGeoJson(CONTENT_REGISTRY.specimens);
     expect(geojson.type).toBe('FeatureCollection');
-    expect(geojson.features).toHaveLength(11);
+    const mappedSpecimens = CONTENT_REGISTRY.specimens.filter(
+      (s) => s.localityPrecision !== 'unmapped' && Boolean(s.coordinatesLonLat)
+    );
+    expect(geojson.features).toHaveLength(mappedSpecimens.length);
 
     const sue = geojson.features.find((f) => f.properties.id === 'fmnh-pr-2081');
     expect(sue?.geometry).toEqual({

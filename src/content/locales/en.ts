@@ -583,7 +583,7 @@ export const uiCopyEn: UiCopy = {
     clearLabel: 'Clear search',
     closeLabel: 'Close search',
     emptyPrompt:
-      'Type to search across 3 geologic epochs, 3 regional faunas, 7 dinosaur species, and 11 museum specimens.',
+      'Type to search across {epochs} geologic epochs, {regions} regional faunas, {species} dinosaur species, and {specimens} museum specimens.',
     noResults: 'No matching epochs, regions, species, or specimens found.',
     groups: {
       epochs: 'Geologic Epochs',
@@ -603,7 +603,7 @@ export const uiCopyEn: UiCopy = {
     principles: [
       {
         title: 'Legal vs. Scientific Separation',
-        body: 'The seven dinosaur scenes were generated with AI using anatomical references. They are provisional interpretations. Image licenses describe reuse rights, while the evidence notes explain scientific uncertainty.',
+        body: 'Evofera combines open-licensed paleoart with provisional AI-generated scenes guided by anatomical references. Image licenses describe reuse rights, while evidence notes explain scientific reliability and uncertainty.',
       },
       {
         title: 'Exact Plate Slices Without Invented Interpolation',
@@ -897,7 +897,7 @@ export const uiCopyEs: UiCopy = {
     clearLabel: 'Limpiar búsqueda',
     closeLabel: 'Cerrar búsqueda',
     emptyPrompt:
-      'Escribe para buscar entre 3 épocas geológicas, 3 faunas regionales, 7 especies de dinosaurios y 11 especímenes de museo.',
+      'Escribe para buscar entre {epochs} épocas geológicas, {regions} faunas regionales, {species} especies de dinosaurios y {specimens} especímenes de museo.',
     noResults: 'No se encontraron épocas, regiones, especies ni especímenes coincidentes.',
     groups: {
       epochs: 'Épocas geológicas',
@@ -917,7 +917,7 @@ export const uiCopyEs: UiCopy = {
     principles: [
       {
         title: 'Separación entre licencias legales y ciencia',
-        body: 'Las siete escenas de dinosaurios se generaron con IA a partir de referencias anatómicas. Son interpretaciones provisionales. Las licencias indican cómo se pueden reutilizar las imágenes y las notas científicas explican las incertidumbres.',
+        body: 'Evofera combina paleoarte con licencia abierta y escenas provisionales generadas con IA a partir de referencias anatómicas. Las licencias indican cómo se pueden reutilizar las imágenes y las notas de evidencia explican su confiabilidad e incertidumbre científica.',
       },
       {
         title: 'Cortes de placas exactos sin interpolación inventada',

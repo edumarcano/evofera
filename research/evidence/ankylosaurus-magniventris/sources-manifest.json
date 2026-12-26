@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "ankylosaurus-magniventris",
+  "generatedAt": "2026-12-26T08:09:08.811Z",
+  "sources": [
+    {
+      "id": "doi-10-1139-e04-043",
+      "title": "Redescription of\n <i>Ankylosaurus magniventris</i>\n Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America",
+      "url": "https://doi.org/10.1139/e04-043",
+      "doi": "10.1139/e04-043",
+      "year": 2004,
+      "authors": [
+        "Carpenter"
+      ],
+      "citationLabel": "Carpenter, 2004",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "386401bc04704f2482e84106619f421fdfe7df369abece16c54225d2ccd3a04f",
+      "extractedCharCount": 688,
+      "cacheRelativePath": "openalex/4839210e2a5c1fa279396ed9a0c83bf8.json",
+      "retrievedAt": "2026-12-26T08:09:08.553Z"
+    },
+    {
+      "id": "doi-10-1139-facets-2017-0063",
+      "title": "Unusual cranial and postcranial anatomy in the archetypal ankylosaur <i>Ankylosaurus magniventris</i>",
+      "url": "https://doi.org/10.1139/facets-2017-0063",
+      "doi": "10.1139/facets-2017-0063",
+      "year": 2017,
+      "authors": [
+        "Arbour",
+        "Mallon"
+      ],
+      "citationLabel": "Arbour and Mallon, 2017",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "contentSha256": "78a2b8e9e9ac8d5d28b46e6df60ab59b00f829f7fd5bed7422d477991886cd12",
+      "extractedCharCount": 702,
+      "cacheRelativePath": "primary/20caad6e48f195fa4821e2158b08585a.json",
+      "retrievedAt": "2026-12-26T08:09:08.559Z"
+    },
+    {
+      "id": "paleobiology-database-occurrence-139340",
+      "title": "Paleobiology Database, occurrence 139340",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=139340&show=coords,loc,strat,ages,ref",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "24f3911ba8f08dacac5e2e39532a8f7ab2dec62dfd7aa54ea7dcbf3d681ce336",
+      "extractedCharCount": 497,
+      "cacheRelativePath": "primary/2564cfd2d830852c77f8f7d27b953dfe.json",
+      "retrievedAt": "2026-12-26T08:09:08.811Z"
+    },
+    {
+      "id": "paleobiology-database-specimen-68847",
+      "title": "Paleobiology Database, specimen 68847",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=68847&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "fc917a79e7761b34df3461b77543d57786005fcf13d02467e8fe65bc6ced8002",
+      "extractedCharCount": 553,
+      "cacheRelativePath": "primary/6206df17ff33b0a2acd4bda6b53cecfb.json",
+      "retrievedAt": "2026-12-26T08:09:08.552Z"
+    },
+    {
+      "id": "paleobiology-database-specimen-18963",
+      "title": "Paleobiology Database, specimen 18963",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18963&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5faf99ae6ffd0c7e9b3cedd49df8f2ef5eab6d6306182e7bea65012c3401ec29",
+      "extractedCharCount": 511,
+      "cacheRelativePath": "primary/f9cf84807c2f5973cbe47fb0f3395cd2.json",
+      "retrievedAt": "2026-12-26T08:09:08.552Z"
+    },
+    {
+      "id": "counter-oa-unusual-cranial-and-postcranial-anatomy-in-the-archet",
+      "title": "Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris",
+      "url": "https://doi.org/10.1139/facets-2017-0063",
+      "doi": "10.1139/facets-2017-0063",
+      "year": 2017,
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "78a2b8e9e9ac8d5d28b46e6df60ab59b00f829f7fd5bed7422d477991886cd12",
+      "extractedCharCount": 702,
+      "cacheRelativePath": "openalex/b0ae710d4187713ab193665d8db150e8.json",
+      "retrievedAt": "2026-12-26T08:09:08.556Z"
+    },
+    {
+      "id": "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph",
+      "title": "A new southern Laramidian ankylosaurid, <i>Akainacephalus johnsoni</i> gen. et sp. nov., from the upper Campanian Kaiparowits Formation of southern Utah, USA.",
+      "url": "https://europepmc.org/article/PMC/PMC6063217",
+      "doi": "10.7717/peerj.5016",
+      "year": 2018,
+      "authors": [
+        "Wiersma",
+        "Irmis"
+      ],
+      "citationLabel": "Wiersma and Irmis, 2018",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "dc4f22c1ffac0de63ae01d7740ba4528ace5688270eea616f57eb7ec6f8bb785",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/6ad91e27fcff911ebc53564dcca680bb.json",
+      "retrievedAt": "2026-12-26T08:09:08.576Z"
+    }
+  ]
+}

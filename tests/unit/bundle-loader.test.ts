@@ -60,12 +60,13 @@ function bundle(speciesSlug = 'synthetic-species'): SpeciesBundle {
 describe('published species bundles', () => {
   it('adds a sparse species and appends it only to the new registry', () => {
     const added = bundle();
+    const baseline = buildContentRegistry([]);
     const registry = buildContentRegistry([added]);
     expect(getSpeciesBySlug(added.speciesSlug, registry)).toEqual(added.summary);
     expect(getStoryForSpecies(added.speciesSlug, registry)).toEqual(added.story);
     expect(getSpecimensForSpecies(added.speciesSlug, registry)).toEqual(added.specimens);
     expect(getRegionBySlug(regionSlug, registry)?.featuredSpeciesSlugs).toEqual([
-      ...getRegionBySlug(regionSlug)!.featuredSpeciesSlugs,
+      ...getRegionBySlug(regionSlug, baseline)!.featuredSpeciesSlugs,
       added.speciesSlug,
     ]);
     expect(getSpeciesBySlug(added.speciesSlug)).toBeUndefined();
