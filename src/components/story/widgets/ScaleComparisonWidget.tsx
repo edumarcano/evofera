@@ -15,19 +15,24 @@ import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
 
 type ScaleComparisonWidgetData = Extract<StoryWidget, { kind: 'scale_comparison' }>;
 
-function ReferenceIcon({ objectKey }: { objectKey: ReferenceObjectKey }) {
-  const cls = 'h-4 w-4 text-[#113536]';
+function ReferenceIcon({
+  objectKey,
+  className = 'h-5 w-5',
+}: {
+  objectKey: ReferenceObjectKey;
+  className?: string;
+}) {
   switch (objectKey) {
     case 'house_cat':
-      return <Cat className={cls} aria-hidden="true" />;
+      return <Cat className={className} aria-hidden="true" />;
     case 'adult_human':
-      return <User className={cls} aria-hidden="true" />;
+      return <User className={className} aria-hidden="true" />;
     case 'compact_car':
-      return <Car className={cls} aria-hidden="true" />;
+      return <Car className={className} aria-hidden="true" />;
     case 'pickup_truck':
-      return <Truck className={cls} aria-hidden="true" />;
+      return <Truck className={className} aria-hidden="true" />;
     case 'city_bus':
-      return <Bus className={cls} aria-hidden="true" />;
+      return <Bus className={className} aria-hidden="true" />;
   }
 }
 
@@ -49,16 +54,22 @@ export function ScaleComparisonWidget({
   const copy = getUiCopy(locale);
   const refSpec = REFERENCE_OBJECTS[widget.referenceObjectKey];
   const refValue = getReferenceMetricValue(widget.referenceObjectKey, widget.metric);
-  const chartMax = Math.max(widget.subjectMax, refValue) * 1.08;
 
+  const minCount = Math.floor(widget.subjectMin / refValue);
+  const maxCount = Math.ceil(widget.subjectMax / refValue);
+  const showPictogram = maxCount >= 1 && maxCount <= 10;
+
+  const chartMax = Math.max(widget.subjectMax, refValue) * 1.05;
   const subjectMinPct = Math.max(4, Math.min(100, (widget.subjectMin / chartMax) * 100));
-  const subjectMaxPct = Math.max(subjectMinPct, Math.min(100, (widget.subjectMax / chartMax) * 100));
-  const refPct = Math.max(3, Math.min(100, (refValue / chartMax) * 100));
+  const subjectMaxPct = Math.max(
+    subjectMinPct,
+    Math.min(100, (widget.subjectMax / chartMax) * 100)
+  );
+  const hasRange = widget.subjectMax > widget.subjectMin;
 
-  const subjectRangeLabel =
-    widget.subjectMin === widget.subjectMax
-      ? `${formatNumber(widget.subjectMin)} ${widget.unit}`
-      : `${formatNumber(widget.subjectMin)}–${formatNumber(widget.subjectMax)} ${widget.unit}`;
+  const subjectRangeLabel = hasRange
+    ? `${formatNumber(widget.subjectMin)}–${formatNumber(widget.subjectMax)} ${widget.unit}`
+    : `${formatNumber(widget.subjectMin)} ${widget.unit}`;
 
   return (
     <div
@@ -80,67 +91,93 @@ export function ScaleComparisonWidget({
         </div>
       </div>
 
-      <p className="mt-2 text-sm font-medium leading-relaxed text-[#182E2C]">
-        {resolveText(widget.analogyText, locale)}
-      </p>
-
-      <div className="mt-4 space-y-3">
-        {/* Subject range bar */}
-        <div>
-          <div className="mb-1 flex items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-2 font-semibold text-[#113536]">
-              {silhouetteMedia ? (
-                <img
-                  src={silhouetteMedia.src}
-                  alt={resolveText(silhouetteMedia.alt, locale)}
-                  className="h-5 w-auto opacity-90"
-                />
-              ) : null}
-              <span>{subjectRangeLabel}</span>
-            </span>
-          </div>
-          <div className="relative h-4 w-full overflow-hidden rounded-full bg-[#e9e3d5]">
-            <div
-              className="h-full rounded-full bg-[#113536] transition-[width] duration-500"
-              style={{ width: `${subjectMinPct}%` }}
+      {/* Instant visual equivalence row: dinosaur silhouette ≈ repeated reference icons */}
+      <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#275653]/20 bg-[#F5F1E9]/85 px-4 py-3">
+        <div className="flex items-center gap-2">
+          {silhouetteMedia && (
+            <img
+              src={silhouetteMedia.src}
+              alt={resolveText(silhouetteMedia.alt, locale)}
+              className="h-8 w-auto opacity-90"
             />
-            {subjectMaxPct > subjectMinPct && (
-              <div
-                aria-hidden="true"
-                className="absolute top-0 bottom-0 rounded-r-full bg-[#B58C4F]/70 transition-[width] duration-500"
-                style={{
-                  left: `${subjectMinPct}%`,
-                  width: `${subjectMaxPct - subjectMinPct}%`,
-                }}
-              />
-            )}
-          </div>
+          )}
+          <span className="tabular-nums text-sm font-bold text-[#113536]">
+            {subjectRangeLabel}
+          </span>
         </div>
 
-        {/* Everyday reference bar */}
-        <div>
-          <div className="mb-1 flex items-center justify-between gap-2 text-xs text-[#275653]">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <ReferenceIcon objectKey={widget.referenceObjectKey} />
-              <span>
-                {copy.story.widgets.referenceLabel}: {resolveText(refSpec.label, locale)}
-              </span>
-            </span>
-            <span className="tabular-nums font-semibold">
-              ~{formatNumber(refValue)} {widget.unit}
+        <span className="text-lg font-bold text-[#B58C4F]" aria-hidden="true">
+          ≈
+        </span>
+
+        {showPictogram ? (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {Array.from({ length: maxCount }).map((_, idx) => {
+              const isUpperRange = idx >= minCount;
+              return (
+                <span
+                  key={idx}
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
+                    isUpperRange
+                      ? 'border-dashed border-[#B58C4F] bg-[#B58C4F]/15 text-[#7a5a26]'
+                      : 'border-[#113536]/30 bg-[#113536] text-[#F5F1E9]'
+                  }`}
+                >
+                  <ReferenceIcon objectKey={widget.referenceObjectKey} className="h-4 w-4" />
+                </span>
+              );
+            })}
+            <span className="ml-1 text-xs font-medium text-[#275653]">
+              {resolveText(refSpec.label, locale)} (~{formatNumber(refValue)} {widget.unit})
             </span>
           </div>
-          <div className="h-3 w-full overflow-hidden rounded-full bg-[#e9e3d5]">
+        ) : (
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-[#113536]">
+            <ReferenceIcon objectKey={widget.referenceObjectKey} className="h-5 w-5 text-[#275653]" />
+            <span>
+              ~{(widget.subjectMin / refValue).toFixed(1)}–{(widget.subjectMax / refValue).toFixed(1)}×{' '}
+              {resolveText(refSpec.label, locale)}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Labeled range bar showing lower vs upper estimate */}
+      <div className="mt-3">
+        <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#e9e3d5]">
+          <div
+            className="h-full rounded-l-full bg-[#113536] transition-[width] duration-500"
+            style={{ width: `${subjectMinPct}%` }}
+          />
+          {hasRange && (
             <div
-              className="h-full rounded-full bg-[#275653]/75 transition-[width] duration-500"
-              style={{ width: `${refPct}%` }}
+              aria-hidden="true"
+              className="absolute top-0 bottom-0 rounded-r-full bg-[#B58C4F]/80 transition-[width] duration-500"
+              style={{
+                left: `${subjectMinPct}%`,
+                width: `${subjectMaxPct - subjectMinPct}%`,
+              }}
             />
-          </div>
+          )}
+        </div>
+        <div className="mt-1 flex items-center justify-between text-[11px] tabular-nums text-[#275653]">
+          <span>0</span>
+          <span className="flex items-center gap-2">
+            <span className="font-semibold text-[#113536]">
+              {formatNumber(widget.subjectMin)} {widget.unit}
+            </span>
+            {hasRange && (
+              <span className="inline-flex items-center gap-1 text-[#7a5a26]">
+                <span className="inline-block h-2 w-2 rounded-full bg-[#B58C4F]" aria-hidden="true" />
+                {formatNumber(widget.subjectMax)} {widget.unit} ({copy.story.widgets.scaleUpperRangeLabel})
+              </span>
+            )}
+          </span>
         </div>
       </div>
 
-      <p className="mt-3 text-[11px] leading-relaxed text-[#275653]">
-        {resolveText(refSpec.note, locale)}
+      <p className="mt-2.5 text-xs leading-relaxed text-[#275653]">
+        {resolveText(widget.analogyText, locale)}
         {widget.note ? ` ${resolveText(widget.note, locale)}` : ''}
       </p>
     </div>

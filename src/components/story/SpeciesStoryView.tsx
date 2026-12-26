@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, BookOpen, Compass, Info, Layers, Sparkles } from 'lucide-react';
@@ -74,6 +74,35 @@ export function SpeciesStoryView({
 
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [drawerTarget, setDrawerTarget] = useState<DrawerTarget>(null);
+  const [activeChapterId, setActiveChapterId] = useState<string | null>(
+    story?.chapters[0]?.id ?? null
+  );
+
+  useEffect(() => {
+    if (!story || story.chapters.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+    setActiveChapterId(story.chapters[0].id);
+    const elements = story.chapters
+      .map((ch) => document.getElementById(`chapter-${ch.id}`))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) {
+          setActiveChapterId(visible[0].target.id.replace(/^chapter-/, ''));
+        }
+      },
+      { rootMargin: '-140px 0px -55% 0px', threshold: 0 }
+    );
+
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [story]);
 
   const linkedSpeciesSlugs = useMemo(() => {
     if (!story || !species) return [];
@@ -209,9 +238,10 @@ export function SpeciesStoryView({
         sourcesLabel={copy.controls.openProvenance}
         originMa={resolvedMa}
         originRegion={resolvedRegionSlug}
+        solidBackdrop={true}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-32 pb-16 sm:px-6 md:pt-24">
+      <div className="mx-auto max-w-5xl px-4 pt-32 sm:px-6 md:pt-24">
         {/* Back Breadcrumbs */}
         <div
           className="mb-6 flex flex-wrap items-center justify-between gap-3"
@@ -438,36 +468,51 @@ export function SpeciesStoryView({
             </div>
           </div>
         </section>
+      </div>
 
-        {/* Chapter-Jump Strip (sticky on lg+ where header stays single-row) */}
-        {story && story.chapters.length > 1 && (
-          <nav
-            aria-label={copy.story.navigation.jumpToChapterAria}
-            className="mt-6 flex items-center gap-2 overflow-x-auto rounded-2xl border border-[#275653]/85 bg-[#08181a]/92 px-3 py-2 backdrop-blur-md lg:sticky lg:top-[4.5rem] lg:z-10"
-            data-testid="story-chapter-jump-nav"
-          >
-            {story.chapters.map((chapter, idx) => (
-              <a
-                key={chapter.id}
-                href={`#chapter-${chapter.id}`}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0e2d2e] px-3.5 text-xs font-medium text-[#e6e1d7] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              >
-                <span className="tabular-nums font-semibold text-[#d2b27b]">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="whitespace-nowrap">{resolveText(chapter.title, locale)}</span>
-              </a>
-            ))}
+      {/* Full-Width Anchored Chapter Navigation Bar (flush below solid header on lg+) */}
+      {story && story.chapters.length > 1 && (
+        <nav
+          aria-label={copy.story.navigation.jumpToChapterAria}
+          className="mt-6 w-full border-y border-[#275653]/65 bg-[#08181a]/95 backdrop-blur-md lg:sticky lg:top-[71px] lg:z-20 lg:border-t-0"
+          data-testid="story-chapter-jump-nav"
+        >
+          <div className="mx-auto flex max-w-5xl items-center gap-2 overflow-x-auto px-4 py-2 sm:px-6 lg:justify-center">
+            {story.chapters.map((chapter, idx) => {
+              const isActive = activeChapterId === chapter.id;
+              return (
+                <a
+                  key={chapter.id}
+                  href={`#chapter-${chapter.id}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={() => setActiveChapterId(chapter.id)}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
+                    isActive
+                      ? 'border-[#B58C4F] bg-[#B58C4F]/22 text-[#ebd2a4]'
+                      : 'border-[#275653] bg-[#0e2d2e] text-[#e6e1d7] hover:border-[#B58C4F] hover:text-[#F5F1E9]'
+                  }`}
+                >
+                  <span className="tabular-nums font-semibold text-[#d2b27b]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="whitespace-nowrap">
+                    {resolveText(chapter.shortTitle ?? chapter.title, locale)}
+                  </span>
+                </a>
+              );
+            })}
             <Link
               href={fossilRecordHref}
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#B58C4F]/75 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#ebd2a4] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#B58C4F]/75 bg-[#B58C4F]/15 px-3.5 text-xs font-semibold text-[#ebd2a4] transition-colors hover:bg-[#B58C4F]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
             >
               <Compass className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="whitespace-nowrap">{copy.story.navigation.jumpToFossils}</span>
             </Link>
-          </nav>
-        )}
+          </div>
+        </nav>
+      )}
 
+      <main className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
         {/* Hero Visual Widgets & Quick Discoveries */}
         {story && story.heroWidgets && story.heroWidgets.length > 0 && (
           <section

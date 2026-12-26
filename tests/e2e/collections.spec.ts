@@ -80,8 +80,9 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
       await expect(drawer.locator(`[data-testid="species-card-${slug}"]`)).toBeVisible();
     }
 
-    // Toggle evidence & credits panel on T. rex card
+    // Toggle evidence & credits panel on T. rex card (must NOT navigate away via stretched link)
     await page.click('[data-testid="species-evidence-toggle-tyrannosaurus-rex"]');
+    await expect(page).not.toHaveURL(/\/species\//);
     await expect(
       drawer.locator('[data-testid="species-evidence-panel-tyrannosaurus-rex"]')
     ).toBeVisible();

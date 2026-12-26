@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { TrendingUp } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { ArrowDown, ArrowRight, HelpCircle, TrendingUp } from 'lucide-react';
 import type { StoryWidget } from '@/lib/schemas/science';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
@@ -36,55 +36,89 @@ export function GrowthArcWidget({
         </span>
       </div>
 
-      {/* Visual growth step bars */}
-      <div
-        className="mt-4 grid gap-2 sm:gap-3"
-        style={{ gridTemplateColumns: `repeat(${widget.stages.length}, minmax(0, 1fr))` }}
-      >
+      {/* Horizontal life-stage stepper (avoids misleading qualitative bar heights) */}
+      <div className="mt-4 flex flex-col items-stretch gap-2 sm:flex-row sm:items-stretch">
         {widget.stages.map((stage, idx) => {
           const isSelected = idx === selectedIdx;
-          const barHeightPct = Math.max(12, Math.round(stage.relativeScale * 100));
           return (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setSelectedIdx(idx)}
-              aria-pressed={isSelected}
-              className={`group flex min-h-11 min-w-0 flex-col items-stretch overflow-hidden rounded-xl border p-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:p-2.5 ${
-                stage.uncertainZone
-                  ? isSelected
-                    ? 'border-dashed border-[#B58C4F] bg-[#B58C4F]/18'
-                    : 'border-dashed border-[#B58C4F]/70 bg-[#F5F1E9]/85 hover:bg-[#B58C4F]/12'
-                  : isSelected
-                    ? 'border-[#113536] bg-[#113536]/10'
-                    : 'border-[#275653]/25 bg-[#F5F1E9]/70 hover:border-[#275653]/60'
-              }`}
-              data-testid={`growth-arc-stage-${widget.id}-${idx}`}
-            >
-              <div className="flex h-24 w-full items-end justify-center border-b border-[#275653]/25 pb-1">
-                <div
-                  className={`w-8 max-w-full rounded-t-lg transition-all duration-500 sm:w-12 ${
-                    stage.uncertainZone
-                      ? 'border-2 border-dashed border-[#B58C4F] bg-[#B58C4F]/30'
-                      : isSelected
-                        ? 'bg-[#113536]'
-                        : 'bg-[#275653]/75 group-hover:bg-[#113536]'
+            <Fragment key={idx}>
+              <button
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                aria-pressed={isSelected}
+                className={`flex min-h-11 min-w-0 flex-1 flex-col justify-between gap-1.5 rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
+                  stage.uncertainZone
+                    ? isSelected
+                      ? 'border-dashed border-[#B58C4F] bg-[#B58C4F]/18'
+                      : 'border-dashed border-[#B58C4F]/70 bg-[#F5F1E9]/85 hover:bg-[#B58C4F]/12'
+                    : isSelected
+                      ? 'border-[#113536] bg-[#113536] text-[#F5F1E9]'
+                      : 'border-[#275653]/25 bg-[#F5F1E9]/80 text-[#113536] hover:border-[#275653]/60'
+                }`}
+                data-testid={`growth-arc-stage-${widget.id}-${idx}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                      stage.uncertainZone
+                        ? 'border border-dashed border-[#B58C4F] bg-white text-[#7a5a26]'
+                        : isSelected
+                          ? 'bg-[#B58C4F] text-[#08181a]'
+                          : 'bg-[#113536] text-[#F5F1E9]'
+                    }`}
+                  >
+                    {stage.uncertainZone ? (
+                      <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      idx + 1
+                    )}
+                  </span>
+                  {stage.ageLabel && (
+                    <span
+                      className={`text-[11px] font-medium ${
+                        stage.uncertainZone
+                          ? 'text-[#7a5a26]'
+                          : isSelected
+                            ? 'text-[#ebd2a4]'
+                            : 'text-[#275653]'
+                      }`}
+                    >
+                      {resolveText(stage.ageLabel, locale)}
+                    </span>
+                  )}
+                </div>
+
+                <span
+                  className={`font-display text-base font-semibold leading-tight ${
+                    stage.uncertainZone ? 'text-[#113536]' : ''
                   }`}
-                  style={{ height: `${barHeightPct}%` }}
-                />
-              </div>
-              <span className="mt-2 break-words hyphens-auto text-[11px] font-semibold leading-tight text-[#113536] sm:text-xs">
-                {resolveText(stage.label, locale)}
-              </span>
-              {stage.ageLabel && (
-                <span className="mt-0.5 text-[11px] leading-tight text-[#275653]">
-                  {resolveText(stage.ageLabel, locale)}
+                >
+                  {resolveText(stage.label, locale)}
                 </span>
+
+                <span
+                  className={`text-xs font-semibold ${
+                    stage.uncertainZone
+                      ? 'text-[#7a5a26]'
+                      : isSelected
+                        ? 'text-[#d2b27b]'
+                        : 'text-[#275653]'
+                  }`}
+                >
+                  {resolveText(stage.sizeLabel, locale)}
+                </span>
+              </button>
+
+              {idx < widget.stages.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className="flex shrink-0 items-center justify-center text-[#B58C4F]"
+                >
+                  <ArrowDown className="h-4 w-4 sm:hidden" />
+                  <ArrowRight className="hidden h-4 w-4 sm:block" />
+                </div>
               )}
-              <span className="mt-1 text-[11px] font-medium leading-tight text-[#7a5a26]">
-                {resolveText(stage.sizeLabel, locale)}
-              </span>
-            </button>
+            </Fragment>
           );
         })}
       </div>

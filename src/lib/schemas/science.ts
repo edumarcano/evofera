@@ -385,6 +385,7 @@ export const StoryClaimSchema = z
 const BaseChapterFields = {
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: LocalizedTextSchema,
+  shortTitle: LocalizedTextSchema.optional(),
   summary: LocalizedTextSchema,
   claims: z.array(StoryClaimSchema).min(1),
   mediaId: z.string().regex(/^[a-z0-9-]+$/).optional(),

@@ -220,6 +220,8 @@ export interface UiCopy {
     widgets: {
       illustrativeComparison: string;
       referenceLabel: string;
+      scaleUpperRangeLabel: string;
+      studyMethodsToggle: string;
       uncertainDebateLabel: string;
       revealTapHint: string;
       revealHideHint: string;
@@ -562,6 +564,8 @@ export const uiCopyEn: UiCopy = {
     widgets: {
       illustrativeComparison: 'Illustrative comparison',
       referenceLabel: 'Reference',
+      scaleUpperRangeLabel: 'upper estimate',
+      studyMethodsToggle: 'Study methods & raw values',
       uncertainDebateLabel: 'Active debate / uncertain assignment',
       revealTapHint: 'Tap to reveal',
       revealHideHint: 'Tap to hide',
@@ -916,6 +920,8 @@ export const uiCopyEs: UiCopy = {
     widgets: {
       illustrativeComparison: 'Comparación ilustrativa',
       referenceLabel: 'Referencia',
+      scaleUpperRangeLabel: 'estimación superior',
+      studyMethodsToggle: 'Métodos de estudio y valores',
       uncertainDebateLabel: 'Debate activo / asignación incierta',
       revealTapHint: 'Toca para descubrir',
       revealHideHint: 'Toca para ocultar',

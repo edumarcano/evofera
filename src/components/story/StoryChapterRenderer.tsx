@@ -313,8 +313,11 @@ function renderChapterBody(
         </div>
       );
 
-    case 'biomechanics':
-      return (
+    case 'biomechanics': {
+      const hasVisualMeter = Boolean(
+        chapter.widgets?.some((w) => w.kind === 'range_meter' || w.kind === 'stat_callout')
+      );
+      const cardsGrid = (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {chapter.measurements.map((measurement, idx) => (
             <div key={idx} className="rounded-2xl border border-[#275653]/25 bg-white/75 p-4">
@@ -337,6 +340,25 @@ function renderChapterBody(
           ))}
         </div>
       );
+
+      if (!hasVisualMeter) {
+        return cardsGrid;
+      }
+
+      return (
+        <details className="group rounded-2xl border border-[#275653]/25 bg-white/60">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-xs font-semibold text-[#113536] hover:text-[#275653] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F]">
+            <span>
+              {copy.story.widgets.studyMethodsToggle} ({chapter.measurements.length})
+            </span>
+            <span className="text-[#B58C4F] transition-transform group-open:rotate-180" aria-hidden="true">
+              ▾
+            </span>
+          </summary>
+          <div className="border-t border-[#275653]/20 p-4">{cardsGrid}</div>
+        </details>
+      );
+    }
 
     case 'ecology':
       return (

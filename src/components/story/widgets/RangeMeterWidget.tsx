@@ -14,6 +14,14 @@ function formatBound(value: number, decimals: number): string {
   });
 }
 
+function computeNiceMax(rawMax: number): number {
+  if (rawMax <= 0) return 10;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawMax)));
+  const scaled = rawMax / magnitude;
+  const step = scaled <= 1.2 ? 1.2 : scaled <= 1.5 ? 1.5 : scaled <= 2 ? 2 : scaled <= 3 ? 3 : scaled <= 6 ? 6 : 10;
+  return step * magnitude;
+}
+
 export function RangeMeterWidget({
   widget,
   locale = 'en',
@@ -21,7 +29,9 @@ export function RangeMeterWidget({
   widget: RangeMeterWidgetData;
   locale?: LocaleCode;
 }) {
-  const maxVal = Math.max(...widget.entries.map((entry) => entry.max), 1);
+  const rawMax = Math.max(...widget.entries.map((entry) => entry.max), 1);
+  const axisMax = computeNiceMax(rawMax);
+  const ticks = [0, axisMax / 3, (axisMax * 2) / 3, axisMax];
 
   return (
     <div
@@ -37,9 +47,9 @@ export function RangeMeterWidget({
 
       <div className="mt-4 space-y-4">
         {widget.entries.map((entry, idx) => {
-          const rawSpanPct = ((entry.max - entry.min) / maxVal) * 100;
+          const rawSpanPct = ((entry.max - entry.min) / axisMax) * 100;
           const spanPct = Math.max(3, Math.min(100, rawSpanPct));
-          const leftPct = Math.max(0, Math.min(100 - spanPct, (entry.min / maxVal) * 100));
+          const leftPct = Math.max(0, Math.min(100 - spanPct, (entry.min / axisMax) * 100));
           const decimals = Number.isInteger(entry.min) && Number.isInteger(entry.max) ? 0 : 1;
           const rangeText =
             entry.min === entry.max
@@ -98,10 +108,23 @@ export function RangeMeterWidget({
             </div>
           );
         })}
+
+        {/* Shared Axis Ruler */}
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-between border-t border-[#275653]/25 pt-1.5 text-[11px] tabular-nums text-[#275653]"
+        >
+          {ticks.map((tick, idx) => (
+            <span key={idx}>
+              {formatBound(Math.round(tick * 10) / 10, Number.isInteger(tick) ? 0 : 1)}
+              {idx === ticks.length - 1 ? ` ${widget.unit}` : ''}
+            </span>
+          ))}
+        </div>
       </div>
 
       {widget.note && (
-        <p className="mt-4 border-t border-[#275653]/15 pt-3 text-[11px] leading-relaxed text-[#275653]">
+        <p className="mt-3 text-[11px] leading-relaxed text-[#275653]">
           {resolveText(widget.note, locale)}
         </p>
       )}

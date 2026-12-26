@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "ea9a725421d0714f5b2aedaaa02b5824864a6fdb6ad23e2df3e7530638e87a28",
+  "localizedBundleDigest": "a42918fd7cbe13b2422c551e77cd2d3f5a80120e0fb5dc7c447d0b7d7cf2ebfc",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -192,8 +192,8 @@
           "es": "Una pista oculta dentro de un hueso de la pata sugiere que una T. rex ponía huevos"
         },
         "reveal": {
-          "en": "Inside the marrow cavity of MOR 1125 (“B-rex”), scientists found tissue matching medullary bone, a specialized calcium-rich layer living birds form inside leg bones only during egg production. Its structure and chemistry support interpreting this skeleton as a reproductively active female.",
-          "es": "Dentro de la cavidad medular de MOR 1125 («B-rex»), los científicos hallaron tejido compatible con hueso medular, una capa rica en calcio que las aves actuales forman en los huesos de las patas solo durante la producción de huevos. Su estructura y química respaldan interpretar este esqueleto como una hembra reproductivamente activa."
+          "en": "Inside MOR 1125 (“B-rex”), scientists found tissue matching medullary bone—a calcium-rich layer living birds form only while producing eggs. It suggests this skeleton was a reproductively active female.",
+          "es": "En MOR 1125 («B-rex»), los científicos hallaron tejido compatible con hueso medular, una capa rica en calcio que las aves actuales forman solo al producir huevos. Sugiere que era una hembra en reproducción."
         },
         "analogy": {
           "en": "Think of medullary bone as a temporary calcium pantry hidden inside the thigh bone—something outside skeletal shape alone cannot reveal.",
@@ -220,6 +220,10 @@
         "title": {
           "en": "How long did it take to grow up?",
           "es": "¿Cuánto tardaba en crecer?"
+        },
+        "shortTitle": {
+          "en": "Growth",
+          "es": "Crecimiento"
         },
         "summary": {
           "en": "Growth marks inside fossil bones offer a way to reconstruct a dinosaur’s early life. The resulting growth curve depends on which marks researchers count and which individuals they include.",
@@ -311,8 +315,8 @@
               "es": "De cría a gigante, con un capítulo intermedio en debate"
             },
             "unitLabel": {
-              "en": "Illustrative relative scale",
-              "es": "Escala relativa ilustrativa"
+              "en": "Life-stage sequence",
+              "es": "Secuencia de vida"
             },
             "stages": [
               {
@@ -378,8 +382,8 @@
               }
             ],
             "debateNote": {
-              "en": "Bar heights show qualitative progression for visual clarity, not exact anatomical silhouettes. The dashed amber bar marks specimens whose taxonomic placement remains actively debated.",
-              "es": "La altura de las barras muestra una progresión cualitativa, no siluetas anatómicas exactas. La barra ámbar discontinua señala especímenes cuya clasificación sigue en debate activo."
+              "en": "Tap any stage to inspect the evidence. The dashed amber step marks small tyrannosaurs whose species identity remains actively debated.",
+              "es": "Toca cada etapa para ver la evidencia. El paso ámbar discontinuo señala tiranosaurios pequeños cuya identidad sigue en debate."
             }
           },
           {
@@ -462,6 +466,10 @@
         "title": {
           "en": "How a tooth breaks bone",
           "es": "Cómo un diente rompe el hueso"
+        },
+        "shortTitle": {
+          "en": "Bite",
+          "es": "Mordida"
         },
         "summary": {
           "en": "A powerful bite was only part of the answer. Tooth shape, tooth arrangement and repeated bites in the same place helped cracks spread through bone.",
@@ -624,6 +632,10 @@
           "en": "The dinosaur that escaped",
           "es": "El dinosaurio que escapó"
         },
+        "shortTitle": {
+          "en": "Ecosystem",
+          "es": "Ecosistema"
+        },
         "summary": {
           "en": "Two tail vertebrae from South Dakota preserve a remarkable encounter. A broken tooth remained inside a duck-billed dinosaur long enough for new bone to grow around it.",
           "es": "Dos vértebras caudales de Dakota del Sur conservan un encuentro extraordinario. Un diente roto permaneció dentro de un dinosaurio de pico de pato el tiempo suficiente para que creciera hueso nuevo a su alrededor."
@@ -723,6 +735,10 @@
           "en": "Three fossils, three ways to study a giant",
           "es": "Tres fósiles, tres formas de estudiar a un gigante"
         },
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
         "summary": {
           "en": "A skeleton gives a body model its proportions. A skull scan exposes hidden cavities. A thin section of leg bone preserves evidence of an individual’s reproductive biology.",
           "es": "Un esqueleto proporciona las proporciones para un modelo corporal. Una tomografía del cráneo revela cavidades ocultas. Un corte delgado de hueso de la pata conserva indicios de la biología reproductiva de un individuo."
@@ -796,56 +812,56 @@
                 "zone": "skull",
                 "status": "recovered",
                 "note": {
-                  "en": "CT scans of Sue map palate and braincase cavities.",
-                  "es": "Tomografías de Sue registran el paladar y la caja craneana."
+                  "en": "CT-scanned (Sue)",
+                  "es": "Con tomografía (Sue)"
                 }
               },
               {
                 "zone": "jaw_teeth",
                 "status": "recovered",
                 "note": {
-                  "en": "Robust tooth crowns and feeding traces are well documented.",
-                  "es": "Coronas dentales robustas y marcas de mordida documentadas."
+                  "en": "Teeth & bite traces",
+                  "es": "Dientes y marcas"
                 }
               },
               {
                 "zone": "trunk_back",
                 "status": "recovered",
                 "note": {
-                  "en": "Adult skeletons anchor body-proportion and mass models.",
-                  "es": "Esqueletos adultos sustentan los modelos de masa y proporciones."
+                  "en": "Anchors mass models",
+                  "es": "Base de modelos"
                 }
               },
               {
                 "zone": "hindlimbs",
                 "status": "recovered",
                 "note": {
-                  "en": "MOR 1125 hindlimbs preserve medullary-like internal tissue.",
-                  "es": "Las patas traseras de MOR 1125 conservan tejido interno medular."
+                  "en": "Medullary tissue (B-rex)",
+                  "es": "Tejido medular (B-rex)"
                 }
               },
               {
                 "zone": "neck",
                 "status": "partial",
                 "note": {
-                  "en": "Present across key mounts, though soft-tissue outlines are modeled.",
-                  "es": "Presente en montajes clave; el tejido blando se reconstruye."
+                  "en": "Soft tissue modeled",
+                  "es": "Tejido blando inferido"
                 }
               },
               {
                 "zone": "tail",
                 "status": "partial",
                 "note": {
-                  "en": "Major vertebrae guide balance; distal tips vary across restorations.",
-                  "es": "Vértebras principales guían el equilibrio; los extremos varían."
+                  "en": "Tips often restored",
+                  "es": "Punta restaurada"
                 }
               },
               {
                 "zone": "armor_integument",
                 "status": "unknown",
                 "note": {
-                  "en": "Adult skin extent and coloration remain artistic inferences.",
-                  "es": "La cubierta cutánea y coloración adultas siguen siendo inferencias."
+                  "en": "Skin & color inferred",
+                  "es": "Piel y color inferidos"
                 }
               }
             ],
