@@ -1411,8 +1411,8 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
         hook: { en: 'Armored dinosaur.', es: 'Dinosaurio acorazado.' },
         distinguishingFeature: { en: 'Broad skull.', es: 'Cráneo ancho.' },
         ecologicalSummary: {
-          en: 'Ankylosaurus fossils and Ankylosaurus specimens illuminate Ankylosaurus anatomy, though some ecological implications remain unresolved.',
-          es: 'Los fósiles de Ankylosaurus y los especímenes de Ankylosaurus iluminan la anatomía de Ankylosaurus, aunque algunas implicaciones ecológicas siguen abiertas.',
+          en: 'Ankylosaurus fossils and Ankylosaurus specimens illuminate Ankylosaurus anatomy. Ankylosaurus belonged to Ankylosauridae, Ankylosaurus possessed osteoderms, Ankylosaurus shared Hell Creek habitats, and how Ankylosaurus explored while Ankylosaurus walking remains unresolved.',
+          es: 'Los fósiles de Ankylosaurus y los especímenes de Ankylosaurus iluminan la anatomía de Ankylosaurus. Ankylosaurus perteneció a Ankylosauridae, Ankylosaurus poseía osteodermos, Ankylosaurus compartió hábitats de Hell Creek y cómo Ankylosaurus exploraba al caminar sigue sin resolver.',
         } as { en: string; es?: string },
         scientificEvaluation: {
           status: 'inferred' as const,
@@ -1449,5 +1449,19 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
     expect(() =>
       assertLocalizationSemanticParity(enWithBinomial, esMissingBinomial)
     ).toThrow(/taxonomic binomial "Ankylosaurus magniventris"/);
+
+    // Still rejects when a secondary binomial in prose is altered/dropped
+    const enWithSecondary = structuredClone(baseDraft);
+    enWithSecondary.summary.ecologicalSummary = {
+      en: 'Ankylosaurus coexisted with Triceratops horridus in western North America.',
+    };
+    const esMissingSecondary = structuredClone(baseDraft);
+    esMissingSecondary.summary.ecologicalSummary = {
+      en: enWithSecondary.summary.ecologicalSummary.en,
+      es: 'Ankylosaurus coexistió con triceratops en el oeste de América del Norte.',
+    };
+    expect(() =>
+      assertLocalizationSemanticParity(enWithSecondary, esMissingSecondary)
+    ).toThrow(/taxonomic binomial "Triceratops horridus"/);
   });
 });

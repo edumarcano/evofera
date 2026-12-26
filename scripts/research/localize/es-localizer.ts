@@ -1497,7 +1497,7 @@ export function findLocalizationSemanticParityIssues(
       const candidate = matched.trim();
       const parts = candidate.split(/\s+/);
       const secondWord = parts[1]?.toLowerCase() ?? '';
-      if (NON_EPITHET_ENGLISH_WORDS.has(secondWord)) {
+      if (NON_EPITHET_ENGLISH_WORDS.has(secondWord) || /(?:ed|ing)$/.test(secondWord)) {
         continue;
       }
       expectedBinomials.add(candidate);
