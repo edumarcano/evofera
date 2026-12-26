@@ -3,10 +3,11 @@ import type { MediaAssetRecord } from '../../../src/lib/schemas/science';
 import {
   DEFAULT_MAX_FOLLOW_UP_REQUESTS,
   DEFAULT_MAX_FOLLOW_UP_ROUNDS,
-  DEFAULT_STAGE_TIMEOUTS_MS,
   resolveModelConfig,
+  resolvePipelineConfig,
   type RoleModelOverrides,
 } from '../config/defaults';
+import { getRegionProfile, REGION_PROFILES } from '../config/region-profiles';
 import { wrapUntrustedEvidence } from '../ingest/primary-fetch';
 import {
   invokeWithRetry,
@@ -214,6 +215,14 @@ export function buildVerificationPrompt(
     mediaAssets,
     evidence,
   });
+  const regionProfile =
+    draft.summary.regionSlugs
+      .map((slug) => getRegionProfile(draft.targetSnapshotId, slug))
+      .find((p): p is NonNullable<typeof p> => p !== undefined) ??
+    REGION_PROFILES.find((p) => p.snapshotId === draft.targetSnapshotId);
+  const snapshotPolicyLine = regionProfile
+    ? `   - Snapshot-pairing policy: Evofera pairs discrete published PALEOMAP slices (no invented interpolated shorelines). For targetSnapshotId="${regionProfile.snapshotId}" (plateModelAgeMa=${regionProfile.plateModelAgeMa} Ma), the documented regional fossil window is [${regionProfile.ageRangeMa[0]}, ${regionProfile.ageRangeMa[1]}] Ma (${regionProfile.displayName}). Compatibility requires the species/specimen stratigraphic window to overlap that documented regional window—NOT that the nominal slice age (${regionProfile.plateModelAgeMa} Ma) falls inside the species interval. Keep \`snapshotCompatible: true\` when it overlaps, and still prohibit claiming confirmed presence at exact ${regionProfile.plateModelAgeMa} Ma unless directly supported.`
+    : null;
 
   const sections: string[] = [
     'You are an independent scientific and provenance verifier for Evofera.',
@@ -235,6 +244,7 @@ export function buildVerificationPrompt(
     '   - If a claim asserts consensus or certainty contradicted by peer-reviewed counter-evidence or not supported by the source, emit `verificationStatus: "overstated_certainty"` or `"unsupported_or_contradicted"`.',
     '   - Legitimate scientific uncertainty (`"uncertain"` or `"inferred"`) still requires accessible retrieved evidence establishing the uncertainty or debate; when accessible sources document that debate, verify it as `"verified_supported"` with `recommendedEvidenceLevel: "uncertain"` (or `"inferred"`).',
     '3. Inspect specimen locality coordinates, geological formations, and `specimenCoordinateProvenance` against PBDB and primary URLs; flag ungrounded coordinates or snapshot/region mismatches.',
+    ...(snapshotPolicyLine ? [snapshotPolicyLine] : []),
     '4. Inspect all `mediaAssets[]` for open-license compliance (`CC0`, `Public Domain`, `CC BY`, `CC BY-SA`; reject `CC BY-NC`, `CC BY-ND`, `All Rights Reserved`, and `placeholder` + `observed`).',
     allowFollowUp
       ? `5. Bounded follow-up: if critical evidence is missing and can be checked by URL, DOI, literature search, or specimen lookup, populate \`followUpRequests\` with at most ${maxFollowUpRequests} items; otherwise set \`followUpRequests: null\`.`
@@ -488,7 +498,10 @@ export async function verifySpeciesDraft(
     env: options.env,
     json: options.configJson,
   });
-  const timeoutMs = options.timeoutMs ?? DEFAULT_STAGE_TIMEOUTS_MS.verify;
+  const timeoutMs =
+    options.timeoutMs ??
+    resolvePipelineConfig({ env: options.env, json: options.configJson }).stageTimeoutsMs
+      .verify;
   const maxRetries = options.maxRetries ?? 1;
   const maxFollowUpRounds = Math.max(
     0,

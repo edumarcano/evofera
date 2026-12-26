@@ -1390,4 +1390,76 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     expect(emptyMediaRun.status).toBe('completed');
     expect(emptyMediaRun.state.species['allosaurus-fragilis']?.workItem.status).toBe('integrated');
   });
+
+  it('labels county/formation specimens as gazetteer_centroid and refreshes audit reports on resumeRun', async () => {
+    const root = makeTempDir('evofera-audit-resume-');
+    const runsRoot = path.join(root, 'runs');
+    const cacheRoot = path.join(root, 'cache');
+    const auditDir = path.join(root, 'audits');
+    const fetchImpl = createFixtureFetchImpl();
+
+    const auditRunner = new SimulatedPipelineRunner((req) => {
+      if (req.stage === 'verify') {
+        return buildStrictVerificationForPrompt(req.prompt, 'needs_revision');
+      }
+      return undefined;
+    });
+
+    const interrupted = await runAuditExistingWorkflow({
+      runId: 'audit-resume-quirks',
+      species: 'tyrannosaurus-rex',
+      applyFix: false,
+      runner: auditRunner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      auditDir,
+      useCache: false,
+      simulateInterruptAfterStage: {
+        speciesSlug: 'tyrannosaurus-rex',
+        stage: 'provenance_check',
+      },
+    });
+    expect(interrupted.status).toBe('interrupted');
+
+    const draft = JSON.parse(
+      fs.readFileSync(
+        path.join(runsRoot, 'audit-resume-quirks', 'artifacts', 'tyrannosaurus-rex', 'draft.json'),
+        'utf8'
+      )
+    ) as {
+      specimenCoordinateProvenance: Array<{
+        specimenId: string;
+        coordinateProvenance: { basis: string; note: string | null };
+      }>;
+    };
+    expect(draft.specimenCoordinateProvenance.length).toBeGreaterThan(0);
+    for (const entry of draft.specimenCoordinateProvenance) {
+      expect(entry.coordinateProvenance.basis).toBe('gazetteer_centroid');
+      expect(entry.coordinateProvenance.note).toMatch(/centroid/i);
+    }
+
+    const resumed = await resumeRun('audit-resume-quirks', {
+      runner: auditRunner,
+      fetchImpl,
+      lookupImpl: publicDnsLookup,
+      runsRoot,
+      cacheRoot,
+      auditDir,
+      useCache: false,
+    });
+
+    expect(resumed.status).toBe('completed');
+    expect(resumed.auditMarkdownPath).toBeTruthy();
+    expect(resumed.auditJsonPath).toBeTruthy();
+    const md = fs.readFileSync(resumed.auditMarkdownPath!, 'utf8');
+    expect(md).toContain('tyrannosaurus-rex');
+    expect(md).toContain('needs_revision');
+    const workItem = resumed.state.species['tyrannosaurus-rex']?.workItem;
+    expect(workItem?.status).toBe('no_update_justified');
+    if (workItem?.status === 'no_update_justified') {
+      expect(workItem.reason).toContain('Audit completed read-only');
+    }
+  });
 });

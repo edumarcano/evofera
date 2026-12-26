@@ -35,7 +35,7 @@ export const DEFAULT_STAGE_TIMEOUTS_MS: Readonly<StageTimeoutsMs> = {
   assess_impact: 120_000,
   synthesize: 240_000,
   provenance_check: 90_000,
-  verify: 240_000,
+  verify: 420_000,
   revise: 240_000,
   localize_es: 150_000,
   integrate: 90_000,
@@ -280,6 +280,8 @@ export function resolvePipelineConfig(
     ? (jsonObj.budget as Partial<BudgetCaps>)
     : undefined;
 
+  const envVerifyTimeoutMs = readPositiveIntEnv(env, 'EVOFERA_VERIFY_TIMEOUT_MS');
+
   return {
     models: {
       research: resolveModelConfig('research', overrides.models, { env, json: jsonObj }),
@@ -288,6 +290,9 @@ export function resolvePipelineConfig(
     },
     stageTimeoutsMs: {
       ...DEFAULT_STAGE_TIMEOUTS_MS,
+      ...(envVerifyTimeoutMs && envVerifyTimeoutMs > 0
+        ? { verify: envVerifyTimeoutMs }
+        : {}),
       ...jsonStageTimeouts,
       ...overrides.stageTimeoutsMs,
     },

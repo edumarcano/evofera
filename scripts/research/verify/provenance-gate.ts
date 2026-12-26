@@ -7,7 +7,7 @@ import { assessGeoCompatibility } from '../ingest/geo-compat';
 import { hasReconstructionMetadata, isVerifiableOpenLicense } from '../ingest/media';
 import type { ResearchDraft } from '../schemas/draft';
 import type { ProvenanceSummary } from '../schemas/verification';
-import { attributionKey, citationLookup } from './citations';
+import { citationLookup, citationMatchesAuthoritative } from './citations';
 import {
   extractStrictDoi,
   normalizeUrlForMatch,
@@ -311,7 +311,7 @@ export function runProvenanceGate(
 
     const attribution = lookupCitation(cit);
     if (citationOk && attribution &&
-        (attributionKey(cit.label ?? '') !== attributionKey(attribution.label) ||
+        (!citationMatchesAuthoritative(cit.label ?? '', attribution.label, attribution.year) ||
           (cit.year !== undefined && cit.year !== attribution.year))) {
       citationOk = false;
       failureReason = `Citation attribution mismatch at ${cit.location}: "${cit.label ?? 'unlabeled'}" conflicts with authoritative source "${attribution.label}".`;
