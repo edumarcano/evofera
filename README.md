@@ -34,12 +34,12 @@ Evofera is a static Next.js and TypeScript site. OpenLayers and proj4 display an
 | Document | Purpose |
 | :--- | :--- |
 | [docs/evofera/Evofera_Experience_Design_Blueprint_v1.md](docs/evofera/Evofera_Experience_Design_Blueprint_v1.md) | Canonical experience design blueprint and UX principles |
-| [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–4 status, limitations, and next milestones |
+| [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–5B status, limitations, and next milestones |
 | [AGENTS.md](AGENTS.md) | Agent instructions, Remora standards routing, and repository commands |
 
 ### Local development
 
-Use Node.js 22 and npm. From the repository root, run
+Use Node.js 24 and npm. From the repository root, run
 
 ```powershell
 npm ci
