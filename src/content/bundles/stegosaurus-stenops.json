@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "stegosaurus-stenops",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
+  "localizedBundleDigest": "9b740209a1a37e9fa448709760c999e2ff428e3f372e09b3838e4be8adeda7dc",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "stegosaurus-stenops",
+    "binomialName": "Stegosaurus stenops",
+    "commonLabel": {
+      "en": "Stegosaurus",
+      "es": "Stegosaurus"
+    },
+    "cladeLabel": {
+      "en": "Ornithischia · Stegosauridae",
+      "es": "Ornithischia · Stegosauridae"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      155,
+      148
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "One Stegosaurus skeleton preserves 17 plates. Another preserves 18. How many belonged on the living animal?",
+      "es": "Un esqueleto de Stegosaurus conserva 17 placas. Otro conserva 18. ¿Cuántas tenía el animal en vida?"
+    },
+    "distinguishingFeature": {
+      "en": "Broad bony plates along the back and two pairs of tail spines distinguish the familiar silhouette of Stegosaurus stenops.",
+      "es": "Las placas óseas anchas a lo largo del dorso y dos pares de espinas caudales distinguen la silueta familiar de Stegosaurus stenops."
+    },
+    "ecologicalSummary": {
+      "en": "This Late Jurassic Morrison Formation dinosaur was probably a plant eater. Studies of its skull and jaws suggest a relatively powerful bite, although its preferred plants and usual feeding height remain uncertain.",
+      "es": "Este dinosaurio de la Formación Morrison del Jurásico Tardío probablemente se alimentaba de plantas. Los estudios de su cráneo y mandíbulas sugieren una mordida relativamente potente, aunque sus plantas preferidas y la altura habitual a la que se alimentaba siguen siendo inciertas."
+    },
+    "heroMediaId": "stegosaurus-stenops-paleoart",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": "Morrison Formation occurrence records and published skeletal descriptions support the species identification and preserved armor. Comparative cranial anatomy supports inferred herbivory. The 2008 revision provides historical context for stegosaur anatomy, while the 2015 description explicitly identifies the Wyoming specimen as Stegosaurus stenops.",
+      "citations": [
+        {
+          "label": "Maidment et al., 2008",
+          "url": "https://doi.org/10.1017/S1477201908002459",
+          "year": 2008
+        },
+        {
+          "label": "Maidment et al., 2015",
+          "url": "https://doi.org/10.1371/journal.pone.0138352",
+          "year": 2015
+        },
+        {
+          "label": "Lautenschlager et al., 2016",
+          "url": "https://doi.org/10.1038/srep26495",
+          "year": 2016
+        },
+        {
+          "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+          "url": "https://zenodo.org/records/4460690",
+          "year": 2020
+        },
+        {
+          "label": "Paleobiology Database (2026). Stegosaurus stenops occurrence records.",
+          "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Stegosaurus%20stenops&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+          "year": 2026
+        }
+      ],
+      "notes": {
+        "en": "The 155–148 Ma interval represents the regional exhibit window. The aggregate PBDB occurrence interval is 154.8–143.1 Ma. Both overlap the 150 Ma snapshot, which does not establish a precisely dated occurrence at 150 Ma. The hero illustration is a provisional AI-generated model reconstruction credited to Evofera Concept Illustration (Reference-Guided). Its CC BY 4.0 declaration comes from the supplied asset metadata. Independent visual and rights verification remains pending. The anatomical publication serves as a scientific reference only.",
+        "es": "El intervalo de 155–148 Ma representa la ventana de exhibición regional. El intervalo agregado de ocurrencias de PBDB es 154.8–143.1 Ma. Ambos se superponen con la referencia de 150 Ma, lo que no establece una ocurrencia fechada con precisión en 150 Ma. La ilustración principal es una reconstrucción provisional del modelo generada por IA, acreditada a Evofera Concept Illustration (Reference-Guided). La declaración CC BY 4.0 procede de los metadatos del recurso proporcionados. La verificación visual y de derechos independiente sigue pendiente. La publicación anatómica sirve únicamente como referencia científica."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "stegosaurus-stenops",
+    "subtitle": {
+      "en": "Counting plates and reconstructing a Jurassic herbivore",
+      "es": "Contar placas y reconstruir a un herbívoro jurásico"
+    },
+    "overview": {
+      "en": "The skeletons of Stegosaurus stenops preserve an extraordinary assortment of bony plates and spines. Comparing discoveries from Colorado and Wyoming reveals how paleontologists reconstruct this armor, investigate feeding and recognize an animal that was still growing when it died.",
+      "es": "Los esqueletos de Stegosaurus stenops conservan una extraordinaria variedad de placas y espinas óseas. Comparar hallazgos de Colorado y Wyoming revela cómo los paleontólogos reconstruyen esta armadura, investigan la alimentación e identifican a un animal que todavía estaba creciendo cuando murió."
+    },
+    "chapters": [
+      {
+        "id": "stegosaurus-plates-and-spikes",
+        "title": {
+          "en": "Plates along the back, spines on the tail",
+          "es": "Placas en el dorso, espinas en la cola"
+        },
+        "summary": {
+          "en": "Stegosaur armor took several forms. In Stegosaurus stenops, broad plates and pointed tail spines have left distinct fossil evidence.",
+          "es": "La armadura de los estegosaurios adoptó varias formas. En Stegosaurus stenops, las placas anchas y las espinas caudales puntiagudas han dejado un registro fósil distintivo."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The two rows of armor characteristic of stegosaurs provide a framework for reconstructing the plates of Stegosaurus stenops. The precise placement of individual plates and the angles of the tail spines require interpretation.",
+              "es": "Las dos hileras de armadura características de los estegosaurios ofrecen un marco para reconstruir las placas de Stegosaurus stenops. La ubicación precisa de cada placa y los ángulos de las espinas caudales requieren interpretación."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maidment et al., 2008",
+                "url": "https://doi.org/10.1017/S1477201908002459",
+                "year": 2008
+              },
+              {
+                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A group of armor bones attributed to one Stegosaurus stenops individual from Como Bluff, Wyoming, includes two pairs of tail spines.",
+              "es": "Un conjunto de huesos de la armadura atribuido a un individuo de Stegosaurus stenops de Como Bluff, Wyoming, incluye dos pares de espinas caudales."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Bony plates and paired tail spines",
+          "es": "Placas óseas y espinas caudales emparejadas"
+        },
+        "evolutionaryContext": {
+          "en": "Stegosaurs developed rows of bones within their skin, extending from the neck toward the tail. The plates and spines of Stegosaurus stenops illustrate how differently these bones could develop along one animal's body. Fossil associations help researchers reconstruct their positions, while their precise functions remain open questions.",
+          "es": "Los estegosaurios desarrollaron hileras de huesos dentro de la piel, desde el cuello hasta la cola. Las placas y espinas de Stegosaurus stenops ilustran cuánto podían variar estos huesos a lo largo del cuerpo de un mismo animal. Las asociaciones fósiles ayudan a los investigadores a reconstruir su posición, mientras que sus funciones precisas siguen siendo cuestiones abiertas."
+        }
+      },
+      {
+        "id": "stegosaurus-morrison-coexistence",
+        "title": {
+          "en": "What could Stegosaurus bite?",
+          "es": "¿Qué podía morder Stegosaurus?"
+        },
+        "summary": {
+          "en": "The shape of the skull and computer models of the jaws offer clues to how this Morrison herbivore fed.",
+          "es": "La forma del cráneo y los modelos computacionales de las mandíbulas ofrecen pistas sobre cómo se alimentaba este herbívoro de Morrison."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Comparative studies of the skull and teeth support a plant-based diet for Stegosaurus stenops.",
+              "es": "Los estudios comparativos del cráneo y los dientes respaldan una dieta basada en plantas para Stegosaurus stenops."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lautenschlager et al., 2016",
+                "url": "https://doi.org/10.1038/srep26495",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Computer simulations of three dinosaur skulls estimated relatively high bite forces for Stegosaurus stenops.",
+              "es": "Las simulaciones computacionales de tres cráneos de dinosaurio estimaron fuerzas de mordida relativamente altas para Stegosaurus stenops."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lautenschlager et al., 2016",
+                "url": "https://doi.org/10.1038/srep26495",
+                "year": 2016
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "The feeding study helps explain what the jaws could do. It leaves the animal's preferred plants and feeding height unresolved. Allosaurus fragilis is included for regional comparison. The evidence presented here does not establish an encounter between these species or their presence at the same fossil locality.",
+          "es": "El estudio de la alimentación ayuda a explicar qué podían hacer las mandíbulas. No resuelve cuáles eran las plantas preferidas del animal ni a qué altura se alimentaba. Allosaurus fragilis se incluye para una comparación regional. Las pruebas presentadas aquí no establecen un encuentro entre estas especies ni su presencia en una misma localidad fósil."
+        },
+        "linkedSpeciesSlugs": [
+          "allosaurus-fragilis"
+        ]
+      },
+      {
+        "id": "stegosaurus-sophie-and-usnm-record",
+        "title": {
+          "en": "Two skeletons and a missing plate?",
+          "es": "¿Dos esqueletos y una placa faltante?"
+        },
+        "summary": {
+          "en": "The Colorado holotype preserves 17 plates. The Wyoming skeleton preserves 18, and researchers disagree about whether it originally carried a nineteenth.",
+          "es": "El holotipo de Colorado conserva 17 placas. El esqueleto de Wyoming conserva 18, y los investigadores discrepan sobre si originalmente tenía una decimonovena."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The articulated Garden Park holotype, USNM 4934, preserves 17 plates. The skeleton from near Shell, Wyoming, NHMUK PV R36730, preserves 18.",
+              "es": "El holotipo articulado de Garden Park, USNM 4934, conserva 17 placas. El esqueleto de las cercanías de Shell, Wyoming, NHMUK PV R36730, conserva 18."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
+              },
+              {
+                "label": "Saitta (2015). Evidence for sexual dimorphism in Stegosaurus mjosi, section on plate numbering of articulated specimens.",
+                "url": "https://doi.org/10.1371/journal.pone.0123503",
+                "year": 2015
+              },
+              {
+                "label": "Maidment et al., 2015",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The original skeletal description reconstructed a missing plate near the pelvis of the Wyoming animal. Other researchers have challenged the resulting total of 19 plates.",
+              "es": "La descripción original del esqueleto reconstruyó una placa faltante cerca de la pelvis del animal de Wyoming. Otros investigadores han cuestionado el total resultante de 19 placas."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maidment et al., 2015",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              },
+              {
+                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Features of the Wyoming skeleton indicate that the animal had yet to reach full skeletal maturity when it died.",
+              "es": "Las características del esqueleto de Wyoming indican que el animal aún no había alcanzado la madurez esquelética completa cuando murió."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maidment et al., 2015",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "The Garden Park skeleton preserves much of the body with its bones still connected. The exceptionally complete Shell skeleton preserves vertebrae, pelvic bones and armor. Its toothless lower jaw tip and distinctive neck vertebrae helped researchers identify it as Stegosaurus stenops.",
+          "es": "El esqueleto de Garden Park conserva gran parte del cuerpo, con los huesos aún conectados. El excepcionalmente completo esqueleto de Shell conserva vértebras, huesos pélvicos y armadura. La punta desdentada de su mandíbula inferior y sus vértebras cervicales distintivas ayudaron a los investigadores a identificarlo como Stegosaurus stenops."
+        },
+        "reconstructedSummary": {
+          "en": "To restore the Wyoming skeleton, researchers had to decide whether a gap near the pelvis once held another plate. One reconstruction fills that gap with a nineteenth plate. A competing interpretation considers the 18 recovered plates sufficient. The difference illustrates how even an unusually complete skeleton can support more than one reconstruction.",
+          "es": "Para restaurar el esqueleto de Wyoming, los investigadores tuvieron que decidir si en un espacio cerca de la pelvis había habido otra placa. Una reconstrucción llena ese espacio con una decimonovena placa. Una interpretación alternativa considera que las 18 placas recuperadas forman la serie completa. La diferencia ilustra cómo incluso un esqueleto inusualmente completo puede admitir más de una reconstrucción."
+        },
+        "specimenIds": [
+          "usnm-4934",
+          "nhmuk-pv-r36730"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "usnm-4934",
+      "catalogNumber": "USNM PAL 4934",
+      "speciesSlug": "stegosaurus-stenops",
+      "repository": "Smithsonian National Museum of Natural History (NMNH)",
+      "localityLabel": {
+        "en": "Garden Park, Fremont County, Colorado, USA",
+        "es": "Garden Park, condado de Fremont, Colorado, USA"
+      },
+      "formation": "Morrison Formation",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "preservedMaterial": {
+        "en": "A largely complete articulated skeleton of the Stegosaurus stenops holotype, including 17 dermal plates.",
+        "es": "Un esqueleto articulado y prácticamente completo del holotipo de Stegosaurus stenops, con 17 placas dérmicas."
+      },
+      "reconstructedNote": {
+        "en": "The surviving plates provide a basis for restoring the armor. Their exact positions and angles on the living animal involve reconstruction.",
+        "es": "Las placas conservadas ofrecen una base para reconstruir la armadura. Su posición y sus ángulos exactos en el animal vivo requieren reconstrucción."
+      },
+      "revealsNote": {
+        "en": "This Colorado skeleton is the reference specimen for the species name. Its 17 preserved plates provide a direct comparison with the 18 recovered in Wyoming.",
+        "es": "Este esqueleto de Colorado es el ejemplar de referencia para el nombre de la especie. Sus 17 placas conservadas permiten compararlo directamente con las 18 recuperadas en Wyoming."
+      },
+      "scientificEvaluation": {
+        "status": "uncertain",
+        "verificationState": "provisional",
+        "evidenceBasis": "PBDB specimen record 18740 associates USNM 4934 with the Colorado Morrison Formation. The 2015 skeletal description identifies the holotype, and Galton reports the articulated Garden Park skeleton and its 17 plates. The numerical age interval belongs to the PBDB collection record.",
+        "citations": [
+          {
+            "label": "Paleobiology Database (2026). Specimen record 18740, USNM 4934.",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18740&show=coords,loc,strat,ages,ref,attr",
+            "year": 2026
+          },
+          {
+            "label": "Maidment et al., 2015",
+            "url": "https://doi.org/10.1371/journal.pone.0138352",
+            "year": 2015
+          },
+          {
+            "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+            "url": "https://zenodo.org/records/4460690",
+            "year": 2020
+          }
+        ],
+        "notes": {
+          "en": "The collection interval does not provide an exact age for the individual. Attribution to Felch Quarry 1, the previous nickname and a proposed shared locality with USNM PAL 4734 remain unverified. Coordinate provenance follows the supplied PBDB record because the specified point is unverified as a gazetteer centroid.",
+          "es": "El intervalo de la colección no proporciona una edad exacta para el individuo. La atribución a Felch Quarry 1, el apodo anterior y una posible localidad compartida con USNM PAL 4734 siguen sin verificarse. La procedencia de las coordenadas sigue el registro de PBDB proporcionado, ya que no se ha verificado que el punto especificado sea el centroide del nomenclátor."
+        }
+      }
+    },
+    {
+      "id": "nhmuk-pv-r36730",
+      "catalogNumber": "NHMUK PV R36730",
+      "nickname": "Sophie",
+      "speciesSlug": "stegosaurus-stenops",
+      "repository": "Natural History Museum, London (NHMUK)",
+      "localityLabel": {
+        "en": "Near Shell, Big Horn County, Wyoming, USA",
+        "es": "Cerca de Shell, condado de Big Horn, Wyoming, USA"
+      },
+      "formation": "Morrison Formation",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -107.98,
+        44.52
+      ],
+      "preservedMaterial": {
+        "en": "An exceptionally complete skeleton with skull material, neck and trunk vertebrae, pelvic bones and 18 recovered dermal plates.",
+        "es": "Un esqueleto excepcionalmente completo con material craneal, vértebras cervicales y del tronco, huesos pélvicos y 18 placas dérmicas recuperadas."
+      },
+      "reconstructedNote": {
+        "en": "The published skeletal reconstruction added a hypothetical plate near the pelvis to give a total of 19. Other studies interpret the 18 recovered plates as the complete series.",
+        "es": "La reconstrucción esquelética publicada añadió una placa hipotética cerca de la pelvis para alcanzar un total de 19. Otros estudios interpretan las 18 placas recuperadas como la serie completa."
+      },
+      "revealsNote": {
+        "en": "The toothless front of the lower jaw and raised joint processes on the neck vertebrae helped identify the species. Other skeletal features suggest that the animal was still growing.",
+        "es": "La parte anterior desdentada de la mandíbula inferior y las apófisis articulares elevadas de las vértebras cervicales ayudaron a identificar la especie. Otros rasgos del esqueleto sugieren que el animal todavía estaba creciendo."
+      },
+      "scientificEvaluation": {
+        "status": "uncertain",
+        "verificationState": "provisional",
+        "evidenceBasis": "The full 2015 description explicitly identifies NHMUK PV R36730 as Stegosaurus stenops and places its discovery near Shell in the probable middle Morrison Formation. Its inferred Tithonian age is represented using International Commission on Stratigraphy stage boundaries. The competing armor interpretations distinguish recovered material from the proposed additional plate.",
+        "citations": [
+          {
+            "label": "Maidment et al., 2015",
+            "url": "https://doi.org/10.1371/journal.pone.0138352",
+            "year": 2015
+          },
+          {
+            "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+            "url": "https://zenodo.org/records/4460690",
+            "year": 2020
+          },
+          {
+            "label": "Saitta (2015). Evidence for sexual dimorphism in Stegosaurus mjosi, section on plate numbering of articulated specimens.",
+            "url": "https://doi.org/10.1371/journal.pone.0123503",
+            "year": 2015
+          },
+          {
+            "label": "International Commission on Stratigraphy. International Chronostratigraphic Chart, Tithonian boundaries.",
+            "url": "https://stratigraphy.org/chart/"
+          },
+          {
+            "label": "U.S. Census Bureau (2026). TIGERweb Wyoming county geographic identifiers and centroids.",
+            "url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs26/tigerweb_acs26_county_wy.html",
+            "year": 2026
+          }
+        ],
+        "notes": {
+          "en": "The 149.2–143.1 Ma interval represents the probable geological stage rather than a direct date for this skeleton. Its nominal boundaries place it slightly younger than the 150 Ma snapshot. The specimen is included as comparative evidence for the species. The nickname is retained from the curated museum record.",
+          "es": "El intervalo de 149.2–143.1 Ma representa la etapa geológica probable, no una fecha directa para este esqueleto. Sus límites nominales lo sitúan ligeramente después de la referencia de 150 Ma. El ejemplar se incluye como evidencia comparativa para la especie. El apodo se conserva del registro museístico curado."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "stegosaurus-stenops-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/stegosaurus-stenops.webp",
+      "alt": {
+        "en": "Living reconstruction of Stegosaurus stenops walking through Late Jurassic Morrison fern-conifer savanna.",
+        "es": "Reconstrucción de Stegosaurus stenops vivo caminando por una sabana de helechos y coníferas de la Formación Morrison del Jurásico Tardío."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "Provisional AI-generated concept illustration of Stegosaurus stenops showing alternating dorsal plates and paired tail spikes.",
+        "es": "Ilustración conceptual provisional generada por IA de Stegosaurus stenops, que muestra placas dorsales alternadas y espinas caudales emparejadas."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Evofera Concept Illustration (Reference-Guided)",
+        "sourceUrl": "https://doi.org/10.1371/journal.pone.0138352",
+        "attributionRequired": true,
+        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Maidment et al. (2015) NHMUK PV R36730 (\"Sophie\") & USNM PAL 4934.",
+        "derivativesPermitted": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": "Provisional reference-guided concept illustration reflecting alternating diamond-shaped dorsal plates and four caudal osteoderm spikes documented in Stegosaurus stenops.",
+        "citations": [
+          {
+            "label": "Maidment, S. C. R., Brassey, C., & Barrett, P. M. (2015). The postcranial skeleton of an exceptionally complete individual of the plated dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A. PLOS ONE, 10(10), e0138352.",
+            "url": "https://doi.org/10.1371/journal.pone.0138352",
+            "year": 2015
+          }
+        ],
+        "notes": {
+          "en": "Disclosure: this concept plate renders the caudal spikes slightly upward-tilted; articulated osteology indicates a flatter, more laterally splayed tail-spike orientation in life. Plate coloration and keratin sheath thickness are inferred.",
+          "es": "Nota: esta lámina conceptual representa las espinas caudales ligeramente inclinadas hacia arriba; la osteología articulada indica que en vida su orientación era más plana y se extendía más lateralmente. La coloración de las placas y el grosor de las vainas de queratina son inferidos."
+        }
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/stegosaurus-stenops"
+}

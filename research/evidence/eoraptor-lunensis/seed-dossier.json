@@ -1,0 +1,97 @@
+{
+  "speciesSlug": "eoraptor-lunensis",
+  "binomialName": "Eoraptor lunensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "targetRegionSlug": "ischigualasto-basin",
+  "ageRangeMa": [
+    233.6,
+    227.3
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      233.6,
+      227.3
+    ],
+    "primaryWindowMa": [
+      233.6,
+      227.3
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "AR"
+    ],
+    "matchedFormations": [
+      "Ischigualasto"
+    ],
+    "paleoWithinBounds": null,
+    "reason": "Seeded from existing CONTENT_REGISTRY species and verification retrieval."
+  },
+  "formations": [
+    "Ischigualasto"
+  ],
+  "occurrenceLeads": [],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "doi-10-1038-361064a0",
+      "title": "Primitive dinosaur skeleton from Argentina and the early evolution of Dinosauria",
+      "url": "https://doi.org/10.1038/361064a0",
+      "doi": "10.1038/361064a0",
+      "year": 1993,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Verified source reference: Primitive dinosaur skeleton from Argentina and the early evolution of Dinosauria."
+    },
+    {
+      "id": "doi-10-1126-science-1198467",
+      "title": "A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea",
+      "url": "http://hdl.handle.net/11336/69202",
+      "doi": "10.1126/science.1198467",
+      "year": 2011,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+      "extractedCharCount": 777,
+      "excerpt": "Verified source reference: A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea."
+    },
+    {
+      "id": "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles",
+      "title": "An unusually robust specimen attributed to Buriolestes schultzi (Dinosauria: Sauropodomorpha) from the Late Triassic of southern Brazil.",
+      "url": "https://doi.org/10.1002/ar.25319",
+      "doi": "10.1002/ar.25319",
+      "year": 2024,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "5bfbe75173073ca0db978802583a5bca9dbb4b10cf1afe9857dad34355dd07be",
+      "extractedCharCount": 1469,
+      "excerpt": "Verified source reference: An unusually robust specimen attributed to Buriolestes schultzi (Dinosauria: Sauropodomorpha) from the Late Triassic of southern Brazil.."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "eoraptor-lunensis-paleoart",
+      "title": "Living reconstruction of Eoraptor lunensis foraging beside Late Triassic horsetails and ferns in the Ischigualasto Rift Valley.",
+      "url": "https://doi.org/10.1038/361064a0",
+      "sourceName": "Evofera Concept Illustration (Reference-Guided)",
+      "creator": "Evofera Concept Illustration (Reference-Guided)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://doi.org/10.1038/361064a0"
+    }
+  ],
+  "generatedAt": "2026-12-26T15:11:33.891Z"
+}

@@ -53,10 +53,12 @@ describe('Fossil specimen GeoJSON and co-location helpers', () => {
     expect([...colocated.map((s) => s.id)].sort()).toEqual(['amnh-5060', 'usnm-2100']);
 
     const pvsj407 = getSpecimenById('pvsj-407');
+    const pvsj512 = getSpecimenById('pvsj-512');
     expect(pvsj407).toBeDefined();
+    expect(pvsj512?.coordinatesLonLat).toEqual([-68.905, -31.101]);
     expect(
       findColocatedSpecimens(pvsj407!, CONTENT_REGISTRY.specimens).map((s) => s.id)
-    ).toEqual(['pvsj-407', 'pvsj-512']);
+    ).toEqual(['pvsj-407']);
   });
 });
 

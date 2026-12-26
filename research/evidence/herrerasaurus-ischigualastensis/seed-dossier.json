@@ -1,0 +1,97 @@
+{
+  "speciesSlug": "herrerasaurus-ischigualastensis",
+  "binomialName": "Herrerasaurus ischigualastensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "targetRegionSlug": "ischigualasto-basin",
+  "ageRangeMa": [
+    237,
+    227.3
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      237,
+      227.3
+    ],
+    "primaryWindowMa": [
+      237,
+      227.3
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "AR"
+    ],
+    "matchedFormations": [
+      "Ischigualasto"
+    ],
+    "paleoWithinBounds": null,
+    "reason": "Seeded from existing CONTENT_REGISTRY species and verification retrieval."
+  },
+  "formations": [
+    "Ischigualasto"
+  ],
+  "occurrenceLeads": [],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "doi-10-1126-science-258-5085-1137",
+      "title": "The Complete Skull and Skeleton of an Early Dinosaur",
+      "url": "https://doi.org/10.1126/science.258.5085.1137",
+      "doi": "10.1126/science.258.5085.1137",
+      "year": 1992,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa",
+      "extractedCharCount": 683,
+      "excerpt": "Verified source reference: The Complete Skull and Skeleton of an Early Dinosaur."
+    },
+    {
+      "id": "doi-10-1126-science-1198467",
+      "title": "A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea",
+      "url": "http://hdl.handle.net/11336/69202",
+      "doi": "10.1126/science.1198467",
+      "year": 2011,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+      "extractedCharCount": 777,
+      "excerpt": "Verified source reference: A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea."
+    },
+    {
+      "id": "counter-epmc-a-saurischian-archosauria-dinosauria-ilium-from-the",
+      "title": "A saurischian (Archosauria, Dinosauria) ilium from the Upper Triassic of southern Brazil and the rise of Herrerasauria.",
+      "url": "https://doi.org/10.1002/ar.25342",
+      "doi": "10.1002/ar.25342",
+      "year": 2024,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "bc33619a0d0720ae671e0dc7126118ec9636f40d5a4045d63c3ce263508cd7d5",
+      "extractedCharCount": 1195,
+      "excerpt": "Verified source reference: A saurischian (Archosauria, Dinosauria) ilium from the Upper Triassic of southern Brazil and the rise of Herrerasauria.."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "herrerasaurus-ischigualastensis-paleoart",
+      "title": "Living reconstruction of Herrerasaurus ischigualastensis crossing a Late Triassic volcanic ash floodplain in southwestern Gondwana.",
+      "url": "https://doi.org/10.1126/science.258.5085.1137",
+      "sourceName": "Evofera Concept Illustration (Reference-Guided)",
+      "creator": "Evofera Concept Illustration (Reference-Guided)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://doi.org/10.1126/science.258.5085.1137"
+    }
+  ],
+  "generatedAt": "2026-12-26T15:09:04.166Z"
+}

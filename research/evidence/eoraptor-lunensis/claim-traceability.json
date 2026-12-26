@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "eoraptor-lunensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "generatedAt": "2026-12-26T18:19:45.224Z",
+  "draftSha256": "fb14f6e9230db0b4ded09b4c4defd2ebb68490f71de2a27bd1a8ec53b521ddf4",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A skull and limb bones from Argentina helped scientists reconsider where Eoraptor belongs on the dinosaur family tree. Some Eoraptor specimens were surprisingly stout compared with other early sauropodomorphs of their time. [dietCategory: unknown] Eoraptor is known from the Late Triassic Ischigualasto Formation of Argentina, where early dinosaurs occupied a variety of feeding roles. Its own diet remains uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eoraptor%20lunensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://doi.org/10.1126/science.1198467",
+        "https://doi.org/10.1002/ar.25319",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1002/ar.25319"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "doi-10-1126-science-1198467",
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles",
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "6da7fbd82e99a1a122ef8c6a760d34cdc3350db65eb04c34c8a52b0b43b8414b",
+        "5bfbe75173073ca0db978802583a5bca9dbb4b10cf1afe9857dad34355dd07be",
+        "837f09afa8fab6bbd7c029428e09187f9ebe325ae99f7c9fcb2074fda9333507",
+        "dc2587adc7e4f76bfdb5fc9089162d87f5cdd1b5218f41458973bba16827f61a",
+        "9a8cbdbad8087a222906896f7cb64f51745480860aade565114309d46fdcf237",
+        "455b9752d635dd509eef9cf09ef71563b68610860aa64323e5f1fbd1915b681d",
+        "8ba248df6f8d89962149e14378adeb7a52689e673edd72376c6fbdb0f1b212f3",
+        "9f8ceec964ffdfe0d6285e19de0e64440387f65a998a81ca235bf870d939351a"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Martínez and colleagues proposed that Eoraptor was a basal sauropodomorph. Its precise position among early saurischians remains uncertain in this reconstruction.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467",
+        "doi-10-1038-361064a0",
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "6da7fbd82e99a1a122ef8c6a760d34cdc3350db65eb04c34c8a52b0b43b8414b",
+        "5bfbe75173073ca0db978802583a5bca9dbb4b10cf1afe9857dad34355dd07be"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "PBDB records a skull, femur and tibia for PVSJ 512. These records alone cannot establish the distribution of tooth shapes, an omnivorous diet or running performance.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "sourceSha256s": [
+        "dc2587adc7e4f76bfdb5fc9089162d87f5cdd1b5218f41458973bba16827f61a",
+        "9a8cbdbad8087a222906896f7cb64f51745480860aade565114309d46fdcf237",
+        "455b9752d635dd509eef9cf09ef71563b68610860aa64323e5f1fbd1915b681d",
+        "8ba248df6f8d89962149e14378adeb7a52689e673edd72376c6fbdb0f1b212f3",
+        "9f8ceec964ffdfe0d6285e19de0e64440387f65a998a81ca235bf870d939351a"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Moro and colleagues reported that some Eoraptor specimens were significantly stouter than other sauropodomorphs of similar geological age.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1002/ar.25319"
+      ],
+      "citedDois": [
+        "10.1002/ar.25319"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+      ],
+      "sourceSha256s": [
+        "6da7fbd82e99a1a122ef8c6a760d34cdc3350db65eb04c34c8a52b0b43b8414b",
+        "5bfbe75173073ca0db978802583a5bca9dbb4b10cf1afe9857dad34355dd07be"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].items[0]",
+      "claimTextEn": "Skull and feeding: Diet unresolved — The holotype includes a skull. Establishing whether different tooth shapes supported a mixed diet requires more detailed dental evidence than the available records provide.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr",
+        "https://doi.org/10.1002/ar.25319"
+      ],
+      "citedDois": [
+        "10.1002/ar.25319"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "doi-10-1126-science-1198467"
+      ],
+      "sourceSha256s": [
+        "dc2587adc7e4f76bfdb5fc9089162d87f5cdd1b5218f41458973bba16827f61a",
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].items[1]",
+      "claimTextEn": "Hindlimbs and body build: Comparatively stout specimens — The 2024 comparison identified some Eoraptor specimens with a relatively stout build. The published abstract does not identify the robustness or running ability of PVSJ 512 specifically.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr",
+        "https://doi.org/10.1002/ar.25319"
+      ],
+      "citedDois": [
+        "10.1002/ar.25319"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1002-ar-25319",
+        "counter-epmc-an-unusually-robust-specimen-attributed-to-burioles"
+      ],
+      "sourceSha256s": [
+        "6da7fbd82e99a1a122ef8c6a760d34cdc3350db65eb04c34c8a52b0b43b8414b",
+        "5bfbe75173073ca0db978802583a5bca9dbb4b10cf1afe9857dad34355dd07be"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Eoraptor is recorded from the Ischigualasto Formation in Argentina. Martínez and colleagues distinguished successive fossil communities within the formation and used radiometric dating to constrain its age.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eoraptor%20lunensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "pbdb-independent",
+        "doi-10-1126-science-1198467"
+      ],
+      "sourceSha256s": [
+        "837f09afa8fab6bbd7c029428e09187f9ebe325ae99f7c9fcb2074fda9333507",
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Martínez and colleagues interpreted early dinosaurs as prominent terrestrial carnivores and small herbivores in southwestern Pangaea around 230 million years ago. This regional interpretation leaves the diet of Eoraptor unresolved.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "PVSJ 512 is the holotype of Eoraptor lunensis from the Ischigualasto Formation of San Juan, Argentina. Five PBDB skeletal element records refer to this same specimen.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "sourceSha256s": [
+        "837f09afa8fab6bbd7c029428e09187f9ebe325ae99f7c9fcb2074fda9333507",
+        "dc2587adc7e4f76bfdb5fc9089162d87f5cdd1b5218f41458973bba16827f61a",
+        "9a8cbdbad8087a222906896f7cb64f51745480860aade565114309d46fdcf237",
+        "455b9752d635dd509eef9cf09ef71563b68610860aa64323e5f1fbd1915b681d",
+        "8ba248df6f8d89962149e14378adeb7a52689e673edd72376c6fbdb0f1b212f3",
+        "9f8ceec964ffdfe0d6285e19de0e64440387f65a998a81ca235bf870d939351a"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "PVSJ 512 (Ischigualasto Formation): Documented skeletal elements include the skull, femur and tibia. Five PBDB element entries share the catalog number PVSJ 512.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eoraptor%20lunensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-eoraptor-lunensis-occurrence-and-stratigra",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56335",
+        "paleobiology-database-pvsj-512-specimen-record-56336",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "sourceSha256s": [
+        "837f09afa8fab6bbd7c029428e09187f9ebe325ae99f7c9fcb2074fda9333507",
+        "dc2587adc7e4f76bfdb5fc9089162d87f5cdd1b5218f41458973bba16827f61a",
+        "9a8cbdbad8087a222906896f7cb64f51745480860aade565114309d46fdcf237",
+        "455b9752d635dd509eef9cf09ef71563b68610860aa64323e5f1fbd1915b681d",
+        "8ba248df6f8d89962149e14378adeb7a52689e673edd72376c6fbdb0f1b212f3",
+        "9f8ceec964ffdfe0d6285e19de0e64440387f65a998a81ca235bf870d939351a"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "eoraptor-lunensis-paleoart: Living reconstruction of Eoraptor lunensis foraging beside Late Triassic horsetails and ferns in the Ischigualasto Rift Valley.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/361064a0",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-1038-361064a0",
+        "doi-10-1126-science-1198467",
+        "verify-retrieval-summary",
+        "paleobiology-database-pvsj-512-specimen-record-56334",
+        "paleobiology-database-pvsj-512-specimen-record-56337",
+        "paleobiology-database-pvsj-512-specimen-record-56338"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "dc2587adc7e4f76bfdb5fc9089162d87f5cdd1b5218f41458973bba16827f61a",
+        "8ba248df6f8d89962149e14378adeb7a52689e673edd72376c6fbdb0f1b212f3",
+        "9f8ceec964ffdfe0d6285e19de0e64440387f65a998a81ca235bf870d939351a"
+      ]
+    }
+  ]
+}

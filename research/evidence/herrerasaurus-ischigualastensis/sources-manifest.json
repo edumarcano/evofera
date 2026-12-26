@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "herrerasaurus-ischigualastensis",
+  "generatedAt": "2026-12-26T18:14:34.002Z",
+  "sources": [
+    {
+      "id": "doi-10-1126-science-258-5085-1137",
+      "title": "The Complete Skull and Skeleton of an Early Dinosaur",
+      "url": "https://doi.org/10.1126/science.258.5085.1137",
+      "doi": "10.1126/science.258.5085.1137",
+      "year": 1992,
+      "authors": [
+        "Sereno",
+        "Novas"
+      ],
+      "citationLabel": "Sereno and Novas, 1992",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa",
+      "extractedCharCount": 683,
+      "cacheRelativePath": "openalex/a2fa86e0a152e545e3de2cbae1619fb3.json",
+      "retrievedAt": "2026-12-26T18:14:33.538Z"
+    },
+    {
+      "id": "doi-10-1126-science-1198467",
+      "title": "A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea",
+      "url": "http://hdl.handle.net/11336/69202",
+      "doi": "10.1126/science.1198467",
+      "year": 2011,
+      "authors": [
+        "Martinez",
+        "Sereno",
+        "Alcober",
+        "Colombi",
+        "Renne",
+        "Montañez",
+        "Currie"
+      ],
+      "citationLabel": "Martinez et al., 2011",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+      "extractedCharCount": 777,
+      "cacheRelativePath": "openalex/c659e88ff62d255634ea2ca56bd14231.json",
+      "retrievedAt": "2026-12-26T18:14:33.531Z"
+    },
+    {
+      "id": "doi-10-1002-ar-25342",
+      "title": "A saurischian (Archosauria, Dinosauria) ilium from the Upper Triassic of southern Brazil and the rise of Herrerasauria",
+      "url": "https://doi.org/10.1002/ar.25342",
+      "doi": "10.1002/ar.25342",
+      "year": 2023,
+      "authors": [
+        "Garcia",
+        "Cabreira",
+        "da Silva",
+        "Pretto",
+        "Müller"
+      ],
+      "citationLabel": "Garcia et al., 2023",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "contentSha256": "bc33619a0d0720ae671e0dc7126118ec9636f40d5a4045d63c3ce263508cd7d5",
+      "extractedCharCount": 1195,
+      "cacheRelativePath": "primary/5b0424eb701d4b48a8d47e375ca68a1c.json",
+      "retrievedAt": "2026-12-26T18:14:33.807Z"
+    },
+    {
+      "id": "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+      "title": "Paleobiology Database. Herrerasaurus ischigualastensis occurrence records, Data Service 1.2.",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus%20ischigualastensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "3409a04667769027713613cffc89a4b3d44a2971592da52d85e7cff81780433d",
+      "extractedCharCount": 5118,
+      "cacheRelativePath": "primary/8c6d15d8f4fbe7766aea30711d1b96ba.json",
+      "retrievedAt": "2026-12-26T18:14:33.515Z"
+    },
+    {
+      "id": "paleobiology-database-specimen-record-61827-pvsj-407",
+      "title": "Paleobiology Database. Specimen record 61827, PVSJ 407.",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=61827&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "e58e8697533d49d0795d5f618da34a7ae119101145d07b9b0dd5471ec872dabe",
+      "extractedCharCount": 352,
+      "cacheRelativePath": "primary/692da1e50c50c1e4ccb3e5890f979d8d.json",
+      "retrievedAt": "2026-12-26T18:14:33.502Z"
+    },
+    {
+      "id": "counter-epmc-a-saurischian-archosauria-dinosauria-ilium-from-the",
+      "title": "A saurischian (Archosauria, Dinosauria) ilium from the Upper Triassic of southern Brazil and the rise of Herrerasauria.",
+      "url": "https://doi.org/10.1002/ar.25342",
+      "doi": "10.1002/ar.25342",
+      "year": 2024,
+      "authors": [
+        "Garcia",
+        "Cabreira",
+        "da Silva",
+        "Pretto",
+        "Müller"
+      ],
+      "citationLabel": "Garcia et al., 2024",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "bc33619a0d0720ae671e0dc7126118ec9636f40d5a4045d63c3ce263508cd7d5",
+      "extractedCharCount": 1195,
+      "cacheRelativePath": "europepmc/d44e6a68f8f4bc9c6eb45e4a793611af.json",
+      "retrievedAt": "2026-12-26T18:14:34.001Z"
+    }
+  ]
+}

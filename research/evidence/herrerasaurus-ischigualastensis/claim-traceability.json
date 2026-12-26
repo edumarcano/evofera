@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "herrerasaurus-ischigualastensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "generatedAt": "2026-12-26T18:15:36.007Z",
+  "draftSha256": "4a219aaf17e74ace3238985bfa1a888c6124413b53adc3af71da98440dac8f5b",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A remarkably complete skeleton from Argentina reveals how one of the earliest known dinosaur predators moved and grasped. Short forelimbs with a structure suited to grasping and raking complemented a two-legged stance. [dietCategory: carnivore] Herrerasaurus was a two-legged predator in the Late Triassic ecosystems of northwestern Argentina, where dinosaurs were already diversifying.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.258.5085.1137",
+        "https://doi.org/10.1126/science.1198467",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus%20ischigualastensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://doi.org/10.1002/ar.25342"
+      ],
+      "citedDois": [
+        "10.1126/science.258.5085.1137",
+        "10.1126/science.1198467",
+        "10.1002/ar.25342"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137",
+        "doi-10-1126-science-1198467",
+        "doi-10-1002-ar-25342",
+        "counter-epmc-a-saurischian-archosauria-dinosauria-ilium-from-the",
+        "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa",
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "bc33619a0d0720ae671e0dc7126118ec9636f40d5a4045d63c3ce263508cd7d5",
+        "3409a04667769027713613cffc89a4b3d44a2971592da52d85e7cff81780433d"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Sereno and Novas described a short forelimb in Herrerasaurus and interpreted its anatomy as specialized for grasping and raking.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.258.5085.1137"
+      ],
+      "citedDois": [
+        "10.1126/science.258.5085.1137"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137"
+      ],
+      "sourceSha256s": [
+        "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Martínez and colleagues used argon-40/argon-39 dating to bracket the Ischigualasto Formation and divided its fossil record into biozones.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[1].stages[0]",
+      "claimTextEn": "Carnian ecosystems, around 230 million years ago: In southwestern Pangaea, early dinosaurs already occupied prominent roles among land predators and small plant-eaters. The Ischigualasto fossils preserve part of this regional history.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].stages[1]",
+      "claimTextEn": "The later rise of dinosaurs: The regional record suggests that different groups of non-dinosaurian plant-eaters disappeared in succession. Researchers found no corresponding rise in dinosaur diversity, complicating the idea that dinosaurs simply replaced them on their way to Early Jurassic dominance.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The Ischigualasto fossil record includes Herrerasaurus, interpreted as a bipedal predator, and Eoraptor, which Martínez and colleagues interpreted as an early sauropodomorph.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.258.5085.1137",
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.258.5085.1137",
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137",
+        "doi-10-1126-science-1198467",
+        "paleobiology-database-herrerasaurus-ischigualastensis-occurrence"
+      ],
+      "sourceSha256s": [
+        "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa",
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "3409a04667769027713613cffc89a4b3d44a2971592da52d85e7cff81780433d"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "Sereno and Novas reported a complete skull and skeleton of Herrerasaurus ischigualastensis from Argentina’s Upper Triassic Ischigualasto Formation.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.258.5085.1137"
+      ],
+      "citedDois": [
+        "10.1126/science.258.5085.1137"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137"
+      ],
+      "sourceSha256s": [
+        "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "PVSJ 407 (Ischigualasto Formation): A humerus is associated with PVSJ 407 in PBDB specimen lead 61827. The full skeletal inventory remains unverified in the supplied specimen evidence.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=61827&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus%20ischigualastensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://doi.org/10.1126/science.258.5085.1137"
+      ],
+      "citedDois": [
+        "10.1126/science.258.5085.1137"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-specimen-record-61827-pvsj-407",
+        "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+        "doi-10-1126-science-258-5085-1137"
+      ],
+      "sourceSha256s": [
+        "e58e8697533d49d0795d5f618da34a7ae119101145d07b9b0dd5471ec872dabe",
+        "3409a04667769027713613cffc89a4b3d44a2971592da52d85e7cff81780433d",
+        "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "herrerasaurus-ischigualastensis-paleoart: Living reconstruction of Herrerasaurus ischigualastensis crossing a Late Triassic volcanic ash floodplain in southwestern Gondwana.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.258.5085.1137",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137",
+        "paleobiology-database-specimen-record-61827-pvsj-407",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "053ce34e9f5f1169b668d50b12f76601ed94e47483f787a3f6b506de11db64fa",
+        "e58e8697533d49d0795d5f618da34a7ae119101145d07b9b0dd5471ec872dabe"
+      ]
+    }
+  ]
+}

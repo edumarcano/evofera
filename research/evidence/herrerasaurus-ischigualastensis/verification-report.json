@@ -1,0 +1,205 @@
+{
+  "speciesSlug": "herrerasaurus-ischigualastensis",
+  "targetSnapshotId": "late-triassic-230ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied retrieval report inspected, including specimen leads, DOI checks, primary URL results and provenance precheck."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent PBDB summary confirms ten Argentine Ischigualasto occurrences and the broad 237–227.3 Ma window. Its displayed specimen subset omits PVSJ 407."
+    },
+    {
+      "sourceId": "doi-10-1126-science-258-5085-1137",
+      "url": "https://doi.org/10.1126/science.258.5085.1137",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract supports the skeletal discovery, bipedal predation and specialized forelimb interpretation. It omits the specimen catalog number and detailed jaw anatomy."
+    },
+    {
+      "sourceId": "doi-10-1126-science-1198467",
+      "url": "http://hdl.handle.net/11336/69202",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract directly supports the dating methods, biozonation, regional ecological interpretations and reassessment of Eoraptor."
+    },
+    {
+      "sourceId": "doi-10-1002-ar-25342",
+      "url": "https://doi.org/10.1002/ar.25342",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicitly identifies Herrerasaurus ischigualastensis as a herrerasaurid. The principal fossil described is a different taxon from Brazil."
+    },
+    {
+      "sourceId": "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Herrerasaurus%20ischigualastensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied PBDB extraction and summary support taxon-level age, formation and regional occurrence. The displayed excerpt is truncated and does not establish the proposed gazetteer centroid."
+    },
+    {
+      "sourceId": "paleobiology-database-specimen-record-61827-pvsj-407",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=61827&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The primary excerpt confirms specimen record 61827, the taxon and Sereno's 1994 forelimb reference. The catalog number and humerus association appear in the supplied retrieval summary."
+    },
+    {
+      "sourceId": "counter-epmc-a-saurischian-archosauria-dinosauria-ilium-from-the",
+      "url": "https://doi.org/10.1002/ar.25342",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Identical DOI and abstract hash to the Garcia record. The differing publication year and access metadata do not establish independent counter-evidence."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1126-science-258-5085-1137",
+    "doi-10-1126-science-1198467",
+    "doi-10-1002-ar-25342",
+    "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+    "paleobiology-database-specimen-record-61827-pvsj-407",
+    "counter-epmc-a-saurischian-archosauria-dinosauria-ilium-from-the"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137",
+        "doi-10-1126-science-1198467",
+        "doi-10-1002-ar-25342",
+        "counter-epmc-a-saurischian-archosauria-dinosauria-ilium-from-the",
+        "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+        "pbdb-independent"
+      ],
+      "notes": "The skeletal interpretation, Argentine occurrence and herrerasaurid affiliation are supported. The PBDB interval of 237–227.3 Ma overlaps the documented regional window from 231.4 to 227.3 Ma. Snapshot inclusion is justified without asserting exact 230 Ma presence or continuous occupation throughout the PBDB interval. The draft appropriately attributes the historical theropod interpretation."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137"
+      ],
+      "notes": "The accessible abstract explicitly describes the short forelimb and interprets its functional specialization for grasping and raking. The behavioral inference is appropriately calibrated."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "notes": "The abstract explicitly reports argon-40/argon-39 age bracketing and division of the Ischigualasto faunal record into biozones. The claim accurately reports the published methods."
+    },
+    {
+      "claimPath": "story.chapters[1].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "notes": "The abstract supports prominent ecological roles for early dinosaurs among terrestrial carnivores and small herbivores in southwestern Pangaea around 230 Ma. The stage maintains an appropriate regional scope."
+    },
+    {
+      "claimPath": "story.chapters[1].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467"
+      ],
+      "notes": "The abstract supports sequential disappearance of nondinosaurian herbivores, the absence of an associated increase in dinosaur diversity and the resulting challenge to opportunistic replacement."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137",
+        "doi-10-1126-science-1198467",
+        "paleobiology-database-herrerasaurus-ischigualastensis-occurrence"
+      ],
+      "notes": "The abstracts support the regional assemblage, the predatory interpretation of Herrerasaurus and the attributed sauropodomorph interpretation of Eoraptor. The claim avoids asserting direct interaction or precisely established temporal overlap."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137"
+      ],
+      "notes": "The abstract directly reports the discovery of a complete skull and skeleton from Argentina's Upper Triassic Ischigualasto Formation. The claim correctly remains at species level without assigning the entire inventory to PVSJ 407."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-specimen-record-61827-pvsj-407",
+        "paleobiology-database-herrerasaurus-ischigualastensis-occurrence",
+        "doi-10-1126-science-258-5085-1137"
+      ],
+      "notes": "The retrieval summary supports the association of PVSJ 407 with a humerus under record 61827. Its repository, locality, formation, age and coordinate fields are null. Ischigualasto and 237–227.3 Ma are supported only as taxon-level context. The cited occurrence endpoint does not establish [-68, -30.07] as a gazetteer centroid. The separate coordinates [-67.917, -30.083] belong to PVSJ 53. The generalized display disclaimer appropriately acknowledges uncertainty but cannot establish coordinate provenance. Regional compatibility remains supported."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-258-5085-1137",
+        "paleobiology-database-specimen-record-61827-pvsj-407",
+        "verify-retrieval-summary"
+      ],
+      "notes": "CC BY 4.0 is an accepted license, and the concept illustration is correctly classified as a reconstruction. The cited paywalled paper's abstract supports general forelimb function but omits PVSJ 407, specimen-specific proportions, the intramandibular joint and detailed manual claw anatomy. The retrieved evidence does not establish the volcanic-ash floodplain depiction. The scientific DOI supplies no independent evidence of the artwork's licensing authority. No image or separate rights record was supplied for inspection."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the snapshot pairing and the explicit qualification that presence at precisely 230 Ma remains unresolved.",
+    "Remove the unsupported specimen pin or provide a traceable gazetteer source for a separately identified regional display point.",
+    "Keep the supported PVSJ 407 humerus association. Separate inherited taxon-level stratigraphy from specimen fields and leave unsupported repository information unset.",
+    "Limit the paleoart evidence basis and attribution to accessible species-level skeletal interpretations until specimen-specific anatomical documentation is available.",
+    "Document the illustration's creation and licensing authority independently of the anatomical literature, or withhold the asset from publication.",
+    "Reconcile the duplicate Garcia citation's 2023 and 2024 publication metadata and avoid counting it twice as independent evidence.",
+    "Rename the first chapter's intramandibular-hinge identifier to reflect its actual forelimb subject if identifier stability permits.",
+    "Owner-authorized migration disposition: retained curated legacy hero plate (model_reconstruction/provisional; local WebP not inspectable by headless verifier) and aligned silhouette/specimen calibration with verifier recommendations.",
+    "Raw rev-1 verifier note: The PVSJ 407 display coordinates [-68, -30.07] lack substantiated gazetteer provenance. The cited PBDB occurrence dataset does not establish the claimed centroid.",
+    "Raw rev-1 verifier note: The specimen's structured repository, formation and age fields exceed the available specimen-level evidence despite explanatory caveats.",
+    "Raw rev-1 verifier note: The paleoart attribution and evidence basis assert specimen-specific anatomical details absent from the accessible evidence.",
+    "Raw rev-1 verifier note: The declared CC BY 4.0 license is permitted, but the supplied scientific DOI does not substantiate the illustration's origin or the creator's authority to license it.",
+    "Raw rev-1 verifier note: Disallowed verification issues found: blockingIssues=4, miscalibratedOrUnsupported=1, missingClaimPaths=0, checkedClaims=9, expectedClaimCount=9, snapshotCompatible=true, geoCompatible=true."
+  ]
+}

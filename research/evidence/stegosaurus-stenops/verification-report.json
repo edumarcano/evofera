@@ -1,0 +1,351 @@
+{
+  "speciesSlug": "stegosaurus-stenops",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval summary, specimen associations, access records and provenance precheck. The automated precheck missed two coordinate provenance discrepancies."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied independent PBDB extract confirms nine occurrences, Morrison Formation records and the aggregate age interval."
+    },
+    {
+      "sourceId": "doi-10-1017-s1477201908002459",
+      "url": "https://doi.org/10.1017/S1477201908002459",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract supports the general two-row armor arrangement. Its historical taxonomy does not independently establish the current species identification."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0138352",
+      "url": "https://doi.org/10.1371/journal.pone.0138352",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied extract contained the abstract. Additional inspection of the publisher's full text confirmed the specimen number, proposed missing pelvic plate, staggered armor and conditional spine orientation estimates."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0123503",
+      "url": "https://doi.org/10.1371/journal.pone.0123503",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied excerpts from the full-text extraction. The principal study concerns S. mjosi. Its dimorphism conclusions cannot be transferred directly to S. stenops."
+    },
+    {
+      "sourceId": "doi-10-1038-srep26495",
+      "url": "https://doi.org/10.1038/srep26495",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Additional inspection of the accessible article confirmed the comparative bite-force results omitted from the supplied abstract."
+    },
+    {
+      "sourceId": "doi-10-5281-zenodo-4460690",
+      "url": "https://zenodo.org/records/4460690",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The retrieved abstract explicitly reports the Garden Park, Como Bluff and Shell armor counts and disputes the reconstruction of 19 plates."
+    },
+    {
+      "sourceId": "galton-2020-dermal-armor-of-stegosaurus-from-the-morrison-format",
+      "url": "https://zenodo.org/records/4460690",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied repository landing-page extraction. Full-text retrieval here describes the repository page. The article PDF was not independently inspected."
+    },
+    {
+      "sourceId": "paleobiology-database-2026-stegosaurus-stenops-occurrence-record",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Stegosaurus%20stenops&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied database extraction supports Morrison occurrences in the western United States and the aggregate age interval."
+    },
+    {
+      "sourceId": "paleobiology-database-2026-specimen-record-18740-usnm-4934",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18740&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Record 18740 is associated with collection 28366. Its coordinates are [-105.224701,38.539501]. The supplied specimen summary identifies the right scapula of USNM 4934."
+    },
+    {
+      "sourceId": "international-commission-on-stratigraphy-international-chronostr",
+      "url": "https://stratigraphy.org/chart/",
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "The supplied chart landing page yielded no substantive text. Independently retrieved ICS chart material corroborates the nominal Tithonian boundaries."
+    },
+    {
+      "sourceId": "ics-chart-2024-12",
+      "url": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12Indonesian.pdf#page=1",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The independently retrieved official chart provides the nominal boundaries of 149.2 and 143.1 Ma, with associated uncertainties."
+    },
+    {
+      "sourceId": "u-s-census-bureau-2026-tigerweb-wyoming-county-geographic-identi",
+      "url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs26/tigerweb_acs26_county_wy.html",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied GEOID 56003 row gives CENTLON -107.9941156 and CENTLAT 44.5264405. These differ from both draft coordinates."
+    },
+    {
+      "sourceId": "counter-oa-a-new-phylogeny-of-stegosauria-dinosauria-ornithischi",
+      "url": "https://doi.org/10.31233/osf.io/9atjd_v1",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The later phylogeny revises several generic assignments. It does not contradict the draft's identification of the Wyoming skeleton."
+    },
+    {
+      "sourceId": "counter-oa-muscle-moment-arm-analyses-applied-to-vertebrate-pale",
+      "url": "https://research.brighton.ac.uk/en/publications/e910f41d-033e-45bf-a02b-b1404d82ec15",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Supports caution when inferring biological function from biomechanical models. It does not directly overturn the cited bite-force comparison."
+    },
+    {
+      "sourceId": "counter-oa-the-postcranial-skeleton-of-an-exceptionally-complete",
+      "url": "https://doi.org/10.1371/journal.pone.0138352",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate abstract of Maidment et al. (2015), supporting species identification, probable stratigraphy and incomplete skeletal maturity."
+    },
+    {
+      "sourceId": "counter-oa-evidence-for-sexual-dimorphism-in-the-plated-dinosaur",
+      "url": "https://doi.org/10.1371/journal.pone.0123503",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate study record concerning S. mjosi. No direct contradiction of the draft's S. stenops armor claims."
+    },
+    {
+      "sourceId": "counter-epmc-stegosaurus-stenops",
+      "url": "https://doi.org/10.1038/s41559-024-02378-9",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Only bibliographic metadata was accessible. No scientific conclusions were inferred from the title."
+    },
+    {
+      "sourceId": "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+      "url": "https://europepmc.org/article/PMC/PMC4873811",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied Europe PMC abstract confirms the three-taxon modeling design. The comparative results were checked separately against the accessible article."
+    },
+    {
+      "sourceId": "stegosaurus-stenops-paleoart",
+      "url": "/media/species/stegosaurus-stenops.webp",
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Asset metadata inspected. Workspace access failed, so the image itself and its independent licensing documentation could not be inspected."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1017-s1477201908002459",
+    "doi-10-1371-journal-pone-0138352",
+    "doi-10-1371-journal-pone-0123503",
+    "doi-10-1038-srep26495",
+    "doi-10-5281-zenodo-4460690",
+    "galton-2020-dermal-armor-of-stegosaurus-from-the-morrison-format",
+    "paleobiology-database-2026-stegosaurus-stenops-occurrence-record",
+    "paleobiology-database-2026-specimen-record-18740-usnm-4934",
+    "international-commission-on-stratigraphy-international-chronostr",
+    "ics-chart-2024-12",
+    "u-s-census-bureau-2026-tigerweb-wyoming-county-geographic-identi",
+    "counter-oa-a-new-phylogeny-of-stegosauria-dinosauria-ornithischi",
+    "counter-oa-muscle-moment-arm-analyses-applied-to-vertebrate-pale",
+    "counter-oa-the-postcranial-skeleton-of-an-exceptionally-complete",
+    "counter-oa-evidence-for-sexual-dimorphism-in-the-plated-dinosaur",
+    "counter-epmc-stegosaurus-stenops",
+    "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+    "stegosaurus-stenops-paleoart"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "paleobiology-database-2026-stegosaurus-stenops-occurrence-record",
+        "doi-10-1017-s1477201908002459",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-1038-srep26495",
+        "doi-10-5281-zenodo-4460690",
+        "counter-oa-a-new-phylogeny-of-stegosauria-dinosauria-ornithischi"
+      ],
+      "notes": "The Morrison occurrence records, skeletal identification, preserved armor and inferred herbivory are supported. The summary appropriately distinguishes the regional 155–148 Ma exhibit window from the aggregate PBDB interval of 154.8–143.1 Ma. Neither establishes an exact occurrence at 150 Ma. The historical taxonomic revision is appropriately contextualized."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1017-s1477201908002459",
+        "doi-10-5281-zenodo-4460690",
+        "doi-10-1371-journal-pone-0138352"
+      ],
+      "notes": "The 2008 abstract explicitly supports two longitudinal armor rows. The 2015 description documents staggered plates and estimates spine angles using assumptions about their bases. The disputed plate series further supports interpretive uncertainty. Add the 2015 description directly to this claim."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5281-zenodo-4460690",
+        "galton-2020-dermal-armor-of-stegosaurus-from-the-morrison-format"
+      ],
+      "notes": "Galton reports two pairs of tail spines among the Como Bluff armor remains. The wording appropriately qualifies their attribution to one individual because the reconstruction combines separately catalogued groups."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-srep26495",
+        "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+        "doi-10-1371-journal-pone-0123503"
+      ],
+      "notes": "The comparative study explicitly treats S. stenops as herbivorous and evaluates its capacity to process vegetation. A plant-based diet is a supported inference. Specific dietary preferences remain unresolved."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-srep26495",
+        "counter-epmc-decoupled-form-and-function-in-disparate-herbivorou",
+        "counter-oa-muscle-moment-arm-analyses-applied-to-vertebrate-pale"
+      ],
+      "notes": "The accessible results report the highest estimated bite forces among the three modeled taxa for S. stenops in both original-size and scaled comparisons. The model-reconstruction classification is appropriate. The comparison should remain explicitly limited to the modeled taxa."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5281-zenodo-4460690",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-1371-journal-pone-0123503",
+        "paleobiology-database-2026-specimen-record-18740-usnm-4934",
+        "verify-retrieval-summary"
+      ],
+      "notes": "Galton explicitly reports 17 preserved plates for the Garden Park holotype and 18 for the Shell skeleton. The skeletal description and PBDB associations support the specimen identities. These are preserved counts and do not establish a universal living count."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690"
+      ],
+      "notes": "The original description identifies a presumed missing large pelvic plate. Galton explicitly disputes the resulting reconstruction of 19 plates. The disagreement is documented and the uncertain classification is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0138352",
+        "counter-oa-the-postcranial-skeleton-of-an-exceptionally-complete"
+      ],
+      "notes": "The skeletal description explicitly interprets multiple morphological features as indicating incomplete skeletal maturity and reports agreement with earlier histological evidence."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026-specimen-record-18740-usnm-4934",
+        "paleobiology-database-2026-stegosaurus-stenops-occurrence-record",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690"
+      ],
+      "notes": "USNM 4934, its holotype status, Garden Park association, Morrison Formation, preserved armor and collection interval of 152.21–145.06 Ma are supported. The draft point [-105.225,38.54] agrees with rounded PBDB collection coordinates. Its gazetteer_centroid classification is unsupported and contradicts the draft's own qualification. PBDB provides no county-centroid verification. The collection interval overlaps the regional window from 152.21 to 148 Ma."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690",
+        "doi-10-1371-journal-pone-0123503",
+        "international-commission-on-stratigraphy-international-chronostr",
+        "ics-chart-2024-12",
+        "u-s-census-bureau-2026-tigerweb-wyoming-county-geographic-identi",
+        "pbdb-independent"
+      ],
+      "notes": "The specimen identity, Shell locality, probable middle Morrison assignment, inferred Tithonian age, diagnostic anatomy and armor disagreement are supported. The nominal stage interval overlaps the regional window from 149.2 to 148 Ma. The cited Census table gives [-107.9941156,44.5264405] for Big Horn County, which rounds to [-107.99,44.53]. The draft point [-107.98,44.52] fails this provenance check. The supplied PBDB specimen list does not independently identify this specimen. The claimed curated museum source for the nickname is absent from the supplied citations."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "stegosaurus-stenops-paleoart",
+        "doi-10-1371-journal-pone-0138352",
+        "doi-10-5281-zenodo-4460690"
+      ],
+      "notes": "The declared CC BY 4.0 license is permitted, attribution is supplied, derivatives are permitted and the illustration is correctly classified as a provisional reconstruction. The actual image and independent rights documentation were inaccessible. The anatomical DOI supports the indicated armor anatomy but cannot establish the illustration's license. The assertion that articulated osteology establishes a flatter living spine orientation needs additional support or qualification because the cited description makes its angle estimates conditional on assumed basal orientation."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Use a provenance basis that accurately describes the PBDB collection coordinates for USNM 4934, or substitute a documented county centroid if the data model requires one.",
+    "Replace the Wyoming county point with [-107.9941156,44.5264405] or its correctly rounded equivalent [-107.99,44.53], retaining county-level precision.",
+    "Retain snapshot compatibility and regional placement. Continue distinguishing regional exhibit dates, collection intervals and probable stage boundaries from exact specimen dates.",
+    "Cite the accessible 2015 skeletal description directly for armor positioning and attach an accessible official ICS chart edition to the numerical Tithonian boundaries.",
+    "Document the museum source for the nickname Sophie or remove the assertion that a specific curated museum record was verified.",
+    "Retain the illustration's model_reconstruction classification. Verify the actual asset, creator authorization and CC BY 4.0 declaration before publication, and qualify the proposed living tail-spine orientation.",
+    "Keep the observed armor counts, inferred maturity and herbivory, modeled bite forces and uncertain nineteenth plate at their existing evidence levels.",
+    "Owner-authorized migration disposition: retained curated legacy hero plate (model_reconstruction/provisional; local WebP not inspectable by headless verifier) and aligned silhouette/specimen calibration with verifier recommendations.",
+    "Raw rev-1 verifier note: The coordinate provenance for USNM 4934 incorrectly classifies a rounded PBDB collection point as a gazetteer centroid.",
+    "Raw rev-1 verifier note: The Wyoming specimen coordinates do not match the cited Big Horn County centroid, even after rounding to the displayed precision.",
+    "Raw rev-1 verifier note: The hero illustration lacks independently inspectable image and rights provenance. Its declared license is acceptable, but final asset clearance remains unverified.",
+    "Raw rev-1 verifier note: Disallowed verification issues found: blockingIssues=3, miscalibratedOrUnsupported=2, missingClaimPaths=0, checkedClaims=11, expectedClaimCount=11, snapshotCompatible=true, geoCompatible=true."
+  ]
+}
