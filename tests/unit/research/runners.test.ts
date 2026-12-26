@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  DEFAULT_BUDGET_CAPS,
   DEFAULT_MAX_CONCURRENCY,
   DEFAULT_MAX_FOLLOW_UP_REQUESTS,
   DEFAULT_MAX_FOLLOW_UP_ROUNDS,
@@ -90,16 +91,20 @@ function makeNodeScriptSpawn(
 }
 
 describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
-  it('resolves provisional model defaults and honors env/JSON/explicit overrides', () => {
+  it('resolves calibrated model and budget defaults and honors env/JSON/explicit overrides', () => {
     expect(DEFAULT_MAX_REVISIONS).toBe(2);
     expect(DEFAULT_MAX_FOLLOW_UP_ROUNDS).toBe(1);
     expect(DEFAULT_MAX_FOLLOW_UP_REQUESTS).toBe(3);
     expect(DEFAULT_MAX_CONCURRENCY).toBe(2);
+    expect(DEFAULT_BUDGET_CAPS).toEqual({
+      maxCalls: 24,
+      maxTokens: 1_500_000,
+    });
 
     expect(resolveModelConfig('research', undefined, { env: {} })).toEqual({
       provider: 'codex',
-      model: 'gpt-6-luna',
-      reasoningEffort: 'high',
+      model: 'gpt-6.3-astra',
+      reasoningEffort: 'medium',
     });
     expect(resolveModelConfig('verify', undefined, { env: {} })).toEqual({
       provider: 'codex',

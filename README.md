@@ -23,7 +23,7 @@ I started Evofera for the fun of exploring questions like these. I'm fascinated 
 
 Each map is a model of a particular time. A species may have lived millions of years before or after the map used to introduce its region. Check the age range on its story and open the evidence notes for sources and uncertainties.
 
-I use AI agents to develop Evofera and help research its content. The seven dinosaur scenes are AI-generated interpretations guided by anatomical references. Details such as coloration are speculative. [Scientific review is ongoing](https://github.com/edumarcano/evofera/issues/13).
+I use AI agents to develop Evofera and help research its content. Seven dinosaur scenes are provisional AI-generated interpretations guided by anatomical references, and *Ankylosaurus magniventris* uses an adapted Wikimedia reconstruction (`CC BY-SA 3.0`). Details such as coloration are speculative. See the [Phase 6 scientific audit report](docs/evaluations/phase-6-scientific-audit-report.md) for current review status and caveats.
 
 ## Building Evofera
 
@@ -34,7 +34,7 @@ Evofera is a static Next.js and TypeScript site. OpenLayers and proj4 display an
 | Document | Purpose |
 | :--- | :--- |
 | [docs/evofera/Evofera_Experience_Design_Blueprint_v1.md](docs/evofera/Evofera_Experience_Design_Blueprint_v1.md) | Canonical experience design blueprint and UX principles |
-| [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–5B status, limitations, and next milestones |
+| [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–6 status, limitations, and next milestones |
 | [AGENTS.md](AGENTS.md) | Agent instructions, Remora standards routing, and repository commands |
 
 ### Local development
