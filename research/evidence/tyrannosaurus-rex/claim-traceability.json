@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "tyrannosaurus-rex",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2026-12-26T17:10:43.459Z",
+  "draftSha256": "83f78ff9cd70fb0a7e8fd701c0e9f0f64fffe2bf91bf4f3def55fa29ec38e4ed",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A tooth lodged in a surviving dinosaur’s tail reveals a hunter. Fractured bones reveal what its jaws could do. A deep adult skull and robust teeth helped T. rex concentrate enormous forces on small areas of bone. [dietCategory: carnivore] A large carnivore of latest Cretaceous western North America, T. rex hunted living dinosaurs and could break apart and consume bones. Fossil distributions suggest it used both river margins and nearby floodplains.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.9192",
+        "https://doi.org/10.1038/s41598-017-02161-w",
+        "https://doi.org/10.1098/rsbl.2012.0056",
+        "https://doi.org/10.1371/journal.pone.0188426",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Tyrannosaurus%20rex&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://doi.org/10.1098/rspb.2010.1444",
+        "https://doi.org/10.1073/pnas.1216534110"
+      ],
+      "citedDois": [
+        "10.7717/peerj.9192",
+        "10.1038/s41598-017-02161-w",
+        "10.1098/rsbl.2012.0056",
+        "10.1371/journal.pone.0188426",
+        "10.1098/rspb.2010.1444",
+        "10.1073/pnas.1216534110"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-7717-peerj-9192",
+        "doi-10-1038-s41598-017-02161-w",
+        "doi-10-1098-rsbl-2012-0056",
+        "doi-10-1371-journal-pone-0188426",
+        "doi-10-1098-rspb-2010-1444",
+        "doi-10-1073-pnas-1216534110",
+        "counter-epmc-a-large-tyrannosaurid-from-the-late-cretaceous-camp"
+      ],
+      "sourceSha256s": [
+        "f26168c771c645226155311f2ac43004d6c229eda1b641220cb0fbbb05a0fd7f",
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a",
+        "e4f978b724e923b346b80a3eb7af8d822931c05f6ff6f46799906de4859369f4",
+        "ae8f4f1f45701e54a45a3eda622fa299d5dc46448c2ea1c380b7537dfcb6eddc",
+        "d33b40e70769a6b5f19357f0d6814b0b95c7f13514cc803528a65923e59ed0c3",
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715",
+        "fcb06a8bf8a9b7e54ad7c985b59781c06733088297edaba3ac70f20b8a47aeb4",
+        "b941b1959fe5c8214475173667f9cbbe59bb74a1fa111721a8adc44a3abb71d5"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Carr’s proposed growth series links increasing maturity with a deeper skull, broader teeth and fewer tooth positions. The reconstruction depends partly on how smaller tyrannosaurs are classified.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.1999.10011161",
+        "https://doi.org/10.7717/peerj.9192"
+      ],
+      "citedDois": [
+        "10.1080/02724634.1999.10011161",
+        "10.7717/peerj.9192"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-1999-10011161",
+        "doi-10-7717-peerj-9192",
+        "doi-10-3390-fossils2010001",
+        "counter-epmc-the-taxonomics-of-the-diverse-lithe-basal-eutyranno"
+      ],
+      "sourceSha256s": [
+        "69eec1986958b673634524e9789fbdfb14cd9ba7808f2574ee5747caced3446b",
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a",
+        "32459e81367c7fa065d02ca6816312fad95f3de3fff45c1e403e9b4fb02fdffc",
+        "9e4145f644b66587a68ac7686e4c7536be5bddde024ead61b4c2a3342f20d7f4"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "Earlier studies interpreted some small tyrannosaurs as immature T. rex. Longrich and Saitta argued that anatomical differences and slowing growth supported a distinct Nanotyrannus. Zanno and Napoli subsequently reported evidence for coexistence of the two genera. The assignment of individual small specimens remains important when reconstructing T. rex growth.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1126/sciadv.aax6250",
+        "https://doi.org/10.3390/fossils2010001",
+        "https://doi.org/10.1038/s41586-025-09801-6"
+      ],
+      "citedDois": [
+        "10.1126/sciadv.aax6250",
+        "10.3390/fossils2010001",
+        "10.1038/s41586-025-09801-6"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-aax6250",
+        "doi-10-3390-fossils2010001",
+        "doi-10-1038-s41586-025-09801-6",
+        "zanno-napoli-pubmed",
+        "doi-10-7717-peerj-20469"
+      ],
+      "sourceSha256s": [
+        "0055b9a81ca3f880c7559faa8dd1fefdadf47bbd3fa3e0903bdf6386e559536a",
+        "32459e81367c7fa065d02ca6816312fad95f3de3fff45c1e403e9b4fb02fdffc",
+        "c322ed67838ce116555a34dfa1f06845d3b04ccaf03c7c70804e592a5102ab21"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "A 2026 study examined thigh and shin bones from 17 individuals assigned to the T. rex species complex. Its best-supported model counted all visible growth marks and estimated a lower peak growth rate and a longer period of development than earlier models. Two immature individuals did not fit the main growth series statistically.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.20469"
+      ],
+      "citedDois": [
+        "10.7717/peerj.20469"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-20469",
+        "counter-epmc-prolonged-growth-and-extended-subadult-development-"
+      ],
+      "sourceSha256s": [
+        "c322ed67838ce116555a34dfa1f06845d3b04ccaf03c7c70804e592a5102ab21",
+        "44a983d4192c59b49f5edb51e79aa224e11194c3e9734a4a66d2fa71861fc1f2"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].claims[3]",
+      "claimTextEn": "Rare bones attributed to a T. rex hatchling yielded an estimated body mass of approximately 2.5 kg.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.3390/biology15131090"
+      ],
+      "citedDois": [
+        "10.3390/biology15131090"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-3390-biology15131090",
+        "counter-epmc-hatchlings-of-lt-i-gt-tyrannosaurus-rex-lt-i-gt-and"
+      ],
+      "sourceSha256s": [
+        "0dd2cc008611cd345f33a43f16b31fbfa3f8be1ef07ae06bc4c382abb68b8512",
+        "2f9b80fb19bc42f04a7209c06a42658ed7e6780bf2dd17fa27474ed9fae6b6a5"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[0].stages[0]",
+      "claimTextEn": "Hatchling (Approximately 2.5 kg in one published estimate): Bones attributed to an individual less than a year old offer a rare glimpse of early development. The scarcity of such fossils limits estimates of typical hatchling size.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.1999.10011161",
+        "https://doi.org/10.7717/peerj.9192",
+        "https://doi.org/10.1126/sciadv.aax6250",
+        "https://doi.org/10.3390/fossils2010001",
+        "https://doi.org/10.1038/s41586-025-09801-6",
+        "https://doi.org/10.7717/peerj.20469",
+        "https://doi.org/10.3390/biology15131090"
+      ],
+      "citedDois": [
+        "10.1080/02724634.1999.10011161",
+        "10.7717/peerj.9192",
+        "10.1126/sciadv.aax6250",
+        "10.3390/fossils2010001",
+        "10.1038/s41586-025-09801-6",
+        "10.7717/peerj.20469",
+        "10.3390/biology15131090"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-3390-biology15131090"
+      ],
+      "sourceSha256s": [
+        "0dd2cc008611cd345f33a43f16b31fbfa3f8be1ef07ae06bc4c382abb68b8512"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[0].stages[1]",
+      "claimTextEn": "Growing subadult (No reliable single length marks this transition.): A 2020 study of two immature individuals supported a rapid increase in size during adolescence. The expanded 2026 analysis tested four ways of counting growth marks, including faint bands visible under polarized light. Its preferred model suggests a more prolonged subadult period. Disputed small-bodied animals are excluded from a definitive T. rex sequence here.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.1999.10011161",
+        "https://doi.org/10.7717/peerj.9192",
+        "https://doi.org/10.1126/sciadv.aax6250",
+        "https://doi.org/10.3390/fossils2010001",
+        "https://doi.org/10.1038/s41586-025-09801-6",
+        "https://doi.org/10.7717/peerj.20469",
+        "https://doi.org/10.3390/biology15131090"
+      ],
+      "citedDois": [
+        "10.1080/02724634.1999.10011161",
+        "10.7717/peerj.9192",
+        "10.1126/sciadv.aax6250",
+        "10.3390/fossils2010001",
+        "10.1038/s41586-025-09801-6",
+        "10.7717/peerj.20469",
+        "10.3390/biology15131090"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-aax6250",
+        "doi-10-7717-peerj-20469",
+        "doi-10-3390-fossils2010001"
+      ],
+      "sourceSha256s": [
+        "0055b9a81ca3f880c7559faa8dd1fefdadf47bbd3fa3e0903bdf6386e559536a",
+        "c322ed67838ce116555a34dfa1f06845d3b04ccaf03c7c70804e592a5102ab21",
+        "32459e81367c7fa065d02ca6816312fad95f3de3fff45c1e403e9b4fb02fdffc"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[0].stages[2]",
+      "claimTextEn": "Approaching full adult size (Several tonnes, with substantial variation among reconstructions): Large adult skeletons have deep skulls and robust teeth. Earlier growth models placed individuals above 8,000 kg within about two decades. The preferred 2026 model for the broader species complex placed the approach to maximum size at roughly 35–40 years. That estimate describes a modeled growth curve and does not establish a typical lifespan.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.1999.10011161",
+        "https://doi.org/10.7717/peerj.9192",
+        "https://doi.org/10.1126/sciadv.aax6250",
+        "https://doi.org/10.3390/fossils2010001",
+        "https://doi.org/10.1038/s41586-025-09801-6",
+        "https://doi.org/10.7717/peerj.20469",
+        "https://doi.org/10.3390/biology15131090"
+      ],
+      "citedDois": [
+        "10.1080/02724634.1999.10011161",
+        "10.7717/peerj.9192",
+        "10.1126/sciadv.aax6250",
+        "10.3390/fossils2010001",
+        "10.1038/s41586-025-09801-6",
+        "10.7717/peerj.20469",
+        "10.3390/biology15131090"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-9192",
+        "doi-10-1080-02724634-1999-10011161",
+        "doi-10-7717-peerj-20469",
+        "counter-oa-a-computational-analysis-of-limb-and-body-dimensions-"
+      ],
+      "sourceSha256s": [
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a",
+        "69eec1986958b673634524e9789fbdfb14cd9ba7808f2574ee5747caced3446b",
+        "c322ed67838ce116555a34dfa1f06845d3b04ccaf03c7c70804e592a5102ab21",
+        "e27404bc8a883ae03c05467c58b3740eb0d81480266094f1dbb156222bec3edf"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Feeding traces and studies of tooth contact suggest that T. rex repeatedly bit into bones, breaking them into fragments small enough to consume.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-017-02161-w"
+      ],
+      "citedDois": [
+        "10.1038/s41598-017-02161-w"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "sourceSha256s": [
+        "e4f978b724e923b346b80a3eb7af8d822931c05f6ff6f46799906de4859369f4"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "One simulation estimated a sustained adult bite of 35–57 kN at a single rear tooth. A separate study estimated forces of 8,526–34,522 N and tooth pressures of 718–2,974 MPa. The two studies modeled different aspects of biting.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rsbl.2012.0056",
+        "https://doi.org/10.1038/s41598-017-02161-w"
+      ],
+      "citedDois": [
+        "10.1098/rsbl.2012.0056",
+        "10.1038/s41598-017-02161-w"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rsbl-2012-0056",
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "sourceSha256s": [
+        "ae8f4f1f45701e54a45a3eda622fa299d5dc46448c2ea1c380b7537dfcb6eddc",
+        "e4f978b724e923b346b80a3eb7af8d822931c05f6ff6f46799906de4859369f4"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[1].measurements[0]",
+      "claimTextEn": "Sustained force at one rear tooth: 35–57 kN (Bates and Falkingham simulated maximum biting with a dynamic model of adult jaws and muscles.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-017-02161-w",
+        "https://doi.org/10.1098/rsbl.2012.0056"
+      ],
+      "citedDois": [
+        "10.1038/s41598-017-02161-w",
+        "10.1098/rsbl.2012.0056"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rsbl-2012-0056",
+        "counter-oa-estimating-maximum-bite-performance-in-tyrannosaurus-"
+      ],
+      "sourceSha256s": [
+        "ae8f4f1f45701e54a45a3eda622fa299d5dc46448c2ea1c380b7537dfcb6eddc"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[1].measurements[1]",
+      "claimTextEn": "Bite force in the bone-fragmentation study: 8,526–34,522 N (Gignac and Erickson estimated bite forces as part of an analysis of feeding traces and contacts between teeth and bone.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-017-02161-w",
+        "https://doi.org/10.1098/rsbl.2012.0056"
+      ],
+      "citedDois": [
+        "10.1038/s41598-017-02161-w",
+        "10.1098/rsbl.2012.0056"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "sourceSha256s": [
+        "e4f978b724e923b346b80a3eb7af8d822931c05f6ff6f46799906de4859369f4"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[1].measurements[2]",
+      "claimTextEn": "Pressure where teeth contacted bone: 718–2,974 MPa (Gignac and Erickson estimated the pressure concentrated at tooth contacts and examined how it could promote cracking.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-017-02161-w",
+        "https://doi.org/10.1098/rsbl.2012.0056"
+      ],
+      "citedDois": [
+        "10.1038/s41598-017-02161-w",
+        "10.1098/rsbl.2012.0056"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "sourceSha256s": [
+        "e4f978b724e923b346b80a3eb7af8d822931c05f6ff6f46799906de4859369f4"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Two fused hadrosaur tail vertebrae from the Hell Creek Formation contain a tooth crown identified as T. rex. Healed bone surrounds the embedded crown.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1216534110"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1216534110"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110"
+      ],
+      "sourceSha256s": [
+        "fcb06a8bf8a9b7e54ad7c985b59781c06733088297edaba3ac70f20b8a47aeb4"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Healing shows that the hadrosaur survived the bite, providing strong evidence of active predation. Other feeding traces show that T. rex processed carcasses, but those traces alone cannot establish whether it killed the animal or found it already dead.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1216534110",
+        "https://doi.org/10.1038/s41598-017-02161-w"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1216534110",
+        "10.1038/s41598-017-02161-w"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110",
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "sourceSha256s": [
+        "fcb06a8bf8a9b7e54ad7c985b59781c06733088297edaba3ac70f20b8a47aeb4",
+        "e4f978b724e923b346b80a3eb7af8d822931c05f6ff6f46799906de4859369f4"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "A survey of Hell Creek and equivalent deposits found T. rex in both sandstone and mudstone without a strong preference for either. The researchers inferred that it occupied riverside and floodplain habitats.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2010.1444"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2010.1444"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "sourceSha256s": [
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "Researchers used several well-preserved adult skeletons, including Sue, to compare body and limb proportions. Their three-dimensional reconstructions also allowed them to investigate uncertainty in estimates of body mass.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0026037"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0026037"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0026037",
+        "counter-oa-a-computational-analysis-of-limb-and-body-dimensions-"
+      ],
+      "sourceSha256s": [
+        "382a5fb5076ce8a3908c854a9d0653eb096d0ba09004cdd63886674e10e14dfe",
+        "e27404bc8a883ae03c05467c58b3740eb0d81480266094f1dbb156222bec3edf"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "Brochu described fused vomers in the roof of Sue’s mouth. CT scans revealed complex internal cavities in several skull bones. The vomers are separate anatomical elements from the nasal bones on top of the snout.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2003.10010947"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2003.10010947"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2003-10010947",
+        "doi-10-7717-peerj-9192"
+      ],
+      "sourceSha256s": [
+        "da8b29cd47e0c54cf5de6ee910f85809c9289f9f769b9fcad24c04db26366d0e",
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "Researchers identified tissue lining the marrow cavities of MOR 1125’s hindlimb bones. Its structure and chemistry support identification as medullary bone, a tissue associated with egg production in living birds.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1112158",
+        "https://doi.org/10.1038/srep23099"
+      ],
+      "citedDois": [
+        "10.1126/science.1112158",
+        "10.1038/srep23099"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1112158",
+        "doi-10-1038-srep23099"
+      ],
+      "sourceSha256s": [
+        "611f79f7d44c9217a83569a18a5c0a1c77a201357f539de51e2ea5691d176646",
+        "41c3700547dc0fcb5eecfc260c658246df30e96c69575bccaa77275f3554f398"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "USNM PAL 555000 (Unverified): The published description of MOR 555 documents a substantial T. rex skeleton used to reconstruct body proportions.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "understated_certainty",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.1995.10011257"
+      ],
+      "citedDois": [
+        "10.1080/02724634.1995.10011257"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "doi-10-1080-02724634-1995-10011257",
+        "doi-10-7717-peerj-9192",
+        "hell-creek-census",
+        "wankel-catalog-crosswalk",
+        "smithsonian-nations-rex",
+        "specimen-stratigraphy-comparison"
+      ],
+      "sourceSha256s": [
+        "6f2495d09a978754409b8adf7f9dad8cd91cc479dd5a44268622009dd7ed5eed",
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "FMNH PR 2081 (Unverified): An exceptionally complete adult skeleton, including a skull examined with high-resolution CT and preserved limb bones.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "understated_certainty",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2003.10010947",
+        "https://doi.org/10.1371/journal.pone.0026037"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2003.10010947",
+        "10.1371/journal.pone.0026037"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "doi-10-1080-02724634-2003-10010947",
+        "doi-10-1371-journal-pone-0026037",
+        "doi-10-7717-peerj-9192",
+        "specimen-stratigraphy-comparison",
+        "field-museum-sue"
+      ],
+      "sourceSha256s": [
+        "da8b29cd47e0c54cf5de6ee910f85809c9289f9f769b9fcad24c04db26366d0e",
+        "382a5fb5076ce8a3908c854a9d0653eb096d0ba09004cdd63886674e10e14dfe",
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "specimens[2]",
+      "claimTextEn": "MOR 1125 (Unverified): Hindlimb bones preserve tissue along the walls of the marrow cavities. Researchers recovered flexible, hollow, vessel-like structures after removing minerals from bone samples.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "understated_certainty",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1112158",
+        "https://doi.org/10.1126/science.1108397",
+        "https://doi.org/10.1038/srep23099",
+        "https://doi.org/10.1371/journal.pone.0150238"
+      ],
+      "citedDois": [
+        "10.1126/science.1112158",
+        "10.1126/science.1108397",
+        "10.1038/srep23099",
+        "10.1371/journal.pone.0150238"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "doi-10-1126-science-1112158",
+        "doi-10-1126-science-1108397",
+        "doi-10-1038-srep23099",
+        "doi-10-1371-journal-pone-0150238",
+        "doi-10-7717-peerj-9192",
+        "hell-creek-census"
+      ],
+      "sourceSha256s": [
+        "611f79f7d44c9217a83569a18a5c0a1c77a201357f539de51e2ea5691d176646",
+        "65b7376a2ca09aa884366b7dd0045f10a41adeb5afe7254bd5eb1c6b92a9f5ed",
+        "41c3700547dc0fcb5eecfc260c658246df30e96c69575bccaa77275f3554f398",
+        "63e2cd229adf2b030cf772bbeb593adf43205d1bff2194621fb9aaea46be0a1a",
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "tyrannosaurus-rex-paleoart: Living reconstruction of Tyrannosaurus rex moving through a misty Late Cretaceous coastal floodplain forest in Laramidia.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "commons-black-beauty",
+        "doi-10-7717-peerj-9192",
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "sourceSha256s": [
+        "ba3f62283a373a17b8b0b072d6370a4f32574e63747c576dddd017c261e9c79a",
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "tyrannosaurus-rex-silhouette: Side-profile silhouette of Tyrannosaurus rex.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "overstated_certainty",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-rich-rex"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

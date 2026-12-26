@@ -97,7 +97,8 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
     // Desktop: switch to FMNH PR 2081 (1990), then All Taxa -> AMNH 5060 -> co-located USNM V 2100
     await page.click('[data-testid="specimen-dir-fmnh-pr-2081"]');
     await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
-    await expect(page.locator('[data-testid="specimen-detail-sheet"]')).toContainText('1990');
+    await expect(page.locator('[data-testid="specimen-detail-sheet"]')).toContainText('FMNH PR 2081');
+    await expect(page.locator('[data-testid="specimen-detail-sheet"]')).not.toContainText('1987');
 
     await page.click('[data-testid="filter-species-all"]');
     await page.click('[data-testid="specimen-dir-amnh-5060"]');

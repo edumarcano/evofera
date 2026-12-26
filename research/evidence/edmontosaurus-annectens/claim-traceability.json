@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "edmontosaurus-annectens",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2026-12-26T17:28:42.367Z",
+  "draftSha256": "d2b349934368698f1dea6b3adffd5c421bc075ad873e86e67fb670ededcf662c",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A duck-billed dinosaur whose extraordinary fossils reveal everything from the growth of its bones to the fleshy crest along its back. A long, low skull lacking a prominent bony cranial crest, tightly packed dental batteries and a fleshy crest over the neck and trunk documented in exceptional fossils. [dietCategory: herbivore] This large plant-eater inhabited western North America during the late Maastrichtian. The distribution of hadrosaur fossils suggests that river margins were important habitats within the coastal lowlands.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0025186",
+        "https://doi.org/10.1371/journal.pone.0275240",
+        "https://doi.org/10.1371/journal.pone.0098605",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Edmontosaurus%20annectens&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://doi.org/10.1126/science.1224495",
+        "https://pubmed.ncbi.nlm.nih.gov/41129614/"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0025186",
+        "10.1371/journal.pone.0275240",
+        "10.1371/journal.pone.0098605",
+        "10.1126/science.1224495"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-1371-journal-pone-0025186",
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1371-journal-pone-0098605",
+        "doi-10-1098-rspb-2010-1444",
+        "doi-10-1126-science-1224495",
+        "doi-10-1126-science-adw3536"
+      ],
+      "sourceSha256s": [
+        "cf4130173203cff5302d8b64a9e5e6a3cfc1c26d39174d200232f15722c2392f",
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+        "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8",
+        "ba1c7939f8a13fa9ae0d52a3fc3f13dffe711f2277c3b4e001823b79dc09579c",
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715",
+        "3ce86c6d925fb5c948e75917660418f00e1fd73dcf23dee307e3b299d079f4c7",
+        "68aae20401a8499955ef3456d0529db35442de5f426b3949da3876702ea435d5"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Three-dimensional wear models suggest that the interaction of six dental tissues helped hadrosaurids grind plant material.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1224495"
+      ],
+      "citedDois": [
+        "10.1126/science.1224495"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "sourceSha256s": [
+        "3ce86c6d925fb5c948e75917660418f00e1fd73dcf23dee307e3b299d079f4c7"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "Researchers identified six distinct dental tissues in hadrosaurid teeth.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1224495"
+      ],
+      "citedDois": [
+        "10.1126/science.1224495"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "sourceSha256s": [
+        "3ce86c6d925fb5c948e75917660418f00e1fd73dcf23dee307e3b299d079f4c7"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].measurements[0]",
+      "claimTextEn": "Dental tissue diversity: Six distinct tissues (Researchers examined the composition of fossil hadrosaurid teeth. This finding applies to the dinosaur family studied.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1224495"
+      ],
+      "citedDois": [
+        "10.1126/science.1224495"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "sourceSha256s": [
+        "3ce86c6d925fb5c948e75917660418f00e1fd73dcf23dee307e3b299d079f4c7"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].measurements[1]",
+      "claimTextEn": "Grinding function: Coordinated action of dental tissues (Three-dimensional models used wear properties measured in fossil teeth to investigate how the tissues interacted during grinding.)",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1224495"
+      ],
+      "citedDois": [
+        "10.1126/science.1224495"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "sourceSha256s": [
+        "3ce86c6d925fb5c948e75917660418f00e1fd73dcf23dee307e3b299d079f4c7"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Researchers propose that scavengers opened Dakota's carcass, allowing internal tissues to be removed and the remaining skin to collapse and dry before burial. The precise sequence remains uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0275240"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0275240"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240"
+      ],
+      "sourceSha256s": [
+        "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Dakota, identified as Edmontosaurus sp. in the preservation study, retains collapsed skin, damage attributed to carnivores and sheaths covering the tips of digits.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0275240"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0275240"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240"
+      ],
+      "sourceSha256s": [
+        "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "Two other E. annectens fossils preserve the contours of their outer coverings in a clay layer less than a millimeter thick.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41129614/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-adw3536",
+        "sereno-et-al-2026"
+      ],
+      "sourceSha256s": [
+        "68aae20401a8499955ef3456d0529db35442de5f426b3949da3876702ea435d5",
+        "2b50e5ee53cce8e4bb8e1c8a6514d4947987a9365a60c137b39a7b7f8527df53"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Campione and Evans treated Anatotitan copei as a synonym of E. annectens and restricted E. annectens to late Maastrichtian deposits.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0025186"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0025186"
+      ],
+      "sourceSha256s": [
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The unusually long, low skulls once assigned to Anatotitan copei may reflect growth and individual variation within E. annectens. Crushing may also have altered the proportions of the type specimen.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0025186"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0025186",
+        "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+        "counter-epmc-re-examination-of-the-cranial-osteology-of-the-arct"
+      ],
+      "sourceSha256s": [
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+        "ef8485dfecc3b83f09f0b852ad4ee9fbf3c930a0bfa0818f9114224065f69d53",
+        "e9420e84393fe1399555c549a4c6b44cf3cb07aa8b9f59f8148f4318d49274ca"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Two E. annectens specimens preserve evidence of a fleshy crest along the neck and trunk, a row of spikes over the hips and tail, and hoof-like coverings on the hind toes.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41129614/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-adw3536",
+        "sereno-et-al-2026"
+      ],
+      "sourceSha256s": [
+        "68aae20401a8499955ef3456d0529db35442de5f426b3949da3876702ea435d5",
+        "2b50e5ee53cce8e4bb8e1c8a6514d4947987a9365a60c137b39a7b7f8527df53"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].items[0]",
+      "claimTextEn": "Skulls formerly called Anatotitan copei: Long, low skull proportions — Comparisons across a series of skull sizes suggest that these specimens belong toward the larger end of the E. annectens growth series. Skull proportions alone cannot establish the skeletal maturity of each individual.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0025186",
+        "https://pubmed.ncbi.nlm.nih.gov/41129614/"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0025186",
+        "doi-10-1111-joa-13679",
+        "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the"
+      ],
+      "sourceSha256s": [
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+        "00a938071bef99211e188f7a16e78f9851ff7b49b31f6cc3b15c8ef4b8bd9320",
+        "ef8485dfecc3b83f09f0b852ad4ee9fbf3c930a0bfa0818f9114224065f69d53"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].items[1]",
+      "claimTextEn": "Preserved body outline: Fleshy crest and rows of spikes — Although the skull lacks a prominent bony cranial crest, clay impressions from two specimens reveal a raised fleshy structure extending over the neck and trunk and spikes farther along the back.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0025186",
+        "https://pubmed.ncbi.nlm.nih.gov/41129614/"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-adw3536",
+        "sereno-et-al-2026",
+        "doi-10-1371-journal-pone-0025186"
+      ],
+      "sourceSha256s": [
+        "68aae20401a8499955ef3456d0529db35442de5f426b3949da3876702ea435d5",
+        "2b50e5ee53cce8e4bb8e1c8a6514d4947987a9365a60c137b39a7b7f8527df53",
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "Two fused hadrosaur tail vertebrae from the Hell Creek Formation of South Dakota contain a Tyrannosaurus rex tooth crown surrounded by healed bone.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1216534110"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1216534110"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110"
+      ],
+      "sourceSha256s": [
+        "fcb06a8bf8a9b7e54ad7c985b59781c06733088297edaba3ac70f20b8a47aeb4"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "Healing around the embedded tooth indicates that the hadrosaur survived the attack for some time. The reported evidence identifies the animal at the family level.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1073/pnas.1216534110"
+      ],
+      "citedDois": [
+        "10.1073/pnas.1216534110"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110"
+      ],
+      "sourceSha256s": [
+        "fcb06a8bf8a9b7e54ad7c985b59781c06733088297edaba3ac70f20b8a47aeb4"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "The strong association of hadrosaur remains with sandstone in Hell Creek and equivalent deposits suggests that these herbivores often inhabited areas near rivers.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444",
+        "lyson-and-longrich-2010"
+      ],
+      "sourceSha256s": [
+        "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715",
+        "ebf40fa55701829348cba2e6bef9ca744b9311330cb031145b8e4abbc946f510"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[3]",
+      "claimTextEn": "Researchers attributed marks on 12 of 3,013 examined bones from a Wyoming E. annectens bonebed to teeth. They identified T. rex as a likely source of some of the traces.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0351939"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0351939"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0351939",
+        "counter-epmc-identification-of-tooth-traces-from-a-cretaceous-ma"
+      ],
+      "sourceSha256s": [
+        "dd77201718b3ae34e2da4c6e86bd17e9884a2c4526c58cfd7ab2ba0ed31a012f",
+        "9e2d63c892355526ece2dd5eb82c416bd9fb69dcd37407838a5aaf5ecba64f6a"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "The Ruth Mason bonebed is dominated by E. annectens. Measurements of upper arm, thigh and shin bones revealed five relatively distinct size groups.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.13679"
+      ],
+      "citedDois": [
+        "10.1111/joa.13679"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-13679"
+      ],
+      "sourceSha256s": [
+        "00a938071bef99211e188f7a16e78f9851ff7b49b31f6cc3b15c8ef4b8bd9320"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "Growth marks in the bones corresponded closely to size groups among younger animals. Subadult and adult sizes overlapped, making age harder to estimate from bone length alone.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.13679"
+      ],
+      "citedDois": [
+        "10.1111/joa.13679"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-13679",
+        "counter-oa-a-juvenile-cf-edmontosaurus-annectens-ornithischia-ha"
+      ],
+      "sourceSha256s": [
+        "00a938071bef99211e188f7a16e78f9851ff7b49b31f6cc3b15c8ef4b8bd9320",
+        "488bdda4f56a2d590289ad5a9acbe94baa4996f320e513949d39c98e43f8a8e1"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "The quarry may record a catastrophic event affecting a single population. Its age distribution offers clues to social grouping, although the organization of living herds remains uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.13679"
+      ],
+      "citedDois": [
+        "10.1111/joa.13679"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-13679",
+        "counter-oa-osteohistological-and-taphonomic-life-history-assessm"
+      ],
+      "sourceSha256s": [
+        "00a938071bef99211e188f7a16e78f9851ff7b49b31f6cc3b15c8ef4b8bd9320"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "story.chapters[4].claims[3]",
+      "claimTextEn": "Dakota and the Sternberg mummy preserve extensive evidence of skin. The American Museum of Natural History catalog records substantial skeletal gaps in the Sternberg specimen.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0275240",
+        "https://doi.org/10.1371/journal.pone.0025186"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0275240",
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1371-journal-pone-0025186",
+        "amnh-fr-5060-catalog"
+      ],
+      "sourceSha256s": [
+        "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8",
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "NDGS 2000 (Hell Creek Formation): Skeletal remains with extensive collapsed skin, preserved scale patterns, sheaths covering the ends of digits and damage attributed to carnivores.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0275240",
+        "https://doi.org/10.1371/journal.pone.0025186"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0275240",
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1371-journal-pone-0025186",
+        "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+        "pbdb-independent",
+        "paleobiology-database-2026"
+      ],
+      "sourceSha256s": [
+        "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8",
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+        "ef8485dfecc3b83f09f0b852ad4ee9fbf3c930a0bfa0818f9114224065f69d53",
+        "cf4130173203cff5302d8b64a9e5e6a3cfc1c26d39174d200232f15722c2392f"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "AMNH FR 5060 (Lance Formation): A partial skeleton with a large area of preserved skin. The museum inventory explicitly lists the tail, tibia, fibula and feet as missing.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0025186"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0025186"
+      ],
+      "inspectedSourceIds": [
+        "amnh-fr-5060-catalog",
+        "doi-10-1371-journal-pone-0025186",
+        "pbdb-independent",
+        "paleobiology-database-2026"
+      ],
+      "sourceSha256s": [
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+        "cf4130173203cff5302d8b64a9e5e6a3cfc1c26d39174d200232f15722c2392f"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "edmontosaurus-annectens-paleoart: Living reconstruction of Edmontosaurus annectens walking quadrupedally across a Late Maastrichtian coastal delta plain.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "commons-edmontosaurus-annectens",
+        "doi-10-1371-journal-pone-0025186",
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1126-science-adw3536"
+      ],
+      "sourceSha256s": [
+        "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+        "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8",
+        "68aae20401a8499955ef3456d0529db35442de5f426b3949da3876702ea435d5"
+      ]
+    },
+    {
+      "claimId": "claim-25",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "edmontosaurus-annectens-silhouette: Side-profile silhouette of Edmontosaurus annectens.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-edmontosaurus-annectens"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

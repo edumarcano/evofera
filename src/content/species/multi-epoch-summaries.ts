@@ -2,63 +2,6 @@ import type { SpeciesCollectionSummary } from '@/lib/schemas/science';
 
 export const MULTI_EPOCH_SPECIES_SUMMARIES: SpeciesCollectionSummary[] = [
   {
-    slug: 'allosaurus-fragilis',
-    binomialName: 'Allosaurus fragilis',
-    commonLabel: { en: 'Allosaurus', es: 'Allosaurus' },
-    cladeLabel: { en: 'Theropoda · Allosauridae', es: 'Theropoda · Allosauridae' },
-    dietCategory: 'carnivore',
-    ageRangeMa: [155, 148],
-    regionSlugs: ['morrison-basin'],
-    hook: {
-      en: 'The dominant Morrison floodplain predator, combining a lightweight, kinetic skull with strong neck ventroflexion for slashing bites.',
-      es: 'El depredador dominante de las llanuras aluviales de Morrison, que combinaba un cráneo ligero y cinético con una potente ventroflexión del cuello para asestar mordiscos desgarradores.',
-    },
-    distinguishingFeature: {
-      en: 'Prominent rugose lacrimal brow horns, serrated blade-like teeth, three-fingered grasping forelimbs, and reinforced cranial-cervical mechanics.',
-      es: 'Prominentes cuernos lacrimales rugosos sobre las órbitas, dientes aserrados en forma de hoja, extremidades anteriores prensiles de tres dedos y mecánica cráneo-cervical reforzada.',
-    },
-    ecologicalSummary: {
-      en: 'Abundant across Kimmeridgian–Tithonian Morrison Formation alluvial basins (CO, UT, WY, MT), overlapping in regional faunas with Stegosaurus stenops and large sauropods.',
-      es: 'Abundante en las cuencas aluviales de la Formación Morrison del Kimmeridgiense–Titoniense (CO, UT, WY, MT), coincidiendo en faunas regionales con Stegosaurus stenops y grandes saurópodos.',
-    },
-    heroMediaId: 'allosaurus-fragilis-paleoart',
-    scientificEvaluation: {
-      status: 'observed',
-      verificationState: 'verified',
-      evidenceBasis:
-        'Documented from Morrison Formation PBDB occurrences (taxon 52962), ICZN Opinion 2486 neotype designation (USNM PAL 4734), and peer-reviewed cranial and biomechanical syntheses.',
-      citations: [
-        {
-          label:
-            'Chure, D. J., & Loewen, M. A. (2020). Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America. PeerJ, 8, e7803.',
-          url: 'https://doi.org/10.7717/peerj.7803',
-          year: 2020,
-        },
-        {
-          label:
-            'Paul, G. S., & Carpenter, K. (2010). Case 3506: Allosaurus Marsh, 1877 (Dinosauria, Theropoda): proposed conservation of usage by designation of a neotype for its type species Allosaurus fragilis Marsh, 1877. Bulletin of Zoological Nomenclature, 67(1), 53–56.',
-          url: 'https://doi.org/10.21805/bzn.v67i1.a7',
-          year: 2010,
-        },
-        {
-          label:
-            'Snively, E., Cotton, J. R., Ridgely, R., & Witmer, L. M. (2013). Multibody dynamics model of head and neck function in Allosaurus (Dinosauria, Theropoda). Palaeontologia Electronica, 16(2), 11A.',
-          url: 'https://doi.org/10.26879/338',
-          year: 2013,
-        },
-        {
-          label: 'Paleobiology Database (PBDB): Allosaurus fragilis (taxon 52962).',
-          url: 'https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=52962',
-          year: 2026,
-        },
-      ],
-      notes: {
-        en: 'ICZN Opinion 2486 conserved Allosaurus fragilis with USNM PAL 4734 as neotype; feeding mechanics models carry explicit muscle-force uncertainty.',
-        es: 'La Opinión 2486 de la ICZN conservó Allosaurus fragilis con USNM PAL 4734 como neotipo; los modelos de mecánica alimentaria conllevan incertidumbre explícita en la fuerza muscular.',
-      },
-    },
-  },
-  {
     slug: 'stegosaurus-stenops',
     binomialName: 'Stegosaurus stenops',
     commonLabel: { en: 'Stegosaurus', es: 'Stegosaurus' },

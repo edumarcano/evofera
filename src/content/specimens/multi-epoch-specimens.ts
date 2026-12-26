@@ -2,57 +2,6 @@ import type { FossilSpecimenRecord } from '@/lib/schemas/science';
 
 export const MULTI_EPOCH_FOSSIL_SPECIMENS: FossilSpecimenRecord[] = [
   {
-    id: 'usnm-4734',
-    catalogNumber: 'USNM PAL 4734',
-    nickname: 'Allosaurus fragilis Neotype',
-    speciesSlug: 'allosaurus-fragilis',
-    repository: 'Smithsonian National Museum of Natural History (NMNH)',
-    localityLabel: {
-      en: 'Fremont County, Colorado, USA',
-      es: 'Condado de Fremont, Colorado, EE. UU.',
-    },
-    formation: 'Morrison Formation',
-    ageRangeMa: [155, 148],
-    localityPrecision: 'county',
-    coordinatesLonLat: [-105.22, 38.55],
-    preservedMaterial: {
-      en: 'Well-preserved associated postcranial skeleton with partial cranial elements from Garden Park, formally designated as the ICZN Opinion 2486 neotype of Allosaurus fragilis.',
-      es: 'Esqueleto poscraneal asociado bien preservado con elementos craneales parciales procedente de Garden Park, designado formalmente como el neotipo de Allosaurus fragilis por la Opinión 2486 de la ICZN.',
-    },
-    reconstructedNote: {
-      en: 'Missing anterior skull elements in historical displays are supplemented from companion Morrison specimens; soft tissue and coloration are inferred.',
-      es: 'Los elementos anteriores del cráneo faltantes en exhibiciones históricas se completan con especímenes acompañantes de Morrison; los tejidos blandos y la coloración son inferidos.',
-    },
-    revealsNote: {
-      en: 'Anchors the taxonomic stability of Allosaurus fragilis across the upper Morrison Formation relative to Allosaurus jimmadseni.',
-      es: 'Asegura la estabilidad taxonómica de Allosaurus fragilis en la parte superior de la Formación Morrison frente a Allosaurus jimmadseni.',
-    },
-    scientificEvaluation: {
-      status: 'observed',
-      verificationState: 'verified',
-      evidenceBasis:
-        'ICZN Case 3506 / Opinion 2486 neotype designation and Morrison Formation cranial-taxonomic comparisons; mapped at Fremont County centroid.',
-      citations: [
-        {
-          label:
-            'Paul, G. S., & Carpenter, K. (2010). Case 3506: Allosaurus Marsh, 1877 (Dinosauria, Theropoda): proposed conservation of usage by designation of a neotype for its type species Allosaurus fragilis Marsh, 1877. Bulletin of Zoological Nomenclature, 67(1), 53–56.',
-          url: 'https://doi.org/10.21805/bzn.v67i1.a7',
-          year: 2010,
-        },
-        {
-          label:
-            'Chure, D. J., & Loewen, M. A. (2020). Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America. PeerJ, 8, e7803.',
-          url: 'https://doi.org/10.7717/peerj.7803',
-          year: 2020,
-        },
-      ],
-      notes: {
-        en: 'Coordinates represent the generalized Fremont County centroid rather than exact Garden Park quarry GPS.',
-        es: 'Las coordenadas representan el centroide generalizado del condado de Fremont y no el GPS exacto de la cantera de Garden Park.',
-      },
-    },
-  },
-  {
     id: 'usnm-4934',
     catalogNumber: 'USNM PAL 4934',
     nickname: 'Morrison Mounted Stegosaurus',

@@ -1,0 +1,302 @@
+{
+  "speciesSlug": "allosaurus-fragilis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, occurrence statistics, source excerpts and provenance precheck."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent extract confirms 29 US Morrison occurrences and an aggregate age span of 154.8–143.1 Ma. The supplied specimen leads do not identify USNM 4734."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-7803",
+      "url": "https://doi.org/10.7717/peerj.7803",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract directly supports the jugal and nasolacrimal crest distinctions. It omits comparative horn height and USNM 4734 nasal anatomy."
+    },
+    {
+      "sourceId": "doi-10-21805-bzn-v67i1-a7",
+      "url": "https://www.biodiversitylibrary.org/part/377250",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Confirms the proposed replacement of the nondiagnostic holotype with material from the same quarry. The abstract omits the proposed specimen number and subsequent ICZN ruling."
+    },
+    {
+      "sourceId": "doi-10-26879-338",
+      "url": "https://doi.org/10.26879/338",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicitly reports the modeled acceleration comparison and preference for head-retraction feeding."
+    },
+    {
+      "sourceId": "doi-10-1080-08912963-2024-2403599",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied full-text extracts identifying HS0387, its Upper Jurassic Morrison provenance and digital range-of-motion methods."
+    },
+    {
+      "sourceId": "doi-10-1002-ar-25299",
+      "url": "https://doi.org/10.1002/ar.25299",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The comparative study explicitly treats A. fragilis as a post-Triassic carnivore. Full-text extraction was blocked."
+    },
+    {
+      "sourceId": "doi-10-5281-zenodo-4460690",
+      "url": "https://doi.org/10.5281/zenodo.4460689",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Supports Morrison occurrences of S. stenops and preservation of 17 plates in the Garden Park holotype. The manifest's resolved DOI differs from the cited record DOI."
+    },
+    {
+      "sourceId": "paleobiology-database-2026",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus%20fragilis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied successful HTTP 200 retrieval reports 29 records and includes Wyoming Morrison collection coordinates. None of the displayed records links those coordinates to USNM 4734."
+    },
+    {
+      "sourceId": "liang-et-al-2024",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Repository page confirms publication metadata. Its Early Jurassic wording conflicts with the manuscript's explicit Upper Jurassic geological context. The accepted manuscript carries a restrictive media reuse license."
+    },
+    {
+      "sourceId": "galton-2020",
+      "url": "https://zenodo.org/records/4460690",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The repository record confirms Galton's authorship, publication year and Morrison Formation subject. The supplied extract is from the landing page."
+    },
+    {
+      "sourceId": "counter-oa-new-information-on-the-cranial-anatomy-of-acrocanthos",
+      "url": "https://doi.org/10.1371/journal.pone.0017932",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Addresses Acrocanthosaurus phylogenetic placement. It supplies no direct contradiction of the evaluated cranial distinctions."
+    },
+    {
+      "sourceId": "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicitly supports grasping near the chest or below the neck and the right shoulder pathology caveat. This is another retrieval of Liang et al."
+    },
+    {
+      "sourceId": "counter-oa-exploring-dinosaur-neuropaleobiology-viewpoint-comput",
+      "url": "https://doi.org/10.1016/s0896-6273(00)80585-1",
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Only bibliographic metadata was available. No substantive conclusions were used."
+    },
+    {
+      "sourceId": "counter-oa-assessing-the-identity-of-a-new-allosaurus-skeleton-f",
+      "url": "https://doi.org/10.1130/abs/2019sc-327544",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The preliminary description documents ontogenetic variation and mentions a lacrimal horn. The excerpt ends before establishing a comparative horn-height distinction."
+    },
+    {
+      "sourceId": "counter-oa-aspects-of-comparative-cranial-mechanics-in-the-thero",
+      "url": "https://zenodo.org/record/5434678",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Provides complementary cranial stress modeling without directly testing the neck acceleration comparison or specimen-specific nasal recess counts."
+    },
+    {
+      "sourceId": "counter-epmc-functional-morphology-of-the-triassic-apex-predator",
+      "url": "https://doi.org/10.1002/ar.25299",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract supports the carnivore classification. This duplicate record lists 2024, whereas the DOI retrieval lists 2023."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-7717-peerj-7803",
+    "doi-10-21805-bzn-v67i1-a7",
+    "doi-10-26879-338",
+    "doi-10-1080-08912963-2024-2403599",
+    "doi-10-1002-ar-25299",
+    "doi-10-5281-zenodo-4460690",
+    "paleobiology-database-2026",
+    "liang-et-al-2024",
+    "galton-2020",
+    "counter-oa-new-information-on-the-cranial-anatomy-of-acrocanthos",
+    "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa",
+    "counter-oa-exploring-dinosaur-neuropaleobiology-viewpoint-comput",
+    "counter-oa-assessing-the-identity-of-a-new-allosaurus-skeleton-f",
+    "counter-oa-aspects-of-comparative-cranial-mechanics-in-the-thero",
+    "counter-epmc-functional-morphology-of-the-triassic-apex-predator"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-7717-peerj-7803",
+        "doi-10-26879-338",
+        "doi-10-1080-08912963-2024-2403599",
+        "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa",
+        "doi-10-1002-ar-25299",
+        "counter-epmc-functional-morphology-of-the-triassic-apex-predator"
+      ],
+      "notes": "The occurrence count, US Morrison setting, carnivory, comparative skull anatomy and functional interpretations have accessible support. The aggregate PBDB interval overlaps the regional display window from 154.8 to 148 Ma. Exact presence at 150 Ma remains unestablished. Update the outdated endpoint retrieval note because the final evidence records a successful response. The separate horn comparison and artwork provenance require revision."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-26879-338",
+        "counter-oa-aspects-of-comparative-cranial-mechanics-in-the-thero"
+      ],
+      "notes": "Snively et al. explicitly favor head retraction during carcass processing over lateral shaking. The wording appropriately presents a functional inference at genus level."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1080-08912963-2024-2403599",
+        "liang-et-al-2024",
+        "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa"
+      ],
+      "notes": "The accessible abstract explicitly supports the proposed grasping positions and right shoulder abnormality. Manuscript extracts establish the digital methodology and identify HS0387. The claim appropriately limits behavioral certainty."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-26879-338"
+      ],
+      "notes": "The abstract directly reports more than twice the modeled ventroflexive acceleration with the lower muscle insertion compared with the lateral control. The CT-based reconstruction and comparison are accurately represented."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-5281-zenodo-4460690",
+        "galton-2020"
+      ],
+      "notes": "Separate records establish both species in the Upper Jurassic Morrison Formation. Possible regional overlap is a reasonable inference. The draft correctly avoids continuous coexistence or a demonstrated encounter. Galton also supports the accompanying Garden Park plate count."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v67i1-a7"
+      ],
+      "notes": "The 2010 application explicitly documents the proposed replacement, the original holotype's diagnostic inadequacy and the same-quarry provenance. The claim accurately describes a proposal without asserting its formal adoption."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803"
+      ],
+      "notes": "The accessible abstract directly describes the pronounced sigmoid ventral jugal margin in A. fragilis and the nearly straight margin in A. jimmadseni."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803",
+        "counter-oa-assessing-the-identity-of-a-new-allosaurus-skeleton-f"
+      ],
+      "notes": "The accessible Chure and Loewen abstract verifies the elongated nasolacrimal crests in A. jimmadseni and their absence in A. fragilis. It does not establish the shared lacrimal horns or relative horn heights. The truncated conference abstract cannot verify the comparison. Retain the observed crest distinction separately and remove the unsupported horn comparison from the current evidence package."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803",
+        "doi-10-21805-bzn-v67i1-a7",
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "verify-retrieval-summary"
+      ],
+      "notes": "Neither retrieved abstract identifies USNM 4734 or documents two right and three left nasal recesses. The displayed PBDB specimen leads provide no matching catalog record. Repository attribution, specimen-specific formation, locality, age and formal neotype designation remain unverified. The unavailable coordinate provenance, null source URL and unmapped precision are appropriate. No fabricated coordinates or demonstrated geographic mismatch were found. The regional age range must remain explicitly contextual."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803",
+        "verify-retrieval-summary"
+      ],
+      "notes": "CC BY 4.0 is an allowed license, and the provisional concept illustration is appropriately classified as a reconstruction. The anatomical paper does not establish the artwork's origin, creator authority or rights grant. No asset-specific creation record, licensing documentation or inspectable image is included in the supplied evidence. Its visual accuracy, three-fingered proportions and savanna depiction cannot be independently verified. The automated license precheck establishes metadata compliance only."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the 150 Ma snapshot pairing and Morrison region. Preserve the distinction between the 155–148 Ma display window and PBDB's aggregate 154.8–143.1 Ma interval.",
+    "Update the summary's endpoint-access note to reflect the successful final PBDB retrieval.",
+    "Restrict the observed cranial comparison to the documented jugal and nasolacrimal crest differences. Remove unsupported horn-height wording and corresponding unsupported summary details.",
+    "Withhold the USNM 4734 anatomical inventory and associated recoveredSummary until specimen-specific documentation is available. Preserve the unmapped coordinate status and avoid assigning unrelated PBDB collection coordinates.",
+    "Retain the documented 2010 neotype proposal without asserting a subsequent formal designation.",
+    "Withhold the hero asset from verified publication until its creation history, licensing authority and visual content are documented. Retain model_reconstruction as its evidence level.",
+    "Reconcile the Galton record and resolved DOI identifiers and standardize the Fawcett publication year using the applicable publication metadata.",
+    "Owner-authorized migration disposition: retained curated legacy hero plate (model_reconstruction/provisional; local WebP not inspectable by headless verifier) and aligned silhouette/specimen calibration with verifier recommendations.",
+    "Raw rev-1 verifier note: The observed comparative horn-height claim lacks support in the accessible excerpts. The supported nasolacrimal crest distinction can stand independently.",
+    "Raw rev-1 verifier note: The specimen record and fossil chapter assert specific USNM 4734 nasal recess counts without retrieved specimen-level evidence. The cited abstracts also fail to establish the catalog identity and repository attribution.",
+    "Raw rev-1 verifier note: The hero artwork has an allowed declared license but lacks evidence tying the specific asset to an authorized creator and license grant. Its scientific reference cannot establish media provenance.",
+    "Raw rev-1 verifier note: Disallowed verification issues found: blockingIssues=3, miscalibratedOrUnsupported=1, missingClaimPaths=0, checkedClaims=10, expectedClaimCount=10, snapshotCompatible=true, geoCompatible=true.",
+    "Raw rev-1 verifier note: 1 source_inaccessible claim(s) still claim observed certainty."
+  ]
+}

@@ -1,0 +1,527 @@
+{
+  "speciesSlug": "edmontosaurus-annectens",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied retrieval dossier, including occurrence statistics, source metadata and provenance checks."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent aggregate and eight specimen leads inspected. Neither featured mummy appears among those leads."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0025186",
+      "url": "https://doi.org/10.1371/journal.pone.0025186",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Checked the published taxonomic discussion, cranial variation and referred specimens, including AMNH 5060."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0275240",
+      "url": "https://doi.org/10.1371/journal.pone.0275240",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Checked the published specimen description, repository, locality, stratigraphic position, integument and proposed preservation mechanism."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0098605",
+      "url": "https://doi.org/10.1371/journal.pone.0098605",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied partial extraction supports comparative dietary context from an older assemblage."
+    },
+    {
+      "sourceId": "doi-10-1098-rspb-2010-1444",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Abstract explicitly reports lithological associations and inferred habitat preferences."
+    },
+    {
+      "sourceId": "doi-10-1126-science-1224495",
+      "url": "https://doi.org/10.1126/science.1224495",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Accessible abstract explicitly establishes six dental tissues and three-dimensional wear modelling. Full text was unnecessary for these claims."
+    },
+    {
+      "sourceId": "doi-10-1073-pnas-1216534110",
+      "url": "https://doi.org/10.1073/pnas.1216534110",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Abstract establishes the fused vertebrae, embedded tooth, healing and survival inference."
+    },
+    {
+      "sourceId": "doi-10-1111-joa-13679",
+      "url": "https://doi.org/10.1111/joa.13679",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The available abstract documents the quarry composition, size classes, growth marks and population interpretation."
+    },
+    {
+      "sourceId": "doi-10-1126-science-adw3536",
+      "url": "https://zenodo.org/records/17570436",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract establishes clay-template thickness, crest, a single interdigitating spike row and hind-foot hooves."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0351939",
+      "url": "https://doi.org/10.1371/journal.pone.0351939",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied full-text extracts establish the study context. The corresponding Europe PMC abstract supplies the numerical results."
+    },
+    {
+      "sourceId": "lyson-and-longrich-2010",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied PMC extraction confirms article identity. The separate abstract contains the relevant scientific findings."
+    },
+    {
+      "sourceId": "paleobiology-database-2026",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Edmontosaurus%20annectens&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied occurrence extract and aggregate establish 30 records, three formations and two countries. The displayed coordinates cannot be assigned to either featured specimen."
+    },
+    {
+      "sourceId": "sereno-et-al-2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41129614/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Independent retrieval recovered the abstract and confirmed the January 2026 publication despite the cookie challenge in the supplied URL excerpt."
+    },
+    {
+      "sourceId": "counter-oa-a-juvenile-edmontosaurus-from-the-late-maastrichtian-",
+      "url": "https://doi.org/10.1016/j.cretres.2014.05.003",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Bibliographic metadata only. No substantive counterclaim can be established from the title."
+    },
+    {
+      "sourceId": "counter-oa-a-juvenile-cf-edmontosaurus-annectens-ornithischia-ha",
+      "url": "https://doi.org/10.18435/vamp29347",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Tentative juvenile assignment and variable femoral morphology caution against overly rigid maturity criteria."
+    },
+    {
+      "sourceId": "counter-oa-osteohistological-and-taphonomic-life-history-assessm",
+      "url": "https://doi.org/10.1111/joa.13679",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate of the primary Wosik and Evans study. It supplies no independent replication."
+    },
+    {
+      "sourceId": "counter-oa-evolution-of-dentary-diastema-in-iguanodontian-dinosa",
+      "url": "https://doi.org/10.1111/j.1755-6724.2009.00005.x",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Accessible abstract discusses dental development without contradicting the six-tissue findings."
+    },
+    {
+      "sourceId": "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+      "url": "https://doi.org/10.5070/p9361044525",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Supports cranial variability through growth and illustrates contextual species attribution in Hell Creek material."
+    },
+    {
+      "sourceId": "counter-epmc-identification-of-tooth-traces-from-a-cretaceous-ma",
+      "url": "https://europepmc.org/article/PMC/PMC13372169",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Confirms 12 attributed bones among 3,013 examined and the qualified identification of T. rex."
+    },
+    {
+      "sourceId": "counter-epmc-re-examination-of-the-cranial-osteology-of-the-arct",
+      "url": "https://europepmc.org/article/PMC/PMC7202651",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied excerpts document comparisons involving immature E. annectens and ontogenetically variable cranial characters."
+    },
+    {
+      "sourceId": "amnh-fr-5060-catalog",
+      "url": "https://research.amnh.org/paleontology/search.php?action=detail&specimen_id=47798",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independently retrieved AMNH catalog record confirms FR 5060, preferred genus-level identification, C. H. Sternberg, both county designations, Lance, Maastrichtian age and missing skeletal elements. The draft omits this primary citation."
+    },
+    {
+      "sourceId": "commons-edmontosaurus-annectens",
+      "url": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Commons identifies Connor Ashbridge and CC BY 4.0. The source is the anatomical reference for the declared AI concept illustration."
+    },
+    {
+      "sourceId": "phylopic-edmontosaurus-annectens",
+      "url": "https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The canonical PhyloPic page for this UUID confirms E. annectens, artrociraptor and CC0 1.0. Build 564 was not independently established."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1371-journal-pone-0025186",
+    "doi-10-1371-journal-pone-0275240",
+    "doi-10-1371-journal-pone-0098605",
+    "doi-10-1098-rspb-2010-1444",
+    "doi-10-1126-science-1224495",
+    "doi-10-1073-pnas-1216534110",
+    "doi-10-1111-joa-13679",
+    "doi-10-1126-science-adw3536",
+    "doi-10-1371-journal-pone-0351939",
+    "lyson-and-longrich-2010",
+    "paleobiology-database-2026",
+    "sereno-et-al-2026",
+    "counter-oa-a-juvenile-edmontosaurus-from-the-late-maastrichtian-",
+    "counter-oa-a-juvenile-cf-edmontosaurus-annectens-ornithischia-ha",
+    "counter-oa-osteohistological-and-taphonomic-life-history-assessm",
+    "counter-oa-evolution-of-dentary-diastema-in-iguanodontian-dinosa",
+    "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+    "counter-epmc-identification-of-tooth-traces-from-a-cretaceous-ma",
+    "counter-epmc-re-examination-of-the-cranial-osteology-of-the-arct",
+    "amnh-fr-5060-catalog",
+    "commons-edmontosaurus-annectens",
+    "phylopic-edmontosaurus-annectens"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-1371-journal-pone-0025186",
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1371-journal-pone-0098605",
+        "doi-10-1098-rspb-2010-1444",
+        "doi-10-1126-science-1224495",
+        "doi-10-1126-science-adw3536"
+      ],
+      "notes": "The regional taxonomy, herbivory and habitat interpretation are supported. The aggregate documents 30 occurrences, the named formations and one age outlier. The 68–66 Ma regional interval meets the snapshot policy. Exact presence at 70 Ma remains unestablished."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "notes": "The accessible abstract explicitly connects three-dimensional wear models with interactions among the six tissues during grinding."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "notes": "The abstract directly reports six tissues in hadrosaurid dentition. The family-level scope is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "notes": "Six is the reported tissue count. The measurement correctly identifies the taxonomic scope."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1224495"
+      ],
+      "notes": "The models incorporate fossil wear properties. Coordinated grinding is an interpretation of their results."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240"
+      ],
+      "notes": "The published preservation hypothesis links carcass openings, drainage, deflation and drying. The draft appropriately qualifies the sequence."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240"
+      ],
+      "notes": "The study reports flattened integument, digit sheaths and damage interpreted as carnivore activity. The genus-level identification is preserved accurately."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-adw3536",
+        "sereno-et-al-2026"
+      ],
+      "notes": "The abstract explicitly reports two E. annectens specimens with external clay templates under 1 mm thick."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0025186"
+      ],
+      "notes": "This accurately reports the authors' published synonymy and temporal restriction. The observation concerns their taxonomic treatment."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0025186",
+        "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+        "counter-epmc-re-examination-of-the-cranial-osteology-of-the-arct"
+      ],
+      "notes": "The revision discusses size-dependent scaling, individual variation and probable dorsoventral crushing of the holotype. The additional literature supports caution around growth-related cranial characters."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-adw3536",
+        "sereno-et-al-2026"
+      ],
+      "notes": "The reported crest, single spike row and hind-toe coverings agree with the published abstract. Their preservation is through clay templates."
+    },
+    {
+      "claimPath": "story.chapters[2].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0025186",
+        "doi-10-1111-joa-13679",
+        "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the"
+      ],
+      "notes": "The comparative growth series supports placement among larger individuals. The caution about diagnosing skeletal maturity from proportions is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[2].items[1]",
+      "verificationStatus": "unsupported_or_contradicted",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-adw3536",
+        "sereno-et-al-2026",
+        "doi-10-1371-journal-pone-0025186"
+      ],
+      "notes": "The metric describes multiple rows of spikes. Sereno and colleagues report a single interdigitating row. Change the metric to 'Fleshy crest and a row of spikes'. The corrected anatomy retains observed status."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110"
+      ],
+      "notes": "The abstract directly documents the South Dakota Hell Creek vertebrae, traumatic fusion, embedded T. rex crown and healing."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110"
+      ],
+      "notes": "Healing supports survival after injury. The retrieved identification is hadrosaurid, so the draft appropriately avoids a species-specific attribution."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444",
+        "lyson-and-longrich-2010"
+      ],
+      "notes": "The authors interpret preferential sandstone occurrence as evidence for river-proximal habitat use. The draft retains the inferential scope."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0351939",
+        "counter-epmc-identification-of-tooth-traces-from-a-cretaceous-ma"
+      ],
+      "notes": "The abstract confirms 12 attributed bones among 3,013 examined. The suggested T. rex attribution applies to a subset of traces and remains appropriately qualified."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-13679"
+      ],
+      "notes": "The abstract directly reports dominance by E. annectens and five relatively distinct groups from humerus, femur and tibia measurements."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-13679",
+        "counter-oa-a-juvenile-cf-edmontosaurus-annectens-ornithischia-ha"
+      ],
+      "notes": "Growth-mark correspondence with younger size classes and overlap among older individuals are explicitly reported."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-13679",
+        "counter-oa-osteohistological-and-taphonomic-life-history-assessm"
+      ],
+      "notes": "The authors interpret the assemblage as catastrophic and probably drawn from one population. The draft correctly limits conclusions about living social organization."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1371-journal-pone-0025186",
+        "amnh-fr-5060-catalog"
+      ],
+      "notes": "Independent inspection of the AMNH catalog confirms extensive skin and the listed skeletal omissions. The draft needs a direct catalog citation for this assertion."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1371-journal-pone-0025186",
+        "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+        "pbdb-independent",
+        "paleobiology-database-2026"
+      ],
+      "notes": "Drumheller and colleagues confirm NDGS 2000, the state collection, Slope County, Hell Creek and approximately 25 m below the boundary. The study identifies Edmontosaurus sp. Regional evidence makes E. annectens plausible. The regional age overlaps the target window. Unmapped status is appropriate because the supplied PBDB coordinates belong to other records."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "amnh-fr-5060-catalog",
+        "doi-10-1371-journal-pone-0025186",
+        "pbdb-independent",
+        "paleobiology-database-2026"
+      ],
+      "notes": "AMNH confirms FR 5060, Sternberg, both county designations, Lance Formation, Maastrichtian age, skin and missing elements. Campione and Evans refer the specimen to E. annectens. The 68–66 Ma regional estimate is compatible. No matched coordinates were established. The duplicate revision citation must be replaced with the catalog citation."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "commons-edmontosaurus-annectens",
+        "doi-10-1371-journal-pone-0025186",
+        "doi-10-1371-journal-pone-0275240",
+        "doi-10-1126-science-adw3536"
+      ],
+      "notes": "The declared CC BY 4.0 license is permitted. Commons confirms the reference creator and license. The draft supplies attribution and identifies the AI reconstruction. The local WebP and its production history were unavailable for independent visual or authorship verification."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "phylopic-edmontosaurus-annectens"
+      ],
+      "notes": "The PhyloPic UUID resolves to the named taxon and creator under permitted CC0 1.0 terms. The silhouette is appropriately treated as inferred. The specific build number and correspondence of the local SVG to the published asset remain unverified."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Correct the comparison metric to 'Fleshy crest and a row of spikes'.",
+    "Replace the duplicated taxonomic citation with the independently verified [AMNH FR 5060 catalog record](https://research.amnh.org/paleontology/search.php?action=detail&specimen_id=47798) and cite it wherever museum inventory or locality details are asserted.",
+    "Recalculate DOI coverage after correcting the bibliography. The supplied list currently contains ten DOI-bearing entries among eleven, including the duplicate.",
+    "Retain the 68–66 Ma regional window, the explicit geographic role of the 70 Ma slice and both unmapped specimen designations.",
+    "Retain Dakota's uncertain species attribution and distinguish the two published preservation mechanisms.",
+    "Add Sereno et al. to the paleoart evidence citations for the fleshy midline. Preserve the concept-illustration disclosure and attribution.",
+    "Remove the unverified PhyloPic build number unless its provenance is retained separately. The declared license and taxonomic assignment were confirmed.",
+    "The workspace inspection command was rejected, so local asset files could not be compared with their source records. Media verification covers supplied metadata and independently inspected public license records.",
+    "Owner-authorized migration disposition: retained curated legacy hero plate (model_reconstruction/provisional; local WebP not inspectable by headless verifier) and aligned silhouette/specimen calibration with verifier recommendations.",
+    "Raw rev-1 verifier note: The comparison metric at story.chapters[2].items[1] incorrectly pluralizes the documented single spike row.",
+    "Raw rev-1 verifier note: The AMNH catalog is missing from the draft bibliography and from the citations supporting specimens[1] and story.chapters[4].claims[3]. The duplicated Campione and Evans reference does not establish the museum inventory or preferred identification.",
+    "Raw rev-1 verifier note: Disallowed verification issues found: blockingIssues=2, miscalibratedOrUnsupported=1, missingClaimPaths=0, checkedClaims=25, expectedClaimCount=25, snapshotCompatible=true, geoCompatible=true."
+  ]
+}

@@ -98,7 +98,9 @@ describe('published species bundles', () => {
     const replacement = bundle(legacySlug);
     const other = bundle();
     const legacy = getSpeciesBySlug(legacySlug)!;
-    other.story.chapters[0].mediaId = legacy.silhouetteMediaId;
+    const sharedSilhouette = getMediaById(legacy.silhouetteMediaId)!;
+    other.story.chapters[0].mediaId = sharedSilhouette.id;
+    other.mediaAssets = [sharedSilhouette];
     const registry = buildContentRegistry([
       ...PUBLISHED_SPECIES_BUNDLES.filter((b) => b.speciesSlug !== legacySlug),
       replacement,
@@ -108,7 +110,7 @@ describe('published species bundles', () => {
     expect(getStoryForSpecies(legacySlug, registry)).toEqual(replacement.story);
     expect(getSpecimensForSpecies(legacySlug, registry)).toEqual(replacement.specimens);
     expect(getMediaById(legacy.heroMediaId, registry)).toBeUndefined();
-    expect(getMediaById(legacy.silhouetteMediaId, registry)).toEqual(getMediaById(legacy.silhouetteMediaId));
+    expect(getMediaById(legacy.silhouetteMediaId, registry)).toEqual(sharedSilhouette);
     expect(getRegionBySlug(regionSlug, registry)?.featuredSpeciesSlugs.filter(
       (slug) => slug === legacySlug
     )).toHaveLength(1);

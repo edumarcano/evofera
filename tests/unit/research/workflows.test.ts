@@ -247,7 +247,6 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     expect(fixAudit.promotions).toHaveLength(1);
     expect(fixAudit.promotions[0]?.mode).toBe('stage_only');
     expect(fixAuditRunner.requests.map((r) => r.stage)).toEqual([
-      'revise',
       'verify',
       'revise',
       'verify',

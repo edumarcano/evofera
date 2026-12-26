@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "tyrannosaurus-rex",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
+  "localizedBundleDigest": "e4a970ebcf5b4721b5acef1db8c3734543f088debf07f91fe8ab22fd021e0c3b",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "tyrannosaurus-rex",
+    "binomialName": "Tyrannosaurus rex",
+    "commonLabel": {
+      "en": "T. rex",
+      "es": "T. rex"
+    },
+    "cladeLabel": {
+      "en": "Theropoda · Tyrannosauridae",
+      "es": "Theropoda · Tyrannosauridae"
+    },
+    "dietCategory": "carnivore",
+    "ageRangeMa": [
+      72.2,
+      66
+    ],
+    "regionSlugs": [
+      "western-north-america"
+    ],
+    "hook": {
+      "en": "A tooth lodged in a surviving dinosaur’s tail reveals a hunter. Fractured bones reveal what its jaws could do.",
+      "es": "Un diente alojado en la cola de un dinosaurio que sobrevivió revela a un cazador. Los huesos fracturados muestran lo que podían hacer sus mandíbulas."
+    },
+    "distinguishingFeature": {
+      "en": "A deep adult skull and robust teeth helped T. rex concentrate enormous forces on small areas of bone.",
+      "es": "El cráneo profundo y los dientes robustos de los adultos ayudaban a T. rex a concentrar fuerzas enormes en zonas pequeñas del hueso."
+    },
+    "ecologicalSummary": {
+      "en": "A large carnivore of latest Cretaceous western North America, T. rex hunted living dinosaurs and could break apart and consume bones. Fossil distributions suggest it used both river margins and nearby floodplains.",
+      "es": "Un gran carnívoro del Cretácico más tardío del oeste de Norteamérica, T. rex cazaba dinosaurios vivos y podía romper y consumir huesos. La distribución de los fósiles sugiere que ocupaba tanto las márgenes de los ríos como las llanuras de inundación cercanas."
+    },
+    "heroMediaId": "tyrannosaurus-rex-paleoart",
+    "silhouetteMediaId": "tyrannosaurus-rex-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": "The supplied PBDB aggregate reports 70 occurrences from 68 collections, with two age outliers. Its primary 72.2–66 Ma window supplies the Maastrichtian indexing interval. The aggregate does not establish formation subtotals or a precise count of latest Maastrichtian occurrences. The live export could not be independently retrieved during revision. Published skeletal studies, feeding traces and habitat analyses support the anatomical and ecological synthesis. Lyson and Longrich explicitly identify T. rex as a carnivore.",
+      "citations": [
+        {
+          "label": "Carr, 2020",
+          "url": "https://doi.org/10.7717/peerj.9192",
+          "year": 2020
+        },
+        {
+          "label": "Gignac and Erickson, 2017",
+          "url": "https://doi.org/10.1038/s41598-017-02161-w",
+          "year": 2017
+        },
+        {
+          "label": "Bates and Falkingham, 2012",
+          "url": "https://doi.org/10.1098/rsbl.2012.0056",
+          "year": 2012
+        },
+        {
+          "label": "Fowler, 2017",
+          "url": "https://doi.org/10.1371/journal.pone.0188426",
+          "year": 2017
+        },
+        {
+          "label": "Paleobiology Database, 2026",
+          "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Tyrannosaurus%20rex&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+          "year": 2026
+        },
+        {
+          "label": "Lyson and Longrich, 2010",
+          "url": "https://doi.org/10.1098/rspb.2010.1444",
+          "year": 2010
+        },
+        {
+          "label": "DePalma et al., 2013",
+          "url": "https://doi.org/10.1073/pnas.1216534110",
+          "year": 2013
+        }
+      ],
+      "notes": {
+        "en": "This record uses the Maastrichtian-wide database window for indexing. The principal Lancian fossil context is approximately 68–66 Ma. The retained 70 Ma plate represents a discrete reconstruction date outside that narrower interval. Presence at exactly 70 Ma remains unverified. Both retained images are provisional illustrations pending independent confirmation of their licenses, attribution and correspondence to the local assets.",
+        "es": "Este registro usa la ventana de la base de datos que abarca todo el Maastrichtiense para la indexación. El contexto fósil principal de Lancian corresponde aproximadamente a 68–66 Ma. La lámina conservada con fecha de 70 Ma representa una fecha de reconstrucción específica fuera de ese intervalo más acotado. La presencia exactamente en 70 Ma sigue sin verificarse. Ambas imágenes conservadas son ilustraciones provisionales, a la espera de una confirmación independiente de sus licencias, atribución y correspondencia con los recursos locales."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "tyrannosaurus-rex",
+    "subtitle": {
+      "en": "The hunter that could crush bone",
+      "es": "El cazador capaz de triturar huesos"
+    },
+    "overview": {
+      "en": "Near the end of the Cretaceous, T. rex lived among the rivers and floodplains of western North America. A healed wound records an encounter with living prey. A nearly complete skull reveals the architecture of its jaws. Inside its leg bones, microscopic growth marks have prompted scientists to reconsider how long it took to become a giant.",
+      "es": "Hacia el final del Cretácico, T. rex vivía entre los ríos y las llanuras de inundación del oeste de Norteamérica. Una herida cicatrizada registra un encuentro con una presa viva. Un cráneo casi completo revela la arquitectura de sus mandíbulas. Las marcas microscópicas de crecimiento en sus huesos de las patas han llevado a los científicos a reconsiderar cuánto tardaba en alcanzar un tamaño gigante."
+    },
+    "chapters": [
+      {
+        "id": "growth-and-nanotyrannus-debate",
+        "title": {
+          "en": "How long did it take to grow up?",
+          "es": "¿Cuánto tardaba en crecer?"
+        },
+        "summary": {
+          "en": "Growth marks inside fossil bones offer a way to reconstruct a dinosaur’s early life. The resulting growth curve depends on which marks researchers count and which individuals they include.",
+          "es": "Las marcas de crecimiento dentro de los huesos fósiles permiten reconstruir las primeras etapas de vida de un dinosaurio. La curva de crecimiento resultante depende de qué marcas cuenten los investigadores y de qué individuos incluyan."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Carr’s proposed growth series links increasing maturity with a deeper skull, broader teeth and fewer tooth positions. The reconstruction depends partly on how smaller tyrannosaurs are classified.",
+              "es": "La serie de crecimiento propuesta por Carr relaciona una mayor madurez con un cráneo más profundo, dientes más anchos y menos posiciones dentales. La reconstrucción depende en parte de cómo se clasifiquen los tiranosaurios más pequeños."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carr, 1999",
+                "url": "https://doi.org/10.1080/02724634.1999.10011161",
+                "year": 1999
+              },
+              {
+                "label": "Carr, 2020",
+                "url": "https://doi.org/10.7717/peerj.9192",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Earlier studies interpreted some small tyrannosaurs as immature T. rex. Longrich and Saitta argued that anatomical differences and slowing growth supported a distinct Nanotyrannus. Zanno and Napoli subsequently reported evidence for coexistence of the two genera. The assignment of individual small specimens remains important when reconstructing T. rex growth.",
+              "es": "Estudios anteriores interpretaron algunos tiranosaurios pequeños como T. rex inmaduros. Longrich y Saitta sostuvieron que las diferencias anatómicas y la desaceleración del crecimiento respaldaban la existencia de un Nanotyrannus distinto. Posteriormente, Zanno y Napoli informaron indicios de coexistencia de los dos géneros. La asignación de cada espécimen pequeño sigue siendo importante para reconstruir el crecimiento de T. rex."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Woodward et al., 2020",
+                "url": "https://doi.org/10.1126/sciadv.aax6250",
+                "year": 2020
+              },
+              {
+                "label": "Longrich and Saitta, 2024",
+                "url": "https://doi.org/10.3390/fossils2010001",
+                "year": 2024
+              },
+              {
+                "label": "Zanno and Napoli, 2025",
+                "url": "https://doi.org/10.1038/s41586-025-09801-6",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A 2026 study examined thigh and shin bones from 17 individuals assigned to the T. rex species complex. Its best-supported model counted all visible growth marks and estimated a lower peak growth rate and a longer period of development than earlier models. Two immature individuals did not fit the main growth series statistically.",
+              "es": "Un estudio de 2026 examinó huesos de muslo y de la parte inferior de la pierna de 17 individuos asignados al complejo de especies de T. rex. El modelo mejor respaldado contó todas las marcas de crecimiento visibles y estimó una tasa máxima de crecimiento menor y un periodo de desarrollo más prolongado que los modelos anteriores. Dos individuos inmaduros no se ajustaron estadísticamente a la serie de crecimiento principal."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Woodward et al., 2026",
+                "url": "https://doi.org/10.7717/peerj.20469",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Rare bones attributed to a T. rex hatchling yielded an estimated body mass of approximately 2.5 kg.",
+              "es": "Huesos raros atribuidos a una cría de T. rex dieron lugar a una estimación de masa corporal de aproximadamente 2.5 kg."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Longrich et al., 2026",
+                "url": "https://doi.org/10.3390/biology15131090",
+                "year": 2026
+              }
+            ]
+          }
+        ],
+        "kind": "ontogeny",
+        "stages": [
+          {
+            "stageName": {
+              "en": "Hatchling",
+              "es": "Cría recién nacida"
+            },
+            "estimatedSize": {
+              "en": "Approximately 2.5 kg in one published estimate",
+              "es": "Aproximadamente 2.5 kg según una estimación publicada"
+            },
+            "notes": {
+              "en": "Bones attributed to an individual less than a year old offer a rare glimpse of early development. The scarcity of such fossils limits estimates of typical hatchling size.",
+              "es": "Los huesos atribuidos a un individuo de menos de un año ofrecen una rara ventana al desarrollo temprano. La escasez de estos fósiles limita las estimaciones del tamaño típico de una cría recién nacida."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "stageName": {
+              "en": "Growing subadult",
+              "es": "Subadulto en crecimiento"
+            },
+            "estimatedSize": {
+              "en": "No reliable single length marks this transition.",
+              "es": "Ninguna longitud única y fiable marca esta transición."
+            },
+            "notes": {
+              "en": "A 2020 study of two immature individuals supported a rapid increase in size during adolescence. The expanded 2026 analysis tested four ways of counting growth marks, including faint bands visible under polarized light. Its preferred model suggests a more prolonged subadult period. Disputed small-bodied animals are excluded from a definitive T. rex sequence here.",
+              "es": "Un estudio de 2020 sobre dos individuos inmaduros respaldó un rápido aumento de tamaño durante la adolescencia. El análisis ampliado de 2026 evaluó cuatro maneras de contar las marcas de crecimiento, incluidas las bandas tenues visibles bajo luz polarizada. Su modelo preferido sugiere un periodo subadulto más prolongado. Aquí se excluyen de una secuencia definitiva de T. rex los animales pequeños cuya clasificación está en debate."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "stageName": {
+              "en": "Approaching full adult size",
+              "es": "Cerca del tamaño adulto completo"
+            },
+            "estimatedSize": {
+              "en": "Several tonnes, with substantial variation among reconstructions",
+              "es": "Varias toneladas, con una variación considerable entre reconstrucciones"
+            },
+            "notes": {
+              "en": "Large adult skeletons have deep skulls and robust teeth. Earlier growth models placed individuals above 8,000 kg within about two decades. The preferred 2026 model for the broader species complex placed the approach to maximum size at roughly 35–40 years. That estimate describes a modeled growth curve and does not establish a typical lifespan.",
+              "es": "Los esqueletos de adultos grandes tienen cráneos profundos y dientes robustos. Los modelos de crecimiento anteriores situaban a individuos de más de 8,000 kg dentro de unos dos decenios. El modelo preferido de 2026 para el complejo de especies más amplio situó la aproximación al tamaño máximo alrededor de los 35–40 años. Esa estimación describe una curva de crecimiento modelada y no establece una esperanza de vida típica."
+            },
+            "evidenceLevel": "inferred"
+          }
+        ]
+      },
+      {
+        "id": "jaw-architecture-and-osteophagy",
+        "title": {
+          "en": "How a tooth breaks bone",
+          "es": "Cómo un diente rompe el hueso"
+        },
+        "summary": {
+          "en": "A powerful bite was only part of the answer. Tooth shape, tooth arrangement and repeated bites in the same place helped cracks spread through bone.",
+          "es": "Una mordida potente era solo parte de la explicación. La forma y disposición de los dientes, junto con mordidas repetidas en el mismo lugar, ayudaban a que las grietas se extendieran por el hueso."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Feeding traces and studies of tooth contact suggest that T. rex repeatedly bit into bones, breaking them into fragments small enough to consume.",
+              "es": "Las marcas de alimentación y los estudios del contacto entre dientes sugieren que T. rex mordía repetidamente los huesos y los rompía en fragmentos lo bastante pequeños para consumirlos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Gignac and Erickson, 2017",
+                "url": "https://doi.org/10.1038/s41598-017-02161-w",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "One simulation estimated a sustained adult bite of 35–57 kN at a single rear tooth. A separate study estimated forces of 8,526–34,522 N and tooth pressures of 718–2,974 MPa. The two studies modeled different aspects of biting.",
+              "es": "Una simulación estimó una mordida sostenida de un adulto de 35–57 kN en un solo diente posterior. Otro estudio estimó fuerzas de 8,526–34,522 N y presiones dentales de 718–2,974 MPa. Los dos estudios modelaron aspectos diferentes de la mordida."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Bates and Falkingham, 2012",
+                "url": "https://doi.org/10.1098/rsbl.2012.0056",
+                "year": 2012
+              },
+              {
+                "label": "Gignac and Erickson, 2017",
+                "url": "https://doi.org/10.1038/s41598-017-02161-w",
+                "year": 2017
+              }
+            ]
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Sustained force at one rear tooth",
+              "es": "Fuerza sostenida en un diente posterior"
+            },
+            "value": {
+              "en": "35–57 kN",
+              "es": "35–57 kN"
+            },
+            "method": {
+              "en": "Bates and Falkingham simulated maximum biting with a dynamic model of adult jaws and muscles.",
+              "es": "Bates y Falkingham simularon la mordida máxima mediante un modelo dinámico de las mandíbulas y los músculos de un adulto."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Bite force in the bone-fragmentation study",
+              "es": "Fuerza de mordida en el estudio de fragmentación ósea"
+            },
+            "value": {
+              "en": "8,526–34,522 N",
+              "es": "8,526–34,522 N"
+            },
+            "method": {
+              "en": "Gignac and Erickson estimated bite forces as part of an analysis of feeding traces and contacts between teeth and bone.",
+              "es": "Gignac y Erickson estimaron las fuerzas de mordida como parte de un análisis de marcas de alimentación y contactos entre dientes y huesos."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Pressure where teeth contacted bone",
+              "es": "Presión en el punto de contacto entre dientes y hueso"
+            },
+            "value": {
+              "en": "718–2,974 MPa",
+              "es": "718–2,974 MPa"
+            },
+            "method": {
+              "en": "Gignac and Erickson estimated the pressure concentrated at tooth contacts and examined how it could promote cracking.",
+              "es": "Gignac y Erickson estimaron la presión concentrada en los contactos dentales y examinaron cómo podía favorecer la formación de grietas."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "hell-creek-predator-prey-web",
+        "title": {
+          "en": "The dinosaur that escaped",
+          "es": "El dinosaurio que escapó"
+        },
+        "summary": {
+          "en": "Two tail vertebrae from South Dakota preserve a remarkable encounter. A broken tooth remained inside a duck-billed dinosaur long enough for new bone to grow around it.",
+          "es": "Dos vértebras caudales de Dakota del Sur conservan un encuentro extraordinario. Un diente roto permaneció dentro de un dinosaurio de pico de pato el tiempo suficiente para que creciera hueso nuevo a su alrededor."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Two fused hadrosaur tail vertebrae from the Hell Creek Formation contain a tooth crown identified as T. rex. Healed bone surrounds the embedded crown.",
+              "es": "Dos vértebras caudales fusionadas de un hadrosaurio de la Formación Hell Creek contienen una corona dental identificada como T. rex. Hay hueso cicatrizado alrededor de la corona incrustada."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "DePalma et al., 2013",
+                "url": "https://doi.org/10.1073/pnas.1216534110",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Healing shows that the hadrosaur survived the bite, providing strong evidence of active predation. Other feeding traces show that T. rex processed carcasses, but those traces alone cannot establish whether it killed the animal or found it already dead.",
+              "es": "La cicatrización muestra que el hadrosaurio sobrevivió a la mordida, lo que aporta pruebas sólidas de depredación activa. Otras marcas de alimentación muestran que T. rex procesaba cadáveres, pero por sí solas no permiten establecer si mató al animal o lo encontró ya muerto."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "DePalma et al., 2013",
+                "url": "https://doi.org/10.1073/pnas.1216534110",
+                "year": 2013
+              },
+              {
+                "label": "Gignac and Erickson, 2017",
+                "url": "https://doi.org/10.1038/s41598-017-02161-w",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A survey of Hell Creek and equivalent deposits found T. rex in both sandstone and mudstone without a strong preference for either. The researchers inferred that it occupied riverside and floodplain habitats.",
+              "es": "Un estudio de los depósitos de Hell Creek y otros equivalentes halló T. rex tanto en arenisca como en lutita, sin una preferencia marcada por ninguna. Los investigadores infirieron que ocupaba hábitats ribereños y llanuras de inundación."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lyson and Longrich, 2010",
+                "url": "https://doi.org/10.1098/rspb.2010.1444",
+                "year": 2010
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Across the regional sample, duck-billed dinosaurs occurred more often in sandstone associated with rivers. Horned dinosaurs occurred more often in floodplain mudstone. T. rex fossils occur in both settings. The healed tail wound connects this predator directly to a living hadrosaur. How often T. rex scavenged remains unknown.",
+          "es": "En la muestra regional, los dinosaurios de pico de pato aparecieron con mayor frecuencia en arenisca asociada a los ríos. Los dinosaurios con cuernos aparecieron más a menudo en lutita de llanuras de inundación. Los fósiles de T. rex aparecen en ambos ambientes. La herida cicatrizada de la cola vincula directamente a este depredador con un hadrosaurio vivo. Se desconoce con qué frecuencia T. rex carroñeaba."
+        },
+        "linkedSpeciesSlugs": [
+          "triceratops-horridus",
+          "edmontosaurus-annectens"
+        ]
+      },
+      {
+        "id": "observed-vs-reconstructed-rex",
+        "title": {
+          "en": "Three fossils, three ways to study a giant",
+          "es": "Tres fósiles, tres formas de estudiar a un gigante"
+        },
+        "summary": {
+          "en": "A skeleton gives a body model its proportions. A skull scan exposes hidden cavities. A thin section of leg bone preserves evidence of an individual’s reproductive biology.",
+          "es": "Un esqueleto proporciona las proporciones para un modelo corporal. Una tomografía del cráneo revela cavidades ocultas. Un corte delgado de hueso de la pata conserva indicios de la biología reproductiva de un individuo."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Researchers used several well-preserved adult skeletons, including Sue, to compare body and limb proportions. Their three-dimensional reconstructions also allowed them to investigate uncertainty in estimates of body mass.",
+              "es": "Los investigadores usaron varios esqueletos de adultos bien conservados, incluido Sue, para comparar las proporciones del cuerpo y las extremidades. Sus reconstrucciones tridimensionales también les permitieron investigar la incertidumbre en las estimaciones de masa corporal."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hutchinson et al., 2011",
+                "url": "https://doi.org/10.1371/journal.pone.0026037",
+                "year": 2011
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Brochu described fused vomers in the roof of Sue’s mouth. CT scans revealed complex internal cavities in several skull bones. The vomers are separate anatomical elements from the nasal bones on top of the snout.",
+              "es": "Brochu describió vómeres fusionados en el techo de la boca de Sue. Las tomografías computarizadas revelaron cavidades internas complejas en varios huesos del cráneo. Los vómeres son elementos anatómicos distintos de los huesos nasales situados sobre el hocico."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Brochu, 2003",
+                "url": "https://doi.org/10.1080/02724634.2003.10010947",
+                "year": 2003
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Researchers identified tissue lining the marrow cavities of MOR 1125’s hindlimb bones. Its structure and chemistry support identification as medullary bone, a tissue associated with egg production in living birds.",
+              "es": "Los investigadores identificaron tejido que recubría las cavidades medulares de los huesos de las patas traseras de MOR 1125. Su estructura y composición química respaldan su identificación como hueso medular, un tejido asociado con la producción de huevos en las aves actuales."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Schweitzer et al., 2005",
+                "url": "https://doi.org/10.1126/science.1112158",
+                "year": 2005
+              },
+              {
+                "label": "Schweitzer et al., 2016",
+                "url": "https://doi.org/10.1038/srep23099",
+                "year": 2016
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "MOR 555 is documented as a substantial skeleton. Sue preserves an exceptionally complete skeleton and a skull studied by CT scanning. MOR 1125 preserves hindlimb bones whose internal tissues researchers examined microscopically.",
+          "es": "MOR 555 está documentado como un esqueleto considerable. Sue conserva un esqueleto excepcionalmente completo y un cráneo estudiado mediante tomografía computarizada. MOR 1125 conserva huesos de las patas traseras cuyos tejidos internos fueron examinados microscópicamente por investigadores."
+        },
+        "reconstructedSummary": {
+          "en": "Researchers build body models around fossil skeletons to estimate living mass and muscle volume. They use comparisons with living birds to interpret reproductive tissue. Each reconstruction introduces assumptions that the preserved bones alone cannot settle.",
+          "es": "Los investigadores elaboran modelos corporales a partir de esqueletos fósiles para estimar la masa en vida y el volumen muscular. Usan comparaciones con aves actuales para interpretar el tejido reproductivo. Cada reconstrucción incorpora supuestos que los huesos conservados por sí solos no pueden resolver."
+        },
+        "specimenIds": [
+          "usnm-555000",
+          "fmnh-pr-2081",
+          "mor-1125"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "usnm-555000",
+      "catalogNumber": "USNM PAL 555000",
+      "nickname": "Nation’s T. rex (Wankel rex)",
+      "speciesSlug": "tyrannosaurus-rex",
+      "repository": "Smithsonian National Museum of Natural History",
+      "localityLabel": {
+        "en": "Western North America, precise locality unverified",
+        "es": "Oeste de Norteamérica; localidad precisa sin verificar"
+      },
+      "formation": "Unverified",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -105.76,
+        47.63
+      ],
+      "preservedMaterial": {
+        "en": "The published description of MOR 555 documents a substantial T. rex skeleton used to reconstruct body proportions.",
+        "es": "La descripción publicada de MOR 555 documenta un esqueleto considerable de T. rex usado para reconstruir las proporciones corporales."
+      },
+      "reconstructedNote": {
+        "en": "A volume-based restoration of MOR 555 yielded an estimated living mass of approximately 6,000 kg. The result depends on the reconstructed body outline.",
+        "es": "Una restauración basada en el volumen de MOR 555 produjo una estimación de masa en vida de aproximadamente 6,000 kg. El resultado depende del contorno corporal reconstruido."
+      },
+      "revealsNote": {
+        "en": "The skeleton provided a basis for comparing body mass, limb strength and possible running performance.",
+        "es": "El esqueleto sirvió de base para comparar la masa corporal, la fuerza de las extremidades y el posible rendimiento al correr."
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": "Farlow and colleagues directly document MOR 555. The retained Smithsonian catalog number, nickname and repository come from the curated record. The Smithsonian search interface did not independently establish the cross-reference to MOR 555.",
+        "citations": [
+          {
+            "label": "Farlow et al., 1995",
+            "url": "https://doi.org/10.1080/02724634.1995.10011257",
+            "year": 1995
+          }
+        ],
+        "notes": {
+          "en": "The age range is the broad Maastrichtian indexing window. A specimen-specific date, formation, county, completeness percentage and mount inventory remain unverified.",
+          "es": "El intervalo de edad corresponde a la amplia ventana de indexación del Maastrichtiense. La fecha específica del espécimen, la formación, el condado, el porcentaje de integridad y el inventario del montaje siguen sin verificarse."
+        }
+      }
+    },
+    {
+      "id": "fmnh-pr-2081",
+      "catalogNumber": "FMNH PR 2081",
+      "nickname": "Sue",
+      "speciesSlug": "tyrannosaurus-rex",
+      "repository": "Field Museum of Natural History",
+      "localityLabel": {
+        "en": "Western North America, precise locality unverified",
+        "es": "Oeste de Norteamérica; localidad precisa sin verificar"
+      },
+      "formation": "Unverified",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -101.66,
+        44.98
+      ],
+      "preservedMaterial": {
+        "en": "An exceptionally complete adult skeleton, including a skull examined with high-resolution CT and preserved limb bones.",
+        "es": "Un esqueleto adulto excepcionalmente completo, incluido un cráneo examinado mediante tomografía computarizada de alta resolución y huesos de extremidades conservados."
+      },
+      "reconstructedNote": {
+        "en": "Researchers used the skull scans to construct a digital cast of the internal braincase cavity. Three-dimensional body models also draw on Sue’s skeletal proportions.",
+        "es": "Los investigadores usaron las tomografías del cráneo para construir un molde digital de la cavidad interna de la caja craneana. Los modelos corporales tridimensionales también se basan en las proporciones del esqueleto de Sue."
+      },
+      "revealsNote": {
+        "en": "The skull preserves fused vomers in the palate. CT imaging revealed intricate recesses inside bones of the face and braincase.",
+        "es": "El cráneo conserva vómeres fusionados en el paladar. Las imágenes de tomografía computarizada revelaron recesos intrincados dentro de los huesos de la cara y la caja craneana."
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": "Brochu identifies FMNH PR 2081 as Sue and describes its skull. Hutchinson and colleagues independently include Sue in their adult skeletal sample. The accessible material does not establish the complete museum inventory or collection-site details.",
+        "citations": [
+          {
+            "label": "Brochu, 2003",
+            "url": "https://doi.org/10.1080/02724634.2003.10010947",
+            "year": 2003
+          },
+          {
+            "label": "Hutchinson et al., 2011",
+            "url": "https://doi.org/10.1371/journal.pone.0026037",
+            "year": 2011
+          }
+        ],
+        "notes": {
+          "en": "The age range supplies Maastrichtian context only. The exact specimen age, county, formation and percentage completeness have not been independently established here.",
+          "es": "El intervalo de edad aporta únicamente contexto del Maastrichtiense. Aquí no se han establecido de forma independiente la edad exacta del espécimen, el condado, la formación ni el porcentaje de integridad."
+        }
+      }
+    },
+    {
+      "id": "mor-1125",
+      "catalogNumber": "MOR 1125",
+      "nickname": "B-rex",
+      "speciesSlug": "tyrannosaurus-rex",
+      "repository": "Museum of the Rockies",
+      "localityLabel": {
+        "en": "Western North America, precise locality unverified",
+        "es": "Oeste de Norteamérica; localidad precisa sin verificar"
+      },
+      "formation": "Unverified",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -106.99,
+        47.28
+      ],
+      "preservedMaterial": {
+        "en": "Hindlimb bones preserve tissue along the walls of the marrow cavities. Researchers recovered flexible, hollow, vessel-like structures after removing minerals from bone samples.",
+        "es": "Los huesos de las patas traseras conservan tejido a lo largo de las paredes de las cavidades medulares. Tras retirar los minerales de muestras óseas, los investigadores recuperaron estructuras flexibles, huecas y similares a vasos."
+      },
+      "reconstructedNote": {
+        "en": "Comparisons with living birds support identification of medullary bone. The recovered vessel-like structures alone cannot establish the mechanism that preserved them.",
+        "es": "Las comparaciones con aves actuales respaldan la identificación como hueso medular. Las estructuras recuperadas similares a vasos, por sí solas, no permiten establecer el mecanismo que las conservó."
+      },
+      "revealsNote": {
+        "en": "The tissue’s microscopic structure and chemistry suggest that this individual was a reproductively active female.",
+        "es": "La estructura microscópica y la composición química del tejido sugieren que este individuo era una hembra reproductivamente activa."
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": "Published studies explicitly identify MOR 1125 and describe its hindlimb tissues and structures recovered after demineralization. Chemical comparisons support the medullary-bone interpretation. Reproductive status is inferred from that identification.",
+        "citations": [
+          {
+            "label": "Schweitzer et al., 2005",
+            "url": "https://doi.org/10.1126/science.1112158",
+            "year": 2005
+          },
+          {
+            "label": "Schweitzer et al., 2005",
+            "url": "https://doi.org/10.1126/science.1108397",
+            "year": 2005
+          },
+          {
+            "label": "Schweitzer et al., 2016",
+            "url": "https://doi.org/10.1038/srep23099",
+            "year": 2016
+          },
+          {
+            "label": "Schweitzer et al., 2016",
+            "url": "https://doi.org/10.1371/journal.pone.0150238",
+            "year": 2016
+          }
+        ],
+        "notes": {
+          "en": "The age range supplies Maastrichtian context only. A specimen-specific age, formation, county and complete skeletal inventory remain unverified.",
+          "es": "El intervalo de edad aporta únicamente contexto del Maastrichtiense. La edad específica del espécimen, la formación, el condado y el inventario completo del esqueleto siguen sin verificarse."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "tyrannosaurus-rex-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/tyrannosaurus-rex.webp",
+      "alt": {
+        "en": "Living reconstruction of Tyrannosaurus rex moving through a misty Late Cretaceous coastal floodplain forest in Laramidia.",
+        "es": "Reconstrucción de Tyrannosaurus rex en vida, avanzando por un bosque brumoso de la llanura de inundación costera del Cretácico tardío en Laramidia."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "Provisional AI-generated concept illustration depicting an adult Tyrannosaurus rex in Late Maastrichtian coastal lowlands.",
+        "es": "Ilustración conceptual provisional generada por IA que representa a un Tyrannosaurus rex adulto en las tierras bajas costeras del Maastrichtiense tardío."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Evofera Concept Illustration (Reference-Guided)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png",
+        "attributionRequired": true,
+        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, TMP 1981.006.0001 reconstruction (CC BY 4.0, Wikimedia Commons).",
+        "derivativesPermitted": true,
+        "rightsNotes": "Stored at /media/species/tyrannosaurus-rex.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions."
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": "Provisional reference-guided concept illustration grounded in mature Tyrannosaurus rex skeletal proportions (TMP 1981.006.0001) and Hell Creek / Scollard floodplain paleoecology.",
+        "citations": [
+          {
+            "label": "Carr, T. D. (2020). A high-resolution growth series of Tyrannosaurus rex obtained from multiple lines of evidence. PeerJ, 8, e9192.",
+            "url": "https://doi.org/10.7717/peerj.9192",
+            "year": 2020
+          },
+          {
+            "label": "Connor Ashbridge (Wikimedia Commons): Life reconstruction of Tyrannosaurus rex specimen TMP 1981.006.0001 (\"Black Beauty\") (CC BY 4.0).",
+            "url": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png"
+          }
+        ],
+        "notes": {
+          "en": "Soft-tissue integument, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.",
+          "es": "La cubierta de tejidos blandos, la coloración y la vegetación atmosférica son inferencias artísticas, no rasgos conservados directamente."
+        }
+      }
+    },
+    {
+      "id": "tyrannosaurus-rex-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/tyrannosaurus-rex.svg",
+      "alt": {
+        "en": "Side-profile silhouette of Tyrannosaurus rex.",
+        "es": "Silueta lateral de Tyrannosaurus rex."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC0 1.0 Universal",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Richard Rich",
+        "sourceUrl": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5",
+        "attributionRequired": false,
+        "attributionText": "Richard Rich via PhyloPic (CC0 1.0 Public Domain Dedication).",
+        "derivativesPermitted": true
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": "Verified PhyloPic v2 taxonomic silhouette assigned to Tyrannosaurus rex (build 564).",
+        "citations": [
+          {
+            "label": "PhyloPic: Tyrannosaurus rex silhouette by Richard Rich (CC0 1.0)",
+            "url": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5"
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/tyrannosaurus-rex"
+}
