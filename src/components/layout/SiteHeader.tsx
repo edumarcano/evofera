@@ -25,6 +25,7 @@ export function SiteHeader({
   compactSourcesLabel,
   originMa,
   originRegion,
+  solidBackdrop = false,
 }: {
   locale?: LocaleCode;
   eraBadge?: string;
@@ -35,6 +36,7 @@ export function SiteHeader({
   compactSourcesLabel?: string;
   originMa?: number;
   originRegion?: string;
+  solidBackdrop?: boolean;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -94,7 +96,13 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-5 sm:pt-4">
+      <header
+        className={
+          solidBackdrop
+            ? 'fixed inset-x-0 top-0 z-30 flex flex-col gap-2 border-b border-[#275653]/65 bg-[#08181a]/95 px-3 py-2.5 backdrop-blur-md sm:px-5 sm:py-3'
+            : 'pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-5 sm:pt-4'
+        }
+      >
         <div className="flex flex-wrap items-start justify-between gap-2 lg:flex-nowrap lg:items-center">
           <div className="pointer-events-auto flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:gap-3">
             <Link

@@ -37,7 +37,7 @@ export function SpeciesCollectionCard({
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-[#275653]/90 bg-[#0a2122]/90 shadow-lg ${
+      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#275653]/90 bg-[#0a2122]/90 shadow-lg transition-colors hover:border-[#B58C4F] focus-within:border-[#B58C4F] ${
         variant === 'carousel' ? 'w-[280px] shrink-0 snap-start' : 'w-full'
       }`}
       data-testid={`species-card-${species.slug}`}
@@ -45,7 +45,7 @@ export function SpeciesCollectionCard({
       {/* Living-animal paleoart showcase */}
       <div
         className={`relative w-full overflow-hidden bg-[#061415] ${
-          variant === 'carousel' ? 'h-28' : 'aspect-video'
+          variant === 'carousel' ? 'h-24' : 'aspect-video'
         }`}
       >
         {heroMedia ? (
@@ -85,7 +85,7 @@ export function SpeciesCollectionCard({
       </div>
 
       {/* Natural history summary */}
-      <div className={`flex flex-1 flex-col ${variant === 'carousel' ? 'gap-2 p-3' : 'gap-2.5 p-4'}`}>
+      <div className={`flex flex-1 flex-col ${variant === 'carousel' ? 'gap-1.5 p-2.5' : 'gap-2.5 p-4'}`}>
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
             {resolveText(species.cladeLabel, locale)}
@@ -115,8 +115,24 @@ export function SpeciesCollectionCard({
             variant === 'carousel' ? 'line-clamp-2 text-xs leading-snug' : ''
           }`}
         >
-          {resolveText(species.hook, locale)}
+          {resolveText(species.wowFact ?? species.hook, locale)}
         </p>
+
+        {variant !== 'carousel' && species.quickStats && species.quickStats.length > 0 && (
+          <div className="flex flex-wrap gap-1.5" data-testid={`species-quick-stats-${species.slug}`}>
+            {species.quickStats.slice(0, 2).map((stat, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-baseline gap-1 rounded-full border border-[#B58C4F]/45 bg-[#08181a]/75 px-2.5 py-0.5 text-[11px] text-[#ebd2a4]"
+              >
+                <span className="font-semibold text-[#F5F1E9]">
+                  {resolveText(stat.value, locale)}
+                </span>
+                <span className="text-[#9ec2be]">{resolveText(stat.label, locale)}</span>
+              </span>
+            ))}
+          </div>
+        )}
 
         {variant !== 'carousel' && (
           <>
@@ -138,11 +154,11 @@ export function SpeciesCollectionCard({
         )}
 
         {variant === 'carousel' && (
-          <div className="mt-auto border-t border-[#275653]/70 pt-2.5">
+          <div className="mt-auto border-t border-[#275653]/70 pt-2">
             <Link
               href={storyHref}
               aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`open-story-${species.slug}`}
             >
               <span>{copy.collectionCard.readStory}</span>
@@ -157,7 +173,7 @@ export function SpeciesCollectionCard({
               type="button"
               onClick={() => setDetailsOpen((v) => !v)}
               aria-expanded={detailsOpen}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#d2b27b] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#d2b27b] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`species-evidence-toggle-${species.slug}`}
             >
               <span>{copy.collectionCard.evidenceAndCredits}</span>
@@ -171,7 +187,7 @@ export function SpeciesCollectionCard({
             <Link
               href={storyHref}
               aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`open-story-${species.slug}`}
             >
               <span>{copy.collectionCard.readStory}</span>
@@ -182,7 +198,7 @@ export function SpeciesCollectionCard({
 
         {variant !== 'carousel' && detailsOpen && (
           <div
-            className="mt-1 space-y-2.5 rounded-xl border border-[#275653]/80 bg-[#08181a]/85 p-3 text-xs"
+            className="relative z-10 mt-1 space-y-2.5 rounded-xl border border-[#275653]/80 bg-[#08181a]/85 p-3 text-xs"
             data-testid={`species-evidence-panel-${species.slug}`}
           >
             <div className="flex flex-wrap items-center gap-1.5">

@@ -122,7 +122,7 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   if (isMobile) {
     const sheet = page.locator('[data-testid="region-collection-mobile"]');
     await expect(sheet).toBeVisible();
-    await page.click('[data-testid="mobile-sheet-toggle"]'); // Peek -> Half
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
     await page.click('[data-testid="mobile-sheet-toggle"]'); // Half -> Expanded
     await expect(page.locator('[data-testid="open-exhibition-mobile"]')).toContainText(
       'Abrir exhibición regional completa'
