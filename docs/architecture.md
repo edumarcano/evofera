@@ -63,7 +63,7 @@ Phase 5B implements the production scientific pipeline under [scripts/research/]
 
 | Proposal | Target Phase | Authorization Status | Notes |
 | :--- | :--- | :--- | :--- |
-| Automated species expansion, dedicated research monitoring UI, self-hosted PMTiles, or 3D globe mode | Post-Phase 6 | Not yet authorized | Deferred pending owner evaluation of Phase 6 telemetry, `defaults.ts` calibration, and licensed media sourcing. |
+| Automated species expansion, dedicated research monitoring UI, self-hosted PMTiles, or 3D globe mode | Post-Phase 6 | Not yet authorized | Deferred pending evaluation of Phase 6 telemetry, `defaults.ts` calibration, and licensed media sourcing. See [roadmap.md](roadmap.md) for proposed post-Phase 6 sequencing (non-authoritative until approved here). |
 
 ### Open Questions and Pending Validations
 
