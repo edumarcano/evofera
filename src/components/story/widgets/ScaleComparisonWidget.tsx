@@ -11,7 +11,6 @@ import {
   REFERENCE_OBJECTS,
 } from '@/content/reference-objects';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
-import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
 
 type ScaleComparisonWidgetData = Extract<StoryWidget, { kind: 'scale_comparison' }>;
 
@@ -73,32 +72,24 @@ export function ScaleComparisonWidget({
 
   return (
     <div
-      className="rounded-2xl border border-[#275653]/30 bg-white/85 p-4 sm:p-5"
+      className="py-1"
       data-testid={`widget-scale-comparison-${widget.id}`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Scale className="h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
-          <h3 className="font-display text-lg font-semibold leading-snug text-[#113536]">
-            {resolveText(widget.title, locale)}
-          </h3>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full border border-[#B58C4F]/55 bg-[#F5F1E9] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#7a5a26]">
-            {copy.story.widgets.illustrativeComparison}
-          </span>
-          <EvidenceBadge level={widget.evidenceLevel} locale={locale} />
-        </div>
+      <div className="flex items-center gap-2">
+        <Scale className="h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
+        <h3 className="font-display text-lg font-semibold leading-snug text-[#113536]">
+          {resolveText(widget.title, locale)}
+        </h3>
       </div>
 
-      {/* Instant visual equivalence row: dinosaur silhouette ≈ repeated reference icons */}
-      <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#275653]/20 bg-[#F5F1E9]/85 px-4 py-3">
+      {/* Instant visual equivalence row directly on Warm Paper */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-[#275653]/18 py-3">
         <div className="flex items-center gap-2">
           {silhouetteMedia && (
             <img
               src={silhouetteMedia.src}
               alt={resolveText(silhouetteMedia.alt, locale)}
-              className="h-8 w-auto opacity-90"
+              className="h-7 w-auto opacity-85"
             />
           )}
           <span className="tabular-nums text-sm font-bold text-[#113536]">
@@ -106,7 +97,7 @@ export function ScaleComparisonWidget({
           </span>
         </div>
 
-        <span className="text-lg font-bold text-[#B58C4F]" aria-hidden="true">
+        <span className="text-base font-semibold text-[#B58C4F]" aria-hidden="true">
           ≈
         </span>
 
@@ -117,23 +108,23 @@ export function ScaleComparisonWidget({
               return (
                 <span
                   key={idx}
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${
                     isUpperRange
-                      ? 'border-dashed border-[#B58C4F] bg-[#B58C4F]/15 text-[#7a5a26]'
-                      : 'border-[#113536]/30 bg-[#113536] text-[#F5F1E9]'
+                      ? 'border border-dashed border-[#B58C4F] text-[#7a5a26]'
+                      : 'bg-[#113536] text-[#F5F1E9]'
                   }`}
                 >
-                  <ReferenceIcon objectKey={widget.referenceObjectKey} className="h-4 w-4" />
+                  <ReferenceIcon objectKey={widget.referenceObjectKey} className="h-3.5 w-3.5" />
                 </span>
               );
             })}
-            <span className="ml-1 text-xs font-medium text-[#275653]">
+            <span className="ml-1 text-xs text-[#275653]">
               {resolveText(refSpec.label, locale)} (~{formatNumber(refValue)} {widget.unit})
             </span>
           </div>
         ) : (
           <div className="flex items-center gap-1.5 text-sm font-semibold text-[#113536]">
-            <ReferenceIcon objectKey={widget.referenceObjectKey} className="h-5 w-5 text-[#275653]" />
+            <ReferenceIcon objectKey={widget.referenceObjectKey} className="h-4 w-4 text-[#275653]" />
             <span>
               ~{(widget.subjectMin / refValue).toFixed(1)}–{(widget.subjectMax / refValue).toFixed(1)}×{' '}
               {resolveText(refSpec.label, locale)}
@@ -142,9 +133,9 @@ export function ScaleComparisonWidget({
         )}
       </div>
 
-      {/* Labeled range bar showing lower vs upper estimate */}
+      {/* Slim labeled estimate bar */}
       <div className="mt-3">
-        <div className="relative h-3 w-full overflow-hidden rounded-full bg-[#e9e3d5]">
+        <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#e5decb]">
           <div
             className="h-full rounded-l-full bg-[#113536] transition-[width] duration-500"
             style={{ width: `${subjectMinPct}%` }}
@@ -152,7 +143,7 @@ export function ScaleComparisonWidget({
           {hasRange && (
             <div
               aria-hidden="true"
-              className="absolute top-0 bottom-0 rounded-r-full bg-[#B58C4F]/80 transition-[width] duration-500"
+              className="absolute top-0 bottom-0 rounded-r-full bg-[#B58C4F]/85 transition-[width] duration-500"
               style={{
                 left: `${subjectMinPct}%`,
                 width: `${subjectMaxPct - subjectMinPct}%`,
@@ -160,15 +151,15 @@ export function ScaleComparisonWidget({
             />
           )}
         </div>
-        <div className="mt-1 flex items-center justify-between text-[11px] tabular-nums text-[#275653]">
+        <div className="mt-1.5 flex items-center justify-between text-[11px] tabular-nums text-[#275653]">
           <span>0</span>
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-2.5">
             <span className="font-semibold text-[#113536]">
               {formatNumber(widget.subjectMin)} {widget.unit}
             </span>
             {hasRange && (
               <span className="inline-flex items-center gap-1 text-[#7a5a26]">
-                <span className="inline-block h-2 w-2 rounded-full bg-[#B58C4F]" aria-hidden="true" />
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#B58C4F]" aria-hidden="true" />
                 {formatNumber(widget.subjectMax)} {widget.unit} ({copy.story.widgets.scaleUpperRangeLabel})
               </span>
             )}

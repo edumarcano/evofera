@@ -222,6 +222,8 @@ export interface UiCopy {
       referenceLabel: string;
       scaleUpperRangeLabel: string;
       studyMethodsToggle: string;
+      detailedStageNotesToggle: string;
+      approximateLocation: string;
       uncertainDebateLabel: string;
       revealTapHint: string;
       revealHideHint: string;
@@ -566,6 +568,8 @@ export const uiCopyEn: UiCopy = {
       referenceLabel: 'Reference',
       scaleUpperRangeLabel: 'upper estimate',
       studyMethodsToggle: 'Study methods & raw values',
+      detailedStageNotesToggle: 'Detailed stage notes',
+      approximateLocation: 'Approximate location · see Fossil Map',
       uncertainDebateLabel: 'Active debate / uncertain assignment',
       revealTapHint: 'Tap to reveal',
       revealHideHint: 'Tap to hide',
@@ -922,6 +926,8 @@ export const uiCopyEs: UiCopy = {
       referenceLabel: 'Referencia',
       scaleUpperRangeLabel: 'estimación superior',
       studyMethodsToggle: 'Métodos de estudio y valores',
+      detailedStageNotesToggle: 'Notas detalladas por etapa',
+      approximateLocation: 'Ubicación aproximada · ver Mapa fósil',
       uncertainDebateLabel: 'Debate activo / asignación incierta',
       revealTapHint: 'Toca para descubrir',
       revealHideHint: 'Toca para ocultar',

@@ -137,7 +137,9 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
 
   // Verify visible buttons and links in main content + header controls meet >= 44x44 CSS px
   const smallTargets = await page
-    .locator('main a:visible, main button:visible, header a:visible, header button:visible')
+    .locator(
+      'main a:visible, main button:visible, aside a:visible, aside button:visible, header a:visible, header button:visible'
+    )
     .evaluateAll((els) =>
       els
         .map((el) => {

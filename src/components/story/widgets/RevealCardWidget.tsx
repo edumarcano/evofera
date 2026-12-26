@@ -4,12 +4,11 @@ import { useState } from 'react';
 import { ChevronDown, HelpCircle, Microscope, Sparkles, StickyNote } from 'lucide-react';
 import type { StoryWidget } from '@/lib/schemas/science';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
-import { EvidenceBadge } from '@/components/ui/EvidenceBadge';
 
 type RevealCardWidgetData = Extract<StoryWidget, { kind: 'reveal_card' }>;
 
 function ModeIcon({ mode }: { mode: RevealCardWidgetData['mode'] }) {
-  const cls = 'h-4 w-4 shrink-0 text-[#B58C4F]';
+  const cls = 'h-3.5 w-3.5 shrink-0 text-[#9c7435]';
   switch (mode) {
     case 'question':
       return <HelpCircle className={cls} aria-hidden="true" />;
@@ -35,7 +34,7 @@ export function RevealCardWidget({
 
   return (
     <div
-      className="overflow-hidden rounded-2xl border border-[#B58C4F]/65 bg-gradient-to-br from-[#113536] to-[#0b2324] text-[#F5F1E9] shadow-md"
+      className="border-l-2 border-[#B58C4F] bg-[#ebe4d4]/70 rounded-r-xl"
       data-testid={`widget-reveal-card-${widget.id}`}
     >
       <button
@@ -43,20 +42,20 @@ export function RevealCardWidget({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#174647]/65 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#ebd2a4] sm:px-5"
+        className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#e4dcc8]/75 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F]"
         data-testid={`reveal-toggle-${widget.id}`}
       >
-        <div className="min-w-0 space-y-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#ebd2a4]">
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7a5a26]">
             <ModeIcon mode={widget.mode} />
             <span>{copy.story.widgets.revealModes[widget.mode]}</span>
           </div>
-          <p className="font-display text-lg font-semibold leading-snug text-[#F5F1E9]">
+          <p className="font-display text-base font-semibold leading-snug text-[#113536] sm:text-lg">
             {resolveText(widget.prompt, locale)}
           </p>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#B58C4F]/60 bg-[#08181a]/70 px-3 py-1.5 text-[11px] font-semibold text-[#ebd2a4]">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#7a5a26]">
           <span className="hidden sm:inline">
             {open ? copy.story.widgets.revealHideHint : copy.story.widgets.revealTapHint}
           </span>
@@ -76,28 +75,21 @@ export function RevealCardWidget({
       >
         <div className="overflow-hidden">
           <div
-            className="space-y-2.5 border-t border-[#275653] bg-[#08181a]/55 px-4 py-4 text-sm leading-relaxed text-[#e6e1d7] sm:px-5"
+            className="space-y-2 border-t border-[#275653]/15 px-4 pt-3 pb-3.5 text-sm leading-relaxed text-[#182E2C]"
             data-testid={`reveal-content-${widget.id}`}
           >
             <p>{resolveText(widget.reveal, locale)}</p>
 
             {widget.analogy && (
-              <p className="rounded-xl border border-[#B58C4F]/40 bg-[#113536]/70 px-3 py-2 text-xs text-[#ebd2a4]">
+              <p className="text-xs italic leading-relaxed text-[#275653]">
                 {resolveText(widget.analogy, locale)}
               </p>
             )}
 
-            {(widget.evidenceLevel || (widget.citations && widget.citations.length > 0)) && (
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                {widget.evidenceLevel && (
-                  <EvidenceBadge level={widget.evidenceLevel} locale={locale} />
-                )}
-                {widget.citations && widget.citations.length > 0 && (
-                  <span className="text-[11px] text-[#9ec2be]">
-                    {widget.citations.length} {copy.story.widgets.sourcesCountSuffix}
-                  </span>
-                )}
-              </div>
+            {widget.citations && widget.citations.length > 0 && (
+              <p className="text-[11px] text-[#275653]/85">
+                {widget.citations.map((c) => c.label).join(' · ')}
+              </p>
             )}
           </div>
         </div>
