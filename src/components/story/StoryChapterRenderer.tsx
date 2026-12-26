@@ -16,6 +16,7 @@ import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
+import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
 
 export interface StoryChapterRendererProps {
   chapter: StoryChapter;
@@ -25,7 +26,28 @@ export interface StoryChapterRendererProps {
   originMa?: number;
   originRegion?: string;
   registry?: ContentRegistry;
+  silhouetteMedia?: MediaAssetRecord;
   onInspectEvidence?: (chapter: StoryChapter) => void;
+}
+
+const CHAPTER_ACCENT_CLASS: Record<StoryChapter['kind'], string> = {
+  narrative: 'border-[#275653]',
+  comparison: 'border-[#275653] border-t-4 border-t-[#275653]',
+  evidence_breakdown: 'border-[#275653] border-t-4 border-t-[#B58C4F]',
+  timeline_sequence: 'border-[#275653] border-l-4 border-l-[#B58C4F]',
+  ontogeny: 'border-[#275653] border-l-4 border-l-[#B58C4F]',
+  biomechanics: 'border-[#275653] border-t-4 border-t-[#113536]',
+  ecology: 'border-[#275653] border-t-4 border-t-[#275653]',
+  fossil_evidence: 'border-[#275653] border-l-4 border-l-[#113536]',
+  adaptive_trait: 'border-[#B58C4F]/80 border-t-4 border-t-[#B58C4F]',
+};
+
+function summarizeClaimLevels(claims: StoryChapter['claims']) {
+  const counts = new Map<StoryChapter['claims'][number]['evidenceLevel'], number>();
+  for (const claim of claims) {
+    counts.set(claim.evidenceLevel, (counts.get(claim.evidenceLevel) ?? 0) + 1);
+  }
+  return Array.from(counts.entries());
 }
 
 function ChapterFrame({
@@ -33,6 +55,7 @@ function ChapterFrame({
   chapterIndex,
   locale,
   media,
+  silhouetteMedia,
   onOpenEvidence,
   children,
 }: {
@@ -40,6 +63,7 @@ function ChapterFrame({
   chapterIndex?: number;
   locale: LocaleCode;
   media?: MediaAssetRecord;
+  silhouetteMedia?: MediaAssetRecord;
   onOpenEvidence: () => void;
   children: ReactNode;
 }) {
@@ -49,10 +73,17 @@ function ChapterFrame({
     chapterIndex !== undefined
       ? `${copy.story.chapterPrefix} ${String(chapterIndex + 1).padStart(2, '0')}`
       : copy.story.chapterPrefix;
+  const levelCounts = summarizeClaimLevels(chapter.claims);
+  const claimCountLabel = `${chapter.claims.length} ${
+    chapter.claims.length === 1
+      ? copy.story.navigation.claimSingular
+      : copy.story.navigation.claimPlural
+  }`;
 
   return (
     <article
-      className="min-w-0 overflow-hidden rounded-3xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-xl sm:p-8"
+      id={`chapter-${chapter.id}`}
+      className={`min-w-0 scroll-mt-48 overflow-hidden rounded-3xl border bg-[#F5F1E9] p-5 text-[#182E2C] shadow-xl sm:p-8 md:scroll-mt-36 ${CHAPTER_ACCENT_CLASS[chapter.kind]}`}
       data-testid={`story-chapter-${chapter.id}`}
       data-chapter-kind={chapter.kind}
     >
@@ -107,28 +138,40 @@ function ChapterFrame({
         </figure>
       )}
 
+      {/* Optional Data-Driven Interactive Widgets */}
+      {chapter.widgets && chapter.widgets.length > 0 && (
+        <div
+          className="mt-6 space-y-4"
+          data-testid={`chapter-widgets-${chapter.id}`}
+        >
+          {chapter.widgets.map((widget) => (
+            <StoryWidgetRenderer
+              key={widget.id}
+              widget={widget}
+              locale={locale}
+              silhouetteMedia={silhouetteMedia}
+            />
+          ))}
+        </div>
+      )}
+
       {/* Chapter Variant Body */}
       <div className="mt-6 min-w-0">{children}</div>
 
-      {/* Shared Chapter Claims & Evidence Trigger Footer */}
-      <footer className="mt-6 border-t border-[#275653]/25 pt-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0 flex-1 space-y-2">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#275653]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
-              <span>{copy.story.fields.claimsSummaryLabel}</span>
-            </p>
-            <ul className="space-y-2">
-              {chapter.claims.map((claim, idx) => (
-                <li
-                  key={idx}
-                  className="flex flex-wrap items-baseline gap-2 rounded-xl border border-[#275653]/18 bg-white/70 px-3 py-2 text-xs leading-relaxed text-[#182E2C]"
-                >
-                  <EvidenceBadge level={claim.evidenceLevel} locale={locale} />
-                  <span>{resolveText(claim.text, locale)}</span>
-                </li>
-              ))}
-            </ul>
+      {/* Compact Evidence Summary & Drawer Trigger (avoids duplicating claim prose inline) */}
+      <footer className="mt-6 border-t border-[#275653]/25 pt-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
+            <span className="text-xs font-semibold text-[#113536]">{claimCountLabel}</span>
+            {levelCounts.map(([level, count]) => (
+              <span key={level} className="inline-flex items-center gap-1">
+                <EvidenceBadge level={level} locale={locale} />
+                <span className="tabular-nums text-[11px] font-semibold text-[#275653]">
+                  ×{count}
+                </span>
+              </span>
+            ))}
           </div>
 
           <button
@@ -138,7 +181,9 @@ function ChapterFrame({
             data-testid={`chapter-evidence-btn-${chapter.id}`}
           >
             <BookOpen className="h-4 w-4 text-[#d2b27b]" aria-hidden="true" />
-            <span>{copy.story.evidenceButton}</span>
+            <span>
+              {copy.story.navigation.whyWeKnowThis} ({claimCountLabel})
+            </span>
           </button>
         </div>
       </footer>
@@ -471,6 +516,7 @@ export function StoryChapterRenderer({
   originMa,
   originRegion,
   registry = CONTENT_REGISTRY,
+  silhouetteMedia,
   onInspectEvidence,
 }: StoryChapterRendererProps) {
   const [localDrawerOpen, setLocalDrawerOpen] = useState(false);
@@ -491,6 +537,7 @@ export function StoryChapterRenderer({
         chapterIndex={chapterIndex}
         locale={locale}
         media={media}
+        silhouetteMedia={silhouetteMedia}
         onOpenEvidence={handleOpenEvidence}
       >
         {renderChapterBody(chapter, speciesSlug, locale, originMa, originRegion, registry)}

@@ -17,6 +17,8 @@ import {
 } from '@/content/registry';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { SpeciesStoryView } from '@/components/story/SpeciesStoryView';
+import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
+import { StoryWidgetSchema } from '@/lib/schemas/science';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/species/tyrannosaurus-rex',
@@ -388,5 +390,124 @@ describe('SpeciesStoryView', () => {
     const drawer = screen.getByTestId('evidence-drawer');
     expect(within(drawer).getByText('Bite Force Modeling')).toBeTruthy();
     expect(within(drawer).getByText('Gignac & Erickson 2017')).toBeTruthy();
+  });
+
+  it('renders all 6 StoryWidget variants, toggles reveal_card and growth_arc stages, and shows compact claim footer', () => {
+    const widgets = [
+      StoryWidgetSchema.parse({
+        id: 'w-scale',
+        kind: 'scale_comparison',
+        title: { en: 'Body mass comparison' },
+        metric: 'mass_kg',
+        subjectMin: 6000,
+        subjectMax: 8500,
+        unit: 'kg',
+        referenceObjectKey: 'compact_car',
+        analogyText: { en: 'Roughly 4 to 6 compact cars.' },
+        evidenceLevel: 'inferred',
+      }),
+      StoryWidgetSchema.parse({
+        id: 'w-meter',
+        kind: 'range_meter',
+        title: { en: 'Bite force models' },
+        unit: 'kN',
+        entries: [
+          {
+            label: { en: 'Dynamic jaw model' },
+            min: 35,
+            max: 57,
+            evidenceLevel: 'model_reconstruction',
+            highlight: true,
+          },
+        ],
+      }),
+      StoryWidgetSchema.parse({
+        id: 'w-arc',
+        kind: 'growth_arc',
+        title: { en: 'Growth arc' },
+        unitLabel: { en: 'Relative scale' },
+        stages: [
+          {
+            label: { en: 'Hatchling' },
+            sizeLabel: { en: '~2.5 kg' },
+            relativeScale: 0.1,
+            detail: { en: 'Early hatchling estimate.' },
+            evidenceLevel: 'inferred',
+          },
+          {
+            label: { en: 'Disputed juvenile' },
+            sizeLabel: { en: 'Debated' },
+            relativeScale: 0.45,
+            uncertainZone: true,
+            detail: { en: 'Nanotyrannus debate note.' },
+            evidenceLevel: 'uncertain',
+          },
+        ],
+      }),
+      StoryWidgetSchema.parse({
+        id: 'w-matrix',
+        kind: 'completeness_matrix',
+        title: { en: 'Skeleton coverage' },
+        zones: [
+          { zone: 'skull', status: 'recovered' },
+          { zone: 'forelimbs', status: 'partial' },
+          { zone: 'armor_integument', status: 'unknown' },
+        ],
+      }),
+      StoryWidgetSchema.parse({
+        id: 'w-reveal',
+        kind: 'reveal_card',
+        mode: 'fun_fact',
+        prompt: { en: 'Hidden clue inside leg bone' },
+        reveal: { en: 'Medullary bone suggests egg production.' },
+        evidenceLevel: 'inferred',
+      }),
+      StoryWidgetSchema.parse({
+        id: 'w-stat',
+        kind: 'stat_callout',
+        headline: { en: '718–2,974 MPa' },
+        subtext: { en: 'Estimated tooth-tip pressure on bone.' },
+        evidenceLevel: 'model_reconstruction',
+      }),
+    ];
+
+    render(
+      <div>
+        {widgets.map((widget) => (
+          <StoryWidgetRenderer key={widget.id} widget={widget} locale="en" />
+        ))}
+      </div>
+    );
+
+    expect(screen.getByTestId('widget-scale-comparison-w-scale')).toBeTruthy();
+    expect(screen.getByTestId('widget-range-meter-w-meter')).toBeTruthy();
+    expect(screen.getByTestId('widget-completeness-matrix-w-matrix')).toBeTruthy();
+    expect(screen.getByTestId('widget-stat-callout-w-stat')).toBeTruthy();
+
+    // Growth arc switches selected stage detail interactively
+    fireEvent.click(screen.getByTestId('growth-arc-stage-w-arc-1'));
+    expect(screen.getByText('Nanotyrannus debate note.')).toBeTruthy();
+
+    // Reveal card toggles aria-expanded cleanly
+    const toggle = screen.getByTestId('reveal-toggle-w-reveal');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByText('Medullary bone suggests egg production.')).toBeTruthy();
+
+    cleanup();
+
+    // Compact footer avoids repeating claim prose inline while EvidenceDrawer exposes full claims
+    render(
+      <StoryChapterRenderer
+        chapter={ALL_NINE_CHAPTERS[0]}
+        chapterIndex={0}
+        originMa={70}
+        originRegion="western-north-america"
+      />
+    );
+    expect(screen.queryByText('Occurrences span multiple Lancian formations.')).toBeNull();
+    fireEvent.click(screen.getByTestId('chapter-evidence-btn-ch-narrative'));
+    expect(screen.getByText('Occurrences span multiple Lancian formations.')).toBeTruthy();
   });
 });

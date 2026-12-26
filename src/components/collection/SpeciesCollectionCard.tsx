@@ -115,8 +115,26 @@ export function SpeciesCollectionCard({
             variant === 'carousel' ? 'line-clamp-2 text-xs leading-snug' : ''
           }`}
         >
-          {resolveText(species.hook, locale)}
+          {resolveText(species.wowFact ?? species.hook, locale)}
         </p>
+
+        {species.quickStats && species.quickStats.length > 0 && (
+          <div className="flex flex-wrap gap-1.5" data-testid={`species-quick-stats-${species.slug}`}>
+            {species.quickStats
+              .slice(0, variant === 'carousel' ? 1 : 2)
+              .map((stat, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-baseline gap-1 rounded-full border border-[#B58C4F]/45 bg-[#08181a]/75 px-2.5 py-0.5 text-[11px] text-[#ebd2a4]"
+                >
+                  <span className="font-semibold text-[#F5F1E9]">
+                    {resolveText(stat.value, locale)}
+                  </span>
+                  <span className="text-[#9ec2be]">{resolveText(stat.label, locale)}</span>
+                </span>
+              ))}
+          </div>
+        )}
 
         {variant !== 'carousel' && (
           <>

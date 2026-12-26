@@ -35,7 +35,7 @@ export function RegionCollectionMobile({
 }) {
   const copy = getUiCopy(locale);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [sheetState, setSheetState] = useState<MobileSheetState>('peek');
+  const [sheetState, setSheetState] = useState<MobileSheetState>('half');
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -46,7 +46,7 @@ export function RegionCollectionMobile({
   }, []);
 
   useEffect(() => {
-    setSheetState('peek');
+    setSheetState('half');
   }, [region.slug]);
 
   useEffect(() => {

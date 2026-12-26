@@ -61,7 +61,7 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
   if (isMobile) {
     const sheet = page.locator('[data-testid="region-collection-mobile"]');
     await expect(sheet).toBeVisible();
-    await page.click('[data-testid="mobile-sheet-toggle"]'); // Peek -> Half
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
     await page.click('[data-testid="mobile-sheet-toggle"]'); // Half -> Expanded
     await expect(sheet.locator('[data-testid="species-card-allosaurus-fragilis"]')).toBeVisible();
     await expect(sheet.locator('[data-testid="species-card-stegosaurus-stenops"]')).toBeVisible();
@@ -100,7 +100,7 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
 
   if (isMobile) {
     const sheet = page.locator('[data-testid="region-collection-mobile"]');
-    await page.click('[data-testid="mobile-sheet-toggle"]'); // Peek -> Half
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
     await page.click('[data-testid="mobile-sheet-toggle"]'); // Half -> Expanded
     await expect(
       sheet.locator('[data-testid="species-card-herrerasaurus-ischigualastensis"]')

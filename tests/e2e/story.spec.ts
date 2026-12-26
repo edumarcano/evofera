@@ -187,9 +187,6 @@ test('mobile half-sheet carousel exposes accessible T. rex story link and 360px 
   });
   const sheet = page.locator('[data-testid="region-collection-mobile"]');
   await expect(sheet).toBeVisible();
-
-  // Transition Peek -> Half
-  await page.click('[data-testid="mobile-sheet-toggle"]');
   await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
 
   const carouselStoryLink = page

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, BookOpen, Info, Layers, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BookOpen, Compass, Info, Layers, Sparkles } from 'lucide-react';
 import type { SpeciesStoryRecord, StoryChapter } from '@/lib/schemas/science';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
@@ -22,6 +22,7 @@ import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge'
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
+import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
 
 type DrawerTarget =
   | { kind: 'dossier' }
@@ -169,6 +170,30 @@ export function SpeciesStoryView({
     ? getMediaById(activeChapter.mediaId, registry)
     : undefined;
 
+  const linkedSpeciesSlugs = useMemo(() => {
+    if (!story) return [];
+    const seen = new Set<string>();
+    for (const ch of story.chapters) {
+      if (ch.kind === 'ecology') {
+        for (const s of ch.linkedSpeciesSlugs) {
+          if (s !== species.slug) seen.add(s);
+        }
+      }
+    }
+    return Array.from(seen);
+  }, [story, species.slug]);
+
+  const fossilRecordHref = buildExploreUrl(
+    '/fossil-record',
+    {
+      ma: resolvedMa,
+      region: resolvedRegionSlug,
+      species: species.slug,
+      locale,
+    },
+    { asOriginContext: true }
+  );
+
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader
@@ -235,9 +260,11 @@ export function SpeciesStoryView({
           className="overflow-hidden rounded-3xl border border-[#275653] bg-[#F5F1E9] text-[#182E2C] shadow-2xl"
           data-testid="story-warm-paper-surface"
         >
-          <div className={`relative w-full overflow-hidden bg-[#061415] ${
-            heroMedia ? 'aspect-video' : 'min-h-28'
-          }`}>
+          <div
+            className={`relative w-full overflow-hidden bg-[#061415] ${
+              heroMedia ? 'aspect-video max-h-[340px] sm:max-h-[400px]' : 'min-h-28'
+            }`}
+          >
             {heroMedia && (
               <img
                 src={heroMedia.src}
@@ -301,6 +328,45 @@ export function SpeciesStoryView({
                 <p className="font-display mt-2 text-xl font-medium text-[#275653] sm:text-2xl">
                   {resolveText(story.subtitle, locale)}
                 </p>
+
+                {species.wowFact && (
+                  <p
+                    className="mt-4 rounded-2xl border border-[#B58C4F]/60 bg-[#113536] px-4 py-3 text-sm font-medium leading-relaxed text-[#F5F1E9] sm:text-base"
+                    data-testid="story-wow-fact"
+                  >
+                    {resolveText(species.wowFact, locale)}
+                  </p>
+                )}
+
+                {species.quickStats && species.quickStats.length > 0 && (
+                  <dl
+                    className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+                    data-testid="story-quick-stats"
+                  >
+                    {species.quickStats.map((stat, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-2xl border border-[#275653]/25 bg-white/80 p-3.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#275653]">
+                            {resolveText(stat.label, locale)}
+                          </dt>
+                          <EvidenceBadge level={stat.evidenceLevel} locale={locale} />
+                        </div>
+                        <dd className="font-display mt-1 text-xl font-semibold text-[#113536]">
+                          {resolveText(stat.value, locale)}
+                        </dd>
+                        {stat.analogy && (
+                          <p className="mt-1 text-xs leading-snug text-[#275653]">
+                            {resolveText(stat.analogy, locale)}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#182E2C]">
                   {resolveText(story.overview, locale)}
                 </p>
@@ -373,6 +439,53 @@ export function SpeciesStoryView({
           </div>
         </section>
 
+        {/* Sticky Chapter-Jump Strip */}
+        {story && story.chapters.length > 1 && (
+          <nav
+            aria-label={copy.story.navigation.jumpToChapterAria}
+            className="sticky top-[7rem] z-10 mt-6 flex items-center gap-2 overflow-x-auto rounded-2xl border border-[#275653]/85 bg-[#08181a]/92 px-3 py-2 backdrop-blur-md md:top-[4.5rem]"
+            data-testid="story-chapter-jump-nav"
+          >
+            {story.chapters.map((chapter, idx) => (
+              <a
+                key={chapter.id}
+                href={`#chapter-${chapter.id}`}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0e2d2e] px-3.5 text-xs font-medium text-[#e6e1d7] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+              >
+                <span className="tabular-nums font-semibold text-[#d2b27b]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="whitespace-nowrap">{resolveText(chapter.title, locale)}</span>
+              </a>
+            ))}
+            <Link
+              href={fossilRecordHref}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#B58C4F]/75 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#ebd2a4] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+            >
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="whitespace-nowrap">{copy.story.navigation.jumpToFossils}</span>
+            </Link>
+          </nav>
+        )}
+
+        {/* Hero Visual Widgets & Quick Discoveries */}
+        {story && story.heroWidgets && story.heroWidgets.length > 0 && (
+          <section
+            aria-label={copy.story.navigation.bonusFactsHeading}
+            className="mt-6 space-y-4"
+            data-testid="story-hero-widgets"
+          >
+            {story.heroWidgets.map((widget) => (
+              <StoryWidgetRenderer
+                key={widget.id}
+                widget={widget}
+                locale={locale}
+                silhouetteMedia={silhouetteMedia}
+              />
+            ))}
+          </section>
+        )}
+
         {/* Story Chapters */}
         {story && story.chapters.length > 0 && (
           <section aria-label={copy.story.chaptersAriaLabel} className="mt-8 space-y-6">
@@ -386,11 +499,66 @@ export function SpeciesStoryView({
                 originMa={resolvedMa}
                 originRegion={resolvedRegionSlug}
                 registry={registry}
+                silhouetteMedia={silhouetteMedia}
                 onInspectEvidence={(selectedChapter) =>
                   setDrawerTarget({ kind: 'chapter', chapter: selectedChapter })
                 }
               />
             ))}
+          </section>
+        )}
+
+        {/* Guided Next Steps Bridge */}
+        {story && (
+          <section
+            className="mt-10 rounded-3xl border border-[#275653] bg-[#0e2d2e]/95 p-6 text-[#F5F1E9] shadow-xl sm:p-8"
+            data-testid="story-explore-next"
+          >
+            <h2 className="font-display text-2xl font-semibold text-[#ebd2a4]">
+              {copy.story.navigation.nextHeading}
+            </h2>
+            <p className="mt-1 text-sm text-[#c7dedb]">{copy.story.navigation.nextSubtitle}</p>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <Link
+                href={fossilRecordHref}
+                className="flex min-h-11 flex-col justify-between gap-2 rounded-2xl border border-[#B58C4F]/75 bg-[#B58C4F]/18 p-4 transition-colors hover:bg-[#B58C4F]/28 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                data-testid="story-next-fossil-record"
+              >
+                <span className="flex items-center justify-between gap-2 text-sm font-semibold text-[#F5F1E9]">
+                  <span>{copy.story.navigation.exploreFossilRecord}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#ebd2a4]" aria-hidden="true" />
+                </span>
+                <span className="text-xs text-[#e6e1d7]">
+                  {copy.story.navigation.exploreFossilRecordDesc}
+                </span>
+              </Link>
+
+              {linkedSpeciesSlugs.map((linkedSlug) => {
+                const linkedSpecies = getSpeciesBySlug(linkedSlug, registry);
+                if (!linkedSpecies) return null;
+                const href = buildExploreUrl(
+                  `/species/${linkedSlug}`,
+                  { ma: resolvedMa, region: resolvedRegionSlug, locale },
+                  { asOriginContext: true }
+                );
+                return (
+                  <Link
+                    key={linkedSlug}
+                    href={href}
+                    className="flex min-h-11 flex-col justify-between gap-2 rounded-2xl border border-[#275653] bg-[#08181a]/75 p-4 transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+                  >
+                    <span className="flex items-center justify-between gap-2 text-sm font-semibold italic text-[#F5F1E9]">
+                      <span>{linkedSpecies.binomialName}</span>
+                      <ArrowUpRight className="h-4 w-4 text-[#d2b27b]" aria-hidden="true" />
+                    </span>
+                    <span className="line-clamp-2 text-xs text-[#b8d4d1]">
+                      {resolveText(linkedSpecies.wowFact ?? linkedSpecies.hook, locale)}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </section>
         )}
 

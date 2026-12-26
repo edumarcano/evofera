@@ -26,16 +26,9 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
   if (isMobile) {
     const sheet = page.locator('[data-testid="region-collection-mobile"]');
     await expect(sheet).toBeVisible();
-    await expect(sheet).toHaveAttribute('data-sheet-state', 'peek');
-
-    // Interactive map controls remain reachable in peek state
-    await expect(page.locator('[data-testid="zoom-in-btn"]')).toBeVisible();
-    const peekBox = await sheet.boundingBox();
-    expect(peekBox).not.toBeNull();
-
-    // Transition Peek -> Half
-    await page.click('[data-testid="mobile-sheet-toggle"]');
     await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
+
+    // Half state opens immediately with swipeable species cards
     const carousel = page.locator('[data-testid="mobile-species-carousel"]');
     await expect(carousel).toBeVisible();
     await expect(async () => {
@@ -47,6 +40,17 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     }).toPass({ timeout: 3000 });
 
     // Transition Half -> Expanded
+    await page.click('[data-testid="mobile-sheet-toggle"]');
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'expanded');
+
+    // Transition Expanded -> Peek (verifies peek & interactive map controls stay reachable)
+    await page.click('[data-testid="mobile-sheet-toggle"]');
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'peek');
+    await expect(page.locator('[data-testid="zoom-in-btn"]')).toBeVisible();
+
+    // Cycle Peek -> Half -> Expanded to continue exhibition check
+    await page.click('[data-testid="mobile-sheet-toggle"]');
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
     await page.click('[data-testid="mobile-sheet-toggle"]');
     await expect(sheet).toHaveAttribute('data-sheet-state', 'expanded');
     await expect(page.locator('[data-testid="mobile-species-expanded-list"]')).toBeVisible();
