@@ -206,6 +206,47 @@ export interface UiCopy {
       evolutionaryContext: string;
       claimsSummaryLabel: string;
     };
+    navigation: {
+      whyWeKnowThis: string;
+      claimSingular: string;
+      claimPlural: string;
+      jumpToChapterAria: string;
+      jumpToFossils: string;
+      bonusFactsHeading: string;
+      nextHeading: string;
+      nextSubtitle: string;
+      exploreFossilRecord: string;
+      exploreFossilRecordDesc: string;
+    };
+    widgets: {
+      illustrativeComparison: string;
+      referenceLabel: string;
+      uncertainDebateLabel: string;
+      revealTapHint: string;
+      revealHideHint: string;
+      revealModes: {
+        question: string;
+        fun_fact: string;
+        closer_look: string;
+        bonus_note: string;
+      };
+      completenessStatuses: {
+        recovered: string;
+        partial: string;
+        unknown: string;
+      };
+      skeletalZones: {
+        skull: string;
+        jaw_teeth: string;
+        neck: string;
+        trunk_back: string;
+        tail: string;
+        forelimbs: string;
+        hindlimbs: string;
+        armor_integument: string;
+      };
+      sourcesCountSuffix: string;
+    };
   };
   fossilRecord: {
     eyebrow: string;
@@ -507,6 +548,47 @@ export const uiCopyEn: UiCopy = {
       traitName: 'Adaptive Trait',
       evolutionaryContext: 'Evolutionary Context',
       claimsSummaryLabel: 'Supported Claims in This Chapter',
+    },
+    navigation: {
+      whyWeKnowThis: 'Why do we know this?',
+      claimSingular: 'claim',
+      claimPlural: 'claims',
+      jumpToChapterAria: 'Jump to story section',
+      jumpToFossils: 'Fossil Map',
+      bonusFactsHeading: 'Quick discoveries',
+      nextHeading: 'What to explore next',
+      nextSubtitle: 'Keep following the evidence across species and museum localities.',
+      exploreFossilRecord: 'Explore Fossil Record',
+      exploreFossilRecordDesc: 'Inspect curated museum specimens on a modern map.',
+    },
+    widgets: {
+      illustrativeComparison: 'Illustrative comparison',
+      referenceLabel: 'Reference',
+      uncertainDebateLabel: 'Active debate / uncertain assignment',
+      revealTapHint: 'Tap to reveal',
+      revealHideHint: 'Tap to hide',
+      revealModes: {
+        question: 'Quick question',
+        fun_fact: 'Did you know?',
+        closer_look: 'Closer look',
+        bonus_note: 'Bonus note',
+      },
+      completenessStatuses: {
+        recovered: 'Recovered',
+        partial: 'Partial',
+        unknown: 'Unknown',
+      },
+      skeletalZones: {
+        skull: 'Skull',
+        jaw_teeth: 'Jaw & teeth',
+        neck: 'Neck',
+        trunk_back: 'Trunk & back',
+        tail: 'Tail',
+        forelimbs: 'Forelimbs',
+        hindlimbs: 'Hindlimbs',
+        armor_integument: 'Skin / armor',
+      },
+      sourcesCountSuffix: 'cited',
     },
   },
   fossilRecord: {
@@ -821,6 +903,47 @@ export const uiCopyEs: UiCopy = {
       traitName: 'Rasgo adaptativo',
       evolutionaryContext: 'Contexto evolutivo',
       claimsSummaryLabel: 'Afirmaciones respaldadas en este capítulo',
+    },
+    navigation: {
+      whyWeKnowThis: '¿Por qué sabemos esto?',
+      claimSingular: 'afirmación',
+      claimPlural: 'afirmaciones',
+      jumpToChapterAria: 'Ir a una sección de la historia',
+      jumpToFossils: 'Mapa fósil',
+      bonusFactsHeading: 'Hallazgos rápidos',
+      nextHeading: 'Qué explorar después',
+      nextSubtitle: 'Sigue la evidencia entre especies y localidades de museo.',
+      exploreFossilRecord: 'Explorar registro fósil',
+      exploreFossilRecordDesc: 'Inspecciona especímenes de museo en un mapa moderno.',
+    },
+    widgets: {
+      illustrativeComparison: 'Comparación ilustrativa',
+      referenceLabel: 'Referencia',
+      uncertainDebateLabel: 'Debate activo / asignación incierta',
+      revealTapHint: 'Toca para descubrir',
+      revealHideHint: 'Toca para ocultar',
+      revealModes: {
+        question: 'Pregunta rápida',
+        fun_fact: '¿Sabías que...?',
+        closer_look: 'Mirada cercana',
+        bonus_note: 'Nota adicional',
+      },
+      completenessStatuses: {
+        recovered: 'Recuperado',
+        partial: 'Parcial',
+        unknown: 'Desconocido',
+      },
+      skeletalZones: {
+        skull: 'Cráneo',
+        jaw_teeth: 'Mandíbula y dientes',
+        neck: 'Cuello',
+        trunk_back: 'Tronco y lomo',
+        tail: 'Cola',
+        forelimbs: 'Extremidades anteriores',
+        hindlimbs: 'Extremidades posteriores',
+        armor_integument: 'Piel / coraza',
+      },
+      sourcesCountSuffix: 'citadas',
     },
   },
   fossilRecord: {

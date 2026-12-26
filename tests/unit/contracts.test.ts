@@ -9,8 +9,10 @@ import {
   SpeciesCollectionSummarySchema,
   StoryChapterSchema,
   StoryClaimSchema,
+  StoryWidgetSchema,
   ageRangesOverlap,
 } from '@/lib/schemas/science';
+import { getReferenceMetricValue, REFERENCE_OBJECTS } from '@/content/reference-objects';
 import { uiCopyEn, uiCopyEs } from '@/content/locales/en';
 import {
   MediaCandidateSchema,
@@ -544,5 +546,154 @@ describe('Phase 5B Packet 5A: unknown diet category and scoped media/diagnostic 
         resultCount: 0,
       })
     ).toMatchObject({ provider: 'openalex', status: 'empty', resultCount: 0 });
+  });
+});
+
+describe('Phase 7 StoryWidgetSchema and reference objects', () => {
+  it('validates all 6 StoryWidgetSchema variants and optional quickStats/wowFact fields', () => {
+    const widgets = [
+      {
+        id: 'mass-scale',
+        kind: 'scale_comparison',
+        title: { en: 'Adult mass', es: 'Masa adulta' },
+        metric: 'mass_kg',
+        subjectMin: 6000,
+        subjectMax: 8500,
+        unit: 'kg',
+        referenceObjectKey: 'compact_car',
+        analogyText: { en: 'Roughly 4 to 6 compact cars.', es: 'Aproximadamente 4 a 6 autos compactos.' },
+        evidenceLevel: 'inferred',
+      },
+      {
+        id: 'bite-range',
+        kind: 'range_meter',
+        title: { en: 'Modeled bite force' },
+        unit: 'kN',
+        entries: [
+          {
+            label: { en: 'Rear tooth model' },
+            min: 35,
+            max: 57,
+            evidenceLevel: 'model_reconstruction',
+            highlight: true,
+          },
+        ],
+      },
+      {
+        id: 'growth',
+        kind: 'growth_arc',
+        title: { en: 'Growth curve' },
+        unitLabel: { en: 'Modeled body mass' },
+        stages: [
+          {
+            label: { en: 'Hatchling' },
+            sizeLabel: { en: '~2.5 kg' },
+            relativeScale: 0.08,
+            detail: { en: 'Attributed hatchling bones.' },
+            evidenceLevel: 'inferred',
+          },
+          {
+            label: { en: 'Disputed subadult' },
+            sizeLabel: { en: 'Debated' },
+            relativeScale: 0.45,
+            uncertainZone: true,
+            detail: { en: 'Nanotyrannus debate.' },
+            evidenceLevel: 'uncertain',
+          },
+        ],
+      },
+      {
+        id: 'skeleton',
+        kind: 'completeness_matrix',
+        title: { en: 'Recovered anatomy' },
+        zones: [
+          { zone: 'skull', status: 'recovered' },
+          { zone: 'forelimbs', status: 'partial' },
+          { zone: 'armor_integument', status: 'unknown' },
+        ],
+      },
+      {
+        id: 'bonus-reveal',
+        kind: 'reveal_card',
+        mode: 'fun_fact',
+        prompt: { en: 'Hidden inside a leg bone' },
+        reveal: { en: 'Medullary bone hints at egg production.' },
+        evidenceLevel: 'inferred',
+      },
+      {
+        id: 'pressure-stat',
+        kind: 'stat_callout',
+        headline: { en: '718–2,974 MPa' },
+        subtext: { en: 'Estimated tooth-tip pressure on bone.' },
+        evidenceLevel: 'model_reconstruction',
+      },
+    ];
+
+    for (const widget of widgets) {
+      expect(StoryWidgetSchema.safeParse(widget).success).toBe(true);
+    }
+
+    expect(getReferenceMetricValue('compact_car', 'mass_kg')).toBe(REFERENCE_OBJECTS.compact_car.massKg);
+    expect(getReferenceMetricValue('adult_human', 'height_m')).toBe(REFERENCE_OBJECTS.adult_human.heightM);
+    expect(getReferenceMetricValue('city_bus', 'length_m')).toBe(REFERENCE_OBJECTS.city_bus.lengthM);
+  });
+
+  it('rejects inverted ranges and out-of-bounds growth scales', () => {
+    expect(
+      StoryWidgetSchema.safeParse({
+        id: 'bad-scale',
+        kind: 'scale_comparison',
+        title: { en: 'Bad' },
+        metric: 'mass_kg',
+        subjectMin: 5000,
+        subjectMax: 2000,
+        unit: 'kg',
+        referenceObjectKey: 'compact_car',
+        analogyText: { en: 'Invalid' },
+        evidenceLevel: 'inferred',
+      }).success
+    ).toBe(false);
+
+    expect(
+      StoryWidgetSchema.safeParse({
+        id: 'bad-meter',
+        kind: 'range_meter',
+        title: { en: 'Bad' },
+        unit: 'kN',
+        entries: [
+          {
+            label: { en: 'Inverted' },
+            min: 57,
+            max: 35,
+            evidenceLevel: 'inferred',
+          },
+        ],
+      }).success
+    ).toBe(false);
+
+    expect(
+      StoryWidgetSchema.safeParse({
+        id: 'bad-arc',
+        kind: 'growth_arc',
+        title: { en: 'Bad' },
+        unitLabel: { en: 'Mass' },
+        stages: [
+          {
+            label: { en: 'One' },
+            sizeLabel: { en: '1 kg' },
+            relativeScale: 0.01,
+            detail: { en: 'Too small' },
+            evidenceLevel: 'inferred',
+          },
+          {
+            label: { en: 'Two' },
+            sizeLabel: { en: '10 kg' },
+            relativeScale: 1.5,
+            detail: { en: 'Too large' },
+            evidenceLevel: 'inferred',
+          },
+        ],
+      }).success
+    ).toBe(false);
   });
 });

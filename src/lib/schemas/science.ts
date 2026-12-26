@@ -203,6 +203,140 @@ export const AncientRegionSchema = z.object({
 });
 export type AncientRegionRecord = z.infer<typeof AncientRegionSchema>;
 
+export const ReferenceObjectKeySchema = z.enum([
+  'house_cat',
+  'adult_human',
+  'compact_car',
+  'pickup_truck',
+  'city_bus',
+]);
+export type ReferenceObjectKey = z.infer<typeof ReferenceObjectKeySchema>;
+
+export const QuickStatSchema = z.object({
+  label: LocalizedTextSchema,
+  value: LocalizedTextSchema,
+  analogy: LocalizedTextSchema.optional(),
+  evidenceLevel: EvidenceLevelSchema,
+});
+export type QuickStat = z.infer<typeof QuickStatSchema>;
+
+export const SkeletalZoneSchema = z.enum([
+  'skull',
+  'jaw_teeth',
+  'neck',
+  'trunk_back',
+  'tail',
+  'forelimbs',
+  'hindlimbs',
+  'armor_integument',
+]);
+export type SkeletalZone = z.infer<typeof SkeletalZoneSchema>;
+
+/**
+ * Extensible discriminated union for typed, data-driven story visuals rendered by
+ * deterministic React/SVG components rather than LLM-drawn anatomical SVGs.
+ */
+export const StoryWidgetSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      id: z.string().regex(/^[a-z0-9-]+$/),
+      kind: z.literal('scale_comparison'),
+      title: LocalizedTextSchema,
+      metric: z.enum(['length_m', 'height_m', 'mass_kg']),
+      subjectMin: z.number().positive(),
+      subjectMax: z.number().positive(),
+      unit: z.enum(['m', 'kg']),
+      referenceObjectKey: ReferenceObjectKeySchema,
+      analogyText: LocalizedTextSchema,
+      evidenceLevel: EvidenceLevelSchema,
+      note: LocalizedTextSchema.optional(),
+      citations: z.array(CitationRefSchema).optional(),
+    })
+    .refine((v) => v.subjectMax >= v.subjectMin, {
+      message: 'subjectMax must be greater than or equal to subjectMin',
+      path: ['subjectMax'],
+    }),
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    kind: z.literal('range_meter'),
+    title: LocalizedTextSchema,
+    unit: z.string().min(1),
+    entries: z
+      .array(
+        z
+          .object({
+            label: LocalizedTextSchema,
+            min: z.number().nonnegative(),
+            max: z.number().nonnegative(),
+            analogy: LocalizedTextSchema.optional(),
+            sourceNote: LocalizedTextSchema.optional(),
+            evidenceLevel: EvidenceLevelSchema,
+            highlight: z.boolean().optional(),
+          })
+          .refine((e) => e.max >= e.min, {
+            message: 'range_meter entry max must be greater than or equal to min',
+            path: ['max'],
+          })
+      )
+      .min(1),
+    note: LocalizedTextSchema.optional(),
+  }),
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    kind: z.literal('growth_arc'),
+    title: LocalizedTextSchema,
+    unitLabel: LocalizedTextSchema,
+    stages: z
+      .array(
+        z.object({
+          label: LocalizedTextSchema,
+          ageLabel: LocalizedTextSchema.optional(),
+          sizeLabel: LocalizedTextSchema,
+          relativeScale: z.number().min(0.05).max(1),
+          uncertainZone: z.boolean().optional(),
+          detail: LocalizedTextSchema,
+          evidenceLevel: EvidenceLevelSchema,
+        })
+      )
+      .min(2),
+    debateNote: LocalizedTextSchema.optional(),
+  }),
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    kind: z.literal('completeness_matrix'),
+    title: LocalizedTextSchema,
+    specimenLabel: LocalizedTextSchema.optional(),
+    zones: z
+      .array(
+        z.object({
+          zone: SkeletalZoneSchema,
+          status: z.enum(['recovered', 'partial', 'unknown']),
+          note: LocalizedTextSchema.optional(),
+        })
+      )
+      .min(3),
+    summaryNote: LocalizedTextSchema.optional(),
+  }),
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    kind: z.literal('reveal_card'),
+    mode: z.enum(['question', 'fun_fact', 'closer_look', 'bonus_note']),
+    prompt: LocalizedTextSchema,
+    reveal: LocalizedTextSchema,
+    analogy: LocalizedTextSchema.optional(),
+    evidenceLevel: EvidenceLevelSchema.optional(),
+    citations: z.array(CitationRefSchema).optional(),
+  }),
+  z.object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    kind: z.literal('stat_callout'),
+    headline: LocalizedTextSchema,
+    subtext: LocalizedTextSchema,
+    evidenceLevel: EvidenceLevelSchema.optional(),
+  }),
+]);
+export type StoryWidget = z.infer<typeof StoryWidgetSchema>;
+
 export const SpeciesCollectionSummarySchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   binomialName: z.string().min(1),
@@ -212,6 +346,8 @@ export const SpeciesCollectionSummarySchema = z.object({
   ageRangeMa: AgeRangeMaSchema,
   regionSlugs: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
   hook: LocalizedTextSchema,
+  wowFact: LocalizedTextSchema.optional(),
+  quickStats: z.array(QuickStatSchema).max(3).optional(),
   distinguishingFeature: LocalizedTextSchema,
   ecologicalSummary: LocalizedTextSchema,
   heroMediaId: z.string().regex(/^[a-z0-9-]+$/).optional(),
@@ -237,6 +373,7 @@ const BaseChapterFields = {
   summary: LocalizedTextSchema,
   claims: z.array(StoryClaimSchema).min(1),
   mediaId: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  widgets: z.array(StoryWidgetSchema).optional(),
 };
 
 /**
@@ -337,6 +474,7 @@ export const SpeciesStoryRecordSchema = z.object({
   speciesSlug: z.string().regex(/^[a-z0-9-]+$/),
   subtitle: LocalizedTextSchema,
   overview: LocalizedTextSchema,
+  heroWidgets: z.array(StoryWidgetSchema).optional(),
   chapters: z.array(StoryChapterSchema).min(1),
 });
 export type SpeciesStoryRecord = z.infer<typeof SpeciesStoryRecordSchema>;
