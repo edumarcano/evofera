@@ -1,0 +1,677 @@
+{
+  "speciesSlug": "tyrannosaurus-rex",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied retrieval manifest, PBDB aggregate, specimen leads and provenance precheck inspected."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent aggregate confirms 70 occurrences and the broad indexing interval."
+    },
+    {
+      "sourceId": "paleobiology-database-2026",
+      "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Tyrannosaurus%20rex&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied successful retrieval and occurrence excerpts inspected. Individual occurrence coordinates cannot be transferred to unrelated specimens."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-9192",
+      "url": "https://doi.org/10.7717/peerj.9192",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied abstract supplemented by independent inspection of the published PeerJ PDF, including Tables 17 and 18 and nasal anatomy."
+    },
+    {
+      "sourceId": "doi-10-1038-s41598-017-02161-w",
+      "url": "https://doi.org/10.1038/s41598-017-02161-w",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicit force, pressure and bone-fragmentation results available."
+    },
+    {
+      "sourceId": "doi-10-1098-rsbl-2012-0056",
+      "url": "https://doi.org/10.1098/rsbl.2012.0056",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Adult posterior-tooth simulation results available."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0188426",
+      "url": "https://doi.org/10.1371/journal.pone.0188426",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied full-text extraction excerpts establish regional stratigraphic context but do not independently delimit the species range."
+    },
+    {
+      "sourceId": "doi-10-1126-sciadv-aax6250",
+      "url": "https://doi.org/10.1126/sciadv.aax6250",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Two immature individuals and the historical synonymy interpretation are documented."
+    },
+    {
+      "sourceId": "doi-10-3390-fossils2010001",
+      "url": "https://doi.org/10.3390/fossils2010001",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Anatomical and histological arguments for separate taxonomic status are explicit."
+    },
+    {
+      "sourceId": "doi-10-1038-s41586-025-09801-6",
+      "url": "https://doi.org/10.1038/s41586-025-09801-6",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Supplied record contains metadata only. An independently retrieved public abstract is recorded separately."
+    },
+    {
+      "sourceId": "zanno-napoli-pubmed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41167514/",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Independent retrieval confirms the authors, DOI and conclusion that two distinct genera co-occurred."
+    },
+    {
+      "sourceId": "doi-10-1073-pnas-1216534110",
+      "url": "https://doi.org/10.1073/pnas.1216534110",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicit description of fused vertebrae, embedded crown, healing and predation."
+    },
+    {
+      "sourceId": "doi-10-1098-rspb-2010-1444",
+      "url": "https://doi.org/10.1098/rspb.2010.1444",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Carnivory, lithological associations and habitat interpretation are explicit."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-1995-10011257",
+      "url": "https://doi.org/10.1080/02724634.1995.10011257",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Documents MOR 555, volumetric mass estimation and locomotor analysis."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-2003-10010947",
+      "url": "https://doi.org/10.1080/02724634.2003.10010947",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Accessible abstract explicitly documents Sue, fused vomers, internal recesses and digital endocast."
+    },
+    {
+      "sourceId": "doi-10-1126-science-1112158",
+      "url": "https://doi.org/10.1126/science.1112158",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Accessible abstract identifies MOR 1125 and describes the proposed reproductive tissue."
+    },
+    {
+      "sourceId": "doi-10-1126-science-1108397",
+      "url": "https://doi.org/10.1126/science.1108397",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Accessible abstract explicitly reports flexible hollow structures after demineralization."
+    },
+    {
+      "sourceId": "doi-10-1038-srep23099",
+      "url": "https://doi.org/10.1038/srep23099",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Chemical and histological comparisons support medullary-bone identification."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0150238",
+      "url": "https://doi.org/10.1371/journal.pone.0150238",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied full-text excerpts document the preservation debate and MOR 1125 material."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-1999-10011161",
+      "url": "https://doi.org/10.1080/02724634.1999.10011161",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied extraction describes increasing tooth width and reduced tooth positions under Carr's interpretation."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0026037",
+      "url": "https://doi.org/10.1371/journal.pone.0026037",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied extraction and matching abstract document three-dimensional modeling and skeletal sampling."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-20469",
+      "url": "https://doi.org/10.7717/peerj.20469",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Sample size, alternative models, growth estimates and incompatible specimens are explicit."
+    },
+    {
+      "sourceId": "doi-10-3390-biology15131090",
+      "url": "https://doi.org/10.3390/biology15131090",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Explicit hatchling age and estimated body mass."
+    },
+    {
+      "sourceId": "counter-oa-tyrannosaur-paleobiology-new-research-on-ancient-exem",
+      "url": "https://www.research.ed.ac.uk/en/publications/fc52fb23-10e8-466d-a7e9-081260d166c6",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Broad support for carnivory, growth changes and crushing bite capability."
+    },
+    {
+      "sourceId": "counter-oa-a-computational-analysis-of-limb-and-body-dimensions-",
+      "url": "https://doi.org/10.1371/journal.pone.0026037",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate publication record supplies explicit mass variation and Sue's inclusion."
+    },
+    {
+      "sourceId": "counter-oa-2d-and-3d-visualizations-of-archosaur-jaw-muscle-mech",
+      "url": "https://doi.org/10.1242/jeb.243216",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Comparative jaw mechanics support the general interpretation."
+    },
+    {
+      "sourceId": "counter-oa-craniofacial-ontogeny-in-tyrannosauridae-dinosauria-c",
+      "url": "https://doi.org/10.5281/zenodo.3372241",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate record of Carr's historical growth hypothesis."
+    },
+    {
+      "sourceId": "counter-oa-estimating-maximum-bite-performance-in-tyrannosaurus-",
+      "url": "http://europepmc.org/articles/PMC3391458",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate record confirms simulated bite range."
+    },
+    {
+      "sourceId": "counter-epmc-hatchlings-of-lt-i-gt-tyrannosaurus-rex-lt-i-gt-and",
+      "url": "https://europepmc.org/article/PMC/PMC13359715",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate record confirms hatchling estimate and attribution."
+    },
+    {
+      "sourceId": "counter-epmc-a-large-tyrannosaurid-from-the-late-cretaceous-camp",
+      "url": "https://europepmc.org/article/PMC/PMC12982495",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Campanian material has uncertain taxonomic affinities and cannot establish early T. rex presence."
+    },
+    {
+      "sourceId": "counter-epmc-prolonged-growth-and-extended-subadult-development-",
+      "url": "https://europepmc.org/article/PMC/PMC12811967",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate record confirms the revised growth model."
+    },
+    {
+      "sourceId": "counter-epmc-the-taxonomics-of-the-diverse-lithe-basal-eutyranno",
+      "url": "https://doi.org/10.64898/2025.12.10.693447",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Preprint challenges tooth-count changes and historical juvenile assignments. Its evidentiary weight is limited."
+    },
+    {
+      "sourceId": "counter-epmc-the-body-temperature-of-lt-i-gt-tyrannosaurus-rex-l",
+      "url": "https://europepmc.org/article/PMC/PMC13580596",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Provides Hell Creek context. Modeled habitat suitability cannot establish additional occurrences."
+    },
+    {
+      "sourceId": "hell-creek-census",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0016574",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independently retrieved primary study identifies MOR 555 in the upper Hell Creek interval and B-rex/MOR 1125 in the lower interval."
+    },
+    {
+      "sourceId": "wankel-catalog-crosswalk",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0223698",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Retrieved published passage explicitly connects Wankel, MOR 555, USNM 555000 and transfer to the National Museum of Natural History."
+    },
+    {
+      "sourceId": "smithsonian-nations-rex",
+      "url": "https://www.si.edu/newsdesk/factsheets/tyrannosaurus-rex",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Retrieved institutional excerpts document the Nation's T. rex discovery near Fort Peck Reservoir, Montana."
+    },
+    {
+      "sourceId": "specimen-stratigraphy-comparison",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1685849/",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Retrieved specimen table explicitly assigns MOR 555 and FMNH-PR-2081 to Hell Creek."
+    },
+    {
+      "sourceId": "field-museum-sue",
+      "url": "https://www.fieldmuseum.org/exhibition/traveling/sue-the-t-rex-experience",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Institutional description supplies Sue's South Dakota Hell Creek context."
+    },
+    {
+      "sourceId": "commons-black-beauty",
+      "url": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "File page independently confirms Connor Ashbridge, TMP 1981.006.0001 and CC BY 4.0. The local derivative was unavailable for comparison."
+    },
+    {
+      "sourceId": "phylopic-rich-rex",
+      "url": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "File page independently confirms Richard Rich, Tyrannosaurus rex, CC0 1.0 and downloadable SVG. Build 564 and local file correspondence remain unverified."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "paleobiology-database-2026",
+    "doi-10-7717-peerj-9192",
+    "doi-10-1038-s41598-017-02161-w",
+    "doi-10-1098-rsbl-2012-0056",
+    "doi-10-1371-journal-pone-0188426",
+    "doi-10-1126-sciadv-aax6250",
+    "doi-10-3390-fossils2010001",
+    "doi-10-1038-s41586-025-09801-6",
+    "zanno-napoli-pubmed",
+    "doi-10-1073-pnas-1216534110",
+    "doi-10-1098-rspb-2010-1444",
+    "doi-10-1080-02724634-1995-10011257",
+    "doi-10-1080-02724634-2003-10010947",
+    "doi-10-1126-science-1112158",
+    "doi-10-1126-science-1108397",
+    "doi-10-1038-srep23099",
+    "doi-10-1371-journal-pone-0150238",
+    "doi-10-1080-02724634-1999-10011161",
+    "doi-10-1371-journal-pone-0026037",
+    "doi-10-7717-peerj-20469",
+    "doi-10-3390-biology15131090",
+    "counter-oa-tyrannosaur-paleobiology-new-research-on-ancient-exem",
+    "counter-oa-a-computational-analysis-of-limb-and-body-dimensions-",
+    "counter-oa-2d-and-3d-visualizations-of-archosaur-jaw-muscle-mech",
+    "counter-oa-craniofacial-ontogeny-in-tyrannosauridae-dinosauria-c",
+    "counter-oa-estimating-maximum-bite-performance-in-tyrannosaurus-",
+    "counter-epmc-hatchlings-of-lt-i-gt-tyrannosaurus-rex-lt-i-gt-and",
+    "counter-epmc-a-large-tyrannosaurid-from-the-late-cretaceous-camp",
+    "counter-epmc-prolonged-growth-and-extended-subadult-development-",
+    "counter-epmc-the-taxonomics-of-the-diverse-lithe-basal-eutyranno",
+    "counter-epmc-the-body-temperature-of-lt-i-gt-tyrannosaurus-rex-l",
+    "hell-creek-census",
+    "wankel-catalog-crosswalk",
+    "smithsonian-nations-rex",
+    "specimen-stratigraphy-comparison",
+    "field-museum-sue",
+    "commons-black-beauty",
+    "phylopic-rich-rex"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-7717-peerj-9192",
+        "doi-10-1038-s41598-017-02161-w",
+        "doi-10-1098-rsbl-2012-0056",
+        "doi-10-1371-journal-pone-0188426",
+        "doi-10-1098-rspb-2010-1444",
+        "doi-10-1073-pnas-1216534110",
+        "counter-epmc-a-large-tyrannosaurid-from-the-late-cretaceous-camp"
+      ],
+      "notes": "The aggregate confirms 70 occurrences, 68 collections and two outliers. Anatomy, carnivory, predation and habitat interpretations are supported. The 72.2–66 Ma interval is a database indexing window. The documented 68–66 Ma regional overlap supports pairing with the 70 Ma plate without establishing occurrence at exactly 70 Ma. Update the retrieval note to acknowledge the successful supplied export."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-1999-10011161",
+        "doi-10-7717-peerj-9192",
+        "doi-10-3390-fossils2010001",
+        "counter-epmc-the-taxonomics-of-the-diverse-lithe-basal-eutyranno"
+      ],
+      "notes": "Carr explicitly proposed skull deepening, tooth broadening and reduced tooth count. Attribution and the classification caveat adequately accommodate competing interpretations."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-aax6250",
+        "doi-10-3390-fossils2010001",
+        "doi-10-1038-s41586-025-09801-6",
+        "zanno-napoli-pubmed",
+        "doi-10-7717-peerj-20469"
+      ],
+      "notes": "Accessible studies document competing historical interpretations. The independently retrieved Zanno and Napoli abstract explicitly supports coexistence. Uncertainty remains appropriate for individual specimen assignments."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-20469",
+        "counter-epmc-prolonged-growth-and-extended-subadult-development-"
+      ],
+      "notes": "The abstract confirms 17 individuals, femoral and tibial sampling, inclusion of all visible marks, lower peak growth, prolonged development and two statistically incompatible immature specimens."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-3390-biology15131090",
+        "counter-epmc-hatchlings-of-lt-i-gt-tyrannosaurus-rex-lt-i-gt-and"
+      ],
+      "notes": "The published abstract reports an approximately 2.5 kg estimate for attributed T. rex hatchling material."
+    },
+    {
+      "claimPath": "story.chapters[0].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-3390-biology15131090"
+      ],
+      "notes": "The study documents an age below one year, rare material and an estimated mass near 2.5 kg. The limitation on generalization is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[0].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-aax6250",
+        "doi-10-7717-peerj-20469",
+        "doi-10-3390-fossils2010001"
+      ],
+      "notes": "The earlier immature sample and subsequent four-model comparison support this cautious synthesis. The sources do not establish a universal length threshold."
+    },
+    {
+      "claimPath": "story.chapters[0].stages[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-9192",
+        "doi-10-1080-02724634-1999-10011161",
+        "doi-10-7717-peerj-20469",
+        "counter-oa-a-computational-analysis-of-limb-and-body-dimensions-"
+      ],
+      "notes": "Adult anatomy and multi-tonne estimates are supported. The earlier 8,000 kg benchmark and modeled 35–40-year asymptote are accurately distinguished from lifespan."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "notes": "Trace evidence and tooth-contact analysis support repetitive localized biting and bone consumption."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rsbl-2012-0056",
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "notes": "Both numerical ranges and pressure estimates match the respective abstracts. The draft distinguishes the modeling approaches appropriately."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rsbl-2012-0056",
+        "counter-oa-estimating-maximum-bite-performance-in-tyrannosaurus-"
+      ],
+      "notes": "The simulated sustained posterior-tooth force of 35,000–57,000 N converts correctly to 35–57 kN."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "notes": "The reported estimated bite-force range is 8,526–34,522 N."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "notes": "The reported estimated tooth-pressure range is 718–2,974 MPa. The interpretation concerning crack propagation is supported."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110"
+      ],
+      "notes": "The abstract explicitly describes the two fused Hell Creek hadrosaur vertebrae, embedded crown identified as T. rex and surrounding healed bone."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1073-pnas-1216534110",
+        "doi-10-1038-s41598-017-02161-w"
+      ],
+      "notes": "Healing supports survival and active predation. The distinction between carcass processing and evidence of killing is warranted."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "notes": "The study explicitly reports no preferred lithology for T. rex and interprets occurrences as consistent with both river and floodplain habitats."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0026037",
+        "counter-oa-a-computational-analysis-of-limb-and-body-dimensions-"
+      ],
+      "notes": "The study documents multiple large specimens including Sue, three-dimensional body models and assessment of reconstruction uncertainty."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2003-10010947",
+        "doi-10-7717-peerj-9192"
+      ],
+      "notes": "Brochu's accessible abstract explicitly describes fused palatal vomers and CT-visible recesses. Carr independently describes the distinct nasal elements of the skull roof."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1112158",
+        "doi-10-1038-srep23099"
+      ],
+      "notes": "The original abstract identifies the marrow-cavity tissue in MOR 1125. Subsequent chemical and histological evidence supports its reproductive interpretation."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "understated_certainty",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "doi-10-1080-02724634-1995-10011257",
+        "doi-10-7717-peerj-9192",
+        "hell-creek-census",
+        "wankel-catalog-crosswalk",
+        "smithsonian-nations-rex",
+        "specimen-stratigraphy-comparison"
+      ],
+      "notes": "Farlow supports the approximately 6,000 kg restoration and locomotor analysis. Independent published evidence links MOR 555 to Wankel and USNM 555000 at the National Museum of Natural History. The Hell Creek census documents its upper formation position in Montana. The exact PAL-formatted identifier warrants catalog confirmation. Unavailable coordinate provenance is appropriate. No inspected source establishes quarry coordinates."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "understated_certainty",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "doi-10-1080-02724634-2003-10010947",
+        "doi-10-1371-journal-pone-0026037",
+        "doi-10-7717-peerj-9192",
+        "specimen-stratigraphy-comparison",
+        "field-museum-sue"
+      ],
+      "notes": "Sue's identity, exceptionally complete skeleton, skull CT, endocast and body modeling are supported. PBDB leads 19018 and 61867 document femora and skull without coordinates. Independent published evidence assigns Sue to Hell Creek, and Carr places it in the lower interval. South Dakota is supported. Retain unmapped precision."
+    },
+    {
+      "claimPath": "specimens[2]",
+      "verificationStatus": "understated_certainty",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "doi-10-1126-science-1112158",
+        "doi-10-1126-science-1108397",
+        "doi-10-1038-srep23099",
+        "doi-10-1371-journal-pone-0150238",
+        "doi-10-7717-peerj-9192",
+        "hell-creek-census"
+      ],
+      "notes": "The tissue observations and qualified reproductive inference are supported. The census explicitly identifies B-rex as MOR 1125 from the lower Hell Creek Formation in Montana. The preservation mechanism remains appropriately qualified. No verified quarry coordinates were established."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "source_inaccessible",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "commons-black-beauty",
+        "doi-10-7717-peerj-9192",
+        "doi-10-1098-rspb-2010-1444"
+      ],
+      "notes": "The Commons reference independently confirms Connor Ashbridge and permitted CC BY 4.0 adaptation. The declared attribution is consistent with that reference. Local WebP inspection was unavailable, so correspondence, derivative provenance and the project's authority to license the finished illustration remain unverified. Its reconstruction classification is appropriate."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "overstated_certainty",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "phylopic-rich-rex"
+      ],
+      "notes": "The PhyloPic record confirms Richard Rich, T. rex, SVG availability and the permitted CC0 1.0 dedication. The verified designation exceeds the evidence because the local SVG could not be compared and build 564 was not established. The source license itself passes."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Replace the three Unverified formation fields with documented Hell Creek assignments and cite the specimen-specific evidence. Retain unmapped coordinates and unavailable coordinate provenance.",
+    "Record Montana for MOR 555 and MOR 1125, and South Dakota for Sue. Keep specimen ages distinct from the broad PBDB indexing interval.",
+    "Add the published MOR 555–USNM 555000 cross-reference and distinguish the supported catalog number from the exact institutional formatting.",
+    "Preserve the 70 Ma reconstruction pairing and the explicit 68–66 Ma regional fossil window. Exclude any implication of confirmed presence at exactly 70 Ma.",
+    "Update the retrieval and media notes to reflect the successful PBDB retrieval and independently confirmed source licenses.",
+    "Document the local image files' provenance and comparison with their sources before assigning verified media status. Remove build 564 unless independently documented.",
+    "Retain the qualified ontogenetic interpretations and the distinction between modeled growth asymptotes and lifespan.",
+    "Owner-authorized migration disposition: retained curated legacy hero plate (model_reconstruction/provisional; local WebP not inspectable by headless verifier) and aligned silhouette/specimen calibration with verifier recommendations.",
+    "Raw rev-1 verifier note: The local paleoart WebP could not be inspected. Its reference license is confirmed, but the finished asset's provenance and licensing authority remain unverified.",
+    "Raw rev-1 verifier note: The silhouette is marked verified despite unavailable local-file correspondence and unsupported build-specific provenance. Reconcile this with the summary's provisional designation before publication.",
+    "Raw rev-1 verifier note: Disallowed verification issues found: blockingIssues=2, miscalibratedOrUnsupported=4, missingClaimPaths=0, checkedClaims=24, expectedClaimCount=24, snapshotCompatible=true, geoCompatible=true."
+  ]
+}

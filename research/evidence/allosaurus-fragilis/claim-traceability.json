@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "allosaurus-fragilis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2026-12-26T17:17:51.152Z",
+  "draftSha256": "9a49af7ffa357e36bd397a83e11cb780159e017920e46f282c5c008f88059b03",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "How did Allosaurus pull flesh from a carcass? A distinctive muscle attachment at the back of its skull offers a clue. Allosaurus fragilis had horns on the lacrimal bones above its eyes and a distinctive S-shaped lower edge to its cheekbone. It lacked the elongated nasolacrimal crests of Allosaurus jimmadseni. [dietCategory: carnivore] This large carnivorous theropod inhabited the Late Jurassic Morrison region of western North America. Models suggest that it could use its neck to pull flesh from a carcass and its hands to grasp prey close to its chest.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.7803",
+        "https://doi.org/10.26879/338",
+        "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+        "https://doi.org/10.1002/ar.25299",
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus%20fragilis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese"
+      ],
+      "citedDois": [
+        "10.7717/peerj.7803",
+        "10.26879/338",
+        "10.1002/ar.25299"
+      ],
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-7717-peerj-7803",
+        "doi-10-26879-338",
+        "doi-10-1080-08912963-2024-2403599",
+        "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa",
+        "doi-10-1002-ar-25299",
+        "counter-epmc-functional-morphology-of-the-triassic-apex-predator"
+      ],
+      "sourceSha256s": [
+        "d162eb6cbf0d80456127863db671863a9936802b192c38c3c58f65114eb7ce1e",
+        "9350099eca02517a0451f292b5bede1a991fb7090557e7da2b7e8e44ea21ae3f",
+        "f36f276ad5ce450c43fdd8cd1c2d890419676ac4026b2fc435ffbe6a2d9da6e4",
+        "187046d3a44ca78090228cefe74bb655943955de8b1f616712e4ba8bd4bad1df",
+        "d2c90a40e09c9ab8bd2760f6a76e226e41a2d554c596db809d1da70e58e2d698",
+        "28c5899542e9ca22a24187e01ecddaa5212db5ab71dc6f3e3d6e0675122b819c",
+        "77b2c9f817d895a7bc3c139a8228949d375168732f071dd8770cbab4da6918e6"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The modeled neck mechanics suggest that Allosaurus could have pulled its head backward to strip flesh from a carcass. The researchers considered this more likely than feeding by shaking the head from side to side.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.26879/338"
+      ],
+      "citedDois": [
+        "10.26879/338"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-26879-338",
+        "counter-oa-aspects-of-comparative-cranial-mechanics-in-the-thero"
+      ],
+      "sourceSha256s": [
+        "f36f276ad5ce450c43fdd8cd1c2d890419676ac4026b2fc435ffbe6a2d9da6e4",
+        "1a1743553a4c50accedffd4ec5c45d88036ce7902e06439a232b0132710e29ac"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "In a separate study of Allosaurus fragilis, the reconstructed ranges of motion of the fingers and shoulders suggested that the hands could grasp prey near the chest or beneath the neck. An abnormal right shoulder complicates the interpretation of this individual's reach.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://researchonline.ljmu.ac.uk/id/eprint/24278/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-1080-08912963-2024-2403599",
+        "liang-et-al-2024",
+        "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa"
+      ],
+      "sourceSha256s": [
+        "187046d3a44ca78090228cefe74bb655943955de8b1f616712e4ba8bd4bad1df",
+        "3546b476fcd4ff22659815dc1336e7fa8e9a43a66a9b72eb1c6c02c3afeef2a4",
+        "d2c90a40e09c9ab8bd2760f6a76e226e41a2d554c596db809d1da70e58e2d698"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].measurements[0]",
+      "claimTextEn": "Downward head acceleration: More than twice the acceleration of the control model (Snively and colleagues used CT scans and reconstructed soft tissues to simulate head and neck movement. They compared the low attachment of a neck muscle in Allosaurus with an alternative attachment beside the joint connecting the skull to the neck.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.26879/338",
+        "https://researchonline.ljmu.ac.uk/id/eprint/24278/"
+      ],
+      "citedDois": [
+        "10.26879/338"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-26879-338"
+      ],
+      "sourceSha256s": [
+        "f36f276ad5ce450c43fdd8cd1c2d890419676ac4026b2fc435ffbe6a2d9da6e4"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Separate fossil records suggest that Allosaurus fragilis and Stegosaurus stenops may have overlapped in the Morrison region. The available records do not establish that they lived together throughout the 155–148 Ma display interval.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus%20fragilis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+        "https://zenodo.org/records/4460690"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "doi-10-5281-zenodo-4460690",
+        "galton-2020"
+      ],
+      "sourceSha256s": [
+        "d162eb6cbf0d80456127863db671863a9936802b192c38c3c58f65114eb7ce1e",
+        "4a5fefa1f5218e2513cace5e32798249202bb0a63445321060557adfe8b30acd",
+        "d80985ffbef890c1561dd2a544725866669ab16912da4cc16bae139faf8e33d9"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "In 2010, Paul and Carpenter proposed replacing the fragmentary original type specimen of Allosaurus fragilis with a more diagnostic skull and skeleton from the same quarry.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.21805/bzn.v67i1.a7"
+      ],
+      "citedDois": [
+        "10.21805/bzn.v67i1.a7"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v67i1-a7"
+      ],
+      "sourceSha256s": [
+        "0fb7b3b9bd147e6aa2fe0a5ac91e24fac372ba94eb2b256360b38687a1552c87"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The lower edge of the jugal, or cheekbone, follows a pronounced S-shaped curve in Allosaurus fragilis. In Allosaurus jimmadseni the same edge is nearly straight.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.7803"
+      ],
+      "citedDois": [
+        "10.7717/peerj.7803"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803"
+      ],
+      "sourceSha256s": [
+        "9350099eca02517a0451f292b5bede1a991fb7090557e7da2b7e8e44ea21ae3f"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Both species had lacrimal horns above the eyes. Allosaurus jimmadseni had relatively taller horns and prominent crests extending along the nasal bones. Allosaurus fragilis lacked those elongated crests.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.7803"
+      ],
+      "citedDois": [
+        "10.7717/peerj.7803"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803",
+        "counter-oa-assessing-the-identity-of-a-new-allosaurus-skeleton-f"
+      ],
+      "sourceSha256s": [
+        "9350099eca02517a0451f292b5bede1a991fb7090557e7da2b7e8e44ea21ae3f",
+        "c8bde162ecc4e05f9786c8aa6d22cdb5af9698787e84594f3845fd0fb4a74cfb"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "USNM PAL 4734 (Morrison Formation (regional context only)): The published description of USNM 4734 documents both nasal bones, with two pneumatic recesses on the right and three on the left. A complete inventory of preserved elements remains unverified.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "source_inaccessible",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.7803",
+        "https://doi.org/10.21805/bzn.v67i1.a7"
+      ],
+      "citedDois": [
+        "10.7717/peerj.7803",
+        "10.21805/bzn.v67i1.a7"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803",
+        "doi-10-21805-bzn-v67i1-a7",
+        "pbdb-independent",
+        "paleobiology-database-2026",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "9350099eca02517a0451f292b5bede1a991fb7090557e7da2b7e8e44ea21ae3f",
+        "0fb7b3b9bd147e6aa2fe0a5ac91e24fac372ba94eb2b256360b38687a1552c87",
+        "d162eb6cbf0d80456127863db671863a9936802b192c38c3c58f65114eb7ce1e"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "allosaurus-fragilis-paleoart: Living reconstruction of Allosaurus fragilis moving across a semi-arid Late Jurassic Morrison floodplain savanna.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "unsupported_or_contradicted",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.7803",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-7803",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "9350099eca02517a0451f292b5bede1a991fb7090557e7da2b7e8e44ea21ae3f"
+      ]
+    }
+  ]
+}

@@ -242,7 +242,7 @@ describe('UI provenance primitives and header', () => {
 
     fireEvent.click(screen.getByTestId('species-evidence-toggle-tyrannosaurus-rex'));
     expect(screen.getByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeTruthy();
-    expect(screen.getByText(/Bates, K\. T\., & Falkingham, P\. L\. \(2012\)/)).toBeTruthy();
+    expect(screen.getByText(/Bates.*Falkingham.*2012/)).toBeTruthy();
   });
 
   it('exposes accessible story link on carousel cards for mobile half-sheet exploration', () => {

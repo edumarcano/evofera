@@ -68,9 +68,9 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   const drawer = page.locator('[data-testid="evidence-drawer"]');
   await expect(drawer).toBeVisible();
   await expect(drawer.locator('[data-testid="evidence-drawer-scientific"]')).toBeVisible();
-  await expect(drawer.getByText(/Zanno, L\. E\., & Napoli, J\. G\. \(2025\)/)).toBeVisible();
+  await expect(drawer.getByText(/Zanno.*Napoli.*2025/).first()).toBeVisible();
   await expect(
-    drawer.locator('a[href="https://doi.org/10.1038/s41586-025-09801-6"]')
+    drawer.locator('a[href="https://doi.org/10.1038/s41586-025-09801-6"]').first()
   ).toBeVisible();
   await page.click('[data-testid="close-evidence-drawer-btn"]');
   await expect(drawer).toBeHidden();

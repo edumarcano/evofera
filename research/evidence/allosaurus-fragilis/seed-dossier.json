@@ -1,0 +1,181 @@
+{
+  "speciesSlug": "allosaurus-fragilis",
+  "binomialName": "Allosaurus fragilis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": null,
+    "reason": "Seeded from existing CONTENT_REGISTRY species and verification retrieval."
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "doi-10-7717-peerj-7803",
+      "title": "Cranial anatomy of\n <i>Allosaurus jimmadseni</i>\n , a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America",
+      "url": "https://doi.org/10.7717/peerj.7803",
+      "doi": "10.7717/peerj.7803",
+      "year": 2020,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "9350099eca02517a0451f292b5bede1a991fb7090557e7da2b7e8e44ea21ae3f",
+      "extractedCharCount": 1121,
+      "excerpt": "Verified source reference: Cranial anatomy of\n <i>Allosaurus jimmadseni</i>\n , a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America."
+    },
+    {
+      "id": "doi-10-21805-bzn-v67i1-a7",
+      "title": "Case 3506<i>Allosaurus</i>Marsh, 1877 (Dinosauria, Theropoda): proposed conservation of usage by designation of a neotype for its type species<i>Allosaurus fragilis</i>Marsh, 1877",
+      "url": "https://www.biodiversitylibrary.org/part/377250",
+      "doi": "10.21805/bzn.v67i1.a7",
+      "year": 2010,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "0fb7b3b9bd147e6aa2fe0a5ac91e24fac372ba94eb2b256360b38687a1552c87",
+      "extractedCharCount": 605,
+      "excerpt": "Verified source reference: Case 3506<i>Allosaurus</i>Marsh, 1877 (Dinosauria, Theropoda): proposed conservation of usage by designation of a neotype for its type species<i>Allosaurus fragilis</i>Marsh, 1877."
+    },
+    {
+      "id": "doi-10-26879-338",
+      "title": "Multibody dynamics model of head and neck function in Allosaurus (Dinosauria, Theropoda)",
+      "url": "https://doi.org/10.26879/338",
+      "doi": "10.26879/338",
+      "year": 2013,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "f36f276ad5ce450c43fdd8cd1c2d890419676ac4026b2fc435ffbe6a2d9da6e4",
+      "extractedCharCount": 1083,
+      "excerpt": "Verified source reference: Multibody dynamics model of head and neck function in Allosaurus (Dinosauria, Theropoda)."
+    },
+    {
+      "id": "counter-oa-new-information-on-the-cranial-anatomy-of-acrocanthos",
+      "title": "New Information on the Cranial Anatomy of Acrocanthosaurus atokensis and Its Implications for the Phylogeny of Allosauroidea (Dinosauria: Theropoda)",
+      "url": "https://doi.org/10.1371/journal.pone.0017932",
+      "doi": "10.1371/journal.pone.0017932",
+      "year": 2011,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "9834cc9acd1eed6349b7f92791639cd7e659fba88c9d593de0c02a9bd42f0300",
+      "extractedCharCount": 2000,
+      "excerpt": "Verified source reference: New Information on the Cranial Anatomy of Acrocanthosaurus atokensis and Its Implications for the Phylogeny of Allosauroidea (Dinosauria: Theropoda)."
+    },
+    {
+      "id": "counter-oa-forearm-range-of-motion-in-allosaurus-fragilis-dinosa",
+      "title": "Forearm range of motion in Allosaurus fragilis (Dinosauria: Theropoda)",
+      "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+      "doi": "10.1080/08912963.2024.2403599",
+      "year": 2024,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "d2c90a40e09c9ab8bd2760f6a76e226e41a2d554c596db809d1da70e58e2d698",
+      "extractedCharCount": 1096,
+      "excerpt": "Verified source reference: Forearm range of motion in Allosaurus fragilis (Dinosauria: Theropoda)."
+    },
+    {
+      "id": "counter-oa-exploring-dinosaur-neuropaleobiology-viewpoint-comput",
+      "title": "Exploring Dinosaur Neuropaleobiology: Viewpoint computed tomography scanning and analysis of an Allosaurus fragilis endocast",
+      "url": "https://doi.org/10.1016/s0896-6273(00)80585-1",
+      "doi": "10.1016/s0896-6273(00)80585-1",
+      "year": 1998,
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Verified source reference: Exploring Dinosaur Neuropaleobiology: Viewpoint computed tomography scanning and analysis of an Allosaurus fragilis endocast."
+    },
+    {
+      "id": "counter-oa-assessing-the-identity-of-a-new-allosaurus-skeleton-f",
+      "title": "ASSESSING THE IDENTITY OF A NEW ALLOSAURUS SKELETON FROM THE JURASSIC MORRISON FORMATION OF WYOMING",
+      "url": "https://doi.org/10.1130/abs/2019sc-327544",
+      "doi": "10.1130/abs/2019sc-327544",
+      "year": 2019,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "c8bde162ecc4e05f9786c8aa6d22cdb5af9698787e84594f3845fd0fb4a74cfb",
+      "extractedCharCount": 1988,
+      "excerpt": "Verified source reference: ASSESSING THE IDENTITY OF A NEW ALLOSAURUS SKELETON FROM THE JURASSIC MORRISON FORMATION OF WYOMING."
+    },
+    {
+      "id": "counter-oa-aspects-of-comparative-cranial-mechanics-in-the-thero",
+      "title": "Aspects of comparative cranial mechanics in the theropod dinosaurs Coelophysis, Allosaurus and Tyrannosaurus",
+      "url": "https://zenodo.org/record/5434678",
+      "doi": "10.1111/j.1096-3642.2005.00176.x",
+      "year": 2005,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "1a1743553a4c50accedffd4ec5c45d88036ce7902e06439a232b0132710e29ac",
+      "extractedCharCount": 1692,
+      "excerpt": "Verified source reference: Aspects of comparative cranial mechanics in the theropod dinosaurs Coelophysis, Allosaurus and Tyrannosaurus."
+    },
+    {
+      "id": "counter-epmc-functional-morphology-of-the-triassic-apex-predator",
+      "title": "Functional morphology of the Triassic apex predator Saurosuchus galilei (Pseudosuchia: Loricata) and convergence with a post-Triassic theropod dinosaur.",
+      "url": "https://doi.org/10.1002/ar.25299",
+      "doi": "10.1002/ar.25299",
+      "year": 2024,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "77b2c9f817d895a7bc3c139a8228949d375168732f071dd8770cbab4da6918e6",
+      "extractedCharCount": 1862,
+      "excerpt": "Verified source reference: Functional morphology of the Triassic apex predator Saurosuchus galilei (Pseudosuchia: Loricata) and convergence with a post-Triassic theropod dinosaur.."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "allosaurus-fragilis-paleoart",
+      "title": "Living reconstruction of Allosaurus fragilis moving across a semi-arid Late Jurassic Morrison floodplain savanna.",
+      "url": "https://doi.org/10.7717/peerj.7803",
+      "sourceName": "Evofera Concept Illustration (Reference-Guided)",
+      "creator": "Evofera Concept Illustration (Reference-Guided)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://doi.org/10.7717/peerj.7803"
+    }
+  ],
+  "generatedAt": "2026-12-26T14:51:22.368Z"
+}

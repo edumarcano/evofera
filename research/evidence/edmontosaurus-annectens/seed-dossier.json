@@ -1,0 +1,255 @@
+{
+  "speciesSlug": "edmontosaurus-annectens",
+  "binomialName": "Edmontosaurus annectens",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "ageRangeMa": [
+    72.2,
+    66
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      83.6,
+      66
+    ],
+    "primaryWindowMa": [
+      72.2,
+      66
+    ],
+    "outlierCount": 1
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US",
+      "CA"
+    ],
+    "matchedFormations": [
+      "Hell Creek",
+      "Lance",
+      "Frenchman"
+    ],
+    "paleoWithinBounds": null,
+    "reason": "Seeded from existing CONTENT_REGISTRY species and verification retrieval."
+  },
+  "formations": [
+    "Hell Creek",
+    "Lance",
+    "Frenchman"
+  ],
+  "occurrenceLeads": [],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "doi-10-1371-journal-pone-0025186",
+      "title": "Cranial Growth and Variation in Edmontosaurs (Dinosauria: Hadrosauridae): Implications for Latest Cretaceous Megaherbivore Diversity in North America",
+      "url": "https://doi.org/10.1371/journal.pone.0025186",
+      "doi": "10.1371/journal.pone.0025186",
+      "year": 2011,
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "049dd0d42b700022d643bfb89fcff5353e81d0243848dac17e401c5c5a3a6ac8",
+      "extractedCharCount": 54326,
+      "excerpt": "Verified source reference: Cranial Growth and Variation in Edmontosaurs (Dinosauria: Hadrosauridae): Implications for Latest Cretaceous Megaherbivore Diversity in North America."
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0275240",
+      "title": "Biostratinomic alterations of an Edmontosaurus “mummy” reveal a pathway for soft tissue preservation without invoking “exceptional conditions”",
+      "url": "https://doi.org/10.1371/journal.pone.0275240",
+      "doi": "10.1371/journal.pone.0275240",
+      "year": 2022,
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "bf34d09595e071c5c66c457692099acdb11b4bb049b918c03d772ff11550e2f8",
+      "extractedCharCount": 78166,
+      "excerpt": "Verified source reference: Biostratinomic alterations of an Edmontosaurus “mummy” reveal a pathway for soft tissue preservation without invoking “exceptional conditions”."
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0098605",
+      "title": "The Functional and Palaeoecological Implications of Tooth Morphology and Wear for the Megaherbivorous Dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada",
+      "url": "https://doi.org/10.1371/journal.pone.0098605",
+      "doi": "10.1371/journal.pone.0098605",
+      "year": 2014,
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "ba1c7939f8a13fa9ae0d52a3fc3f13dffe711f2277c3b4e001823b79dc09579c",
+      "extractedCharCount": 120000,
+      "excerpt": "Verified source reference: The Functional and Palaeoecological Implications of Tooth Morphology and Wear for the Megaherbivorous Dinosaurs from the Dinosaur Park Formation (Upper Campanian) of Alberta, Canada."
+    },
+    {
+      "id": "doi-10-1098-rspb-2010-1444",
+      "title": "Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3049066/",
+      "doi": "10.1098/rspb.2010.1444",
+      "year": 2010,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "1d8936b94824bd510eed1fc33db4eacf9e85bf747001770885bc682634996715",
+      "extractedCharCount": 1550,
+      "excerpt": "Verified source reference: Spatial niche partitioning in dinosaurs from the latest cretaceous (Maastrichtian) of North America."
+    },
+    {
+      "id": "doi-10-1126-science-1224495",
+      "title": "Complex Dental Structure and Wear Biomechanics in Hadrosaurid Dinosaurs",
+      "url": "https://doi.org/10.1126/science.1224495",
+      "doi": "10.1126/science.1224495",
+      "year": 2012,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "3ce86c6d925fb5c948e75917660418f00e1fd73dcf23dee307e3b299d079f4c7",
+      "extractedCharCount": 935,
+      "excerpt": "Verified source reference: Complex Dental Structure and Wear Biomechanics in Hadrosaurid Dinosaurs."
+    },
+    {
+      "id": "doi-10-1073-pnas-1216534110",
+      "title": "Physical evidence of predatory behavior in\n <i>Tyrannosaurus rex</i>",
+      "url": "http://europepmc.org/articles/PMC3732924",
+      "doi": "10.1073/pnas.1216534110",
+      "year": 2013,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "fcb06a8bf8a9b7e54ad7c985b59781c06733088297edaba3ac70f20b8a47aeb4",
+      "extractedCharCount": 881,
+      "excerpt": "Verified source reference: Physical evidence of predatory behavior in\n <i>Tyrannosaurus rex</i>."
+    },
+    {
+      "id": "counter-oa-a-juvenile-edmontosaurus-from-the-late-maastrichtian-",
+      "title": "A juvenile Edmontosaurus from the late Maastrichtian (Cretaceous) of North America: Implications for ontogeny and phylogenetic inference in saurolophine dinosaurs",
+      "url": "https://doi.org/10.1016/j.cretres.2014.05.003",
+      "doi": "10.1016/j.cretres.2014.05.003",
+      "year": 2014,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Verified source reference: A juvenile Edmontosaurus from the late Maastrichtian (Cretaceous) of North America: Implications for ontogeny and phylogenetic inference in saurolophine dinosaurs."
+    },
+    {
+      "id": "counter-oa-a-juvenile-cf-edmontosaurus-annectens-ornithischia-ha",
+      "title": "A juvenile cf. Edmontosaurus annectens (Ornithischia, Hadrosauridae) femur documents a poorly represented growth stage for this taxon",
+      "url": "https://doi.org/10.18435/vamp29347",
+      "doi": "10.18435/vamp29347",
+      "year": 2019,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "488bdda4f56a2d590289ad5a9acbe94baa4996f320e513949d39c98e43f8a8e1",
+      "extractedCharCount": 1455,
+      "excerpt": "Verified source reference: A juvenile cf. Edmontosaurus annectens (Ornithischia, Hadrosauridae) femur documents a poorly represented growth stage for this taxon."
+    },
+    {
+      "id": "counter-oa-osteohistological-and-taphonomic-life-history-assessm",
+      "title": "Osteohistological and taphonomic life‐history assessment of Edmontosaurus annectens (Ornithischia: Hadrosauridae) from the Late Cretaceous (Maastrichtian) Ruth Mason dinosaur quarry, South Dakota, United States, with implication for ontogenetic segregation between juvenile and adult hadrosaurids",
+      "url": "https://doi.org/10.1111/joa.13679",
+      "doi": "10.1111/joa.13679",
+      "year": 2022,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "00a938071bef99211e188f7a16e78f9851ff7b49b31f6cc3b15c8ef4b8bd9320",
+      "extractedCharCount": 2000,
+      "excerpt": "Verified source reference: Osteohistological and taphonomic life‐history assessment of Edmontosaurus annectens (Ornithischia: Hadrosauridae) from the Late Cretaceous (Maastrichtian) Ruth Mason dinosaur quarry, South Dakota, United States, with implication for ontogenetic segregation between juvenile and adult hadrosaurids."
+    },
+    {
+      "id": "counter-oa-evolution-of-dentary-diastema-in-iguanodontian-dinosa",
+      "title": "Evolution of Dentary Diastema in Iguanodontian Dinosaurs",
+      "url": "https://doi.org/10.1111/j.1755-6724.2009.00005.x",
+      "doi": "10.1111/j.1755-6724.2009.00005.x",
+      "year": 2009,
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": "ecf342bce6227176a8e427ed940ac6c02d7b00282ab0307887c9f21e047205d5",
+      "extractedCharCount": 1425,
+      "excerpt": "Verified source reference: Evolution of Dentary Diastema in Iguanodontian Dinosaurs."
+    },
+    {
+      "id": "counter-oa-nestling-sized-hadrosaurine-cranial-material-from-the",
+      "title": "Nestling-sized hadrosaurine cranial material from the Hell Creek Formation of northeastern Montana, USA, with an analysis of cranial ontogeny in Edmontosaurus annectens",
+      "url": "https://doi.org/10.5070/p9361044525",
+      "doi": "10.5070/p9361044525",
+      "year": 2019,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "ef8485dfecc3b83f09f0b852ad4ee9fbf3c930a0bfa0818f9114224065f69d53",
+      "extractedCharCount": 1999,
+      "excerpt": "Verified source reference: Nestling-sized hadrosaurine cranial material from the Hell Creek Formation of northeastern Montana, USA, with an analysis of cranial ontogeny in Edmontosaurus annectens."
+    },
+    {
+      "id": "counter-epmc-identification-of-tooth-traces-from-a-cretaceous-ma",
+      "title": "Identification of tooth traces from a Cretaceous (Maastrichtian) Edmontosaurus annectens bonebed in the Lance Formation, Wyoming, U.S.A.",
+      "url": "https://europepmc.org/article/PMC/PMC13372169",
+      "doi": "10.1371/journal.pone.0351939",
+      "year": 2026,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "9e2d63c892355526ece2dd5eb82c416bd9fb69dcd37407838a5aaf5ecba64f6a",
+      "extractedCharCount": 1742,
+      "excerpt": "Verified source reference: Identification of tooth traces from a Cretaceous (Maastrichtian) Edmontosaurus annectens bonebed in the Lance Formation, Wyoming, U.S.A.."
+    },
+    {
+      "id": "counter-epmc-re-examination-of-the-cranial-osteology-of-the-arct",
+      "title": "Re-examination of the cranial osteology of the Arctic Alaskan hadrosaurine with implications for its taxonomic status.",
+      "url": "https://europepmc.org/article/PMC/PMC7202651",
+      "doi": "10.1371/journal.pone.0232410",
+      "year": 2020,
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "5d19fc9352519c311167bd1688bab60bf73c65ae5402542e2101b89e79eca41a",
+      "extractedCharCount": 2246,
+      "excerpt": "Verified source reference: Re-examination of the cranial osteology of the Arctic Alaskan hadrosaurine with implications for its taxonomic status.."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "edmontosaurus-annectens-paleoart",
+      "title": "Living reconstruction of Edmontosaurus annectens walking quadrupedally across a Late Maastrichtian coastal delta plain.",
+      "url": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png",
+      "sourceName": "Evofera Concept Illustration (Reference-Guided)",
+      "creator": "Evofera Concept Illustration (Reference-Guided)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png"
+    },
+    {
+      "id": "edmontosaurus-annectens-silhouette",
+      "title": "Side-profile silhouette of Edmontosaurus annectens.",
+      "url": "https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543",
+      "sourceName": "artrociraptor",
+      "creator": "artrociraptor",
+      "license": "CC0 1.0 Universal",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543"
+    }
+  ],
+  "generatedAt": "2026-12-26T14:43:29.636Z"
+}

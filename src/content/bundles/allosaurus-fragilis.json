@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "allosaurus-fragilis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
+  "localizedBundleDigest": "22d9726af362af9b75fa5d4328149128a533da606b90150e9f70e960b4484046",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "allosaurus-fragilis",
+    "binomialName": "Allosaurus fragilis",
+    "commonLabel": {
+      "en": "Allosaurus",
+      "es": "Allosaurus"
+    },
+    "cladeLabel": {
+      "en": "Theropoda · Allosauridae",
+      "es": "Theropoda · Allosauridae"
+    },
+    "dietCategory": "carnivore",
+    "ageRangeMa": [
+      155,
+      148
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "How did Allosaurus pull flesh from a carcass? A distinctive muscle attachment at the back of its skull offers a clue.",
+      "es": "¿Cómo arrancaba Allosaurus la carne de un cadáver? Una inserción muscular distintiva en la parte posterior del cráneo ofrece una pista."
+    },
+    "distinguishingFeature": {
+      "en": "Allosaurus fragilis had horns on the lacrimal bones above its eyes and a distinctive S-shaped lower edge to its cheekbone. It lacked the elongated nasolacrimal crests of Allosaurus jimmadseni.",
+      "es": "Allosaurus fragilis tenía cuernos en los huesos lagrimales, por encima de los ojos, y un borde inferior distintivo, curvado en forma de S, en el hueso yugal. Carecía de las crestas nasolagrimales alargadas de Allosaurus jimmadseni."
+    },
+    "ecologicalSummary": {
+      "en": "This large carnivorous theropod inhabited the Late Jurassic Morrison region of western North America. Models suggest that it could use its neck to pull flesh from a carcass and its hands to grasp prey close to its chest.",
+      "es": "Este gran terópodo carnívoro habitó la región de Morrison, en el oeste de América del Norte, durante el Jurásico tardío. Los modelos sugieren que podría haber usado el cuello para arrancar carne de un cadáver y las manos para sujetar presas cerca del pecho."
+    },
+    "heroMediaId": "allosaurus-fragilis-paleoart",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": "The independent PBDB extract records 29 occurrences in the US Morrison Formation. Comparative skull anatomy distinguishes A. fragilis from A. jimmadseni. Fawcett et al. classify A. fragilis among carnivores, while head, neck and forelimb studies support functional interpretations of feeding and grasping.",
+      "citations": [
+        {
+          "label": "Chure and Loewen, 2020",
+          "url": "https://doi.org/10.7717/peerj.7803",
+          "year": 2020
+        },
+        {
+          "label": "Snively et al., 2013",
+          "url": "https://doi.org/10.26879/338",
+          "year": 2013
+        },
+        {
+          "label": "Liang et al., 2024",
+          "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+          "year": 2024
+        },
+        {
+          "label": "Fawcett et al., 2023",
+          "url": "https://doi.org/10.1002/ar.25299",
+          "year": 2023
+        },
+        {
+          "label": "Paleobiology Database, 2026",
+          "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus%20fragilis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+          "year": 2026
+        }
+      ],
+      "notes": {
+        "en": "The 155–148 Ma interval is the regional display window. The independent PBDB extract spans 154.8–143.1 Ma in aggregate. Neither establishes presence at exactly 150 Ma, the age selected for the map. The replacement API endpoint could not be independently retrieved during revision. The hero image is a provisional artistic reconstruction credited to Evofera Concept Illustration (Reference-Guided), with a declared CC BY 4.0 license. Its visual accuracy, creation record and licensing authority remain unverified.",
+        "es": "El intervalo de 155–148 Ma corresponde a la ventana temporal de la representación regional. El extracto independiente de PBDB abarca en conjunto 154.8–143.1 Ma. Ninguno de los dos establece presencia exactamente en 150 Ma, la edad seleccionada para el mapa. No se pudo recuperar de forma independiente el endpoint de reemplazo de la API durante la revisión. La imagen principal es una reconstrucción artística provisional acreditada a Evofera Concept Illustration (Reference-Guided), con una licencia CC BY 4.0 declarada. Su precisión visual, registro de creación y autoridad de licencia siguen sin verificarse."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "allosaurus-fragilis",
+    "subtitle": {
+      "en": "A curved cheekbone and a powerful downward pull",
+      "es": "Un hueso yugal curvo y un potente tirón hacia abajo"
+    },
+    "overview": {
+      "en": "Follow the lower edge of an Allosaurus fragilis cheekbone and you can trace a curve that helps distinguish it from a close relative. At the back of the skull, another feature tells a different story. The position of a neck muscle gave researchers a way to test how this Jurassic carnivore might have fed.",
+      "es": "Sigue el borde inferior del hueso yugal de Allosaurus fragilis y podrás apreciar una curva que ayuda a distinguirlo de un pariente cercano. En la parte posterior del cráneo, otro rasgo cuenta una historia diferente. La posición de un músculo del cuello permitió a los investigadores poner a prueba cómo podría haberse alimentado este carnívoro jurásico."
+    },
+    "chapters": [
+      {
+        "id": "allosaurus-slash-and-neck-mechanics",
+        "title": {
+          "en": "How the neck moved the head",
+          "es": "Cómo movía el cuello la cabeza"
+        },
+        "summary": {
+          "en": "A computer simulation tested how the position of a single muscle attachment affected the downward motion of the head.",
+          "es": "Una simulación por computadora puso a prueba cómo afectaba la posición de una sola inserción muscular al movimiento descendente de la cabeza."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The modeled neck mechanics suggest that Allosaurus could have pulled its head backward to strip flesh from a carcass. The researchers considered this more likely than feeding by shaking the head from side to side.",
+              "es": "La mecánica del cuello modelada sugiere que Allosaurus podría haber tirado de la cabeza hacia atrás para arrancar carne de un cadáver. Los investigadores consideraron que esto era más probable que alimentarse sacudiendo la cabeza de lado a lado."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Snively et al., 2013",
+                "url": "https://doi.org/10.26879/338",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "In a separate study of Allosaurus fragilis, the reconstructed ranges of motion of the fingers and shoulders suggested that the hands could grasp prey near the chest or beneath the neck. An abnormal right shoulder complicates the interpretation of this individual's reach.",
+              "es": "En un estudio aparte de Allosaurus fragilis, los rangos de movimiento reconstruidos de los dedos y los hombros sugirieron que las manos podrían haber sujetado presas cerca del pecho o debajo del cuello. Una anomalía en el hombro derecho complica la interpretación del alcance de este individuo."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Liang et al., 2024",
+                "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+                "year": 2024
+              }
+            ]
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Downward head acceleration",
+              "es": "Aceleración descendente de la cabeza"
+            },
+            "value": {
+              "en": "More than twice the acceleration of the control model",
+              "es": "Más del doble de la aceleración del modelo de control"
+            },
+            "method": {
+              "en": "Snively and colleagues used CT scans and reconstructed soft tissues to simulate head and neck movement. They compared the low attachment of a neck muscle in Allosaurus with an alternative attachment beside the joint connecting the skull to the neck.",
+              "es": "Snively y sus colegas usaron tomografías computarizadas y tejidos blandos reconstruidos para simular el movimiento de la cabeza y el cuello. Compararon la inserción baja de un músculo del cuello en Allosaurus con una inserción alternativa junto a la articulación que conecta el cráneo con el cuello."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "morrison-floodplain-guild",
+        "title": {
+          "en": "Sharing the Morrison landscape",
+          "es": "Compartir el paisaje de Morrison"
+        },
+        "summary": {
+          "en": "The Morrison Formation preserves evidence of both Allosaurus fragilis and the plated herbivore Stegosaurus stenops. Its fossil beds accumulated over millions of years.",
+          "es": "La Formación Morrison conserva evidencia tanto de Allosaurus fragilis como del herbívoro acorazado Stegosaurus stenops. Sus yacimientos fosilíferos se formaron a lo largo de millones de años."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Separate fossil records suggest that Allosaurus fragilis and Stegosaurus stenops may have overlapped in the Morrison region. The available records do not establish that they lived together throughout the 155–148 Ma display interval.",
+              "es": "Registros fósiles separados sugieren que Allosaurus fragilis y Stegosaurus stenops podrían haber coincidido en la región de Morrison. Los registros disponibles no establecen que vivieran juntos durante todo el intervalo de representación de 155–148 Ma."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Paleobiology Database, 2026",
+                "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus%20fragilis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
+                "year": 2026
+              },
+              {
+                "label": "Galton, 2020",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "A Stegosaurus stenops skeleton from Garden Park, Colorado, preserves all 17 of its back plates. Other Morrison fossils document Allosaurus fragilis. Establishing whether the two species met at a particular place and time requires more precise comparisons between fossil-bearing layers.",
+          "es": "Un esqueleto de Stegosaurus stenops de Garden Park, Colorado, conserva sus 17 placas dorsales. Otros fósiles de Morrison documentan Allosaurus fragilis. Para establecer si las dos especies se encontraron en un lugar y momento determinados, se necesitan comparaciones más precisas entre los estratos fosilíferos."
+        },
+        "linkedSpeciesSlugs": [
+          "stegosaurus-stenops"
+        ]
+      },
+      {
+        "id": "allosaurus-neotype-record",
+        "title": {
+          "en": "Which fossils define Allosaurus fragilis?",
+          "es": "¿Qué fósiles definen Allosaurus fragilis?"
+        },
+        "summary": {
+          "en": "The original fossil used to name Allosaurus fragilis was too fragmentary to distinguish the species reliably. More complete skulls reveal features that help paleontologists tell closely related species apart.",
+          "es": "El fósil original utilizado para nombrar Allosaurus fragilis estaba demasiado fragmentado para distinguir la especie de manera fiable. Cráneos más completos revelan rasgos que ayudan a los paleontólogos a diferenciar especies estrechamente emparentadas."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "In 2010, Paul and Carpenter proposed replacing the fragmentary original type specimen of Allosaurus fragilis with a more diagnostic skull and skeleton from the same quarry.",
+              "es": "En 2010, Paul y Carpenter propusieron reemplazar el espécimen tipo original, fragmentario, de Allosaurus fragilis por un cráneo y esqueleto más diagnósticos procedentes de la misma cantera."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Paul and Carpenter, 2010",
+                "url": "https://doi.org/10.21805/bzn.v67i1.a7",
+                "year": 2010
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The lower edge of the jugal, or cheekbone, follows a pronounced S-shaped curve in Allosaurus fragilis. In Allosaurus jimmadseni the same edge is nearly straight.",
+              "es": "El borde inferior del yugal, o hueso de la mejilla, presenta una marcada curva en forma de S en Allosaurus fragilis. En Allosaurus jimmadseni, el mismo borde es casi recto."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Chure and Loewen, 2020",
+                "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Both species had lacrimal horns above the eyes. Allosaurus jimmadseni had relatively taller horns and prominent crests extending along the nasal bones. Allosaurus fragilis lacked those elongated crests.",
+              "es": "Ambas especies tenían cuernos lagrimales por encima de los ojos. Allosaurus jimmadseni tenía cuernos relativamente más altos y crestas prominentes que se extendían a lo largo de los huesos nasales. Allosaurus fragilis carecía de esas crestas alargadas."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Chure and Loewen, 2020",
+                "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "Chure and Loewen describe a small asymmetry in the nasal bones of USNM 4734. The right nasal has two air-filled recesses and the left has three. They interpret such variation as a difference between individuals.",
+          "es": "Chure y Loewen describen una pequeña asimetría en los huesos nasales de USNM 4734. El nasal derecho tiene dos recesos llenos de aire y el izquierdo, tres. Interpretan esta variación como una diferencia entre individuos."
+        },
+        "reconstructedSummary": {
+          "en": "The published anatomy provides a basis for reconstructing parts of the skull. The available evidence does not establish which elements were restored in museum displays. The retrieved abstracts also leave the formal neotype designation of USNM PAL 4734 under ICZN Opinion 2486 unverified.",
+          "es": "La anatomía publicada ofrece una base para reconstruir partes del cráneo. La evidencia disponible no establece qué elementos se restauraron en las exhibiciones de museo. Los resúmenes recuperados tampoco permiten verificar la designación formal de USNM PAL 4734 como neotipo conforme a la Opinión 2486 de la ICZN."
+        },
+        "specimenIds": [
+          "usnm-4734"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "usnm-4734",
+      "catalogNumber": "USNM PAL 4734",
+      "speciesSlug": "allosaurus-fragilis",
+      "repository": "Smithsonian National Museum of Natural History (curated attribution pending catalog verification)",
+      "localityLabel": {
+        "en": "Collection locality unverified",
+        "es": "Localidad de procedencia de la colección sin verificar"
+      },
+      "formation": "Morrison Formation (regional context only)",
+      "ageRangeMa": [
+        155,
+        148
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -105.22,
+        38.55
+      ],
+      "preservedMaterial": {
+        "en": "The published description of USNM 4734 documents both nasal bones, with two pneumatic recesses on the right and three on the left. A complete inventory of preserved elements remains unverified.",
+        "es": "La descripción publicada de USNM 4734 documenta ambos huesos nasales, con dos recesos neumáticos a la derecha y tres a la izquierda. El inventario completo de los elementos conservados sigue sin verificarse."
+      },
+      "reconstructedNote": {
+        "en": "The available sources do not establish which parts of historical museum mounts were original, cast or restored.",
+        "es": "Las fuentes disponibles no establecen qué partes de los montajes históricos de museo eran originales, moldes o restauraciones."
+      },
+      "revealsNote": {
+        "en": "The unequal numbers of recesses on the two sides of the snout illustrate how skull anatomy can vary within a single individual.",
+        "es": "La diferencia en el número de recesos a ambos lados del hocico ilustra cómo puede variar la anatomía del cráneo dentro de un mismo individuo."
+      },
+      "scientificEvaluation": {
+        "status": "uncertain",
+        "verificationState": "provisional",
+        "evidenceBasis": "Chure and Loewen discuss USNM 4734 directly in their description of nasal anatomy. The curated catalog identifier and repository attribution await confirmation against an authoritative museum record. Case 3506 documents the proposal to replace the original type specimen.",
+        "citations": [
+          {
+            "label": "Chure and Loewen, 2020",
+            "url": "https://doi.org/10.7717/peerj.7803",
+            "year": 2020
+          },
+          {
+            "label": "Paul and Carpenter, 2010",
+            "url": "https://doi.org/10.21805/bzn.v67i1.a7",
+            "year": 2010
+          }
+        ],
+        "notes": {
+          "en": "The 155–148 Ma interval supplies regional display context only. The specimen's individual age, quarry horizon and collection locality remain unresolved. The retrieved abstracts do not verify whether ICZN Opinion 2486 formally designated USNM PAL 4734 as the neotype.",
+          "es": "El intervalo de 155–148 Ma aporta únicamente contexto para la representación regional. La edad del individuo, el horizonte de la cantera y la localidad de procedencia del espécimen siguen sin resolverse. Los resúmenes recuperados no verifican si la Opinión 2486 de la ICZN designó formalmente a USNM PAL 4734 como neotipo."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "allosaurus-fragilis-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/allosaurus-fragilis.webp",
+      "alt": {
+        "en": "Living reconstruction of Allosaurus fragilis moving across a semi-arid Late Jurassic Morrison floodplain savanna.",
+        "es": "Reconstrucción en vida de Allosaurus fragilis desplazándose por una sabana de llanura aluvial semiárida de Morrison durante el Jurásico tardío."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "Provisional AI-generated concept illustration of Allosaurus fragilis in Late Jurassic Morrison Formation lowlands.",
+        "es": "Ilustración conceptual provisional generada por IA de Allosaurus fragilis en las tierras bajas de la Formación Morrison durante el Jurásico tardío."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Evofera Concept Illustration (Reference-Guided)",
+        "sourceUrl": "https://doi.org/10.7717/peerj.7803",
+        "attributionRequired": true,
+        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Chure & Loewen (2020) and USNM PAL 4734 Morrison osteology.",
+        "derivativesPermitted": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": "Provisional reference-guided concept illustration grounded in Allosaurus fragilis lacrimal crest morphology, three-fingered forelimb proportions, and Morrison Formation paleoecology.",
+        "citations": [
+          {
+            "label": "Chure, D. J., & Loewen, M. A. (2020). Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America. PeerJ, 8, e7803.",
+            "url": "https://doi.org/10.7717/peerj.7803",
+            "year": 2020
+          }
+        ],
+        "notes": {
+          "en": "Skin texture, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.",
+          "es": "La textura de la piel, la coloración y la vegetación atmosférica son inferencias artísticas, no rasgos conservados directamente."
+        }
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/allosaurus-fragilis"
+}

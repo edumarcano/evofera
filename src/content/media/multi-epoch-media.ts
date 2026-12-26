@@ -2,49 +2,6 @@ import type { MediaAssetRecord } from '@/lib/schemas/science';
 
 export const MULTI_EPOCH_MEDIA_ASSETS: MediaAssetRecord[] = [
   {
-    id: 'allosaurus-fragilis-paleoart',
-    kind: 'paleoart',
-    src: '/media/species/allosaurus-fragilis.webp',
-    alt: {
-      en: 'Living reconstruction of Allosaurus fragilis moving across a semi-arid Late Jurassic Morrison floodplain savanna.',
-      es: 'Reconstrucción en vida de Allosaurus fragilis desplazándose por una sabana semiárida de llanura aluvial de Morrison del Jurásico Tardío.',
-    },
-    aspectHint: 'landscape',
-    caption: {
-      en: 'Provisional AI-generated concept illustration of Allosaurus fragilis in Late Jurassic Morrison Formation lowlands.',
-      es: 'Ilustración conceptual provisional generada con IA de Allosaurus fragilis en las tierras bajas de la Formación Morrison del Jurásico Tardío.',
-    },
-    isConceptIllustration: true,
-    legalRights: {
-      license: 'CC BY 4.0',
-      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      creator: 'Evofera Concept Illustration (Reference-Guided)',
-      sourceUrl: 'https://doi.org/10.7717/peerj.7803',
-      attributionRequired: true,
-      attributionText:
-        'Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Chure & Loewen (2020) and USNM PAL 4734 Morrison osteology.',
-      derivativesPermitted: true,
-    },
-    scientificEvaluation: {
-      status: 'inferred',
-      verificationState: 'provisional',
-      evidenceBasis:
-        'Provisional reference-guided concept illustration grounded in Allosaurus fragilis lacrimal crest morphology, three-fingered forelimb proportions, and Morrison Formation paleoecology.',
-      citations: [
-        {
-          label:
-            'Chure, D. J., & Loewen, M. A. (2020). Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America. PeerJ, 8, e7803.',
-          url: 'https://doi.org/10.7717/peerj.7803',
-          year: 2020,
-        },
-      ],
-      notes: {
-        en: 'Skin texture, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.',
-        es: 'La textura de la piel, la coloración y la vegetación atmosférica son inferencias artísticas y no rasgos preservados directamente.',
-      },
-    },
-  },
-  {
     id: 'stegosaurus-stenops-paleoart',
     kind: 'paleoart',
     src: '/media/species/stegosaurus-stenops.webp',
