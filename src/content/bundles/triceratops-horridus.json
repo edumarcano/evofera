@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "61906defb9669b7f9c17a12a5b72c1f0ccf44a00330648291f03602f5d397f2e",
+  "localizedBundleDigest": "9043091eae1efbc3645b5a7440d85de548de744312c2955c56c179073a5191eb",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -490,7 +490,7 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "Curated legacy Smithsonian NMNH catalog reference (USNM V 2100); automated retrieval of the ARK URL returns a collections search interface rather than structured specimen metadata, and mapped coordinates represent the generalized Niobrara County centroid.",
+        "evidenceBasis": "Curated legacy Smithsonian NMNH catalog reference (USNM V 2100); automated retrieval of the ARK URL returns a collections search interface rather than structured specimen metadata. Mapped coordinates [-104.47, 43.06] match the rounded U.S. Census TIGERweb Niobrara County internal point (GEOID 56027).",
         "citations": [
           {
             "label": "Smithsonian National Museum of Natural History (NMNH) Catalog Record: USNM V 2100",
@@ -500,11 +500,16 @@
             "label": "Horner and Goodwin, 2006",
             "url": "https://doi.org/10.1098/rspb.2006.3643",
             "year": 2006
+          },
+          {
+            "label": "U.S. Census Bureau (2026). TIGERweb Wyoming county geographic identifiers and centroids.",
+            "url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs26/tigerweb_acs26_county_wy.html",
+            "year": 2026
           }
         ],
         "notes": {
-          "en": "Automated verification could not parse structured catalog metadata from the Smithsonian search interface. Mapped coordinates represent the generalized Niobrara County centroid reflecting historic Converse County collection records, not restricted quarry coordinates.",
-          "es": "La verificación automatizada no pudo analizar metadatos estructurados del catálogo en la interfaz de búsqueda del Smithsonian. Las coordenadas asignadas representan el centroide generalizado del condado de Niobrara, correspondiente a registros históricos de recolección del condado de Converse, y no coordenadas restringidas de la cantera."
+          "en": "Automated verification could not parse structured catalog metadata from the Smithsonian search interface. Mapped coordinates [-104.47, 43.06] match the rounded U.S. Census TIGERweb internal point for Niobrara County (GEOID 56027: INTPTLON -104.4683727, INTPTLAT +43.0621590; geographic centroid CENTLON -104.4753734, CENTLAT +43.0556992), reflecting historic Converse County collection records rather than restricted quarry coordinates.",
+          "es": "La verificación automatizada no pudo analizar metadatos estructurados del catálogo en la interfaz de búsqueda del Smithsonian. Las coordenadas asignadas [-104.47, 43.06] coinciden con el punto interno redondeado de TIGERweb del Censo de EE. UU. para el condado de Niobrara (GEOID 56027: INTPTLON -104.4683727, INTPTLAT +43.0621590; centroide geográfico CENTLON -104.4753734, CENTLAT +43.0556992), correspondiente a registros históricos de recolección del condado de Converse y no a coordenadas restringidas de la cantera."
         }
       }
     }

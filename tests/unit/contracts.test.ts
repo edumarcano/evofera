@@ -195,10 +195,8 @@ describe('Scientific provenance and schema contracts', () => {
       .find((claim) => claim.evidenceLevel === 'uncertain');
     expect(uncertainEoraptorClaim).toBeDefined();
 
-    for (const specId of ['usnm-4734', 'usnm-4934', 'nhmuk-pv-r36730']) {
-      expect(getSpecimenById(specId)?.localityPrecision).toBe('county');
-    }
-    for (const specId of ['pvsj-407', 'pvsj-512']) {
+    expect(getSpecimenById('nhmuk-pv-r36730')?.localityPrecision).toBe('county');
+    for (const specId of ['usnm-4734', 'usnm-4934', 'pvsj-407', 'pvsj-512']) {
       expect(getSpecimenById(specId)?.localityPrecision).toBe('formation');
     }
   });

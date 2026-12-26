@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "aa71d04fa6f6dd594fc4b83cde49b868e92daa8b421284e7a276c647224c79f6",
+  "localizedBundleDigest": "12eb8e49174b9227ccf7b7ebc25282bb781c493066434b6572162cfae070307b",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -66,8 +66,8 @@
         }
       ],
       "notes": {
-        "en": "The PBDB occurrence bracket is 233.6–227.3 Ma. It overlaps the regional display window of 231.4–227.3 Ma. The 230 Ma snapshot represents that broader interval without establishing the exact age of the fossil. The hero illustration is a provisional model reconstruction. Its visual accuracy and asset-specific CC BY 4.0 provenance await independent verification.",
-        "es": "El intervalo de presencia en PBDB es 233.6–227.3 Ma. Se superpone con la ventana regional de visualización de 231.4–227.3 Ma. La instantánea de 230 Ma representa ese intervalo más amplio, pero no establece la edad exacta del fósil. La ilustración principal es una reconstrucción provisional basada en un modelo. Su precisión visual y la procedencia específica del recurso bajo CC BY 4.0 aún requieren verificación independiente."
+        "en": "The PBDB occurrence bracket is 233.6–227.3 Ma. The documented Ischigualasto Basin regional display window is 231.4–225.9 Ma, overlapping the PBDB bracket across 231.4–227.3 Ma. The 230 Ma snapshot represents that broader interval without establishing the exact age of the fossil. The hero illustration is a provisional model reconstruction. Its visual accuracy and asset-specific CC BY 4.0 provenance await independent verification.",
+        "es": "El intervalo de presencia en PBDB es 233.6–227.3 Ma. La ventana regional de visualización documentada para la cuenca de Ischigualasto es 231.4–225.9 Ma y se superpone con el intervalo de PBDB en 231.4–227.3 Ma. La instantánea de 230 Ma representa ese intervalo más amplio, pero no establece la edad exacta del fósil. La ilustración principal es una reconstrucción provisional basada en un modelo. Su precisión visual y la procedencia específica del recurso bajo CC BY 4.0 aún requieren verificación independiente."
       }
     }
   },
