@@ -12,6 +12,10 @@ import type {
 import type { ResearchDraft } from '../../../scripts/research/schemas/draft';
 import { ClaimTraceabilitySchema } from '../../../scripts/research/schemas/evidence';
 import { verifyStrictJsonSchema } from '../../../scripts/research/schemas/strict';
+import {
+  DEFAULT_STAGE_TIMEOUTS_MS,
+  resolvePipelineConfig,
+} from '../../../scripts/research/config/defaults';
 import { citationLookup } from '../../../scripts/research/verify/citations';
 import { runProvenanceGate } from '../../../scripts/research/verify/provenance-gate';
 import {
@@ -1771,5 +1775,173 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
         (issue) => issue.includes('map_layer') && issue.includes('observed')
       )
     ).toBe(true);
+  });
+
+  it('accepts full bibliographic APA citation labels matching authoritative author/year while still rejecting mismatches', () => {
+    const cases: Array<{
+      label: string;
+      doi: string;
+      authors: string[];
+      year: number;
+      expectedPass: boolean;
+    }> = [
+      {
+        label:
+          'Carr, T. D. (2020). A high-resolution growth series of Tyrannosaurus rex obtained from multiple lines of evidence. PeerJ, 8, e9192.',
+        doi: '10.7717/peerj.9192',
+        authors: ['Carr'],
+        year: 2020,
+        expectedPass: true,
+      },
+      {
+        label:
+          'Bates, K. T., & Falkingham, P. L. (2012). Estimating maximum bite performance in Tyrannosaurus rex using multi-body dynamics. Biology Letters, 8(4), 660–664.',
+        doi: '10.1098/rsbl.2012.0056',
+        authors: ['Bates', 'Falkingham'],
+        year: 2012,
+        expectedPass: true,
+      },
+      {
+        label:
+          'Erickson, G. M., Van Kirk, S. D., Su, J., Levenston, M. E., Caler, W. E., & Carter, D. R. (1996). Bite-force estimation for Tyrannosaurus rex from tooth-marked bones. Nature, 382, 706–708.',
+        doi: '10.1038/382706a0',
+        authors: ['Erickson', 'Van Kirk', 'Su'],
+        year: 1996,
+        expectedPass: true,
+      },
+      {
+        label:
+          'Erickson, G. M., et al. (1996). Bite-force estimation for Tyrannosaurus rex from tooth-marked bones. Nature, 382, 706–708.',
+        doi: '10.1038/382706a0',
+        authors: ['Erickson', 'Van Kirk', 'Su'],
+        year: 1996,
+        expectedPass: true,
+      },
+      {
+        label:
+          'DePalma, R. A., Burnham, D. A., Martin, L. D., Rothschild, B. M., & Larson, P. L. (2013). Physical evidence of predatory behavior in Tyrannosaurus rex. PNAS, 110(31), 12560–12564.',
+        doi: '10.1073/pnas.1216534110',
+        authors: ['DePalma', 'Burnham', 'Martin'],
+        year: 2013,
+        expectedPass: true,
+      },
+      {
+        label:
+          'Brochu, C. A. (2003). Osteology of Tyrannosaurus rex. Journal of Vertebrate Paleontology, 22(sup4), 1–138.',
+        doi: '10.1080/02724634.2003.10010947',
+        authors: ['Brochu'],
+        year: 2003,
+        expectedPass: true,
+      },
+      {
+        label: 'Smith, T. D. (2020). Wrong first author. PeerJ, 8, e9192.',
+        doi: '10.7717/peerj.9192',
+        authors: ['Carr'],
+        year: 2020,
+        expectedPass: false,
+      },
+      {
+        label: 'Carr, T. D. (2021). Wrong year. PeerJ, 8, e9192.',
+        doi: '10.7717/peerj.9192',
+        authors: ['Carr'],
+        year: 2020,
+        expectedPass: false,
+      },
+      {
+        label: 'Bates, K. T., & Smith, P. L. (2012). Wrong second author. Biology Letters.',
+        doi: '10.1098/rsbl.2012.0056',
+        authors: ['Bates', 'Falkingham'],
+        year: 2012,
+        expectedPass: false,
+      },
+      {
+        label: 'Carr, T. D., & Smith, A. (2020). Extra author on single-author paper. PeerJ.',
+        doi: '10.7717/peerj.9192',
+        authors: ['Carr'],
+        year: 2020,
+        expectedPass: false,
+      },
+      {
+        label: 'Erickson, G. M., & Van Kirk, S. D. (1996). Missing third author. Nature.',
+        doi: '10.1038/382706a0',
+        authors: ['Erickson', 'Van Kirk', 'Su'],
+        year: 1996,
+        expectedPass: false,
+      },
+    ];
+
+    for (const c of cases) {
+      const url = `https://doi.org/${c.doi}`;
+      const draft = buildSampleDraft({
+        citations: [{ label: c.label, url, doi: c.doi, year: c.year }],
+      });
+      draft.summary.scientificEvaluation.citations = [{ label: c.label, url }];
+      draft.story.chapters[0]!.claims[0]!.citations = [{ label: c.label, url }];
+      draft.specimens[0]!.scientificEvaluation.citations = [{ label: c.label, url }];
+
+      const gate = runProvenanceGate(draft, {
+        mediaAssets: buildValidMediaAssets(),
+        groundedSourceUrls: [
+          'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+        ],
+        evidence: {
+          speciesSlug: 'tyrannosaurus-rex',
+          binomialName: 'Tyrannosaurus rex',
+          targetSnapshotId: 'maastrichtian-70ma',
+          cacheDir: makeTempDir('evofera-verify-apa-'),
+          retrievedAt: new Date().toISOString(),
+          counterEvidenceQuery: '"Tyrannosaurus rex"',
+          pbdb: null,
+          doiChecks: [
+            {
+              doi: c.doi,
+              validFormat: true,
+              crossrefFound: true,
+              openalexFound: true,
+              title: 'Authoritative Source',
+              year: c.year,
+              journal: 'Journal',
+              authors: c.authors,
+              resolvedUrl: url,
+              oaStatus: 'open',
+              accessStatus: 'open_access',
+              retrievedContentLevel: 'abstract',
+              pdfExtractionStatus: 'not_applicable',
+              contentSha256: 'a'.repeat(64),
+              extractedCharCount: 500,
+              excerpt: 'Excerpt.',
+              sourceId: 'src-test',
+            },
+          ],
+          primaryUrlChecks: [],
+          counterEvidence: [],
+          groundedSourceUrls: [url],
+          sourcesManifest: {
+            schemaVersion: 1,
+            speciesSlug: 'tyrannosaurus-rex',
+            generatedAt: new Date().toISOString(),
+            sources: [],
+          },
+          sourcesManifestDigest: 'b'.repeat(64),
+          evidenceBlocks: [],
+          notes: [],
+        },
+      });
+
+      expect(gate.ungroundedCitations === 0, `${c.label} (expected pass=${c.expectedPass})`).toBe(
+        c.expectedPass
+      );
+    }
+  });
+
+  it('uses a 420s default verify stage timeout and honors EVOFERA_VERIFY_TIMEOUT_MS', () => {
+    expect(DEFAULT_STAGE_TIMEOUTS_MS.verify).toBe(420_000);
+    expect(
+      resolvePipelineConfig({ env: { EVOFERA_VERIFY_TIMEOUT_MS: '540000' } }).stageTimeoutsMs
+        .verify
+    ).toBe(540_000);
+    expect(
+      resolvePipelineConfig({ env: { EVOFERA_VERIFY_TIMEOUT_MS: '0' } }).stageTimeoutsMs.verify
+    ).toBe(420_000);
   });
 });

@@ -59,7 +59,7 @@ export class PrimaryFetchLimitError extends Error {
 const DEFAULT_USER_AGENT = 'EvoferaResearch/0.2 (https://evofera.org; research-ingest)';
 const DEFAULT_TIMEOUT_MS = 20_000;
 const DEFAULT_MAX_BYTES = 15 * 1024 * 1024;
-const DEFAULT_MAX_REDIRECTS = 5;
+const DEFAULT_MAX_REDIRECTS = 8;
 const DEFAULT_MAX_TEXT_CHARS = 120_000;
 
 function ipv4ToUint32(ip: string): number | null {

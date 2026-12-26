@@ -137,6 +137,43 @@ describe('primary-fetch SSRF guards, sanitization, and PDF classification', () =
         maxRedirects: 5,
       })
     ).rejects.toThrow(PrimaryFetchLimitError);
+
+    // Default redirect cap allows multi-hop ARK resolvers (e.g. 7 hops) while still capping > 8
+    let sevenHops = 0;
+    const sevenHopResolver = vi.fn(async () => {
+      sevenHops += 1;
+      if (sevenHops <= 7) {
+        return new Response(null, {
+          status: 302,
+          headers: { Location: `https://example.org/ark-hop-${sevenHops}` },
+        });
+      }
+      return new Response('Resolved specimen record', {
+        status: 200,
+        headers: { 'content-type': 'text/plain' },
+      });
+    });
+    const resolved = await fetchSafePrimarySource('https://example.org/ark-start', {
+      fetchImpl: sevenHopResolver,
+      lookupImpl: publicDnsLookup,
+    });
+    expect(resolved.status).toBe(200);
+    expect(resolved.finalUrl).toBe('https://example.org/ark-hop-7');
+
+    let nineHops = 0;
+    const nineHopResolver = vi.fn(async () => {
+      nineHops += 1;
+      return new Response(null, {
+        status: 302,
+        headers: { Location: `https://example.org/too-many-${nineHops}` },
+      });
+    });
+    await expect(
+      fetchSafePrimarySource('https://example.org/too-many-start', {
+        fetchImpl: nineHopResolver,
+        lookupImpl: publicDnsLookup,
+      })
+    ).rejects.toThrow(PrimaryFetchLimitError);
   });
 
   it('enforces maxBytes limit and strips control chars & prompt-injection markers', async () => {

@@ -3,8 +3,8 @@ import type { MediaAssetRecord } from '../../../src/lib/schemas/science';
 import {
   DEFAULT_MAX_FOLLOW_UP_REQUESTS,
   DEFAULT_MAX_FOLLOW_UP_ROUNDS,
-  DEFAULT_STAGE_TIMEOUTS_MS,
   resolveModelConfig,
+  resolvePipelineConfig,
   type RoleModelOverrides,
 } from '../config/defaults';
 import { wrapUntrustedEvidence } from '../ingest/primary-fetch';
@@ -488,7 +488,10 @@ export async function verifySpeciesDraft(
     env: options.env,
     json: options.configJson,
   });
-  const timeoutMs = options.timeoutMs ?? DEFAULT_STAGE_TIMEOUTS_MS.verify;
+  const timeoutMs =
+    options.timeoutMs ??
+    resolvePipelineConfig({ env: options.env, json: options.configJson }).stageTimeoutsMs
+      .verify;
   const maxRetries = options.maxRetries ?? 1;
   const maxFollowUpRounds = Math.max(
     0,
