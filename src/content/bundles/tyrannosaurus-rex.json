@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "e4a970ebcf5b4721b5acef1db8c3734543f088debf07f91fe8ab22fd021e0c3b",
+  "localizedBundleDigest": "bfe8824b02b592109e1648d38292cf28073c416e4e0113239f7889a28b8b90b5",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -30,6 +30,57 @@
       "en": "A tooth lodged in a surviving dinosaur’s tail reveals a hunter. Fractured bones reveal what its jaws could do.",
       "es": "Un diente alojado en la cola de un dinosaurio que sobrevivió revela a un cazador. Los huesos fracturados muestran lo que podían hacer sus mandíbulas."
     },
+    "wowFact": {
+      "en": "A broken T. rex tooth healed inside a living plant-eater’s tail, and its rear teeth concentrated enough force to fracture solid bone.",
+      "es": "Un diente roto de T. rex cicatrizó dentro de la cola de un dinosaurio herbívoro vivo, y sus dientes posteriores concentraban fuerza suficiente para fracturar hueso macizo."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Age window",
+          "es": "Ventana temporal"
+        },
+        "value": {
+          "en": "72.2–66 Ma",
+          "es": "72.2–66 Ma"
+        },
+        "analogy": {
+          "en": "Core Lancian finds ~68–66 Ma",
+          "es": "Hallazgos principales ~68–66 Ma"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Hatchling → adult",
+          "es": "Cría → adulto"
+        },
+        "value": {
+          "en": "~2.5 kg → 6–8+ t",
+          "es": "~2.5 kg → 6–8+ t"
+        },
+        "analogy": {
+          "en": "Smaller than a house cat to ~4–6 compact cars",
+          "es": "Menor que un gato doméstico hasta ~4–6 autos compactos"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Rear-tooth bite",
+          "es": "Mordida posterior"
+        },
+        "value": {
+          "en": "35–57 kN",
+          "es": "35–57 kN"
+        },
+        "analogy": {
+          "en": "Force of ~3.6–5.8 t resting on one tooth",
+          "es": "Fuerza de ~3.6–5.8 t sobre un solo diente"
+        },
+        "evidenceLevel": "model_reconstruction"
+      }
+    ],
     "distinguishingFeature": {
       "en": "A deep adult skull and robust teeth helped T. rex concentrate enormous forces on small areas of bone.",
       "es": "El cráneo profundo y los dientes robustos de los adultos ayudaban a T. rex a concentrar fuerzas enormes en zonas pequeñas del hueso."
@@ -97,6 +148,72 @@
       "en": "Near the end of the Cretaceous, T. rex lived among the rivers and floodplains of western North America. A healed wound records an encounter with living prey. A nearly complete skull reveals the architecture of its jaws. Inside its leg bones, microscopic growth marks have prompted scientists to reconsider how long it took to become a giant.",
       "es": "Hacia el final del Cretácico, T. rex vivía entre los ríos y las llanuras de inundación del oeste de Norteamérica. Una herida cicatrizada registra un encuentro con una presa viva. Un cráneo casi completo revela la arquitectura de sus mandíbulas. Las marcas microscópicas de crecimiento en sus huesos de las patas han llevado a los científicos a reconsiderar cuánto tardaba en alcanzar un tamaño gigante."
     },
+    "heroWidgets": [
+      {
+        "id": "trex-adult-mass-vs-car",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How heavy was an adult T. rex?",
+          "es": "¿Cuánto pesaba un T. rex adulto?"
+        },
+        "metric": "mass_kg",
+        "subjectMin": 6000,
+        "subjectMax": 8000,
+        "unit": "kg",
+        "referenceObjectKey": "compact_car",
+        "analogyText": {
+          "en": "Modeled adult weights span roughly 4 to 6 compact cars (~1,400 kg each), after starting life near 2.5 kg—lighter than a typical house cat.",
+          "es": "El peso estimado de un adulto equivale aproximadamente a entre 4 y 6 autos compactos (~1,400 kg cada uno), tras nacer con cerca de 2.5 kg, menos que un gato doméstico típico."
+        },
+        "evidenceLevel": "inferred",
+        "note": {
+          "en": "MOR 555 was restored near 6,000 kg (Farlow et al., 1995); earlier growth models exceed 8,000 kg depending on reconstructed body outline.",
+          "es": "MOR 555 fue estimado cerca de 6,000 kg (Farlow et al., 1995); modelos de crecimiento anteriores superan los 8,000 kg según el contorno corporal reconstruido."
+        },
+        "citations": [
+          {
+            "label": "Farlow et al., 1995",
+            "url": "https://doi.org/10.1080/02724634.1995.10011257",
+            "year": 1995
+          },
+          {
+            "label": "Longrich et al., 2026",
+            "url": "https://doi.org/10.3390/biology15131090",
+            "year": 2026
+          }
+        ]
+      },
+      {
+        "id": "trex-b-rex-bonus",
+        "kind": "reveal_card",
+        "mode": "fun_fact",
+        "prompt": {
+          "en": "A hidden clue inside a leg bone suggests one T. rex was laying eggs",
+          "es": "Una pista oculta dentro de un hueso de la pata sugiere que una T. rex ponía huevos"
+        },
+        "reveal": {
+          "en": "Inside the marrow cavity of MOR 1125 (“B-rex”), scientists found tissue matching medullary bone, a specialized calcium-rich layer living birds form inside leg bones only during egg production. Its structure and chemistry support interpreting this skeleton as a reproductively active female.",
+          "es": "Dentro de la cavidad medular de MOR 1125 («B-rex»), los científicos hallaron tejido compatible con hueso medular, una capa rica en calcio que las aves actuales forman en los huesos de las patas solo durante la producción de huevos. Su estructura y química respaldan interpretar este esqueleto como una hembra reproductivamente activa."
+        },
+        "analogy": {
+          "en": "Think of medullary bone as a temporary calcium pantry hidden inside the thigh bone—something outside skeletal shape alone cannot reveal.",
+          "es": "Imagina el hueso medular como una despensa temporal de calcio escondida dentro del fémur, algo que la forma externa del esqueleto no puede revelar por sí sola."
+        },
+        "evidenceLevel": "inferred",
+        "citations": [
+          {
+            "label": "Schweitzer et al., 2005",
+            "url": "https://doi.org/10.1126/science.1112158",
+            "year": 2005
+          },
+          {
+            "label": "Schweitzer et al., 2016",
+            "url": "https://doi.org/10.1038/srep23099",
+            "year": 2016
+          }
+        ]
+      }
+    ],
     "chapters": [
       {
         "id": "growth-and-nanotyrannus-debate",
@@ -180,6 +297,112 @@
               {
                 "label": "Longrich et al., 2026",
                 "url": "https://doi.org/10.3390/biology15131090",
+                "year": 2026
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "trex-growth-curve",
+            "kind": "growth_arc",
+            "title": {
+              "en": "From hatchling to giant—with a disputed middle chapter",
+              "es": "De cría a gigante, con un capítulo intermedio en debate"
+            },
+            "unitLabel": {
+              "en": "Illustrative relative scale",
+              "es": "Escala relativa ilustrativa"
+            },
+            "stages": [
+              {
+                "label": {
+                  "en": "Hatchling",
+                  "es": "Cría"
+                },
+                "ageLabel": {
+                  "en": "< 1 yr",
+                  "es": "< 1 año"
+                },
+                "sizeLabel": {
+                  "en": "~2.5 kg",
+                  "es": "~2.5 kg"
+                },
+                "relativeScale": 0.08,
+                "detail": {
+                  "en": "Rare bones attributed to a hatchling yield an estimated mass near 2.5 kg. Because so few young fossils survive, typical hatchling size remains uncertain.",
+                  "es": "Huesos raros atribuidos a una cría arrojan una masa estimada cercana a 2.5 kg. Al conservarse tan pocos fósiles juveniles, el tamaño típico al nacer sigue siendo incierto."
+                },
+                "evidenceLevel": "inferred"
+              },
+              {
+                "label": {
+                  "en": "Small tyrannosaurs",
+                  "es": "Tiranosaurios pequeños"
+                },
+                "ageLabel": {
+                  "en": "Debated",
+                  "es": "En debate"
+                },
+                "sizeLabel": {
+                  "en": "Identity uncertain",
+                  "es": "Identidad incierta"
+                },
+                "relativeScale": 0.42,
+                "uncertainZone": true,
+                "detail": {
+                  "en": "Some researchers interpret small skeletons as immature T. rex, while Longrich and Saitta (2024) and Zanno and Napoli (2025) present evidence for a distinct, coexisting Nanotyrannus.",
+                  "es": "Algunos investigadores interpretan estos esqueletos pequeños como T. rex inmaduros, mientras que Longrich y Saitta (2024) y Zanno y Napoli (2025) aportan indicios de un Nanotyrannus distinto y coexistente."
+                },
+                "evidenceLevel": "uncertain"
+              },
+              {
+                "label": {
+                  "en": "Large adults",
+                  "es": "Adultos grandes"
+                },
+                "ageLabel": {
+                  "en": "~20–40 yr modeled",
+                  "es": "~20–40 años (modelo)"
+                },
+                "sizeLabel": {
+                  "en": "6–8+ t",
+                  "es": "6–8+ t"
+                },
+                "relativeScale": 1,
+                "detail": {
+                  "en": "Earlier models reached above 8,000 kg in about two decades. The preferred 2026 model places maximum size closer to 35–40 years across the T. rex species complex.",
+                  "es": "Modelos anteriores superaban los 8,000 kg en unas dos décadas. El modelo preferido de 2026 sitúa el tamaño máximo cerca de los 35–40 años para el complejo de especies de T. rex."
+                },
+                "evidenceLevel": "inferred"
+              }
+            ],
+            "debateNote": {
+              "en": "Bar heights show qualitative progression for visual clarity, not exact anatomical silhouettes. The dashed amber bar marks specimens whose taxonomic placement remains actively debated.",
+              "es": "La altura de las barras muestra una progresión cualitativa, no siluetas anatómicas exactas. La barra ámbar discontinua señala especímenes cuya clasificación sigue en debate activo."
+            }
+          },
+          {
+            "id": "trex-2026-growth-question",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Why did a 2026 study stretch T. rex’s growing-up years?",
+              "es": "¿Por qué un estudio de 2026 alargó el periodo de crecimiento de T. rex?"
+            },
+            "reveal": {
+              "en": "Researchers counted every visible growth mark across 17 individuals, including faint bands visible only under polarized light. Including those extra marks slowed the modeled growth spurt and pushed full adult size closer to 35–40 years.",
+              "es": "Los investigadores contaron todas las marcas de crecimiento visibles en 17 individuos, incluidas bandas tenues visibles solo con luz polarizada. Incluir esas marcas adicionales redujo el pico de crecimiento modelado y acercó la talla adulta máxima a los 35–40 años."
+            },
+            "analogy": {
+              "en": "Like inspecting fainter tree rings with better lighting: spotting extra rings changes the estimated age.",
+              "es": "Como observar anillos de árbol más tenues con mejor luz: detectar anillos adicionales cambia la edad estimada."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "citations": [
+              {
+                "label": "Woodward et al., 2026",
+                "url": "https://doi.org/10.7717/peerj.20469",
                 "year": 2026
               }
             ]
@@ -279,6 +502,71 @@
                 "year": 2017
               }
             ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "trex-bite-force-models",
+            "kind": "range_meter",
+            "title": {
+              "en": "Two ways scientists modeled T. rex’s bite force",
+              "es": "Dos formas de modelar la fuerza de mordida de T. rex"
+            },
+            "unit": "kN",
+            "entries": [
+              {
+                "label": {
+                  "en": "Bone-fragmentation model",
+                  "es": "Modelo de fragmentación ósea"
+                },
+                "min": 8.5,
+                "max": 34.5,
+                "analogy": {
+                  "en": "Downward force of roughly 0.9–3.5 metric tons",
+                  "es": "Fuerza equivalente a ~0.9–3.5 toneladas métricas"
+                },
+                "sourceNote": {
+                  "en": "Gignac & Erickson, 2017 (8,526–34,522 N)",
+                  "es": "Gignac y Erickson, 2017 (8,526–34,522 N)"
+                },
+                "evidenceLevel": "model_reconstruction"
+              },
+              {
+                "label": {
+                  "en": "Sustained rear-tooth bite",
+                  "es": "Mordida sostenida en diente posterior"
+                },
+                "min": 35,
+                "max": 57,
+                "analogy": {
+                  "en": "Downward force of roughly 3.6–5.8 metric tons",
+                  "es": "Fuerza equivalente a ~3.6–5.8 toneladas métricas"
+                },
+                "sourceNote": {
+                  "en": "Bates & Falkingham, 2012",
+                  "es": "Bates y Falkingham, 2012"
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": true
+              }
+            ],
+            "note": {
+              "en": "Illustrative weight conversion uses 1 kN ≈ 102 kgf. Each bar spans the full modeled min–max range because the two studies simulated different biting setups.",
+              "es": "La conversión ilustrativa usa 1 kN ≈ 102 kgf. Cada barra muestra el rango completo mínimo–máximo porque ambos estudios simularon escenarios de mordida distintos."
+            }
+          },
+          {
+            "id": "trex-tooth-pressure",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "718–2,974 MPa",
+              "es": "718–2,974 MPa"
+            },
+            "subtext": {
+              "en": "Modeled pressure where teeth met bone—roughly 7,000 to 29,000 times normal sea-level air pressure (~0.101 MPa). Thick, sturdy teeth helped spread cracks through bone.",
+              "es": "Presión modelada en el contacto entre diente y hueso: entre ~7,000 y 29,000 veces la presión atmosférica al nivel del mar (~0.101 MPa). Los dientes gruesos y robustos ayudaban a propagar grietas en el hueso."
+            },
+            "evidenceLevel": "model_reconstruction"
           }
         ],
         "kind": "biomechanics",
@@ -392,6 +680,33 @@
             ]
           }
         ],
+        "widgets": [
+          {
+            "id": "trex-hunter-scavenger-reveal",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Hunter or scavenger—what does one healed tail bone settle?",
+              "es": "¿Cazador o carroñero? ¿Qué resuelve una sola cola cicatrizada?"
+            },
+            "reveal": {
+              "en": "Two fused duck-billed dinosaur tail vertebrae trap a broken T. rex tooth surrounded by healed bone. Healing only happens in a living animal, providing strong evidence of active hunting—even though other fossils show T. rex also fed on carcasses.",
+              "es": "Dos vértebras caudales fusionadas de un hadrosaurio atrapan un diente roto de T. rex rodeado de hueso cicatrizado. La cicatrización solo ocurre en un animal vivo, lo que aporta sólida evidencia de caza activa, aunque otros fósiles muestran que T. rex también carroñeaba."
+            },
+            "analogy": {
+              "en": "It behaves like a fossilized receipt showing the prey got away alive—and lived long enough to heal around the tooth.",
+              "es": "Funciona como un recibo fósil de que la presa escapó con vida y sobrevivió el tiempo suficiente para cicatrizar alrededor del diente."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "DePalma et al., 2013",
+                "url": "https://doi.org/10.1073/pnas.1216534110",
+                "year": 2013
+              }
+            ]
+          }
+        ],
         "kind": "ecology",
         "coexistingTaxaNote": {
           "en": "Across the regional sample, duck-billed dinosaurs occurred more often in sandstone associated with rivers. Horned dinosaurs occurred more often in floodplain mudstone. T. rex fossils occur in both settings. The healed tail wound connects this predator directly to a living hadrosaur. How often T. rex scavenged remains unknown.",
@@ -460,6 +775,103 @@
                 "label": "Schweitzer et al., 2016",
                 "url": "https://doi.org/10.1038/srep23099",
                 "year": 2016
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "trex-adult-anatomy-overview",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What key adult skeletons actually preserve",
+              "es": "Qué conservan realmente los esqueletos adultos clave"
+            },
+            "specimenLabel": {
+              "en": "Qualitative synthesis (Sue, MOR 555, MOR 1125)",
+              "es": "Síntesis cualitativa (Sue, MOR 555, MOR 1125)"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "recovered",
+                "note": {
+                  "en": "CT scans of Sue map palate and braincase cavities.",
+                  "es": "Tomografías de Sue registran el paladar y la caja craneana."
+                }
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "recovered",
+                "note": {
+                  "en": "Robust tooth crowns and feeding traces are well documented.",
+                  "es": "Coronas dentales robustas y marcas de mordida documentadas."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "Adult skeletons anchor body-proportion and mass models.",
+                  "es": "Esqueletos adultos sustentan los modelos de masa y proporciones."
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "recovered",
+                "note": {
+                  "en": "MOR 1125 hindlimbs preserve medullary-like internal tissue.",
+                  "es": "Las patas traseras de MOR 1125 conservan tejido interno medular."
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "partial",
+                "note": {
+                  "en": "Present across key mounts, though soft-tissue outlines are modeled.",
+                  "es": "Presente en montajes clave; el tejido blando se reconstruye."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "Major vertebrae guide balance; distal tips vary across restorations.",
+                  "es": "Vértebras principales guían el equilibrio; los extremos varían."
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "unknown",
+                "note": {
+                  "en": "Adult skin extent and coloration remain artistic inferences.",
+                  "es": "La cubierta cutánea y coloración adultas siguen siendo inferencias."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "Qualitative overview of anatomical regions referenced by this story—not an exact bone-count completeness percentage.",
+              "es": "Panorama cualitativo de las regiones anatómicas citadas en esta historia, no un porcentaje exacto de huesos conservados."
+            }
+          },
+          {
+            "id": "trex-sue-ct-closer-look",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "What CT scans uncovered hidden inside Sue’s skull",
+              "es": "Qué descubrieron las tomografías dentro del cráneo de Sue"
+            },
+            "reveal": {
+              "en": "High-resolution scans exposed fused palate bones (vomers) in the roof of Sue’s mouth and intricate hollow chambers inside the face and braincase—internal anatomy completely invisible from outside a mounted museum skeleton.",
+              "es": "Las tomografías de alta resolución revelaron vómeres fusionados en el paladar y cámaras huecas intrincadas dentro de la cara y la caja craneana, una anatomía interna invisible desde fuera de un montaje museístico."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Brochu, 2003",
+                "url": "https://doi.org/10.1080/02724634.2003.10010947",
+                "year": 2003
               }
             ]
           }
