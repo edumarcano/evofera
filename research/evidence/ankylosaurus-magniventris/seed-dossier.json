@@ -1,0 +1,932 @@
+{
+  "speciesSlug": "ankylosaurus-magniventris",
+  "binomialName": "Ankylosaurus magniventris",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "ageRangeMa": [
+    72.2,
+    66
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      72.2,
+      66
+    ],
+    "primaryWindowMa": [
+      72.2,
+      66
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US",
+      "CA"
+    ],
+    "matchedFormations": [
+      "Hell Creek",
+      "Lance",
+      "Scollard",
+      "Ferris",
+      "Frenchman"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [72.2, 66] Ma overlaps target region [68, 66] Ma (countries=US,CA; formations=Hell Creek,Lance,Scollard,Ferris,Frenchman; paleocoords=15/15).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 15,
+    "paleoCoordTotalCount": 15,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 15,
+    "reasons": [
+      "Primary window [72.2, 66] Ma overlaps target region [68, 66] Ma (countries=US,CA; formations=Hell Creek,Lance,Scollard,Ferris,Frenchman; paleocoords=15/15)."
+    ]
+  },
+  "formations": [
+    "Hell Creek",
+    "Lance",
+    "Scollard",
+    "Ferris",
+    "Frenchman"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "139340",
+      "collectionNo": "11931",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "paleoLonLat": [
+        -79.77,
+        54.6
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=139340&show=coords,loc,strat,ages,ref",
+      "notes": "B. Brown. 1908. The Ankylosauridae, a new family of armored dinosaurs from the Upper Cretaceous. Bulletin of the American Museum of Natural History 24(12):187-201"
+    },
+    {
+      "id": "464381",
+      "collectionNo": "14514",
+      "localityName": "Sweetwater, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -108.668,
+        41.568
+      ],
+      "paleoLonLat": [
+        -85.59,
+        49.23
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=464381&show=coords,loc,strat,ages,ref",
+      "notes": "B. H. Breithaupt. 1982. Paleontology and paleoecology of the Lance Formation (Maastrichtian), east flank of Rock Springs Uplift, Sweetwater County, Wyoming. Contributions to Geology, University of Wyoming 21(2):123-151"
+    },
+    {
+      "id": "464436",
+      "collectionNo": "14534",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -107.1,
+        47.567
+      ],
+      "paleoLonLat": [
+        -80.4,
+        54.64
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=464436&show=coords,loc,strat,ages,ref",
+      "notes": "K. Carpenter. 1982. Baby dinosaurs from the Late Cretaceous Lance and Hell Creek formations and a description of a new species of theropod. Contributions to Geology, University of Wyoming 20(2):123-134"
+    },
+    {
+      "id": "464518",
+      "collectionNo": "45876",
+      "localityName": "Alberta, CA, Scollard",
+      "country": "CA",
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -113.005,
+        51.863
+      ],
+      "paleoLonLat": [
+        -84.73,
+        59.89
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=464518&show=coords,loc,strat,ages,ref",
+      "notes": "B. Brown. 1914. Cretaceous Eocene correlation in New Mexico, Wyoming, Montana, Alberta. Bulletin of the Geological Society of America 25:355-380"
+    },
+    {
+      "id": "464519",
+      "collectionNo": "45877",
+      "localityName": "Alberta, CA, Scollard",
+      "country": "CA",
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -113.005,
+        51.877
+      ],
+      "paleoLonLat": [
+        -84.72,
+        59.9
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=464519&show=coords,loc,strat,ages,ref",
+      "notes": "K. Carpenter. 2004. Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America. Canadian Journal of Earth Sciences 41:961-986"
+    },
+    {
+      "id": "464521",
+      "collectionNo": "45878",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.412,
+        43.442
+      ],
+      "paleoLonLat": [
+        -79.37,
+        50.15
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=464521&show=coords,loc,strat,ages,ref",
+      "notes": "K. Carpenter. 2004. Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America. Canadian Journal of Earth Sciences 41:961-986"
+    },
+    {
+      "id": "464522",
+      "collectionNo": "45879",
+      "localityName": "Powder River, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.115,
+        45.55
+      ],
+      "paleoLonLat": [
+        -79.19,
+        52.31
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=464522&show=coords,loc,strat,ages,ref",
+      "notes": "K. Carpenter. 2004. Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America. Canadian Journal of Earth Sciences 41:961-986"
+    },
+    {
+      "id": "488358",
+      "collectionNo": "14585",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.637,
+        43.116
+      ],
+      "paleoLonLat": [
+        -79.76,
+        49.88
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=488358&show=coords,loc,strat,ages,ref",
+      "notes": "K. Carpenter. 1982. Baby dinosaurs from the Late Cretaceous Lance and Hell Creek formations and a description of a new species of theropod. Contributions to Geology, University of Wyoming 20(2):123-134"
+    },
+    {
+      "id": "700664",
+      "collectionNo": "14544",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -107,
+        41.8
+      ],
+      "paleoLonLat": [
+        -82.89,
+        49.08
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=700664&show=coords,loc,strat,ages,ref",
+      "notes": "V. M. Arbour and J. C. Mallon. 2017. Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris. Facets 2(2):764-794"
+    },
+    {
+      "id": "700722",
+      "collectionNo": "14541",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.892,
+        41.941
+      ],
+      "paleoLonLat": [
+        -82.71,
+        49.19
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=700722&show=coords,loc,strat,ages,ref",
+      "notes": "V. M. Arbour and J. C. Mallon. 2017. Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris. Facets 2(2):764-794"
+    },
+    {
+      "id": "700759",
+      "collectionNo": "75289",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.881,
+        41.935
+      ],
+      "paleoLonLat": [
+        -82.7,
+        49.18
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=700759&show=coords,loc,strat,ages,ref",
+      "notes": "V. M. Arbour and J. C. Mallon. 2017. Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris. Facets 2(2):764-794"
+    },
+    {
+      "id": "702694",
+      "collectionNo": "75430",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.876,
+        41.94
+      ],
+      "paleoLonLat": [
+        -82.69,
+        49.19
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=702694&show=coords,loc,strat,ages,ref",
+      "notes": "V. M. Arbour and J. C. Mallon. 2017. Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris. Facets 2(2):764-794"
+    },
+    {
+      "id": "702718",
+      "collectionNo": "75435",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.892,
+        41.94
+      ],
+      "paleoLonLat": [
+        -82.71,
+        49.19
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=702718&show=coords,loc,strat,ages,ref",
+      "notes": "V. M. Arbour and J. C. Mallon. 2017. Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris. Facets 2(2):764-794"
+    },
+    {
+      "id": "1486478",
+      "collectionNo": "206819",
+      "localityName": "Saskatchewan, CA, Frenchman",
+      "country": "CA",
+      "formation": "Frenchman",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -107.9,
+        49.9
+      ],
+      "paleoLonLat": [
+        -80.04,
+        57.02
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1486478&show=coords,loc,strat,ages,ref",
+      "notes": "V. M. Arbour and P. J. Currie. 2016. Systematics, phylogeny and palaeobiogeography of the ankylosaurid dinosaurs. Journal of Systematic Palaeontology 14(5):385-444"
+    },
+    {
+      "id": "1588501",
+      "collectionNo": "224484",
+      "localityName": "Butte, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.189,
+        45
+      ],
+      "paleoLonLat": [
+        -77.35,
+        51.39
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1588501&show=coords,loc,strat,ages,ref",
+      "notes": "W. W. Stein. 2021. The paleontology, geology and taphonomy of the Tooth Draw Deposit; Hell Creek Formation (Maastrictian), Butte County, South Dakota. The Journal of Paleontological Sciences JPS.C.21:0001:1-108"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "18963",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Alberta, CA",
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -113.005,
+        51.863
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18963&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18963&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, both"
+    },
+    {
+      "specimenId": "18964",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Alberta, CA",
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -113.005,
+        51.863
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18964&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18964&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, left"
+    },
+    {
+      "specimenId": "18965",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Alberta, CA",
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -113.005,
+        51.863
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18965&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18965&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula"
+    },
+    {
+      "specimenId": "68847",
+      "catalogNumber": "AMNH 5895",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68847&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68847&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "skull, holotype"
+    },
+    {
+      "specimenId": "68848",
+      "catalogNumber": "AMNH 5895",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68848&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68848&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "scapulacoracoid, holotype"
+    },
+    {
+      "specimenId": "68849",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68849&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68849&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "skull"
+    },
+    {
+      "specimenId": "68850",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68850&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68850&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, left"
+    },
+    {
+      "specimenId": "68851",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68851&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68851&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, left"
+    },
+    {
+      "specimenId": "68852",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68852&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68852&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula, right"
+    },
+    {
+      "specimenId": "68853",
+      "catalogNumber": "AMNH 5214",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68853&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68853&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, right"
+    },
+    {
+      "specimenId": "68854",
+      "catalogNumber": "NMC 8880",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68854&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=68854&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "skull"
+    }
+  ],
+  "sources": [
+    {
+      "id": "redescription-of-ankylosaurus-magniventris-brown-1908-ankylosaur",
+      "title": "Redescription of Ankylosaurus magniventris Brown 1908 (Ankylosauridae) from the Upper Cretaceous of the Western Interior of North America",
+      "url": "https://doi.org/10.1139/e04-043",
+      "doi": "10.1139/e04-043",
+      "year": 2004,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 688,
+      "excerpt": "The armor-plated dinosaur Ankylosaurus magniventris is redescribed based on specimens from the Hell Creek Formation of northeastern Montana, USA., Lance Formation of Wyoming, USA., and from the Scollard Formation of south-central Alberta, Canada. Except for brief descriptions, most of these specimens have not been described in detail. Ankylosaurus is one of the largest known ankylosaurids, having an estimated length of up to 6.25 m (20.5 ft). It is characterized by a long, low skull having very prominent cranial horns that project laterally or dorsolaterally. The body armor includes a large half-ring that sat across the base of the neck and shoulders and a large, low tail club."
+    },
+    {
+      "id": "a-new-southern-laramidian-ankylosaurid-akainacephalus-johnsoni-g",
+      "title": "A new southern Laramidian ankylosaurid, Akainacephalus johnsoni gen. et sp. nov., from the upper Campanian Kaiparowits Formation of southern Utah, USA",
+      "url": "https://doi.org/10.7717/peerj.5016",
+      "doi": "10.7717/peerj.5016",
+      "year": 2018,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–494] Introduction The Ankylosauridae is a monophyletic clade of herbivorous, armored ornithischian dinosaurs that are predominantly recorded from the Late Cretaceous (Turonian—late Maastrichtian) of Asia and latest Cretaceous (early Campanian—late Maastrichtian) of western North America (Laramidia) ( Lambe, 1902 ; Brown, 1908 ; Parks, 1924 ; Nopcsa, 1928 ; Sternberg, 1929 ; Gilmore, 1933 ; Maryańska, 1977 ; Sullivan, 1999 ; Carpenter, 2004 ; Miles & Miles, 2009 ; Arbour, Burns & Sissons, 2009 ;\n...\n[chars 4053–4503] caudal vertebrae, including the tail club handle and knob, a large number of fore- and hindlimb elements, two cervical half rings, and a suite of postcranial osteoderms. The distinct combination and arrangement of conical and pyramid-shaped caputegulae, the massive and backswept postorbital horns, and the ventrally descending, triangular squamosal horns in Akainacephalus johnsoni make this specimen taxonomically unique among other Late Cretaceous\n...\n[chars 15078–15524] crurivastator, and Ankylosaurus magniventris in having a wider than long tail club knob ratio; and shares with ZPAL MgD I/113, cf. Pinacosaurus , D. acutosquameus , and Zuul crurivastator triangular osteoderms along the lateral surfaces on the proximal portion of the tail. Osteological and Comparative Description Preservation UMNH VP 20202 is well-preserved overall and comprises ∼45% of the skeleton, including the armor. Among the postcrania,\n...\n[chars 72454–72899] 3 ). In most Laramidian (e.g., Euoplocephalus tutus [e.g., ROM 1930, TMP 1991.127.1, UALVP 31), Ankylosaurus magniventri..."
+    },
+    {
+      "id": "unusual-cranial-and-postcranial-anatomy-in-the-archetypal-ankylo",
+      "title": "Unusual cranial and postcranial anatomy in the archetypal ankylosaur Ankylosaurus magniventris",
+      "url": "https://doi.org/10.1139/facets-2017-0063",
+      "doi": "10.1139/facets-2017-0063",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 702,
+      "excerpt": "Ankylosaurus magniventris is an iconic dinosaur species often depicted in popular media. It is known from relatively fragmentary remains compared with its earlier and smaller relatives such as Euoplocephalus and Anodontosaurus. Nevertheless, the known fossils of Ankylosaurus indicate that it had diverged significantly in cranial and postcranial anatomy compared with other Laramidian ankylosaurines. In particular, the dentition, narial region, tail club, and overall body size differ substantially from other Campanian–Maastrichtian ankylosaurines. We review the anatomy of this unusual ankylosaur using data from historic and newly identified material and discuss its palaeoecological implications."
+    },
+    {
+      "id": "first-discovery-of-polacanthine-ankylosaur-dinosaur-in-asia",
+      "title": "First discovery of polacanthine ankylosaur dinosaur in Asia",
+      "url": "https://oversea.cnki.net/kcms/detail/detail.aspx?dbcode=CJFD&filename=GJZD201304002",
+      "year": 2013,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1128,
+      "excerpt": "A new dinosaur,Taohelong jinchengensis gen.et sp.nov.,is described based on material(a proximo-middle caudal vertebra,three dorsal ribs,an almost complete left ilium,and several armors including a partial sacral shield) from the Lower Cretaceous Hekou Group in Lanzhou-Minhe Basin,north-central China. Taohelong jinchengensis possesses three autapomorphies:neural canal of proximo-middle caudal inverted trapezium,lateral edge of preacetabular process inverted S-shaped in dorsal view,and sacral shield composed of varioussized and irregularly-arranged osteoderms. Cladistic analysis shows that Taohelong is a member of polacanthine nodosaurid ankylosaur,and is the sister taxon of Polacanthus foxii from the Early Cretaceous Barremian of England. Here Polacanthinae is defined as the most inclusive clade containing Polacanthus foxii Owen,1865 but not Ankylosaurus magniventris Brown,1908 or Panoplosaurus mirus Lambe,1919. Taohelong represents the frst occurrence of polacanthine in Asia,and indicates again the existence of a rich and unique dinosaur assemblage in the Lower Cretaceous Hekou Group in the Lanzhou-Minhe Basin."
+    },
+    {
+      "id": "teeth-and-taxonomy-in-ankylosaurs",
+      "title": "Teeth and taxonomy in ankylosaurs",
+      "url": "https://doi.org/10.1017/cbo9780511608377.023",
+      "doi": "10.1017/cbo9780511608377.023",
+      "year": 1990,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1604,
+      "excerpt": "Five sources of variation in dinosaur teeth – positional, ontogenetic, intraspecific, taxonomic, and chimeric – are rarely analyzed in sufficient detail to justify using dental characters to define a taxon. Palaeoscincus costatus is a nomen dubium because the single holotype tooth falls within the range of variation in teeth of two species that can be distinguished by nondental characters. Two specimens of Ankylosaurus have teeth subtly different from the holotype of A. magniventris , but the range of variation is incompletely documented, and dental characters are inadequate to establish a second species. Introduction Isolated dinosaur teeth have been made the types of several familiar taxa (e.g., Iguanodon mantelli, Palaeoscincus costatus, Trachodon mirabilis, Troodon formosus ). The maintenance of old taxa based on isolated teeth and the temptation to define new taxa using only subtle differences in single teeth continue without regard to the variability present in dinosaur teeth. This paper explores potential sources of variation in teeth of two ankylosaurs: Palaeoscincus costatus , an old taxon based on an isolated tooth, and Ankylosaurus magniventris , the three known skulls of which have teeth of slightly different morphology. Sources of tooth variability There are five possible sources of variation in tooth morphology: positional, ontogenetic, intraspecific, taxonomic, and chimeric. Positional variation encompasses changes in teeth along a dental row, including size, number of cusps, and ornamentation (grooves, ridges, serrations, and other irregularities on the e..."
+    },
+    {
+      "id": "defensive-adaptations-and-paleoecology-of-ankylosaurus-insights-",
+      "title": "Defensive Adaptations and Paleoecology of Ankylosaurus: Insights into the Armor and Lifestyle of a Cretaceous Armored Dinosaur",
+      "url": "https://doi.org/10.20944/preprints202407.2611.v2",
+      "doi": "10.20944/preprints202407.2611.v2",
+      "year": 2024,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "ff3bfd32bafd55cedcae629dae3e65a65103126b129d7da030b938d7ceeb4238",
+      "extractedCharCount": 23825,
+      "excerpt": "[chars 1414–1905] Abstract: Ankylosaurus stands as a quintessential example of Cretaceous armored dinosaurs,\nrenowned for its formidable defensive adaptations. This study explores the defensive mechanisms\nand paleoecology of Ankylosaurus, focusing on its unique armor and lifestyle. Through detailed\nmorphological analysis of fossil specimens, we examine the structure and function of the robust\nosteoderms and the prominent tail club, evaluating their roles in defense against predators. The\ndistribution and\n...\n[chars 239–688] Keywords: Ankylosaurus; Cretaceous armored dinosaurs; defensive adaptations; paleoecology; armor;\nlifestyle; morphological analysis; fossil specimens; osteoderms; tail club; defense mechanisms; predators;\ntheropods; paleoenvironmental context; habitat; ecological interactions; evolutionary adaptations;\nankylosaurids; evolutionary pressures; Late Cretaceous ecosystem; herbivore; ecological niche; armored\ndinosaurs; survival strategy; evolutionary\n...\n[chars 2932–3375] lifestyle; morphological analysis; fossil specimens; osteoderms; tail club; defense mechanisms;\npredators; theropods; paleoenvironmental context; habitat; ecological interactions; evolutionary\nadaptations; ankylosaurids; evolutionary pressures; Late Cretaceous ecosystem; herbivore; ecological\nniche; armored dinosaurs; survival strategy; evolutionary dynamics; environmental interaction\nDefensive Adaptations and Paleoecology of Ankylosaurus:\n...\n[chars 4281–4726] 6-8 m in length, and a weight of 4.8-8 metric tons,\nAnkylosaurus was one of the largest and heavily armored dinosaurs of its time..."
+    },
+    {
+      "id": "a-palaeogravity-calculation-based-on-weight-and-mass-estimates-o",
+      "title": "A Palaeogravity calculation based on weight and mass estimates of Ankylosaurus magniventris",
+      "url": "https://doi.org/10.5281/zenodo.19402163",
+      "doi": "10.13140/rg.2.2.30802.09923",
+      "year": 2019,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 389,
+      "excerpt": "There is great interest in calculating accurate values for Earth’s palaeogravity. One fundamental techniqueto quantify palaeogravity is to compute weight against mass estimates of ancient animals. This technique isapplied to the quadrupedal armoured dinosaur Ankylosaurus magniventris AMNH 5214 specimen. Theresults indicate a palaeogravity of 0.69g ± 20% is a reliable estimate for 67 Ma."
+    },
+    {
+      "id": "ankylosaurus-magniventris",
+      "title": "Ankylosaurus magniventris",
+      "url": "https://doi.org/10.1038/s41559-024-02395-8",
+      "doi": "10.1038/s41559-024-02395-8",
+      "year": 2024,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Nature Ecology & Evolution, 2024): Ankylosaurus magniventris."
+    },
+    {
+      "id": "ankylosaurus-back-sign-novel-endoscopic-finding-in-esophageal-eo",
+      "title": "Ankylosaurus back sign: novel endoscopic finding in esophageal eosinophilia patients indicating proton pump inhibitor response",
+      "url": "https://doi.org/10.1055/s-0043-122882",
+      "doi": "10.1055/s-0043-122882",
+      "year": 2018,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1752,
+      "excerpt": "Abstract Background and study aims Characteristic endoscopic findings, such as linear furrows, rings, and whitish exudates, indicate the presence of esophageal eosinophilia (EE), though no specific findings are known to distinguish eosinophilic esophagitis (EoE) from proton pump inhibitor-responsive esophageal eosinophilia (PPI-REE). Here, we present a novel endoscopic finding in some EE patients possessing a linear longitudinal arrangement of whitish nodules with the appearance of the back of an Ankylosaurus dinosaur, termed Ankylosaurus back sign (ABS), and evaluations of its significance in affected patients. Patients and methods Fifty-five patients diagnosed with EE (≥ 15 eosinophils/high power field) who were treated at our hospital and shown to evaluate a PPI response were enrolled. Endoscopic findings at baseline and clinical parameters were retrospectively reviewed. Furthermore, the clinicopathological features of patients with ABS, as well as the relationship between its presence and PPI response were evaluated. Results Fifty-five patients (47 males, 8 females) with EE (17 with EoE, 38 with PPI-REE) were evaluated, of whom 50 (90.9 %) had linear furrows, the most frequently found feature, while ABS was found in 9 (16.4 %). Inter-observer agreement was substantial for ABS (κ 0.77). Interestingly, all patients with ABS had PPI-REE. Our findings revealed that the presence of ABS was closely associated with reflux esophagitis (RE) in patients with PPI-REE. Conclusions Although ABS was less frequent than typical endoscopic findings such as linear furrows in EE, this..."
+    },
+    {
+      "id": "euoplocephalus-tutus-and-the-diversity-of-ankylosaurid-dinosaurs",
+      "title": "Euoplocephalus tutus and the Diversity of Ankylosaurid Dinosaurs in the Late Cretaceous of Alberta, Canada, and Montana, USA",
+      "url": "https://doi.org/10.1371/journal.pone.0062421",
+      "doi": "10.1371/journal.pone.0062421",
+      "year": 2013,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–496] Introduction More fossil material has been referred to Euoplocephalus tutus ( = Stereocephalus tutus Lambe, 1902 [1] ) Lambe, 1910 [2] , than to any other North American ankylosaurid to date. As such, this taxon features prominently in discussions of ankylosaurid anatomy, systematics, and paleobiology [3] – [17] . Euoplocephalus tutus is identified primarily from Alberta ( Fig. 1 ), but a few referred specimens have been recovered from the Two Medicine and Judith River formations of Montana.\n...\n[chars 5403–5849] [20] noted that the fragmentary skull was unsatisfactory for comparison with Euoplocephalus tutus , but observed that the cranial ornamentation in ROM 784 differed from that of Euoplocephalus tutus . The holotype of Scolosaurus cutleri [21] is a remarkable specimen that preserves nearly the entire skeleton as well as in situ osteoderms and skin impressions, but lacks the skull and distal half of the tail. Nopcsa [21] made numerous comparisons\n...\n[chars 101026–101476] a partial juvenile skeleton, was referred to Euoplocephalus tutus by Coombs [9] ; because Coombs had previously synonymized Anodontosaurus lambei with Euoplocephalus tutus , his comparison focused on differences between Ankylosaurus magniventris and Euoplocephalus tutus only. This specimen derives from either the Morrin or Tolman member of the Horseshoe Canyon Formation, and thus is most likely referable to Anodontosaurus lambei . AMNH 5266 lacks\n...\n[chars 102377–102822] based on several morphological features. The holotype of Scolosaurus cutleri (NHMUK R5161) is one of the most comp..."
+    },
+    {
+      "id": "a-new-basal-ankylosaurid-dinosauria-ornithischia-from-the-lower-",
+      "title": "A New Basal Ankylosaurid (Dinosauria: Ornithischia) from the Lower Cretaceous Jiufotang Formation of Liaoning Province, China",
+      "url": "https://doi.org/10.1371/journal.pone.0104551",
+      "doi": "10.1371/journal.pone.0104551",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 66578,
+      "excerpt": "[chars 0–500] Introduction Ankylosauria is a group of quadrupedal herbivorous dinosaurs characterised by parasagittal rows of osteoderms on the dorsolateral surface of the body and a heavily armored skull [1] . The earliest records of the group have been reported from various Early or Middle Jurassic localities, and include Bienosaurus lufengensis , Tianchisaurus nedegoapefererima , and Sarcolestes leedsi [2] – [4] , although all of these records have been considered either nomina dubia or dubiously referable\n...\n[chars 1127–1574] a basal ankylosaurid [10] . C . bohlini and C . benxiensis are also referable to the Ankylosauridae (and are probably basal ankylosaurines) [9] , [10] . Here, we describe a fourth ankylosaur species from Liaoning based on a specimen collected from the Lower Cretaceous Jiufotang Formation. This specimen preserves a nearly complete skeleton, and it provides new information on the morphology and taxonomy of the Ankylosauria. Materials and Methods\n...\n[chars 26106–26554] 60 41.5 44 fused 0.73 0.69 [14] Ankylosaurus magniventris AMNH 5214 67 – 54.2 fused 0.81 – [28] Sauropelta edwardsi AMNH 3036 70 – 49.5 fused 0.71 – [67] Figure 5 Postcranial materials of Chuanqilong chaoyangensis . A , right scapula in lateral view; B , left humerus in cranial view; C , right humerus in lateral view; D , left ulna in medial view; E , left radius in medial view; F , disarticulated left metacarpals and phalanges; G , right femur\n...\n[chars 28357–28805] ulna condyle. The lateral epicondylar ridge is not well developed. Figure 6 Comparison of outline drawings of ankyl..."
+    },
+    {
+      "id": "a-new-ankylosaurine-dinosaur-from-the-judith-river-formation-of-",
+      "title": "A new ankylosaurine dinosaur from the Judith River Formation of Montana, USA, based on an exceptional skeleton with soft tissue preservation",
+      "url": "https://doi.org/10.1098/rsos.161086",
+      "doi": "10.1098/rsos.161086",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 107747,
+      "excerpt": "[chars 3–497] Introduction The Judith River Formation of northern Montana is a terrestrial siliciclastic unit deposited over an approximately 4 Myr interval during a Campanian transgressive-regressive cycle of the Western Interior Seaway [ 1 ]. The fossiliferous strata of the formation have been known to scientists since the Lewis and Clark expedition of the early 1800s, and the first vertebrate fossils from this unit were collected several decades later by F. V. Hayden, when mapping the area for the US\n...\n[chars 3151–3595] skeleton for interpreting more fragmentary specimens. Notably, it preserves both a complete skull and tail club, two of the most taxonomically informative parts of the ankylosaurine skeleton, yet which are rarely preserved in the same skeleton. ROM 75860 also has remarkable integument preservation across the body, including in situ osteoderms, skin impressions and dark films that probably represent preserved keratin. These features make the\n...\n[chars 18239–18687] from the Nemegt Formation of Mongolia. 5. Osteological description ROM 75860 is a partial skeleton consisting of a nearly complete cranium, both lower jaws, and a partially articulated postcranium (figures 1 – 7 ). At present, the skull and lower jaws are fully prepared (figures 2 – 4 ) and a block containing free caudal vertebrae and the complete tail club is partially prepared (figures 6 and 7 ). The main body block weighs over 15 000 kg, and\n...\n[chars 19355–19799] are covered in a shiny black material that may represent the original keratinous sheath. Biochemical analyses are required t..."
+    },
+    {
+      "id": "the-phylogenetic-nomenclature-of-ornithischian-dinosaurs",
+      "title": "The phylogenetic nomenclature of ornithischian dinosaurs",
+      "url": "https://doi.org/10.7717/peerj.12362",
+      "doi": "10.7717/peerj.12362",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–499] Introduction The ornithischian, or ‘bird-hipped’, dinosaurs were a species-rich clade of Mesozoic archosaurs that first appeared in the Triassic ( e.g ., Langer & Ferigolo, 2013 ; Cabreira et al., 2016 ; Pacheco et al., 2019 ; Desojo et al., 2020 ; Müller & Garcia, 2020 ) or the earliest Jurassic ( Agnolín & Rozadilla, 2018 ; Baron, 2019 ) and died out during the Cretaceous/Paleogene extinction event ( e.g ., Brusatte et al., 2015 ). Throughout their >134 million-year-long evolutionary history,\n...\n[chars 14626–15076] Yang et al. (2020 : Fig. 12). Table 1 The phylogenetic nomenclature of ornithischian dinosaurs. Clade name Authorship Definition type Abbreviated definition Primary reference phylogeny Ankylopollexia Sereno, 1986 minimum-clade min ∇ ( Camptosaurus dispar ( Marsh, 1879 ) & Iguanodon bernissartensis Boulenger in Beneden, 1881 ) Figure 12 of Madzia, Jagt & Mulder (2020) Ankylosauria Osborn, 1923 maximum-clade max ∇ ( Ankylosaurus magniventris Brown,\n...\n[chars 31512–31954] neglectus Gilmore, 1913 ~ Hypsilophodon foxii Huxley, 1869 & Orodromeus makelai Horner & Weishampel, 1988 ) Figure 4 of Madzia, Boyd & Mazuch (2018) Thyreophora Nopcsa, 1915 maximum-clade max ∇ ( Ankylosaurus magniventris Brown, 1908 & Stegosaurus stenops Marsh, 1887 ~ Iguanodon bernissartensis Boulenger in Beneden, 1881 & Triceratops horridus Marsh, 1889 ) Figure 16 of Han et al. (2018) Triceratopsini Longrich, 2011 maximum-clade max ∇ (\n...\n[chars 36902–37350] The inclusion of a different internal specifier does not change the extent of Ankylopollexia under any of the publish..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+      "title": "Life reconstruction of Ankylosaurus magniventris showing its low horned skull, cervical armor half-rings, broad armored torso, and tail club",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Ankylosaurus_magniventris_reconstruction.png",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Emily Willoughby (e.deinonychus@gmail.com, http://emilywilloughby.com); revised by FunkMonk, Ferahgo the Assassin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png"
+    },
+    {
+      "id": "wikimedia-file-ankylosaurus-map-gif",
+      "title": "File:Ankylosaurus map.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Ankylosaurus_map.gif",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Victoria M. Arbour, Jordan C. Mallon; revised by FunkMonk",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "map_layer",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_map.gif"
+    },
+    {
+      "id": "wikimedia-file-ankylosaurus-magniventris-by-sphenaphinae-png",
+      "title": "File:Ankylosaurus magniventris by sphenaphinae.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Ankylosaurus_magniventris_by_sphenaphinae.png",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Sphenaphinae; revised by Sittaco",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_by_sphenaphinae.png"
+    },
+    {
+      "id": "wikimedia-file-mirrored-ankylosaurus-magniventris-reconstruction",
+      "title": "File:Mirrored Ankylosaurus magniventris reconstruction.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Mirrored_Ankylosaurus_magniventris_reconstruction.png",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Emily Willoughby; revised by Reborn Pan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Mirrored_Ankylosaurus_magniventris_reconstruction.png"
+    },
+    {
+      "id": "wikimedia-file-ankylosaurus-2026-jpg",
+      "title": "File:Ankylosaurus 2026.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Ankylosaurus_2026.jpg",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Plegadis",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_2026.jpg"
+    },
+    {
+      "id": "phylopic-ankylosaurus-magniventris",
+      "title": "Silhouette of Ankylosaurus magniventris",
+      "url": "https://images.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Marie Aimée ALLARD",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26"
+    },
+    {
+      "id": "phylopic-ankylosaurus-magniventris-2",
+      "title": "Ankylosaurus magniventris",
+      "url": "https://images.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "PhyloPic contributor",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 6
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 2
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-21T18:58:32.157Z",
+  "notes": "Frozen Packet 4 comparison dossier derived from Phase 5B run c2490d. Wikimedia utm_* tracking parameters removed, primary media accessibility title cleaned, and Arbour & Mallon (2017) publisher HTML pointer recorded. Replayed identically via --seed-dossier for Arm A (gpt-6-luna high) and Arm B (gpt-6.1-terra medium)."
+}

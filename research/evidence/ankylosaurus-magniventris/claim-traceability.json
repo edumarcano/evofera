@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "ankylosaurus-magniventris",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2026-12-26T08:11:35.383Z",
+  "draftSha256": "fe99c6a533fb76644b0f4064006a0e921c52f17a61813ca34940fc079b9398dc",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "Its tail ended in a massive bony club, yet some of the strangest clues to its way of life lie in its nose. A broad, low skull with projecting horns and unusually placed nostrils accompanied a heavily armored body and a flattened tail club. [dietCategory: herbivore] This large plant-eater inhabited western North America near the end of the Cretaceous. Its broad beak and low build suggest that it gathered vegetation close to the ground.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1139/e04-043",
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=139340&show=coords,loc,strat,ages,ref"
+      ],
+      "citedDois": [
+        "10.1139/e04-043",
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1139-e04-043",
+        "arbour-mallon-2017-fulltext",
+        "paleobiology-database-occurrence-139340",
+        "pbdb-independent",
+        "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph"
+      ],
+      "sourceSha256s": [
+        "386401bc04704f2482e84106619f421fdfe7df369abece16c54225d2ccd3a04f",
+        "24f3911ba8f08dacac5e2e39532a8f7ab2dec62dfd7aa54ea7dcbf3d681ce336",
+        "dc4f22c1ffac0de63ae01d7740ba4528ace5688270eea616f57eb7ec6f8bb785"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The original specimen, AMNH 5895, preserves part of the skull, vertebrae, ribs, shoulder bones and numerous pieces of armor.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "The Alberta specimen AMNH 5214 preserves a skull, jaws, limb bones and the only tail club knob documented for this species in the 2017 review.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "paleobiology-database-specimen-18963",
+        "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph"
+      ],
+      "sourceSha256s": [
+        "5faf99ae6ffd0c7e9b3cedd49df8f2ef5eab6d6306182e7bea65012c3401ec29",
+        "dc4f22c1ffac0de63ae01d7740ba4528ace5688270eea616f57eb7ec6f8bb785"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "The known remains are less complete than those of earlier relatives such as Euoplocephalus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1139-facets-2017-0063",
+        "counter-oa-unusual-cranial-and-postcranial-anatomy-in-the-archet",
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": [
+        "78a2b8e9e9ac8d5d28b46e6df60ab59b00f829f7fd5bed7422d477991886cd12"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The external nasal openings sit farther back on the snout than in many related ankylosaurids and face down and to the sides.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "The unusual arrangement may have influenced how Ankylosaurus explored its surroundings or gathered food. Its precise function remains unresolved.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Ankylosaurus possessed bony skin plates called osteoderms, including curved bands of armor across the neck.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/e04-043",
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/e04-043",
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1139-e04-043",
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": [
+        "386401bc04704f2482e84106619f421fdfe7df369abece16c54225d2ccd3a04f"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Some smaller plates may have covered the forelimbs, based on their resemblance to armor preserved in place in other ankylosaurs.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "The preserved knob of AMNH 5214 measures 60 centimeters from front to back, 49 centimeters across and 19 centimeters high.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph"
+      ],
+      "sourceSha256s": [
+        "dc4f22c1ffac0de63ae01d7740ba4528ace5688270eea616f57eb7ec6f8bb785"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "The club could plausibly have served as a weapon. Its dimensions alone cannot establish how often the animal struck or what it struck.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://doi.org/10.1139/e04-043"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063",
+        "10.1139/e04-043"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-2004-fulltext",
+        "arbour-2009-impact-forces",
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[3].measurements[0]",
+      "claimTextEn": "Knob length: 60 cm (Published measurement along the front-to-back axis of the preserved knob in AMNH 5214.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://doi.org/10.1139/e04-043"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063",
+        "10.1139/e04-043"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[3].measurements[1]",
+      "claimTextEn": "Knob width: 49 cm (Published measurement across the preserved knob in AMNH 5214.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://doi.org/10.1139/e04-043"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063",
+        "10.1139/e04-043"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[3].measurements[2]",
+      "claimTextEn": "Knob height: 19 cm (Published vertical measurement of the preserved knob in AMNH 5214.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://doi.org/10.1139/e04-043"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063",
+        "10.1139/e04-043"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "Ankylosaurus had more upper-jaw teeth than Euoplocephalus and Anodontosaurus, with individual teeth small in proportion to the skull.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "Its low stature and broad beak would have helped it gather large amounts of low-growing vegetation.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "Ferns and low shrubs are plausible foods, although the plant species it regularly consumed remain uncertain.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "AMNH 5895 (Hell Creek): Partial skull, teeth, neck, back and tail vertebrae, ribs, shoulder bones and armor, including fragments from both neck bands.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=68847&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "paleobiology-database-specimen-68847",
+        "paleobiology-database-occurrence-139340",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "fc917a79e7761b34df3461b77543d57786005fcf13d02467e8fe65bc6ced8002",
+        "24f3911ba8f08dacac5e2e39532a8f7ab2dec62dfd7aa54ea7dcbf3d681ce336"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "AMNH 5214 (Scollard): Skull and both lower jaws, ribs, tail vertebrae and club, upper arm bones, part of the pelvis, a thigh bone, a lower leg bone and armor plates.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18963&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "carpenter-2004-fulltext",
+        "paleobiology-database-specimen-18963",
+        "verify-retrieval-summary",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "5faf99ae6ffd0c7e9b3cedd49df8f2ef5eab6d6306182e7bea65012c3401ec29"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "specimens[2]",
+      "claimTextEn": "CMN 8880 (Scollard): A large skull and the left half of the lower jaw.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/facets-2017-0063",
+        "https://doi.org/10.1139/e04-043"
+      ],
+      "citedDois": [
+        "10.1139/facets-2017-0063",
+        "10.1139/e04-043"
+      ],
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "carpenter-2004-fulltext",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png: Life reconstruction of Ankylosaurus magniventris showing its low horned skull, cervical armor half-rings, broad armored torso, and tail club",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-ankylosaurus-magniventris-reconstruction-png"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-ankylosaurus-magniventris: Silhouette of Ankylosaurus magniventris",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-ankylosaurus-magniventris"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

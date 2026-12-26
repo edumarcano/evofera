@@ -8,6 +8,7 @@ import type { LocaleCode } from '@/lib/schemas/science';
 import { searchAtlasContent, type SearchResultItem } from '@/lib/search/atlas-search';
 import { useDialogFocusTrap } from '@/lib/ui/use-dialog-focus-trap';
 import { getUiCopy } from '@/content/locales/en';
+import { CONTENT_REGISTRY } from '@/content/registry';
 
 export function SearchDialog({
   open,
@@ -119,7 +120,13 @@ export function SearchDialog({
         {/* Results */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5" data-testid="search-results">
           {!query.trim() ? (
-            <p className="text-sm text-[#275653]">{copy.search.emptyPrompt}</p>
+            <p className="text-sm text-[#275653]">
+              {copy.search.emptyPrompt
+                .replace('{epochs}', String(CONTENT_REGISTRY.snapshots.length))
+                .replace('{regions}', String(CONTENT_REGISTRY.regions.length))
+                .replace('{species}', String(CONTENT_REGISTRY.speciesSummaries.length))
+                .replace('{specimens}', String(CONTENT_REGISTRY.specimens.length))}
+            </p>
           ) : results.totalCount === 0 ? (
             <p className="text-sm text-[#275653]">{copy.search.noResults}</p>
           ) : (

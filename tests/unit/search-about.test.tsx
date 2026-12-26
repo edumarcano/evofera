@@ -136,13 +136,19 @@ describe('TimelineBar', () => {
 });
 
 describe('AboutDirectoryView', () => {
-  it('documents all 3 PALEOMAP snapshots, 10 media provenance records, and 11 specimen repositories', () => {
+  it('documents all PALEOMAP snapshots, media provenance records, and specimen repositories from the registry', () => {
     render(<AboutDirectoryView />);
 
     expect(screen.getByTestId('about-provenance-directory')).toBeTruthy();
-    expect(screen.getByTestId('about-snapshots-section').textContent).toContain('(3)');
-    expect(screen.getByTestId('about-media-section').textContent).toContain('(10)');
-    expect(screen.getByTestId('about-specimens-section').textContent).toContain('(11)');
+    expect(screen.getByTestId('about-snapshots-section').textContent).toContain(
+      `(${CONTENT_REGISTRY.snapshots.length})`
+    );
+    expect(screen.getByTestId('about-media-section').textContent).toContain(
+      `(${CONTENT_REGISTRY.mediaAssets.length})`
+    );
+    expect(screen.getByTestId('about-specimens-section').textContent).toContain(
+      `(${CONTENT_REGISTRY.specimens.length})`
+    );
     expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
       '/?ma=150&region=morrison-basin'
     );

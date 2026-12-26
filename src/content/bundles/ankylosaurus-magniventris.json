@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "ankylosaurus-magniventris",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
+  "localizedBundleDigest": "b2e93af2011a53e2586bf415597995fdf50d6c05ac323052354579e8156f7272",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "ankylosaurus-magniventris",
+    "binomialName": "Ankylosaurus magniventris",
+    "commonLabel": {
+      "en": "Ankylosaurus",
+      "es": "Anquilosaurio"
+    },
+    "cladeLabel": {
+      "en": "Ankylosauridae",
+      "es": "Ankylosauridae"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      72.2,
+      66
+    ],
+    "regionSlugs": [
+      "western-north-america"
+    ],
+    "hook": {
+      "en": "Its tail ended in a massive bony club, yet some of the strangest clues to its way of life lie in its nose.",
+      "es": "Su cola terminaba en una enorme maza ósea, pero algunas de las pistas más extrañas sobre su modo de vida se encuentran en la nariz."
+    },
+    "distinguishingFeature": {
+      "en": "A broad, low skull with projecting horns and unusually placed nostrils accompanied a heavily armored body and a flattened tail club.",
+      "es": "Un cráneo ancho y bajo, con cuernos prominentes y narinas en una posición inusual, acompañaba un cuerpo fuertemente acorazado y una maza caudal aplanada."
+    },
+    "ecologicalSummary": {
+      "en": "This large plant-eater inhabited western North America near the end of the Cretaceous. Its broad beak and low build suggest that it gathered vegetation close to the ground.",
+      "es": "Este gran herbívoro habitó el oeste de Norteamérica hacia el final del Cretácico. Su pico ancho y su baja estatura sugieren que recolectaba vegetación cercana al suelo."
+    },
+    "heroMediaId": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+    "silhouetteMediaId": "phylopic-ankylosaurus-magniventris",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": "Published anatomical descriptions establish the distinctive skull, armor and tail club. Arbour and Mallon explicitly identify Ankylosaurus as a herbivore and infer low feeding from its anatomy. The age range follows the supplied Maastrichtian occurrence window.",
+      "citations": [
+        {
+          "label": "Carpenter, 2004",
+          "url": "https://doi.org/10.1139/e04-043",
+          "year": 2004
+        },
+        {
+          "label": "Arbour and Mallon, 2017",
+          "url": "https://doi.org/10.1139/facets-2017-0063",
+          "year": 2017
+        },
+        {
+          "label": "Paleobiology Database, occurrence 139340",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=139340&show=coords,loc,strat,ages,ref"
+        }
+      ],
+      "notes": {
+        "en": "The broad Maastrichtian interval does not establish that the species lived throughout that entire span. The best-described specimens come from the late Maastrichtian. The life illustration and silhouette reconstruct features missing from the fossil record.",
+        "es": "El amplio intervalo maastrichtiense no demuestra que la especie viviera durante todo ese lapso. Los ejemplares mejor descritos proceden del Maastrichtiense tardío. La ilustración en vida y la silueta reconstruyen rasgos que faltan en el registro fósil."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "ankylosaurus-magniventris",
+    "subtitle": {
+      "en": "Reassembling one of the last armored giants",
+      "es": "Reconstrucción de uno de los últimos gigantes acorazados"
+    },
+    "overview": {
+      "en": "Ankylosaurus magniventris lived in western North America during the closing chapter of the dinosaur era. Its familiar outline comes from several incomplete skeletons. Together, they reveal a remarkable combination of protective armor, an enormous tail club and a skull unlike those of its closest relatives.",
+      "es": "Ankylosaurus magniventris vivió en el oeste de Norteamérica durante la etapa final de la era de los dinosaurios. Su silueta conocida se basa en varios esqueletos incompletos. En conjunto, estos revelan una combinación notable de armadura protectora, una enorme maza caudal y un cráneo distinto al de sus parientes más cercanos."
+    },
+    "chapters": [
+      {
+        "id": "assembling-ankylosaurus",
+        "title": {
+          "en": "A giant assembled from fragments",
+          "es": "Un gigante reconstruido a partir de fragmentos"
+        },
+        "summary": {
+          "en": "A Montana skeleton gave the species its name. Discoveries in Alberta supplied much of the evidence behind its familiar appearance.",
+          "es": "Un esqueleto de Montana dio nombre a la especie. Los hallazgos de Alberta aportaron gran parte de la evidencia que sustenta su aspecto conocido."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The original specimen, AMNH 5895, preserves part of the skull, vertebrae, ribs, shoulder bones and numerous pieces of armor.",
+              "es": "El ejemplar original, AMNH 5895, conserva parte del cráneo, vértebras, costillas, huesos del hombro y numerosos fragmentos de armadura."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The Alberta specimen AMNH 5214 preserves a skull, jaws, limb bones and the only tail club knob documented for this species in the 2017 review.",
+              "es": "El ejemplar de Alberta AMNH 5214 conserva un cráneo, mandíbulas, huesos de las extremidades y el único pomo de maza caudal documentado para esta especie en la revisión de 2017."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The known remains are less complete than those of earlier relatives such as Euoplocephalus.",
+              "es": "Los restos conocidos son menos completos que los de parientes más antiguos, como Euoplocephalus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "Three important specimens preserve overlapping parts of the skeleton, including skulls, teeth, vertebrae, limbs, body armor and a tail club.",
+          "es": "Tres ejemplares importantes conservan partes superpuestas del esqueleto, incluidos cráneos, dientes, vértebras, extremidades, armadura corporal y una maza caudal."
+        },
+        "reconstructedSummary": {
+          "en": "Paleontologists combine these discoveries with comparisons to related dinosaurs to restore the missing skeleton and estimate where individual armor plates belonged.",
+          "es": "Los paleontólogos combinan estos hallazgos con comparaciones con dinosaurios emparentados para reconstruir el esqueleto faltante y estimar dónde se ubicaban las placas individuales de armadura."
+        },
+        "specimenIds": [
+          "amnh-5895",
+          "amnh-5214",
+          "cmn-8880"
+        ]
+      },
+      {
+        "id": "the-unusual-snout",
+        "title": {
+          "en": "Where are its nostrils?",
+          "es": "¿Dónde están sus narinas?"
+        },
+        "summary": {
+          "en": "Look at the skull from the front and the nasal openings disappear from view. They face outward and downward beneath a roof of bone.",
+          "es": "Al mirar el cráneo de frente, las aberturas nasales desaparecen de la vista. Se orientan hacia afuera y hacia abajo, bajo un techo óseo."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The external nasal openings sit farther back on the snout than in many related ankylosaurids and face down and to the sides.",
+              "es": "Las aberturas nasales externas se encuentran más atrás en el hocico que en muchos anquilosáuridos emparentados y se orientan hacia abajo y a los lados."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The unusual arrangement may have influenced how Ankylosaurus explored its surroundings or gathered food. Its precise function remains unresolved.",
+              "es": "La disposición inusual pudo haber influido en cómo Ankylosaurus exploraba su entorno o recolectaba alimento. Su función precisa sigue sin resolverse."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Recessed, downward-facing nasal openings",
+          "es": "Aberturas nasales retraídas y orientadas hacia abajo"
+        },
+        "evolutionaryContext": {
+          "en": "The bony plates surrounding the nose formed a distinctive roof over the nasal entrance. This arrangement separates Ankylosaurus from several earlier North American relatives. Researchers have proposed that it helped protect the nose while rooting for food, but the behavior remains hypothetical.",
+          "es": "Las placas óseas que rodeaban la nariz formaban un techo distintivo sobre la entrada nasal. Esta disposición distingue a Ankylosaurus de varios parientes norteamericanos más antiguos. Se ha propuesto que ayudaba a proteger la nariz mientras buscaba alimento en el suelo, pero ese comportamiento sigue siendo hipotético."
+        }
+      },
+      {
+        "id": "armor-in-the-skin",
+        "title": {
+          "en": "How did the armor fit together?",
+          "es": "¿Cómo encajaba la armadura?"
+        },
+        "summary": {
+          "en": "Bones embedded in the skin formed a protective covering. Some pieces can be placed with confidence, while others have lost their original positions.",
+          "es": "Huesos incrustados en la piel formaban una cubierta protectora. Algunas piezas pueden ubicarse con confianza, mientras que otras han perdido su posición original."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Ankylosaurus possessed bony skin plates called osteoderms, including curved bands of armor across the neck.",
+              "es": "Ankylosaurus tenía placas óseas dérmicas llamadas osteodermos, incluidas bandas curvas de armadura a lo largo del cuello."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carpenter, 2004",
+                "url": "https://doi.org/10.1139/e04-043",
+                "year": 2004
+              },
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Some smaller plates may have covered the forelimbs, based on their resemblance to armor preserved in place in other ankylosaurs.",
+              "es": "Algunas placas más pequeñas pudieron cubrir las extremidades anteriores, según su semejanza con armadura conservada en posición en otros anquilosaurios."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ],
+        "mediaId": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "Fossils preserve individual armor plates of several shapes, fragments of two neck bands and the bony knob at the end of the tail.",
+          "es": "Los fósiles conservan placas individuales de armadura de varias formas, fragmentos de dos bandas cervicales y el pomo óseo en el extremo de la cola."
+        },
+        "inferredElements": {
+          "en": "The illustrated arrangement of plates across the back, flanks and limbs draws on their shapes and the armor patterns of more completely preserved relatives.",
+          "es": "La disposición ilustrada de las placas en el dorso, los flancos y las extremidades se basa en sus formas y en los patrones de armadura de parientes conservados de manera más completa."
+        },
+        "uncertainQuestions": {
+          "en": "How many rows covered the torso? How extensively were the legs armored? A skeleton with its armor still in place could resolve these questions.",
+          "es": "¿Cuántas hileras cubrían el torso? ¿Hasta qué punto estaban acorazadas las patas? Un esqueleto con la armadura aún en su lugar podría resolver estas preguntas."
+        }
+      },
+      {
+        "id": "measuring-the-tail-club",
+        "title": {
+          "en": "The club at the end of the tail",
+          "es": "La maza en el extremo de la cola"
+        },
+        "summary": {
+          "en": "Several enlarged armor bones enclosed the tip of the tail. Together they formed a broad, remarkably flat knob.",
+          "es": "Varios huesos de armadura agrandados rodeaban la punta de la cola. En conjunto formaban un pomo ancho y notablemente plano."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The preserved knob of AMNH 5214 measures 60 centimeters from front to back, 49 centimeters across and 19 centimeters high.",
+              "es": "El pomo conservado de AMNH 5214 mide 60 centímetros de adelante hacia atrás, 49 centímetros de ancho y 19 centímetros de alto."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The club could plausibly have served as a weapon. Its dimensions alone cannot establish how often the animal struck or what it struck.",
+              "es": "Es plausible que la maza sirviera como arma. Sus dimensiones por sí solas no permiten determinar con qué frecuencia el animal golpeaba ni qué golpeaba."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              },
+              {
+                "label": "Carpenter, 2004",
+                "url": "https://doi.org/10.1139/e04-043",
+                "year": 2004
+              }
+            ]
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Knob length",
+              "es": "Longitud del pomo"
+            },
+            "value": {
+              "en": "60 cm",
+              "es": "60 cm"
+            },
+            "method": {
+              "en": "Published measurement along the front-to-back axis of the preserved knob in AMNH 5214.",
+              "es": "Medición publicada a lo largo del eje de adelante hacia atrás del pomo conservado en AMNH 5214."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Knob width",
+              "es": "Ancho del pomo"
+            },
+            "value": {
+              "en": "49 cm",
+              "es": "49 cm"
+            },
+            "method": {
+              "en": "Published measurement across the preserved knob in AMNH 5214.",
+              "es": "Medición publicada a través del pomo conservado en AMNH 5214."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Knob height",
+              "es": "Altura del pomo"
+            },
+            "value": {
+              "en": "19 cm",
+              "es": "19 cm"
+            },
+            "method": {
+              "en": "Published vertical measurement of the preserved knob in AMNH 5214.",
+              "es": "Medición vertical publicada del pomo conservado en AMNH 5214."
+            },
+            "evidenceLevel": "observed"
+          }
+        ]
+      },
+      {
+        "id": "feeding-close-to-the-ground",
+        "title": {
+          "en": "A giant feeding close to the ground",
+          "es": "Un gigante que se alimentaba cerca del suelo"
+        },
+        "summary": {
+          "en": "A wide beak and rows of small teeth offer clues to how this enormous herbivore gathered its meals.",
+          "es": "Un pico ancho y hileras de dientes pequeños ofrecen pistas sobre cómo este enorme herbívoro obtenía su alimento."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Ankylosaurus had more upper-jaw teeth than Euoplocephalus and Anodontosaurus, with individual teeth small in proportion to the skull.",
+              "es": "Ankylosaurus tenía más dientes en la mandíbula superior que Euoplocephalus y Anodontosaurus, y cada diente era pequeño en proporción al cráneo."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Its low stature and broad beak would have helped it gather large amounts of low-growing vegetation.",
+              "es": "Su baja estatura y su pico ancho le habrían ayudado a recolectar grandes cantidades de vegetación de poca altura."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Ferns and low shrubs are plausible foods, although the plant species it regularly consumed remain uncertain.",
+              "es": "Los helechos y los arbustos bajos son alimentos posibles, aunque las especies vegetales que consumía habitualmente siguen siendo inciertas."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Ankylosaurus shared parts of the Hell Creek landscape with another armored herbivore, Edmontonia. Differences in their beaks and teeth suggest that they may have selected different foods. The extent of that dietary overlap remains uncertain.",
+          "es": "Ankylosaurus compartía partes del paisaje de Hell Creek con otro herbívoro acorazado, Edmontonia. Las diferencias entre sus picos y dientes sugieren que quizá seleccionaban alimentos distintos. El grado de superposición de sus dietas sigue siendo incierto."
+        },
+        "linkedSpeciesSlugs": []
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "amnh-5895",
+      "catalogNumber": "AMNH 5895",
+      "speciesSlug": "ankylosaurus-magniventris",
+      "repository": "American Museum of Natural History, New York",
+      "localityLabel": {
+        "en": "Gilbert Creek, Garfield County, Montana, USA",
+        "es": "Gilbert Creek, condado de Garfield, Montana, EE. UU."
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -106.57,
+        47.638
+      ],
+      "preservedMaterial": {
+        "en": "Partial skull, teeth, neck, back and tail vertebrae, ribs, shoulder bones and armor, including fragments from both neck bands.",
+        "es": "Cráneo parcial, dientes, vértebras del cuello, el dorso y la cola, costillas, huesos del hombro y armadura, incluidos fragmentos de ambas bandas cervicales."
+      },
+      "reconstructedNote": {
+        "en": "Missing parts of the skull and skeleton require comparison with other individuals. The tail club comes from a separate specimen.",
+        "es": "Las partes faltantes del cráneo y el esqueleto requieren comparación con otros individuos. La maza caudal procede de un ejemplar distinto."
+      },
+      "revealsNote": {
+        "en": "This is the holotype, the fossil that anchors the scientific name Ankylosaurus magniventris. It preserves important evidence of the animal's neck armor.",
+        "es": "Este es el holotipo, el fósil que sirve de referencia para el nombre científico Ankylosaurus magniventris. Conserva evidencia importante de la armadura del cuello del animal."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": "The published holotype inventory and locality agree with the Montana specimen leads. The two PBDB entries sharing this catalog number represent one museum specimen.",
+        "citations": [
+          {
+            "label": "Arbour and Mallon, 2017",
+            "url": "https://doi.org/10.1139/facets-2017-0063",
+            "year": 2017
+          },
+          {
+            "label": "Paleobiology Database, specimen 68847",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=68847&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "The published locality is late Maastrichtian. The numerical interval retains the broader PBDB age assignment.",
+          "es": "La localidad publicada corresponde al Maastrichtiense tardío. El intervalo numérico conserva la asignación de edad más amplia de PBDB."
+        }
+      }
+    },
+    {
+      "id": "amnh-5214",
+      "catalogNumber": "AMNH 5214",
+      "speciesSlug": "ankylosaurus-magniventris",
+      "repository": "American Museum of Natural History, New York",
+      "localityLabel": {
+        "en": "Red Deer River, Alberta, Canada",
+        "es": "río Red Deer, Alberta, Canadá"
+      },
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "formation",
+      "coordinatesLonLat": [
+        -113.005,
+        51.863
+      ],
+      "preservedMaterial": {
+        "en": "Skull and both lower jaws, ribs, tail vertebrae and club, upper arm bones, part of the pelvis, a thigh bone, a lower leg bone and armor plates.",
+        "es": "Cráneo y ambas mandíbulas inferiores, costillas, vértebras y maza caudales, huesos de la parte superior del brazo, parte de la pelvis, un fémur, un hueso de la parte inferior de la pierna y placas de armadura."
+      },
+      "reconstructedNote": {
+        "en": "Much of the trunk and the original arrangement of the body armor remain incomplete. Reconstructions combine this specimen with evidence from other discoveries.",
+        "es": "Gran parte del tronco y la disposición original de la armadura corporal siguen incompletos. Las reconstrucciones combinan este ejemplar con evidencia de otros hallazgos."
+      },
+      "revealsNote": {
+        "en": "The skull and tail club belong to the same individual, allowing researchers to connect two of the species' most distinctive features.",
+        "es": "El cráneo y la maza caudal pertenecen al mismo individuo, lo que permite a los investigadores vincular dos de los rasgos más distintivos de la especie."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": "The 2017 anatomical review explicitly associates the skull, limb bones and tail club with AMNH 5214 from the Scollard Formation in Alberta. Its locality resolves contradictory PBDB specimen leads.",
+        "citations": [
+          {
+            "label": "Arbour and Mallon, 2017",
+            "url": "https://doi.org/10.1139/facets-2017-0063",
+            "year": 2017
+          },
+          {
+            "label": "Paleobiology Database, specimen 18963",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18963&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "Repeated database entries were consolidated into one museum specimen. The numerical age range reflects the broad database interval.",
+          "es": "Las entradas repetidas en bases de datos se consolidaron en un solo ejemplar de museo. El intervalo de edad numérico refleja el amplio intervalo de la base de datos."
+        }
+      }
+    },
+    {
+      "id": "cmn-8880",
+      "catalogNumber": "CMN 8880",
+      "speciesSlug": "ankylosaurus-magniventris",
+      "repository": "Canadian Museum of Nature, Ottawa",
+      "localityLabel": {
+        "en": "Red Deer River, Alberta, Canada",
+        "es": "río Red Deer, Alberta, Canadá"
+      },
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "A large skull and the left half of the lower jaw.",
+        "es": "Un cráneo grande y la mitad izquierda de la mandíbula inferior."
+      },
+      "reconstructedNote": {
+        "en": "The skull provides a basis for estimating overall size by comparison with other individuals. The body and limbs of this individual are unknown.",
+        "es": "El cráneo sirve de base para estimar el tamaño general mediante la comparación con otros individuos. Se desconocen el cuerpo y las extremidades de este individuo."
+      },
+      "revealsNote": {
+        "en": "This exceptionally large skull shows how much bigger some individuals could have been than the animal represented by AMNH 5214.",
+        "es": "Este cráneo excepcionalmente grande muestra cuánto mayores pudieron haber sido algunos individuos que el animal representado por AMNH 5214."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": "The published anatomical review identifies CMN 8880 as a skull and left lower jaw from the Red Deer River area in Alberta. The review and Carpenter's regional redescription support the Scollard assignment.",
+        "citations": [
+          {
+            "label": "Arbour and Mallon, 2017",
+            "url": "https://doi.org/10.1139/facets-2017-0063",
+            "year": 2017
+          },
+          {
+            "label": "Carpenter, 2004",
+            "url": "https://doi.org/10.1139/e04-043",
+            "year": 2004
+          }
+        ],
+        "notes": {
+          "en": "The catalog number follows the Canadian Museum of Nature abbreviation used in the 2017 review. Whole-body size estimates based on this skull remain sensitive to scaling assumptions.",
+          "es": "El número de catálogo sigue la abreviatura del Canadian Museum of Nature utilizada en la revisión de 2017. Las estimaciones del tamaño corporal completo basadas en este cráneo siguen dependiendo de los supuestos de escalamiento."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+      "kind": "paleoart",
+      "src": "/media/species/ankylosaurus-magniventris.webp",
+      "alt": {
+        "en": "Life reconstruction of Ankylosaurus magniventris showing its low horned skull, cervical armor half-rings, broad armored torso, and tail club",
+        "es": "Reconstrucción en vida de Ankylosaurus magniventris que muestra su cráneo bajo con cuernos, medias bandas de armadura cervical, torso ancho acorazado y maza caudal"
+      },
+      "caption": {
+        "en": "Ankylosaurus magniventris life reconstruction by Emily Willoughby (original uploader account Ferahgo the Assassin), revised by FunkMonk, via Wikimedia Commons (CC BY-SA 3.0). Converted locally to WebP without resizing; ShareAlike applies to this image asset.",
+        "es": "Reconstrucción en vida de Ankylosaurus magniventris por Emily Willoughby (cuenta original Ferahgo the Assassin), revisada por FunkMonk, vía Wikimedia Commons (CC BY-SA 3.0). Convertida localmente a WebP sin redimensionar; CompartirIgual se aplica a esta imagen."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creator": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png",
+        "attributionRequired": true,
+        "attributionText": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk (CC BY-SA 3.0)",
+        "derivativesPermitted": true,
+        "rightsNotes": "Converted locally from Wikimedia Commons PNG (1600×724) to WebP (quality=86, method=6) without resizing. Under CC BY-SA 3.0, this adapted image asset must be credited and shared under the same license; ShareAlike applies to the image file itself, not the separate Evofera application codebase."
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": "Wikimedia Commons life reconstruction / paleoart (CC BY-SA 3.0) showing horned skull, cervical half-rings, broad osteoderm rows, and tail club.",
+        "citations": [
+          {
+            "label": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png"
+          }
+        ],
+        "notes": {
+          "en": "Coloration, soft tissues, and exact placement of unassociated body osteoderms are artistic interpretations.",
+          "es": "La coloración, los tejidos blandos y la disposición exacta de los osteodermos corporales no asociados son interpretaciones artísticas."
+        }
+      }
+    },
+    {
+      "id": "phylopic-ankylosaurus-magniventris",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/ankylosaurus-magniventris.svg",
+      "alt": {
+        "en": "Silhouette of Ankylosaurus magniventris",
+        "es": "Silueta de Ankylosaurus magniventris"
+      },
+      "caption": {
+        "en": "Silhouette of Ankylosaurus magniventris (PhyloPic)",
+        "es": "Silueta de Ankylosaurus magniventris (PhyloPic)"
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC0 1.0 Universal",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Marie Aimée ALLARD",
+        "sourceUrl": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26",
+        "attributionRequired": false,
+        "attributionText": "Marie Aimée ALLARD (CC0 1.0)",
+        "derivativesPermitted": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "verified",
+        "evidenceBasis": "PhyloPic silhouette.",
+        "citations": [
+          {
+            "label": "PhyloPic",
+            "url": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26"
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/ankylosaurus-magniventris"
+}

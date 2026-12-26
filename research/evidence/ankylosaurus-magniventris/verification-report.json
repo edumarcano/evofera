@@ -1,0 +1,381 @@
+{
+  "speciesSlug": "ankylosaurus-magniventris",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, specimen leads, coordinate records and provenance precheck."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied independent taxon and occurrence summary."
+    },
+    {
+      "sourceId": "doi-10-1139-e04-043",
+      "url": "https://doi.org/10.1139/e04-043",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied DOI retrieval contains the abstract. An independently accessible full-text copy was also inspected."
+    },
+    {
+      "sourceId": "doi-10-1139-facets-2017-0063",
+      "url": "https://doi.org/10.1139/facets-2017-0063",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied retrieval contains only the abstract. The complete published article was independently retrieved from an accessible PDF."
+    },
+    {
+      "sourceId": "arbour-mallon-2017-fulltext",
+      "url": "https://dinodata.de/bibliothek/pdf_u/2017/01_facets-2017-0063_dd.pdf",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the published FACETS article, including specimen inventories, diagnosis, osteoderms, tail club measurements and palaeoecological discussion."
+    },
+    {
+      "sourceId": "carpenter-2004-fulltext",
+      "url": "https://www.researchgate.net/publication/237169223_Redescription_of_Ankylosaurus_magniventris_Brown_1908_Ankylosauridae_from_the_Upper_Cretaceous_of_the_Western_Interior_of_North_America",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Accessible full-text copy of Carpenter's redescription. Inspected specimen localities and the functional discussion of the tail club."
+    },
+    {
+      "sourceId": "paleobiology-database-occurrence-139340",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=139340&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied record confirms the taxon, Late Maastrichtian assignment, Hell Creek Formation and Montana collection coordinates."
+    },
+    {
+      "sourceId": "paleobiology-database-specimen-68847",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=68847&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied record supports the Montana coordinate pair and Hell Creek assignment."
+    },
+    {
+      "sourceId": "paleobiology-database-specimen-18963",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18963&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied record supports the Alberta coordinate pair and Scollard assignment."
+    },
+    {
+      "sourceId": "counter-oa-unusual-cranial-and-postcranial-anatomy-in-the-archet",
+      "url": "https://doi.org/10.1139/facets-2017-0063",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate of the supplied 2017 abstract. It provides no independent counter-evidence."
+    },
+    {
+      "sourceId": "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph",
+      "url": "https://europepmc.org/article/PMC/PMC6063217",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied full-text extraction excerpts. The comparative anatomy supports ankylosaurid herbivory and identifies AMNH 5214 in tail club comparisons."
+    },
+    {
+      "sourceId": "arbour-2009-impact-forces",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0006738",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent biomechanical analysis supports the feasibility of weapon use in ankylosaurids. Its modeled results are comparative evidence."
+    },
+    {
+      "sourceId": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+      "url": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the Commons description, author metadata, CC BY-SA 3.0 license and revision history."
+    },
+    {
+      "sourceId": "phylopic-ankylosaurus-magniventris",
+      "url": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26/ankylosaurus-magniventris",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The canonical page for the supplied UUID confirms Marie Aimée ALLARD, the species identification and CC0 1.0 dedication."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1139-e04-043",
+    "doi-10-1139-facets-2017-0063",
+    "arbour-mallon-2017-fulltext",
+    "carpenter-2004-fulltext",
+    "paleobiology-database-occurrence-139340",
+    "paleobiology-database-specimen-68847",
+    "paleobiology-database-specimen-18963",
+    "counter-oa-unusual-cranial-and-postcranial-anatomy-in-the-archet",
+    "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph",
+    "arbour-2009-impact-forces",
+    "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+    "phylopic-ankylosaurus-magniventris"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1139-e04-043",
+        "arbour-mallon-2017-fulltext",
+        "paleobiology-database-occurrence-139340",
+        "pbdb-independent",
+        "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph"
+      ],
+      "notes": "Anatomy, herbivory, inferred low browsing and western North American distribution are supported. The broad 72.2–66 Ma database interval overlaps the regional 68–66 Ma window. It does not establish continuous occupancy or confirmed presence at exactly 70 Ma."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "verify-retrieval-summary"
+      ],
+      "notes": "The published holotype inventory explicitly records the partial skull, vertebrae, ribs, shoulder girdle material and osteoderms of AMNH 5895."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "paleobiology-database-specimen-18963",
+        "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph"
+      ],
+      "notes": "The review associates the skull, mandibles, limbs and tail club with AMNH 5214 and explicitly identifies it as the only specimen preserving a knob in that review. The temporal qualification is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1139-facets-2017-0063",
+        "counter-oa-unusual-cranial-and-postcranial-anatomy-in-the-archet",
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The 2017 abstract and full text directly characterize the remains as relatively fragmentary compared with Euoplocephalus and Anodontosaurus."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The revised diagnosis and anatomical description establish posterior displacement and ventrolateral orientation of the external bony nasal openings."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The discussion considers alternative functional explanations, including rooting and earth-moving behavior. The ecological function remains hypothetical."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1139-e04-043",
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "Carpenter describes cervical armor, and the 2017 inventory records preserved portions of both cervical half-rings in AMNH 5895."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The review compares small osteoderms of AMNH 5866 with forelimb armor preserved in other ankylosaurs and proposes a similar position. The inferred placement is appropriately qualified."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "counter-epmc-a-new-southern-laramidian-ankylosaurid-i-akainaceph"
+      ],
+      "notes": "The 2017 anatomical description explicitly reports 60 cm length, 49 cm width and 19 cm height for AMNH 5214. The supplied 2018 comparative excerpt lacks the full grammatical context of its ratio comparison and does not establish a contradictory measurement."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "carpenter-2004-fulltext",
+        "arbour-2009-impact-forces",
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "Carpenter discusses distal force transmission during weapon use. Comparative impact modeling independently supports mechanical plausibility. Neither source establishes strike frequency or a particular target for this individual."
+    },
+    {
+      "claimPath": "story.chapters[3].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The published knob length is 60 cm. The methods describe restricted access to the mounted specimen, which limits measurement precision."
+    },
+    {
+      "claimPath": "story.chapters[3].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The published anatomical description gives a knob width of 49 cm. Retain the value as reported by the 2017 review."
+    },
+    {
+      "claimPath": "story.chapters[3].measurements[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The published anatomical description gives a knob height of 19 cm."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The revised diagnosis reports 34–36 maxillary teeth, proportionally small relative to skull length, and explicitly compares their number with both named genera."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The palaeoecological discussion explicitly connects low body height and beak breadth with bulk consumption of low-growing vegetation."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext"
+      ],
+      "notes": "The authors identify ferns and low shrubs as possible foods. The draft preserves the distinction between plausible resources and demonstrated dietary composition."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "paleobiology-database-specimen-68847",
+        "paleobiology-database-occurrence-139340",
+        "verify-retrieval-summary"
+      ],
+      "notes": "AMNH 5895 is the holotype from Gilbert Creek, Garfield County, Hell Creek Formation. The inventory supports the preserved components. PBDB records 68847 and 68848 concern different elements of the same specimen. The draft coordinates [-106.57,47.638] correctly round [-106.569901,47.637699]. County precision and the approximate-coordinate warning are appropriate."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "carpenter-2004-fulltext",
+        "paleobiology-database-specimen-18963",
+        "verify-retrieval-summary",
+        "pbdb-independent"
+      ],
+      "notes": "The published inventory confirms the associated material and the Red Deer River locality in Alberta's Scollard Formation. PBDB 18963–18965 support the selected location. The coordinates [-113.005,51.863] correctly round [-113.005402,51.862801]. The contradictory Montana entries 68849–68853 should remain excluded. Formation-level precision is conservative."
+    },
+    {
+      "claimPath": "specimens[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "arbour-mallon-2017-fulltext",
+        "carpenter-2004-fulltext",
+        "verify-retrieval-summary"
+      ],
+      "notes": "The 2017 inventory identifies CMN 8880 as a skull and left mandible from the right bank of the Red Deer River in Alberta. Carpenter explicitly assigns NMC 8880 to the Scollard Formation, 43.9 m below the boundary. The Montana coordinates in PBDB 68854 conflict with these descriptions. Leaving the specimen unmapped is justified. Whole-body scaling remains inferred."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-ankylosaurus-magniventris-reconstruction-png"
+      ],
+      "notes": "Commons confirms CC BY-SA 3.0, an accepted license. Emily Willoughby is the original author using the account Ferahgo the Assassin. FunkMonk subsequently revised the head and armor. The attribution should distinguish the author's username from a separate reviser. Preserve attribution and share-alike obligations."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-ankylosaurus-magniventris"
+      ],
+      "notes": "The canonical PhyloPic record matches the supplied UUID, species, creator and CC0 1.0 dedication. The silhouette is appropriately classified as a reconstruction. Its license permits reuse and modification without mandatory attribution."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the Maastrichtian snapshot pairing and explicitly distinguish its nominal 70 Ma plate reconstruction from the documented 68–66 Ma regional fossil window.",
+    "Preserve the broad PBDB numerical range as database metadata and avoid implying continuous species occupancy throughout 72.2–66 Ma.",
+    "Record the independently inspected full-text copies in the evidence manifest so subsequent verification can reproduce the anatomical and ecological checks.",
+    "Clarify that the AMNH 5214 measurements are published values obtained under restricted specimen access. Avoid implying precision beyond the reported centimeters.",
+    "Correct the Commons creator credit to identify Emily Willoughby (Ferahgo the Assassin) as the original artist and FunkMonk as the reviser. Retain the CC BY-SA 3.0 license and attribution requirements.",
+    "Keep CMN 8880 unmapped until independently grounded coordinates become available. Preserve the documented exclusions of conflicting Montana PBDB entries."
+  ]
+}

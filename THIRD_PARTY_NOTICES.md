@@ -13,7 +13,11 @@ The [map builder](scripts/paleomap/build_paleomap.py) records the transformation
 
 ## Species illustrations
 
-The seven WebP scenes in [public/media/species](public/media/species) were generated with Nano Banana using anatomical references. They depict the animals in imagined settings. Details such as color, vegetation and posture are interpretations.
+Evofera uses a mix of provisional AI-generated scenes and open-licensed paleoart.
+
+### Provisional AI-generated scenes
+
+The seven WebP scenes listed below in [public/media/species](public/media/species) were generated with Nano Banana using anatomical references. They depict the animals in imagined settings. Details such as color, vegetation and posture are interpretations.
 
 Evofera offers its contributions to these scenes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent it holds rights in them. Credit Evofera and the applicable artists below, link the license and identify any changes. The sources retain their own terms.
 
@@ -29,15 +33,20 @@ Evofera offers its contributions to these scenes under [CC BY 4.0](https://creat
 
 The papers are anatomical references. The scene license does not extend to their text or figures. See the [Western North America](src/content/media/wna-media.ts) and [Triassic and Jurassic](src/content/media/multi-epoch-media.ts) records for evidence and limitations.
 
-The six [design mockups](docs/evofera/README.md) are separate generated concepts for interface design. Their maps, animals and labels are unverified. The scene license above does not cover them.
+### Open-licensed paleoart (CC BY-SA 3.0)
+
+- [*Ankylosaurus magniventris*](public/media/species/ankylosaurus-magniventris.webp): Emily Willoughby (original uploader account *Ferahgo the Assassin*), revised by FunkMonk. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png). License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Modification: converted locally from PNG (`1600×724`) to WebP (`quality=86, method=6`) without resizing. Under ShareAlike, this adapted image asset remains licensed under CC BY-SA 3.0; that obligation applies to the image file itself, not the separate Evofera application codebase.
+
+The six [design mockups](docs/evofera/README.md) are separate generated concepts for interface design. Their maps, animals and labels are unverified. The scene licenses above do not cover them.
 
 ## Silhouettes
 
-Three silhouettes come from PhyloPic under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Four silhouettes come from PhyloPic under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - [*Tyrannosaurus rex*](https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5) by Richard Rich
 - [*Triceratops horridus*](https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b) by Marie Aimée ALLARD
 - [*Edmontosaurus annectens*](https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543) by artrociraptor
+- [*Ankylosaurus magniventris*](https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26) by Marie Aimée ALLARD
 
 ## Modern maps
 
