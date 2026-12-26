@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "9b740209a1a37e9fa448709760c999e2ff428e3f372e09b3838e4be8adeda7dc",
+  "localizedBundleDigest": "d33eb65b9e1a1285a4157f61e3f5d2046af773131d69dd4328ee1bb10315b475",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -298,7 +298,7 @@
         152.21,
         145.06
       ],
-      "localityPrecision": "county",
+      "localityPrecision": "formation",
       "coordinatesLonLat": [
         -105.225,
         38.54
@@ -337,8 +337,8 @@
           }
         ],
         "notes": {
-          "en": "The collection interval does not provide an exact age for the individual. Attribution to Felch Quarry 1, the previous nickname and a proposed shared locality with USNM PAL 4734 remain unverified. Coordinate provenance follows the supplied PBDB record because the specified point is unverified as a gazetteer centroid.",
-          "es": "El intervalo de la colección no proporciona una edad exacta para el individuo. La atribución a Felch Quarry 1, el apodo anterior y una posible localidad compartida con USNM PAL 4734 siguen sin verificarse. La procedencia de las coordenadas sigue el registro de PBDB proporcionado, ya que no se ha verificado que el punto especificado sea el centroide del nomenclátor."
+          "en": "The collection interval does not provide an exact age for the individual. Attribution to Felch Quarry 1, the previous nickname and a proposed shared locality with USNM PAL 4734 remain unverified. Coordinates [-105.225, 38.54] are rounded from PBDB specimen record 18740 ([-105.224701, 38.539501]) and are mapped at formation-level precision rather than as a verified gazetteer county centroid.",
+          "es": "El intervalo de la colección no proporciona una edad exacta para el individuo. La atribución a Felch Quarry 1, el apodo anterior y una posible localidad compartida con USNM PAL 4734 siguen sin verificarse. Las coordenadas [-105.225, 38.54] están redondeadas del registro de espécimen 18740 de PBDB ([-105.224701, 38.539501]) y se muestran con precisión de formación en lugar de como un centroide de condado de nomenclátor verificado."
         }
       }
     },
@@ -359,8 +359,8 @@
       ],
       "localityPrecision": "county",
       "coordinatesLonLat": [
-        -107.98,
-        44.52
+        -107.99,
+        44.53
       ],
       "preservedMaterial": {
         "en": "An exceptionally complete skeleton with skull material, neck and trunk vertebrae, pelvic bones and 18 recovered dermal plates.",
@@ -405,8 +405,8 @@
           }
         ],
         "notes": {
-          "en": "The 149.2–143.1 Ma interval represents the probable geological stage rather than a direct date for this skeleton. Its nominal boundaries place it slightly younger than the 150 Ma snapshot. The specimen is included as comparative evidence for the species. The nickname is retained from the curated museum record.",
-          "es": "El intervalo de 149.2–143.1 Ma representa la etapa geológica probable, no una fecha directa para este esqueleto. Sus límites nominales lo sitúan ligeramente después de la referencia de 150 Ma. El ejemplar se incluye como evidencia comparativa para la especie. El apodo se conserva del registro museístico curado."
+          "en": "The 149.2–143.1 Ma interval represents the probable geological stage rather than a direct date for this skeleton. Its nominal boundaries place it slightly younger than the 150 Ma snapshot. The specimen is included as comparative evidence for the species. Coordinates [-107.99, 44.53] are rounded from the U.S. Census TIGERweb Big Horn County centroid (GEOID 56003: CENTLON -107.9941156, CENTLAT +44.5264405). The display nickname \"Sophie\" (and earlier collection nickname \"Sarah\") is documented in Maidment et al. (2015), which also notes that the specimen's biological sex is unknown.",
+          "es": "El intervalo de 149.2–143.1 Ma representa la etapa geológica probable, no una fecha directa para este esqueleto. Sus límites nominales lo sitúan ligeramente después de la referencia de 150 Ma. El ejemplar se incluye como evidencia comparativa para la especie. Las coordenadas [-107.99, 44.53] están redondeadas del centroide del condado de Big Horn en TIGERweb del Censo de EE. UU. (GEOID 56003: CENTLON -107.9941156, CENTLAT +44.5264405). El apodo de exhibición «Sophie» (y el apodo previo de recolección «Sarah») está documentado en Maidment et al. (2015), que también señala que el sexo biológico del ejemplar es desconocido."
         }
       }
     }

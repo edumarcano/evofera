@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "22d9726af362af9b75fa5d4328149128a533da606b90150e9f70e960b4484046",
+  "localizedBundleDigest": "a3be3d384ca257aabdfa0673513eed7e91a00642ade4db08b28a8ebe414d628c",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -232,8 +232,8 @@
           },
           {
             "text": {
-              "en": "Both species had lacrimal horns above the eyes. Allosaurus jimmadseni had relatively taller horns and prominent crests extending along the nasal bones. Allosaurus fragilis lacked those elongated crests.",
-              "es": "Ambas especies tenían cuernos lagrimales por encima de los ojos. Allosaurus jimmadseni tenía cuernos relativamente más altos y crestas prominentes que se extendían a lo largo de los huesos nasales. Allosaurus fragilis carecía de esas crestas alargadas."
+              "en": "Both species had lacrimal horns above the eyes. In the full-text diagnosis, Chure and Loewen distinguish Allosaurus jimmadseni by relatively taller lacrimal horns than Allosaurus fragilis and bilateral blade-like crests along the lateral margins of the nasals forming a pronounced nasolacrimal crest that is absent in Allosaurus fragilis.",
+              "es": "Ambas especies tenían cuernos lagrimales por encima de los ojos. En el diagnóstico del texto completo, Chure y Loewen distinguen a Allosaurus jimmadseni por tener cuernos lagrimales relativamente más altos que los de Allosaurus fragilis y crestas bilaterales en forma de hoja a lo largo de los márgenes laterales de los nasales que forman una cresta nasolagrimal pronunciada, ausente en Allosaurus fragilis."
             },
             "evidenceLevel": "uncertain",
             "verificationState": "provisional",
@@ -241,6 +241,11 @@
               {
                 "label": "Chure and Loewen, 2020",
                 "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              },
+              {
+                "label": "Chure and Loewen, 2020 (PMC6984342 open-access full text)",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6984342/",
                 "year": 2020
               }
             ]
@@ -276,7 +281,7 @@
         155,
         148
       ],
-      "localityPrecision": "county",
+      "localityPrecision": "formation",
       "coordinatesLonLat": [
         -105.22,
         38.55
@@ -310,8 +315,8 @@
           }
         ],
         "notes": {
-          "en": "The 155–148 Ma interval supplies regional display context only. The specimen's individual age, quarry horizon and collection locality remain unresolved. The retrieved abstracts do not verify whether ICZN Opinion 2486 formally designated USNM PAL 4734 as the neotype.",
-          "es": "El intervalo de 155–148 Ma aporta únicamente contexto para la representación regional. La edad del individuo, el horizonte de la cantera y la localidad de procedencia del espécimen siguen sin resolverse. Los resúmenes recuperados no verifican si la Opinión 2486 de la ICZN designó formalmente a USNM PAL 4734 como neotipo."
+          "en": "The 155–148 Ma interval supplies regional display context only. The specimen's individual age, quarry horizon and collection locality remain unresolved. Retained coordinates [-105.22, 38.55] are a generalized Morrison Formation regional placeholder rather than a verified gazetteer centroid or quarry location. Chure and Loewen (2020, PMC6984342) list USNM 4734 as the proposed neotype, while the retrieved sources do not verify whether ICZN Opinion 2486 formally designated it as the neotype.",
+          "es": "El intervalo de 155–148 Ma aporta únicamente contexto para la representación regional. La edad del individuo, el horizonte de la cantera y la localidad de procedencia del espécimen siguen sin resolverse. Las coordenadas conservadas [-105.22, 38.55] son un punto regional generalizado de la Formación Morrison y no un centroide de nomenclátor verificado ni la ubicación de una cantera. Chure y Loewen (2020, PMC6984342) mencionan a USNM 4734 como el neotipo propuesto, pero las fuentes recuperadas no verifican si la Opinión 2486 de la ICZN lo designó formalmente como neotipo."
         }
       }
     }
