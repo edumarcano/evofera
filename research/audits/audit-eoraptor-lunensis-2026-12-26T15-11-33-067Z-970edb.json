@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "runId": "audit-eoraptor-lunensis-2026-12-26T15-11-33-067Z-970edb",
+  "workflow": "audit_existing",
+  "generatedAt": "2026-12-26T15:15:39.070Z",
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "workflow": "audit_existing",
+      "speciesSlug": "eoraptor-lunensis",
+      "targetSnapshotId": "late-triassic-230ma",
+      "auditedAt": "2026-12-26T15:15:39.067Z",
+      "verdict": "needs_revision",
+      "updateJustified": true,
+      "verifiedSourceDigest": "2e65065f4ef4d6b0102b784ebbdb57cc37554ea56dce9c06ebd47e2eff6e458e",
+      "provenanceSummary": {
+        "passed": false,
+        "totalCitations": 9,
+        "groundedCitations": 8,
+        "ungroundedCitations": 1,
+        "coordinateErrors": 0,
+        "snapshotCompatible": true,
+        "geoCompatible": true
+      },
+      "findings": [
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "summary.scientificEvaluation",
+          "message": "overstated_certainty (observed -> inferred): PBDB supports the holotype and Argentine Ischigualasto occurrence. Martínez et al. support formation dating and a sauropodomorph interpretation. The retrieved evidence does not establish the precise 231.4–227 Ma species range, omnivory, detailed tooth distribution or consistently lightweight build. Separate documented fossil observations from ecological and phylogenetic interpretations. The PBDB interval of 233.6–227.3 Ma overlaps the regional window from 231.4 to 227.3 Ma, establishing snapshot compatibility without confirming presence at exactly 230 Ma."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[0].claims[0]",
+          "message": "source_inaccessible (uncertain -> uncertain): The 2011 abstract explicitly supports a basal sauropodomorph reassessment. The 1993 original interpretation is inaccessible, and the retrieved abstracts do not establish continuing competition among the stated phylogenetic alternatives. The uncertainty label is appropriate pending evidence documenting that debate."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].claims[0]",
+          "message": "source_inaccessible (observed -> uncertain): PBDB documents a holotype skull but supplies no crown morphology. The cited anatomical description is inaccessible. The retrieved evidence does not establish the proposed heterodont combination or omnivorous behavior. Dietary interpretation should be treated separately as an inference if supported."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].items[0]",
+          "message": "source_inaccessible (observed -> uncertain): No accessible description establishes the asserted anterior recurvature, posterior leaf-shaped crowns or their distribution across the upper and lower jaws. The inaccessible original description cannot validate this anatomical comparison. Omnivory is also an interpretive claim."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].items[1]",
+          "message": "source_inaccessible (inferred -> uncertain): PBDB records a tibia and femur but supplies no measurements, shaft structure or locomotor analysis. The accessible Moro et al. abstract reports comparatively stout Eoraptor specimens, weakening a generalized lightweight characterization. It does not independently establish PVSJ 512 proportions or disprove bipedal running."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "story.chapters[2].claims[0]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): The accessible 2011 abstract mentions a contemporary newly described theropod without identifying Herrerasaurus. Neither the supplied PBDB records nor the follow-up abstracts establish shared lower-formation horizons for both named species or the stated numerical interval. The co-occurrence remains unverified."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "specimens[0]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): PVSJ 512, its holotype status, skeletal elements, formation and San Juan regional assignment are supported. All five PBDB element records give modern coordinates [-68.905, -31.101], differing from the draft's [-68, -30.07]. No inspected gazetteer establishes the proposed centroid, and the cited 1993 DOI supplies no accessible coordinate evidence. The reconciliation attempt failed. The claimed shared centroid with PVSJ 407, repository, precise specimen age and detailed preservation are also unverified. Regional compatibility remains true, while the mapped point is ungrounded."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "mediaAssets[0]",
+          "message": "source_inaccessible (inferred -> model_reconstruction): CC BY 4.0 is an allowed license and the supplied metadata declares attribution and derivative permissions. The asset could not be inspected, and the anatomical paper does not establish rights to this illustration. Asset-specific licensing, reference-image provenance and visual fidelity remain unverified. The provisional AI-generated life depiction should be classified as a model reconstruction."
+        },
+        {
+          "severity": "blocking",
+          "area": "provenance",
+          "path": "provenanceSummary",
+          "message": "Citation URL \"https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=57454\" at citations[2] failed primary fetch verification (Deprecated legacy paleobiodb.org/classic/ URL; use paleobiodb.org/data1.2/*.json API instead.)."
+        }
+      ],
+      "summary": "Audit completed with verdict needs_revision and 9 finding(s)."
+    }
+  ]
+}

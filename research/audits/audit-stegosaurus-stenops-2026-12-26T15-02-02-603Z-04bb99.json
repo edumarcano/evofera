@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "runId": "audit-stegosaurus-stenops-2026-12-26T15-02-02-603Z-04bb99",
+  "workflow": "audit_existing",
+  "generatedAt": "2026-12-26T15:08:56.380Z",
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "workflow": "audit_existing",
+      "speciesSlug": "stegosaurus-stenops",
+      "targetSnapshotId": "late-jurassic-150ma",
+      "auditedAt": "2026-12-26T15:08:56.378Z",
+      "verdict": "needs_revision",
+      "updateJustified": true,
+      "verifiedSourceDigest": "84e99c16ceb990dacb12e444ee3aa95211c6cee4d2b0f42579c81abe8f9fb43d",
+      "provenanceSummary": {
+        "passed": false,
+        "totalCitations": 12,
+        "groundedCitations": 10,
+        "ungroundedCitations": 2,
+        "coordinateErrors": 0,
+        "snapshotCompatible": true,
+        "geoCompatible": true
+      },
+      "findings": [
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "summary.scientificEvaluation",
+          "message": "overstated_certainty (observed -> inferred): Morrison occurrence, species identification and herbivorous anatomy have accessible support. Specific food plants, widespread species-level distribution across three states, defensive encounters with Allosaurus, vascularization and the stated plate-function debate lack adequate support in the retrieved material. The Carpenter chapter has no retrieved text or resolvable citation. The 2008 revision does not independently validate the draft's current species treatment. The regional 155–148 Ma window overlaps the PBDB range of 154.8–143.1 Ma but cannot establish exact presence at 150 Ma."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[0].claims[0]",
+          "message": "source_inaccessible (observed -> inferred): Accessible evidence supports two armor rows at clade level, overlapping plates and four tail spines in S. stenops material. Neither cited abstract establishes the exact alternating arrangement and lateral spike orientation claimed as observed. The paywalled revision and unavailable monograph text prevent verification of those details. The chapter's assertion of proof, vascularization and direct mechanical function also exceeds the retrieved evidence."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].claims[0]",
+          "message": "unsupported_or_contradicted (inferred -> inferred): The comparative cranial study supports inferred herbivory and relatively high bite forces. The available evidence does not establish habitual low browsing, a 1.5 m feeding limit, particular plant consumption, or co-occurrence with Allosaurus fragilis. The cited postcranial abstract alone is insufficient. Retain inferred herbivory and remove or separately substantiate the additional ecological claims."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "specimens[0]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): PBDB records 18740–18746 support USNM 4934 as Colorado Morrison holotype material with a 152.21–145.06 Ma collection interval. The armor abstract corroborates an articulated Garden Park holotype with 17 plates. The draft coordinates [-105.22,38.55] differ from PBDB [-105.225,38.54] and lack independently verified county-centroid provenance. The taxonomic DOI is not a gazetteer. Felch Quarry 1, the nickname, the claimed co-location with USNM PAL 4734 and the complete specimen-specific spike inventory remain unverified. Keep the supported holotype observations separately."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "specimens[1]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): The 2015 abstract supports exceptional completeness, incomplete skeletal maturity and probable Tithonian middle Morrison provenance near Shell, Wyoming. The armor abstract reports 18 plates and explicitly challenges the reconstruction of 19. The supplied evidence does not establish the exact catalog linkage, 85% completeness metric, 360+ bones, specific mass-modeling results or the county centroid [-107.98,44.52]. No matching NHMUK record appears in the supplied PBDB specimen leads. The osteological DOI cannot substantiate gazetteer provenance."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "mediaAssets[0]",
+          "message": "overstated_certainty (inferred -> model_reconstruction): Declared CC BY 4.0 is permitted, with attribution and derivatives enabled. The asset is explicitly provisional AI-generated paleoart and should be classified as a model reconstruction. The scientific DOI establishes an anatomical reference but does not independently document ownership or licensing of the generated image. The image itself was unavailable for visual inspection. The asserted discrepancy in spike orientation lacks direct support in the accessible excerpts."
+        },
+        {
+          "severity": "blocking",
+          "area": "provenance",
+          "path": "provenanceSummary",
+          "message": "Citation URL \"https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=56491\" at citations[2] failed primary fetch verification (Deprecated legacy paleobiodb.org/classic/ URL; use paleobiodb.org/data1.2/*.json API instead.)."
+        },
+        {
+          "severity": "blocking",
+          "area": "provenance",
+          "path": "provenanceSummary",
+          "message": "Citation at summary.scientificEvaluation.citations[2] (\"Carpenter, K., Sanders, F., McWhinney, L. A., & Wood, L. (2005). Evidence for predator-prey relationships: Examples for Allosaurus and Stegosaurus. In K. Carpenter (Ed.), The Carnivorous Dinosaurs, pp. 325–350. Indiana University Press.\") has neither a DOI nor an https:// URL."
+        }
+      ],
+      "summary": "Audit completed with verdict needs_revision and 8 finding(s)."
+    }
+  ]
+}

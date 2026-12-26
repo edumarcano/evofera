@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "runId": "audit-herrerasaurus-ischigualastensis-2026-12-26T15-09-03-281Z-e01214",
+  "workflow": "audit_existing",
+  "generatedAt": "2026-12-26T15:11:26.744Z",
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "workflow": "audit_existing",
+      "speciesSlug": "herrerasaurus-ischigualastensis",
+      "targetSnapshotId": "late-triassic-230ma",
+      "auditedAt": "2026-12-26T15:11:26.741Z",
+      "verdict": "needs_revision",
+      "updateJustified": true,
+      "verifiedSourceDigest": "ae859cc1320a7b41ffe38df16095a91ff2808b213980212da133b129ee26be6e",
+      "provenanceSummary": {
+        "passed": false,
+        "totalCitations": 7,
+        "groundedCitations": 6,
+        "ungroundedCitations": 1,
+        "coordinateErrors": 0,
+        "snapshotCompatible": true,
+        "geoCompatible": true
+      },
+      "findings": [
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "summary.scientificEvaluation",
+          "message": "overstated_certainty (observed -> inferred): The species, formation, country, general skeletal discovery and predatory interpretation have accessible support. The precise 231.4–227 Ma species interval, PVSJ 407 attribution, body-length range, detailed anatomy and matrix-weighting explanation remain unverified. The legacy PBDB citation failed. The summary combines direct observations with interpretations under a single verified observed designation."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "story.chapters[0].claims[0]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): Sereno and Novas explicitly describe a short forelimb specialized for grasping and raking, contradicting the elongated-forelimb wording. The paywalled anatomical details are inaccessible. The abstract does not identify PVSJ 407, document an intramandibular joint or specify the manual digit count. PBDB confirms a humerus entry for PVSJ 407 only within the supplied specimen leads."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].claims[0]",
+          "message": "source_inaccessible (observed -> uncertain): Radiometric bracketing using 40Ar/39Ar is supported. The retrieved abstract omits the numerical endpoints and quantitative faunal composition. The regional pairing window independently establishes snapshot eligibility but cannot verify the paper's precise measurements. Ecological dominance within particular feeding guilds is compatible with low overall abundance, which remains unverified here."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].stages[0]",
+          "message": "source_inaccessible (observed -> uncertain): The dating method is documented. The basal 231.4 Ma assignment, relationship to the oldest dinosaur horizons and modest fossil proportion require stratigraphic and abundance information absent from the retrieved text."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].stages[1]",
+          "message": "source_inaccessible (observed -> uncertain): The retrieved evidence does not establish persistence throughout 228–225.9 Ma alongside dominant rhynchosaurs and pseudosuchians. The abstract describes sequential extinction of nondinosaurian herbivores and identifies the Early Jurassic as the period of dinosaur dominance. The proposed upper-formation assemblage and Norian–Rhaetian dominance require separate support."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[2].claims[0]",
+          "message": "source_inaccessible (observed -> uncertain): The sources establish Herrerasaurus in the formation and discuss Eoraptor within its regional fauna. The 2011 abstract identifies Eoraptor as contemporary with the newly described theropod. It does not explicitly establish the claimed Herrerasaurus–Eoraptor biozone association or its numerical duration. The supporting distribution tables remain inaccessible."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[3].claims[0]",
+          "message": "source_inaccessible (observed -> uncertain): The 1992 abstract directly supports cranial and postcranial evidence for Herrerasaurus from the Ischigualasto Formation. It omits the catalog number. PBDB lead 61827 associates PVSJ 407 with a humerus but supplies no cranial or locality data. The specimen-specific attribution remains unresolved."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "specimens[0]",
+          "message": "source_inaccessible (observed -> uncertain): PBDB lead 61827 confirms PVSJ 407 and a humerus. Its repository, formation, locality, age and coordinates are null. The proposed coordinates [-68, -30.07] lack a documented gazetteer or centroid calculation. The cited anatomical abstract provides no coordinate provenance. PBDB coordinates [-67.917, -30.083] belong to PVSJ 53 and cannot establish PVSJ 407 provenance. Regional compatibility is supported, while the specimen's detailed inventory, repository, coordinates and precise age remain unverified."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "mediaAssets[0]",
+          "message": "overstated_certainty (inferred -> model_reconstruction): The declared CC BY 4.0 license is permitted, attribution is supplied and derivatives are allowed. The provisional AI illustration is appropriately disclosed and should be classified as model_reconstruction. The scientific article supports a general anatomical interpretation but provides no provenance for the artwork or evidence of its licensing authority. The actual image and its anatomical fidelity were unavailable for inspection."
+        },
+        {
+          "severity": "blocking",
+          "area": "provenance",
+          "path": "provenanceSummary",
+          "message": "Citation URL \"https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=55000\" at citations[2] failed primary fetch verification (Deprecated legacy paleobiodb.org/classic/ URL; use paleobiodb.org/data1.2/*.json API instead.)."
+        }
+      ],
+      "summary": "Audit completed with verdict needs_revision and 10 finding(s)."
+    }
+  ]
+}

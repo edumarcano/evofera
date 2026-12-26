@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "runId": "audit-allosaurus-fragilis-2026-12-26T14-50-35-610Z-0d1fd9",
+  "workflow": "audit_existing",
+  "generatedAt": "2026-12-26T14:54:58.406Z",
+  "reports": [
+    {
+      "schemaVersion": 1,
+      "workflow": "audit_existing",
+      "speciesSlug": "allosaurus-fragilis",
+      "targetSnapshotId": "late-jurassic-150ma",
+      "auditedAt": "2026-12-26T14:54:58.404Z",
+      "verdict": "needs_revision",
+      "updateJustified": true,
+      "verifiedSourceDigest": "ba861d09099b412f3fdf4301abbf9553f0192a5c5723d7eb3d5fde6db854f962",
+      "provenanceSummary": {
+        "passed": false,
+        "totalCitations": 7,
+        "groundedCitations": 6,
+        "ungroundedCitations": 1,
+        "coordinateErrors": 0,
+        "snapshotCompatible": true,
+        "geoCompatible": true
+      },
+      "findings": [
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "summary.scientificEvaluation",
+          "message": "overstated_certainty (observed -> inferred): The independent PBDB extract establishes Morrison occurrence. Its 154.8–143.1 Ma aggregate interval overlaps the regional 155–148 Ma window over 154.8–148 Ma, supporting snapshot compatibility without establishing presence at exactly 150 Ma. The regional window is insufficient as a precise species range. Case 3506 documents a proposal, and the asserted Opinion 2486 designation remains unverified. Grasping and feeding mechanics are functional inferences. Predator dominance, functional cranial kinesis and habitual slashing strikes lack adequate support in the retrieved material. The kinesis follow-up supplied metadata only. The bundled observed and verified designation is excessive."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[0].claims[0]",
+          "message": "overstated_certainty (inferred -> inferred): The model supports enhanced downward head acceleration and a plausible retraction-based feeding mechanism. The accessible excerpts do not establish the complete assertion about fenestra dimensions, blade-like dentition, avoidance of heavy bone crushing or slashing strikes. Comparative cranial stress modeling provides relevant context. Retain inferred for the supported mechanical interpretation and separate the anatomical and dietary assertions."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "story.chapters[0].measurements[0]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): The cited abstract supplies no measurements of cranial openings or rugose lacrimal horns in A. fragilis. It distinguishes the prominent nasolacrimal crest of A. jimmadseni from A. fragilis. A separate preliminary abstract mentions a lacrimal horn in a Wyoming specimen without completing its identification in the retrieved excerpt. Lacrimal horns and elongated nasolacrimal crests require separate descriptions. The stated measurement method remains unverified."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "story.chapters[1].claims[0]",
+          "message": "overstated_certainty (observed -> inferred): Separate records place both species in the Upper Jurassic Morrison Formation, making broad regional overlap plausible. The retrieved evidence lacks correlated species-level horizons documenting coexistence across the entire 155–148 Ma interval. The cited cranial study does not establish the asserted association. The follow-up also fails to document the proposed tail-spike injury or a defensive encounter."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "story.chapters[2].claims[0]",
+          "message": "unsupported_or_contradicted (observed -> uncertain): The accessible 2010 abstract establishes the application to replace a fragmentary holotype. Neither retrieved primary abstract identifies USNM PAL 4734 as the formally designated neotype or establishes its upper Morrison horizon. The actual ICZN ruling was absent from the evidence. The claim remains unverified, with no affirmative evidence here that the designation is false."
+        },
+        {
+          "severity": "warning",
+          "area": "evidence_calibration",
+          "path": "specimens[0]",
+          "message": "source_inaccessible (observed -> uncertain): The specimen-specific follow-up returned metadata only. The supplied PBDB leads omit USNM PAL 4734 and contain no usable coordinates. The accessible proposal abstract does not establish the catalog number, repository, Garden Park locality, specimen age, preserved elements or mount reconstruction. The Morrison Formation and western US region are compatible at taxon level. The coordinates [-105.22, 38.55] lack a documented gazetteer derivation. The cited nomenclatural application cannot substantiate the claimed Fremont County centroid from its retrieved text. The regional 155–148 Ma window is unverified as a specimen age. Suppress the map point and specimen-level verified status pending adequate documentation."
+        },
+        {
+          "severity": "blocking",
+          "area": "evidence_calibration",
+          "path": "mediaAssets[0]",
+          "message": "unsupported_or_contradicted (inferred -> model_reconstruction): The declared CC BY 4.0 license is permitted, attribution is provided, derivatives are allowed and the concept illustration is explicitly provisional. No prohibited license or observed-placeholder combination appears. The anatomical article serves as a scientific reference and does not establish the provenance or licensing authority for the generated image. The image itself and its creation record were unavailable for visual and rights verification. Classify the living reconstruction as model_reconstruction and retain the disclosure of artistic uncertainty."
+        },
+        {
+          "severity": "blocking",
+          "area": "provenance",
+          "path": "provenanceSummary",
+          "message": "Citation URL \"https://paleobiodb.org/classic/basicTaxonInfo?taxon_no=52962\" at citations[3] failed primary fetch verification (Deprecated legacy paleobiodb.org/classic/ URL; use paleobiodb.org/data1.2/*.json API instead.)."
+        }
+      ],
+      "summary": "Audit completed with verdict needs_revision and 8 finding(s)."
+    }
+  ]
+}
