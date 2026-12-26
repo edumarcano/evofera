@@ -25,6 +25,7 @@ import {
   retrieveVerificationEvidence,
 } from '../../../scripts/research/verify/retrieve';
 import {
+  buildVerificationPrompt,
   verifySpeciesDraft,
   type VerifyRoundCheckpoint,
 } from '../../../scripts/research/verify/verifier';
@@ -1943,5 +1944,35 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
     expect(
       resolvePipelineConfig({ env: { EVOFERA_VERIFY_TIMEOUT_MS: '0' } }).stageTimeoutsMs.verify
     ).toBe(420_000);
+  });
+
+  it('includes Evofera discrete 5 Ma slice-pairing policy in buildVerificationPrompt', () => {
+    const draft = buildSampleDraft();
+    const prompt = buildVerificationPrompt(draft, {
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      cacheDir: makeTempDir('evofera-verify-slice-'),
+      retrievedAt: new Date().toISOString(),
+      counterEvidenceQuery: '"Tyrannosaurus rex"',
+      pbdb: null,
+      doiChecks: [],
+      primaryUrlChecks: [],
+      counterEvidence: [],
+      groundedSourceUrls: [],
+      sourcesManifest: {
+        schemaVersion: 1,
+        speciesSlug: 'tyrannosaurus-rex',
+        generatedAt: new Date().toISOString(),
+        sources: [],
+      },
+      sourcesManifestDigest: 'b'.repeat(64),
+      evidenceBlocks: [],
+      notes: [],
+    });
+
+    expect(prompt).toContain('Snapshot-pairing policy');
+    expect(prompt).toContain('[68, 66]');
+    expect(prompt).toContain('plateModelAgeMa=70');
   });
 });

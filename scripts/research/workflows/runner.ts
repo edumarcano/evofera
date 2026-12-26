@@ -593,12 +593,18 @@ function buildDraftFromRegistrySpecies(
     const sourceUrl =
       spec.scientificEvaluation.citations.find((c) => Boolean(c.url))?.url ??
       'https://paleobiodb.org/';
+    const isCentroid =
+      spec.localityPrecision === 'county' || spec.localityPrecision === 'formation';
     return {
       specimenId: spec.id,
       coordinateProvenance: {
-        basis: 'source_reported' as const,
+        basis: isCentroid
+          ? ('gazetteer_centroid' as const)
+          : ('source_reported' as const),
         sourceUrl,
-        note: 'Existing registry specimen coordinate citation.',
+        note: isCentroid
+          ? `Generalized ${spec.localityPrecision} centroid rather than restricted quarry coordinates.`
+          : 'Existing registry specimen coordinate citation.',
       },
     };
   });
@@ -710,7 +716,10 @@ function buildSeedDossierFromEvidence(
 function buildAuditReportFromVerification(
   workflow: WorkflowKind,
   draft: ResearchDraft,
-  verifyResult: Awaited<ReturnType<typeof verifySpeciesDraft>>,
+  verifyResult: Pick<
+    Awaited<ReturnType<typeof verifySpeciesDraft>>,
+    'report' | 'provenanceSummary' | 'verdict' | 'verifiedSourceDigest'
+  >,
   updateJustified: boolean
 ): AuditReport {
   const report = verifyResult.report;
@@ -1515,7 +1524,7 @@ async function executeWorkflowStage(
             status: 'no_update_justified',
             speciesSlug: ctx.speciesSlug,
             targetSnapshotId: ctx.targetSnapshotId,
-            reason: `Audit recorded verdict=${verifyRes.verdict}; --apply-fix not enabled.`,
+            reason: `Audit completed read-only with verdict=${verifyRes.verdict} (findings recorded; --apply-fix not enabled).`,
             updatedAt: now,
           },
         };
@@ -2724,10 +2733,63 @@ export async function resumeRun(
   }
 
   const wf = buildEngineContext(config, options);
-  return executeConfiguredRun(wf, [], {
+  const execResult = await executeConfiguredRun(wf, [], {
     resume: true,
     simulateInterruptAfterStage: options.simulateInterruptAfterStage,
   });
+
+  if (config.workflow === 'audit_existing') {
+    const reportsBySlug = new Map<string, AuditReport>(
+      wf.auditReports.map((r) => [r.speciesSlug, r])
+    );
+    for (const slug of Object.keys(execResult.state.species)) {
+      if (reportsBySlug.has(slug)) continue;
+      const artifactsDir = getSpeciesArtifactsDir(runsRoot, runId, slug);
+      const draft = readJsonIfExists<ResearchDraft>(path.join(artifactsDir, 'draft.json'));
+      const report = readJsonIfExists<VerificationReport>(
+        path.join(artifactsDir, 'verification-report.json')
+      );
+      const provenance = readJsonIfExists<ProvenanceGateResult>(
+        path.join(artifactsDir, 'provenance-report.json')
+      );
+      if (!draft || !report || !provenance) continue;
+      const verdict = report.verdict;
+      const updateJustified = verdict === 'needs_revision' || verdict === 'fail';
+      const digest =
+        execResult.state.species[slug]?.verifiedSourceDigest ?? '0'.repeat(64);
+      reportsBySlug.set(
+        slug,
+        buildAuditReportFromVerification(
+          'audit_existing',
+          draft,
+          {
+            report,
+            provenanceSummary: provenance,
+            verdict,
+            verifiedSourceDigest: digest,
+          },
+          updateJustified
+        )
+      );
+    }
+    const reports = Array.from(reportsBySlug.values());
+    if (reports.length > 0) {
+      const { auditJsonPath, auditMarkdownPath } = writeAuditArtifacts({
+        auditDir: wf.auditDir,
+        runId,
+        workflow: 'audit_existing',
+        reports,
+      });
+      return {
+        ...execResult,
+        auditJsonPath,
+        auditMarkdownPath,
+        auditReports: reports,
+      };
+    }
+  }
+
+  return execResult;
 }
 
 export function inspectRunStatus(
