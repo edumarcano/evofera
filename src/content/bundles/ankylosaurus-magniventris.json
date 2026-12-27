@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "4ab3f48568dcc2e882cdf335b569cef79fd97ef5ac0d8847f0327bc0473e2d43",
+  "localizedBundleDigest": "405674c9e30cfa02ff92dd614312008377525712d7c62e03ae18c5ade655c0df",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -31,8 +31,8 @@
       "es": "Un cráneo bajo coronado de cuernos, un collar de armadura y una gran maza baja en la punta de la cola hacían de Ankylosaurus un formidable herbívoro."
     },
     "wowFact": {
-      "en": "Ankylosaurus carried a broad band of armor across its shoulders and a large, low club at the end of its tail.",
-      "es": "Ankylosaurus llevaba una amplia banda de armadura sobre los hombros y una gran maza baja en la punta de la cola."
+      "en": "Ankylosaurus swung a bony tail club knob measuring 60 cm long and 49 cm wide, about the length of a house cat, at the end of a stiffened tail.",
+      "es": "Ankylosaurus blandía una maza caudal ósea de 60 cm de largo por 49 cm de ancho, aproximadamente el largo de un gato doméstico, en el extremo de una cola rígida."
     },
     "quickStats": [
       {
@@ -120,17 +120,29 @@
     },
     "heroWidgets": [
       {
-        "id": "ankylosaurus-body-length",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "Up to 6.25 metres long",
-          "es": "Hasta 6.25 metros de largo"
+        "id": "ankylosaurus-club-vs-cat",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How big was just the tail club?",
+          "es": "¿Qué tamaño tenía solo la maza caudal?"
         },
-        "subtext": {
-          "en": "Carpenter's 2004 estimate places Ankylosaurus among the largest known members of its family. Its fragmentary skeleton makes total length difficult to establish.",
-          "es": "La estimación de Carpenter de 2004 sitúa a Ankylosaurus entre los integrantes más grandes conocidos de su familia. Su esqueleto fragmentario dificulta establecer su longitud total."
+        "metric": "length_m",
+        "subjectMin": 0.6,
+        "subjectMax": 0.6,
+        "unit": "m",
+        "referenceObjectKey": "house_cat",
+        "analogyText": {
+          "en": "The single preserved knob (AMNH 5214) spans 60 cm, roughly 1.3x the length of a typical house cat (~46 cm).",
+          "es": "El único pomo conservado (AMNH 5214) mide 60 cm, aproximadamente 1.3 veces el largo de un gato doméstico típico (~46 cm)."
         },
-        "evidenceLevel": "inferred"
+        "evidenceLevel": "observed",
+        "citations": [
+          {
+            "label": "Arbour and Mallon, 2017",
+            "url": "https://doi.org/10.1139/facets-2017-0063",
+            "year": 2017
+          }
+        ]
       }
     ],
     "chapters": [
@@ -249,6 +261,27 @@
                 "label": "Bourke et al., 2018",
                 "url": "https://doi.org/10.1371/journal.pone.0207381",
                 "year": 2018
+              }
+            ]
+          },
+          {
+            "id": "ankylosaurus-nostril-reveal",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "If you stared Ankylosaurus straight in the face, what would be missing?",
+              "es": "Si miraras a Ankylosaurus de frente, ¿qué no verías?"
+            },
+            "reveal": {
+              "en": "Its nostrils! They sit recessed farther back on the snout and face down and sideways under a bony overhang, unlike many close relatives.",
+              "es": "¡Sus narinas! Están retrasadas en el hocico y apuntan hacia abajo y a los lados bajo un saliente óseo, a diferencia de muchos parientes."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
               }
             ]
           }
@@ -375,6 +408,72 @@
           }
         ],
         "widgets": [
+          {
+            "id": "ankylosaurus-club-dimensions",
+            "kind": "range_meter",
+            "title": {
+              "en": "Tail club knob proportions (AMNH 5214)",
+              "es": "Proporciones del pomo caudal (AMNH 5214)"
+            },
+            "unit": {
+              "en": "cm",
+              "es": "cm"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "Front-to-back length",
+                  "es": "Largo (adelante a atrás)"
+                },
+                "min": 60,
+                "max": 60,
+                "analogy": {
+                  "en": "About as long as a carry-on suitcase",
+                  "es": "Similar al largo de una maleta de cabina"
+                },
+                "sourceNote": {
+                  "en": "Arbour & Mallon, 2017",
+                  "es": "Arbour y Mallon, 2017"
+                },
+                "evidenceLevel": "observed",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Side-to-side width",
+                  "es": "Ancho (lado a lado)"
+                },
+                "min": 49,
+                "max": 49,
+                "sourceNote": {
+                  "en": "Arbour & Mallon, 2017",
+                  "es": "Arbour y Mallon, 2017"
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Vertical height",
+                  "es": "Altura vertical"
+                },
+                "min": 19,
+                "max": 19,
+                "analogy": {
+                  "en": "Less than a third as tall as it is long",
+                  "es": "Menos de un tercio de su largo"
+                },
+                "sourceNote": {
+                  "en": "Arbour & Mallon, 2017",
+                  "es": "Arbour y Mallon, 2017"
+                },
+                "evidenceLevel": "observed"
+              }
+            ],
+            "note": {
+              "en": "Dimensions show the club could plausibly act as a weapon, though bones alone cannot prove how often it struck or what it hit.",
+              "es": "Las medidas respaldan su posible uso como arma, pero no prueban con qué frecuencia golpeaba ni contra qué."
+            }
+          },
           {
             "id": "tail-swing-arc",
             "kind": "reveal_card",
@@ -533,22 +632,22 @@
         ],
         "widgets": [
           {
-            "id": "zuul-armor-evidence",
+            "id": "ankylosaurus-teeth-reveal",
             "kind": "reveal_card",
-            "mode": "closer_look",
+            "mode": "bonus_note",
             "prompt": {
-              "en": "What can a relative's skin tell us about armor?",
-              "es": "¿Qué puede revelarnos la piel de un pariente sobre la armadura?"
+              "en": "Huge body, so were its teeth huge too?",
+              "es": "Cuerpo enorme, ¿tenía también dientes enormes?"
             },
             "reveal": {
-              "en": "In Zuul crurivastator, bony plates remained in place alongside impressions of the skin. This unusual preservation gives researchers a reference for how armor sat within the skin of ankylosaurids.",
-              "es": "En Zuul crurivastator, las placas óseas permanecieron en su sitio junto con impresiones de la piel. Esta preservación inusual ofrece a los investigadores un modelo de cómo se asentaba la armadura dentro de la piel de los ankylosáuridos."
+              "en": "Surprisingly tiny relative to its skull! It packed more upper-jaw teeth than relatives like Euoplocephalus and Anodontosaurus, suited for cropping low plants.",
+              "es": "¡Sorprendentemente pequeños para su cráneo! Tenía más dientes superiores que parientes como Euoplocephalus y Anodontosaurus, aptos para plantas bajas."
             },
             "evidenceLevel": "observed",
             "citations": [
               {
-                "label": "Arbour and Evans, 2017",
-                "url": "https://doi.org/10.1098/rsos.161086",
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
                 "year": 2017
               }
             ]
@@ -726,6 +825,27 @@
               "en": "This overview combines evidence across the species. Unknown marks regions where the available descriptions do not establish how much survives. It does not imply that those bones are absent.",
               "es": "Este resumen combina la evidencia de la especie. La marca «desconocido» señala las regiones donde las descripciones disponibles no permiten establecer cuánto se ha conservado. No implica que esos huesos estén ausentes."
             }
+          },
+          {
+            "id": "ankylosaurus-osteoderm-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "Why do museum mounts differ on how Ankylosaurus’s armor is arranged?",
+              "es": "¿Por qué los museos acomodan distinto su armadura?"
+            },
+            "reveal": {
+              "en": "Because bony plates floated in the skin rather than attaching to ribs or spine, decay scattered them, leaving scientists to borrow layouts from better-preserved cousins.",
+              "es": "Porque las placas flotaban en la piel sin unirse a costillas ni columna, se dispersaron tras la muerte y su orden se compara con parientes."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
           }
         ],
         "kind": "fossil_evidence",

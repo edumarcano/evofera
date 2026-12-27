@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "737b80a6c032fcc30101a2402efcf3243f725758585908884ac6e142adf8b63c",
+  "localizedBundleDigest": "c7b9de650445f770935aa456e7c702d654eae386997781f52c46de609c14180c",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -31,8 +31,8 @@
       "es": "Allosaurus fragilis probablemente arrancaba carne de un cadáver al tirar de la cabeza con fuerza hacia atrás."
     },
     "wowFact": {
-      "en": "Allosaurus more than doubled its head’s downward acceleration in a simulation thanks to the unusually low attachment of a neck muscle.",
-      "es": "Allosaurus más que duplicaba la aceleración descendente de su cabeza en una simulación, gracias a la inserción inusualmente baja de un músculo del cuello."
+      "en": "Allosaurus likely used an unusually low neck-muscle attachment to snap its head downward more than twice as fast as a typical setup, pulling flesh straight back instead of shaking prey side to side.",
+      "es": "Allosaurus probablemente aprovechaba una inserción inusualmente baja de un músculo del cuello para lanzar la cabeza hacia abajo más del doble de rápido que una disposición típica, arrancando carne hacia atrás en lugar de sacudir a la presa de lado a lado."
     },
     "quickStats": [
       {
@@ -128,21 +128,6 @@
       "en": "Allosaurus fragilis could bring its head down rapidly and probably stripped flesh by pulling backward, much as birds of prey do today. Its bones also record a much slower transformation. Growth accelerated into the teenage years, limb proportions changed, and some individuals survived repeated fractures. Together, these clues reveal how a large Jurassic predator fed, grew and endured the hazards of finding food.",
       "es": "Allosaurus fragilis podía bajar la cabeza con rapidez y probablemente arrancaba carne tirando hacia atrás, como hacen hoy las aves rapaces. Sus huesos también registran una transformación mucho más lenta. El crecimiento se aceleraba durante la adolescencia, las proporciones de las extremidades cambiaban y algunos individuos sobrevivieron a fracturas repetidas. En conjunto, estas pistas revelan cómo un gran depredador jurásico se alimentaba, crecía y afrontaba los peligros de encontrar comida."
     },
-    "heroWidgets": [
-      {
-        "id": "allosaurus-neck-acceleration",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "More than twice the downward acceleration",
-          "es": "Más del doble de aceleración hacia abajo"
-        },
-        "subtext": {
-          "en": "In a simulation, the low neck-muscle attachment of Allosaurus accelerated its head downward more than twice as strongly as a control attachment beside the skull’s neck joint.",
-          "es": "En una simulación, la inserción baja del músculo del cuello de Allosaurus aceleró su cabeza hacia abajo con más del doble de fuerza que una inserción de control junto a la articulación del cuello del cráneo."
-        },
-        "evidenceLevel": "model_reconstruction"
-      }
-    ],
     "chapters": [
       {
         "id": "allosaurus-slash-and-neck-mechanics",
@@ -251,33 +236,6 @@
                 "label": "Rogers, 1998",
                 "url": "https://doi.org/10.1016/s0896-6273(00)80585-1",
                 "year": 1998
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "pulling-versus-shaking",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "Did Allosaurus pull straight back or shake its head from side to side?",
-              "es": "¿Allosaurus tiraba directamente hacia atrás o sacudía la cabeza de lado a lado?"
-            },
-            "reveal": {
-              "en": "The model favors pulling the head backward to tear flesh free. Its low muscle attachment also helped the head accelerate downward. Side-to-side shaking remains possible, although the model supports it less strongly.",
-              "es": "El modelo favorece tirar de la cabeza hacia atrás para arrancar la carne. La inserción baja del músculo también ayudaba a acelerar la cabeza hacia abajo. La sacudida lateral sigue siendo posible, aunque el modelo la respalda con menos fuerza."
-            },
-            "analogy": {
-              "en": "Compare a bird of prey tugging flesh backward with a crocodilian shaking food from side to side.",
-              "es": "Compara el tirón hacia atrás de un ave rapaz al desgarrar carne con la sacudida lateral con que un crocodiliano desprende alimento."
-            },
-            "evidenceLevel": "model_reconstruction",
-            "citations": [
-              {
-                "label": "Snively et al., 2013",
-                "url": "https://doi.org/10.26879/338",
-                "year": 2013
               }
             ]
           }
@@ -437,21 +395,6 @@
             ]
           }
         ],
-        "widgets": [
-          {
-            "id": "allosaurus-peak-growth",
-            "kind": "stat_callout",
-            "headline": {
-              "en": "148 kilograms in a year",
-              "es": "148 kilogramos en un año"
-            },
-            "subtext": {
-              "en": "The reconstructed growth curve places the fastest weight gain at age 15. Individual growth histories varied.",
-              "es": "La curva de crecimiento reconstruida sitúa el mayor aumento de peso a los 15 años. Las trayectorias de crecimiento variaban entre individuos."
-            },
-            "evidenceLevel": "model_reconstruction"
-          }
-        ],
         "kind": "narrative",
         "body": {
           "en": "As Allosaurus grew, its thighbones lengthened faster in proportion to its upper arms, forearms and shins. One reconstruction puts its fastest weight gain at age 15, when it added an estimated 148 kilograms in a year. Individuals varied in how they grew.\n\nAt Cleveland-Lloyd Dinosaur Quarry, growth marks in one shinbone suggest skeletal maturity at 22 and death around 26. Zinc was more concentrated in fast-growing bone. Other skeletons record the hazards of growing up, from injuries in the subadult MOR 693 to healed fractures in a probable adult.",
@@ -545,34 +488,6 @@
                 "label": "Foth et al., 2015",
                 "url": "https://doi.org/10.7717/peerj.940",
                 "year": 2015
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "hunter-and-scavenger",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "Could an active hunter also survive by scavenging?",
-              "es": "¿Podía un cazador activo sobrevivir también carroñeando?"
-            },
-            "reveal": {
-              "en": "The many traumatic injuries in Allosaurus support active hunting. Scavenging could also have provided food during recovery. Competition over a carcass could itself have caused injuries, making the circumstances of any single fracture difficult to identify.",
-              "es": "Las numerosas lesiones traumáticas de Allosaurus respaldan la caza activa. Carroñear también pudo haberle proporcionado alimento durante la recuperación. La competencia por un cadáver pudo causar lesiones, lo que dificulta identificar las circunstancias de cualquier fractura particular."
-            },
-            "evidenceLevel": "inferred",
-            "citations": [
-              {
-                "label": "Foth et al., 2015",
-                "url": "https://doi.org/10.7717/peerj.940",
-                "year": 2015
-              },
-              {
-                "label": "Hanna, 2002",
-                "url": "https://doi.org/10.1671/0272-4634(2002)022[0076:MIAIIA]2.0.CO;2",
-                "year": 2002
               }
             ]
           }
@@ -674,7 +589,6 @@
             ]
           }
         ],
-        "widgets": [],
         "kind": "fossil_evidence",
         "recoveredSummary": {
           "en": "USNM 4734 preserves nasal bones with a curious quirk: two hollow air chambers on the right side and three on the left, evidence of natural individual variation.",

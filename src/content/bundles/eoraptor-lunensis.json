@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "acdfd4426c96eb658400b686933351272d584a677d4ffd8e7319b09ce2a1f7e6",
+  "localizedBundleDigest": "2c205642ca7194971dfddadbe16e27d2dfe60cd75417fde333321085257b739d",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -123,21 +123,6 @@
       "en": "Eoraptor combined a lightly built skull with sturdy limbs and teeth that differed from those of typical theropods. Those features helped researchers reconsider its evolutionary relationships. Its nearly complete skeleton offers an unusually detailed look at an early dinosaur from a time when dinosaurs still accounted for a small share of local animal diversity.",
       "es": "Eoraptor combinaba un cráneo de estructura ligera con extremidades robustas y dientes distintos de los de los terópodos típicos. Estos rasgos llevaron a los investigadores a reconsiderar sus relaciones evolutivas. Su esqueleto casi completo ofrece una mirada excepcionalmente detallada a un dinosaurio temprano, de una época en que los dinosaurios aún representaban una pequeña parte de la diversidad animal local."
     },
-    "heroWidgets": [
-      {
-        "id": "early-dinosaur-world",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "Around 230 million years ago",
-          "es": "Hace unos 230 millones de años"
-        },
-        "subtext": {
-          "en": "Early dinosaurs in southwestern Pangaea already included major terrestrial predators and small plant eaters.",
-          "es": "Los primeros dinosaurios del suroeste de Pangea ya incluían grandes depredadores terrestres y pequeños herbívoros."
-        },
-        "evidenceLevel": "inferred"
-      }
-    ],
     "chapters": [
       {
         "id": "mixed-teeth-and-nimble-body",
@@ -236,29 +221,6 @@
             },
             "evidenceLevel": "uncertain",
             "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
-                "url": "https://doi.org/10.1080/02724634.2013.820113",
-                "year": 2012
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "what-did-eoraptor-eat",
-            "kind": "reveal_card",
-            "mode": "question",
-            "prompt": {
-              "en": "Was Eoraptor an omnivore, a plant eater or an early meat eater?",
-              "es": "¿Eoraptor era omnívoro, herbívoro o uno de los primeros carnívoros?"
-            },
-            "reveal": {
-              "en": "Its unusually large, upright tooth serrations complicate a simple comparison with meat-eating theropods. The tooth anatomy alone leaves us unable to say how often Eoraptor ate plants, animals or both.",
-              "es": "Sus serraciones dentales inusualmente grandes y erguidas complican una comparación simple con los terópodos carnívoros. La anatomía de los dientes por sí sola no permite saber con qué frecuencia Eoraptor comía plantas, animales o ambos."
-            },
-            "evidenceLevel": "uncertain",
             "citations": [
               {
                 "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
@@ -479,6 +441,51 @@
         ],
         "widgets": [
           {
+            "id": "eoraptor-age-overlap-range",
+            "kind": "range_meter",
+            "title": {
+              "en": "How the age brackets overlap",
+              "es": "Cómo se solapan las ventanas de edad"
+            },
+            "unit": {
+              "en": "Ma",
+              "es": "Ma"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "PBDB occurrence bracket",
+                  "es": "Rango en PBDB"
+                },
+                "min": 227.3,
+                "max": 233.6,
+                "sourceNote": {
+                  "en": "Paleobiology Database",
+                  "es": "Paleobiology Database"
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Ischigualasto display window",
+                  "es": "Ventana regional"
+                },
+                "min": 225.9,
+                "max": 231.4,
+                "analogy": {
+                  "en": "Overlaps PBDB across 231.4–227.3 Ma",
+                  "es": "Solapa con PBDB entre 231.4 y 227.3 Ma"
+                },
+                "evidenceLevel": "inferred",
+                "highlight": true
+              }
+            ],
+            "note": {
+              "en": "The 230 Ma map snapshot marks that broader interval, not an exact fossil death date.",
+              "es": "El mapa de 230 Ma representa ese intervalo amplio, no la fecha exacta del fósil."
+            }
+          },
+          {
             "id": "shared-growth-strategies",
             "kind": "reveal_card",
             "mode": "closer_look",
@@ -585,85 +592,45 @@
         ],
         "widgets": [
           {
-            "id": "pvsj-512-preservation",
+            "id": "eoraptor-pvsj-512-matrix",
             "kind": "completeness_matrix",
             "title": {
-              "en": "What survives of Eoraptor?",
-              "es": "¿Qué se conserva de Eoraptor?"
+              "en": "Verified elements in PBDB records",
+              "es": "Elementos verificados en registros PBDB"
             },
             "specimenLabel": {
-              "en": "PVSJ 512",
-              "es": "PVSJ 512"
+              "en": "PVSJ 512 (holotype)",
+              "es": "PVSJ 512 (holotipo)"
             },
             "zones": [
               {
                 "zone": "skull",
-                "status": "unknown",
+                "status": "recovered",
                 "note": {
-                  "en": "The anatomical study describes the skull across its specimen sample. Coverage for PVSJ 512 is unspecified.",
-                  "es": "El estudio anatómico describe el cráneo a partir del conjunto de ejemplares analizados. No se especifica qué partes están representadas en PVSJ 512."
-                }
-              },
-              {
-                "zone": "jaw_teeth",
-                "status": "unknown",
-                "note": {
-                  "en": "Jaw and tooth anatomy is described for the species. The precise dental inventory for PVSJ 512 is unspecified.",
-                  "es": "Se describe la anatomía de las mandíbulas y los dientes de la especie. No se especifica el inventario dental preciso de PVSJ 512."
-                }
-              },
-              {
-                "zone": "neck",
-                "status": "unknown",
-                "note": {
-                  "en": "Individual neck elements are unspecified.",
-                  "es": "No se especifican los elementos individuales del cuello."
-                }
-              },
-              {
-                "zone": "trunk_back",
-                "status": "unknown",
-                "note": {
-                  "en": "Hollow vertebral centers are documented for Eoraptor. Their distribution in this specimen is unspecified.",
-                  "es": "Se documentan centros vertebrales huecos en Eoraptor. No se especifica su distribución en este ejemplar."
-                }
-              },
-              {
-                "zone": "tail",
-                "status": "unknown",
-                "note": {
-                  "en": "The extent of tail preservation is unspecified.",
-                  "es": "No se especifica cuánto de la cola se conserva."
-                }
-              },
-              {
-                "zone": "forelimbs",
-                "status": "unknown",
-                "note": {
-                  "en": "Forearm and hand anatomy is documented across the studied material. Individual coverage is unspecified.",
-                  "es": "La anatomía del antebrazo y la mano está documentada en el material estudiado. No se especifica qué partes están representadas en cada ejemplar."
+                  "en": "Listed in PBDB",
+                  "es": "Registrado en PBDB"
                 }
               },
               {
                 "zone": "hindlimbs",
-                "status": "unknown",
+                "status": "recovered",
                 "note": {
-                  "en": "The study describes thighbones and shinbones without giving a separate inventory for this skeleton.",
-                  "es": "El estudio describe fémures y tibias, pero no ofrece un inventario separado de este esqueleto."
+                  "en": "Femur & tibia listed",
+                  "es": "Fémur y tibia registrados"
                 }
               },
               {
                 "zone": "armor_integument",
                 "status": "unknown",
                 "note": {
-                  "en": "Skin or other external covering is undocumented in the available description.",
-                  "es": "La descripción disponible no documenta piel ni otro tipo de cobertura externa."
+                  "en": "Skin & color inferred",
+                  "es": "Piel y color inferidos"
                 }
               }
             ],
             "summaryNote": {
-              "en": "The anatomical study describes a nearly complete holotype alongside additional specimens. The available excerpt gives no catalog number for the holotype. Unknown entries reflect the lack of a separate inventory for PVSJ 512.",
-              "es": "El estudio anatómico describe un holotipo casi completo junto con otros ejemplares. El fragmento disponible no proporciona el número de catálogo del holotipo. Las entradas desconocidas reflejan la falta de un inventario separado para PVSJ 512."
+              "en": "Database element snapshot only, not a formal full-skeleton completeness percentage.",
+              "es": "Instantánea de registros PBDB, no un porcentaje formal de integridad esquelética."
             }
           }
         ],

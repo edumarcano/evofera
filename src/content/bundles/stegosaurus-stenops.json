@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "9ed74a33dbea0e91b264771be30994af260f6befc03a2c69786fd3abbb958a17",
+  "localizedBundleDigest": "ef569e7bd44791b08d1c78b028fa6d22e33b1c533694211c1585ae074ae056bb",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -276,6 +276,59 @@
         ],
         "widgets": [
           {
+            "id": "stegosaurus-plate-count-range",
+            "kind": "range_meter",
+            "title": {
+              "en": "How many back plates are preserved?",
+              "es": "¿Cuántas placas dorsales se conservan?"
+            },
+            "unit": {
+              "en": "plates",
+              "es": "placas"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "USNM PAL 4934 (Colorado)",
+                  "es": "USNM PAL 4934 (Colorado)"
+                },
+                "min": 17,
+                "max": 17,
+                "analogy": {
+                  "en": "Articulated holotype skeleton",
+                  "es": "Esqueleto holotipo articulado"
+                },
+                "sourceNote": {
+                  "en": "Galton, 2020",
+                  "es": "Galton, 2020"
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "NHMUK PV R36730 (“Sophie”)",
+                  "es": "NHMUK PV R36730 («Sophie»)"
+                },
+                "min": 18,
+                "max": 19,
+                "analogy": {
+                  "en": "18 recovered; 19th proposed for a pelvic gap",
+                  "es": "18 recuperadas; la 19.ª propuesta para un hueco pélvico"
+                },
+                "sourceNote": {
+                  "en": "Maidment et al. 2015",
+                  "es": "Maidment et al. 2015"
+                },
+                "evidenceLevel": "uncertain",
+                "highlight": true
+              }
+            ],
+            "note": {
+              "en": "Markers show recovered counts; the span on Sophie reflects the debated 19th plate.",
+              "es": "Los marcadores muestran placas recuperadas; el tramo en Sophie refleja la 19.ª placa en debate."
+            }
+          },
+          {
             "id": "missing-tail-plate",
             "kind": "reveal_card",
             "mode": "closer_look",
@@ -415,27 +468,23 @@
         ],
         "widgets": [
           {
-            "id": "bite-point-leverage",
+            "id": "stegosaurus-tail-spikes-reveal",
             "kind": "reveal_card",
             "mode": "closer_look",
             "prompt": {
-              "en": "Where could Stegosaurus bite hardest?",
-              "es": "¿Dónde podía morder con más fuerza Stegosaurus?"
+              "en": "How did the tail spines actually point in life?",
+              "es": "¿Hacia dónde apuntaban en vida las espinas de la cola?"
             },
             "reveal": {
-              "en": "Near the back of its mouth. Moving the bite closer to the jaw joint increased leverage, helping the jaws deliver up to 410 newtons in the original-size model.",
-              "es": "Cerca de la parte posterior de la boca. Al acercar la mordida a la articulación de la mandíbula, aumentaba la palanca y las mandíbulas podían ejercer hasta 410 newtons en el modelo de tamaño original."
+              "en": "Fossil associations preserve two pairs (four spines), with articulated bone evidence favoring flatter, more sideways-splayed angles than upward-tilted restorations.",
+              "es": "Los fósiles conservan dos pares (cuatro espinas) y la osteología articulada favorece ángulos más planos y laterales que las posturas erguidas hacia arriba."
             },
-            "analogy": {
-              "en": "Try squeezing something with pliers. The jaws grip hardest close to the hinge.",
-              "es": "Prueba apretar algo con unas pinzas. Las mandíbulas sujetan con más fuerza cerca de la bisagra."
-            },
-            "evidenceLevel": "model_reconstruction",
+            "evidenceLevel": "inferred",
             "citations": [
               {
-                "label": "Lautenschlager et al., Bite force and jaw mechanics",
-                "url": "https://doi.org/10.1038/srep26495",
-                "year": 2016
+                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
               }
             ]
           }
@@ -544,29 +593,6 @@
             "citations": [
               {
                 "label": "Escaso et al., Late Jurassic Proto-North Atlantic connections",
-                "url": "https://doi.org/10.1007/s00114-006-0209-8",
-                "year": 2007
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "portuguese-stegosaurus",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "Did Stegosaurus stenops reach Portugal?",
-              "es": "¿Stegosaurus stenops llegó a Portugal?"
-            },
-            "reveal": {
-              "en": "The Portuguese skeleton establishes that the genus Stegosaurus lived there. Its tentative identification as Stegosaurus cf. ungulatus leaves the European presence of Stegosaurus stenops unconfirmed.",
-              "es": "El esqueleto portugués confirma que el género Stegosaurus vivió allí. Su identificación provisional como Stegosaurus cf. ungulatus no confirma la presencia de Stegosaurus stenops en Europa."
-            },
-            "evidenceLevel": "uncertain",
-            "citations": [
-              {
-                "label": "Escaso et al., Stegosaurus from Portugal",
                 "url": "https://doi.org/10.1007/s00114-006-0209-8",
                 "year": 2007
               }
@@ -685,10 +711,10 @@
             "zones": [
               {
                 "zone": "skull",
-                "status": "unknown",
+                "status": "recovered",
                 "note": {
-                  "en": "The extent of skull preservation is unspecified in the available anatomical description.",
-                  "es": "La descripción anatómica disponible no especifica cuánto del cráneo se conservó."
+                  "en": "Key toothless jaw tip",
+                  "es": "Punta mandibular sin dientes"
                 }
               },
               {
@@ -752,6 +778,27 @@
               "en": "The skeleton preserves much of the animal's anatomy. The sequence of surviving plates is well supported, although their individual left or right inclinations remain uncertain.",
               "es": "El esqueleto conserva gran parte de la anatomía del animal. Hay buen respaldo para la secuencia de placas preservadas, aunque sigue siendo incierta la inclinación individual hacia la izquierda o la derecha."
             }
+          },
+          {
+            "id": "stegosaurus-sophie-name-reveal",
+            "kind": "reveal_card",
+            "mode": "bonus_note",
+            "prompt": {
+              "en": "Was “Sophie” actually female?",
+              "es": "¿Era «Sophie» realmente hembra?"
+            },
+            "reveal": {
+              "en": "Scientists cannot tell! Its biological sex is unknown: “Sophie” is a museum display nickname (and it was briefly called “Sarah” during earlier collection work).",
+              "es": "No se puede saber: su sexo biológico es desconocido. «Sophie» es un apodo de exhibición (y antes se la llamó «Sarah» durante su recolección)."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Maidment et al., 2015",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
           }
         ],
         "kind": "fossil_evidence",

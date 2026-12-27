@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "ec32d89dd24e446c0146b914af1643eb030adf7ec71063e67198a464cd8e873f",
-  "localizedBundleDigest": "698b00769dd8dcf6ff48f1686a72d740aa22dce9a02bc5d49b808b3b0c5d7676",
+  "localizedBundleDigest": "4e486a40f34df27b15d4dd7e2666e42b9b37a950faa2be34459b91210005e6fa",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -143,21 +143,6 @@
       "en": "Edmontosaurus annectens grew into a giant on a diet of plants. Six dental tissues worked together to keep its grinding surfaces effective, while fleshy pads likely helped spread its weight across its feet. Exceptional fossils reveal the contours of its skin, and teeth lodged in bone record encounters with some of the largest predators in its world.",
       "es": "Edmontosaurus annectens llegó a ser un gigante alimentándose de plantas. Seis tejidos dentales trabajaban en conjunto para mantener eficaces sus superficies trituradoras, mientras que unas almohadillas carnosas probablemente ayudaban a distribuir su peso sobre las patas. Fósiles excepcionales revelan los contornos de su piel, y dientes incrustados en hueso registran encuentros con algunos de los mayores depredadores de su mundo."
     },
-    "heroWidgets": [
-      {
-        "id": "six-tissues-one-grinding-surface",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "6 tissues in a grinding tooth",
-          "es": "6 tejidos en un diente triturador"
-        },
-        "subtext": {
-          "en": "Duck-billed dinosaurs evolved teeth with six distinct tissues. Mammalian grinding teeth have four major tissues.",
-          "es": "Los dinosaurios de pico de pato evolucionaron dientes con seis tejidos distintos. Los dientes trituradores de los mamíferos tienen cuatro tejidos principales."
-        },
-        "evidenceLevel": "observed"
-      }
-    ],
     "chapters": [
       {
         "id": "six-tissue-grinding-mill",
@@ -231,29 +216,6 @@
                 "label": "Mallon and Anderson, 2014",
                 "url": "https://doi.org/10.1371/journal.pone.0098605",
                 "year": 2014
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "how-wear-maintained-grinding-surfaces",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "How could a tooth stay rough enough to grind plants as it wore down?",
-              "es": "¿Cómo podía un diente seguir siendo lo bastante áspero para triturar plantas mientras se desgastaba?"
-            },
-            "reveal": {
-              "en": "Some dental tissues wore away faster than their neighbors. The more resistant tissues stood out as the surrounding surface receded, maintaining the uneven texture needed for grinding.",
-              "es": "Algunos tejidos dentales se desgastaban más rápido que los contiguos. Los tejidos más resistentes sobresalían a medida que retrocedía la superficie circundante y mantenían la textura irregular necesaria para triturar."
-            },
-            "evidenceLevel": "model_reconstruction",
-            "citations": [
-              {
-                "label": "Erickson et al., 2012",
-                "url": "https://doi.org/10.1126/science.1224495",
-                "year": 2012
               }
             ]
           }
@@ -400,17 +362,25 @@
         ],
         "widgets": [
           {
-            "id": "what-survives-in-clay",
-            "kind": "stat_callout",
-            "headline": {
-              "en": "Less than 1 mm thick",
-              "es": "Menos de 1 mm de grosor"
+            "id": "edmontosaurus-scavenging-reveal",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Could scavengers actually help preserve a dinosaur’s skin?",
+              "es": "¿Pudieron los carroñeros ayudar a conservar la piel?"
             },
-            "subtext": {
-              "en": "A delicate layer of clay captured the surfaces of skin, spikes and hooves in the two animals studied in 2026.",
-              "es": "Una delicada capa de arcilla capturó las superficies de la piel, las púas y las pezuñas de los dos animales estudiados en 2026."
+            "reveal": {
+              "en": "Paradoxically, yes. Punctures in Dakota’s hide could let decay gases vent early so the outer skin collapsed and dried around the bones before burial.",
+              "es": "Paradójicamente, sí. Las aberturas en la piel de Dakota habrían permitido escapar los gases para que la cubierta colapsara y se secara sobre los huesos antes del enterramiento."
             },
-            "evidenceLevel": "observed"
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Drumheller et al. 2022",
+                "url": "https://doi.org/10.1371/journal.pone.0275240",
+                "year": 2022
+              }
+            ]
           }
         ],
         "kind": "narrative",
@@ -542,25 +512,55 @@
         ],
         "widgets": [
           {
-            "id": "anatotitan-grown-up",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "What happened to the dinosaur called Anatotitan?",
-              "es": "¿Qué pasó con el dinosaurio llamado Anatotitan?"
+            "id": "edmontosaurus-growth-groups-arc",
+            "kind": "growth_arc",
+            "title": {
+              "en": "What five quarry size groups show",
+              "es": "Qué muestran cinco grupos de tamaño"
             },
-            "reveal": {
-              "en": "When researchers compared skulls of different sizes, features once used to distinguish Anatotitan followed the changes expected as Edmontosaurus annectens grew. The largest animals had acquired a different name partly because their skulls changed shape with age.",
-              "es": "Al comparar cráneos de distintos tamaños, los investigadores observaron que los rasgos que antes se usaban para distinguir a Anatotitan seguían los cambios esperados durante el crecimiento de Edmontosaurus annectens. A los animales más grandes se les había dado otro nombre, en parte, porque la forma de su cráneo cambiaba con la edad."
+            "unitLabel": {
+              "en": "Bonebed snapshot",
+              "es": "Instantánea ósea"
             },
-            "evidenceLevel": "inferred",
-            "citations": [
+            "stages": [
               {
-                "label": "Campione and Evans, 2011",
-                "url": "https://doi.org/10.1371/journal.pone.0025186",
-                "year": 2011
+                "label": {
+                  "en": "Younger cohorts",
+                  "es": "Grupos jóvenes"
+                },
+                "sizeLabel": {
+                  "en": "Clear size steps",
+                  "es": "Saltos claros"
+                },
+                "relativeScale": 0.35,
+                "detail": {
+                  "en": "Among smaller arm, thigh, and shin bones, growth marks align neatly with distinct size groups.",
+                  "es": "En huesos pequeños de brazo, muslo y pierna, las marcas de crecimiento coinciden con grupos definidos."
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Subadults & adults",
+                  "es": "Subadultos y adultos"
+                },
+                "sizeLabel": {
+                  "en": "Overlapping sizes",
+                  "es": "Tallas superpuestas"
+                },
+                "relativeScale": 0.85,
+                "uncertainZone": true,
+                "detail": {
+                  "en": "Older limb bones overlap in length, making exact age hard to read from size alone without slicing bone.",
+                  "es": "Los huesos mayores se solapan en longitud, lo que dificulta calcular la edad solo por el tamaño."
+                },
+                "evidenceLevel": "observed"
               }
-            ]
+            ],
+            "debateNote": {
+              "en": "The bonebed may record a single catastrophic event, though exact living herd structure remains uncertain.",
+              "es": "El yacimiento podría reflejar un evento catastrófico único, aunque la estructura real de las manadas sigue sin precisarse."
+            }
           }
         ],
         "kind": "ontogeny",
@@ -765,30 +765,17 @@
         ],
         "widgets": [
           {
-            "id": "a-bite-that-healed",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "How can a fossil tell us whether the prey escaped?",
-              "es": "¿Cómo puede un fósil decirnos si la presa logró escapar?"
+            "id": "edmontosaurus-wyoming-toothmarks",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "12 of 3,013",
+              "es": "12 de 3,013"
             },
-            "reveal": {
-              "en": "Living bone grew around the tooth in the Hell Creek hadrosaurid's tail. That animal survived. The Edmontosaurus skull shows no comparable healing around its embedded tooth, suggesting that the bite occurred close to death.",
-              "es": "En la cola del hadrosáurido de Hell Creek, el hueso vivo creció alrededor del diente. Ese animal sobrevivió. El cráneo de Edmontosaurus no muestra una cicatrización comparable alrededor del diente incrustado, lo que sugiere que la mordida ocurrió cerca del momento de la muerte."
+            "subtext": {
+              "en": "Bones in a Wyoming E. annectens bonebed carrying tooth traces, some likely left by T. rex.",
+              "es": "Huesos con marcas dentales en un lecho de Wyoming de E. annectens, varias probablemente de T. rex."
             },
-            "evidenceLevel": "inferred",
-            "citations": [
-              {
-                "label": "DePalma et al., 2013",
-                "url": "https://doi.org/10.1073/pnas.1216534110",
-                "year": 2013
-              },
-              {
-                "label": "Wyenberg-Henzler et al., 2026",
-                "url": "https://doi.org/10.7717/peerj.20796",
-                "year": 2026
-              }
-            ]
+            "evidenceLevel": "inferred"
           }
         ],
         "kind": "ecology",
@@ -879,61 +866,61 @@
         ],
         "widgets": [
           {
-            "id": "sternberg-mummy-preservation",
+            "id": "edmontosaurus-sternberg-matrix",
             "kind": "completeness_matrix",
             "title": {
-              "en": "What survives of the Sternberg mummy?",
-              "es": "¿Qué se conserva de la momia de Sternberg?"
+              "en": "What the Sternberg mummy preserves",
+              "es": "Qué conserva la momia de Sternberg"
             },
             "specimenLabel": {
-              "en": "AMNH FR 5060",
-              "es": "AMNH FR 5060"
+              "en": "AMNH FR 5060 (museum inventory)",
+              "es": "AMNH FR 5060 (inventario)"
             },
             "zones": [
               {
-                "zone": "skull",
-                "status": "unknown",
+                "zone": "trunk_back",
+                "status": "recovered",
                 "note": {
-                  "en": "The available catalog information does not specify completeness.",
-                  "es": "La información de catálogo disponible no especifica qué tan completa está esta zona."
+                  "en": "Skeleton & extensive skin",
+                  "es": "Esqueleto y extensa piel"
                 }
               },
               {
-                "zone": "jaw_teeth",
-                "status": "unknown"
-              },
-              {
-                "zone": "neck",
-                "status": "unknown"
-              },
-              {
-                "zone": "trunk_back",
-                "status": "unknown"
-              },
-              {
-                "zone": "tail",
-                "status": "unknown"
+                "zone": "armor_integument",
+                "status": "recovered",
+                "note": {
+                  "en": "Broad scale impressions",
+                  "es": "Amplias impresiones de escamas"
+                }
               },
               {
                 "zone": "forelimbs",
-                "status": "unknown"
+                "status": "partial",
+                "note": {
+                  "en": "Skin & limb elements",
+                  "es": "Elementos óseos y piel"
+                }
               },
               {
                 "zone": "hindlimbs",
-                "status": "unknown"
+                "status": "partial",
+                "note": {
+                  "en": "Tibia, fibula & feet missing",
+                  "es": "Faltan tibia, peroné y pies"
+                }
               },
               {
-                "zone": "armor_integument",
-                "status": "unknown",
+                "zone": "tail",
+                "status": "missing",
                 "note": {
-                  "en": "The extent of preserved skin is unspecified in the available specimen notes.",
-                  "es": "Las notas disponibles sobre el espécimen no especifican la extensión de la piel conservada."
+                  "en": "Listed missing in catalog",
+                  "es": "Ausente según catálogo"
                 }
               }
             ],
             "summaryNote": {
-              "en": "The available specimen notes do not establish how complete each body region is. The linked revision concerns species identification.",
-              "es": "Las notas disponibles sobre el espécimen no permiten determinar qué tan completa está cada región del cuerpo. La revisión vinculada trata sobre la identificación de especie."
+              "en": "Catalog overview, not a formal bone-count completeness percentage.",
+              "es": "Panorama de catálogo, no un porcentaje formal de integridad ósea."
             }
           }
         ],

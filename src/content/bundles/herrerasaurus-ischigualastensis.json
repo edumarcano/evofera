@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "8b034f24065eb59220d786907db8f93ff9f6026ac0dba7cd950df16ccaa19a0c",
-  "localizedBundleDigest": "5b4f92fbd1a810d77ddaa148188f94f1c2e123f630502e0cd49e6ab0255e5dd4",
+  "localizedBundleDigest": "e1351f4ac8e22f72f063cca12540d4d6a0b6aada32a0b2d4c631c2ec9875d4f1",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -127,21 +127,6 @@
       "en": "Herrerasaurus moved on two legs and carried a formidable set of grasping hands. Its short arms gave it leverage, while a sliding joint within the lower jaw added flexibility to its bite. This hunter lived when dinosaurs were still a small part of the diversity of life on land. Its anatomy offers clues to how predatory dinosaurs evolved, even as its exact position on the dinosaur family tree remains debated.",
       "es": "Herrerasaurus se desplazaba sobre dos patas y tenía unas poderosas manos prensiles. Sus brazos cortos le daban fuerza de palanca, mientras que una articulación móvil dentro de la mandíbula inferior añadía flexibilidad a su mordida. Este cazador vivió cuando los dinosaurios aún representaban una pequeña parte de la diversidad de la vida terrestre. Su anatomía ofrece pistas sobre la evolución de los dinosaurios depredadores, aunque su posición exacta en el árbol genealógico de los dinosaurios sigue siendo objeto de debate."
     },
-    "heroWidgets": [
-      {
-        "id": "three-converging-claws",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "3 grasping claws per hand",
-          "es": "3 garras prensiles por mano"
-        },
-        "subtext": {
-          "en": "The first three fingers bore sharp claws. The fourth and fifth fingers were greatly reduced.",
-          "es": "Los tres primeros dedos tenían garras afiladas. El cuarto y el quinto estaban muy reducidos."
-        },
-        "evidenceLevel": "observed"
-      }
-    ],
     "chapters": [
       {
         "id": "hinged-jaw-and-grasping-hands",
@@ -244,29 +229,6 @@
               {
                 "label": "Sereno, 1994",
                 "url": "https://doi.org/10.1080/02724634.1994.10011524",
-                "year": 1994
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "sliding-lower-jaw",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "Where was the extra joint in its jaw?",
-              "es": "¿Dónde estaba la articulación adicional de su mandíbula?"
-            },
-            "reveal": {
-              "en": "The joint lay within the lower jaw itself. Its sliding surfaces allowed neighboring parts of the jaw to move relative to each other.",
-              "es": "La articulación estaba dentro de la propia mandíbula inferior. Sus superficies deslizantes permitían que las partes vecinas de la mandíbula se movieran unas respecto de otras."
-            },
-            "evidenceLevel": "observed",
-            "citations": [
-              {
-                "label": "Sereno and Novas, 1994",
-                "url": "https://doi.org/10.1080/02724634.1994.10011525",
                 "year": 1994
               }
             ]
@@ -412,7 +374,6 @@
             ]
           }
         ],
-        "widgets": [],
         "kind": "ecology",
         "coexistingTaxaNote": {
           "en": "Eoraptor lunensis belongs to the early dinosaur community of Ischigualasto. Daemonosaurus chauliodus provides a later North American comparison from the Chinle Formation.",
@@ -523,7 +484,6 @@
             ]
           }
         ],
-        "widgets": [],
         "kind": "evidence_breakdown",
         "preservedElements": {
           "en": "The skull, neck, shoulder and hand preserve features used to compare Herrerasaurus with other early dinosaurs.",
@@ -616,69 +576,53 @@
         ],
         "widgets": [
           {
-            "id": "pvsj-407-preservation",
+            "id": "herrerasaurus-pvsj-407-matrix",
             "kind": "completeness_matrix",
             "title": {
-              "en": "Which bones can be confirmed for PVSJ 407?",
-              "es": "¿Qué huesos pueden confirmarse para PVSJ 407?"
+              "en": "What our sources verify for PVSJ 407",
+              "es": "Qué verifican las fuentes para PVSJ 407"
             },
             "specimenLabel": {
-              "en": "PVSJ 407",
-              "es": "PVSJ 407"
+              "en": "PVSJ 407 vs. species description",
+              "es": "PVSJ 407 frente a especie"
             },
             "zones": [
               {
+                "zone": "forelimbs",
+                "status": "recovered",
+                "note": {
+                  "en": "Humerus in PBDB 61827",
+                  "es": "Húmero en PBDB 61827"
+                }
+              },
+              {
                 "zone": "skull",
-                "status": "unknown",
+                "status": "partial",
                 "note": {
-                  "en": "A complete skull is documented for the species. The catalog association remains unconfirmed here.",
-                  "es": "Hay documentación de un cráneo completo para la especie. Aquí no se ha confirmado la asociación con el catálogo."
-                }
-              },
-              {
-                "zone": "jaw_teeth",
-                "status": "unknown",
-                "note": {
-                  "en": "The lower-jaw joint is documented for Herrerasaurus. An inventory for this individual is unavailable.",
-                  "es": "La articulación de la mandíbula inferior está documentada para Herrerasaurus. No se dispone de un inventario de este individuo."
-                }
-              },
-              {
-                "zone": "neck",
-                "status": "unknown",
-                "note": {
-                  "en": "Neck vertebrae are described for the species.",
-                  "es": "Se describen vértebras del cuello para la especie."
+                  "en": "Described for species",
+                  "es": "Descrito para la especie"
                 }
               },
               {
                 "zone": "trunk_back",
-                "status": "unknown"
-              },
-              {
-                "zone": "tail",
-                "status": "unknown"
-              },
-              {
-                "zone": "forelimbs",
-                "status": "unknown",
+                "status": "partial",
                 "note": {
-                  "en": "Detailed forelimb anatomy is published for the species across multiple specimens.",
-                  "es": "La anatomía detallada de las extremidades anteriores se ha publicado a partir de varios especímenes de la especie."
+                  "en": "ID link unverified here",
+                  "es": "Vínculo de ID pendiente"
                 }
               },
               {
-                "zone": "hindlimbs",
-                "status": "unknown"
-              },
-              {
                 "zone": "armor_integument",
-                "status": "unknown"
+                "status": "unknown",
+                "note": {
+                  "en": "Skin & color inferred",
+                  "es": "Piel y color inferidos"
+                }
               }
             ],
             "summaryNote": {
-              "en": "Published research documents a complete skull and skeleton for Herrerasaurus. The available specimen record does not identify which individual bones belong to PVSJ 407. Unknown entries indicate gaps in documentation.",
-              "es": "Las investigaciones publicadas documentan un cráneo y un esqueleto completos de Herrerasaurus. El registro de especímenes disponible no identifica qué huesos individuales pertenecen a PVSJ 407. Las entradas desconocidas indican vacíos en la documentación."
+              "en": "Source-traceability snapshot, not a formal bone-count completeness percentage.",
+              "es": "Panorama de trazabilidad documental, no un porcentaje formal de integridad."
             }
           }
         ],
