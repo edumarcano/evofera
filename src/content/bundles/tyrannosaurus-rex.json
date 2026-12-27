@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "18c303e40a565360f71f9608ff42f759424c34a3312914439c25ba6bbc6e3901",
+  "localizedBundleDigest": "fd2b811c90308dd4a3416516f195fe27147c589a8ac6ba31b80db82ff63120de",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -27,12 +27,12 @@
       "western-north-america"
     ],
     "hook": {
-      "en": "A multi-tonne hunter could walk at a familiar pace, turn surprisingly quickly and bite through bone.",
-      "es": "Un cazador de varias toneladas podía caminar a un ritmo familiar, girar con sorprendente rapidez y morder hasta atravesar huesos."
+      "en": "From a hatchling small enough to cradle to a multi-tonne hunter with keen smell, bird-like depth perception, and jaws built to shatter bone.",
+      "es": "De una cría que cabía en los brazos a un cazador de varias toneladas con olfato agudo, visión estereoscópica y mandíbulas capaces de fracturar huesos."
     },
     "wowFact": {
-      "en": "One hadrosaur escaped a T. rex attack and lived long enough for bone to heal around a tooth left in its tail.",
-      "es": "Un hadrosaurio escapó del ataque de un T. rex y vivió lo suficiente para que el hueso cicatrizara alrededor de un diente que quedó incrustado en su cola."
+      "en": "In at least five families of giant meat-eaters, tiny arms evolved alongside massive, bone-crushing skulls—T. rex traded grabbing hands for jaws delivering 35–57 kN at a single rear tooth.",
+      "es": "En al menos cinco familias de grandes carnívoros, los brazos diminutos evolucionaron junto con cráneos enormes y poderosos: T. rex cambió manos para sujetar por mandíbulas capaces de aplicar 35–57 kN en un solo diente posterior."
     },
     "quickStats": [
       {
@@ -194,8 +194,8 @@
           "es": "A pie"
         },
         "summary": {
-          "en": "T. rex walked the river margins and floodplains of Late Cretaceous North America. Its enormous weight probably ruled out a true run, yet it could pivot more readily than many other giant predators.",
-          "es": "T. rex caminaba por las riberas y llanuras de inundación de Norteamérica durante el Cretácico tardío. Su enorme peso probablemente descartaba una carrera verdadera, aunque podía pivotar con más facilidad que muchos otros depredadores gigantes."
+          "en": "Picture T. rex patrolling the river margins and floodplains of Late Cretaceous North America—not sprinting after prey, but moving on an energy-saving stride. Biomechanical models suggest its massive skeleton could not safely absorb a true running gait, while elastic ligaments in its tail stored bounce like a natural suspension bridge tuned to roughly 4.6 km/h.\n\nYet slow cruising did not mean clumsy. Compared with other giant theropods such as allosauroids, tyrannosaurids carried strong leg muscle attachments and lower rotational inertia, letting them pivot sharply toward shifting prey or uneven terrain.",
+          "es": "Imagina a T. rex patrullando las márgenes de ríos y llanuras aluviales del Cretácico Tardío en Norteamérica: no perseguía a toda velocidad, sino con un paso diseñado para ahorrar energía. Los modelos biomecánicos sugieren que su enorme esqueleto no soportaba con seguridad una carrera real, mientras los ligamentos elásticos de su cola almacenaban rebote como un puente colgante sintonizado a unos 4.6 km/h.\n\nAun así, caminar con calma no significaba torpeza. En comparación con otros terópodos gigantes como los alosauroideos, los tiranosáuridos tenían grandes inserciones musculares y menor inercia rotacional, lo que les permitía girar con rapidez hacia presas en movimiento."
         },
         "claims": [
           {
@@ -347,8 +347,8 @@
           "es": "Sentidos y rostro"
         },
         "summary": {
-          "en": "A keen sense of smell may have helped T. rex find food across the lowlands. Both eyes could take in a broad patch of the world ahead, even as its head turned.",
-          "es": "Un olfato agudo pudo haber ayudado a T. rex a encontrar alimento en las tierras bajas. Sus dos ojos podían abarcar una amplia zona del mundo frente a él, incluso cuando giraba la cabeza."
+          "en": "Before a single step or bite, T. rex read its world through unusually sharp senses. Its enlarged olfactory bulbs point to strong odor detection—useful for tracking living prey, locating carcasses, or navigating vast home ranges—while an elongated inner ear hints at sensitivity to low-frequency sounds.\n\nUp front, its broad skull shifted both eyes forward, giving an estimated 45–60° overlap of binocular vision—wider than a modern hawk and far beyond the ~20° overlap estimated for Allosaurus. Coordinated inner-ear reflexes helped stabilize its gaze as the head turned. Even its famous grin is debated: tooth histology and lizard comparisons suggest scaly lips may have covered its teeth when its mouth closed.",
+          "es": "Antes de dar un paso o morder, T. rex percibía su entorno con sentidos muy agudos. Sus bulbos olfativos agrandados apuntan a un olfato potente —útil para rastrear presas, hallar carroña o recorrer grandes territorios—, mientras un oído interno alargado sugiere sensibilidad a sonidos de baja frecuencia.\n\nAl frente, su cráneo ancho orientaba ambos ojos hacia delante, con una superposición binocular estimada de 45–60°: más amplia que la de un halcón moderno y muy superior a los ~20° estimados para Allosaurus. Los reflejos del oído interno ayudaban a estabilizar la mirada al girar la cabeza. Incluso su aspecto facial sigue en debate: la histología dental y las comparaciones con lagartos sugieren que unos labios escamosos pudieron cubrir sus dientes con la boca cerrada."
         },
         "claims": [
           {
@@ -480,8 +480,8 @@
           "es": "Crecimiento"
         },
         "summary": {
-          "en": "A young T. rex began life light enough to cradle in your arms. Over decades, its skull deepened and its growing jaws may have opened up a wider choice of prey.",
-          "es": "Una cría de T. rex comenzó su vida con un peso que permitía sostenerla en brazos. A lo largo de décadas, su cráneo se hizo más profundo y sus mandíbulas crecientes pudieron haber ampliado el abanico de presas."
+          "en": "A newly hatched T. rex began life remarkably small—around 1.7–2.5 kg, light enough to cradle in your arms—and may have received relatively little parental care compared with modern birds. Over decades, its body multiplied in mass while its skull grew deeper and its jaws far more powerful.\n\nAcross 43 Mesozoic dinosaur ecosystems spanning 136 million years, researchers found that communities with giant predators over 1,000 kg lacked separate medium-sized carnivores weighing 100–1,000 kg. Growing tyrannosaurs may have filled that middle tier themselves—shifting from agile youth hunters to bone-crushing adults—though the unresolved Nanotyrannus debate leaves the identity of some small specimens open.",
+          "es": "Un T. rex recién salido del huevo empezaba la vida sorprendentemente pequeño —unos 1.7–2.5 kg, lo bastante ligero como para sostenerlo en brazos— y pudo haber recibido relativamente poco cuidado parental en comparación con las aves actuales. A lo largo de décadas, su cuerpo multiplicó su masa mientras el cráneo se volvía más profundo y la mordida mucho más potente.\n\nEn 43 ecosistemas mesozoicos a lo largo de 136 millones de años, se observó que las comunidades con grandes depredadores de más de 1,000 kg carecían de carnívoros medianos independientes de entre 100 y 1,000 kg. Los tiranosaurios en crecimiento pudieron haber ocupado ese nivel intermedio —pasando de cazadores juveniles ágiles a adultos trituradores de huesos—, aunque el debate sobre Nanotyrannus mantiene abierta la identidad de algunos ejemplares pequeños."
         },
         "claims": [
           {
@@ -741,8 +741,8 @@
           "es": "Mandíbulas y brazos"
         },
         "summary": {
-          "en": "T. rex could drive its teeth deep into bone and widen the cracks with repeated bites. Its massive head and short arms were part of an evolutionary pattern seen in several families of giant hunters.",
-          "es": "T. rex podía hundir los dientes en el hueso y ensanchar las grietas con mordidas repetidas. Su cabeza enorme y sus brazos cortos formaban parte de un patrón evolutivo observado en varias familias de cazadores gigantes."
+          "en": "T. rex’s famously tiny arms are easy to laugh at, yet evolution appears to have shrunk them as part of a clear trade-off. Across at least five lineages of giant meat-eating dinosaurs—including tyrannosaurids, abelisaurids, and carcharodontosaurids—smaller forelimbs evolved in step with gigantic bodies and heavier, stronger skulls.\n\nAs prey grew larger, these hunters shifted away from seizing animals with grasping hands and toward subduing them head-first. Thick, reinforced teeth concentrated 35–57 kN of rear-tooth force in one model—allowing repeated bites to punch into and fracture solid bone, a strategy reinforced by a healed T. rex tooth preserved inside a living hadrosaur’s tail.",
+          "es": "Es fácil bromear sobre los diminutos brazos de T. rex, pero la evolución parece haberlos reducido como parte de una compensación clara. En al menos cinco linajes de grandes dinosaurios carnívoros —incluidos tiranosáuridos, abelisáuridos y carcarodontosáuridos—, las extremidades anteriores pequeñas evolucionaron al mismo tiempo que cuerpos gigantes y cráneos más robustos.\n\nA medida que las presas crecían, estos cazadores pasaron de sujetarlas con las manos a someterlas con la cabeza. Dientes gruesos y reforzados concentraban 35–57 kN de fuerza en un diente posterior según un modelo, permitiendo perforar y fracturar hueso sólido con mordidas repetidas, algo respaldado por un diente de T. rex cicatrizado dentro de la cola de un hadrosaurio que sobrevivió."
         },
         "claims": [
           {
@@ -934,8 +934,8 @@
           "es": "Pistas fósiles"
         },
         "summary": {
-          "en": "A tiny foot took some of the earliest steps, a broad skull delivered a formidable bite, and one attack ended in escape. Three fossils bring those moments into view.",
-          "es": "Una pata diminuta dio algunos de los primeros pasos, un cráneo ancho asestó una mordida formidable y un ataque terminó con una presa que escapó. Tres fósiles nos acercan a esos momentos."
+          "en": "Every behavioral insight above rests on rare, real skeletons scattered across western North America. Together, museum specimens bridge what we can directly measure—a hatchling-sized foot, an adult skull packed with sinus cavities, or bone remodeling around an old bite—and what we must estimate through models.\n\nCompare these fossils side by side on the Fossil Record map to see where they were unearthed, how much of each skeleton actually survives, and why even a single missing bone can leave an evolutionary question open.",
+          "es": "Cada pista sobre su vida se apoya en esqueletos reales y escasos del oeste de Norteamérica. En conjunto, los especímenes de museo unen lo que podemos medir directamente —un pie de cría, un cráneo adulto con amplias cavidades o hueso cicatrizado alrededor de una mordida— con lo que debemos estimar mediante modelos.\n\nCompara estos fósiles en el mapa del Registro Fósil para ver dónde fueron hallados, cuánto de cada esqueleto se conserva realmente y por qué incluso un solo hueso faltante puede mantener abierta una pregunta evolutiva."
         },
         "claims": [
           {

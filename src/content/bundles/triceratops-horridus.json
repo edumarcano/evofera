@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "2e306682d8b7c432cb579eca2b8c7b3d4f64a713d8b70edf0f804a3ce6816af3",
+  "localizedBundleDigest": "e4d3c4501a23d058e97bf913bb4cdc1dc10d475670351c3b422c0f4a49ce2676",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -27,12 +27,12 @@
       "western-north-america"
     ],
     "hook": {
-      "en": "With its beak angled toward the ground and its brow horns facing forward, Triceratops could have kept a formidable profile even while browsing.",
-      "es": "Con el pico inclinado hacia el suelo y los cuernos de la frente orientados hacia adelante, Triceratops pudo haber mantenido una silueta imponente incluso mientras se alimentaba."
+      "en": "As it grew, its brow horns flipped direction from curving backward to sweeping forward—while self-sharpening teeth sliced tough plants like shears.",
+      "es": "A medida que crecía, sus cuernos sobre los ojos cambiaban de dirección, de curvarse hacia atrás a proyectarse hacia delante, mientras sus dientes se afilaban al masticar."
     },
     "wowFact": {
-      "en": "The brow horns of a juvenile Triceratops curved backward. By adulthood, they swept forward.",
-      "es": "Los cuernos de la frente de un Triceratops juvenil se curvaban hacia atrás. Al llegar a la adultez, se proyectaban hacia adelante."
+      "en": "CT scans of its inner ear suggest Triceratops naturally tilted its roughly two-meter skull about 45° downward—lining up its beak for low plants while aiming its brow horns straight ahead.",
+      "es": "Escaneos CT de su oído interno sugieren que Triceratops inclinaba de forma natural su cráneo de unos dos metros unos 45° hacia abajo: alineaba el pico con las plantas bajas mientras apuntaba los cuernos al frente."
     },
     "quickStats": [
       {
@@ -176,8 +176,8 @@
           "es": "Alimentación y movimiento"
         },
         "summary": {
-          "en": "An alert Triceratops may have held its beak slightly downward, ready to browse. Behind the beak, rows of teeth worked like shears that sharpened with use.",
-          "es": "Un Triceratops alerta pudo haber sostenido el pico ligeramente inclinado hacia abajo, listo para ramonear. Detrás del pico, hileras de dientes funcionaban como tijeras que se afilaban con el uso."
+          "en": "When alert, Triceratops did not stare out like a modern rhinoceros with its snout level. Inner-ear CT reconstructions suggest its skull tilted roughly 45° below horizontal—positioning its hooked beak toward low vegetation while pointing its brow horns and frill squarely forward. Smaller semicircular canals than early bipedal relatives like Psittacosaurus and Protoceratops hint that it traded rapid head-turning reflexes for steady, heavy-headed posture.\n\nBehind that beak sat tightly packed dental batteries whose hard and soft tissues wore down at different speeds. Like self-sharpening shears, each bite carved shallow grooves that lowered friction and sliced tough, fibrous plants. Across Late Cretaceous western North America (comparative studies from Alberta’s slightly older Dinosaur Park Formation), differences in skull shape and tooth wear helped neighboring horned dinosaurs, duck-bills, and ankylosaurs divide up the same plant supply.",
+          "es": "Cuando estaba alerta, Triceratops no mantenía el hocico horizontal como un rinoceronte actual. Las reconstrucciones CT de su oído interno sugieren que inclinaba el cráneo unos 45° bajo la horizontal: acercaba el pico a las plantas bajas mientras proyectaba sus cuernos y gola hacia delante. Sus canales semicirculares más pequeños que los de parientes bípedos tempranos como Psittacosaurus y Protoceratops sugieren que cambió reflejos rápidos de la cabeza por una postura estable para un cráneo enorme.\n\nDetrás del pico, baterías dentales con tejidos duros y blandos se desgastaban a distintos ritmos. Como tijeras que se autoafilan, cada bocado tallaba surcos poco profundos que reducían la fricción y cortaban plantas fibrosas. En el oeste de Norteamérica durante el Cretácico Tardío (según estudios comparativos en la Formación Dinosaur Park de Alberta, algo más antigua), las diferencias en cráneos y desgaste dental ayudaban a ceratópsidos, hadrosaurios y anquilosaurios a repartirse la vegetación."
         },
         "claims": [
           {
@@ -349,8 +349,8 @@
           "es": "Cuernos y gola"
         },
         "summary": {
-          "en": "Facing another Triceratops, an adult could have made a striking display before either animal came close. If horns met bone, the broad frill may have served as a shield.",
-          "es": "Frente a otro Triceratops, un adulto pudo haber ofrecido un despliegue llamativo antes de que cualquiera de los dos se acercara. Si los cuernos chocaban contra el hueso, la amplia gola pudo haber servido de escudo."
+          "en": "Giant horns and a sweeping bony frill look unmistakably like weapons and a shield—and fossil wounds suggest they sometimes took real hits. Across museum collections, Triceratops frills carry noticeably more injuries than Centrosaurus, and the famed specimen “Big John” preserves healing bone around a hole in its right frill plate.\n\nYet evolution rarely works for just one purpose. A broad macroevolutionary study found no statistical support for the popular idea that horned-dinosaur frills evolved mainly to tell species apart. Meanwhile, 3D analysis of the smaller cousin Protoceratops suggests frills grew rapidly and varied widely—classic hallmarks of social and sexual display structures that signaled age, status, or strength before a fight ever started.",
+          "es": "Unos cuernos gigantes y una amplia gola ósea parecen armas y un escudo inconfundibles, y las heridas fósiles sugieren que a veces recibían golpes reales. En las colecciones de museos, las golas de Triceratops muestran notablemente más lesiones que las de Centrosaurus, y el ejemplar “Big John” conserva hueso en proceso de cicatrización alrededor de un orificio en su gola derecha.\n\nSin embargo, la evolución rara vez responde a una sola función. Un amplio estudio macroevolutivo no halló respaldo estadístico para la idea de que las golas evolucionaran principalmente para distinguir especies. Por otro lado, un análisis 3D de su pariente más pequeño Protoceratops indica un crecimiento rápido y gran variación en la gola: rasgos típicos de señales sociales y sexuales que comunicaban edad o estatus antes de llegar al combate."
         },
         "claims": [
           {
@@ -572,8 +572,8 @@
           "es": "Crecimiento"
         },
         "summary": {
-          "en": "A young Triceratops carried backward-curving brow horns and a fringe of bony points. As it matured, the horns swung forward and the frill's jagged edge softened.",
-          "es": "Un Triceratops joven tenía cuernos sobre los ojos curvados hacia atrás y un borde de puntas óseas. Al madurar, los cuernos se inclinaban hacia adelante y el borde dentado de la gola se suavizaba."
+          "en": "Triceratops did not grow by simply scaling up a baby blueprint—its entire face remodeled itself on the way to adulthood. Starting from a 38 cm skull with tiny straight horn stubs, juveniles developed backward-curving brow horns and pointed bony knobs ringing the frill edge. In mature adults with skulls roughly two meters long, those horns flipped forward and the spiky frill border smoothed down.\n\nMicroscopic slices of limb bone reveal alternating fast-growing woven tissue and slower-growing parallel-fibered bone across seven histological growth stages. Whether very old Triceratops transformed further into the open-frilled Torosaurus remains debated—and bone histology alone has not yet settled it.",
+          "es": "Triceratops no crecía simplemente ampliando el molde de una cría: todo su rostro se transformaba camino a la adultez. Partiendo de un cráneo de 38 cm con pequeños cuernos rectos, los juveniles desarrollaban cuernos sobre los ojos curvados hacia atrás y puntas óseas alrededor del borde de la gola. En los adultos maduros, con cráneos de unos dos metros, los cuernos se inclinaban hacia delante y los bordes dentados se suavizaban.\n\nCortes microscópicos de huesos de las patas muestran un patrón alterno de tejido fibroso rápido y hueso más lento a lo largo de siete etapas histológicas de crecimiento. Si los Triceratops muy ancianos llegaban a transformarse en Torosaurus sigue en debate, y la histología ósea por sí sola aún no lo resuelve."
         },
         "claims": [
           {
@@ -824,8 +824,8 @@
           "es": "Vida en la llanura"
         },
         "summary": {
-          "en": "Triceratops may have favored the quieter stretches of floodplain away from river channels. Whether adults browsed there alone or in herds remains a mystery.",
-          "es": "Triceratops pudo haber preferido los tramos más tranquilos de la llanura de inundación, lejos de los cauces fluviales. Sigue siendo un misterio si los adultos ramoneaban allí solos o en manadas."
+          "en": "Where did Triceratops spend its days? Surveys of fossil-bearing rocks across the Late Cretaceous lowlands hint that horned dinosaurs turned up more frequently in muddy floodplain deposits away from main river channels, while duck-billed hadrosaurs clustered closer to river sands and T. rex ranged across both settings.\n\nThat still leaves one of the biggest everyday questions unanswered: how social was an adult Triceratops? Unlike some close relatives preserved in huge multi-individual bonebeds, sediment distribution tells us where carcasses settled—not whether adults browsed alone, in small pairs, or in larger herds.",
+          "es": "¿Dónde pasaba sus días Triceratops? Los estudios de rocas fosilíferas en las llanuras del Cretácico Tardío sugieren que los dinosaurios con cuernos aparecían con más frecuencia en fangos de llanuras aluviales lejos de los cauces principales, mientras los hadrosaurios se concentraban cerca de arenas fluviales y T. rex recorría ambos entornos.\n\nEso deja abierta una gran pregunta cotidiana: ¿qué tan social era un Triceratops adulto? A diferencia de algunos parientes cercanos hallados en grandes yacimientos colectivos, la distribución de los sedimentos indica dónde se depositaron los restos, no si los adultos vivían solos, en parejas o en grandes manadas."
         },
         "claims": [
           {
@@ -936,8 +936,8 @@
           "es": "Evolución en las rocas"
         },
         "summary": {
-          "en": "Across generations, the familiar face of Triceratops changed. In Montana, successive layers of rock preserve that change like pages in a family album.",
-          "es": "A lo largo de las generaciones, el rostro familiar de Triceratops cambió. En Montana, capas sucesivas de roca conservan ese cambio como las páginas de un álbum familiar."
+          "en": "Rarely does the fossil record let us watch a single iconic animal evolve step by step. Across more than 50 skulls mapped through Montana’s Hell Creek Formation, Triceratops horridus consistently occupies the lower, older rock layers while Triceratops prorsus appears in the upper third, bridged by intermediate shapes in between.\n\nTogether with museum specimens like USNM V 2100 on the Fossil Record map, those stacked rock layers turn anatomy into a slow-motion timeline spanning roughly the final chapter of the Cretaceous.",
+          "es": "Rara vez el registro fósil permite observar cómo un mismo animal icónico evoluciona paso a paso. En más de 50 cráneos registrados en la Formación Hell Creek de Montana, Triceratops horridus ocupa de manera constante las capas más bajas y antiguas, mientras que Triceratops prorsus aparece en el tercio superior, unido por formas intermedias.\n\nJunto con ejemplares de museo como USNM V 2100 en el mapa del Registro Fósil, esas capas de roca convierten la anatomía en una cronología a cámara lenta del tramo final del Cretácico."
         },
         "claims": [
           {
