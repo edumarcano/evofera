@@ -354,6 +354,8 @@ export function buildStrictDraftForPrompt(prompt: string): StrictSynthesisDraft 
       ageRangeMa: ageRange,
       regionSlugs: [regionSlug],
       hook: { en: 'Cautiously documented theropod from fossil beds.', es: null },
+      wowFact: null,
+      quickStats: null,
       distinguishingFeature: { en: 'Diagnostic cranial ridges and teeth.', es: null },
       ecologicalSummary: { en: 'Predator within floodplain ecosystems.', es: null },
       heroMediaId: null,
@@ -370,11 +372,13 @@ export function buildStrictDraftForPrompt(prompt: string): StrictSynthesisDraft 
       speciesSlug: slug,
       subtitle: { en: 'Fossil record overview', es: null },
       overview: { en: 'Overview grounded in recovered specimens.', es: null },
+      heroWidgets: null,
       chapters: [
         {
           id: 'fossil-record-chapter',
           kind: 'fossil_evidence',
           title: { en: 'Fossil record', es: null },
+          shortTitle: null,
           summary: { en: 'Summary of preserved remains.', es: null },
           claims: [
             {
@@ -390,6 +394,7 @@ export function buildStrictDraftForPrompt(prompt: string): StrictSynthesisDraft 
             },
           ],
           mediaId: null,
+          widgets: null,
           narrative: null,
           comparison: null,
           evidenceBreakdown: null,
@@ -516,6 +521,8 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
       commonLabel: string | null;
       cladeLabel: string;
       hook: string;
+      wowFact: string | null;
+      quickStats: Array<{ label: string; value: string; analogy: string | null }> | null;
       distinguishingFeature: string;
       ecologicalSummary: string;
       scientificEvaluationNotes: string | null;
@@ -523,12 +530,61 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
     story: {
       subtitle: string;
       overview: string;
+      heroWidgets: Array<{
+        id: string;
+        kind: string;
+        scaleComparison: { title: string; analogyText: string; note: string | null } | null;
+        rangeMeter: {
+          title: string;
+          entries: Array<{ label: string; analogy: string | null; sourceNote: string | null }>;
+          note: string | null;
+        } | null;
+        growthArc: {
+          title: string;
+          unitLabel: string;
+          stages: Array<{ label: string; ageLabel: string | null; sizeLabel: string; detail: string }>;
+          debateNote: string | null;
+        } | null;
+        completenessMatrix: {
+          title: string;
+          specimenLabel: string | null;
+          zones: Array<{ note: string | null }>;
+          summaryNote: string | null;
+        } | null;
+        revealCard: { prompt: string; reveal: string; analogy: string | null } | null;
+        statCallout: { headline: string; subtext: string } | null;
+      }> | null;
       chapters: Array<{
         id: string;
         kind: string;
         title: string;
+        shortTitle: string | null;
         summary: string;
         claims: Array<{ text: string; evidenceLevel: string }>;
+        widgets: Array<{
+          id: string;
+          kind: string;
+          scaleComparison: { title: string; analogyText: string; note: string | null } | null;
+          rangeMeter: {
+            title: string;
+            entries: Array<{ label: string; analogy: string | null; sourceNote: string | null }>;
+            note: string | null;
+          } | null;
+          growthArc: {
+            title: string;
+            unitLabel: string;
+            stages: Array<{ label: string; ageLabel: string | null; sizeLabel: string; detail: string }>;
+            debateNote: string | null;
+          } | null;
+          completenessMatrix: {
+            title: string;
+            specimenLabel: string | null;
+            zones: Array<{ note: string | null }>;
+            summaryNote: string | null;
+          } | null;
+          revealCard: { prompt: string; reveal: string; analogy: string | null } | null;
+          statCallout: { headline: string; subtext: string } | null;
+        }> | null;
         body: string | null;
         items: Array<{ label: string; metric: string; detail: string }> | null;
         preservedElements: string | null;
@@ -573,6 +629,79 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
       .replace(/inferred/gi, 'inferido')
       .concat(' (en español)');
 
+  const translateWidgets = (
+    widgets: typeof payload.story.heroWidgets
+  ): StrictSpanishLocalization['story']['heroWidgets'] =>
+    widgets
+      ? widgets.map((w) => ({
+          id: w.id,
+          scaleComparison: w.scaleComparison
+            ? {
+                title: translateKeepUnits(w.scaleComparison.title),
+                analogyText: translateKeepUnits(w.scaleComparison.analogyText),
+                note: w.scaleComparison.note
+                  ? translateKeepUnits(w.scaleComparison.note)
+                  : null,
+              }
+            : null,
+          rangeMeter: w.rangeMeter
+            ? {
+                title: translateKeepUnits(w.rangeMeter.title),
+                entries: w.rangeMeter.entries.map((e) => ({
+                  label: translateKeepUnits(e.label),
+                  analogy: e.analogy ? translateKeepUnits(e.analogy) : null,
+                  sourceNote: e.sourceNote ? translateKeepUnits(e.sourceNote) : null,
+                })),
+                note: w.rangeMeter.note ? translateKeepUnits(w.rangeMeter.note) : null,
+              }
+            : null,
+          growthArc: w.growthArc
+            ? {
+                title: translateKeepUnits(w.growthArc.title),
+                unitLabel: translateKeepUnits(w.growthArc.unitLabel),
+                stages: w.growthArc.stages.map((s) => ({
+                  label: translateKeepUnits(s.label),
+                  ageLabel: s.ageLabel ? translateKeepUnits(s.ageLabel) : null,
+                  sizeLabel: translateKeepUnits(s.sizeLabel),
+                  detail: translateKeepUnits(s.detail),
+                })),
+                debateNote: w.growthArc.debateNote
+                  ? translateKeepUnits(w.growthArc.debateNote)
+                  : null,
+              }
+            : null,
+          completenessMatrix: w.completenessMatrix
+            ? {
+                title: translateKeepUnits(w.completenessMatrix.title),
+                specimenLabel: w.completenessMatrix.specimenLabel
+                  ? translateKeepUnits(w.completenessMatrix.specimenLabel)
+                  : null,
+                zones: w.completenessMatrix.zones.map((z) => ({
+                  note: z.note ? translateKeepUnits(z.note) : null,
+                })),
+                summaryNote: w.completenessMatrix.summaryNote
+                  ? translateKeepUnits(w.completenessMatrix.summaryNote)
+                  : null,
+              }
+            : null,
+          revealCard: w.revealCard
+            ? {
+                prompt: translateKeepUnits(w.revealCard.prompt),
+                reveal: translateKeepUnits(w.revealCard.reveal),
+                analogy: w.revealCard.analogy
+                  ? translateKeepUnits(w.revealCard.analogy)
+                  : null,
+              }
+            : null,
+          statCallout: w.statCallout
+            ? {
+                headline: translateKeepUnits(w.statCallout.headline),
+                subtext: translateKeepUnits(w.statCallout.subtext),
+              }
+            : null,
+        }))
+      : null;
+
   return {
     speciesSlug: payload.speciesSlug,
     summary: {
@@ -581,6 +710,16 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
         : null,
       cladeLabel: translateKeepUnits(payload.summary.cladeLabel),
       hook: translateKeepUnits(payload.summary.hook),
+      wowFact: payload.summary.wowFact
+        ? translateKeepUnits(payload.summary.wowFact)
+        : null,
+      quickStats: payload.summary.quickStats
+        ? payload.summary.quickStats.map((st) => ({
+            label: translateKeepUnits(st.label),
+            value: translateKeepUnits(st.value),
+            analogy: st.analogy ? translateKeepUnits(st.analogy) : null,
+          }))
+        : null,
       distinguishingFeature: translateKeepUnits(payload.summary.distinguishingFeature),
       ecologicalSummary: translateKeepUnits(payload.summary.ecologicalSummary),
       scientificEvaluationNotes: payload.summary.scientificEvaluationNotes
@@ -590,9 +729,11 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
     story: {
       subtitle: translateKeepUnits(payload.story.subtitle),
       overview: translateKeepUnits(payload.story.overview),
+      heroWidgets: translateWidgets(payload.story.heroWidgets),
       chapters: payload.story.chapters.map((ch) => ({
         id: ch.id,
         title: translateKeepUnits(ch.title),
+        shortTitle: ch.shortTitle ? translateKeepUnits(ch.shortTitle) : null,
         summary: translateKeepUnits(ch.summary),
         claims: ch.claims.map((cl) => {
           const hedgePrefix =
@@ -603,6 +744,7 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
                 : '';
           return `${hedgePrefix}${translateKeepUnits(cl.text)}`;
         }),
+        widgets: translateWidgets(ch.widgets),
         body: ch.body ? translateKeepUnits(ch.body) : null,
         items: ch.items
           ? ch.items.map((it) => ({

@@ -31,7 +31,9 @@ function attachErrorCollectors(page: Page) {
 
 async function assertLayoutAndTargets(page: Page, isMobile: boolean) {
   const smallTargets = await page
-    .locator('main a:visible, main button:visible, header a:visible, header button:visible')
+    .locator(
+      'main a:visible, main button:visible, aside a:visible, aside button:visible, header a:visible, header button:visible'
+    )
     .evaluateAll((els) =>
       els
         .map((el) => {

@@ -96,9 +96,17 @@ export function collectExpectedClaimPaths(
 ): string[] {
   const paths: string[] = ['summary.scientificEvaluation'];
 
+  (draft.story.heroWidgets ?? []).forEach((_widget, wIdx) => {
+    paths.push(`story.heroWidgets[${wIdx}]`);
+  });
+
   draft.story.chapters.forEach((chapter, cIdx) => {
     chapter.claims.forEach((_claim, clIdx) => {
       paths.push(`story.chapters[${cIdx}].claims[${clIdx}]`);
+    });
+
+    (chapter.widgets ?? []).forEach((_widget, wIdx) => {
+      paths.push(`story.chapters[${cIdx}].widgets[${wIdx}]`);
     });
 
     switch (chapter.kind) {
@@ -160,6 +168,29 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
     });
   });
 
+  const pushWidgetCitations = (
+    widgets: typeof draft.story.heroWidgets,
+    prefix: string
+  ) => {
+    (widgets ?? []).forEach((widget, wIdx) => {
+      if (
+        (widget.kind === 'scale_comparison' || widget.kind === 'reveal_card') &&
+        widget.citations
+      ) {
+        widget.citations.forEach((cit, citIdx) => {
+          refs.push({
+            location: `${prefix}[${wIdx}].citations[${citIdx}]`,
+            label: cit.label,
+            url: cit.url,
+            year: cit.year,
+          });
+        });
+      }
+    });
+  };
+
+  pushWidgetCitations(draft.story.heroWidgets, 'story.heroWidgets');
+
   draft.story.chapters.forEach((chapter, cIdx) => {
     chapter.claims.forEach((claim, clIdx) => {
       claim.citations.forEach((cit, citIdx) => {
@@ -171,6 +202,7 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
         });
       });
     });
+    pushWidgetCitations(chapter.widgets, `story.chapters[${cIdx}].widgets`);
   });
 
   draft.specimens.forEach((spec, sIdx) => {

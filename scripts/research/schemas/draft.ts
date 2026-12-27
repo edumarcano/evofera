@@ -101,13 +101,136 @@ const StrictChapterKindSchema = z.enum([
   'adaptive_trait',
 ]);
 
+const StrictReferenceObjectKeySchema = z.enum([
+  'house_cat',
+  'adult_human',
+  'compact_car',
+  'pickup_truck',
+  'city_bus',
+]);
+
+const StrictSkeletalZoneSchema = z.enum([
+  'skull',
+  'jaw_teeth',
+  'neck',
+  'trunk_back',
+  'tail',
+  'forelimbs',
+  'hindlimbs',
+  'armor_integument',
+]);
+
+const StrictQuickStatSchema = z.object({
+  label: StrictLocalizedTextSchema,
+  value: StrictLocalizedTextSchema,
+  analogy: StrictLocalizedTextSchema.nullable(),
+  evidenceLevel: StrictEvidenceLevelSchema,
+});
+
+const StrictStoryWidgetKindSchema = z.enum([
+  'scale_comparison',
+  'range_meter',
+  'growth_arc',
+  'completeness_matrix',
+  'reveal_card',
+  'stat_callout',
+]);
+
+const StrictStoryWidgetSchema = z.object({
+  id: z.string(),
+  kind: StrictStoryWidgetKindSchema,
+  scaleComparison: z
+    .object({
+      title: StrictLocalizedTextSchema,
+      metric: z.enum(['length_m', 'height_m', 'mass_kg']),
+      subjectMin: z.number(),
+      subjectMax: z.number(),
+      unit: z.enum(['m', 'kg']),
+      referenceObjectKey: StrictReferenceObjectKeySchema,
+      analogyText: StrictLocalizedTextSchema,
+      evidenceLevel: StrictEvidenceLevelSchema,
+      note: StrictLocalizedTextSchema.nullable(),
+      citations: z.array(StrictResearchCitationSchema).nullable(),
+    })
+    .nullable(),
+  rangeMeter: z
+    .object({
+      title: StrictLocalizedTextSchema,
+      unit: z.string(),
+      entries: z.array(
+        z.object({
+          label: StrictLocalizedTextSchema,
+          min: z.number(),
+          max: z.number(),
+          analogy: StrictLocalizedTextSchema.nullable(),
+          sourceNote: StrictLocalizedTextSchema.nullable(),
+          evidenceLevel: StrictEvidenceLevelSchema,
+          highlight: z.boolean().nullable(),
+        })
+      ),
+      note: StrictLocalizedTextSchema.nullable(),
+    })
+    .nullable(),
+  growthArc: z
+    .object({
+      title: StrictLocalizedTextSchema,
+      unitLabel: StrictLocalizedTextSchema,
+      stages: z.array(
+        z.object({
+          label: StrictLocalizedTextSchema,
+          ageLabel: StrictLocalizedTextSchema.nullable(),
+          sizeLabel: StrictLocalizedTextSchema,
+          relativeScale: z.number(),
+          uncertainZone: z.boolean().nullable(),
+          detail: StrictLocalizedTextSchema,
+          evidenceLevel: StrictEvidenceLevelSchema,
+        })
+      ),
+      debateNote: StrictLocalizedTextSchema.nullable(),
+    })
+    .nullable(),
+  completenessMatrix: z
+    .object({
+      title: StrictLocalizedTextSchema,
+      specimenLabel: StrictLocalizedTextSchema.nullable(),
+      zones: z.array(
+        z.object({
+          zone: StrictSkeletalZoneSchema,
+          status: z.enum(['recovered', 'partial', 'unknown']),
+          note: StrictLocalizedTextSchema.nullable(),
+        })
+      ),
+      summaryNote: StrictLocalizedTextSchema.nullable(),
+    })
+    .nullable(),
+  revealCard: z
+    .object({
+      mode: z.enum(['question', 'fun_fact', 'closer_look', 'bonus_note']),
+      prompt: StrictLocalizedTextSchema,
+      reveal: StrictLocalizedTextSchema,
+      analogy: StrictLocalizedTextSchema.nullable(),
+      evidenceLevel: StrictEvidenceLevelSchema.nullable(),
+      citations: z.array(StrictResearchCitationSchema).nullable(),
+    })
+    .nullable(),
+  statCallout: z
+    .object({
+      headline: StrictLocalizedTextSchema,
+      subtext: StrictLocalizedTextSchema,
+      evidenceLevel: StrictEvidenceLevelSchema.nullable(),
+    })
+    .nullable(),
+});
+
 const StrictStoryChapterSchema = z.object({
   id: z.string(),
   kind: StrictChapterKindSchema,
   title: StrictLocalizedTextSchema,
+  shortTitle: StrictLocalizedTextSchema.nullable(),
   summary: StrictLocalizedTextSchema,
   claims: z.array(StrictStoryClaimSchema).min(1),
   mediaId: z.string().nullable(),
+  widgets: z.array(StrictStoryWidgetSchema).nullable(),
   narrative: z
     .object({
       body: StrictLocalizedTextSchema,
@@ -197,6 +320,8 @@ const StrictSpeciesSummarySchema = z.object({
   ageRangeMa: z.tuple([z.number(), z.number()]),
   regionSlugs: z.array(z.string()),
   hook: StrictLocalizedTextSchema,
+  wowFact: StrictLocalizedTextSchema.nullable(),
+  quickStats: z.array(StrictQuickStatSchema).nullable(),
   distinguishingFeature: StrictLocalizedTextSchema,
   ecologicalSummary: StrictLocalizedTextSchema,
   heroMediaId: z.string().nullable(),
@@ -272,6 +397,7 @@ export const StrictSynthesisDraftSchema = z.object({
     speciesSlug: z.string(),
     subtitle: StrictLocalizedTextSchema,
     overview: StrictLocalizedTextSchema,
+    heroWidgets: z.array(StrictStoryWidgetSchema).nullable(),
     chapters: z.array(StrictStoryChapterSchema),
   }),
   specimens: z.array(StrictFossilSpecimenSchema),
@@ -362,6 +488,7 @@ type StrictLocalizedText = z.infer<typeof StrictLocalizedTextSchema>;
 type StrictCitation = z.infer<typeof StrictResearchCitationSchema>;
 type StrictScientificEvaluation = z.infer<typeof StrictScientificEvaluationSchema>;
 type StrictStoryChapter = z.infer<typeof StrictStoryChapterSchema>;
+type StrictStoryWidget = z.infer<typeof StrictStoryWidgetSchema>;
 
 function mapLocalizedText(input: StrictLocalizedText): { en: string; es?: string } {
   const en = input.en.trim();
@@ -409,11 +536,145 @@ function mapScientificEvaluation(evalInput: StrictScientificEvaluation) {
   return mapped;
 }
 
+function mapStoryWidget(widget: StrictStoryWidget) {
+  const id = widget.id.trim();
+  switch (widget.kind) {
+    case 'scale_comparison': {
+      const p = widget.scaleComparison;
+      if (!p) {
+        throw new Error(
+          `Widget "${id}" has kind="scale_comparison" but scaleComparison payload is null.`
+        );
+      }
+      return {
+        id,
+        kind: 'scale_comparison' as const,
+        title: mapLocalizedText(p.title),
+        metric: p.metric,
+        subjectMin: p.subjectMin,
+        subjectMax: p.subjectMax,
+        unit: p.unit,
+        referenceObjectKey: p.referenceObjectKey,
+        analogyText: mapLocalizedText(p.analogyText),
+        evidenceLevel: p.evidenceLevel,
+        ...(p.note ? { note: mapLocalizedText(p.note) } : {}),
+        ...(p.citations && p.citations.length > 0
+          ? { citations: p.citations.map(mapCitationRef) }
+          : {}),
+      };
+    }
+    case 'range_meter': {
+      const p = widget.rangeMeter;
+      if (!p) {
+        throw new Error(
+          `Widget "${id}" has kind="range_meter" but rangeMeter payload is null.`
+        );
+      }
+      return {
+        id,
+        kind: 'range_meter' as const,
+        title: mapLocalizedText(p.title),
+        unit: p.unit.trim(),
+        entries: p.entries.map((entry) => ({
+          label: mapLocalizedText(entry.label),
+          min: entry.min,
+          max: entry.max,
+          ...(entry.analogy ? { analogy: mapLocalizedText(entry.analogy) } : {}),
+          ...(entry.sourceNote ? { sourceNote: mapLocalizedText(entry.sourceNote) } : {}),
+          evidenceLevel: entry.evidenceLevel,
+          ...(entry.highlight !== null ? { highlight: entry.highlight } : {}),
+        })),
+        ...(p.note ? { note: mapLocalizedText(p.note) } : {}),
+      };
+    }
+    case 'growth_arc': {
+      const p = widget.growthArc;
+      if (!p) {
+        throw new Error(
+          `Widget "${id}" has kind="growth_arc" but growthArc payload is null.`
+        );
+      }
+      return {
+        id,
+        kind: 'growth_arc' as const,
+        title: mapLocalizedText(p.title),
+        unitLabel: mapLocalizedText(p.unitLabel),
+        stages: p.stages.map((stage) => ({
+          label: mapLocalizedText(stage.label),
+          ...(stage.ageLabel ? { ageLabel: mapLocalizedText(stage.ageLabel) } : {}),
+          sizeLabel: mapLocalizedText(stage.sizeLabel),
+          relativeScale: stage.relativeScale,
+          ...(stage.uncertainZone !== null ? { uncertainZone: stage.uncertainZone } : {}),
+          detail: mapLocalizedText(stage.detail),
+          evidenceLevel: stage.evidenceLevel,
+        })),
+        ...(p.debateNote ? { debateNote: mapLocalizedText(p.debateNote) } : {}),
+      };
+    }
+    case 'completeness_matrix': {
+      const p = widget.completenessMatrix;
+      if (!p) {
+        throw new Error(
+          `Widget "${id}" has kind="completeness_matrix" but completenessMatrix payload is null.`
+        );
+      }
+      return {
+        id,
+        kind: 'completeness_matrix' as const,
+        title: mapLocalizedText(p.title),
+        ...(p.specimenLabel ? { specimenLabel: mapLocalizedText(p.specimenLabel) } : {}),
+        zones: p.zones.map((z) => ({
+          zone: z.zone,
+          status: z.status,
+          ...(z.note ? { note: mapLocalizedText(z.note) } : {}),
+        })),
+        ...(p.summaryNote ? { summaryNote: mapLocalizedText(p.summaryNote) } : {}),
+      };
+    }
+    case 'reveal_card': {
+      const p = widget.revealCard;
+      if (!p) {
+        throw new Error(
+          `Widget "${id}" has kind="reveal_card" but revealCard payload is null.`
+        );
+      }
+      return {
+        id,
+        kind: 'reveal_card' as const,
+        mode: p.mode,
+        prompt: mapLocalizedText(p.prompt),
+        reveal: mapLocalizedText(p.reveal),
+        ...(p.analogy ? { analogy: mapLocalizedText(p.analogy) } : {}),
+        ...(p.evidenceLevel !== null ? { evidenceLevel: p.evidenceLevel } : {}),
+        ...(p.citations && p.citations.length > 0
+          ? { citations: p.citations.map(mapCitationRef) }
+          : {}),
+      };
+    }
+    case 'stat_callout': {
+      const p = widget.statCallout;
+      if (!p) {
+        throw new Error(
+          `Widget "${id}" has kind="stat_callout" but statCallout payload is null.`
+        );
+      }
+      return {
+        id,
+        kind: 'stat_callout' as const,
+        headline: mapLocalizedText(p.headline),
+        subtext: mapLocalizedText(p.subtext),
+        ...(p.evidenceLevel !== null ? { evidenceLevel: p.evidenceLevel } : {}),
+      };
+    }
+  }
+}
+
 function mapStoryChapter(chapter: StrictStoryChapter) {
   const mediaId = normalizeOptionalString(chapter.mediaId);
   const base = {
     id: chapter.id.trim(),
     title: mapLocalizedText(chapter.title),
+    ...(chapter.shortTitle ? { shortTitle: mapLocalizedText(chapter.shortTitle) } : {}),
     summary: mapLocalizedText(chapter.summary),
     claims: chapter.claims.map((claim) => ({
       text: mapLocalizedText(claim.text),
@@ -422,6 +683,9 @@ function mapStoryChapter(chapter: StrictStoryChapter) {
       citations: claim.citations.map(mapCitationRef),
     })),
     ...(mediaId ? { mediaId } : {}),
+    ...(chapter.widgets && chapter.widgets.length > 0
+      ? { widgets: chapter.widgets.map(mapStoryWidget) }
+      : {}),
   };
 
   switch (chapter.kind) {
@@ -622,6 +886,20 @@ export function mapStrictDraftToResearchDraft(
       ] as [number, number],
       regionSlugs: validatedStrict.summary.regionSlugs.map((r) => r.trim()),
       hook: mapLocalizedText(validatedStrict.summary.hook),
+      ...(validatedStrict.summary.wowFact
+        ? { wowFact: mapLocalizedText(validatedStrict.summary.wowFact) }
+        : {}),
+      ...(validatedStrict.summary.quickStats &&
+      validatedStrict.summary.quickStats.length > 0
+        ? {
+            quickStats: validatedStrict.summary.quickStats.map((stat) => ({
+              label: mapLocalizedText(stat.label),
+              value: mapLocalizedText(stat.value),
+              ...(stat.analogy ? { analogy: mapLocalizedText(stat.analogy) } : {}),
+              evidenceLevel: stat.evidenceLevel,
+            })),
+          }
+        : {}),
       distinguishingFeature: mapLocalizedText(
         validatedStrict.summary.distinguishingFeature
       ),
@@ -636,6 +914,12 @@ export function mapStrictDraftToResearchDraft(
       speciesSlug: validatedStrict.story.speciesSlug.trim(),
       subtitle: mapLocalizedText(validatedStrict.story.subtitle),
       overview: mapLocalizedText(validatedStrict.story.overview),
+      ...(validatedStrict.story.heroWidgets &&
+      validatedStrict.story.heroWidgets.length > 0
+        ? {
+            heroWidgets: validatedStrict.story.heroWidgets.map(mapStoryWidget),
+          }
+        : {}),
       chapters: validatedStrict.story.chapters.map(mapStoryChapter),
     },
     specimens: validatedStrict.specimens.map((spec) => {

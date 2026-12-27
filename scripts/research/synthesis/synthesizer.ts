@@ -240,6 +240,28 @@ export function mapDraftWithAttribution(
     return attribution ? { ...citation, ...attribution } : citation;
   };
 
+  const normalizeWidget = (
+    widget: NonNullable<StrictSynthesisDraft['story']['heroWidgets']>[number]
+  ) => ({
+    ...widget,
+    ...(widget.scaleComparison?.citations
+      ? {
+          scaleComparison: {
+            ...widget.scaleComparison,
+            citations: widget.scaleComparison.citations.map(normalizeOne),
+          },
+        }
+      : {}),
+    ...(widget.revealCard?.citations
+      ? {
+          revealCard: {
+            ...widget.revealCard,
+            citations: widget.revealCard.citations.map(normalizeOne),
+          },
+        }
+      : {}),
+  });
+
   return mapStrictDraftToResearchDraft({
     ...draft,
     citations: draft.citations.map(normalizeOne),
@@ -252,12 +274,18 @@ export function mapDraftWithAttribution(
     },
     story: {
       ...draft.story,
+      ...(draft.story.heroWidgets
+        ? { heroWidgets: draft.story.heroWidgets.map(normalizeWidget) }
+        : {}),
       chapters: draft.story.chapters.map((chapter) => ({
         ...chapter,
         claims: chapter.claims.map((claim) => ({
           ...claim,
           citations: claim.citations.map(normalizeOne),
         })),
+        ...(chapter.widgets
+          ? { widgets: chapter.widgets.map(normalizeWidget) }
+          : {}),
       })),
     },
     specimens: draft.specimens.map((spec) => ({

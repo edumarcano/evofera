@@ -18,6 +18,7 @@ import {
   getStoryForSpecies,
 } from '@/content/registry';
 import { FossilSpecimenSchema, type SpeciesBundle } from '@/lib/schemas/science';
+import { computeLocalizedBundleDigest } from '../../scripts/research/integrate/promoter';
 
 const legacySlug = 'tyrannosaurus-rex';
 const regionSlug = 'western-north-america';
@@ -159,5 +160,15 @@ describe('published species bundles', () => {
     expect(specimensToGeoJson(mixed).features.map((feature) => feature.properties.id)).toEqual([mapped.id]);
     expect(findColocatedSpecimens(unmapped, mixed)).toEqual([]);
     expect(findColocatedSpecimens(mapped, mixed)).toEqual([mapped]);
+  });
+
+  it('matches computeLocalizedBundleDigest across every published bundle', () => {
+    expect(PUBLISHED_SPECIES_BUNDLES.length).toBeGreaterThanOrEqual(8);
+    for (const published of PUBLISHED_SPECIES_BUNDLES) {
+      expect(
+        published.localizedBundleDigest,
+        `${published.speciesSlug} localizedBundleDigest`
+      ).toBe(computeLocalizedBundleDigest(published));
+    }
   });
 });

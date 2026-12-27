@@ -234,6 +234,8 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
         ageRangeMa: [71.5, 68.5],
         regionSlugs: ['western-north-america'],
         hook: { en: 'Slender tyrannosaurid from Alberta.', es: null },
+        wowFact: null,
+        quickStats: null,
         distinguishingFeature: { en: 'Prominent lacrimal crests.', es: null },
         ecologicalSummary: { en: 'Coastal floodplain apex predator.', es: null },
         heroMediaId: null,
@@ -257,11 +259,13 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
         speciesSlug: 'albertosaurus-sarcophagus',
         subtitle: { en: 'Floodplain tyrannosaurid', es: null },
         overview: { en: 'Known from Horseshoe Canyon bonebeds.', es: null },
+        heroWidgets: null,
         chapters: [
           {
             id: 'ecology-chapter',
             kind: 'ecology',
             title: { en: 'Coexisting Fauna', es: null },
+            shortTitle: null,
             summary: { en: 'Shared floodplains with hadrosaurs.', es: null },
             claims: [
               {
@@ -279,6 +283,7 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
               },
             ],
             mediaId: null,
+            widgets: null,
             narrative: null,
             comparison: null,
             evidenceBreakdown: null,
