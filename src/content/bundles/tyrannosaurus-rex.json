@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "7c4903462363f8821dcefa60dd2fe7bba7c7750fb5d392e56d98802feecd4fd5",
+  "localizedBundleDigest": "8b45a3f7024070c0599cd06c7348d7e00eef8a7de7ce1ee19185adc9731990cc",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -31,8 +31,8 @@
       "es": "De una cría que cabía en los brazos a un adulto de más de ocho toneladas con olfato agudo, ojos orientados al frente y mandíbulas capaces de fracturar huesos."
     },
     "wowFact": {
-      "en": "T. rex shrank its arms as its skull grew huge, trading grabbing hands for rear teeth capable of roughly 3.6 to 5.8 tonnes of biting force.",
-      "es": "T. rex redujo sus brazos a medida que su cráneo crecía, cambiando manos para sujetar por dientes posteriores capaces de aplicar entre 3.6 y 5.8 toneladas de fuerza."
+      "en": "T. rex shrank its arms as its skull grew huge, trading grabbing hands for jaws that delivered roughly 3.6 to 5.8 tonnes of biting force toward the back of the mouth.",
+      "es": "T. rex redujo sus brazos a medida que su cráneo crecía, cambiando manos para sujetar por mandíbulas que aplicaban entre 3.6 y 5.8 toneladas de fuerza en la parte posterior de la boca."
     },
     "quickStats": [
       {
