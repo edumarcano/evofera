@@ -77,7 +77,7 @@ const StrictResearchCitationSchema = z
 const StrictScientificEvaluationSchema = z.object({
   status: StrictEvidenceLevelSchema,
   verificationState: StrictVerificationStateSchema,
-  evidenceBasis: z.string(),
+  evidenceBasis: StrictLocalizedTextSchema,
   citations: z.array(StrictResearchCitationSchema).min(1),
   notes: StrictLocalizedTextSchema.nullable(),
 });
@@ -521,13 +521,13 @@ function mapScientificEvaluation(evalInput: StrictScientificEvaluation) {
   const mapped: {
     status: StrictScientificEvaluation['status'];
     verificationState: StrictScientificEvaluation['verificationState'];
-    evidenceBasis: string;
+    evidenceBasis: { en: string; es?: string };
     citations: Array<{ label: string; url?: string; year?: number }>;
     notes?: { en: string; es?: string };
   } = {
     status: evalInput.status,
     verificationState: evalInput.verificationState,
-    evidenceBasis: evalInput.evidenceBasis.trim(),
+    evidenceBasis: mapLocalizedText(evalInput.evidenceBasis),
     citations: evalInput.citations.map(mapCitationRef),
   };
   if (evalInput.notes) {

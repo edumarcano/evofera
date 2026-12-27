@@ -243,7 +243,7 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Museum bonebed collections.',
+          evidenceBasis: { en: 'Museum bonebed collections.', es: null },
           citations: [
             {
               label: 'Currie 2000',
@@ -323,7 +323,7 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
           scientificEvaluation: {
             status: 'observed',
             verificationState: 'provisional',
-            evidenceBasis: 'Museum catalog record.',
+            evidenceBasis: { en: 'Museum catalog record.', es: null },
             citations: [
               {
                 label: 'RTMP Catalog',

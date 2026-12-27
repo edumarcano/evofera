@@ -36,7 +36,7 @@ function makeTrexResearchDraft(): ResearchDraft {
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'verified',
-        evidenceBasis: 'Multiple articulated cranial and postcranial skeletons.',
+        evidenceBasis: { en: 'Multiple articulated cranial and postcranial skeletons.' },
         citations: [
           {
             label: 'Osborn (1905) Tyrannosaurus rex description',
@@ -122,7 +122,7 @@ function makeTrexResearchDraft(): ResearchDraft {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Direct osteological examination of FMNH PR 2081.',
+          evidenceBasis: { en: 'Direct osteological examination of FMNH PR 2081.' },
           citations: [
             {
               label: 'Brochu (2003)',
@@ -164,13 +164,13 @@ function makeCandidateMedia(): MediaAssetRecord[] {
         creator: 'Evofera Test',
         sourceUrl: 'https://example.org/trex-hero',
         attributionRequired: true,
-        attributionText: 'Evofera Test (CC BY 4.0)',
+        attributionText: { en: 'Evofera Test (CC BY 4.0)' },
         derivativesPermitted: true,
       },
       scientificEvaluation: {
         status: 'inferred',
         verificationState: 'provisional',
-        evidenceBasis: 'Skeletal proportions based on FMNH PR 2081.',
+        evidenceBasis: { en: 'Skeletal proportions based on FMNH PR 2081.' },
         citations: [
           {
             label: 'Brochu (2003)',

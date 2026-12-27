@@ -73,7 +73,7 @@ export function SpeciesCollectionCard({
         {silhouetteMedia && (
           <div
             className="absolute right-3 bottom-2.5 flex items-center gap-1.5 rounded-lg bg-[#08181a]/75 px-2 py-1 backdrop-blur-sm"
-            title={silhouetteMedia.legalRights.attributionText}
+            title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
           >
             <img
               src={silhouetteMedia.src}
@@ -206,7 +206,7 @@ export function SpeciesCollectionCard({
             </div>
 
             <p className="leading-relaxed text-[#d2e7e4]">
-              {species.scientificEvaluation.evidenceBasis}
+              {resolveText(species.scientificEvaluation.evidenceBasis, locale)}
             </p>
 
             {species.scientificEvaluation.notes && (
@@ -227,7 +227,7 @@ export function SpeciesCollectionCard({
                   <strong className="text-[#d2e7e4]">
                     {copy.collectionCard.artworkAttributionLabel}
                   </strong>
-                  {heroMedia.legalRights.attributionText}
+                  {resolveText(heroMedia.legalRights.attributionText, locale)}
                 </p>
                 {heroMedia.scientificEvaluation.notes && (
                   <p className="mt-1 text-[#b5d0cd]">
@@ -240,7 +240,7 @@ export function SpeciesCollectionCard({
             {silhouetteMedia && (
               <p className="text-[11px] text-[#9ec2be]">
                 <strong className="text-[#d2e7e4]">{copy.collectionCard.silhouetteLabel}</strong>
-                {silhouetteMedia.legalRights.attributionText}
+                {resolveText(silhouetteMedia.legalRights.attributionText, locale)}
               </p>
             )}
           </div>

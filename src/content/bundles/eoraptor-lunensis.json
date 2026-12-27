@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "412191e4119638ea4d23451cc8cc301738d78472e0baf489ec1bc375a0beb4ee",
+  "localizedBundleDigest": "45739f06fa3f880bd671f10c8567dd7d5ac6f4c8169617dfde3d38439544402a",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -42,7 +42,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "PBDB documents an Argentine Ischigualasto occurrence and five skeletal element records belonging to holotype PVSJ 512. Martínez et al. (2011) proposed a basal sauropodomorph placement. Moro et al. (2024) documented comparatively stout Eoraptor specimens. The accessible evidence does not establish a species-specific trophic guild.",
+      "evidenceBasis": {
+        "en": "PBDB documents an Argentine Ischigualasto occurrence and five skeletal element records belonging to holotype PVSJ 512. Martínez et al. (2011) proposed a basal sauropodomorph placement. Moro et al. (2024) documented comparatively stout Eoraptor specimens. The accessible evidence does not establish a species-specific trophic guild.",
+        "es": "PBDB documenta una aparición en Ischigualasto, Argentina, y cinco registros de elementos esqueléticos pertenecientes al holotipo PVSJ 512. Martínez et al. (2011) propusieron una ubicación como sauropodomorfo basal. Moro et al. (2024) documentaron especímenes de Eoraptor comparativamente robustos. La evidencia accesible no establece un gremio trófico específico para la especie."
+      },
       "citations": [
         {
           "label": "Paleobiology Database. Eoraptor lunensis occurrence and stratigraphic records.",
@@ -592,7 +595,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "Five PBDB element records identify a single holotype and agree on the recorded coordinates. The occurrence bracket supplies broad temporal context. Precise collection-site accuracy, institutional attribution and a specimen-specific numerical age remain independently unverified.",
+        "evidenceBasis": {
+          "en": "Five PBDB element records identify a single holotype and agree on the recorded coordinates. The occurrence bracket supplies broad temporal context. Precise collection-site accuracy, institutional attribution and a specimen-specific numerical age remain independently unverified.",
+          "es": "Cinco registros de elementos en PBDB identifican un único holotipo y coinciden en las coordenadas registradas. El intervalo de aparición aporta contexto temporal amplio. La precisión exacta del sitio de recolección, la atribución institucional y una edad numérica específica del espécimen siguen sin verificarse de forma independiente."
+        },
         "citations": [
           {
             "label": "Paleobiology Database. PVSJ 512, specimen record 56334.",
@@ -653,13 +659,19 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://doi.org/10.1038/361064a0",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno et al. (1993) & Martínez et al. (2011) PVSJ 512.",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno et al. (1993) & Martínez et al. (2011) PVSJ 512.",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: Sereno et al. (1993) y Martínez et al. (2011), PVSJ 512."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration reflecting the ~1 m cursorial body plan and heterodont skull of PVSJ 512.",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration reflecting the ~1 m cursorial body plan and heterodont skull of PVSJ 512.",
+          "es": "Ilustración conceptual provisional guiada por referencias que refleja el plan corporal cursorial de ~1 m y el cráneo heterodonto de PVSJ 512."
+        },
         "citations": [
           {
             "label": "Sereno, P. C., Forster, C. A., Rogers, R. R., & Monetta, A. M. (1993). Primitive dinosaur skeleton from Argentina and the early evolution of Dinosauria. Nature, 361, 64–66.",

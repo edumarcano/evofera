@@ -655,6 +655,10 @@ function assertStrictPayloadInvariance(
   }
   requireNonEmpty('summary.distinguishingFeature', es.summary.distinguishingFeature);
   requireNonEmpty('summary.ecologicalSummary', es.summary.ecologicalSummary);
+  requireNonEmpty(
+    'summary.scientificEvaluationEvidenceBasis',
+    es.summary.scientificEvaluationEvidenceBasis
+  );
   checkOptionalMatch(
     'summary.scientificEvaluationNotes',
     en.summary.scientificEvaluation.notes,
@@ -810,6 +814,10 @@ function assertStrictPayloadInvariance(
       requireNonEmpty(`specimens[${i}].preservedMaterial`, esSpec.preservedMaterial);
       requireNonEmpty(`specimens[${i}].reconstructedNote`, esSpec.reconstructedNote);
       requireNonEmpty(`specimens[${i}].revealsNote`, esSpec.revealsNote);
+      requireNonEmpty(
+        `specimens[${i}].scientificEvaluationEvidenceBasis`,
+        esSpec.scientificEvaluationEvidenceBasis
+      );
       checkOptionalMatch(
         `specimens[${i}].scientificEvaluationNotes`,
         enSpec.scientificEvaluation.notes,
@@ -834,6 +842,16 @@ function assertStrictPayloadInvariance(
       }
       requireNonEmpty(`mediaAssets[${i}].alt`, esAsset.alt);
       checkOptionalMatch(`mediaAssets[${i}].caption`, enAsset.caption, esAsset.caption);
+      requireNonEmpty(`mediaAssets[${i}].attributionText`, esAsset.attributionText);
+      checkOptionalMatch(
+        `mediaAssets[${i}].rightsNotes`,
+        enAsset.legalRights.rightsNotes,
+        esAsset.rightsNotes
+      );
+      requireNonEmpty(
+        `mediaAssets[${i}].scientificEvaluationEvidenceBasis`,
+        esAsset.scientificEvaluationEvidenceBasis
+      );
       checkOptionalMatch(
         `mediaAssets[${i}].scientificEvaluationNotes`,
         enAsset.scientificEvaluation.notes,
@@ -911,7 +929,7 @@ export function assertLocalizationStructuralInvariance(
     en.summary.scientificEvaluation.verificationState,
     es.summary.scientificEvaluation.verificationState
   );
-  checkEqual(
+  checkLocalizedPairInvariance(
     violations,
     'summary.scientificEvaluation.evidenceBasis',
     en.summary.scientificEvaluation.evidenceBasis,
@@ -1209,7 +1227,7 @@ export function assertLocalizationStructuralInvariance(
       enSpec.scientificEvaluation.verificationState,
       esSpec.scientificEvaluation.verificationState
     );
-    checkEqual(
+    checkLocalizedPairInvariance(
       violations,
       `specimens[${i}].scientificEvaluation.evidenceBasis`,
       enSpec.scientificEvaluation.evidenceBasis,
@@ -1281,9 +1299,51 @@ export function assertLocalizationStructuralInvariance(
       );
       checkEqual(
         violations,
-        `mediaAssets[${i}].legalRights`,
-        enAsset.legalRights,
-        esAsset.legalRights
+        `mediaAssets[${i}].legalRights.license`,
+        enAsset.legalRights.license,
+        esAsset.legalRights.license
+      );
+      checkEqual(
+        violations,
+        `mediaAssets[${i}].legalRights.licenseUrl`,
+        enAsset.legalRights.licenseUrl,
+        esAsset.legalRights.licenseUrl
+      );
+      checkEqual(
+        violations,
+        `mediaAssets[${i}].legalRights.creator`,
+        enAsset.legalRights.creator,
+        esAsset.legalRights.creator
+      );
+      checkEqual(
+        violations,
+        `mediaAssets[${i}].legalRights.sourceUrl`,
+        enAsset.legalRights.sourceUrl,
+        esAsset.legalRights.sourceUrl
+      );
+      checkEqual(
+        violations,
+        `mediaAssets[${i}].legalRights.attributionRequired`,
+        enAsset.legalRights.attributionRequired,
+        esAsset.legalRights.attributionRequired
+      );
+      checkEqual(
+        violations,
+        `mediaAssets[${i}].legalRights.derivativesPermitted`,
+        enAsset.legalRights.derivativesPermitted,
+        esAsset.legalRights.derivativesPermitted
+      );
+      checkLocalizedPairInvariance(
+        violations,
+        `mediaAssets[${i}].legalRights.attributionText`,
+        enAsset.legalRights.attributionText,
+        esAsset.legalRights.attributionText
+      );
+      checkLocalizedPairInvariance(
+        violations,
+        `mediaAssets[${i}].legalRights.rightsNotes`,
+        enAsset.legalRights.rightsNotes,
+        esAsset.legalRights.rightsNotes
       );
       checkEqual(
         violations,
@@ -1314,6 +1374,12 @@ export function assertLocalizationStructuralInvariance(
         `mediaAssets[${i}].caption`,
         enAsset.caption,
         esAsset.caption
+      );
+      checkLocalizedPairInvariance(
+        violations,
+        `mediaAssets[${i}].scientificEvaluation.evidenceBasis`,
+        enAsset.scientificEvaluation.evidenceBasis,
+        esAsset.scientificEvaluation.evidenceBasis
       );
       checkLocalizedPairInvariance(
         violations,
@@ -1595,6 +1661,12 @@ function collectParityPairsFromStrict(
     es.summary.ecologicalSummary
   );
   push(
+    'summary.scientificEvaluation.evidenceBasis',
+    en.summary.scientificEvaluation.evidenceBasis,
+    es.summary.scientificEvaluationEvidenceBasis,
+    en.summary.scientificEvaluation.status
+  );
+  push(
     'summary.scientificEvaluation.notes',
     en.summary.scientificEvaluation.notes,
     es.summary.scientificEvaluationNotes,
@@ -1798,6 +1870,12 @@ function collectParityPairsFromStrict(
     );
     push(`specimens[${i}].revealsNote`, spec.revealsNote, esSpec.revealsNote);
     push(
+      `specimens[${i}].scientificEvaluation.evidenceBasis`,
+      spec.scientificEvaluation.evidenceBasis,
+      esSpec.scientificEvaluationEvidenceBasis,
+      spec.scientificEvaluation.status
+    );
+    push(
       `specimens[${i}].scientificEvaluation.notes`,
       spec.scientificEvaluation.notes,
       esSpec.scientificEvaluationNotes,
@@ -1811,6 +1889,22 @@ function collectParityPairsFromStrict(
     if (!esAsset) return;
     push(`mediaAssets[${i}].alt`, asset.alt, esAsset.alt);
     push(`mediaAssets[${i}].caption`, asset.caption, esAsset.caption);
+    push(
+      `mediaAssets[${i}].legalRights.attributionText`,
+      asset.legalRights.attributionText,
+      esAsset.attributionText
+    );
+    push(
+      `mediaAssets[${i}].legalRights.rightsNotes`,
+      asset.legalRights.rightsNotes,
+      esAsset.rightsNotes
+    );
+    push(
+      `mediaAssets[${i}].scientificEvaluation.evidenceBasis`,
+      asset.scientificEvaluation.evidenceBasis,
+      esAsset.scientificEvaluationEvidenceBasis,
+      asset.scientificEvaluation.status
+    );
     push(
       `mediaAssets[${i}].scientificEvaluation.notes`,
       asset.scientificEvaluation.notes,
@@ -1867,6 +1961,12 @@ function collectParityPairsFromLocalized(
     'summary.ecologicalSummary',
     en.summary.ecologicalSummary,
     es.summary.ecologicalSummary
+  );
+  push(
+    'summary.scientificEvaluation.evidenceBasis',
+    en.summary.scientificEvaluation.evidenceBasis,
+    es.summary.scientificEvaluation.evidenceBasis,
+    en.summary.scientificEvaluation.status
   );
   push(
     'summary.scientificEvaluation.notes',
@@ -2062,6 +2162,12 @@ function collectParityPairsFromLocalized(
     );
     push(`specimens[${i}].revealsNote`, enSpec.revealsNote, esSpec.revealsNote);
     push(
+      `specimens[${i}].scientificEvaluation.evidenceBasis`,
+      enSpec.scientificEvaluation.evidenceBasis,
+      esSpec.scientificEvaluation.evidenceBasis,
+      enSpec.scientificEvaluation.status
+    );
+    push(
       `specimens[${i}].scientificEvaluation.notes`,
       enSpec.scientificEvaluation.notes,
       esSpec.scientificEvaluation.notes,
@@ -2074,6 +2180,22 @@ function collectParityPairsFromLocalized(
     const esAsset = es.mediaAssets[i];
     push(`mediaAssets[${i}].alt`, enAsset.alt, esAsset.alt);
     push(`mediaAssets[${i}].caption`, enAsset.caption, esAsset.caption);
+    push(
+      `mediaAssets[${i}].legalRights.attributionText`,
+      enAsset.legalRights.attributionText,
+      esAsset.legalRights.attributionText
+    );
+    push(
+      `mediaAssets[${i}].legalRights.rightsNotes`,
+      enAsset.legalRights.rightsNotes,
+      esAsset.legalRights.rightsNotes
+    );
+    push(
+      `mediaAssets[${i}].scientificEvaluation.evidenceBasis`,
+      enAsset.scientificEvaluation.evidenceBasis,
+      esAsset.scientificEvaluation.evidenceBasis,
+      enAsset.scientificEvaluation.status
+    );
     push(
       `mediaAssets[${i}].scientificEvaluation.notes`,
       enAsset.scientificEvaluation.notes,
@@ -2278,6 +2400,18 @@ export function findLocalizationSemanticParityIssues(
     }
     if (/%/.test(pair.en) && !/(?:%|\bpor\s+ciento\b)/i.test(pair.es)) {
       hardViolations.push(`${pair.path}: percentage unit "%" missing in Spanish.`);
+    }
+    for (const urlMatch of pair.en.match(/https?:\/\/[^\s)>,;]+/gi) ?? []) {
+      if (!pair.es.includes(urlMatch)) {
+        hardViolations.push(`${pair.path}: URL "${urlMatch}" missing or altered in Spanish.`);
+      }
+    }
+    for (const licenseMatch of pair.en.match(/\bCC(?:0|\s+BY(?:-(?:SA|NC|ND))*)\s+\d+(?:\.\d+)?\b/gi) ?? []) {
+      if (!pair.es.toLowerCase().includes(licenseMatch.toLowerCase())) {
+        hardViolations.push(
+          `${pair.path}: license code "${licenseMatch}" missing or altered in Spanish.`
+        );
+      }
     }
 
     const expectedCatalogs = new Set<string>();
@@ -2495,6 +2629,7 @@ export function buildSpanishLocalizationPrompt(
         : null,
       distinguishingFeature: draft.summary.distinguishingFeature.en,
       ecologicalSummary: draft.summary.ecologicalSummary.en,
+      scientificEvaluationEvidenceBasis: draft.summary.scientificEvaluation.evidenceBasis.en,
       scientificEvaluationNotes: draft.summary.scientificEvaluation.notes?.en ?? null,
     },
     story: {
@@ -2568,12 +2703,16 @@ export function buildSpanishLocalizationPrompt(
       preservedMaterial: specimen.preservedMaterial.en,
       reconstructedNote: specimen.reconstructedNote.en,
       revealsNote: specimen.revealsNote.en,
+      scientificEvaluationEvidenceBasis: specimen.scientificEvaluation.evidenceBasis.en,
       scientificEvaluationNotes: specimen.scientificEvaluation.notes?.en ?? null,
     })),
     mediaAssets: mediaAssets.map((asset) => ({
       id: asset.id,
       alt: asset.alt.en,
       caption: asset.caption?.en ?? null,
+      attributionText: asset.legalRights.attributionText.en,
+      rightsNotes: asset.legalRights.rightsNotes?.en ?? null,
+      scientificEvaluationEvidenceBasis: asset.scientificEvaluation.evidenceBasis.en,
       scientificEvaluationNotes: asset.scientificEvaluation.notes?.en ?? null,
     })),
   };
@@ -2581,7 +2720,7 @@ export function buildSpanishLocalizationPrompt(
   return [
     'Translate the verified English (en) paleontological content below into natural, scientifically accurate Spanish (es).',
     'STRICT LOCALIZATION RULES:',
-    '1. Translate ONLY the prose strings into Spanish; keep all `speciesSlug`, chapter `id`, specimen `id`, mediaAsset `id`, taxonomic binomials, specimen catalog numbers (e.g., FMNH PR 2081), numeric values, and scientific units (`Ma`, `kN`, `m`, `%`) exact.',
+    '1. Translate ONLY the prose strings into Spanish; keep all `speciesSlug`, chapter `id`, specimen `id`, mediaAsset `id`, taxonomic binomials, specimen catalog numbers (e.g., FMNH PR 2081), numeric values, scientific units (`Ma`, `kN`, `m`, `%`), URLs, DOIs, license codes (e.g., `CC BY-SA 3.0`, `CC0 1.0`, `CC BY 4.0`), author/creator names, and repository names exact.',
     '2. Preserve uncertainty and hedging parity: `uncertain`, `inferred`, or hedged claims in English MUST keep Spanish hedging markers (e.g., `incierto`, `posiblemente`, `podría`, `se estima`, `hipótesis`, `sugiere`, `aproximadamente`) and NEVER shift into absolutist phrasing (`definitivamente`, `sin duda`, `confirmado`, `es un hecho`, `indiscutiblemente`).',
     '3. Preserve exact array order and lengths for `summary.quickStats`, `story.heroWidgets`, `story.chapters`, `claims`, `widgets`, `specimens`, `mediaAssets`, and kind-specific sub-arrays. Set unused chapter-kind and widget-kind payload fields to `null`. Keep `wowFact`, `quickStats`, `shortTitle`, and widget labels/analogies concise and natural in Spanish.',
     '4. Output ONLY valid JSON conforming strictly to StrictSpanishLocalizationSchema.',
@@ -2830,6 +2969,11 @@ export function applySpanishLocalizationToBundleContent(
     summary.ecologicalSummary,
     translations.summary.ecologicalSummary,
     'summary.ecologicalSummary'
+  );
+  summary.scientificEvaluation.evidenceBasis = withEs(
+    summary.scientificEvaluation.evidenceBasis,
+    translations.summary.scientificEvaluationEvidenceBasis,
+    'summary.scientificEvaluation.evidenceBasis'
   );
   summary.scientificEvaluation.notes = withOptionalEs(
     summary.scientificEvaluation.notes,
@@ -3102,6 +3246,11 @@ export function applySpanishLocalizationToBundleContent(
       tr.revealsNote,
       `specimens.${spec.id}.revealsNote`
     );
+    spec.scientificEvaluation.evidenceBasis = withEs(
+      spec.scientificEvaluation.evidenceBasis,
+      tr.scientificEvaluationEvidenceBasis,
+      `specimens.${spec.id}.scientificEvaluation.evidenceBasis`
+    );
     spec.scientificEvaluation.notes = withOptionalEs(
       spec.scientificEvaluation.notes,
       tr.scientificEvaluationNotes,
@@ -3121,6 +3270,21 @@ export function applySpanishLocalizationToBundleContent(
       asset.caption,
       tr.caption,
       `mediaAssets.${asset.id}.caption`
+    );
+    asset.legalRights.attributionText = withEs(
+      asset.legalRights.attributionText,
+      tr.attributionText,
+      `mediaAssets.${asset.id}.legalRights.attributionText`
+    );
+    asset.legalRights.rightsNotes = withOptionalEs(
+      asset.legalRights.rightsNotes,
+      tr.rightsNotes,
+      `mediaAssets.${asset.id}.legalRights.rightsNotes`
+    );
+    asset.scientificEvaluation.evidenceBasis = withEs(
+      asset.scientificEvaluation.evidenceBasis,
+      tr.scientificEvaluationEvidenceBasis,
+      `mediaAssets.${asset.id}.scientificEvaluation.evidenceBasis`
     );
     asset.scientificEvaluation.notes = withOptionalEs(
       asset.scientificEvaluation.notes,

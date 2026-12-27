@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "88d1f9d3f598283ada47e744ba27368170e85820c1cfce2ee5e72162777e09a6",
+  "localizedBundleDigest": "54b34daed0a3f110dac63bd18177309bbc9950cbca331f7f3dbe8bce24c37c66",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -94,7 +94,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "The supplied PBDB aggregate reports 70 occurrences from 68 collections, with two age outliers. Its primary 72.2–66 Ma window supplies the Maastrichtian indexing interval. The aggregate does not establish formation subtotals or a precise count of latest Maastrichtian occurrences. The live export could not be independently retrieved during revision. Published skeletal studies, feeding traces and habitat analyses support the anatomical and ecological synthesis. Lyson and Longrich explicitly identify T. rex as a carnivore.",
+      "evidenceBasis": {
+        "en": "The supplied PBDB aggregate reports 70 occurrences from 68 collections, with two age outliers. Its primary 72.2–66 Ma window supplies the Maastrichtian indexing interval. The aggregate does not establish formation subtotals or a precise count of latest Maastrichtian occurrences. The live export could not be independently retrieved during revision. Published skeletal studies, feeding traces and habitat analyses support the anatomical and ecological synthesis. Lyson and Longrich explicitly identify T. rex as a carnivore.",
+        "es": "El agregado suministrado de PBDB informa 70 apariciones en 68 colecciones, con dos valores atípicos de edad. Su ventana principal de 72.2–66 Ma proporciona el intervalo de indexación del Maastrichtiense. El agregado no establece subtotales por formación ni un recuento preciso de apariciones del Maastrichtiense final. La exportación en vivo no pudo recuperarse de forma independiente durante la revisión. Los estudios esqueléticos publicados, las huellas de alimentación y los análisis de hábitat respaldan la síntesis anatómica y ecológica. Lyson y Longrich identifican explícitamente a T. rex como carnívoro."
+      },
       "citations": [
         {
           "label": "Carr, 2020",
@@ -944,7 +947,10 @@
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
-        "evidenceBasis": "Farlow and colleagues directly document MOR 555. The retained Smithsonian catalog number, nickname and repository come from the curated record. The Smithsonian search interface did not independently establish the cross-reference to MOR 555.",
+        "evidenceBasis": {
+          "en": "Farlow and colleagues directly document MOR 555. The retained Smithsonian catalog number, nickname and repository come from the curated record. The Smithsonian search interface did not independently establish the cross-reference to MOR 555.",
+          "es": "Farlow y colegas documentan directamente MOR 555. El número de catálogo del Smithsonian conservado, el apodo y el repositorio provienen del registro curado. La interfaz de búsqueda del Smithsonian no estableció de forma independiente la referencia cruzada con MOR 555."
+        },
         "citations": [
           {
             "label": "Farlow et al., 1995",
@@ -993,7 +999,10 @@
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
-        "evidenceBasis": "Brochu identifies FMNH PR 2081 as Sue and describes its skull. Hutchinson and colleagues independently include Sue in their adult skeletal sample. The accessible material does not establish the complete museum inventory or collection-site details.",
+        "evidenceBasis": {
+          "en": "Brochu identifies FMNH PR 2081 as Sue and describes its skull. Hutchinson and colleagues independently include Sue in their adult skeletal sample. The accessible material does not establish the complete museum inventory or collection-site details.",
+          "es": "Brochu identifica FMNH PR 2081 como Sue y describe su cráneo. Hutchinson y colegas incluyen de forma independiente a Sue en su muestra esquelética adulta. El material accesible no establece el inventario completo del museo ni los detalles del sitio de recolección."
+        },
         "citations": [
           {
             "label": "Brochu, 2003",
@@ -1047,7 +1056,10 @@
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
-        "evidenceBasis": "Published studies explicitly identify MOR 1125 and describe its hindlimb tissues and structures recovered after demineralization. Chemical comparisons support the medullary-bone interpretation. Reproductive status is inferred from that identification.",
+        "evidenceBasis": {
+          "en": "Published studies explicitly identify MOR 1125 and describe its hindlimb tissues and structures recovered after demineralization. Chemical comparisons support the medullary-bone interpretation. Reproductive status is inferred from that identification.",
+          "es": "Los estudios publicados identifican explícitamente MOR 1125 y describen sus tejidos de extremidad posterior y las estructuras recuperadas tras la desmineralización. Las comparaciones químicas respaldan la interpretación como hueso medular. El estado reproductivo se infiere a partir de esa identificación."
+        },
         "citations": [
           {
             "label": "Schweitzer et al., 2005",
@@ -1098,14 +1110,23 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, TMP 1981.006.0001 reconstruction (CC BY 4.0, Wikimedia Commons).",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, TMP 1981.006.0001 reconstruction (CC BY 4.0, Wikimedia Commons).",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); referencia de perfil anatómico: Connor Ashbridge, reconstrucción de TMP 1981.006.0001 (CC BY 4.0, Wikimedia Commons)."
+        },
         "derivativesPermitted": true,
-        "rightsNotes": "Stored at /media/species/tyrannosaurus-rex.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions."
+        "rightsNotes": {
+          "en": "Stored at /media/species/tyrannosaurus-rex.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.",
+          "es": "Almacenado en /media/species/tyrannosaurus-rex.webp como ilustración conceptual provisional guiada por referencias; sourceUrl cita la referencia anatómica de licencia abierta empleada para las proporciones."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration grounded in mature Tyrannosaurus rex skeletal proportions (TMP 1981.006.0001) and Hell Creek / Scollard floodplain paleoecology.",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration grounded in mature Tyrannosaurus rex skeletal proportions (TMP 1981.006.0001) and Hell Creek / Scollard floodplain paleoecology.",
+          "es": "Ilustración conceptual provisional guiada por referencias basada en proporciones esqueléticas de Tyrannosaurus rex adulto (TMP 1981.006.0001) y la paleoecología de llanuras aluviales de Hell Creek / Scollard."
+        },
         "citations": [
           {
             "label": "Carr, T. D. (2020). A high-resolution growth series of Tyrannosaurus rex obtained from multiple lines of evidence. PeerJ, 8, e9192.",
@@ -1139,13 +1160,19 @@
         "creator": "Richard Rich",
         "sourceUrl": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5",
         "attributionRequired": false,
-        "attributionText": "Richard Rich via PhyloPic (CC0 1.0 Public Domain Dedication).",
+        "attributionText": {
+          "en": "Richard Rich via PhyloPic (CC0 1.0 Public Domain Dedication).",
+          "es": "Richard Rich vía PhyloPic (CC0 1.0 Public Domain Dedication)."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
-        "evidenceBasis": "Verified PhyloPic v2 taxonomic silhouette assigned to Tyrannosaurus rex (build 564).",
+        "evidenceBasis": {
+          "en": "Verified PhyloPic v2 taxonomic silhouette assigned to Tyrannosaurus rex (build 564).",
+          "es": "Silueta taxonómica verificada de PhyloPic v2 asignada a Tyrannosaurus rex (build 564)."
+        },
         "citations": [
           {
             "label": "PhyloPic: Tyrannosaurus rex silhouette by Richard Rich (CC0 1.0)",

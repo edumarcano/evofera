@@ -357,7 +357,7 @@ export function SpeciesStoryView({
               {silhouetteMedia && (
                 <div
                   className="absolute right-3 bottom-3 rounded-lg bg-[#08181a]/65 px-2 py-1 backdrop-blur-sm"
-                  title={silhouetteMedia.legalRights.attributionText}
+                  title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
                 >
                   <img
                     src={silhouetteMedia.src}

@@ -192,7 +192,9 @@ export function AboutDirectoryView({
                       className="rounded-xl border border-[#275653]/18 bg-[#F5F1E9]/65 p-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-[#113536]">{ds.title}</span>
+                        <span className="font-semibold text-[#113536]">
+                          {resolveText(ds.title, locale)}
+                        </span>
                         <div className="flex flex-wrap gap-1.5">
                           <EvidenceBadge level={ds.scientificEvaluation.status} locale={locale} />
                           <VerificationBadge
@@ -255,7 +257,9 @@ export function AboutDirectoryView({
                   </a>
                 </div>
                 <h3 className="mt-2 font-semibold text-[#113536]">{asset.id}</h3>
-                <p className="mt-1 text-[#182E2C]">{asset.legalRights.attributionText}</p>
+                <p className="mt-1 text-[#182E2C]">
+                  {resolveText(asset.legalRights.attributionText, locale)}
+                </p>
                 {asset.scientificEvaluation.notes && (
                   <p className="mt-1.5 text-[#275653]">
                     {resolveText(asset.scientificEvaluation.notes, locale)}

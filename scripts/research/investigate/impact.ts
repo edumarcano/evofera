@@ -220,7 +220,7 @@ function summarizeRegistryTargets(
       scientificEvaluation: {
         status: sp.scientificEvaluation.status,
         verificationState: sp.scientificEvaluation.verificationState,
-        evidenceBasis: sp.scientificEvaluation.evidenceBasis,
+        evidenceBasis: sp.scientificEvaluation.evidenceBasis.en,
       },
       chapters: (story?.chapters ?? []).map((ch) => ({
         id: ch.id,

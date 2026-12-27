@@ -124,7 +124,10 @@ export const MAASTRICHTIAN_SNAPSHOT: PaleoSnapshotRecord = {
   datasets: [
     {
       id: 'paleomap-paleodem-map17',
-      title: 'PALEOMAP Paleodigital Elevation Models (Map 17 · 6 arc-minute)',
+      title: {
+        en: 'PALEOMAP Paleodigital Elevation Models (Map 17 · 6 arc-minute)',
+        es: 'Modelos Paleodigitales de Elevación PALEOMAP (Mapa 17 · 6 minutos de arco)',
+      },
       creators: 'Christopher R. Scotese & Nicky M. Wright',
       year: 2018,
       citation:
@@ -149,7 +152,10 @@ export const MAASTRICHTIAN_SNAPSHOT: PaleoSnapshotRecord = {
     },
     {
       id: 'paleomap-coastlines-v7',
-      title: 'PaleoMAP PaleoCoastlines Data v7 (70Ma_CS_v7 & 70Ma_CM_v7)',
+      title: {
+        en: 'PaleoMAP PaleoCoastlines Data v7 (70Ma_CS_v7 & 70Ma_CM_v7)',
+        es: 'Datos PaleoMAP PaleoCoastlines v7 (70Ma_CS_v7 y 70Ma_CM_v7)',
+      },
       creators: 'Ádám T. Kocsis & Christopher R. Scotese',
       year: 2021,
       citation:
@@ -174,7 +180,10 @@ export const MAASTRICHTIAN_SNAPSHOT: PaleoSnapshotRecord = {
     },
     {
       id: 'pbdb-maastrichtian-check',
-      title: 'Paleobiology Database (PBDB) Maastrichtian Reference Check',
+      title: {
+        en: 'Paleobiology Database (PBDB) Maastrichtian Reference Check',
+        es: 'Verificación de referencia del Maastrichtiense en Paleobiology Database (PBDB)',
+      },
       creators: 'PBDB Contributors (queried via API v1.2, pgm=scotese)',
       year: 2026,
       citation:

@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "3f0e276915738e6df495a9a596b0db3de25e94bbb5a20789f5340deb25c5c6a4",
+  "localizedBundleDigest": "6a8ebb2ff64f8ac0e625078008258a11b1ef7fc0157b8bf2157dac98ea2c6df8",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -43,7 +43,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "The independent PBDB retrieval returned 41 occurrence records, with one age outlier. Its primary age window is 72.2–66 Ma. Stratigraphic analysis of more than 50 Triceratops skulls places T. horridus below T. prorsus in Montana's Hell Creek Formation. Dental research supports herbivory, while regional sediment associations provide indirect evidence of habitat use.",
+      "evidenceBasis": {
+        "en": "The independent PBDB retrieval returned 41 occurrence records, with one age outlier. Its primary age window is 72.2–66 Ma. Stratigraphic analysis of more than 50 Triceratops skulls places T. horridus below T. prorsus in Montana's Hell Creek Formation. Dental research supports herbivory, while regional sediment associations provide indirect evidence of habitat use.",
+        "es": "La consulta independiente a PBDB devolvió 41 registros de aparición, con un valor atípico de edad. Su ventana principal de edad es 72.2–66 Ma. El análisis estratigráfico de más de 50 cráneos de Triceratops sitúa a T. horridus por debajo de T. prorsus en la Formación Hell Creek de Montana. La investigación dental respalda la herbivoría, mientras que las asociaciones sedimentarias regionales aportan evidencia indirecta sobre el uso del hábitat."
+      },
       "citations": [
         {
           "label": "Scannella et al., 2014",
@@ -835,7 +838,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "Curated legacy Smithsonian NMNH catalog reference (USNM V 2100); automated retrieval of the ARK URL returns a collections search interface rather than structured specimen metadata. Mapped coordinates [-104.47, 43.06] match the rounded U.S. Census TIGERweb Niobrara County internal point (GEOID 56027).",
+        "evidenceBasis": {
+          "en": "Curated legacy Smithsonian NMNH catalog reference (USNM V 2100); automated retrieval of the ARK URL returns a collections search interface rather than structured specimen metadata. Mapped coordinates [-104.47, 43.06] match the rounded U.S. Census TIGERweb Niobrara County internal point (GEOID 56027).",
+          "es": "Referencia curada del catálogo legado del Smithsonian NMNH (USNM V 2100); la consulta automatizada de la URL ARK devuelve una interfaz de búsqueda de colecciones en lugar de metadatos estructurados del espécimen. Las coordenadas cartografiadas [-104.47, 43.06] coinciden con el punto interno redondeado del condado de Niobrara en TIGERweb del Censo de EE. UU. (GEOID 56027)."
+        },
         "citations": [
           {
             "label": "Smithsonian National Museum of Natural History (NMNH) Catalog Record: USNM V 2100",
@@ -880,14 +886,23 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: TotalDino, Triceratops horridus restoration (CC BY 4.0, Wikimedia Commons).",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: TotalDino, Triceratops horridus restoration (CC BY 4.0, Wikimedia Commons).",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); referencia de perfil anatómico: TotalDino, restauración de Triceratops horridus (CC BY 4.0, Wikimedia Commons)."
+        },
         "derivativesPermitted": true,
-        "rightsNotes": "Stored at /media/species/triceratops-horridus.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions."
+        "rightsNotes": {
+          "en": "Stored at /media/species/triceratops-horridus.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.",
+          "es": "Almacenado en /media/species/triceratops-horridus.webp como ilustración conceptual provisional guiada por referencias; sourceUrl cita la referencia anatómica de licencia abierta empleada para las proporciones."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration reflecting lower-to-middle Hell Creek Triceratops horridus cranial proportions (elongated rostrum, smaller nasal horn, solid parietosquamosal frill).",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration reflecting lower-to-middle Hell Creek Triceratops horridus cranial proportions (elongated rostrum, smaller nasal horn, solid parietosquamosal frill).",
+          "es": "Ilustración conceptual provisional guiada por referencias que refleja las proporciones craneales de Triceratops horridus del tramo inferior a medio de Hell Creek (rostro alargado, cuerno nasal más pequeño, gola parietoescamosal sólida)."
+        },
         "citations": [
           {
             "label": "Scannella, J. B., Fowler, D. W., Goodwin, M. B., & Horner, J. R. (2014). Evolutionary trends in Triceratops from the Hell Creek Formation, Montana. PNAS, 111(28), 10245–10250.",
@@ -926,13 +941,19 @@
         "creator": "Marie Aimée ALLARD",
         "sourceUrl": "https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b",
         "attributionRequired": false,
-        "attributionText": "Marie Aimée ALLARD via PhyloPic (CC0 1.0 Public Domain Dedication).",
+        "attributionText": {
+          "en": "Marie Aimée ALLARD via PhyloPic (CC0 1.0 Public Domain Dedication).",
+          "es": "Marie Aimée ALLARD vía PhyloPic (CC0 1.0 Public Domain Dedication)."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "verified",
-        "evidenceBasis": "Verified PhyloPic v2 taxonomic silhouette assigned to Triceratops horridus (build 564).",
+        "evidenceBasis": {
+          "en": "Verified PhyloPic v2 taxonomic silhouette assigned to Triceratops horridus (build 564).",
+          "es": "Silueta taxonómica verificada de PhyloPic v2 asignada a Triceratops horridus (build 564)."
+        },
         "citations": [
           {
             "label": "PhyloPic: Triceratops horridus silhouette by Marie Aimée ALLARD (CC0 1.0)",

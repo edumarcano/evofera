@@ -486,13 +486,13 @@ export function buildMediaAssetsForDraft(
           creator: candidate.creator,
           sourceUrl,
           attributionRequired,
-          attributionText: `${candidate.creator} (${candidate.license})`,
+          attributionText: { en: `${candidate.creator} (${candidate.license})` },
           derivativesPermitted,
         },
         scientificEvaluation: {
           status: scientificStatus,
           verificationState: 'provisional',
-          evidenceBasis,
+          evidenceBasis: { en: evidenceBasis },
           citations: [{ label: candidate.sourceName, url: sourceUrl }],
         },
       })

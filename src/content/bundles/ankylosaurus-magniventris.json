@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "a001b9c070bac529c957690cc4a02c5f604299e4ae75bccba1e96df53a3136c0",
+  "localizedBundleDigest": "7f6c2272f4580b3a3f53640c4c050c7e0fcfa4aad1576cbe3aaad36d6857f029",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -43,7 +43,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "Published anatomical descriptions establish the distinctive skull, armor and tail club. Arbour and Mallon explicitly identify Ankylosaurus as a herbivore and infer low feeding from its anatomy. The age range follows the supplied Maastrichtian occurrence window.",
+      "evidenceBasis": {
+        "en": "Published anatomical descriptions establish the distinctive skull, armor and tail club. Arbour and Mallon explicitly identify Ankylosaurus as a herbivore and infer low feeding from its anatomy. The age range follows the supplied Maastrichtian occurrence window.",
+        "es": "Las descripciones anatómicas publicadas establecen el cráneo, la armadura y la maza caudal distintivos. Arbour y Mallon identifican explícitamente a Ankylosaurus como herbívoro e infieren una alimentación baja a partir de su anatomía. El rango de edad sigue la ventana de apariciones del Maastrichtiense suministrada."
+      },
       "citations": [
         {
           "label": "Carpenter, 2004",
@@ -763,7 +766,10 @@
       "scientificEvaluation": {
         "status": "observed",
         "verificationState": "provisional",
-        "evidenceBasis": "The published holotype inventory and locality agree with the Montana specimen leads. The two PBDB entries sharing this catalog number represent one museum specimen.",
+        "evidenceBasis": {
+          "en": "The published holotype inventory and locality agree with the Montana specimen leads. The two PBDB entries sharing this catalog number represent one museum specimen.",
+          "es": "El inventario y la localidad publicados del holotipo concuerdan con los registros de especímenes de Montana. Las dos entradas de PBDB que comparten este número de catálogo representan un único espécimen de museo."
+        },
         "citations": [
           {
             "label": "Arbour and Mallon, 2017",
@@ -815,7 +821,10 @@
       "scientificEvaluation": {
         "status": "observed",
         "verificationState": "provisional",
-        "evidenceBasis": "The 2017 anatomical review explicitly associates the skull, limb bones and tail club with AMNH 5214 from the Scollard Formation in Alberta. Its locality resolves contradictory PBDB specimen leads.",
+        "evidenceBasis": {
+          "en": "The 2017 anatomical review explicitly associates the skull, limb bones and tail club with AMNH 5214 from the Scollard Formation in Alberta. Its locality resolves contradictory PBDB specimen leads.",
+          "es": "La revisión anatómica de 2017 asocia explícitamente el cráneo, los huesos de las extremidades y la maza caudal con AMNH 5214 de la Formación Scollard en Alberta. Su localidad resuelve registros contradictorios de PBDB."
+        },
         "citations": [
           {
             "label": "Arbour and Mallon, 2017",
@@ -863,7 +872,10 @@
       "scientificEvaluation": {
         "status": "observed",
         "verificationState": "provisional",
-        "evidenceBasis": "The published anatomical review identifies CMN 8880 as a skull and left lower jaw from the Red Deer River area in Alberta. The review and Carpenter's regional redescription support the Scollard assignment.",
+        "evidenceBasis": {
+          "en": "The published anatomical review identifies CMN 8880 as a skull and left lower jaw from the Red Deer River area in Alberta. The review and Carpenter's regional redescription support the Scollard assignment.",
+          "es": "La revisión anatómica publicada identifica CMN 8880 como un cráneo y una mandíbula inferior izquierda del área del río Red Deer en Alberta. La revisión y la redescripción regional de Carpenter respaldan la asignación a Scollard."
+        },
         "citations": [
           {
             "label": "Arbour and Mallon, 2017",
@@ -903,14 +915,23 @@
         "creator": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png",
         "attributionRequired": true,
-        "attributionText": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk (CC BY-SA 3.0)",
+        "attributionText": {
+          "en": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk (CC BY-SA 3.0)",
+          "es": "Emily Willoughby (cuenta original de carga Ferahgo the Assassin); revisado por FunkMonk (CC BY-SA 3.0)"
+        },
         "derivativesPermitted": true,
-        "rightsNotes": "Converted locally from Wikimedia Commons PNG (1600×724) to WebP (quality=86, method=6) without resizing. Under CC BY-SA 3.0, this adapted image asset must be credited and shared under the same license; ShareAlike applies to the image file itself, not the separate Evofera application codebase."
+        "rightsNotes": {
+          "en": "Converted locally from Wikimedia Commons PNG (1600×724) to WebP (quality=86, method=6) without resizing. Under CC BY-SA 3.0, this adapted image asset must be credited and shared under the same license; ShareAlike applies to the image file itself, not the separate Evofera application codebase.",
+          "es": "Convertido localmente desde PNG de Wikimedia Commons (1600×724) a WebP (quality=86, method=6) sin redimensionar. Bajo CC BY-SA 3.0, este recurso de imagen adaptado debe acreditarse y compartirse bajo la misma licencia; ShareAlike se aplica al archivo de imagen en sí, no al código fuente independiente de la aplicación Evofera."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Wikimedia Commons life reconstruction / paleoart (CC BY-SA 3.0) showing horned skull, cervical half-rings, broad osteoderm rows, and tail club.",
+        "evidenceBasis": {
+          "en": "Wikimedia Commons life reconstruction / paleoart (CC BY-SA 3.0) showing horned skull, cervical half-rings, broad osteoderm rows, and tail club.",
+          "es": "Reconstrucción en vida / paleoarte de Wikimedia Commons (CC BY-SA 3.0) que muestra el cráneo con cuernos, semianillos cervicales, hileras anchas de osteodermos y maza caudal."
+        },
         "citations": [
           {
             "label": "Wikimedia Commons",
@@ -942,13 +963,19 @@
         "creator": "Marie Aimée ALLARD",
         "sourceUrl": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26",
         "attributionRequired": false,
-        "attributionText": "Marie Aimée ALLARD (CC0 1.0)",
+        "attributionText": {
+          "en": "Marie Aimée ALLARD (CC0 1.0)",
+          "es": "Marie Aimée ALLARD (CC0 1.0)"
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "verified",
-        "evidenceBasis": "PhyloPic silhouette.",
+        "evidenceBasis": {
+          "en": "PhyloPic silhouette.",
+          "es": "Silueta de PhyloPic."
+        },
         "citations": [
           {
             "label": "PhyloPic",

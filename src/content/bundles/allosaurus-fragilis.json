@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "00ac7e12d6f26d743125cf889123b4d275a4ac368eb0947cd714fbe82e88e303",
+  "localizedBundleDigest": "0208ac625c2622da52fb0ef982828ae7b046188f2b226c088d34415c78d68e33",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -42,7 +42,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "The independent PBDB extract records 29 occurrences in the US Morrison Formation. Comparative skull anatomy distinguishes A. fragilis from A. jimmadseni. Fawcett et al. classify A. fragilis among carnivores, while head, neck and forelimb studies support functional interpretations of feeding and grasping.",
+      "evidenceBasis": {
+        "en": "The independent PBDB extract records 29 occurrences in the US Morrison Formation. Comparative skull anatomy distinguishes A. fragilis from A. jimmadseni. Fawcett et al. classify A. fragilis among carnivores, while head, neck and forelimb studies support functional interpretations of feeding and grasping.",
+        "es": "El extracto independiente de PBDB registra 29 apariciones en la Formación Morrison de Estados Unidos. La anatomía craneal comparativa distingue a A. fragilis de A. jimmadseni. Fawcett et al. clasifican a A. fragilis entre los carnívoros, mientras que estudios de la cabeza, el cuello y las extremidades anteriores respaldan interpretaciones funcionales de alimentación y prensión."
+      },
       "citations": [
         {
           "label": "Chure and Loewen, 2020",
@@ -479,7 +482,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "Chure and Loewen discuss USNM 4734 directly in their description of nasal anatomy. The curated catalog identifier and repository attribution await confirmation against an authoritative museum record. Case 3506 documents the proposal to replace the original type specimen.",
+        "evidenceBasis": {
+          "en": "Chure and Loewen discuss USNM 4734 directly in their description of nasal anatomy. The curated catalog identifier and repository attribution await confirmation against an authoritative museum record. Case 3506 documents the proposal to replace the original type specimen.",
+          "es": "Chure y Loewen analizan directamente USNM 4734 en su descripción de la anatomía nasal. El identificador de catálogo curado y la atribución del repositorio aguardan confirmación frente a un registro museográfico autoritativo. El Caso 3506 documenta la propuesta para reemplazar el espécimen tipo original."
+        },
         "citations": [
           {
             "label": "Chure and Loewen, 2020",
@@ -520,13 +526,19 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://doi.org/10.7717/peerj.7803",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Chure & Loewen (2020) and USNM PAL 4734 Morrison osteology.",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Chure & Loewen (2020) and USNM PAL 4734 Morrison osteology.",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: Chure & Loewen (2020) y osteología de Morrison de USNM PAL 4734."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration grounded in Allosaurus fragilis lacrimal crest morphology, three-fingered forelimb proportions, and Morrison Formation paleoecology.",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration grounded in Allosaurus fragilis lacrimal crest morphology, three-fingered forelimb proportions, and Morrison Formation paleoecology.",
+          "es": "Ilustración conceptual provisional guiada por referencias basada en la morfología de las crestas lagrimales de Allosaurus fragilis, las proporciones de las extremidades anteriores tridáctilas y la paleoecología de la Formación Morrison."
+        },
         "citations": [
           {
             "label": "Chure, D. J., & Loewen, M. A. (2020). Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America. PeerJ, 8, e7803.",

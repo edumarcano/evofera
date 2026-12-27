@@ -67,7 +67,7 @@ function buildSampleDraft(overrides: Partial<ResearchDraft> = {}): ResearchDraft
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'verified',
-        evidenceBasis: 'Multiple articulated cranial and postcranial specimens.',
+        evidenceBasis: { en: 'Multiple articulated cranial and postcranial specimens.' },
         citations: [
           {
             label: 'Osborn 1905',
@@ -129,7 +129,7 @@ function buildSampleDraft(overrides: Partial<ResearchDraft> = {}): ResearchDraft
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Holotype specimen cataloged in PBDB.',
+          evidenceBasis: { en: 'Holotype specimen cataloged in PBDB.' },
           citations: [
             {
               label: 'PBDB specimen 101',
@@ -189,13 +189,13 @@ function buildValidMediaAssets(): MediaAssetRecord[] {
         creator: 'Museum Photographer',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Trex_skull.jpg',
         attributionRequired: true,
-        attributionText: 'Museum Photographer (CC BY 4.0)',
+        attributionText: { en: 'Museum Photographer (CC BY 4.0)' },
         derivativesPermitted: true,
       },
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'verified',
-        evidenceBasis: 'Photographed cataloged skull.',
+        evidenceBasis: { en: 'Photographed cataloged skull.' },
         citations: [
           {
             label: 'Osborn 1905',
@@ -599,7 +599,7 @@ describe('verify/provenance-gate.ts deterministic checks', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'placeholder',
-          evidenceBasis: 'Placeholder claiming observed.',
+          evidenceBasis: { en: 'Placeholder claiming observed.' },
           citations: [{ label: 'Source', url: 'https://doi.org/10.1038/trex-1905' }],
         },
       },
@@ -1419,14 +1419,14 @@ describe('Phase 5B Packet 5C verify retrieval & provenance gate regressions', ()
           licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
           creator: 'PhyloPic contributor',
           attributionRequired: false,
-          attributionText: 'PhyloPic contributor',
+          attributionText: { en: 'PhyloPic contributor' },
           derivativesPermitted: true,
           sourceUrl: 'https://phylopic.org/1',
         },
         scientificEvaluation: {
           status: 'inferred',
           verificationState: 'verified',
-          evidenceBasis: 'Representative genus-level silhouette.',
+          evidenceBasis: { en: 'Representative genus-level silhouette.' },
           citations: [{ label: 'PhyloPic', url: 'https://phylopic.org/1' }],
         },
       },
@@ -1752,7 +1752,7 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'provisional',
-        evidenceBasis: 'Range map incorrectly marked observed.',
+        evidenceBasis: { en: 'Range map incorrectly marked observed.' },
         citations: [
           {
             label: 'Osborn 1905',

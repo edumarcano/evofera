@@ -76,7 +76,7 @@ function isTransientAccessFailure(
 
 function hasGenusScopeDisclosure(asset: MediaAssetRecord): boolean {
   const texts = [
-    asset.scientificEvaluation.evidenceBasis,
+    asset.scientificEvaluation.evidenceBasis.en,
     asset.scientificEvaluation.notes?.en,
     asset.caption?.en,
     asset.alt.en,

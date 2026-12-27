@@ -42,14 +42,14 @@ const SAMPLE_RIGHTS = {
   creator: 'Evofera Concept Artist',
   sourceUrl: 'https://example.com',
   attributionRequired: true,
-  attributionText: 'Evofera Concept',
+  attributionText: { en: 'Evofera Concept' },
   derivativesPermitted: true,
 };
 
 const SAMPLE_EVAL = {
   status: 'inferred' as const,
   verificationState: 'provisional' as const,
-  evidenceBasis: 'Reference-guided reconstruction',
+  evidenceBasis: { en: 'Reference-guided reconstruction' },
   citations: [{ label: 'Primary paper' }],
 };
 

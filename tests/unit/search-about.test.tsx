@@ -9,16 +9,21 @@ import { AboutDirectoryView } from '@/components/about/AboutDirectoryView';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import type { SpeciesCollectionSummary } from '@/lib/schemas/science';
 
+let mockSearchParamsValue = 'ma=150&region=morrison-basin';
+
 vi.mock('next/navigation', () => ({
   usePathname: () => '/about',
-  useSearchParams: () => new URLSearchParams('ma=150&region=morrison-basin'),
+  useSearchParams: () => new URLSearchParams(mockSearchParamsValue),
   useRouter: () => ({
     replace: vi.fn(),
     push: vi.fn(),
   }),
 }));
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  mockSearchParamsValue = 'ma=150&region=morrison-basin';
+});
 
 describe('Atlas Search index & SearchDialog', () => {
   it('filters across epochs, regions, species, and specimens without discovery bookmarks', () => {
@@ -62,7 +67,7 @@ describe('Atlas Search index & SearchDialog', () => {
       scientificEvaluation: {
         status: 'uncertain',
         verificationState: 'provisional',
-        evidenceBasis: 'Insufficient craniodental material.',
+        evidenceBasis: { en: 'Insufficient craniodental material.' },
         citations: [{ label: 'PBDB' }],
       },
     };
@@ -152,5 +157,20 @@ describe('AboutDirectoryView', () => {
     expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
       '/?ma=150&region=morrison-basin'
     );
+  });
+
+  it('renders localized Spanish DatasetLicenseRecord titles and media attributionText when ?locale=es', () => {
+    mockSearchParamsValue = 'ma=70&region=western-north-america&locale=es';
+    render(<AboutDirectoryView />);
+
+    const snapshotsSection = screen.getByTestId('about-snapshots-section').textContent ?? '';
+    expect(snapshotsSection).toContain('Modelos Paleodigitales de Elevación PALEOMAP (Mapa 17');
+    expect(snapshotsSection).toContain('Verificación de referencia del Maastrichtiense en Paleobiology Database (PBDB)');
+    expect(snapshotsSection).not.toContain('[object Object]');
+
+    const mediaSection = screen.getByTestId('about-media-section').textContent ?? '';
+    expect(mediaSection).toContain('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
+    expect(mediaSection).toContain('revisado por FunkMonk (CC BY-SA 3.0)');
+    expect(mediaSection).not.toContain('[object Object]');
   });
 });

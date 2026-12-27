@@ -86,7 +86,7 @@ describe('Phase 5A Packet 0 contracts', () => {
         scientificEvaluation: {
           status: 'observed' as const,
           verificationState: 'provisional' as const,
-          evidenceBasis: 'Museum catalog and peer-reviewed osteology.',
+          evidenceBasis: { en: 'Museum catalog and peer-reviewed osteology.' },
           citations: [
             {
               label: 'RTMP Specimen Catalog',
@@ -141,7 +141,7 @@ describe('Phase 5A Packet 0 contracts', () => {
           scientificEvaluation: {
             status: 'observed' as const,
             verificationState: 'provisional' as const,
-            evidenceBasis: 'Repository specimen record.',
+            evidenceBasis: { en: 'Repository specimen record.' },
             citations: [
               {
                 label: 'RTMP Catalog',

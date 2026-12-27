@@ -130,6 +130,7 @@ export const StrictSpecimenLocalizationSchema = z.object({
   preservedMaterial: z.string(),
   reconstructedNote: z.string(),
   revealsNote: z.string(),
+  scientificEvaluationEvidenceBasis: z.string(),
   scientificEvaluationNotes: z.string().nullable(),
 });
 
@@ -137,6 +138,9 @@ export const StrictMediaAssetLocalizationSchema = z.object({
   id: z.string(),
   alt: z.string(),
   caption: z.string().nullable(),
+  attributionText: z.string(),
+  rightsNotes: z.string().nullable(),
+  scientificEvaluationEvidenceBasis: z.string(),
   scientificEvaluationNotes: z.string().nullable(),
 });
 
@@ -150,6 +154,7 @@ export const StrictSpanishLocalizationSchema = z.object({
     quickStats: z.array(StrictQuickStatLocalizationSchema).nullable(),
     distinguishingFeature: z.string(),
     ecologicalSummary: z.string(),
+    scientificEvaluationEvidenceBasis: z.string(),
     scientificEvaluationNotes: z.string().nullable(),
   }),
   story: z.object({
