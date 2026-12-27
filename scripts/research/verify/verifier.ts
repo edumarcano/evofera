@@ -235,7 +235,7 @@ export function buildVerificationPrompt(
     '- Do NOT invent DOIs, URLs, or specimen records not present in the draft or retrieved evidence.',
     '',
     'VERIFICATION REQUIREMENTS:',
-    '1. Inspect and emit one `claimChecks` entry for EVERY path in EXPECTED CLAIM PATHS below (100% coverage across `summary`, all `story.chapters[].claims[]`, specialized chapter data arrays `items[]`/`stages[]`/`measurements[]`, all `specimens[]`, and all `mediaAssets[]`). Use the EXACT `claimPath` strings.',
+    '1. Inspect and emit one `claimChecks` entry for EVERY path in EXPECTED CLAIM PATHS below (100% coverage across `summary`, `story.heroWidgets[]`, all `story.chapters[].claims[]`, `story.chapters[].widgets[]`, specialized chapter data arrays `items[]`/`stages[]`/`measurements[]`, all `specimens[]`, and all `mediaAssets[]`). Use the EXACT `claimPath` strings.',
     '2. Keep `verificationStatus` and `recommendedEvidenceLevel` strictly distinct:',
     '   - `verificationStatus` evaluates verification against retrieved evidence: `"verified_supported" | "source_inaccessible" | "overstated_certainty" | "understated_certainty" | "unsupported_or_contradicted"`.',
     '   - `recommendedEvidenceLevel` evaluates epistemic support: `"observed" | "inferred" | "uncertain" | "model_reconstruction"`.',
@@ -325,6 +325,49 @@ function extractClaimMetadataByPath(
     ...collectRefs(draft.summary.scientificEvaluation.citations),
   });
 
+  const recordWidgetMeta = (
+    pathKey: string,
+    widget: NonNullable<typeof draft.story.heroWidgets>[number],
+    fallbackCitations: readonly { label: string; url?: string; year?: number }[]
+  ) => {
+    let textEn: string;
+    let directCitations: readonly { label: string; url?: string; year?: number }[] = [];
+    switch (widget.kind) {
+      case 'scale_comparison':
+        textEn = `${widget.title.en}: ${widget.subjectMin}–${widget.subjectMax} ${widget.unit} (${widget.analogyText.en})`;
+        directCitations = widget.citations ?? [];
+        break;
+      case 'range_meter':
+        textEn = `${widget.title.en}: ${widget.entries.map((e) => `${e.label.en} ${e.min}–${e.max} ${widget.unit}`).join('; ')}`;
+        break;
+      case 'growth_arc':
+        textEn = `${widget.title.en}: ${widget.stages.map((s) => `${s.label.en} (${s.sizeLabel.en})`).join(' -> ')}`;
+        break;
+      case 'completeness_matrix':
+        textEn = `${widget.title.en}: ${widget.zones.map((z) => `${z.zone}=${z.status}`).join(', ')}`;
+        break;
+      case 'reveal_card':
+        textEn = `${widget.prompt.en} ${widget.reveal.en}`;
+        directCitations = widget.citations ?? [];
+        break;
+      case 'stat_callout':
+        textEn = `${widget.headline.en}: ${widget.subtext.en}`;
+        break;
+    }
+    map.set(pathKey, {
+      textEn,
+      ...collectRefs(directCitations.length > 0 ? directCitations : fallbackCitations),
+    });
+  };
+
+  (draft.story.heroWidgets ?? []).forEach((widget, wIdx) => {
+    recordWidgetMeta(
+      `story.heroWidgets[${wIdx}]`,
+      widget,
+      draft.summary.scientificEvaluation.citations
+    );
+  });
+
   draft.story.chapters.forEach((chapter, cIdx) => {
     chapter.claims.forEach((claim, clIdx) => {
       map.set(`story.chapters[${cIdx}].claims[${clIdx}]`, {
@@ -334,6 +377,9 @@ function extractClaimMetadataByPath(
     });
 
     const chapterCitations = chapter.claims.flatMap((c) => c.citations);
+    (chapter.widgets ?? []).forEach((widget, wIdx) => {
+      recordWidgetMeta(`story.chapters[${cIdx}].widgets[${wIdx}]`, widget, chapterCitations);
+    });
     if (chapter.kind === 'comparison') {
       chapter.items.forEach((item, iIdx) => {
         map.set(`story.chapters[${cIdx}].items[${iIdx}]`, {

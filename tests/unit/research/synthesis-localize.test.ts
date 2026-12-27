@@ -177,6 +177,8 @@ function makeStrictDraft(
         en: 'A slender long-snouted tyrannosaurid known from limited skeletal material (~70 Ma).',
         es: null,
       },
+      wowFact: null,
+      quickStats: null,
       distinguishingFeature: {
         en: 'Elongated narrow rostrum with a row of low nasal crests.',
         es: null,
@@ -209,11 +211,13 @@ function makeStrictDraft(
         en: 'Alioramus altai illustrates cranial disparity within Late Cretaceous tyrannosaurids around 70 Ma.',
         es: null,
       },
+      heroWidgets: null,
       chapters: [
         {
           id: 'fossil-evidence-overview',
           kind: 'fossil_evidence',
           title: { en: 'What the Fossil Record Preserves', es: null },
+          shortTitle: null,
           summary: {
             en: 'Available material documents an elongated snout, though adult maximum size remains uncertain.',
             es: null,
@@ -237,6 +241,7 @@ function makeStrictDraft(
             },
           ],
           mediaId: null,
+          widgets: null,
           narrative: null,
           comparison: null,
           evidenceBreakdown: null,
@@ -261,6 +266,7 @@ function makeStrictDraft(
           id: 'ecological-context',
           kind: 'ecology',
           title: { en: 'Niche Partitioning Hypothesis', es: null },
+          shortTitle: null,
           summary: {
             en: 'A slender skull possibly reduced competition with broad-snouted contemporaries.',
             es: null,
@@ -284,6 +290,7 @@ function makeStrictDraft(
             },
           ],
           mediaId: null,
+          widgets: null,
           narrative: null,
           comparison: null,
           evidenceBreakdown: null,
@@ -624,6 +631,8 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           en: 'An apex theropod from 68–66 Ma Laramidia reaching ~12 m in length.',
           es: null,
         },
+        wowFact: null,
+        quickStats: null,
         distinguishingFeature: {
           en: 'Deeply fused nasal bones and extreme osteophagous bite mechanics.',
           es: null,
@@ -656,11 +665,13 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           en: 'Tyrannosaurus rex lived 68–66 Ma and reached ~12 m in adult body length.',
           es: null,
         },
+        heroWidgets: null,
         chapters: [
           {
             id: 'biomechanics-overview',
             kind: 'biomechanics',
             title: { en: 'Bite Force & Skeletal Evidence', es: null },
+            shortTitle: null,
             summary: {
               en: 'Specimen FMNH PR 2081 preserves a massive skull, though peak bite force remains estimated.',
               es: null,
@@ -684,6 +695,7 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
               },
             ],
             mediaId: 'trex-skeletal-photo',
+            widgets: null,
             narrative: null,
             comparison: null,
             evidenceBreakdown: null,
@@ -790,6 +802,8 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
         commonLabel: 'Tyrannosaurus rex',
         cladeLabel: 'Theropoda: Tyrannosauridae',
         hook: 'Un terópodo superdepredador de Laramidia entre 68 y 66 Ma que alcanzaba ~12 m de longitud.',
+        wowFact: null,
+        quickStats: null,
         distinguishingFeature:
           'Huesos nasales profundamente fusionados y mecánica de mordida osteófaga extrema.',
         ecologicalSummary:
@@ -800,15 +814,18 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
         subtitle: 'Resistencia craneal y debate ontogenético',
         overview:
           'Tyrannosaurus rex vivió entre 68 y 66 Ma y alcanzó ~12 m de longitud corporal adulta.',
+        heroWidgets: null,
         chapters: [
           {
             id: 'biomechanics-overview',
             title: 'Fuerza de mordida y evidencia fósil',
+            shortTitle: null,
             summary:
               'El espécimen FMNH PR 2081 preserva un cráneo masivo, aunque la fuerza máxima de mordida sigue siendo estimada.',
             claims: [
               'El adulto de Tyrannosaurus rex podría haber generado una fuerza de mordida de ~35 kN (intervalo de confianza del 95%), aunque la fuerza de los tejidos blandos mandibulares sigue siendo incierta.',
             ],
+            widgets: null,
             body: null,
             items: null,
             preservedElements: null,
@@ -1463,5 +1480,223 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
     expect(() =>
       assertLocalizationSemanticParity(enWithSecondary, esMissingSecondary)
     ).toThrow(/taxonomic binomial "Triceratops horridus"/);
+  });
+});
+
+describe('Phase 7 Packet 4: StoryWidget, wowFact, quickStats, and two-tier editorial sync', () => {
+  it('maps, normalizes widget citations, verifies paths, and localizes story widgets with parity checks', async () => {
+    const dossier = makeSparseDossier();
+    dossier.sources = [
+      {
+        ...dossier.sources[0]!,
+        id: 'brusatte-2009-alioramus',
+        title: 'Alioramus altai cranial anatomy',
+        url: 'https://doi.org/10.1073/pnas.0906911106',
+        doi: '10.1073/pnas.0906911106',
+        year: 2009,
+        authors: ['Brusatte', 'Carr', 'Erickson'],
+        citationLabel: 'Brusatte et al., 2009',
+      },
+    ];
+
+    const prompt = buildSynthesisPrompt(dossier);
+    expect(prompt).toContain('Two-tier museum-folio editorial voice');
+    expect(prompt).toContain('scale_comparison');
+    expect(prompt).toContain('completeness_matrix');
+
+    const strictDraft = makeStrictDraft();
+    strictDraft.summary.wowFact = {
+      en: 'An estimated 5.5 m long with a slender, narrow snout.',
+      es: null,
+    };
+    strictDraft.summary.quickStats = [
+      {
+        label: { en: 'Length', es: null },
+        value: { en: '~5.5 m', es: null },
+        analogy: { en: 'Estimated near 1.3 compact cars', es: null },
+        evidenceLevel: 'inferred',
+      },
+    ];
+    strictDraft.story.heroWidgets = [
+      {
+        id: 'alioramus-length',
+        kind: 'scale_comparison',
+        scaleComparison: {
+          title: { en: 'Estimated length', es: null },
+          metric: 'length_m',
+          subjectMin: 5,
+          subjectMax: 6,
+          unit: 'm',
+          referenceObjectKey: 'compact_car',
+          analogyText: { en: 'Estimated ~1.3 compact cars (5.5 m)', es: null },
+          evidenceLevel: 'inferred',
+          note: null,
+          citations: [
+            {
+              label: 'Wrong Author, 2009',
+              url: 'https://doi.org/10.1073/pnas.0906911106',
+              doi: '10.1073/pnas.0906911106',
+              year: 2009,
+            },
+          ],
+        },
+        rangeMeter: null,
+        growthArc: null,
+        completenessMatrix: null,
+        revealCard: null,
+        statCallout: null,
+      },
+    ];
+    strictDraft.story.chapters[0]!.shortTitle = { en: 'Fossils', es: null };
+    strictDraft.story.chapters[0]!.widgets = [
+      {
+        id: 'alioramus-zones',
+        kind: 'completeness_matrix',
+        scaleComparison: null,
+        rangeMeter: null,
+        growthArc: null,
+        completenessMatrix: {
+          title: { en: 'Preserved zones', es: null },
+          specimenLabel: { en: 'Holotype', es: null },
+          zones: [
+            { zone: 'skull', status: 'partial', note: { en: 'Elongated snout.', es: null } },
+            { zone: 'tail', status: 'unknown', note: null },
+            { zone: 'forelimbs', status: 'unknown', note: null },
+          ],
+          summaryNote: null,
+        },
+        revealCard: null,
+        statCallout: null,
+      },
+    ];
+
+    const synthRunner = new MockHeadlessRunner(() => strictDraft);
+    const { draft } = await synthesizeSpecies(dossier, { runner: synthRunner });
+
+    expect(draft.summary.wowFact?.en).toContain('5.5 m');
+    expect(draft.summary.quickStats?.[0]?.label.en).toBe('Length');
+    expect(draft.story.heroWidgets?.[0]?.kind).toBe('scale_comparison');
+    if (draft.story.heroWidgets?.[0]?.kind === 'scale_comparison') {
+      expect(draft.story.heroWidgets[0].citations?.[0]?.label).toBe('Brusatte et al., 2009');
+    }
+    expect(draft.story.chapters[0]?.shortTitle?.en).toBe('Fossils');
+    expect(draft.story.chapters[0]?.widgets?.[0]?.kind).toBe('completeness_matrix');
+
+    const { runProvenanceGate } = await import('../../../scripts/research/verify/provenance-gate');
+    const prov = runProvenanceGate(draft, {
+      groundedSourceUrls: ['https://doi.org/10.1073/pnas.0906911106'],
+    });
+    expect(prov.expectedClaimPaths).toContain('story.heroWidgets[0]');
+    expect(prov.expectedClaimPaths).toContain('story.chapters[0].widgets[0]');
+
+    const { buildStrictLocalizationForPrompt } = await import('./test-helpers');
+    const locRunner = new MockHeadlessRunner((req) => {
+      if (req.runId.endsWith('-hedge-check')) {
+        const arrStart = req.prompt.indexOf('[');
+        const items = JSON.parse(req.prompt.slice(arrStart)) as Array<{ path: string }>;
+        return {
+          items: items.map((item) => ({
+            path: item.path,
+            uncertaintyPreserved: true,
+            rationale: 'Mock fixture preserves hedging.',
+          })),
+        };
+      }
+      return buildStrictLocalizationForPrompt(req.prompt);
+    });
+    const localized = await localizeSpeciesToSpanish(
+      draft,
+      makePassingVerificationReport('alioramus-altai'),
+      { runner: locRunner }
+    );
+    expect(localized.bundle.summary.wowFact?.es).toContain('5.5 m');
+    expect(localized.bundle.story.heroWidgets?.[0]?.kind).toBe('scale_comparison');
+    if (localized.bundle.story.heroWidgets?.[0]?.kind === 'scale_comparison') {
+      expect(localized.bundle.story.heroWidgets[0].analogyText.es).toContain('5.5 m');
+    }
+    expect(localized.bundle.story.chapters[0]?.shortTitle?.es).toContain('Fossils');
+
+    const driftedWidget = structuredClone(localized.localization);
+    driftedWidget.story.heroWidgets![0]!.scaleComparison!.analogyText =
+      'Aproximadamente 1.3 autos compactos';
+    expect(() =>
+      assertLocalizationSemanticParity({ draft, mediaAssets: [] }, driftedWidget)
+    ).toThrow(LocalizationSemanticParityError);
+
+    const badUnitStrict = structuredClone(strictDraft);
+    badUnitStrict.story.heroWidgets![0]!.scaleComparison!.metric = 'mass_kg';
+    await expect(
+      synthesizeSpecies(dossier, { runner: new MockHeadlessRunner(() => badUnitStrict) })
+    ).rejects.toThrow(/unit must match metric/);
+
+    const dupZoneStrict = structuredClone(strictDraft);
+    dupZoneStrict.story.chapters[0]!.widgets![0]!.completenessMatrix!.zones = [
+      { zone: 'skull', status: 'partial', note: null },
+      { zone: 'skull', status: 'unknown', note: null },
+      { zone: 'tail', status: 'unknown', note: null },
+    ];
+    await expect(
+      synthesizeSpecies(dossier, { runner: new MockHeadlessRunner(() => dupZoneStrict) })
+    ).rejects.toThrow(/completeness_matrix zones must be unique/);
+
+    const { buildClaimTraceability } = await import('../../../scripts/research/verify/verifier');
+    const reportWithWidgets = makePassingVerificationReport('alioramus-altai');
+    reportWithWidgets.claimChecks = [
+      ...reportWithWidgets.claimChecks,
+      {
+        claimPath: 'story.heroWidgets[0]',
+        verificationStatus: 'verified_supported',
+        currentEvidenceLevel: 'inferred',
+        recommendedEvidenceLevel: 'inferred',
+        inspectedSourceIds: ['brusatte-2009-alioramus'],
+        notes: 'Scale widget verified.',
+      },
+      {
+        claimPath: 'story.chapters[0].widgets[0]',
+        verificationStatus: 'verified_supported',
+        currentEvidenceLevel: 'observed',
+        recommendedEvidenceLevel: 'observed',
+        inspectedSourceIds: ['brusatte-2009-alioramus'],
+        notes: 'Completeness widget verified.',
+      },
+    ];
+    const traceability = buildClaimTraceability(draft, reportWithWidgets, {
+      schemaVersion: 1,
+      speciesSlug: 'alioramus-altai',
+      generatedAt: new Date().toISOString(),
+      sources: [
+        {
+          id: 'brusatte-2009-alioramus',
+          title: 'Alioramus altai cranial anatomy',
+          url: 'https://doi.org/10.1073/pnas.0906911106',
+          oaStatus: 'open',
+          accessStatus: 'open_access',
+          retrievedContentLevel: 'full_text',
+          pdfExtractionStatus: 'extracted_full_text',
+          extractedCharCount: 4200,
+          cacheRelativePath: 'test/brusatte.html',
+          contentSha256: 'a'.repeat(64),
+          retrievedAt: new Date().toISOString(),
+        },
+      ],
+    });
+    expect(traceability.claims.find((c) => c.claimPath === 'story.heroWidgets[0]')?.citedUrls).toEqual([
+      'https://doi.org/10.1073/pnas.0906911106',
+    ]);
+    expect(
+      traceability.claims.find((c) => c.claimPath === 'story.chapters[0].widgets[0]')?.claimTextEn
+    ).toContain('skull=partial');
+
+    const kgDraft = structuredClone(draft);
+    kgDraft.summary.wowFact = { en: 'Estimated mass of 750 kg.' };
+    expect(() =>
+      assertLocalizationSemanticParity(kgDraft, {
+        ...kgDraft,
+        summary: {
+          ...kgDraft.summary,
+          wowFact: { en: 'Estimated mass of 750 kg.', es: 'Masa estimada de 750.' },
+        },
+      })
+    ).toThrow(/mass unit "kg"/);
   });
 });

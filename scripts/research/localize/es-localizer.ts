@@ -6,6 +6,7 @@ import {
   type LocalizedText,
   type MediaAssetRecord,
   type SpeciesBundle,
+  type StoryWidget,
 } from '../../../src/lib/schemas/science';
 import type {
   ResolveModelConfigOptions,
@@ -17,6 +18,7 @@ import { canonicalSha256 } from '../schemas/evidence';
 import {
   StrictSpanishLocalizationSchema,
   type StrictSpanishLocalization,
+  type StrictStoryWidgetLocalization,
 } from '../schemas/localization';
 import type { VerificationReport } from '../schemas/verification';
 import { executeStrictRunnerStage } from '../synthesis/synthesizer';
@@ -175,6 +177,423 @@ function checkLocalizedPairInvariance(
   }
 }
 
+function assertStrictWidgetsInvariance(
+  labelPrefix: string,
+  enWidgets: readonly StoryWidget[] | undefined,
+  esWidgets: readonly StrictStoryWidgetLocalization[] | null,
+  violations: string[],
+  requireNonEmpty: (label: string, val: string | null) => void,
+  checkOptionalMatch: (
+    label: string,
+    enVal: LocalizedText | undefined,
+    esVal: string | null
+  ) => void
+): void {
+  const expected = enWidgets ?? [];
+  if (expected.length === 0) {
+    if (esWidgets !== null && esWidgets.length > 0) {
+      violations.push(
+        `Expected null/empty "${labelPrefix}" because English widgets are absent.`
+      );
+    }
+    return;
+  }
+  if (!esWidgets || esWidgets.length !== expected.length) {
+    violations.push(
+      `${labelPrefix} length mismatch: expected ${expected.length}, got ${esWidgets?.length ?? 0}.`
+    );
+    return;
+  }
+  for (let w = 0; w < expected.length; w += 1) {
+    const enW = expected[w];
+    const esW = esWidgets[w];
+    const wLabel = `${labelPrefix}[${w}]`;
+    if (esW.id !== enW.id) {
+      violations.push(
+        `${wLabel}.id order/identity mismatch: expected "${enW.id}", got "${esW.id}".`
+      );
+      continue;
+    }
+    const checkKind = (field: string, wantNonNull: boolean, actual: unknown) => {
+      if (wantNonNull && actual === null) {
+        violations.push(`${wLabel} (${enW.kind}) is missing required "${field}".`);
+      } else if (!wantNonNull && actual !== null) {
+        violations.push(`${wLabel} (${enW.kind}) must keep "${field}" as null.`);
+      }
+    };
+    checkKind('scaleComparison', enW.kind === 'scale_comparison', esW.scaleComparison);
+    checkKind('rangeMeter', enW.kind === 'range_meter', esW.rangeMeter);
+    checkKind('growthArc', enW.kind === 'growth_arc', esW.growthArc);
+    checkKind(
+      'completenessMatrix',
+      enW.kind === 'completeness_matrix',
+      esW.completenessMatrix
+    );
+    checkKind('revealCard', enW.kind === 'reveal_card', esW.revealCard);
+    checkKind('statCallout', enW.kind === 'stat_callout', esW.statCallout);
+
+    switch (enW.kind) {
+      case 'scale_comparison':
+        if (esW.scaleComparison) {
+          requireNonEmpty(`${wLabel}.title`, esW.scaleComparison.title);
+          requireNonEmpty(`${wLabel}.analogyText`, esW.scaleComparison.analogyText);
+          checkOptionalMatch(`${wLabel}.note`, enW.note, esW.scaleComparison.note);
+        }
+        break;
+      case 'range_meter':
+        if (esW.rangeMeter) {
+          requireNonEmpty(`${wLabel}.title`, esW.rangeMeter.title);
+          checkOptionalMatch(`${wLabel}.note`, enW.note, esW.rangeMeter.note);
+          if (esW.rangeMeter.entries.length !== enW.entries.length) {
+            violations.push(`${wLabel}.entries length mismatch.`);
+          } else {
+            enW.entries.forEach((entry, k) => {
+              const esEntry = esW.rangeMeter!.entries[k];
+              requireNonEmpty(`${wLabel}.entries[${k}].label`, esEntry.label);
+              checkOptionalMatch(
+                `${wLabel}.entries[${k}].analogy`,
+                entry.analogy,
+                esEntry.analogy
+              );
+              checkOptionalMatch(
+                `${wLabel}.entries[${k}].sourceNote`,
+                entry.sourceNote,
+                esEntry.sourceNote
+              );
+            });
+          }
+        }
+        break;
+      case 'growth_arc':
+        if (esW.growthArc) {
+          requireNonEmpty(`${wLabel}.title`, esW.growthArc.title);
+          requireNonEmpty(`${wLabel}.unitLabel`, esW.growthArc.unitLabel);
+          checkOptionalMatch(
+            `${wLabel}.debateNote`,
+            enW.debateNote,
+            esW.growthArc.debateNote
+          );
+          if (esW.growthArc.stages.length !== enW.stages.length) {
+            violations.push(`${wLabel}.stages length mismatch.`);
+          } else {
+            enW.stages.forEach((stage, k) => {
+              const esStage = esW.growthArc!.stages[k];
+              requireNonEmpty(`${wLabel}.stages[${k}].label`, esStage.label);
+              checkOptionalMatch(
+                `${wLabel}.stages[${k}].ageLabel`,
+                stage.ageLabel,
+                esStage.ageLabel
+              );
+              requireNonEmpty(`${wLabel}.stages[${k}].sizeLabel`, esStage.sizeLabel);
+              requireNonEmpty(`${wLabel}.stages[${k}].detail`, esStage.detail);
+            });
+          }
+        }
+        break;
+      case 'completeness_matrix':
+        if (esW.completenessMatrix) {
+          requireNonEmpty(`${wLabel}.title`, esW.completenessMatrix.title);
+          checkOptionalMatch(
+            `${wLabel}.specimenLabel`,
+            enW.specimenLabel,
+            esW.completenessMatrix.specimenLabel
+          );
+          checkOptionalMatch(
+            `${wLabel}.summaryNote`,
+            enW.summaryNote,
+            esW.completenessMatrix.summaryNote
+          );
+          if (esW.completenessMatrix.zones.length !== enW.zones.length) {
+            violations.push(`${wLabel}.zones length mismatch.`);
+          } else {
+            enW.zones.forEach((zone, k) => {
+              checkOptionalMatch(
+                `${wLabel}.zones[${k}].note`,
+                zone.note,
+                esW.completenessMatrix!.zones[k].note
+              );
+            });
+          }
+        }
+        break;
+      case 'reveal_card':
+        if (esW.revealCard) {
+          requireNonEmpty(`${wLabel}.prompt`, esW.revealCard.prompt);
+          requireNonEmpty(`${wLabel}.reveal`, esW.revealCard.reveal);
+          checkOptionalMatch(
+            `${wLabel}.analogy`,
+            enW.analogy,
+            esW.revealCard.analogy
+          );
+        }
+        break;
+      case 'stat_callout':
+        if (esW.statCallout) {
+          requireNonEmpty(`${wLabel}.headline`, esW.statCallout.headline);
+          requireNonEmpty(`${wLabel}.subtext`, esW.statCallout.subtext);
+        }
+        break;
+    }
+  }
+}
+
+function assertLocalizedWidgetsInvariance(
+  labelPrefix: string,
+  enWidgets: readonly StoryWidget[] | undefined,
+  esWidgets: readonly StoryWidget[] | undefined,
+  violations: string[]
+): void {
+  const enList = enWidgets ?? [];
+  const esList = esWidgets ?? [];
+  checkEqual(violations, `${labelPrefix}.length`, enList.length, esList.length);
+  const count = Math.min(enList.length, esList.length);
+  for (let w = 0; w < count; w += 1) {
+    const enW = enList[w];
+    const esW = esList[w];
+    const wLabel = `${labelPrefix}[${w}]`;
+    checkEqual(violations, `${wLabel}.id`, enW.id, esW.id);
+    checkEqual(violations, `${wLabel}.kind`, enW.kind, esW.kind);
+    if (enW.kind !== esW.kind) continue;
+
+    switch (enW.kind) {
+      case 'scale_comparison': {
+        const esS = esW as Extract<StoryWidget, { kind: 'scale_comparison' }>;
+        checkEqual(violations, `${wLabel}.metric`, enW.metric, esS.metric);
+        checkEqual(violations, `${wLabel}.subjectMin`, enW.subjectMin, esS.subjectMin);
+        checkEqual(violations, `${wLabel}.subjectMax`, enW.subjectMax, esS.subjectMax);
+        checkEqual(violations, `${wLabel}.unit`, enW.unit, esS.unit);
+        checkEqual(
+          violations,
+          `${wLabel}.referenceObjectKey`,
+          enW.referenceObjectKey,
+          esS.referenceObjectKey
+        );
+        checkEqual(
+          violations,
+          `${wLabel}.evidenceLevel`,
+          enW.evidenceLevel,
+          esS.evidenceLevel
+        );
+        checkEqual(violations, `${wLabel}.citations`, enW.citations, esS.citations);
+        checkLocalizedPairInvariance(violations, `${wLabel}.title`, enW.title, esS.title);
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.analogyText`,
+          enW.analogyText,
+          esS.analogyText
+        );
+        checkLocalizedPairInvariance(violations, `${wLabel}.note`, enW.note, esS.note);
+        break;
+      }
+      case 'range_meter': {
+        const esR = esW as Extract<StoryWidget, { kind: 'range_meter' }>;
+        checkEqual(violations, `${wLabel}.unit`, enW.unit, esR.unit);
+        checkEqual(
+          violations,
+          `${wLabel}.entries.length`,
+          enW.entries.length,
+          esR.entries.length
+        );
+        checkLocalizedPairInvariance(violations, `${wLabel}.title`, enW.title, esR.title);
+        checkLocalizedPairInvariance(violations, `${wLabel}.note`, enW.note, esR.note);
+        for (let k = 0; k < Math.min(enW.entries.length, esR.entries.length); k += 1) {
+          const eEn = enW.entries[k];
+          const eEs = esR.entries[k];
+          checkEqual(violations, `${wLabel}.entries[${k}].min`, eEn.min, eEs.min);
+          checkEqual(violations, `${wLabel}.entries[${k}].max`, eEn.max, eEs.max);
+          checkEqual(
+            violations,
+            `${wLabel}.entries[${k}].evidenceLevel`,
+            eEn.evidenceLevel,
+            eEs.evidenceLevel
+          );
+          checkEqual(
+            violations,
+            `${wLabel}.entries[${k}].highlight`,
+            eEn.highlight,
+            eEs.highlight
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.entries[${k}].label`,
+            eEn.label,
+            eEs.label
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.entries[${k}].analogy`,
+            eEn.analogy,
+            eEs.analogy
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.entries[${k}].sourceNote`,
+            eEn.sourceNote,
+            eEs.sourceNote
+          );
+        }
+        break;
+      }
+      case 'growth_arc': {
+        const esG = esW as Extract<StoryWidget, { kind: 'growth_arc' }>;
+        checkEqual(
+          violations,
+          `${wLabel}.stages.length`,
+          enW.stages.length,
+          esG.stages.length
+        );
+        checkLocalizedPairInvariance(violations, `${wLabel}.title`, enW.title, esG.title);
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.unitLabel`,
+          enW.unitLabel,
+          esG.unitLabel
+        );
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.debateNote`,
+          enW.debateNote,
+          esG.debateNote
+        );
+        for (let k = 0; k < Math.min(enW.stages.length, esG.stages.length); k += 1) {
+          const sEn = enW.stages[k];
+          const sEs = esG.stages[k];
+          checkEqual(
+            violations,
+            `${wLabel}.stages[${k}].relativeScale`,
+            sEn.relativeScale,
+            sEs.relativeScale
+          );
+          checkEqual(
+            violations,
+            `${wLabel}.stages[${k}].uncertainZone`,
+            sEn.uncertainZone,
+            sEs.uncertainZone
+          );
+          checkEqual(
+            violations,
+            `${wLabel}.stages[${k}].evidenceLevel`,
+            sEn.evidenceLevel,
+            sEs.evidenceLevel
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.stages[${k}].label`,
+            sEn.label,
+            sEs.label
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.stages[${k}].ageLabel`,
+            sEn.ageLabel,
+            sEs.ageLabel
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.stages[${k}].sizeLabel`,
+            sEn.sizeLabel,
+            sEs.sizeLabel
+          );
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.stages[${k}].detail`,
+            sEn.detail,
+            sEs.detail
+          );
+        }
+        break;
+      }
+      case 'completeness_matrix': {
+        const esC = esW as Extract<StoryWidget, { kind: 'completeness_matrix' }>;
+        checkEqual(
+          violations,
+          `${wLabel}.zones.length`,
+          enW.zones.length,
+          esC.zones.length
+        );
+        checkLocalizedPairInvariance(violations, `${wLabel}.title`, enW.title, esC.title);
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.specimenLabel`,
+          enW.specimenLabel,
+          esC.specimenLabel
+        );
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.summaryNote`,
+          enW.summaryNote,
+          esC.summaryNote
+        );
+        for (let k = 0; k < Math.min(enW.zones.length, esC.zones.length); k += 1) {
+          const zEn = enW.zones[k];
+          const zEs = esC.zones[k];
+          checkEqual(violations, `${wLabel}.zones[${k}].zone`, zEn.zone, zEs.zone);
+          checkEqual(violations, `${wLabel}.zones[${k}].status`, zEn.status, zEs.status);
+          checkLocalizedPairInvariance(
+            violations,
+            `${wLabel}.zones[${k}].note`,
+            zEn.note,
+            zEs.note
+          );
+        }
+        break;
+      }
+      case 'reveal_card': {
+        const esV = esW as Extract<StoryWidget, { kind: 'reveal_card' }>;
+        checkEqual(violations, `${wLabel}.mode`, enW.mode, esV.mode);
+        checkEqual(
+          violations,
+          `${wLabel}.evidenceLevel`,
+          enW.evidenceLevel,
+          esV.evidenceLevel
+        );
+        checkEqual(violations, `${wLabel}.citations`, enW.citations, esV.citations);
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.prompt`,
+          enW.prompt,
+          esV.prompt
+        );
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.reveal`,
+          enW.reveal,
+          esV.reveal
+        );
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.analogy`,
+          enW.analogy,
+          esV.analogy
+        );
+        break;
+      }
+      case 'stat_callout': {
+        const esT = esW as Extract<StoryWidget, { kind: 'stat_callout' }>;
+        checkEqual(
+          violations,
+          `${wLabel}.evidenceLevel`,
+          enW.evidenceLevel,
+          esT.evidenceLevel
+        );
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.headline`,
+          enW.headline,
+          esT.headline
+        );
+        checkLocalizedPairInvariance(
+          violations,
+          `${wLabel}.subtext`,
+          enW.subtext,
+          esT.subtext
+        );
+        break;
+      }
+    }
+  }
+}
+
 function assertStrictPayloadInvariance(
   en: NormalizedEnglishSource,
   es: StrictSpanishLocalization,
@@ -206,6 +625,33 @@ function assertStrictPayloadInvariance(
   checkOptionalMatch('summary.commonLabel', en.summary.commonLabel, es.summary.commonLabel);
   requireNonEmpty('summary.cladeLabel', es.summary.cladeLabel);
   requireNonEmpty('summary.hook', es.summary.hook);
+  checkOptionalMatch('summary.wowFact', en.summary.wowFact, es.summary.wowFact);
+  const enQuickStats = en.summary.quickStats ?? [];
+  if (enQuickStats.length === 0) {
+    if (es.summary.quickStats !== null && es.summary.quickStats.length > 0) {
+      violations.push(
+        'Expected null/empty "summary.quickStats" because English field is absent.'
+      );
+    }
+  } else if (
+    !es.summary.quickStats ||
+    es.summary.quickStats.length !== enQuickStats.length
+  ) {
+    violations.push(
+      `summary.quickStats length mismatch: expected ${enQuickStats.length}, got ${es.summary.quickStats?.length ?? 0}.`
+    );
+  } else {
+    enQuickStats.forEach((stat, k) => {
+      const esStat = es.summary.quickStats![k];
+      requireNonEmpty(`summary.quickStats[${k}].label`, esStat.label);
+      requireNonEmpty(`summary.quickStats[${k}].value`, esStat.value);
+      checkOptionalMatch(
+        `summary.quickStats[${k}].analogy`,
+        stat.analogy,
+        esStat.analogy
+      );
+    });
+  }
   requireNonEmpty('summary.distinguishingFeature', es.summary.distinguishingFeature);
   requireNonEmpty('summary.ecologicalSummary', es.summary.ecologicalSummary);
   checkOptionalMatch(
@@ -216,6 +662,14 @@ function assertStrictPayloadInvariance(
 
   requireNonEmpty('story.subtitle', es.story.subtitle);
   requireNonEmpty('story.overview', es.story.overview);
+  assertStrictWidgetsInvariance(
+    'story.heroWidgets',
+    en.story.heroWidgets,
+    es.story.heroWidgets,
+    violations,
+    requireNonEmpty,
+    checkOptionalMatch
+  );
 
   if (es.story.chapters.length !== en.story.chapters.length) {
     violations.push(
@@ -232,7 +686,20 @@ function assertStrictPayloadInvariance(
         continue;
       }
       requireNonEmpty(`story.chapters[${i}].title`, esCh.title);
+      checkOptionalMatch(
+        `story.chapters[${i}].shortTitle`,
+        enCh.shortTitle,
+        esCh.shortTitle
+      );
       requireNonEmpty(`story.chapters[${i}].summary`, esCh.summary);
+      assertStrictWidgetsInvariance(
+        `story.chapters[${i}].widgets`,
+        enCh.widgets,
+        esCh.widgets,
+        violations,
+        requireNonEmpty,
+        checkOptionalMatch
+      );
       if (esCh.claims.length !== enCh.claims.length) {
         violations.push(
           `story.chapters[${i}].claims length mismatch: expected ${enCh.claims.length}, got ${esCh.claims.length}.`
@@ -471,6 +938,46 @@ export function assertLocalizationStructuralInvariance(
   checkLocalizedPairInvariance(violations, 'summary.hook', en.summary.hook, es.summary.hook);
   checkLocalizedPairInvariance(
     violations,
+    'summary.wowFact',
+    en.summary.wowFact,
+    es.summary.wowFact
+  );
+  const enQuickStats = en.summary.quickStats ?? [];
+  const esQuickStats = es.summary.quickStats ?? [];
+  checkEqual(
+    violations,
+    'summary.quickStats.length',
+    enQuickStats.length,
+    esQuickStats.length
+  );
+  for (let k = 0; k < Math.min(enQuickStats.length, esQuickStats.length); k += 1) {
+    checkEqual(
+      violations,
+      `summary.quickStats[${k}].evidenceLevel`,
+      enQuickStats[k].evidenceLevel,
+      esQuickStats[k].evidenceLevel
+    );
+    checkLocalizedPairInvariance(
+      violations,
+      `summary.quickStats[${k}].label`,
+      enQuickStats[k].label,
+      esQuickStats[k].label
+    );
+    checkLocalizedPairInvariance(
+      violations,
+      `summary.quickStats[${k}].value`,
+      enQuickStats[k].value,
+      esQuickStats[k].value
+    );
+    checkLocalizedPairInvariance(
+      violations,
+      `summary.quickStats[${k}].analogy`,
+      enQuickStats[k].analogy,
+      esQuickStats[k].analogy
+    );
+  }
+  checkLocalizedPairInvariance(
+    violations,
     'summary.distinguishingFeature',
     en.summary.distinguishingFeature,
     es.summary.distinguishingFeature
@@ -513,6 +1020,12 @@ export function assertLocalizationStructuralInvariance(
     en.story.overview,
     es.story.overview
   );
+  assertLocalizedWidgetsInvariance(
+    'story.heroWidgets',
+    en.story.heroWidgets,
+    es.story.heroWidgets,
+    violations
+  );
   checkEqual(
     violations,
     'story.chapters.length',
@@ -535,9 +1048,21 @@ export function assertLocalizationStructuralInvariance(
     );
     checkLocalizedPairInvariance(
       violations,
+      `story.chapters[${i}].shortTitle`,
+      enCh.shortTitle,
+      esCh.shortTitle
+    );
+    checkLocalizedPairInvariance(
+      violations,
       `story.chapters[${i}].summary`,
       enCh.summary,
       esCh.summary
+    );
+    assertLocalizedWidgetsInvariance(
+      `story.chapters[${i}].widgets`,
+      enCh.widgets,
+      esCh.widgets,
+      violations
     );
     checkEqual(
       violations,
@@ -803,6 +1328,227 @@ export function assertLocalizationStructuralInvariance(
   }
 }
 
+function collectWidgetParityPairsFromStrict(
+  labelPrefix: string,
+  enWidgets: readonly StoryWidget[] | undefined,
+  esWidgets: readonly StrictStoryWidgetLocalization[] | null,
+  push: (
+    fieldPath: string,
+    enText: LocalizedText | undefined,
+    esText: string | null,
+    evidenceLevel?: EvidenceLevel
+  ) => void
+): void {
+  if (!enWidgets || !esWidgets) return;
+  const esById = new Map(esWidgets.map((w) => [w.id, w]));
+  enWidgets.forEach((enW, w) => {
+    const esW = esById.get(enW.id);
+    if (!esW) return;
+    const wPath = `${labelPrefix}[${w}]`;
+    switch (enW.kind) {
+      case 'scale_comparison':
+        if (!esW.scaleComparison) return;
+        push(`${wPath}.title`, enW.title, esW.scaleComparison.title);
+        push(
+          `${wPath}.analogyText`,
+          enW.analogyText,
+          esW.scaleComparison.analogyText,
+          enW.evidenceLevel
+        );
+        push(`${wPath}.note`, enW.note, esW.scaleComparison.note, enW.evidenceLevel);
+        break;
+      case 'range_meter':
+        if (!esW.rangeMeter) return;
+        push(`${wPath}.title`, enW.title, esW.rangeMeter.title);
+        push(`${wPath}.note`, enW.note, esW.rangeMeter.note);
+        enW.entries.forEach((entry, k) => {
+          const esEntry = esW.rangeMeter!.entries[k];
+          if (!esEntry) return;
+          push(`${wPath}.entries[${k}].label`, entry.label, esEntry.label, entry.evidenceLevel);
+          push(
+            `${wPath}.entries[${k}].analogy`,
+            entry.analogy,
+            esEntry.analogy,
+            entry.evidenceLevel
+          );
+          push(
+            `${wPath}.entries[${k}].sourceNote`,
+            entry.sourceNote,
+            esEntry.sourceNote,
+            entry.evidenceLevel
+          );
+        });
+        break;
+      case 'growth_arc':
+        if (!esW.growthArc) return;
+        push(`${wPath}.title`, enW.title, esW.growthArc.title);
+        push(`${wPath}.unitLabel`, enW.unitLabel, esW.growthArc.unitLabel);
+        push(`${wPath}.debateNote`, enW.debateNote, esW.growthArc.debateNote, 'uncertain');
+        enW.stages.forEach((stage, k) => {
+          const esStage = esW.growthArc!.stages[k];
+          if (!esStage) return;
+          push(`${wPath}.stages[${k}].label`, stage.label, esStage.label, stage.evidenceLevel);
+          push(
+            `${wPath}.stages[${k}].ageLabel`,
+            stage.ageLabel,
+            esStage.ageLabel,
+            stage.evidenceLevel
+          );
+          push(
+            `${wPath}.stages[${k}].sizeLabel`,
+            stage.sizeLabel,
+            esStage.sizeLabel,
+            stage.evidenceLevel
+          );
+          push(
+            `${wPath}.stages[${k}].detail`,
+            stage.detail,
+            esStage.detail,
+            stage.evidenceLevel
+          );
+        });
+        break;
+      case 'completeness_matrix':
+        if (!esW.completenessMatrix) return;
+        push(`${wPath}.title`, enW.title, esW.completenessMatrix.title);
+        push(
+          `${wPath}.specimenLabel`,
+          enW.specimenLabel,
+          esW.completenessMatrix.specimenLabel
+        );
+        push(`${wPath}.summaryNote`, enW.summaryNote, esW.completenessMatrix.summaryNote);
+        enW.zones.forEach((zone, k) => {
+          const esZone = esW.completenessMatrix!.zones[k];
+          if (!esZone) return;
+          push(`${wPath}.zones[${k}].note`, zone.note, esZone.note);
+        });
+        break;
+      case 'reveal_card':
+        if (!esW.revealCard) return;
+        push(`${wPath}.prompt`, enW.prompt, esW.revealCard.prompt, enW.evidenceLevel);
+        push(`${wPath}.reveal`, enW.reveal, esW.revealCard.reveal, enW.evidenceLevel);
+        push(`${wPath}.analogy`, enW.analogy, esW.revealCard.analogy, enW.evidenceLevel);
+        break;
+      case 'stat_callout':
+        if (!esW.statCallout) return;
+        push(`${wPath}.headline`, enW.headline, esW.statCallout.headline, enW.evidenceLevel);
+        push(`${wPath}.subtext`, enW.subtext, esW.statCallout.subtext, enW.evidenceLevel);
+        break;
+    }
+  });
+}
+
+function collectWidgetParityPairsFromLocalized(
+  labelPrefix: string,
+  enWidgets: readonly StoryWidget[] | undefined,
+  esWidgets: readonly StoryWidget[] | undefined,
+  push: (
+    fieldPath: string,
+    enText: LocalizedText | undefined,
+    esText: LocalizedText | undefined,
+    evidenceLevel?: EvidenceLevel
+  ) => void
+): void {
+  if (!enWidgets || !esWidgets) return;
+  for (let w = 0; w < Math.min(enWidgets.length, esWidgets.length); w += 1) {
+    const enW = enWidgets[w];
+    const esW = esWidgets[w];
+    if (enW.kind !== esW.kind) continue;
+    const wPath = `${labelPrefix}[${w}]`;
+    switch (enW.kind) {
+      case 'scale_comparison': {
+        const esS = esW as Extract<StoryWidget, { kind: 'scale_comparison' }>;
+        push(`${wPath}.title`, enW.title, esS.title);
+        push(`${wPath}.analogyText`, enW.analogyText, esS.analogyText, enW.evidenceLevel);
+        push(`${wPath}.note`, enW.note, esS.note, enW.evidenceLevel);
+        break;
+      }
+      case 'range_meter': {
+        const esR = esW as Extract<StoryWidget, { kind: 'range_meter' }>;
+        push(`${wPath}.title`, enW.title, esR.title);
+        push(`${wPath}.note`, enW.note, esR.note);
+        for (let k = 0; k < Math.min(enW.entries.length, esR.entries.length); k += 1) {
+          push(
+            `${wPath}.entries[${k}].label`,
+            enW.entries[k].label,
+            esR.entries[k].label,
+            enW.entries[k].evidenceLevel
+          );
+          push(
+            `${wPath}.entries[${k}].analogy`,
+            enW.entries[k].analogy,
+            esR.entries[k].analogy,
+            enW.entries[k].evidenceLevel
+          );
+          push(
+            `${wPath}.entries[${k}].sourceNote`,
+            enW.entries[k].sourceNote,
+            esR.entries[k].sourceNote,
+            enW.entries[k].evidenceLevel
+          );
+        }
+        break;
+      }
+      case 'growth_arc': {
+        const esG = esW as Extract<StoryWidget, { kind: 'growth_arc' }>;
+        push(`${wPath}.title`, enW.title, esG.title);
+        push(`${wPath}.unitLabel`, enW.unitLabel, esG.unitLabel);
+        push(`${wPath}.debateNote`, enW.debateNote, esG.debateNote, 'uncertain');
+        for (let k = 0; k < Math.min(enW.stages.length, esG.stages.length); k += 1) {
+          push(
+            `${wPath}.stages[${k}].label`,
+            enW.stages[k].label,
+            esG.stages[k].label,
+            enW.stages[k].evidenceLevel
+          );
+          push(
+            `${wPath}.stages[${k}].ageLabel`,
+            enW.stages[k].ageLabel,
+            esG.stages[k].ageLabel,
+            enW.stages[k].evidenceLevel
+          );
+          push(
+            `${wPath}.stages[${k}].sizeLabel`,
+            enW.stages[k].sizeLabel,
+            esG.stages[k].sizeLabel,
+            enW.stages[k].evidenceLevel
+          );
+          push(
+            `${wPath}.stages[${k}].detail`,
+            enW.stages[k].detail,
+            esG.stages[k].detail,
+            enW.stages[k].evidenceLevel
+          );
+        }
+        break;
+      }
+      case 'completeness_matrix': {
+        const esC = esW as Extract<StoryWidget, { kind: 'completeness_matrix' }>;
+        push(`${wPath}.title`, enW.title, esC.title);
+        push(`${wPath}.specimenLabel`, enW.specimenLabel, esC.specimenLabel);
+        push(`${wPath}.summaryNote`, enW.summaryNote, esC.summaryNote);
+        for (let k = 0; k < Math.min(enW.zones.length, esC.zones.length); k += 1) {
+          push(`${wPath}.zones[${k}].note`, enW.zones[k].note, esC.zones[k].note);
+        }
+        break;
+      }
+      case 'reveal_card': {
+        const esV = esW as Extract<StoryWidget, { kind: 'reveal_card' }>;
+        push(`${wPath}.prompt`, enW.prompt, esV.prompt, enW.evidenceLevel);
+        push(`${wPath}.reveal`, enW.reveal, esV.reveal, enW.evidenceLevel);
+        push(`${wPath}.analogy`, enW.analogy, esV.analogy, enW.evidenceLevel);
+        break;
+      }
+      case 'stat_callout': {
+        const esT = esW as Extract<StoryWidget, { kind: 'stat_callout' }>;
+        push(`${wPath}.headline`, enW.headline, esT.headline, enW.evidenceLevel);
+        push(`${wPath}.subtext`, enW.subtext, esT.subtext, enW.evidenceLevel);
+        break;
+      }
+    }
+  }
+}
+
 function collectParityPairsFromStrict(
   en: NormalizedEnglishSource,
   es: StrictSpanishLocalization
@@ -822,6 +1568,19 @@ function collectParityPairsFromStrict(
   push('summary.commonLabel', en.summary.commonLabel, es.summary.commonLabel);
   push('summary.cladeLabel', en.summary.cladeLabel, es.summary.cladeLabel);
   push('summary.hook', en.summary.hook, es.summary.hook);
+  push('summary.wowFact', en.summary.wowFact, es.summary.wowFact);
+  (en.summary.quickStats ?? []).forEach((stat, k) => {
+    const esStat = es.summary.quickStats?.[k];
+    if (!esStat) return;
+    push(`summary.quickStats[${k}].label`, stat.label, esStat.label, stat.evidenceLevel);
+    push(`summary.quickStats[${k}].value`, stat.value, esStat.value, stat.evidenceLevel);
+    push(
+      `summary.quickStats[${k}].analogy`,
+      stat.analogy,
+      esStat.analogy,
+      stat.evidenceLevel
+    );
+  });
   push(
     'summary.distinguishingFeature',
     en.summary.distinguishingFeature,
@@ -840,6 +1599,12 @@ function collectParityPairsFromStrict(
   );
   push('story.subtitle', en.story.subtitle, es.story.subtitle);
   push('story.overview', en.story.overview, es.story.overview);
+  collectWidgetParityPairsFromStrict(
+    'story.heroWidgets',
+    en.story.heroWidgets,
+    es.story.heroWidgets,
+    push
+  );
 
   const esChapterById = new Map(es.story.chapters.map((ch) => [ch.id, ch]));
   for (let i = 0; i < en.story.chapters.length; i += 1) {
@@ -848,7 +1613,14 @@ function collectParityPairsFromStrict(
     if (!esCh) continue;
 
     push(`story.chapters[${i}].title`, enCh.title, esCh.title);
+    push(`story.chapters[${i}].shortTitle`, enCh.shortTitle, esCh.shortTitle);
     push(`story.chapters[${i}].summary`, enCh.summary, esCh.summary);
+    collectWidgetParityPairsFromStrict(
+      `story.chapters[${i}].widgets`,
+      enCh.widgets,
+      esCh.widgets,
+      push
+    );
     enCh.claims.forEach((claim, j) => {
       push(
         `story.chapters[${i}].claims[${j}]`,
@@ -1066,6 +1838,23 @@ function collectParityPairsFromLocalized(
   push('summary.commonLabel', en.summary.commonLabel, es.summary.commonLabel);
   push('summary.cladeLabel', en.summary.cladeLabel, es.summary.cladeLabel);
   push('summary.hook', en.summary.hook, es.summary.hook);
+  for (
+    let k = 0;
+    k < Math.min(en.summary.quickStats?.length ?? 0, es.summary.quickStats?.length ?? 0);
+    k += 1
+  ) {
+    const stat = en.summary.quickStats![k];
+    const esStat = es.summary.quickStats![k];
+    push(`summary.quickStats[${k}].label`, stat.label, esStat.label, stat.evidenceLevel);
+    push(`summary.quickStats[${k}].value`, stat.value, esStat.value, stat.evidenceLevel);
+    push(
+      `summary.quickStats[${k}].analogy`,
+      stat.analogy,
+      esStat.analogy,
+      stat.evidenceLevel
+    );
+  }
+  push('summary.wowFact', en.summary.wowFact, es.summary.wowFact);
   push(
     'summary.distinguishingFeature',
     en.summary.distinguishingFeature,
@@ -1084,13 +1873,26 @@ function collectParityPairsFromLocalized(
   );
   push('story.subtitle', en.story.subtitle, es.story.subtitle);
   push('story.overview', en.story.overview, es.story.overview);
+  collectWidgetParityPairsFromLocalized(
+    'story.heroWidgets',
+    en.story.heroWidgets,
+    es.story.heroWidgets,
+    push
+  );
 
   const chapterCount = Math.min(en.story.chapters.length, es.story.chapters.length);
   for (let i = 0; i < chapterCount; i += 1) {
     const enCh = en.story.chapters[i];
     const esCh = es.story.chapters[i];
     push(`story.chapters[${i}].title`, enCh.title, esCh.title);
+    push(`story.chapters[${i}].shortTitle`, enCh.shortTitle, esCh.shortTitle);
     push(`story.chapters[${i}].summary`, enCh.summary, esCh.summary);
+    collectWidgetParityPairsFromLocalized(
+      `story.chapters[${i}].widgets`,
+      enCh.widgets,
+      esCh.widgets,
+      push
+    );
     const claimCount = Math.min(enCh.claims.length, esCh.claims.length);
     for (let j = 0; j < claimCount; j += 1) {
       push(
@@ -1468,6 +2270,9 @@ export function findLocalizationSemanticParityIssues(
     if (/(?:\d|[\d.,–-])\s*m\b/.test(pair.en) && !/(?:\bmetros?\b|(?:\d|[\d.,–-])\s*m\b)/i.test(pair.es)) {
       hardViolations.push(`${pair.path}: length unit "m" missing in Spanish.`);
     }
+    if (/(?:\d|[\d.,–-])\s*kg\b/i.test(pair.en) && !/(?:\bkilos?\b|\bkilogramos?\b|(?:\d|[\d.,–-])\s*kg\b)/i.test(pair.es)) {
+      hardViolations.push(`${pair.path}: mass unit "kg" missing in Spanish.`);
+    }
     if (/%/.test(pair.en) && !/(?:%|\bpor\s+ciento\b)/i.test(pair.es)) {
       hardViolations.push(`${pair.path}: percentage unit "%" missing in Spanish.`);
     }
@@ -1588,6 +2393,74 @@ export function buildHedgeEquivalencePrompt(
   ].join('\n');
 }
 
+function serializeWidgetsForPrompt(widgets: readonly StoryWidget[] | undefined) {
+  if (!widgets || widgets.length === 0) return null;
+  return widgets.map((widget) => ({
+    id: widget.id,
+    kind: widget.kind,
+    scaleComparison:
+      widget.kind === 'scale_comparison'
+        ? {
+            title: widget.title.en,
+            analogyText: widget.analogyText.en,
+            note: widget.note?.en ?? null,
+          }
+        : null,
+    rangeMeter:
+      widget.kind === 'range_meter'
+        ? {
+            title: widget.title.en,
+            entries: widget.entries.map((entry) => ({
+              label: entry.label.en,
+              analogy: entry.analogy?.en ?? null,
+              sourceNote: entry.sourceNote?.en ?? null,
+            })),
+            note: widget.note?.en ?? null,
+          }
+        : null,
+    growthArc:
+      widget.kind === 'growth_arc'
+        ? {
+            title: widget.title.en,
+            unitLabel: widget.unitLabel.en,
+            stages: widget.stages.map((stage) => ({
+              label: stage.label.en,
+              ageLabel: stage.ageLabel?.en ?? null,
+              sizeLabel: stage.sizeLabel.en,
+              detail: stage.detail.en,
+            })),
+            debateNote: widget.debateNote?.en ?? null,
+          }
+        : null,
+    completenessMatrix:
+      widget.kind === 'completeness_matrix'
+        ? {
+            title: widget.title.en,
+            specimenLabel: widget.specimenLabel?.en ?? null,
+            zones: widget.zones.map((zone) => ({
+              note: zone.note?.en ?? null,
+            })),
+            summaryNote: widget.summaryNote?.en ?? null,
+          }
+        : null,
+    revealCard:
+      widget.kind === 'reveal_card'
+        ? {
+            prompt: widget.prompt.en,
+            reveal: widget.reveal.en,
+            analogy: widget.analogy?.en ?? null,
+          }
+        : null,
+    statCallout:
+      widget.kind === 'stat_callout'
+        ? {
+            headline: widget.headline.en,
+            subtext: widget.subtext.en,
+          }
+        : null,
+  }));
+}
+
 export function buildSpanishLocalizationPrompt(
   draft: ResearchDraft,
   mediaAssets: readonly MediaAssetRecord[],
@@ -1608,6 +2481,14 @@ export function buildSpanishLocalizationPrompt(
       commonLabel: draft.summary.commonLabel?.en ?? null,
       cladeLabel: draft.summary.cladeLabel.en,
       hook: draft.summary.hook.en,
+      wowFact: draft.summary.wowFact?.en ?? null,
+      quickStats: draft.summary.quickStats
+        ? draft.summary.quickStats.map((stat) => ({
+            label: stat.label.en,
+            value: stat.value.en,
+            analogy: stat.analogy?.en ?? null,
+          }))
+        : null,
       distinguishingFeature: draft.summary.distinguishingFeature.en,
       ecologicalSummary: draft.summary.ecologicalSummary.en,
       scientificEvaluationNotes: draft.summary.scientificEvaluation.notes?.en ?? null,
@@ -1615,15 +2496,18 @@ export function buildSpanishLocalizationPrompt(
     story: {
       subtitle: draft.story.subtitle.en,
       overview: draft.story.overview.en,
+      heroWidgets: serializeWidgetsForPrompt(draft.story.heroWidgets),
       chapters: draft.story.chapters.map((chapter) => ({
         id: chapter.id,
         kind: chapter.kind,
         title: chapter.title.en,
+        shortTitle: chapter.shortTitle?.en ?? null,
         summary: chapter.summary.en,
         claims: chapter.claims.map((claim) => ({
           text: claim.text.en,
           evidenceLevel: claim.evidenceLevel,
         })),
+        widgets: serializeWidgetsForPrompt(chapter.widgets),
         body: chapter.kind === 'narrative' ? chapter.body.en : null,
         items:
           chapter.kind === 'comparison'
@@ -1695,7 +2579,7 @@ export function buildSpanishLocalizationPrompt(
     'STRICT LOCALIZATION RULES:',
     '1. Translate ONLY the prose strings into Spanish; keep all `speciesSlug`, chapter `id`, specimen `id`, mediaAsset `id`, taxonomic binomials, specimen catalog numbers (e.g., FMNH PR 2081), numeric values, and scientific units (`Ma`, `kN`, `m`, `%`) exact.',
     '2. Preserve uncertainty and hedging parity: `uncertain`, `inferred`, or hedged claims in English MUST keep Spanish hedging markers (e.g., `incierto`, `posiblemente`, `podría`, `se estima`, `hipótesis`, `sugiere`, `aproximadamente`) and NEVER shift into absolutist phrasing (`definitivamente`, `sin duda`, `confirmado`, `es un hecho`, `indiscutiblemente`).',
-    '3. Preserve exact array order and lengths for `story.chapters`, `claims`, `specimens`, `mediaAssets`, and kind-specific sub-arrays. Set unused chapter-kind fields to `null`.',
+    '3. Preserve exact array order and lengths for `summary.quickStats`, `story.heroWidgets`, `story.chapters`, `claims`, `widgets`, `specimens`, `mediaAssets`, and kind-specific sub-arrays. Set unused chapter-kind and widget-kind payload fields to `null`. Keep `wowFact`, `quickStats`, `shortTitle`, and widget labels/analogies concise and natural in Spanish.',
     '4. Output ONLY valid JSON conforming strictly to StrictSpanishLocalizationSchema.',
     '',
     JSON.stringify(sourcePayload, null, 2),
@@ -1720,6 +2604,162 @@ function withOptionalEs(
 ): LocalizedText | undefined {
   if (!text) return undefined;
   return withEs(text, esValue, fieldPath);
+}
+
+function applySpanishToWidgets(
+  enWidgets: StoryWidget[] | undefined,
+  esWidgets: readonly StrictStoryWidgetLocalization[] | null,
+  labelPrefix: string
+): StoryWidget[] | undefined {
+  if (!enWidgets || enWidgets.length === 0) return enWidgets;
+  if (!esWidgets) {
+    throw new Error(`Missing Spanish translations for "${labelPrefix}".`);
+  }
+  const byId = new Map(esWidgets.map((w) => [w.id, w]));
+  return enWidgets.map((widget, wIdx) => {
+    const tr = byId.get(widget.id);
+    if (!tr) {
+      throw new Error(`Missing Spanish translation for widget "${widget.id}".`);
+    }
+    const wPath = `${labelPrefix}[${wIdx}]`;
+    switch (widget.kind) {
+      case 'scale_comparison':
+        if (!tr.scaleComparison) {
+          throw new Error(`Missing scaleComparison translation for "${wPath}".`);
+        }
+        return {
+          ...widget,
+          title: withEs(widget.title, tr.scaleComparison.title, `${wPath}.title`),
+          analogyText: withEs(
+            widget.analogyText,
+            tr.scaleComparison.analogyText,
+            `${wPath}.analogyText`
+          ),
+          note: withOptionalEs(widget.note, tr.scaleComparison.note, `${wPath}.note`),
+        };
+      case 'range_meter':
+        if (!tr.rangeMeter) {
+          throw new Error(`Missing rangeMeter translation for "${wPath}".`);
+        }
+        return {
+          ...widget,
+          title: withEs(widget.title, tr.rangeMeter.title, `${wPath}.title`),
+          entries: widget.entries.map((entry, k) => ({
+            ...entry,
+            label: withEs(
+              entry.label,
+              tr.rangeMeter!.entries[k]?.label ?? null,
+              `${wPath}.entries[${k}].label`
+            ),
+            analogy: withOptionalEs(
+              entry.analogy,
+              tr.rangeMeter!.entries[k]?.analogy ?? null,
+              `${wPath}.entries[${k}].analogy`
+            ),
+            sourceNote: withOptionalEs(
+              entry.sourceNote,
+              tr.rangeMeter!.entries[k]?.sourceNote ?? null,
+              `${wPath}.entries[${k}].sourceNote`
+            ),
+          })),
+          note: withOptionalEs(widget.note, tr.rangeMeter.note, `${wPath}.note`),
+        };
+      case 'growth_arc':
+        if (!tr.growthArc) {
+          throw new Error(`Missing growthArc translation for "${wPath}".`);
+        }
+        return {
+          ...widget,
+          title: withEs(widget.title, tr.growthArc.title, `${wPath}.title`),
+          unitLabel: withEs(
+            widget.unitLabel,
+            tr.growthArc.unitLabel,
+            `${wPath}.unitLabel`
+          ),
+          stages: widget.stages.map((stage, k) => ({
+            ...stage,
+            label: withEs(
+              stage.label,
+              tr.growthArc!.stages[k]?.label ?? null,
+              `${wPath}.stages[${k}].label`
+            ),
+            ageLabel: withOptionalEs(
+              stage.ageLabel,
+              tr.growthArc!.stages[k]?.ageLabel ?? null,
+              `${wPath}.stages[${k}].ageLabel`
+            ),
+            sizeLabel: withEs(
+              stage.sizeLabel,
+              tr.growthArc!.stages[k]?.sizeLabel ?? null,
+              `${wPath}.stages[${k}].sizeLabel`
+            ),
+            detail: withEs(
+              stage.detail,
+              tr.growthArc!.stages[k]?.detail ?? null,
+              `${wPath}.stages[${k}].detail`
+            ),
+          })),
+          debateNote: withOptionalEs(
+            widget.debateNote,
+            tr.growthArc.debateNote,
+            `${wPath}.debateNote`
+          ),
+        };
+      case 'completeness_matrix':
+        if (!tr.completenessMatrix) {
+          throw new Error(`Missing completenessMatrix translation for "${wPath}".`);
+        }
+        return {
+          ...widget,
+          title: withEs(widget.title, tr.completenessMatrix.title, `${wPath}.title`),
+          specimenLabel: withOptionalEs(
+            widget.specimenLabel,
+            tr.completenessMatrix.specimenLabel,
+            `${wPath}.specimenLabel`
+          ),
+          zones: widget.zones.map((zone, k) => ({
+            ...zone,
+            note: withOptionalEs(
+              zone.note,
+              tr.completenessMatrix!.zones[k]?.note ?? null,
+              `${wPath}.zones[${k}].note`
+            ),
+          })),
+          summaryNote: withOptionalEs(
+            widget.summaryNote,
+            tr.completenessMatrix.summaryNote,
+            `${wPath}.summaryNote`
+          ),
+        };
+      case 'reveal_card':
+        if (!tr.revealCard) {
+          throw new Error(`Missing revealCard translation for "${wPath}".`);
+        }
+        return {
+          ...widget,
+          prompt: withEs(widget.prompt, tr.revealCard.prompt, `${wPath}.prompt`),
+          reveal: withEs(widget.reveal, tr.revealCard.reveal, `${wPath}.reveal`),
+          analogy: withOptionalEs(
+            widget.analogy,
+            tr.revealCard.analogy,
+            `${wPath}.analogy`
+          ),
+        };
+      case 'stat_callout':
+        if (!tr.statCallout) {
+          throw new Error(`Missing statCallout translation for "${wPath}".`);
+        }
+        return {
+          ...widget,
+          headline: withEs(
+            widget.headline,
+            tr.statCallout.headline,
+            `${wPath}.headline`
+          ),
+          subtext: withEs(widget.subtext, tr.statCallout.subtext, `${wPath}.subtext`),
+        };
+    }
+  });
 }
 
 export function applySpanishLocalizationToBundleContent(
@@ -1748,6 +2788,34 @@ export function applySpanishLocalizationToBundleContent(
     'summary.cladeLabel'
   );
   summary.hook = withEs(summary.hook, translations.summary.hook, 'summary.hook');
+  summary.wowFact = withOptionalEs(
+    summary.wowFact,
+    translations.summary.wowFact,
+    'summary.wowFact'
+  );
+  if (summary.quickStats && summary.quickStats.length > 0) {
+    if (!translations.summary.quickStats) {
+      throw new Error('Missing Spanish translations for "summary.quickStats".');
+    }
+    summary.quickStats = summary.quickStats.map((stat, k) => ({
+      ...stat,
+      label: withEs(
+        stat.label,
+        translations.summary.quickStats![k]?.label ?? null,
+        `summary.quickStats[${k}].label`
+      ),
+      value: withEs(
+        stat.value,
+        translations.summary.quickStats![k]?.value ?? null,
+        `summary.quickStats[${k}].value`
+      ),
+      analogy: withOptionalEs(
+        stat.analogy,
+        translations.summary.quickStats![k]?.analogy ?? null,
+        `summary.quickStats[${k}].analogy`
+      ),
+    }));
+  }
   summary.distinguishingFeature = withEs(
     summary.distinguishingFeature,
     translations.summary.distinguishingFeature,
@@ -1774,6 +2842,11 @@ export function applySpanishLocalizationToBundleContent(
     translations.story.overview,
     'story.overview'
   );
+  story.heroWidgets = applySpanishToWidgets(
+    story.heroWidgets,
+    translations.story.heroWidgets,
+    'story.heroWidgets'
+  );
 
   const chapterById = new Map(
     translations.story.chapters.map((chapter) => [chapter.id, chapter])
@@ -1792,16 +2865,32 @@ export function applySpanishLocalizationToBundleContent(
       ),
     }));
     const title = withEs(chapter.title, tr.title, `story.chapters.${chapter.id}.title`);
+    const shortTitle = withOptionalEs(
+      chapter.shortTitle,
+      tr.shortTitle,
+      `story.chapters.${chapter.id}.shortTitle`
+    );
     const summaryText = withEs(
       chapter.summary,
       tr.summary,
       `story.chapters.${chapter.id}.summary`
     );
+    const widgets = applySpanishToWidgets(
+      chapter.widgets,
+      tr.widgets,
+      `story.chapters.${chapter.id}.widgets`
+    );
+
+    const optionalFields = {
+      ...(shortTitle ? { shortTitle } : {}),
+      ...(widgets ? { widgets } : {}),
+    };
 
     switch (chapter.kind) {
       case 'narrative':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1810,6 +2899,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'comparison':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1835,6 +2925,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'evidence_breakdown':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1857,6 +2948,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'timeline_sequence':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1877,6 +2969,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'ontogeny':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1902,6 +2995,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'biomechanics':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1927,6 +3021,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'ecology':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1939,6 +3034,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'fossil_evidence':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
@@ -1956,6 +3052,7 @@ export function applySpanishLocalizationToBundleContent(
       case 'adaptive_trait':
         return {
           ...chapter,
+          ...optionalFields,
           title,
           summary: summaryText,
           claims,
