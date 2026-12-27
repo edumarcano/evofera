@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "0208ac625c2622da52fb0ef982828ae7b046188f2b226c088d34415c78d68e33",
+  "localizedBundleDigest": "c7b9de650445f770935aa456e7c702d654eae386997781f52c46de609c14180c",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -27,16 +27,55 @@
       "morrison-basin"
     ],
     "hook": {
-      "en": "How did Allosaurus pull flesh from a carcass? A distinctive muscle attachment at the back of its skull offers a clue.",
-      "es": "¿Cómo arrancaba Allosaurus la carne de un cadáver? Una inserción muscular distintiva en la parte posterior del cráneo ofrece una pista."
+      "en": "Allosaurus fragilis probably tore flesh from a carcass with a powerful backward pull of its head.",
+      "es": "Allosaurus fragilis probablemente arrancaba carne de un cadáver al tirar de la cabeza con fuerza hacia atrás."
     },
+    "wowFact": {
+      "en": "Allosaurus likely used an unusually low neck-muscle attachment to snap its head downward more than twice as fast as a typical setup, pulling flesh straight back instead of shaking prey side to side.",
+      "es": "Allosaurus probablemente aprovechaba una inserción inusualmente baja de un músculo del cuello para lanzar la cabeza hacia abajo más del doble de rápido que una disposición típica, arrancando carne hacia atrás en lugar de sacudir a la presa de lado a lado."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Peak growth",
+          "es": "Crecimiento máximo"
+        },
+        "value": {
+          "en": "148 kg per year",
+          "es": "148 kg por año"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Age at peak growth",
+          "es": "Edad de crecimiento máximo"
+        },
+        "value": {
+          "en": "15 years",
+          "es": "15 años"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Skeletal maturity",
+          "es": "Madurez esquelética"
+        },
+        "value": {
+          "en": "22 years in one individual",
+          "es": "22 años en un individuo"
+        },
+        "evidenceLevel": "model_reconstruction"
+      }
+    ],
     "distinguishingFeature": {
-      "en": "Allosaurus fragilis had horns on the lacrimal bones above its eyes and a distinctive S-shaped lower edge to its cheekbone. It lacked the elongated nasolacrimal crests of Allosaurus jimmadseni.",
-      "es": "Allosaurus fragilis tenía cuernos en los huesos lagrimales, por encima de los ojos, y un borde inferior distintivo, curvado en forma de S, en el hueso yugal. Carecía de las crestas nasolagrimales alargadas de Allosaurus jimmadseni."
+      "en": "An unusually low neck-muscle attachment helped Allosaurus drive its head downward. Its cheekbone also had a distinctive S-shaped lower edge.",
+      "es": "Una inserción inusualmente baja de un músculo del cuello ayudaba a Allosaurus a impulsar la cabeza hacia abajo. El borde inferior de su pómulo también tenía una distintiva forma de S."
     },
     "ecologicalSummary": {
-      "en": "This large carnivorous theropod inhabited the Late Jurassic Morrison region of western North America. Models suggest that it could use its neck to pull flesh from a carcass and its hands to grasp prey close to its chest.",
-      "es": "Este gran terópodo carnívoro habitó la región de Morrison, en el oeste de América del Norte, durante el Jurásico tardío. Los modelos sugieren que podría haber usado el cuello para arrancar carne de un cadáver y las manos para sujetar presas cerca del pecho."
+      "en": "A large carnivore of the Late Jurassic Morrison Formation, Allosaurus probably hunted actively and may also have scavenged. Healed fractures show that some individuals survived serious injuries.",
+      "es": "Un gran carnívoro de la Formación Morrison del Jurásico tardío, Allosaurus probablemente cazaba activamente y quizá también carroñeaba. Las fracturas cicatrizadas muestran que algunos individuos sobrevivieron a lesiones graves."
     },
     "heroMediaId": "allosaurus-fragilis-paleoart",
     "scientificEvaluation": {
@@ -77,88 +116,41 @@
         "en": "The 155–148 Ma interval is the regional display window. The independent PBDB extract spans 154.8–143.1 Ma in aggregate. Neither establishes presence at exactly 150 Ma, the age selected for the map. The replacement API endpoint could not be independently retrieved during revision. The hero image is a provisional artistic reconstruction credited to Evofera Concept Illustration (Reference-Guided), with a declared CC BY 4.0 license. Its visual accuracy, creation record and licensing authority remain unverified.",
         "es": "El intervalo de 155–148 Ma corresponde a la ventana temporal de la representación regional. El extracto independiente de PBDB abarca en conjunto 154.8–143.1 Ma. Ninguno de los dos establece presencia exactamente en 150 Ma, la edad seleccionada para el mapa. No se pudo recuperar de forma independiente el endpoint de reemplazo de la API durante la revisión. La imagen principal es una reconstrucción artística provisional acreditada a Evofera Concept Illustration (Reference-Guided), con una licencia CC BY 4.0 declarada. Su precisión visual, registro de creación y autoridad de licencia siguen sin verificarse."
       }
-    },
-    "wowFact": {
-      "en": "A low muscle attachment at the back of Allosaurus’s skull gave it more than twice the downward head acceleration of a control model—built to pull flesh straight back.",
-      "es": "Una inserción muscular baja atrás del cráneo daba a Allosaurus más del doble de aceleración descendente que el modelo de control, ideal para arrancar carne tirando hacia atrás."
-    },
-    "quickStats": [
-      {
-        "label": {
-          "en": "Head pull model",
-          "es": "Modelo de tirón"
-        },
-        "value": {
-          "en": "> 2× accel.",
-          "es": "> 2× aceler."
-        },
-        "analogy": {
-          "en": "Vs. control neck model",
-          "es": "Frente a modelo control"
-        },
-        "evidenceLevel": "model_reconstruction"
-      },
-      {
-        "label": {
-          "en": "Morrison records",
-          "es": "Registros Morrison"
-        },
-        "value": {
-          "en": "29 occ.",
-          "es": "29 registros"
-        },
-        "analogy": {
-          "en": "PBDB U.S. extract",
-          "es": "Extracto PBDB (EE. UU.)"
-        },
-        "evidenceLevel": "observed"
-      },
-      {
-        "label": {
-          "en": "Nasal cavities",
-          "es": "Cavidades nasales"
-        },
-        "value": {
-          "en": "2 vs. 3",
-          "es": "2 frente a 3"
-        },
-        "analogy": {
-          "en": "Asymmetric in USNM 4734",
-          "es": "Asimétricas en USNM 4734"
-        },
-        "evidenceLevel": "observed"
-      }
-    ]
+    }
   },
   "story": {
     "speciesSlug": "allosaurus-fragilis",
     "subtitle": {
-      "en": "An S-curved cheek, a snapping neck, and a case of mistaken identity",
-      "es": "Un yugal curvo, un cuello potente y un caso de identidad fósil"
+      "en": "A powerful downward stroke, a backward pull and a lifetime of injuries",
+      "es": "Un potente golpe hacia abajo, un tirón hacia atrás y toda una vida de lesiones"
     },
     "overview": {
-      "en": "Look under an Allosaurus fragilis eye and an S-shaped cheekbone sets it apart from its close cousin. Behind the skull, neck-muscle simulations explain how this Jurassic hunter stripped flesh from bone.",
-      "es": "Bajo el ojo de Allosaurus fragilis, un hueso yugal en forma de S lo distingue de su pariente cercano. Detrás del cráneo, simulaciones musculares explican cómo arrancaba carne."
+      "en": "Allosaurus fragilis could bring its head down rapidly and probably stripped flesh by pulling backward, much as birds of prey do today. Its bones also record a much slower transformation. Growth accelerated into the teenage years, limb proportions changed, and some individuals survived repeated fractures. Together, these clues reveal how a large Jurassic predator fed, grew and endured the hazards of finding food.",
+      "es": "Allosaurus fragilis podía bajar la cabeza con rapidez y probablemente arrancaba carne tirando hacia atrás, como hacen hoy las aves rapaces. Sus huesos también registran una transformación mucho más lenta. El crecimiento se aceleraba durante la adolescencia, las proporciones de las extremidades cambiaban y algunos individuos sobrevivieron a fracturas repetidas. En conjunto, estas pistas revelan cómo un gran depredador jurásico se alimentaba, crecía y afrontaba los peligros de encontrar comida."
     },
     "chapters": [
       {
         "id": "allosaurus-slash-and-neck-mechanics",
         "title": {
-          "en": "Built to yank backward, not shake sideways",
-          "es": "Hecho para tirar hacia atrás, no sacudir"
+          "en": "How Allosaurus pulled flesh free",
+          "es": "Cómo Allosaurus arrancaba la carne"
+        },
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Alimentación"
         },
         "summary": {
-          "en": "CT-based simulations suggest Allosaurus drove its head down and pulled straight back to strip flesh—while joint models suggest its hands could grip prey near its chest.",
-          "es": "Las simulaciones por tomografía sugieren que bajaba la cabeza y tiraba hacia atrás para desgarrar carne, y modelos articulares sugieren que podía sujetar presas cerca del pecho."
+          "en": "Allosaurus probably lowered its head and pulled backward to strip flesh from a carcass. A neck muscle attached unusually low on the skull, giving it a mechanical advantage when bending the head downward. The bones of the cheek fitted tightly together and probably allowed little movement between them.\n\nA simulation of the head and neck favored a backward pull like that of a bird of prey. Another clue comes from a natural cast of the skull’s interior in Allosaurus fragilis, which preserves the complete vestibular apparatus, the part of the inner ear associated with balance.",
+          "es": "Allosaurus probablemente bajaba la cabeza y tiraba hacia atrás para arrancar carne de un cadáver. Un músculo del cuello se insertaba en una posición inusualmente baja del cráneo, lo que le daba una ventaja mecánica al inclinar la cabeza hacia abajo. Los huesos del pómulo encajaban estrechamente y probablemente permitían poco movimiento entre sí.\n\nUna simulación de la cabeza y el cuello favoreció un tirón hacia atrás, como el de un ave rapaz. Otra pista proviene de un molde natural del interior del cráneo de Allosaurus fragilis, que conserva completo el aparato vestibular, la parte del oído interno relacionada con el equilibrio."
         },
         "claims": [
           {
             "text": {
-              "en": "The modeled neck mechanics suggest that Allosaurus could have pulled its head backward to strip flesh from a carcass. The researchers considered this more likely than feeding by shaking the head from side to side.",
-              "es": "La mecánica del cuello modelada sugiere que Allosaurus podría haber tirado de la cabeza hacia atrás para arrancar carne de un cadáver. Los investigadores consideraron que esto era más probable que alimentarse sacudiendo la cabeza de lado a lado."
+              "en": "In the Allosaurus feeding model, the low attachment of the longissimus capitis superficialis muscle produced more than twice the downward rotational acceleration of a control attachment beside the occipital condyle.",
+              "es": "En el modelo de alimentación de Allosaurus, la inserción baja del músculo longissimus capitis superficialis produjo más del doble de aceleración rotacional hacia abajo que una inserción de control junto al cóndilo occipital."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
             "citations": [
               {
                 "label": "Snively et al., 2013",
@@ -169,16 +161,81 @@
           },
           {
             "text": {
-              "en": "In a separate study of Allosaurus fragilis, the reconstructed ranges of motion of the fingers and shoulders suggested that the hands could grasp prey near the chest or beneath the neck. An abnormal right shoulder complicates the interpretation of this individual's reach.",
-              "es": "En un estudio aparte de Allosaurus fragilis, los rangos de movimiento reconstruidos de los dedos y los hombros sugirieron que las manos podrían haber sujetado presas cerca del pecho o debajo del cuello. Una anomalía en el hombro derecho complica la interpretación del alcance de este individuo."
+              "en": "The model favors stripping flesh by retracting the head, as birds of prey do, over the side-to-side shaking used by crocodilians.",
+              "es": "El modelo favorece arrancar la carne al retraer la cabeza, como hacen las aves rapaces, por encima del movimiento de sacudida lateral que usan los crocodilianos."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Liang et al., 2024",
-                "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
-                "year": 2024
+                "label": "Snively et al., 2013",
+                "url": "https://doi.org/10.26879/338",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The expanded front of the cheekbone overlaps the lacrimal and forms part of the opening in front of the eye socket.",
+              "es": "La parte anterior ensanchada del pómulo se superpone al lacrimal y forma parte de la abertura situada delante de la órbita."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Evers et al., 2020",
+                "url": "https://doi.org/10.7717/peerj.8493",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The intricate contacts between the cheekbone, upper jaw and lacrimal probably permitted little or no movement.",
+              "es": "Los intrincados contactos entre el pómulo, la mandíbula superior y el lacrimal probablemente permitían poco o ningún movimiento."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Evers et al., 2020",
+                "url": "https://doi.org/10.7717/peerj.8493",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A natural endocast of Allosaurus fragilis preserves the complete vestibular apparatus. CT scans also revealed internal structures that may represent blood vessels and a cast of the brain.",
+              "es": "Un endomolde natural de Allosaurus fragilis conserva completo el aparato vestibular. Las tomografías computarizadas también revelaron estructuras internas que podrían representar vasos sanguíneos y un molde del cerebro."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Rogers, 1998",
+                "url": "https://doi.org/10.1016/s0896-6273(00)80585-1",
+                "year": 1998
+              },
+              {
+                "label": "Rogers, 1999",
+                "url": "https://doi.org/10.1002/(sici)1097-0185(19991015)257:5<162::aid-ar5>3.0.co;2-w",
+                "year": 1999
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Rogers interpreted aspects of the endocast as evidence that the neurobiology of Allosaurus resembled that of living crocodilians.",
+              "es": "Rogers interpretó ciertos aspectos del endomolde como evidencia de que la neurobiología de Allosaurus se parecía a la de los crocodilianos actuales."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Rogers, 1998",
+                "url": "https://doi.org/10.1016/s0896-6273(00)80585-1",
+                "year": 1998
               }
             ]
           }
@@ -191,143 +248,338 @@
               "es": "Aceleración descendente de la cabeza"
             },
             "value": {
-              "en": "More than twice the acceleration of the control model",
-              "es": "Más del doble de la aceleración del modelo de control"
+              "en": "More than twice the control value",
+              "es": "Más del doble del valor de control"
             },
             "method": {
-              "en": "Snively and colleagues used CT scans and reconstructed soft tissues to simulate head and neck movement. They compared the low attachment of a neck muscle in Allosaurus with an alternative attachment beside the joint connecting the skull to the neck.",
-              "es": "Snively y sus colegas usaron tomografías computarizadas y tejidos blandos reconstruidos para simular el movimiento de la cabeza y el cuello. Compararon la inserción baja de un músculo del cuello en Allosaurus con una inserción alternativa junto a la articulación que conecta el cráneo con el cuello."
+              "en": "Multibody dynamics simulation comparing the low muscle attachment with a control position beside the occipital condyle.",
+              "es": "Simulación de dinámica multicuerpo que compara la inserción muscular baja con una posición de control junto al cóndilo occipital."
             },
             "evidenceLevel": "model_reconstruction"
           }
-        ],
-        "shortTitle": {
-          "en": "Feeding",
-          "es": "Alimentación"
+        ]
+      },
+      {
+        "id": "growing-fast-and-living-hard",
+        "title": {
+          "en": "Growing fast and surviving injury",
+          "es": "Crecer rápido y sobrevivir a las lesiones"
         },
-        "widgets": [
+        "shortTitle": {
+          "en": "Growth",
+          "es": "Crecimiento"
+        },
+        "summary": {
+          "en": "As Allosaurus grew, its thighbones lengthened faster in proportion to its upper arms, forearms and shins. One reconstruction puts its fastest weight gain at age 15, when it added an estimated 148 kilograms in a year. Individuals varied in how they grew.\n\nAt Cleveland-Lloyd Dinosaur Quarry, growth marks in one shinbone suggest skeletal maturity at 22 and death around 26. Zinc was more concentrated in fast-growing bone. Other skeletons record the hazards of growing up, from injuries in the subadult MOR 693 to healed fractures in a probable adult.",
+          "es": "A medida que Allosaurus crecía, sus fémures se alargaban más rápido, en proporción, que sus brazos, antebrazos y tibias. Una reconstrucción sitúa el mayor aumento de peso a los 15 años, cuando sumaba un estimado de 148 kilogramos en un año. El crecimiento variaba entre individuos.\n\nEn la cantera de dinosaurios de Cleveland-Lloyd, las marcas de crecimiento en una tibia sugieren madurez esquelética a los 22 años y muerte alrededor de los 26. El zinc estaba más concentrado en el hueso de crecimiento rápido. Otros esqueletos registran los peligros de crecer, desde las lesiones del subadulto MOR 693 hasta fracturas cicatrizadas en un probable adulto."
+        },
+        "claims": [
           {
-            "id": "allosaurus-neck-vs-shake-reveal",
-            "kind": "reveal_card",
-            "mode": "question",
-            "prompt": {
-              "en": "Did Allosaurus shake its head side to side to tear meat?",
-              "es": "¿Sacudía Allosaurus la cabeza de lado a lado para desgarrar?"
-            },
-            "reveal": {
-              "en": "Models favor a backward pull instead. A low-anchored neck muscle produced more than double the downward head acceleration of the control setup.",
-              "es": "Los modelos favorecen un tirón hacia atrás. Un músculo cervical anclado bajo generaba más del doble de aceleración descendente que el modelo control."
+            "text": {
+              "en": "A reconstructed Allosaurus growth curve places peak mass gain at 148 kilograms per year at age 15.",
+              "es": "Una curva de crecimiento reconstruida para Allosaurus sitúa el aumento máximo de masa en 148 kilogramos por año, a los 15 años."
             },
             "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Snively et al., 2013",
-                "url": "https://doi.org/10.26879/338",
-                "year": 2013
+                "label": "Bybee, Lee and Lamm, 2006",
+                "url": "https://doi.org/10.1002/jmor.10406",
+                "year": 2006
               }
             ]
           },
           {
-            "id": "allosaurus-hands-reveal",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "How useful were Allosaurus’s three-fingered hands?",
-              "es": "¿Qué tan útiles eran las manos de tres dedos de Allosaurus?"
+            "text": {
+              "en": "The largest individuals in the original bone-section sample were estimated to be 13 to 19 years old. Larger bones suggested an upper age limit of 22 to 28 years.",
+              "es": "Se estimó que los individuos más grandes de la muestra original de cortes óseos tenían entre 13 y 19 años. Los huesos de mayor tamaño sugirieron un límite de edad superior de entre 22 y 28 años."
             },
-            "reveal": {
-              "en": "Joint-motion models show its fingers and shoulders could clutch prey near its chest or under its neck—though an injured right shoulder in the studied fossil limits exact reach.",
-              "es": "Los modelos de movimiento muestran que sus dedos y hombros podían sujetar presas cerca del pecho o bajo el cuello, aunque un hombro lesionado complica el alcance exacto."
-            },
-            "evidenceLevel": "inferred",
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Liang et al., 2024",
-                "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
-                "year": 2024
+                "label": "Bybee, Lee and Lamm, 2006",
+                "url": "https://doi.org/10.1002/jmor.10406",
+                "year": 2006
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The humerus, ulna and tibia increased in length more slowly relative to the femur as Allosaurus grew.",
+              "es": "A medida que Allosaurus crecía, el húmero, el cúbito y la tibia aumentaban su longitud más lentamente que el fémur."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Bybee, Lee and Lamm, 2006",
+                "url": "https://doi.org/10.1002/jmor.10406",
+                "year": 2006
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Growth markings from a large Cleveland-Lloyd thighbone support a range of individual growth rates within Allosaurus fragilis.",
+              "es": "Las marcas de crecimiento de un fémur grande de Cleveland-Lloyd respaldan la existencia de distintas tasas de crecimiento individual en Allosaurus fragilis."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Ferrante et al., 2021",
+                "url": "https://doi.org/10.3389/feart.2021.641060",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Reconstructing missing growth marks in a Cleveland-Lloyd shinbone yielded an estimated age of 22 years at skeletal maturity and approximately 26 years at death for that individual.",
+              "es": "La reconstrucción de las marcas de crecimiento faltantes en una tibia de Cleveland-Lloyd dio una edad estimada de 22 años al alcanzar la madurez esquelética y de aproximadamente 26 años al morir ese individuo."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Ferrante et al., 2021",
+                "url": "https://doi.org/10.3389/feart.2021.641060",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The shinbone contained higher concentrations of zinc in rapidly growing zones than in slower-growing bands.",
+              "es": "La tibia contenía concentraciones más altas de zinc en las zonas de crecimiento rápido que en las bandas de crecimiento más lento."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Ferrante et al., 2021",
+                "url": "https://doi.org/10.3389/feart.2021.641060",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Hanna described abnormalities in the subadult Allosaurus specimen MOR 693, including five back ribs, several vertebrae and bones of the hand and feet.",
+              "es": "Hanna describió anomalías en el ejemplar subadulto de Allosaurus MOR 693, entre ellas cinco costillas dorsales, varias vértebras y huesos de las manos y los pies."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Hanna, 2002",
+                "url": "https://doi.org/10.1671/0272-4634(2002)022[0076:MIAIIA]2.0.CO;2",
+                "year": 2002
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A probable adult Allosaurus from Wyoming showed healing in nearly every bone identified as having suffered traumatic injury. A pelvic fracture may have been fatal.",
+              "es": "Un probable adulto de Allosaurus de Wyoming presentaba cicatrización en casi todos los huesos identificados como afectados por lesiones traumáticas. Una fractura de la pelvis pudo haber sido mortal."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Foth et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.940",
+                "year": 2015
               }
             ]
           }
-        ]
+        ],
+        "kind": "narrative",
+        "body": {
+          "en": "As Allosaurus grew, its thighbones lengthened faster in proportion to its upper arms, forearms and shins. One reconstruction puts its fastest weight gain at age 15, when it added an estimated 148 kilograms in a year. Individuals varied in how they grew.\n\nAt Cleveland-Lloyd Dinosaur Quarry, growth marks in one shinbone suggest skeletal maturity at 22 and death around 26. Zinc was more concentrated in fast-growing bone. Other skeletons record the hazards of growing up, from injuries in the subadult MOR 693 to healed fractures in a probable adult.",
+          "es": "As Allosaurus grew, its thighbones lengthened faster in proportion to its upper arms, forearms and shins. One reconstruction puts its fastest weight gain at age 15, when it added an estimated 148 kilograms in a year. Individuals varied in how they grew.\n\nAt Cleveland-Lloyd Dinosaur Quarry, growth marks in one shinbone suggest skeletal maturity at 22 and death around 26. Zinc was more concentrated in fast-growing bone. Other skeletons record the hazards of growing up, from injuries in the subadult MOR 693 to healed fractures in a probable adult."
+        }
       },
       {
-        "id": "morrison-floodplain-guild",
+        "id": "morrison-predator-guild",
         "title": {
-          "en": "Sharing the Morrison map",
-          "es": "Compartir el mapa de Morrison"
+          "en": "The hazards of finding a meal",
+          "es": "Los peligros de conseguir alimento"
+        },
+        "shortTitle": {
+          "en": "Ecology",
+          "es": "Ecología"
         },
         "summary": {
-          "en": "Both Allosaurus fragilis and Stegosaurus stenops come from Morrison beds deposited over millions of years—overlapping regionally, though exact timing still needs tighter layering.",
-          "es": "Tanto Allosaurus fragilis como Stegosaurus stenops provienen de estratos de Morrison acumulados durante millones de años: coinciden en región, no aún en fecha exacta."
+          "en": "Allosaurus probably pursued prey and competed for carcasses in the Late Jurassic Morrison landscape. Either activity could bring a predator into dangerous contact with another animal. Competition for mates or territory offered further opportunities for injury.\n\nIn one Wyoming skeleton, injuries to the left shoulder blade and ribs line up closely enough to suggest a single accident. Both areas show healing. Repeated injuries support an active predatory lifestyle, while scavenging may have helped an injured Allosaurus survive between successful hunts.",
+          "es": "Allosaurus probablemente perseguía presas y competía por cadáveres en el paisaje de Morrison del Jurásico tardío. Cualquiera de estas actividades podía poner al depredador en contacto peligroso con otro animal. La competencia por parejas o territorio ofrecía otras oportunidades para lesionarse.\n\nEn un esqueleto de Wyoming, las lesiones del omóplato izquierdo y las costillas están tan alineadas que sugieren un solo accidente. Ambas zonas muestran cicatrización. Las lesiones repetidas respaldan un estilo de vida depredador activo, mientras que carroñear quizá ayudaba a un Allosaurus herido a sobrevivir entre cacerías exitosas."
         },
         "claims": [
           {
             "text": {
-              "en": "Separate fossil records suggest that Allosaurus fragilis and Stegosaurus stenops may have overlapped in the Morrison region. The available records do not establish that they lived together throughout the 155–148 Ma display interval.",
-              "es": "Registros fósiles separados sugieren que Allosaurus fragilis y Stegosaurus stenops podrían haber coincidido en la región de Morrison. Los registros disponibles no establecen que vivieran juntos durante todo el intervalo de representación de 155–148 Ma."
+              "en": "Allosaurus remains are abundant in the Late Jurassic Morrison Formation of the western United States.",
+              "es": "Los restos de Allosaurus son abundantes en la Formación Morrison del Jurásico tardío, en el oeste de Estados Unidos."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Paleobiology Database, 2026",
-                "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Allosaurus%20fragilis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
-                "year": 2026
-              },
-              {
-                "label": "Galton, 2020",
-                "url": "https://zenodo.org/records/4460690",
+                "label": "Evers et al., 2020",
+                "url": "https://doi.org/10.7717/peerj.8493",
                 "year": 2020
               }
             ]
-          }
-        ],
-        "kind": "ecology",
-        "coexistingTaxaNote": {
-          "en": "The Colorado Stegosaurus holotype and Morrison Allosaurus finds share a basin, not yet a proven single moment. Tighter rock-layer correlations are needed to show direct encounters.",
-          "es": "El holotipo de Stegosaurus en Colorado y los fósiles de Allosaurus comparten cuenca, aunque falta afinar los estratos para demostrar un encuentro concreto."
-        },
-        "linkedSpeciesSlugs": [
-          "stegosaurus-stenops"
-        ],
-        "shortTitle": {
-          "en": "Habitat",
-          "es": "Hábitat"
-        },
-        "widgets": [
+          },
           {
-            "id": "allosaurus-morrison-stat",
-            "kind": "stat_callout",
-            "headline": {
-              "en": "29 occurrences",
-              "es": "29 registros"
+            "text": {
+              "en": "The frequency of traumatic injuries in Allosaurus supports an active predatory lifestyle.",
+              "es": "La frecuencia de lesiones traumáticas en Allosaurus respalda un estilo de vida depredador activo."
             },
-            "subtext": {
-              "en": "U.S. Morrison Formation records in the independent PBDB extract (154.8–143.1 Ma aggregate).",
-              "es": "Registros en la Formación Morrison de EE. UU. según el extracto independiente de PBDB (154.8–143.1 Ma en conjunto)."
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Foth et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.940",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Pursuing prey and competing over carcasses, mates or territory are plausible sources of injury in Allosaurus.",
+              "es": "Perseguir presas y competir por cadáveres, parejas o territorio son causas plausibles de lesiones en Allosaurus."
             },
-            "evidenceLevel": "observed"
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Hanna, 2002",
+                "url": "https://doi.org/10.1671/0272-4634(2002)022[0076:MIAIIA]2.0.CO;2",
+                "year": 2002
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The alignment of injuries on the left shoulder blade and ribs of a probable adult suggests that a single traumatic event may have caused them.",
+              "es": "La alineación de las lesiones del omóplato izquierdo y las costillas de un probable adulto sugiere que un solo episodio traumático pudo haberlas causado."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Foth et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.940",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Scavenging, surviving on occasional meals and living in groups are possible explanations for survival after serious injuries. The injuries alone cannot establish which explanation applies.",
+              "es": "Carroñear, sobrevivir con comidas ocasionales y vivir en grupo son posibles explicaciones de la supervivencia tras lesiones graves. Las lesiones por sí solas no permiten determinar cuál explicación corresponde."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Foth et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.940",
+                "year": 2015
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "narrative",
+        "body": {
+          "en": "Allosaurus probably pursued prey and competed for carcasses in the Late Jurassic Morrison landscape. Either activity could bring a predator into dangerous contact with another animal. Competition for mates or territory offered further opportunities for injury.\n\nIn one Wyoming skeleton, injuries to the left shoulder blade and ribs line up closely enough to suggest a single accident. Both areas show healing. Repeated injuries support an active predatory lifestyle, while scavenging may have helped an injured Allosaurus survive between successful hunts.",
+          "es": "Allosaurus probably pursued prey and competed for carcasses in the Late Jurassic Morrison landscape. Either activity could bring a predator into dangerous contact with another animal. Competition for mates or territory offered further opportunities for injury.\n\nIn one Wyoming skeleton, injuries to the left shoulder blade and ribs line up closely enough to suggest a single accident. Both areas show healing. Repeated injuries support an active predatory lifestyle, while scavenging may have helped an injured Allosaurus survive between successful hunts."
+        }
       },
       {
-        "id": "allosaurus-neotype-record",
+        "id": "neotype-and-allosaurus-species",
         "title": {
-          "en": "How to tell two Allosaurus species apart",
-          "es": "Cómo distinguir dos especies de Allosaurus"
+          "en": "Two species, two different faces",
+          "es": "Dos especies, dos rostros distintos"
+        },
+        "shortTitle": {
+          "en": "Skull clues",
+          "es": "Pistas del cráneo"
         },
         "summary": {
-          "en": "Because the original naming bones were too fragmentary, better skulls like USNM 4734 help separate A. fragilis from its crested cousin, A. jimmadseni.",
-          "es": "Como los huesos originales eran muy fragmentarios, cráneos más completos como USNM 4734 ayudan a separar a A. fragilis de A. jimmadseni."
+          "en": "Allosaurus fragilis had a pronounced S-shaped curve along the underside of its cheekbone. Its relative from the lower Morrison Formation, Allosaurus jimmadseni, had a nearly straight cheek margin and a pair of blade-like ridges running along the sides of its nasal bones. Allosaurus fragilis lacked those conspicuous ridges.\n\nThese differences make a well-preserved skull especially valuable for identifying the species. The original specimen of Allosaurus fragilis was too fragmentary to distinguish it reliably. In 2010, Paul and Carpenter proposed replacing it with a more informative skull and skeleton as the reference for the name.",
+          "es": "Allosaurus fragilis tenía una curva pronunciada en forma de S a lo largo del borde inferior del pómulo. Su pariente de los estratos inferiores de la Formación Morrison, Allosaurus jimmadseni, tenía el borde del pómulo casi recto y un par de crestas afiladas, similares a hojas, a los lados de los huesos nasales. Allosaurus fragilis carecía de esas crestas prominentes.\n\nEstas diferencias hacen que un cráneo bien conservado sea especialmente valioso para identificar la especie. El ejemplar original de Allosaurus fragilis estaba demasiado incompleto para distinguirlo con fiabilidad. En 2010, Paul y Carpenter propusieron reemplazarlo por un cráneo y esqueleto más informativos como referencia para el nombre."
         },
         "claims": [
           {
             "text": {
-              "en": "In 2010, Paul and Carpenter proposed replacing the fragmentary original type specimen of Allosaurus fragilis with a more diagnostic skull and skeleton from the same quarry.",
-              "es": "En 2010, Paul y Carpenter propusieron reemplazar el espécimen tipo original, fragmentario, de Allosaurus fragilis por un cráneo y esqueleto más diagnósticos procedentes de la misma cantera."
+              "en": "Allosaurus fragilis has a pronounced S-shaped lower edge to the cheekbone, whereas the corresponding edge in Allosaurus jimmadseni is nearly straight.",
+              "es": "Allosaurus fragilis tiene un borde inferior del pómulo marcadamente curvo en forma de S, mientras que el borde correspondiente de Allosaurus jimmadseni es casi recto."
             },
             "evidenceLevel": "observed",
-            "verificationState": "provisional",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Chure and Loewen, 2020",
+                "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Allosaurus jimmadseni has paired blade-like ridges on the outer edges of its nasal bones that form a prominent nasolacrimal crest. This crest is absent in Allosaurus fragilis.",
+              "es": "Allosaurus jimmadseni tiene crestas pareadas, afiladas como hojas, en los bordes externos de los huesos nasales, que forman una prominente cresta nasolagrimal. Esta cresta está ausente en Allosaurus fragilis."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Chure and Loewen, 2020",
+                "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Chure and Loewen recognized Allosaurus fragilis and Allosaurus jimmadseni as distinct species in the North American Morrison Formation and described Allosaurus jimmadseni from its lower beds.",
+              "es": "Chure y Loewen reconocieron Allosaurus fragilis y Allosaurus jimmadseni como especies distintas de la Formación Morrison de Norteamérica y describieron Allosaurus jimmadseni a partir de sus estratos inferiores."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Chure and Loewen, 2020",
+                "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The reconstructed skull of USNM PAL 4734 shows the expanded front of the cheekbone extending into the opening ahead of the eye socket.",
+              "es": "El cráneo reconstruido de USNM PAL 4734 muestra cómo la parte anterior ensanchada del pómulo se extiende hacia la abertura situada delante de la órbita."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Evers et al., 2020",
+                "url": "https://doi.org/10.7717/peerj.8493",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Paul and Carpenter proposed replacing the fragmentary original type of Allosaurus fragilis with a diagnostic skull and skeleton to preserve established use of the name.",
+              "es": "Paul y Carpenter propusieron reemplazar el tipo original fragmentario de Allosaurus fragilis por un cráneo y esqueleto con rasgos diagnósticos para preservar el uso establecido del nombre."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
             "citations": [
               {
                 "label": "Paul and Carpenter, 2010",
@@ -335,46 +587,11 @@
                 "year": 2010
               }
             ]
-          },
-          {
-            "text": {
-              "en": "The lower edge of the jugal, or cheekbone, follows a pronounced S-shaped curve in Allosaurus fragilis. In Allosaurus jimmadseni the same edge is nearly straight.",
-              "es": "El borde inferior del yugal, o hueso de la mejilla, presenta una marcada curva en forma de S en Allosaurus fragilis. En Allosaurus jimmadseni, el mismo borde es casi recto."
-            },
-            "evidenceLevel": "observed",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Chure and Loewen, 2020",
-                "url": "https://doi.org/10.7717/peerj.7803",
-                "year": 2020
-              }
-            ]
-          },
-          {
-            "text": {
-              "en": "Both species had lacrimal horns above the eyes. In the full-text diagnosis, Chure and Loewen distinguish Allosaurus jimmadseni by relatively taller lacrimal horns than Allosaurus fragilis and bilateral blade-like crests along the lateral margins of the nasals forming a pronounced nasolacrimal crest that is absent in Allosaurus fragilis.",
-              "es": "Ambas especies tenían cuernos lagrimales por encima de los ojos. En el diagnóstico del texto completo, Chure y Loewen distinguen a Allosaurus jimmadseni por tener cuernos lagrimales relativamente más altos que los de Allosaurus fragilis y crestas bilaterales en forma de hoja a lo largo de los márgenes laterales de los nasales que forman una cresta nasolagrimal pronunciada, ausente en Allosaurus fragilis."
-            },
-            "evidenceLevel": "uncertain",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Chure and Loewen, 2020",
-                "url": "https://doi.org/10.7717/peerj.7803",
-                "year": 2020
-              },
-              {
-                "label": "Chure and Loewen, 2020 (PMC6984342 open-access full text)",
-                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6984342/",
-                "year": 2020
-              }
-            ]
           }
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "USNM 4734 preserves nasal bones with a curious quirk: two hollow air chambers on the right side and three on the left—evidence of natural individual variation.",
+          "en": "USNM 4734 preserves nasal bones with a curious quirk: two hollow air chambers on the right side and three on the left, evidence of natural individual variation.",
           "es": "USNM 4734 conserva huesos nasales con una rareza: dos cavidades de aire a la derecha y tres a la izquierda, señal de variación natural."
         },
         "reconstructedSummary": {
@@ -383,67 +600,7 @@
         },
         "specimenIds": [
           "usnm-4734"
-        ],
-        "shortTitle": {
-          "en": "Fossils",
-          "es": "Fósiles"
-        },
-        "widgets": [
-          {
-            "id": "allosaurus-nasal-asymmetry-stat",
-            "kind": "stat_callout",
-            "headline": {
-              "en": "2 vs. 3 pockets",
-              "es": "2 frente a 3 cavidades"
-            },
-            "subtext": {
-              "en": "Air-filled recesses in the nasal bones of USNM 4734: two on the right, three on the left—no two skulls are strictly identical.",
-              "es": "Recesos neumáticos en los nasales de USNM 4734: dos a la derecha y tres a la izquierda, reflejo de variación individual."
-            },
-            "evidenceLevel": "observed"
-          },
-          {
-            "id": "allosaurus-jimmadseni-reveal",
-            "kind": "reveal_card",
-            "mode": "fun_fact",
-            "prompt": {
-              "en": "What separates A. fragilis from A. jimmadseni?",
-              "es": "¿Qué diferencia a A. fragilis de A. jimmadseni?"
-            },
-            "reveal": {
-              "en": "Look at the cheekbone and brow: A. fragilis has a pronounced S-curved lower jugal edge, while A. jimmadseni has a nearly straight edge, taller lacrimal horns, and paired blade-like nasal crests.",
-              "es": "La mejilla y la frente: A. fragilis tiene un yugal en forma de S, mientras que A. jimmadseni lo tiene casi recto, cuernos lagrimales más altos y crestas nasales en hoja."
-            },
-            "evidenceLevel": "uncertain",
-            "citations": [
-              {
-                "label": "Chure and Loewen, 2020",
-                "url": "https://doi.org/10.7717/peerj.7803",
-                "year": 2020
-              },
-              {
-                "label": "Chure and Loewen, 2020 (PMC6984342 open-access full text)",
-                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6984342/",
-                "year": 2020
-              }
-            ]
-          }
         ]
-      }
-    ],
-    "heroWidgets": [
-      {
-        "id": "allosaurus-neck-accel-stat",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "> 2× acceleration",
-          "es": "> 2× más aceleración"
-        },
-        "subtext": {
-          "en": "Simulated downward head acceleration compared with an alternative neck-muscle placement (Snively et al., 2013).",
-          "es": "Aceleración descendente simulada de la cabeza frente a una inserción muscular alternativa en el cuello (Snively et al., 2013)."
-        },
-        "evidenceLevel": "model_reconstruction"
       }
     ]
   },

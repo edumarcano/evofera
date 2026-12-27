@@ -716,6 +716,27 @@ export function runProvenanceGate(
     }
   });
 
+  // Reject uninformative all-unknown completeness_matrix widgets
+  const checkMatrixWidgets = (
+    widgets: typeof draft.story.heroWidgets,
+    prefix: string
+  ) => {
+    (widgets ?? []).forEach((widget, wIdx) => {
+      if (
+        widget.kind === 'completeness_matrix' &&
+        widget.zones.every((z) => z.status === 'unknown')
+      ) {
+        blockingIssues.push(
+          `${prefix}[${wIdx}] completeness_matrix "${widget.id}" has all zones marked "unknown"; omit the widget or populate verified recovered/partial/missing zones.`
+        );
+      }
+    });
+  };
+  checkMatrixWidgets(draft.story.heroWidgets, 'story.heroWidgets');
+  draft.story.chapters.forEach((chapter, cIdx) => {
+    checkMatrixWidgets(chapter.widgets, `story.chapters[${cIdx}].widgets`);
+  });
+
   const expectedClaimPaths = collectExpectedClaimPaths(draft, mediaAssets);
   const expectedClaimCount = expectedClaimPaths.length;
 

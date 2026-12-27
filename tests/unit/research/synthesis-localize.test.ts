@@ -1709,7 +1709,7 @@ describe('Phase 7 Packet 4: StoryWidget, wowFact, quickStats, and two-tier edito
     ).toThrow(/mass unit "kg"/);
   });
 
-  it('encodes living-animal-first, clean-prose, and recent-evidence rules in synthesis prompts', () => {
+  it('encodes living-animal-first, clean-prose, and recent-evidence rules in synthesis prompts', async () => {
     const prompt = buildSynthesisPrompt(makeSparseDossier());
     expect(prompt).toContain('Living animal first, fossil proof second');
     expect(prompt).toContain('subject is THIS dinosaur itself');
@@ -1717,5 +1717,34 @@ describe('Phase 7 Packet 4: StoryWidget, wowFact, quickStats, and two-tier edito
     expect(prompt).toContain('NEVER use decorative em-dashes');
     expect(prompt).toContain('Evidence-weighted scientific posture');
     expect(prompt).toContain('comparative context, never as direct proof');
+    expect(prompt).toContain('every `reveal_card` MUST deliver a genuinely new fact');
+    expect(prompt).toContain('never emit an all-`unknown` matrix');
+
+    // Provenance gate rejects an all-unknown completeness_matrix widget
+    const { runProvenanceGate } = await import('../../../scripts/research/verify/provenance-gate');
+    const dossier = makeSparseDossier();
+    const { draft } = await synthesizeSpecies(dossier, {
+      runner: new MockHeadlessRunner(() => makeStrictDraft(dossier)),
+    });
+    draft.story.chapters[0] = {
+      ...draft.story.chapters[0]!,
+      widgets: [
+        {
+          id: 'empty-matrix',
+          kind: 'completeness_matrix',
+          title: { en: 'Preserved zones' },
+          zones: [
+            { zone: 'skull', status: 'unknown' },
+            { zone: 'tail', status: 'unknown' },
+            { zone: 'forelimbs', status: 'unknown' },
+          ],
+        },
+      ],
+    };
+    const gate = runProvenanceGate(draft, {
+      groundedSourceUrls: ['https://doi.org/10.1073/pnas.0906911106'],
+    });
+    expect(gate.passed).toBe(false);
+    expect(gate.blockingIssues.some((msg) => /empty-matrix.*all zones marked "unknown"/.test(msg))).toBe(true);
   });
 });

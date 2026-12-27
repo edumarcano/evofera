@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "45739f06fa3f880bd671f10c8567dd7d5ac6f4c8169617dfde3d38439544402a",
+  "localizedBundleDigest": "2c205642ca7194971dfddadbe16e27d2dfe60cd75417fde333321085257b739d",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -27,16 +27,55 @@
       "ischigualasto-basin"
     ],
     "hook": {
-      "en": "A skull and limb bones from Argentina helped scientists reconsider where Eoraptor belongs on the dinosaur family tree.",
-      "es": "Un cráneo y huesos de las extremidades hallados en Argentina ayudaron a los científicos a reconsiderar el lugar de Eoraptor en el árbol genealógico de los dinosaurios."
+      "en": "A light skull, hollow limb bones and an inward-facing thumb claw make Eoraptor an intriguing early member of the dinosaur family tree.",
+      "es": "Un cráneo ligero, huesos huecos en las extremidades y una garra del pulgar orientada hacia dentro hacen de Eoraptor un integrante intrigante de las primeras ramas del árbol genealógico de los dinosaurios."
     },
+    "wowFact": {
+      "en": "Eoraptor lived in Argentina around 230 million years ago and carried teeth with unusually large serrations that raise questions about what it ate near the beginnings of the sauropodomorph lineage.",
+      "es": "Eoraptor vivió en Argentina hace unos 230 millones de años y tenía dientes con serraciones inusualmente grandes, que plantean preguntas sobre su alimentación en los inicios del linaje de los sauropodomorfos."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "When",
+          "es": "Cuándo"
+        },
+        "value": {
+          "en": "Around 230 million years ago",
+          "es": "Hace unos 230 millones de años"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Where",
+          "es": "Dónde"
+        },
+        "value": {
+          "en": "Ischigualasto Formation, Argentina",
+          "es": "Formación Ischigualasto, Argentina"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Skeleton",
+          "es": "Esqueleto"
+        },
+        "value": {
+          "en": "Nearly complete holotype",
+          "es": "Holotipo casi completo"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
     "distinguishingFeature": {
-      "en": "Some Eoraptor specimens were surprisingly stout compared with other early sauropodomorphs of their time.",
-      "es": "Algunos ejemplares de Eoraptor eran sorprendentemente robustos en comparación con otros sauropodomorfos tempranos de su época."
+      "en": "A twist in the first bone of the thumb directed its claw inward, a feature shared with other early sauropodomorphs.",
+      "es": "Una torsión en el primer hueso del pulgar orientaba la garra hacia dentro, un rasgo que comparte con otros sauropodomorfos tempranos."
     },
     "ecologicalSummary": {
-      "en": "Eoraptor is known from the Late Triassic Ischigualasto Formation of Argentina, where early dinosaurs occupied a variety of feeding roles. Its own diet remains uncertain.",
-      "es": "Eoraptor se conoce de la Formación Ischigualasto del Triásico tardío, en Argentina, donde los primeros dinosaurios desempeñaban diversos papeles alimentarios. Su propia dieta sigue siendo incierta."
+      "en": "Eoraptor lived among early dinosaurs and a diverse community of other land animals in Late Triassic Argentina. Its unusual teeth leave room for several interpretations of its diet.",
+      "es": "Eoraptor vivió entre los primeros dinosaurios y una comunidad diversa de otros animales terrestres en la Argentina del Triásico tardío. Sus dientes inusuales permiten varias interpretaciones de su dieta."
     },
     "heroMediaId": "eoraptor-lunensis-paleoart",
     "scientificEvaluation": {
@@ -72,287 +111,283 @@
         "en": "The PBDB occurrence bracket is 233.6–227.3 Ma. The documented Ischigualasto Basin regional display window is 231.4–225.9 Ma, overlapping the PBDB bracket across 231.4–227.3 Ma. The 230 Ma snapshot represents that broader interval without establishing the exact age of the fossil. The hero illustration is a provisional model reconstruction. Its visual accuracy and asset-specific CC BY 4.0 provenance await independent verification.",
         "es": "El intervalo de presencia en PBDB es 233.6–227.3 Ma. La ventana regional de visualización documentada para la cuenca de Ischigualasto es 231.4–225.9 Ma y se superpone con el intervalo de PBDB en 231.4–227.3 Ma. La instantánea de 230 Ma representa ese intervalo más amplio, pero no establece la edad exacta del fósil. La ilustración principal es una reconstrucción provisional basada en un modelo. Su precisión visual y la procedencia específica del recurso bajo CC BY 4.0 aún requieren verificación independiente."
       }
-    },
-    "wowFact": {
-      "en": "Scientists once thought Eoraptor was an early meat-eater—then a 2011 study moved it onto the branch leading toward giant long-necked sauropods.",
-      "es": "Antes se pensaba que Eoraptor era un depredador temprano; en 2011 un estudio lo reubicó en la rama que condujo a los gigantescos saurópodos de cuello largo."
-    },
-    "quickStats": [
-      {
-        "label": {
-          "en": "Age overlap",
-          "es": "Ventana común"
-        },
-        "value": {
-          "en": "~231–227 Ma",
-          "es": "~231–227 Ma"
-        },
-        "analogy": {
-          "en": "Ischigualasto overlap window",
-          "es": "Solapamiento en Ischigualasto"
-        },
-        "evidenceLevel": "inferred"
-      },
-      {
-        "label": {
-          "en": "Holotype link",
-          "es": "Registro tipo"
-        },
-        "value": {
-          "en": "5 records = 1",
-          "es": "5 registros = 1"
-        },
-        "analogy": {
-          "en": "All point to PVSJ 512",
-          "es": "Todos apuntan a PVSJ 512"
-        },
-        "evidenceLevel": "observed"
-      },
-      {
-        "label": {
-          "en": "Diet status",
-          "es": "Dieta"
-        },
-        "value": {
-          "en": "Uncertain",
-          "es": "Incierta"
-        },
-        "analogy": {
-          "en": "More tooth data needed",
-          "es": "Faltan datos dentales"
-        },
-        "evidenceLevel": "uncertain"
-      }
-    ]
+    }
   },
   "story": {
     "speciesSlug": "eoraptor-lunensis",
     "subtitle": {
-      "en": "One early skeleton, one shifting branch on the family tree",
-      "es": "Un esqueleto temprano y una rama móvil en el árbol evolutivo"
+      "en": "An inward-facing thumb claw and a puzzle about the earliest sauropodomorphs",
+      "es": "Una garra del pulgar orientada hacia dentro y un enigma sobre los primeros sauropodomorfos"
     },
     "overview": {
-      "en": "Eoraptor lived near the dawn of dinosaurs in Argentina. Its skull and legs anchor a classic scientific puzzle: where does it sit on the family tree, and what did it actually eat?",
-      "es": "Eoraptor vivió en los albores de los dinosaurios en Argentina. Su cráneo y patas sostienen un enigma clásico: ¿qué rama ocupa en el árbol evolutivo y qué comía?"
+      "en": "Eoraptor combined a lightly built skull with sturdy limbs and teeth that differed from those of typical theropods. Those features helped researchers reconsider its evolutionary relationships. Its nearly complete skeleton offers an unusually detailed look at an early dinosaur from a time when dinosaurs still accounted for a small share of local animal diversity.",
+      "es": "Eoraptor combinaba un cráneo de estructura ligera con extremidades robustas y dientes distintos de los de los terópodos típicos. Estos rasgos llevaron a los investigadores a reconsiderar sus relaciones evolutivas. Su esqueleto casi completo ofrece una mirada excepcionalmente detallada a un dinosaurio temprano, de una época en que los dinosaurios aún representaban una pequeña parte de la diversidad animal local."
     },
     "chapters": [
       {
-        "id": "eoraptor-phylogenetic-uncertainty",
+        "id": "mixed-teeth-and-nimble-body",
         "title": {
-          "en": "Switching branches on the family tree",
-          "es": "Cambiar de rama en el árbol genealógico"
+          "en": "An inward-facing claw and unusual teeth",
+          "es": "Una garra orientada hacia dentro y dientes inusuales"
+        },
+        "shortTitle": {
+          "en": "Teeth & hands",
+          "es": "Dientes y manos"
         },
         "summary": {
-          "en": "In 2011, Martínez and colleagues reassessed Eoraptor as an early sauropodomorph—placing it near the roots of future long-necked giants, though its exact spot stays open.",
-          "es": "En 2011, Martínez y sus colegas reevaluaron a Eoraptor como sauropodomorfo temprano —cerca de la raíz de futuros gigantes—, aunque su sitio exacto sigue abierto."
+          "en": "Eoraptor’s thumb claw pointed inward, an orientation that may have helped it grasp objects. Its skull was lightly built, and its limb bones had hollow shafts. Its hind legs were relatively sturdy, with a shinbone slightly longer than the thighbone.\n\nThe teeth offer clues to how it fed. Most crowns narrowed near their bases, and their edges carried larger, more upright serrations than those of typical theropods. Eoraptor even had rows of tiny teeth on the roof of its mouth. How much plant or animal food it ate remains open.",
+          "es": "La garra del pulgar de Eoraptor apuntaba hacia dentro, una orientación que pudo haberle ayudado a sujetar objetos. Su cráneo tenía una estructura ligera y los huesos de sus extremidades tenían cavidades en su interior. Sus patas traseras eran relativamente robustas, con una tibia un poco más larga que el fémur.\n\nLos dientes ofrecen pistas sobre cómo se alimentaba. La mayoría de las coronas se estrechaban cerca de la base, y sus bordes tenían serraciones más grandes y erguidas que las de los terópodos típicos. Eoraptor incluso tenía hileras de dientes diminutos en el techo de la boca. Sigue sin saberse qué proporción de su dieta consistía en plantas o animales."
         },
         "claims": [
           {
             "text": {
-              "en": "Martínez and colleagues proposed that Eoraptor was a basal sauropodomorph. Its precise position among early saurischians remains uncertain in this reconstruction.",
-              "es": "Martínez y sus colegas propusieron que Eoraptor era un sauropodomorfo basal. En esta reconstrucción, su posición precisa entre los saurisquios tempranos sigue siendo incierta."
+              "en": "Eoraptor had a lightly built skull, hollow long-bone shafts and a tibia slightly longer than its femur.",
+              "es": "Eoraptor tenía un cráneo de estructura ligera, cavidades en las diáfisis de los huesos largos y una tibia un poco más larga que el fémur."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A twist in the first thumb bone directed the tip of the claw inward.",
+              "es": "Una torsión en el primer hueso del pulgar orientaba la punta de la garra hacia dentro."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Grasping is one possible use of the inward-facing thumb claw. Its orientation alone cannot establish how Eoraptor used it.",
+              "es": "Sujetar objetos es un posible uso de la garra del pulgar orientada hacia dentro. Su orientación por sí sola no permite determinar cómo la usaba Eoraptor."
             },
             "evidenceLevel": "uncertain",
             "verificationState": "provisional",
             "citations": [
               {
-                "label": "Martinez et al., 2011",
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Most upper and lower jaw tooth crowns narrowed at the base. Their marginal serrations were larger and more upright than typical theropod serrations.",
+              "es": "La mayoría de las coronas dentales de las mandíbulas superior e inferior se estrechaban en la base. Sus serraciones marginales eran más grandes y erguidas que las de los terópodos típicos."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Rows of rudimentary teeth grew on the pterygoid bones of the palate.",
+              "es": "En los huesos pterigoideos del paladar crecían hileras de dientes rudimentarios."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The described tooth features leave the balance of plant and animal food in Eoraptor's diet unresolved.",
+              "es": "Los rasgos dentales descritos no permiten resolver qué proporción de la dieta de Eoraptor consistía en plantas o animales."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Inward-directed thumb claw and distinctive tooth serrations",
+          "es": "Garra del pulgar orientada hacia dentro y serraciones dentales distintivas"
+        },
+        "evolutionaryContext": {
+          "en": "Compared with the contemporary theropod Eodromaeus murphi, Eoraptor had more robust forearm bones, proportionately shorter hands and less strongly curved hand claws.",
+          "es": "En comparación con el terópodo contemporáneo Eodromaeus murphi, Eoraptor tenía huesos del antebrazo más robustos, manos proporcionalmente más cortas y garras de la mano menos curvadas."
+        }
+      },
+      {
+        "id": "where-it-sits-on-the-family-tree",
+        "title": {
+          "en": "A thumb that helped redraw the family tree",
+          "es": "Un pulgar que ayudó a replantear el árbol genealógico"
+        },
+        "shortTitle": {
+          "en": "Family tree",
+          "es": "Árbol familiar"
+        },
+        "summary": {
+          "en": "Eoraptor evolved an inward-facing thumb claw much like those of other early sauropodomorphs. Its teeth also differed from typical theropod teeth. Together, these features make its hands and jaws especially useful for tracing its evolutionary relationships.\n\nIn 2011, researchers reassessed Eoraptor as an early sauropodomorph. A detailed anatomical study followed in 2012 and supported that placement. The wider family tree remains open to debate. In 2017, another team proposed rearranging several major dinosaur groups, changing how researchers might interpret the evolution of meat eating.",
+          "es": "Eoraptor desarrolló una garra del pulgar orientada hacia dentro, muy parecida a la de otros sauropodomorfos tempranos. Sus dientes también diferían de los de los terópodos típicos. En conjunto, estos rasgos hacen que sus manos y mandíbulas sean especialmente útiles para rastrear sus relaciones evolutivas.\n\nEn 2011, unos investigadores reevaluaron a Eoraptor y lo clasificaron como un sauropodomorfo temprano. Un estudio anatómico detallado publicado en 2012 respaldó esa ubicación. El árbol genealógico más amplio sigue siendo objeto de debate. En 2017, otro equipo propuso reorganizar varios grupos principales de dinosaurios, lo que cambiaría la forma de interpretar la evolución de la alimentación carnívora."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Martinez and colleagues reassessed Eoraptor as an early sauropodomorph in 2011, a placement also adopted in its detailed anatomical description.",
+              "es": "Martinez y sus colegas reevaluaron a Eoraptor en 2011 y lo clasificaron como un sauropodomorfo temprano, una ubicación que también adoptaron en su descripción anatómica detallada."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Martinez et al., Early dinosaurs in southwestern Pangaea",
                 "url": "https://doi.org/10.1126/science.1198467",
                 "year": 2011
+              },
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Eoraptor shares the inward deflection of its thumb claw with other early sauropodomorphs.",
+              "es": "Eoraptor comparte con otros sauropodomorfos tempranos la desviación de la garra del pulgar hacia dentro."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The relationships among the earliest major dinosaur groups remain disputed. Baron and colleagues proposed grouping theropods with ornithischians and sauropodomorphs with herrerasaurids.",
+              "es": "Las relaciones entre los primeros grupos principales de dinosaurios siguen en debate. Baron y sus colegas propusieron agrupar a los terópodos con los ornitisquios, y a los sauropodomorfos con los herrerasáuridos."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Baron et al., A new hypothesis of dinosaur relationships",
+                "url": "https://doi.org/10.1038/nature21700",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A comparative study centered on the Brazilian early sauropodomorph Buriolestes schultzi found that some Eoraptor specimens were relatively stout compared with contemporary sauropodomorphs.",
+              "es": "Un estudio comparativo centrado en el sauropodomorfo temprano brasileño Buriolestes schultzi halló que algunos ejemplares de Eoraptor eran relativamente corpulentos en comparación con sauropodomorfos contemporáneos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Moro et al., Comparative study of Buriolestes schultzi",
+                "url": "https://doi.org/10.1002/ar.25319",
+                "year": 2024
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "buriolestes-comparative-cousin",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Were all early sauropodomorphs slender?",
+              "es": "¿Todos los sauropodomorfos tempranos eran esbeltos?"
+            },
+            "reveal": {
+              "en": "A Brazilian cousin, Buriolestes schultzi, provides a useful comparison. Researchers studying a particularly stout skeleton tentatively assigned to that species also identified relatively stout individuals of Eoraptor. Early sauropodomorphs varied more in build than researchers had appreciated.",
+              "es": "Un pariente brasileño, Buriolestes schultzi, ofrece una comparación útil. Al estudiar un esqueleto particularmente corpulento, asignado tentativamente a esa especie, los investigadores también identificaron ejemplares de Eoraptor relativamente corpulentos. Los sauropodomorfos tempranos variaban más en complexión de lo que se había apreciado."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Moro et al., Comparative study of Buriolestes schultzi",
+                "url": "https://doi.org/10.1002/ar.25319",
+                "year": 2024
               }
             ]
           }
         ],
         "kind": "evidence_breakdown",
         "preservedElements": {
-          "en": "Holotype PVSJ 512 includes a skull plus hindlimb bones, notably a femur and a tibia.",
-          "es": "El holotipo PVSJ 512 incluye un cráneo y huesos de las patas traseras, entre ellos fémur y tibia."
+          "en": "The twisted first thumb bone and distinctive tooth crowns allow direct anatomical comparisons with other early dinosaurs.",
+          "es": "El primer hueso del pulgar, con su torsión, y las coronas dentales distintivas permiten comparaciones anatómicas directas con otros dinosaurios tempranos."
         },
         "inferredElements": {
-          "en": "Comparing skeletal traits across early dinosaurs led the 2011 team to shift Eoraptor toward the base of the sauropodomorph lineage.",
-          "es": "Comparar rasgos esqueléticos entre dinosaurios tempranos llevó al equipo de 2011 a mover a Eoraptor hacia la base de los sauropodomorfos."
+          "en": "Eoraptor's placement near the base of Sauropodomorpha comes from comparisons of shared anatomical features.",
+          "es": "La ubicación de Eoraptor cerca de la base de Sauropodomorpha se infiere al comparar rasgos anatómicos compartidos."
         },
         "uncertainQuestions": {
-          "en": "How firm is that placement compared with the older theropod view? Our accessible records keep its exact early-saurischian position open.",
-          "es": "¿Qué tan firme es esa ubicación frente a la antigua hipótesis terópoda? Las fuentes accesibles mantienen abierta su posición exacta."
-        },
-        "shortTitle": {
-          "en": "Lineage",
-          "es": "Linaje"
-        },
-        "widgets": [
-          {
-            "id": "eoraptor-branch-reveal",
-            "kind": "reveal_card",
-            "mode": "question",
-            "prompt": {
-              "en": "Why can a single dinosaur change branches decades after discovery?",
-              "es": "¿Por qué un dinosaurio puede cambiar de rama décadas después?"
-            },
-            "reveal": {
-              "en": "Early dinosaurs shared many starter traits. Adding new skeletons to family-tree analyses can tip the balance—as when the 2011 team placed Eoraptor near early sauropodomorphs.",
-              "es": "Los primeros dinosaurios compartían muchos rasgos básicos. Al sumar nuevos fósiles a los análisis, el equilibrio puede cambiar, como ocurrió en 2011."
-            },
-            "evidenceLevel": "uncertain",
-            "citations": [
-              {
-                "label": "Martinez et al., 2011",
-                "url": "https://doi.org/10.1126/science.1198467",
-                "year": 2011
-              }
-            ]
-          }
-        ]
+          "en": "How do the earliest dinosaur branches fit together, and how often did specialized meat eating evolve?",
+          "es": "¿Cómo se relacionan las primeras ramas de los dinosaurios y con qué frecuencia evolucionó la alimentación especializada a base de carne?"
+        }
       },
       {
-        "id": "eoraptor-heterodont-comparison",
+        "id": "ischigualasto-early-dinosaur-world",
         "title": {
-          "en": "Surprisingly stout for an early pioneer",
-          "es": "Más robusto de lo esperado"
+          "en": "Growing up among fast-growing neighbors",
+          "es": "Entre vecinos de crecimiento rápido"
+        },
+        "shortTitle": {
+          "en": "Triassic neighbors",
+          "es": "Vecinos triásicos"
         },
         "summary": {
-          "en": "A skull alone does not settle diet, yet limb-bone comparisons show some Eoraptor specimens were noticeably stouter than close contemporaries.",
-          "es": "El cráneo por sí solo no resuelve la dieta, pero comparar extremidades muestra que algunos Eoraptor eran más robustos que sus contemporáneos."
+          "en": "Eoraptor lived in an Argentine community where several kinds of land animals grew quickly. Dinosaurs accounted for a small share of local diversity, alongside animals including synapsids and pseudosuchians. Some of their neighbors shared similar adaptations for movement and feeding.\n\nMicroscopic studies of thighbones from the Ischigualasto Formation placed early dinosaurs among the fastest growers sampled. Crocodylomorphs, other archosauriforms and large pseudosuchians grew rapidly too. Fast growth may have helped early dinosaurs thrive, although several other groups in the same ecosystem shared that advantage.",
+          "es": "Eoraptor vivió en una comunidad argentina donde varias clases de animales terrestres crecían rápido. Los dinosaurios representaban una pequeña parte de la diversidad local, junto con animales como los sinápsidos y los pseudosuquios. Algunos de sus vecinos compartían adaptaciones similares para desplazarse y alimentarse.\n\nLos estudios microscópicos de fémures de la Formación Ischigualasto situaron a los primeros dinosaurios entre los animales de crecimiento más rápido de la muestra. Los crocodilomorfos, otros arcosauriformes y los pseudosuquios grandes también crecían rápido. El crecimiento veloz pudo haber ayudado a los primeros dinosaurios a prosperar, aunque varios otros grupos del mismo ecosistema compartían esa ventaja."
         },
         "claims": [
           {
             "text": {
-              "en": "PBDB records a skull, femur and tibia for PVSJ 512. These records alone cannot establish the distribution of tooth shapes, an omnivorous diet or running performance.",
-              "es": "PBDB registra un cráneo, un fémur y una tibia para PVSJ 512. Estos registros por sí solos no pueden establecer la distribución de las formas dentales, una dieta omnívora ni el rendimiento al correr."
+              "en": "Eoraptor lived in the Late Triassic Ischigualasto Formation of northwestern Argentina.",
+              "es": "Eoraptor vivió en la Formación Ischigualasto del Triásico tardío, en el noroeste de Argentina."
             },
             "evidenceLevel": "observed",
             "verificationState": "verified",
             "citations": [
               {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56334.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
               },
               {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56335.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
-              {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56336.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
-              {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56337.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
-              {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56338.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              }
-            ]
-          },
-          {
-            "text": {
-              "en": "Moro and colleagues reported that some Eoraptor specimens were significantly stouter than other sauropodomorphs of similar geological age.",
-              "es": "Moro y sus colegas informaron que algunos ejemplares de Eoraptor eran significativamente más robustos que otros sauropodomorfos de edad geológica similar."
-            },
-            "evidenceLevel": "observed",
-            "verificationState": "verified",
-            "citations": [
-              {
-                "label": "Moro et al., 2023",
-                "url": "https://doi.org/10.1002/ar.25319",
-                "year": 2023
-              }
-            ]
-          }
-        ],
-        "kind": "comparison",
-        "items": [
-          {
-            "label": {
-              "en": "Skull and feeding",
-              "es": "Cráneo y alimentación"
-            },
-            "metric": {
-              "en": "Diet unresolved",
-              "es": "Dieta sin resolver"
-            },
-            "detail": {
-              "en": "The holotype includes a skull. Establishing whether different tooth shapes supported a mixed diet requires more detailed dental evidence than the available records provide.",
-              "es": "El holotipo incluye un cráneo. Determinar si distintas formas dentales permitían una dieta mixta requiere pruebas dentales más detalladas que las que ofrecen los registros disponibles."
-            },
-            "evidenceLevel": "uncertain"
-          },
-          {
-            "label": {
-              "en": "Hindlimbs and body build",
-              "es": "Extremidades posteriores y constitución corporal"
-            },
-            "metric": {
-              "en": "Comparatively stout specimens",
-              "es": "Ejemplares comparativamente robustos"
-            },
-            "detail": {
-              "en": "The 2024 comparison identified some Eoraptor specimens with a relatively stout build. The published abstract does not identify the robustness or running ability of PVSJ 512 specifically.",
-              "es": "La comparación de 2024 identificó algunos ejemplares de Eoraptor con una constitución relativamente robusta. El resumen publicado no identifica específicamente la robustez ni la capacidad para correr de PVSJ 512."
-            },
-            "evidenceLevel": "observed"
-          }
-        ],
-        "shortTitle": {
-          "en": "Build",
-          "es": "Complexión"
-        },
-        "widgets": [
-          {
-            "id": "eoraptor-diet-reveal",
-            "kind": "reveal_card",
-            "mode": "fun_fact",
-            "prompt": {
-              "en": "Was Eoraptor a meat-eater, plant-eater, or omnivore?",
-              "es": "¿Era Eoraptor carnívoro, herbívoro u omnívoro?"
-            },
-            "reveal": {
-              "en": "Evofera keeps it marked “unknown”: the accessible PBDB records list skull, femur, and tibia without enough dental detail to lock in one diet.",
-              "es": "Evofera lo mantiene como «desconocida»: los registros accesibles de PBDB listan cráneo, fémur y tibia sin suficiente detalle dental para fijar una dieta."
-            },
-            "evidenceLevel": "uncertain",
-            "citations": [
-              {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56334.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "eoraptor-ischigualasto-community",
-        "title": {
-          "en": "Life in Triassic Argentina",
-          "es": "Vida en la Argentina del Triásico"
-        },
-        "summary": {
-          "en": "Radiometric dating anchors the Ischigualasto Formation around 230 million years ago, when early dinosaurs shared southwestern Pangaea.",
-          "es": "La datación radiométrica sitúa a la Formación Ischigualasto hace ~230 millones de años, cuando los primeros dinosaurios compartían el suroeste de Pangea."
-        },
-        "claims": [
-          {
-            "text": {
-              "en": "Eoraptor is recorded from the Ischigualasto Formation in Argentina. Martínez and colleagues distinguished successive fossil communities within the formation and used radiometric dating to constrain its age.",
-              "es": "Eoraptor está registrado en la Formación Ischigualasto, en Argentina. Martínez y sus colegas distinguieron comunidades fósiles sucesivas dentro de la formación y utilizaron datación radiométrica para acotar su edad."
-            },
-            "evidenceLevel": "observed",
-            "verificationState": "verified",
-            "citations": [
-              {
-                "label": "Paleobiology Database. Eoraptor lunensis occurrence and stratigraphic records.",
-                "url": "https://paleobiodb.org/data1.2/occs/list.json?base_name=Eoraptor%20lunensis&show=coords,loc,strat,ages,ref,geo,paleoloc&pgm=scotese",
-                "year": 2026
-              },
-              {
-                "label": "Martinez et al., 2011",
+                "label": "Martinez et al., Early dinosaurs in southwestern Pangaea",
                 "url": "https://doi.org/10.1126/science.1198467",
                 "year": 2011
               }
@@ -360,32 +395,50 @@
           },
           {
             "text": {
-              "en": "Martínez and colleagues interpreted early dinosaurs as prominent terrestrial carnivores and small herbivores in southwestern Pangaea around 230 million years ago. This regional interpretation leaves the diet of Eoraptor unresolved.",
-              "es": "Martínez y sus colegas interpretaron que los primeros dinosaurios eran depredadores terrestres destacados y pequeños herbívoros en el suroeste de Pangea hace unos 230 millones de años. Esta interpretación regional deja sin resolver la dieta de Eoraptor."
+              "en": "Dinosaurs represented a small fraction of diversity in the early Ischigualasto ecosystem, which also included synapsids and pseudosuchians.",
+              "es": "Los dinosaurios representaban una pequeña fracción de la diversidad del ecosistema temprano de Ischigualasto, que también incluía sinápsidos y pseudosuquios."
             },
             "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Martinez et al., 2011",
-                "url": "https://doi.org/10.1126/science.1198467",
-                "year": 2011
+                "label": "Curry Rogers et al., Growth dynamics of early dinosaurs and their contemporaries",
+                "url": "https://doi.org/10.1371/journal.pone.0298242",
+                "year": 2024
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Femoral bone microstructure indicates that dinosaurs were among the fastest-growing animals sampled from Ischigualasto, alongside crocodylomorphs, archosauriforms and large-bodied pseudosuchians.",
+              "es": "La microestructura de los fémures indica que los dinosaurios se encontraban entre los animales de crecimiento más rápido de la muestra de Ischigualasto, junto con los crocodilomorfos, los arcosauriformes y los pseudosuquios de gran tamaño."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Curry Rogers et al., Growth dynamics of early dinosaurs and their contemporaries",
+                "url": "https://doi.org/10.1371/journal.pone.0298242",
+                "year": 2024
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The sampled early dinosaurs appear to have grown at least as quickly and more continuously than the later Mesozoic sauropodomorphs and theropods used for comparison.",
+              "es": "Los primeros dinosaurios de la muestra parecen haber crecido al menos con la misma rapidez y de forma más continua que los sauropodomorfos y terópodos del Mesozoico tardío usados para la comparación."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Curry Rogers et al., Growth dynamics of early dinosaurs and their contemporaries",
+                "url": "https://doi.org/10.1371/journal.pone.0298242",
+                "year": 2024
               }
             ]
           }
         ],
-        "kind": "ecology",
-        "coexistingTaxaNote": {
-          "en": "Explore Herrerasaurus ischigualastensis for regional context—our records do not confirm whether the two lived in the exact same layer or crossed paths.",
-          "es": "Explora Herrerasaurus ischigualastensis como contexto regional; los registros no confirman que ambos coincidieran en el mismo estrato ni interactuaran."
-        },
-        "linkedSpeciesSlugs": [
-          "herrerasaurus-ischigualastensis"
-        ],
-        "shortTitle": {
-          "en": "Habitat",
-          "es": "Hábitat"
-        },
         "widgets": [
           {
             "id": "eoraptor-age-overlap-range",
@@ -431,72 +484,112 @@
               "en": "The 230 Ma map snapshot marks that broader interval, not an exact fossil death date.",
               "es": "El mapa de 230 Ma representa ese intervalo amplio, no la fecha exacta del fósil."
             }
+          },
+          {
+            "id": "shared-growth-strategies",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Did fast growth give early dinosaurs a unique advantage?",
+              "es": "¿El crecimiento rápido dio una ventaja única a los primeros dinosaurios?"
+            },
+            "reveal": {
+              "en": "Several other groups grew just as rapidly in the Ischigualasto community. The study also found that the early dinosaurs sampled grew more continuously than the later sauropodomorphs and theropods used for comparison.",
+              "es": "Varios otros grupos de la comunidad de Ischigualasto crecían igual de rápido. El estudio también halló que los primeros dinosaurios de la muestra crecían de forma más continua que los sauropodomorfos y terópodos posteriores usados para la comparación."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Curry Rogers et al., Growth dynamics of early dinosaurs and their contemporaries",
+                "url": "https://doi.org/10.1371/journal.pone.0298242",
+                "year": 2024
+              }
+            ]
           }
-        ]
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "The growth comparisons describe animals sampled across the Ischigualasto Formation. They establish a community-wide pattern without assigning an individual growth rate to Eoraptor.",
+          "es": "Las comparaciones de crecimiento describen animales muestreados en toda la Formación Ischigualasto. Establecen un patrón para la comunidad, pero no asignan una tasa de crecimiento individual a Eoraptor."
+        },
+        "linkedSpeciesSlugs": []
       },
       {
-        "id": "eoraptor-pvsj-512-record",
+        "id": "pvsj-512-window-into-the-dawn",
         "title": {
-          "en": "Five database rows, one holotype",
-          "es": "Cinco filas de datos, un holotipo"
+          "en": "The skeleton behind Eoraptor",
+          "es": "El esqueleto detrás de Eoraptor"
+        },
+        "shortTitle": {
+          "en": "Fossil evidence",
+          "es": "Evidencia fósil"
         },
         "summary": {
-          "en": "Counting bone entries without checking catalog numbers can inflate fossil counts—all five PBDB element records map to PVSJ 512.",
-          "es": "Contar huesos sin revisar catálogos puede inflar cifras: los cinco registros de elementos de PBDB corresponden a PVSJ 512."
+          "en": "Eoraptor carried a lightly built skull on a skeleton with hollow vertebral centers and hollow limb bones. Its robust forearms and inward-facing thumb claw add detail to our understanding of how this early dinosaur was built.\n\nMuch of that picture comes from the nearly complete skeleton that defines the species, together with additional fossils. All came from the Cancha de Bochas Member of Argentina's Ischigualasto Formation. Eoraptor lived around 230 million years ago, although the exact date when the individual cataloged as PVSJ 512 lived remains uncertain.",
+          "es": "Eoraptor tenía un cráneo de estructura ligera y un esqueleto con centros vertebrales huecos y huesos huecos en las extremidades. Sus antebrazos robustos y la garra del pulgar orientada hacia dentro aportan más detalles sobre la anatomía de este dinosaurio temprano.\n\nGran parte de esta imagen proviene del esqueleto casi completo que define la especie, junto con otros fósiles. Todos proceden del Miembro Cancha de Bochas de la Formación Ischigualasto, en Argentina. Eoraptor vivió hace unos 230 millones de años, aunque sigue sin saberse la fecha exacta en que vivió el individuo catalogado como PVSJ 512."
         },
         "claims": [
           {
             "text": {
-              "en": "PVSJ 512 is the holotype of Eoraptor lunensis from the Ischigualasto Formation of San Juan, Argentina. Five PBDB skeletal element records refer to this same specimen.",
-              "es": "PVSJ 512 es el holotipo de Eoraptor lunensis, procedente de la Formación Ischigualasto, en San Juan, Argentina. Cinco registros de elementos esqueléticos de PBDB se refieren a este mismo ejemplar."
+              "en": "The holotype of Eoraptor lunensis is a nearly complete skeleton.",
+              "es": "El holotipo de Eoraptor lunensis es un esqueleto casi completo."
             },
             "evidenceLevel": "observed",
             "verificationState": "verified",
             "citations": [
               {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56334.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The holotype and additional specimens described in the anatomical study came from the Cancha de Bochas Member of the Ischigualasto Formation in northwestern Argentina.",
+              "es": "El holotipo y los ejemplares adicionales descritos en el estudio anatómico proceden del Miembro Cancha de Bochas de la Formación Ischigualasto, en el noroeste de Argentina."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
               {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56335.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56335&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Eoraptor had hollow vertebral centers, although the available anatomy does not demonstrate that air-filled extensions entered them.",
+              "es": "Eoraptor tenía centros vertebrales huecos, aunque la anatomía disponible no demuestra que se extendieran hacia ellos prolongaciones llenas de aire."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
               {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56336.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56336&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
+                "label": "Sereno, Martinez and Alcober, Osteology of Eoraptor lunensis",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Radiometric dating brackets the Ischigualasto Formation, while the precise age of the individual represented by PVSJ 512 remains unresolved.",
+              "es": "La datación radiométrica establece un intervalo de edad para la Formación Ischigualasto, pero la edad precisa del individuo representado por PVSJ 512 sigue sin resolverse."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
               {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56337.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56337&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
-              },
-              {
-                "label": "Paleobiology Database. PVSJ 512, specimen record 56338.",
-                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56338&show=coords,loc,strat,ages,ref,attr",
-                "year": 2026
+                "label": "Martinez et al., Early dinosaurs in southwestern Pangaea",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
               }
             ]
           }
         ],
-        "kind": "fossil_evidence",
-        "recoveredSummary": {
-          "en": "Verified PBDB element entries record a skull, femur, and tibia from one individual in San Juan, Argentina.",
-          "es": "Los registros verificados de PBDB documentan cráneo, fémur y tibia de un mismo individuo de San Juan, Argentina."
-        },
-        "reconstructedSummary": {
-          "en": "Skin, color, posture, and exact age within the 233.6–227.3 Ma window cannot be established from these records alone.",
-          "es": "La piel, el color, la postura y la edad exacta dentro de 233.6–227.3 Ma no se pueden precisar solo con estos registros."
-        },
-        "specimenIds": [
-          "pvsj-512"
-        ],
-        "shortTitle": {
-          "en": "Fossils",
-          "es": "Fósiles"
-        },
         "widgets": [
           {
             "id": "eoraptor-pvsj-512-matrix",
@@ -536,26 +629,23 @@
               }
             ],
             "summaryNote": {
-              "en": "Database element snapshot only—not a formal full-skeleton completeness percentage.",
+              "en": "Database element snapshot only, not a formal full-skeleton completeness percentage.",
               "es": "Instantánea de registros PBDB, no un porcentaje formal de integridad esquelética."
             }
           }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "Verified PBDB element entries record a skull, femur, and tibia from one individual in San Juan, Argentina.",
+          "es": "Los registros verificados de PBDB documentan cráneo, fémur y tibia de un mismo individuo de San Juan, Argentina."
+        },
+        "reconstructedSummary": {
+          "en": "Skin, color, posture, and exact age within the 233.6–227.3 Ma window cannot be established from these records alone.",
+          "es": "La piel, el color, la postura y la edad exacta dentro de 233.6–227.3 Ma no se pueden precisar solo con estos registros."
+        },
+        "specimenIds": [
+          "pvsj-512"
         ]
-      }
-    ],
-    "heroWidgets": [
-      {
-        "id": "eoraptor-holotype-records-stat",
-        "kind": "stat_callout",
-        "headline": {
-          "en": "5 entries, 1 fossil",
-          "es": "5 registros, 1 fósil"
-        },
-        "subtext": {
-          "en": "Five separate Paleobiology Database element records all point back to the same holotype skeleton: PVSJ 512 from Argentina.",
-          "es": "Cinco registros distintos de elementos en PBDB apuntan al mismo esqueleto holotipo: PVSJ 512, hallado en Argentina."
-        },
-        "evidenceLevel": "observed"
       }
     ]
   },

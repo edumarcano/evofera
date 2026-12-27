@@ -114,16 +114,23 @@ describe('Scientific provenance and schema contracts', () => {
     );
     expect(nanotyrannusClaim).toBeDefined();
 
-    // Pilot bundles follow the clean-prose rule: zero decorative em-dashes in summary/story copy
-    for (const slug of ['tyrannosaurus-rex', 'triceratops-horridus'] as const) {
-      const sp = CONTENT_REGISTRY.speciesSummaries.find((s) => s.slug === slug);
-      const st = getStoryForSpecies(slug);
+    // All 8 bundles follow the clean-prose rule: zero decorative em-dashes in summary/story copy
+    for (const sp of CONTENT_REGISTRY.speciesSummaries) {
+      const st = getStoryForSpecies(sp.slug);
       expect(JSON.stringify(sp)).not.toContain('\u2014');
       expect(JSON.stringify(st)).not.toContain('\u2014');
     }
 
     const allStoriesSerialized = JSON.stringify(CONTENT_REGISTRY.speciesStories);
-    expect(allStoriesSerialized).not.toMatch(/Judith River|Harrison Formation/i);
+    expect(allStoriesSerialized).not.toMatch(/Harrison Formation/i);
+    for (const slug of ['tyrannosaurus-rex', 'triceratops-horridus', 'edmontosaurus-annectens'] as const) {
+      expect(JSON.stringify(getStoryForSpecies(slug))).not.toMatch(/Judith River/i);
+    }
+    const ankyloJudithMatches = JSON.stringify(getStoryForSpecies('ankylosaurus-magniventris'))
+      .match(/[^."]*Judith River[^."]*/gi) ?? [];
+    for (const snippet of ankyloJudithMatches) {
+      expect(snippet).toMatch(/Zuul/i);
+    }
 
     const edmontosaurusSerialized = JSON.stringify(
       getStoryForSpecies('edmontosaurus-annectens')

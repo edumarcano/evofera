@@ -381,7 +381,7 @@ describe('SpeciesStoryView', () => {
     render(<SpeciesStoryView slug="tyrannosaurus-rex" story={sampleStory} />);
 
     expect(screen.queryByTestId('story-fallback-notice')).toBeNull();
-    expect(screen.getByText('9 Story Chapters')).toBeTruthy();
+    expect(screen.getByText('9 Sections')).toBeTruthy();
     for (const chapter of ALL_NINE_CHAPTERS) {
       expect(screen.getByTestId(`story-chapter-${chapter.id}`)).toBeTruthy();
     }

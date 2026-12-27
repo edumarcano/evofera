@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "1e0b6baa352bf841d40976ec0d7193c0052797f85e6f3356921160ca3fd7a2aa",
+  "localizedBundleDigest": "b37b3a427b85370fccbae4f69282ef080add34e1cd4f5f23b17d17cf59d3e4cd",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -520,31 +520,6 @@
               "en": "Each marker shows the observed count in a different-sized sample. The comparison covers the entire frill in both genera.",
               "es": "Cada marcador muestra el recuento observado en una muestra de distinto tamaño. La comparación abarca la gola completa de ambos géneros."
             }
-          },
-          {
-            "id": "frill-species-recognition",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "Did frills evolve just to help horned dinosaurs tell species apart?",
-              "es": "¿Las golas evolucionaron solo para ayudar a los dinosaurios con cuernos a distinguir las especies?"
-            },
-            "reveal": {
-              "en": "That explanation predicts especially distinct ornaments in species that lived together. A comparison of 46 ceratopsian species found no statistically significant pattern of that kind. The animals could still have used visible differences to recognize one another.",
-              "es": "Esa explicación predice adornos especialmente distintos en las especies que vivían juntas. Una comparación de 46 especies de ceratópsidos no encontró un patrón estadísticamente significativo de ese tipo. Aun así, los animales pudieron haber usado diferencias visibles para reconocerse entre sí."
-            },
-            "analogy": {
-              "en": "A distinctive face can help you recognize someone without explaining why their face developed that way.",
-              "es": "Un rostro distintivo puede ayudarte a reconocer a alguien sin explicar por qué su rostro adquirió esa forma."
-            },
-            "evidenceLevel": "inferred",
-            "citations": [
-              {
-                "label": "Knapp et al., Patterns of divergence in ceratopsian ornamentation",
-                "url": "https://doi.org/10.1098/rspb.2018.0312",
-                "year": 2018
-              }
-            ]
           }
         ],
         "kind": "evidence_breakdown",
@@ -889,33 +864,6 @@
             ]
           }
         ],
-        "widgets": [
-          {
-            "id": "adult-herd-life-question",
-            "kind": "reveal_card",
-            "mode": "question",
-            "prompt": {
-              "en": "Would you have seen one adult Triceratops or a whole herd?",
-              "es": "¿Habrías visto un Triceratops adulto o una manada entera?"
-            },
-            "reveal": {
-              "en": "These fossils cannot tell us how adults usually gathered. Sediment studies can suggest which habitats they favored without revealing how many animals traveled together in life.",
-              "es": "Estos fósiles no pueden decirnos cómo se agrupaban habitualmente los adultos. Los estudios de sedimentos sugieren qué hábitats preferían, sin revelar cuántos animales viajaban juntos en vida."
-            },
-            "analogy": {
-              "en": "A map of favorite feeding places cannot tell you who arrived together.",
-              "es": "Un mapa de los lugares preferidos para alimentarse no puede decirte quiénes llegaron juntos."
-            },
-            "evidenceLevel": "uncertain",
-            "citations": [
-              {
-                "label": "Lyson and Longrich, Spatial niche partitioning in latest Cretaceous dinosaurs",
-                "url": "https://doi.org/10.1098/rspb.2010.1444",
-                "year": 2011
-              }
-            ]
-          }
-        ],
         "kind": "ecology",
         "coexistingTaxaNote": {
           "en": "The regional survey places Tyrannosaurus rex in both river and floodplain settings. Hadrosaurs and Thescelosaurus show a stronger association with river deposits than ceratopsians do.",
@@ -1001,7 +949,6 @@
             ]
           }
         ],
-        "widgets": [],
         "kind": "fossil_evidence",
         "recoveredSummary": {
           "en": "Hell Creek skulls chart changing proportions across rock layers, while Lance Formation bonebeds preserve limb-bone growth tissue. Our mapped reference skull (USNM V 2100) preserves brow horns, orbits, and frill.",
