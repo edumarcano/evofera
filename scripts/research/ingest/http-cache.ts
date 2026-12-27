@@ -280,5 +280,5 @@ export function normalizeDoi(raw: unknown): string | null {
     .replace(/^https?:\/\/(dx\.)?doi\.org\//i, '')
     .replace(/^doi:\s*/i, '')
     .trim();
-  return /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/.test(cleaned) ? cleaned : null;
+  return /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9[\]]+$/.test(cleaned) ? cleaned : null;
 }

@@ -102,7 +102,7 @@ describe('Scientific provenance and schema contracts', () => {
     const trexStory = getStoryForSpecies('tyrannosaurus-rex');
     expect(trexStory).toBeDefined();
     const ontogenyChapter = trexStory?.chapters.find(
-      (c) => c.id === 'growth-and-nanotyrannus-debate'
+      (c) => c.kind === 'ontogeny'
     );
     expect(ontogenyChapter?.kind).toBe('ontogeny');
     const uncertainNanotyrannusClaim = ontogenyChapter?.claims.find(

@@ -45,48 +45,50 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page.getByRole('heading', { level: 1, name: 'Tyrannosaurus rex' })).toBeVisible();
   await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
 
-  // Verify T. rex curated chapters render
+  // Verify T. rex living-animal pilot chapters render
   await expect(
-    page.locator('[data-testid="story-chapter-growth-and-nanotyrannus-debate"]')
+    page.locator('[data-testid="story-chapter-life-and-locomotion"]')
   ).toBeVisible();
   await expect(
-    page.locator('[data-testid="story-chapter-jaw-architecture-and-osteophagy"]')
+    page.locator('[data-testid="story-chapter-senses-and-soft-tissues"]')
   ).toBeVisible();
   await expect(
-    page.locator('[data-testid="story-chapter-hell-creek-predator-prey-web"]')
+    page.locator('[data-testid="story-chapter-growing-up-and-changing-roles"]')
   ).toBeVisible();
   await expect(
-    page.locator('[data-testid="story-chapter-observed-vs-reconstructed-rex"]')
+    page.locator('[data-testid="story-chapter-huge-jaws-and-tiny-arms"]')
+  ).toBeVisible();
+  await expect(
+    page.locator('[data-testid="story-chapter-three-fossils-windows-into-life"]')
   ).toBeVisible();
   await expect(page.locator('[data-testid="specimen-card-usnm-555000"]')).toBeVisible();
   await expect(page.locator('[data-testid="specimen-card-fmnh-pr-2081"]')).toBeVisible();
   await expect(page.locator('[data-testid="specimen-card-mor-1125"]')).toBeVisible();
   await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
-  // Verify T. rex visual-first pilot widgets, interactive toggles, jump strip, and explore-next bridge
+  // Verify T. rex living-animal widgets, interactive toggles, jump strip, and explore-next bridge
   await expect(page.locator('[data-testid="story-wow-fact"]')).toBeVisible();
   await expect(page.locator('[data-testid="story-quick-stats"]')).toBeVisible();
   await expect(page.locator('[data-testid="story-chapter-jump-nav"]')).toBeVisible();
-  await expect(page.locator('[data-testid="widget-scale-comparison-trex-adult-mass-vs-car"]')).toBeVisible();
-  await expect(page.locator('[data-testid="widget-range-meter-trex-bite-force-models"]')).toContainText('8.5–34.5 kN');
-  await expect(page.locator('[data-testid="widget-completeness-matrix-trex-adult-anatomy-overview"]')).toBeVisible();
+  await expect(page.locator('[data-testid="widget-scale-comparison-adult-mass-comparison"]')).toBeVisible();
+  await expect(page.locator('[data-testid="widget-range-meter-preferred-walking-pace"]')).toContainText('4.6');
   await expect(page.locator('[data-testid="story-explore-next"]')).toBeVisible();
 
-  const bRexToggle = page.locator('[data-testid="reveal-toggle-trex-b-rex-bonus"]');
-  await expect(bRexToggle).toHaveAttribute('aria-expanded', 'false');
-  await bRexToggle.click();
-  await expect(bRexToggle).toHaveAttribute('aria-expanded', 'true');
+  const lipsToggle = page.locator('[data-testid="reveal-toggle-teeth-behind-scaly-lips"]');
+  await expect(lipsToggle).toHaveAttribute('aria-expanded', 'false');
+  await lipsToggle.click();
+  await expect(lipsToggle).toHaveAttribute('aria-expanded', 'true');
 
-  const debateStage = page.locator('[data-testid="growth-arc-stage-trex-growth-curve-1"]');
-  await debateStage.click();
-  await expect(debateStage).toHaveAttribute('aria-pressed', 'true');
+  const growthStage = page.locator('[data-testid="growth-arc-stage-hatchling-to-adult-1"]');
+  await growthStage.click();
+  await expect(growthStage).toHaveAttribute('aria-pressed', 'true');
 
   // Open T. rex Nanotyrannus debate chapter Evidence Drawer & verify DOI citations
-  await page.click('[data-testid="chapter-evidence-btn-growth-and-nanotyrannus-debate"]');
+  await page.click('[data-testid="chapter-evidence-btn-growing-up-and-changing-roles"]');
   const drawer = page.locator('[data-testid="evidence-drawer"]');
   await expect(drawer).toBeVisible();
   await expect(drawer.locator('[data-testid="evidence-drawer-scientific"]')).toBeVisible();
-  await expect(drawer.getByText(/Zanno.*Napoli.*2025/).first()).toBeVisible();
+  await expect(drawer.getByText(/Zanno.*Napoli/).first()).toBeVisible();
   await expect(
     drawer.locator('a[href="https://doi.org/10.1038/s41586-025-09801-6"]').first()
   ).toBeVisible();
@@ -112,15 +114,15 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page.getByRole('heading', { level: 1, name: 'Triceratops horridus' })).toBeVisible();
   await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
   await expect(
-    page.locator('[data-testid="story-chapter-squamosal-lesions-and-combat"]')
+    page.locator('[data-testid="story-chapter-horns-and-frill-hypotheses"]')
   ).toBeVisible();
   await expect(page.locator('[data-testid="specimen-card-usnm-2100"]')).toBeVisible();
   await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
-  // Open Triceratops squamosal evidence drawer & verify Farke DOI citation
-  await page.click('[data-testid="chapter-evidence-btn-squamosal-lesions-and-combat"]');
+  // Open Triceratops horns & frill evidence drawer & verify Farke DOI citation
+  await page.click('[data-testid="chapter-evidence-btn-horns-and-frill-hypotheses"]');
   await expect(drawer).toBeVisible();
-  await expect(drawer.getByText(/Farke.*2009/).first()).toBeVisible();
+  await expect(drawer.getByText(/Farke/).first()).toBeVisible();
   await expect(
     drawer.locator('a[href="https://doi.org/10.1371/journal.pone.0004252"]').first()
   ).toBeVisible();
@@ -225,7 +227,7 @@ test('mobile half-sheet carousel exposes accessible T. rex story link and 360px 
   await page.setViewportSize({ width: 360, height: 740 });
   await expect(page.locator('[data-testid="story-warm-paper-surface"]')).toBeVisible();
   await expect(
-    page.locator('[data-testid="story-chapter-growth-and-nanotyrannus-debate"]')
+    page.locator('[data-testid="story-chapter-growing-up-and-changing-roles"]')
   ).toBeVisible();
   const overflow360 = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth

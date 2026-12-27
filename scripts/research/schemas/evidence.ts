@@ -22,7 +22,7 @@ const HttpUrlSchema = z
     message: 'Expected an HTTP(S) URL',
   });
 
-const DoiSchema = z.string().regex(/^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/, {
+const DoiSchema = z.string().regex(/^10\.\d{4,9}\/[-._;()/:A-Za-z0-9[\]]+$/, {
   message: 'Expected a valid DOI (e.g. 10.1038/nature12345)',
 });
 

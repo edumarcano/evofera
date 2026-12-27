@@ -295,7 +295,7 @@ export function SpeciesStoryView({
                     href={`#chapter-${chapter.id}`}
                     aria-current={isActive ? 'true' : undefined}
                     onClick={() => setActiveChapterId(chapter.id)}
-                    className={`inline-flex min-h-11 shrink-0 items-center gap-1 border-b-2 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2 sm:text-xs lg:border-b-0 lg:border-l-2 lg:pl-3 ${
+                    className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 border-b-2 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2 sm:text-xs lg:justify-start lg:border-b-0 lg:border-l-2 lg:pl-3 ${
                       isActive
                         ? 'border-[#B58C4F] font-semibold text-[#ebd2a4]'
                         : 'border-transparent text-[#b8d4d1] hover:text-[#F5F1E9]'
