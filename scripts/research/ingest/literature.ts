@@ -143,6 +143,32 @@ const PALEO_POSITIVE_TERMS: ReadonlyArray<RegExp> = [
   /\b(?:hell creek|morrison|ischigualasto|lance formation|scollard|frenchman)\b/i,
 ];
 
+const LIFESTYLE_EVOLUTION_BONUS_TERMS: ReadonlyArray<RegExp> = [
+  /\b(?:locomot(?:ion|or)|walking|running|gait|speed|agility|rotational inertia|posture)\b/i,
+  /\b(?:sensor(?:y)?|endocast|olfact(?:ory|ion)|binocular|vision|inner ear|semicircular canal|hearing|cochlea)\b/i,
+  /\b(?:pala?eoecolog(?:y|ical)|niche partition(?:ing)?|habitat|community structure|predator[- ]prey|trophic|diet(?:ary)?|microwear|feeding)\b/i,
+  /\b(?:display|signal(?:ing|ling)|socio[- ]sexual|ornament(?:ation|al)?|species recognition|combat|lesion(?:s)?)\b/i,
+  /\b(?:gregarious(?:ness)?|social(?:ity)?|herd(?:ing)?|parental care|hatchling(?:s)?|ontogenetic niche)\b/i,
+  /\b(?:convergent|forelimb reduction|gigantism|trade[- ]?off|allometr(?:y|ic)|bite force|soft tissue(?:s)?)\b/i,
+];
+
+const DEFAULT_PALEOBIOLOGY_PASSAGE_TERMS: string[] = [
+  'locomotion',
+  'sensory',
+  'endocast',
+  'ecology',
+  'niche',
+  'diet',
+  'feeding',
+  'display',
+  'signaling',
+  'ontogeny',
+  'evolution',
+  'trade-off',
+  'behavior',
+  'behaviour',
+];
+
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -248,7 +274,17 @@ function evaluatePaleontologyWork(
     };
   }
 
-  const score = (hasFullBinomial ? 4 : 2) + paleoHits * 2 - matchedNegatives.length * 4;
+  let lifestyleBonus = 0;
+  for (const term of LIFESTYLE_EVOLUTION_BONUS_TERMS) {
+    if (term.test(corpus)) {
+      lifestyleBonus += 1;
+    }
+  }
+  const score =
+    (hasFullBinomial ? 4 : 2) +
+    paleoHits * 2 +
+    Math.min(lifestyleBonus, 6) -
+    matchedNegatives.length * 4;
   if (score < 2) {
     return {
       accepted: false,
@@ -960,7 +996,10 @@ export async function ingestLiterature(
         extractedCharCount = resolved.fullText.length;
         excerpt = selectRelevantPassages(resolved.fullText, {
           binomialName,
-          extraTerms: options.extraTerms,
+          extraTerms:
+            options.extraTerms && options.extraTerms.length > 0
+              ? options.extraTerms
+              : DEFAULT_PALEOBIOLOGY_PASSAGE_TERMS,
           maxChars: fullTextMaxChars,
         });
       } else if (resolved.fetchesUsed > 0) {
@@ -1084,7 +1123,10 @@ export async function ingestLiterature(
 
     const excerpt = selectRelevantPassages(resolved.fullText, {
       binomialName,
-      extraTerms: options.extraTerms,
+      extraTerms:
+        options.extraTerms && options.extraTerms.length > 0
+          ? options.extraTerms
+          : DEFAULT_PALEOBIOLOGY_PASSAGE_TERMS,
       maxChars: fullTextMaxChars,
     });
     const provisionalBucket: MergedBucket = {
