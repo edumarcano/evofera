@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "7487e9fe2ab7214786ecd91c4aa903242b061c7869fc06691a686cd33dd92b6c",
+  "localizedBundleDigest": "a001b9c070bac529c957690cc4a02c5f604299e4ae75bccba1e96df53a3136c0",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -547,7 +547,10 @@
               "en": "Tail club knob proportions (AMNH 5214)",
               "es": "Proporciones del pomo caudal (AMNH 5214)"
             },
-            "unit": "cm",
+            "unit": {
+              "en": "cm",
+              "es": "cm"
+            },
             "entries": [
               {
                 "label": {

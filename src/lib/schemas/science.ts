@@ -267,7 +267,7 @@ export const StoryWidgetSchema = z.discriminatedUnion('kind', [
     id: z.string().regex(/^[a-z0-9-]+$/),
     kind: z.literal('range_meter'),
     title: LocalizedTextSchema,
-    unit: z.string().min(1),
+    unit: LocalizedTextSchema,
     entries: z
       .array(
         z
@@ -318,7 +318,7 @@ export const StoryWidgetSchema = z.discriminatedUnion('kind', [
         .array(
           z.object({
             zone: SkeletalZoneSchema,
-            status: z.enum(['recovered', 'partial', 'unknown']),
+            status: z.enum(['recovered', 'partial', 'missing', 'unknown']),
             note: LocalizedTextSchema.optional(),
           })
         )

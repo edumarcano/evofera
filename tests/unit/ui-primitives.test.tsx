@@ -235,13 +235,18 @@ describe('UI provenance primitives and header', () => {
     expect(screen.getByText('Tyrannosaurus rex')).toBeTruthy();
     expect(screen.getByText('Concept Illustration')).toBeTruthy();
     expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
+    expect(screen.queryByText(/Key trait:/)).toBeNull();
+    expect(screen.queryByText(/Paleoecology:/)).toBeNull();
     expect(screen.getByTestId('open-story-tyrannosaurus-rex').getAttribute('href')).toBe(
       '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
     );
     expect(screen.queryByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeNull();
 
     fireEvent.click(screen.getByTestId('species-evidence-toggle-tyrannosaurus-rex'));
-    expect(screen.getByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeTruthy();
+    const evidencePanel = screen.getByTestId('species-evidence-panel-tyrannosaurus-rex');
+    expect(evidencePanel).toBeTruthy();
+    expect(evidencePanel.textContent).toContain('Key trait:');
+    expect(evidencePanel.textContent).toContain('Paleoecology:');
     expect(screen.getByText(/Bates.*Falkingham.*2012/)).toBeTruthy();
   });
 

@@ -31,6 +31,7 @@ export function RangeMeterWidget({
   const rawMax = Math.max(...widget.entries.map((entry) => entry.max), 1);
   const axisMax = computeNiceMax(rawMax);
   const ticks = [0, axisMax / 3, (axisMax * 2) / 3, axisMax];
+  const unitLabel = resolveText(widget.unit, locale);
 
   return (
     <div
@@ -52,8 +53,8 @@ export function RangeMeterWidget({
           const decimals = Number.isInteger(entry.min) && Number.isInteger(entry.max) ? 0 : 1;
           const rangeText =
             entry.min === entry.max
-              ? `${formatBound(entry.min, decimals)} ${widget.unit}`
-              : `${formatBound(entry.min, decimals)}–${formatBound(entry.max, decimals)} ${widget.unit}`;
+              ? `${formatBound(entry.min, decimals)} ${unitLabel}`
+              : `${formatBound(entry.min, decimals)}–${formatBound(entry.max, decimals)} ${unitLabel}`;
 
           return (
             <div key={idx} className="space-y-1.5">
@@ -113,7 +114,7 @@ export function RangeMeterWidget({
           {ticks.map((tick, idx) => (
             <span key={idx}>
               {formatBound(Math.round(tick * 10) / 10, Number.isInteger(tick) ? 0 : 1)}
-              {idx === ticks.length - 1 ? ` ${widget.unit}` : ''}
+              {idx === ticks.length - 1 ? ` ${unitLabel}` : ''}
             </span>
           ))}
         </div>

@@ -100,16 +100,6 @@ export function SpeciesCollectionCard({
           </div>
         </div>
 
-        {heroMedia && (
-          <ProvenanceTag
-            legalRights={heroMedia.legalRights}
-            scientificEvaluation={heroMedia.scientificEvaluation}
-            isConceptIllustration={heroMedia.isConceptIllustration}
-            compact={variant === 'carousel'}
-            locale={locale}
-          />
-        )}
-
         <p
           className={`text-sm leading-relaxed text-[#e6e1d7] ${
             variant === 'carousel' ? 'line-clamp-2 text-xs leading-snug' : ''
@@ -134,23 +124,17 @@ export function SpeciesCollectionCard({
           </div>
         )}
 
-        {variant !== 'carousel' && (
-          <>
-            <p className="text-xs leading-relaxed text-[#b8d4d1]">
-              <strong className="font-semibold text-[#ebd2a4]">
-                {copy.collectionCard.keyTraitLabel}
-              </strong>
-              {resolveText(species.distinguishingFeature, locale)}
-            </p>
-            {variant === 'gallery' && (
-              <p className="text-xs leading-relaxed text-[#a9cac6]">
-                <strong className="font-semibold text-[#d2e7e4]">
-                  {copy.collectionCard.paleoecologyLabel}
-                </strong>
-                {resolveText(species.ecologicalSummary, locale)}
-              </p>
-            )}
-          </>
+        {heroMedia && (
+          <div className={variant === 'carousel' ? 'pt-0.5' : 'mt-auto pt-1'}>
+            <ProvenanceTag
+              legalRights={heroMedia.legalRights}
+              scientificEvaluation={heroMedia.scientificEvaluation}
+              isConceptIllustration={heroMedia.isConceptIllustration}
+              compact={true}
+              inline={variant === 'carousel'}
+              locale={locale}
+            />
+          </div>
         )}
 
         {variant === 'carousel' && (
@@ -168,7 +152,7 @@ export function SpeciesCollectionCard({
         )}
 
         {variant !== 'carousel' && (
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#275653]/70 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#275653]/70 pt-3">
             <button
               type="button"
               onClick={() => setDetailsOpen((v) => !v)}
@@ -204,6 +188,21 @@ export function SpeciesCollectionCard({
             <div className="flex flex-wrap items-center gap-1.5">
               <EvidenceBadge level={species.scientificEvaluation.status} locale={locale} />
               <VerificationBadge state={species.scientificEvaluation.verificationState} locale={locale} />
+            </div>
+
+            <div className="space-y-1.5 border-b border-[#275653]/60 pb-2">
+              <p className="leading-relaxed text-[#b8d4d1]">
+                <strong className="font-semibold text-[#ebd2a4]">
+                  {copy.collectionCard.keyTraitLabel}
+                </strong>
+                {resolveText(species.distinguishingFeature, locale)}
+              </p>
+              <p className="leading-relaxed text-[#a9cac6]">
+                <strong className="font-semibold text-[#d2e7e4]">
+                  {copy.collectionCard.paleoecologyLabel}
+                </strong>
+                {resolveText(species.ecologicalSummary, locale)}
+              </p>
             </div>
 
             <p className="leading-relaxed text-[#d2e7e4]">

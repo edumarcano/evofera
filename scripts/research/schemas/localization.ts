@@ -18,6 +18,7 @@ export const StrictStoryWidgetLocalizationSchema = z.object({
   rangeMeter: z
     .object({
       title: z.string(),
+      unit: z.string(),
       entries: z.array(
         z.object({
           label: z.string(),

@@ -536,6 +536,7 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
         scaleComparison: { title: string; analogyText: string; note: string | null } | null;
         rangeMeter: {
           title: string;
+          unit: string;
           entries: Array<{ label: string; analogy: string | null; sourceNote: string | null }>;
           note: string | null;
         } | null;
@@ -567,6 +568,7 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
           scaleComparison: { title: string; analogyText: string; note: string | null } | null;
           rangeMeter: {
             title: string;
+            unit: string;
             entries: Array<{ label: string; analogy: string | null; sourceNote: string | null }>;
             note: string | null;
           } | null;
@@ -647,6 +649,7 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
           rangeMeter: w.rangeMeter
             ? {
                 title: translateKeepUnits(w.rangeMeter.title),
+                unit: w.rangeMeter.unit,
                 entries: w.rangeMeter.entries.map((e) => ({
                   label: translateKeepUnits(e.label),
                   analogy: e.analogy ? translateKeepUnits(e.analogy) : null,

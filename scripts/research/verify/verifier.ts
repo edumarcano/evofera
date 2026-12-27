@@ -338,7 +338,7 @@ function extractClaimMetadataByPath(
         directCitations = widget.citations ?? [];
         break;
       case 'range_meter':
-        textEn = `${widget.title.en}: ${widget.entries.map((e) => `${e.label.en} ${e.min}–${e.max} ${widget.unit}`).join('; ')}`;
+        textEn = `${widget.title.en}: ${widget.entries.map((e) => `${e.label.en} ${e.min}–${e.max} ${widget.unit.en}`).join('; ')}`;
         break;
       case 'growth_arc':
         textEn = `${widget.title.en}: ${widget.stages.map((s) => `${s.label.en} (${s.sizeLabel.en})`).join(' -> ')}`;
