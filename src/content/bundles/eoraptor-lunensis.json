@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "9d03fc1eeda608b7a19d4c461d45406cc356eea92e546843c1b64a7e1e2fe071",
+  "localizedBundleDigest": "412191e4119638ea4d23451cc8cc301738d78472e0baf489ec1bc375a0beb4ee",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -391,7 +391,10 @@
               "en": "How the age brackets overlap",
               "es": "Cómo se solapan las ventanas de edad"
             },
-            "unit": "Ma",
+            "unit": {
+              "en": "Ma",
+              "es": "Ma"
+            },
             "entries": [
               {
                 "label": {

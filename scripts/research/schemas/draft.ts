@@ -156,7 +156,7 @@ const StrictStoryWidgetSchema = z.object({
   rangeMeter: z
     .object({
       title: StrictLocalizedTextSchema,
-      unit: z.string(),
+      unit: StrictLocalizedTextSchema,
       entries: z.array(
         z.object({
           label: StrictLocalizedTextSchema,
@@ -196,7 +196,7 @@ const StrictStoryWidgetSchema = z.object({
       zones: z.array(
         z.object({
           zone: StrictSkeletalZoneSchema,
-          status: z.enum(['recovered', 'partial', 'unknown']),
+          status: z.enum(['recovered', 'partial', 'missing', 'unknown']),
           note: StrictLocalizedTextSchema.nullable(),
         })
       ),
@@ -574,7 +574,7 @@ function mapStoryWidget(widget: StrictStoryWidget) {
         id,
         kind: 'range_meter' as const,
         title: mapLocalizedText(p.title),
-        unit: p.unit.trim(),
+        unit: mapLocalizedText(p.unit),
         entries: p.entries.map((entry) => ({
           label: mapLocalizedText(entry.label),
           min: entry.min,

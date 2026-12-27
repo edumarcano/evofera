@@ -243,6 +243,7 @@ function assertStrictWidgetsInvariance(
       case 'range_meter':
         if (esW.rangeMeter) {
           requireNonEmpty(`${wLabel}.title`, esW.rangeMeter.title);
+          requireNonEmpty(`${wLabel}.unit`, esW.rangeMeter.unit);
           checkOptionalMatch(`${wLabel}.note`, enW.note, esW.rangeMeter.note);
           if (esW.rangeMeter.entries.length !== enW.entries.length) {
             violations.push(`${wLabel}.entries length mismatch.`);
@@ -387,7 +388,7 @@ function assertLocalizedWidgetsInvariance(
       }
       case 'range_meter': {
         const esR = esW as Extract<StoryWidget, { kind: 'range_meter' }>;
-        checkEqual(violations, `${wLabel}.unit`, enW.unit, esR.unit);
+        checkLocalizedPairInvariance(violations, `${wLabel}.unit`, enW.unit, esR.unit);
         checkEqual(
           violations,
           `${wLabel}.entries.length`,
@@ -1360,6 +1361,7 @@ function collectWidgetParityPairsFromStrict(
       case 'range_meter':
         if (!esW.rangeMeter) return;
         push(`${wPath}.title`, enW.title, esW.rangeMeter.title);
+        push(`${wPath}.unit`, enW.unit, esW.rangeMeter.unit);
         push(`${wPath}.note`, enW.note, esW.rangeMeter.note);
         enW.entries.forEach((entry, k) => {
           const esEntry = esW.rangeMeter!.entries[k];
@@ -1466,6 +1468,7 @@ function collectWidgetParityPairsFromLocalized(
       case 'range_meter': {
         const esR = esW as Extract<StoryWidget, { kind: 'range_meter' }>;
         push(`${wPath}.title`, enW.title, esR.title);
+        push(`${wPath}.unit`, enW.unit, esR.unit);
         push(`${wPath}.note`, enW.note, esR.note);
         for (let k = 0; k < Math.min(enW.entries.length, esR.entries.length); k += 1) {
           push(
@@ -2410,6 +2413,7 @@ function serializeWidgetsForPrompt(widgets: readonly StoryWidget[] | undefined) 
       widget.kind === 'range_meter'
         ? {
             title: widget.title.en,
+            unit: widget.unit.en,
             entries: widget.entries.map((entry) => ({
               label: entry.label.en,
               analogy: entry.analogy?.en ?? null,
@@ -2644,6 +2648,7 @@ function applySpanishToWidgets(
         return {
           ...widget,
           title: withEs(widget.title, tr.rangeMeter.title, `${wPath}.title`),
+          unit: withEs(widget.unit, tr.rangeMeter.unit, `${wPath}.unit`),
           entries: widget.entries.map((entry, k) => ({
             ...entry,
             label: withEs(

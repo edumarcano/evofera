@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "98e20c8349fee10e859ad9f949e34a2a621a2e8ce9ea64e8fff7ad94f1960af4",
+  "localizedBundleDigest": "3f0e276915738e6df495a9a596b0db3de25e94bbb5a20789f5340deb25c5c6a4",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -544,7 +544,10 @@
               "en": "Specimens with frill lesions",
               "es": "Especímenes con lesiones en la gola"
             },
-            "unit": "specimens",
+            "unit": {
+              "en": "specimens",
+              "es": "especímenes"
+            },
             "entries": [
               {
                 "label": {

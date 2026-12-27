@@ -104,10 +104,10 @@ export function SiteHeader({
         }
       >
         <div className="flex flex-wrap items-start justify-between gap-2 lg:flex-nowrap lg:items-center">
-          <div className="pointer-events-auto flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:gap-3">
+          <div className="pointer-events-auto flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:gap-3 lg:flex-nowrap">
             <Link
               href={homeHref}
-              className="flex min-h-11 items-center gap-2 rounded-full border border-[#275653]/85 bg-[#0d2829]/90 px-3 py-1.5 backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2.5 sm:px-3.5"
+              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#275653]/85 bg-[#0d2829]/90 px-3 py-1.5 backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2.5 sm:px-3.5"
             >
               <Compass className="h-5 w-5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
               <span className="font-display text-lg font-semibold tracking-wide text-[#F5F1E9] sm:text-xl">
@@ -116,18 +116,20 @@ export function SiteHeader({
             </Link>
 
             {eraBadge && (
-              <div className="flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[#B58C4F]/45 bg-[#113536]/90 px-3.5 py-1.5 text-xs backdrop-blur-md">
+              <div className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full border border-[#B58C4F]/45 bg-[#113536]/90 px-3.5 py-1.5 text-xs backdrop-blur-md">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#B58C4F]" aria-hidden="true" />
                 <span className="truncate font-medium text-[#F5F1E9]">{eraBadge}</span>
                 {modelAgePill && (
-                  <span className="hidden text-[#b8d4d1] xl:inline">· {modelAgePill}</span>
+                  <span className="hidden shrink-0 whitespace-nowrap text-[#b8d4d1] 2xl:inline">
+                    · {modelAgePill}
+                  </span>
                 )}
               </div>
             )}
           </div>
 
           {/* Right Header Actions: Desktop Nav + Shared Locale Switcher + Search + Sources */}
-          <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-end gap-1.5">
+          <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-end gap-1.5 lg:shrink-0 lg:flex-nowrap">
             {navLinks.length > 0 && (
               <nav aria-label={copy.header.primaryNavAria} className="hidden items-center gap-1.5 lg:flex">
                 {navLinks.map((item) => (
@@ -135,7 +137,7 @@ export function SiteHeader({
                     key={item.id}
                     href={item.href}
                     aria-current={item.active ? 'page' : undefined}
-                    className={`flex min-h-11 items-center rounded-full border px-3.5 text-xs font-medium whitespace-nowrap backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
+                    className={`flex min-h-11 items-center rounded-full border px-2.5 text-xs font-medium whitespace-nowrap backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] xl:px-3.5 ${
                       item.active
                         ? 'border-[#B58C4F] bg-[#113536]/95 text-[#F5F1E9]'
                         : 'border-[#275653]/80 bg-[#0d2829]/88 text-[#c7dedb] hover:border-[#B58C4F] hover:text-[#F5F1E9]'
@@ -190,21 +192,23 @@ export function SiteHeader({
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label={copy.search.dialogTitle}
-              className="hidden min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-2 text-xs font-medium text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] lg:flex"
+              className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829]/90 px-2.5 py-2 text-xs font-medium whitespace-nowrap text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] lg:flex xl:px-3.5"
               data-testid="open-search-btn"
             >
-              <Search className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-              <span>{copy.search.buttonLabel}</span>
+              <Search className="h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
+              <span className="hidden xl:inline">{copy.search.buttonLabel}</span>
             </button>
             {onOpenSources && (
               <button
                 type="button"
                 onClick={onOpenSources}
-                className="hidden min-h-11 items-center gap-2 rounded-full border border-[#275653] bg-[#0d2829]/90 px-3.5 py-2 text-xs font-medium whitespace-nowrap text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] lg:flex"
+                aria-label={resolvedSourcesLabel}
+                className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[#275653] bg-[#0d2829]/90 px-2.5 py-2 text-xs font-medium whitespace-nowrap text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] hover:bg-[#113536] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] lg:flex xl:px-3.5"
                 data-testid="open-provenance-btn"
               >
-                <Info className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
-                <span>{resolvedSourcesLabel}</span>
+                <Info className="h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
+                <span className="xl:hidden">{resolvedCompactSourcesLabel}</span>
+                <span className="hidden xl:inline">{resolvedSourcesLabel}</span>
               </button>
             )}
 

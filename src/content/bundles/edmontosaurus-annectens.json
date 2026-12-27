@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "ec32d89dd24e446c0146b914af1643eb030adf7ec71063e67198a464cd8e873f",
-  "localizedBundleDigest": "836e662438bd68b7d28f74111328b0f1c63ff39d670da919551bb17bc490e438",
+  "localizedBundleDigest": "ccf77c6ce76222140840b968c663473a21948998d716ff0be966911d2f889b96",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -770,7 +770,7 @@
               },
               {
                 "zone": "tail",
-                "status": "unknown",
+                "status": "missing",
                 "note": {
                   "en": "Listed missing in catalog",
                   "es": "Ausente según catálogo"

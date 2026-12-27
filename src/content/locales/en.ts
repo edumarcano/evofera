@@ -236,6 +236,7 @@ export interface UiCopy {
       completenessStatuses: {
         recovered: string;
         partial: string;
+        missing: string;
         unknown: string;
       };
       skeletalZones: {
@@ -582,6 +583,7 @@ export const uiCopyEn: UiCopy = {
       completenessStatuses: {
         recovered: 'Recovered',
         partial: 'Partial',
+        missing: 'Missing',
         unknown: 'Unknown',
       },
       skeletalZones: {
@@ -940,6 +942,7 @@ export const uiCopyEs: UiCopy = {
       completenessStatuses: {
         recovered: 'Recuperado',
         partial: 'Parcial',
+        missing: 'Ausente',
         unknown: 'Desconocido',
       },
       skeletalZones: {

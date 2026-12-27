@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "85b9cc5e94bf81c668877748f328551bcadcec18f929ee3317bba609a88d1e55",
+  "localizedBundleDigest": "88d1f9d3f598283ada47e744ba27368170e85820c1cfce2ee5e72162777e09a6",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -486,7 +486,10 @@
               "en": "Two bite-force models",
               "es": "Dos modelos de mordida"
             },
-            "unit": "kN",
+            "unit": {
+              "en": "kN",
+              "es": "kN"
+            },
             "entries": [
               {
                 "label": {

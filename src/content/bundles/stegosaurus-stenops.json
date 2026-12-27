@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "e2b5adb6f65b62cedf4e8bef17a4967e09dc33bb0a0197531a1d3e6f3821ff26",
+  "localizedBundleDigest": "b8b27d72479197c9b055b69720e12d85ecb355092fef58b8c249d0ed0a590f00",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -472,7 +472,10 @@
           "en": "How many back plates are preserved?",
           "es": "¿Cuántas placas dorsales se conservan?"
         },
-        "unit": "plates",
+        "unit": {
+          "en": "plates",
+          "es": "placas"
+        },
         "entries": [
           {
             "label": {

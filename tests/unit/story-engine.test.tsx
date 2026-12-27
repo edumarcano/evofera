@@ -410,7 +410,7 @@ describe('SpeciesStoryView', () => {
         id: 'w-meter',
         kind: 'range_meter',
         title: { en: 'Bite force models' },
-        unit: 'kN',
+        unit: { en: 'plates', es: 'placas' },
         entries: [
           {
             label: { en: 'Dynamic jaw model' },
@@ -451,6 +451,7 @@ describe('SpeciesStoryView', () => {
         zones: [
           { zone: 'skull', status: 'recovered' },
           { zone: 'forelimbs', status: 'partial' },
+          { zone: 'tail', status: 'missing' },
           { zone: 'armor_integument', status: 'unknown' },
         ],
       }),
@@ -480,8 +481,8 @@ describe('SpeciesStoryView', () => {
     );
 
     expect(screen.getByTestId('widget-scale-comparison-w-scale')).toBeTruthy();
-    expect(screen.getByTestId('widget-range-meter-w-meter')).toBeTruthy();
-    expect(screen.getByTestId('widget-completeness-matrix-w-matrix')).toBeTruthy();
+    expect(screen.getByTestId('widget-range-meter-w-meter').textContent).toContain('plates');
+    expect(screen.getByTestId('widget-completeness-matrix-w-matrix').textContent).toContain('Missing');
     expect(screen.getByTestId('widget-stat-callout-w-stat')).toBeTruthy();
 
     // Growth arc switches selected stage detail interactively
@@ -494,6 +495,18 @@ describe('SpeciesStoryView', () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByText('Medullary bone suggests egg production.')).toBeTruthy();
+
+    cleanup();
+
+    // Verify Spanish localization of range_meter.unit and completeness_matrix missing status
+    render(
+      <div>
+        <StoryWidgetRenderer widget={widgets[1]} locale="es" />
+        <StoryWidgetRenderer widget={widgets[3]} locale="es" />
+      </div>
+    );
+    expect(screen.getByTestId('widget-range-meter-w-meter').textContent).toContain('placas');
+    expect(screen.getByTestId('widget-completeness-matrix-w-matrix').textContent).toContain('Ausente');
 
     cleanup();
 

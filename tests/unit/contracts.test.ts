@@ -568,7 +568,7 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
         id: 'bite-range',
         kind: 'range_meter',
         title: { en: 'Modeled bite force' },
-        unit: 'kN',
+        unit: { en: 'kN', es: 'kN' },
         entries: [
           {
             label: { en: 'Rear tooth model' },
@@ -609,6 +609,7 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
         zones: [
           { zone: 'skull', status: 'recovered' },
           { zone: 'forelimbs', status: 'partial' },
+          { zone: 'tail', status: 'missing' },
           { zone: 'armor_integument', status: 'unknown' },
         ],
       },
@@ -659,7 +660,7 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
         id: 'bad-meter',
         kind: 'range_meter',
         title: { en: 'Bad' },
-        unit: 'kN',
+        unit: { en: 'kN', es: 'kN' },
         entries: [
           {
             label: { en: 'Inverted' },

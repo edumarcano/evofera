@@ -1,6 +1,6 @@
 'use client';
 
-import { Bone, CheckCircle2, CircleDashed, HelpCircle } from 'lucide-react';
+import { Bone, CheckCircle2, CircleDashed, HelpCircle, MinusCircle } from 'lucide-react';
 import type { StoryWidget } from '@/lib/schemas/science';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 
@@ -20,6 +20,7 @@ export function CompletenessMatrixWidget({
   const total = widget.zones.length;
   const recoveredCount = widget.zones.filter((z) => z.status === 'recovered').length;
   const partialCount = widget.zones.filter((z) => z.status === 'partial').length;
+  const missingCount = widget.zones.filter((z) => z.status === 'missing').length;
   const unknownCount = widget.zones.filter((z) => z.status === 'unknown').length;
 
   return (
@@ -56,6 +57,12 @@ export function CompletenessMatrixWidget({
               style={{ width: `${(partialCount / total) * 100}%` }}
             />
           )}
+          {missingCount > 0 && (
+            <div
+              className="h-full bg-[#9a635a]"
+              style={{ width: `${(missingCount / total) * 100}%` }}
+            />
+          )}
           {unknownCount > 0 && (
             <div
               className="h-full bg-[#cfc7b5]"
@@ -72,10 +79,18 @@ export function CompletenessMatrixWidget({
             <span className="h-2 w-2 rounded-full bg-[#B58C4F]" aria-hidden="true" />
             {partialCount} {copy.story.widgets.completenessStatuses.partial}
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-[#b7ae9c]" aria-hidden="true" />
-            {unknownCount} {copy.story.widgets.completenessStatuses.unknown}
-          </span>
+          {missingCount > 0 && (
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#7d4940]">
+              <span className="h-2 w-2 rounded-full bg-[#9a635a]" aria-hidden="true" />
+              {missingCount} {copy.story.widgets.completenessStatuses.missing}
+            </span>
+          )}
+          {unknownCount > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#b7ae9c]" aria-hidden="true" />
+              {unknownCount} {copy.story.widgets.completenessStatuses.unknown}
+            </span>
+          )}
         </div>
       </div>
 
@@ -84,6 +99,7 @@ export function CompletenessMatrixWidget({
         {widget.zones.map((item) => {
           const isRecovered = item.status === 'recovered';
           const isPartial = item.status === 'partial';
+          const isMissing = item.status === 'missing';
           const statusLabel = copy.story.widgets.completenessStatuses[item.status];
           const zoneLabel = copy.story.widgets.skeletalZones[item.zone];
 
@@ -97,13 +113,21 @@ export function CompletenessMatrixWidget({
                 <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#113536]" aria-hidden="true" />
               ) : isPartial ? (
                 <CircleDashed className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7a5a26]" aria-hidden="true" />
+              ) : isMissing ? (
+                <MinusCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7d4940]" aria-hidden="true" />
               ) : (
                 <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6e7d7b]" aria-hidden="true" />
               )}
               <div className="min-w-0">
                 <dt className="font-semibold text-[#113536]">
                   {zoneLabel}
-                  <span className="ml-1.5 font-normal text-[#275653]">· {statusLabel}</span>
+                  <span
+                    className={`ml-1.5 font-normal ${
+                      isMissing ? 'text-[#7d4940]' : 'text-[#275653]'
+                    }`}
+                  >
+                    · {statusLabel}
+                  </span>
                 </dt>
                 {item.note && (
                   <dd className="mt-0.5 text-[11px] leading-snug text-[#275653]">
