@@ -50,7 +50,7 @@ export const DEFAULT_VERIFY_CACHE_DIR = path.resolve(
   'verify'
 );
 
-const STRICT_DOI_RE = /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/;
+const STRICT_DOI_RE = /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9[\]]+$/;
 
 export type VerifyCacheNamespace =
   | 'crossref'

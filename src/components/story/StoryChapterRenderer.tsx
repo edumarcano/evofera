@@ -104,9 +104,14 @@ function ChapterFrame({
         }`}
       >
         <div className="min-w-0 space-y-5">
-          <p className="max-w-[62ch] text-base leading-relaxed text-[#182E2C]">
-            {resolveText(chapter.summary, locale)}
-          </p>
+          <div className="max-w-[62ch] space-y-3.5 text-base leading-relaxed text-[#182E2C]">
+            {resolveText(chapter.summary, locale)
+              .split(/\n{2,}/)
+              .filter(Boolean)
+              .map((paragraph, pIdx) => (
+                <p key={pIdx}>{paragraph}</p>
+              ))}
+          </div>
 
           {media && (
             <figure className="overflow-hidden rounded-xl border border-[#275653]/20">

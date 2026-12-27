@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "54b34daed0a3f110dac63bd18177309bbc9950cbca331f7f3dbe8bce24c37c66",
+  "localizedBundleDigest": "8b45a3f7024070c0599cd06c7348d7e00eef8a7de7ce1ee19185adc9731990cc",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -27,43 +27,43 @@
       "western-north-america"
     ],
     "hook": {
-      "en": "A tooth lodged in a surviving dinosaur’s tail reveals a hunter. Fractured bones reveal what its jaws could do.",
-      "es": "Un diente alojado en la cola de un dinosaurio que sobrevivió revela a un cazador. Los huesos fracturados muestran lo que podían hacer sus mandíbulas."
+      "en": "From a hatchling small enough to cradle to an adult over eight tonnes with keen smell, forward-facing eyes, and jaws built to fracture bone.",
+      "es": "De una cría que cabía en los brazos a un adulto de más de ocho toneladas con olfato agudo, ojos orientados al frente y mandíbulas capaces de fracturar huesos."
     },
     "wowFact": {
-      "en": "A broken T. rex tooth healed inside a living plant-eater’s tail—strong evidence it hunted live prey, not just carcasses.",
-      "es": "Un diente roto de T. rex cicatrizó dentro de la cola de un herbívoro vivo: un indicio sólido de que cazaba presas vivas, no solo carroña."
+      "en": "T. rex shrank its arms as its skull grew huge, trading grabbing hands for jaws that delivered roughly 3.6 to 5.8 tonnes of biting force toward the back of the mouth.",
+      "es": "T. rex redujo sus brazos a medida que su cráneo crecía, cambiando manos para sujetar por mandíbulas que aplicaban entre 3.6 y 5.8 toneladas de fuerza en la parte posterior de la boca."
     },
     "quickStats": [
       {
         "label": {
-          "en": "Hatchling",
-          "es": "Al nacer"
+          "en": "Preferred walk",
+          "es": "Ritmo al caminar"
         },
         "value": {
-          "en": "~2.5 kg",
-          "es": "~2.5 kg"
+          "en": "~4.6 km/h",
+          "es": "~4.6 km/h"
         },
         "analogy": {
-          "en": "Lighter than a house cat",
-          "es": "Menor que un gato doméstico"
+          "en": "Similar to the preferred pace of many living animals",
+          "es": "Similar al ritmo preferido de muchos animales actuales"
         },
-        "evidenceLevel": "inferred"
+        "evidenceLevel": "model_reconstruction"
       },
       {
         "label": {
-          "en": "Adult weight",
-          "es": "Peso adulto"
+          "en": "Adult mass (est.)",
+          "es": "Masa adulta (est.)"
         },
         "value": {
-          "en": "6–8+ t",
-          "es": "6–8+ t"
+          "en": "> 8 t",
+          "es": "> 8 t"
         },
         "analogy": {
-          "en": "About 4–6 compact cars",
-          "es": "Unos 4–6 autos compactos"
+          "en": "Imagine the combined weight of several compact cars",
+          "es": "Imagina el peso combinado de varios autos compactos"
         },
-        "evidenceLevel": "inferred"
+        "evidenceLevel": "model_reconstruction"
       },
       {
         "label": {
@@ -75,19 +75,19 @@
           "es": "35–57 kN"
         },
         "analogy": {
-          "en": "~3.6–5.8 t of force on one tooth",
-          "es": "~3.6–5.8 t de fuerza en un diente"
+          "en": "Force concentrated at a single tooth in one simulation",
+          "es": "Fuerza concentrada en un solo diente en una simulación"
         },
         "evidenceLevel": "model_reconstruction"
       }
     ],
     "distinguishingFeature": {
-      "en": "A deep adult skull and robust teeth helped T. rex concentrate enormous forces on small areas of bone.",
-      "es": "El cráneo profundo y los dientes robustos de los adultos ayudaban a T. rex a concentrar fuerzas enormes en zonas pequeñas del hueso."
+      "en": "A deep, powerful skull and remarkably short arms reflect an evolutionary shift toward subduing prey with the jaws.",
+      "es": "Un cráneo profundo y potente, junto con brazos sorprendentemente cortos, refleja un cambio evolutivo hacia someter a las presas con las mandíbulas."
     },
     "ecologicalSummary": {
-      "en": "A large carnivore of latest Cretaceous western North America, T. rex hunted living dinosaurs and could break apart and consume bones. Fossil distributions suggest it used both river margins and nearby floodplains.",
-      "es": "Un gran carnívoro del Cretácico más tardío del oeste de Norteamérica, T. rex cazaba dinosaurios vivos y podía romper y consumir huesos. La distribución de los fósiles sugiere que ocupaba tanto las márgenes de los ríos como las llanuras de inundación cercanas."
+      "en": "Tyrannosaurus rex ranged across riversides and floodplains in Late Cretaceous North America. It hunted living animals and could break bones apart to make fuller use of a carcass.",
+      "es": "Tyrannosaurus rex habitó las riberas y llanuras de inundación de Norteamérica durante el Cretácico tardío. Cazaba animales vivos y podía romper huesos para aprovechar mejor los restos de una presa."
     },
     "heroMediaId": "tyrannosaurus-rex-paleoart",
     "silhouetteMediaId": "tyrannosaurus-rex-silhouette",
@@ -144,40 +144,39 @@
   "story": {
     "speciesSlug": "tyrannosaurus-rex",
     "subtitle": {
-      "en": "The hunter that could crush bone",
-      "es": "El cazador capaz de triturar huesos"
+      "en": "How a multi-tonne hunter moved, sensed its surroundings and brought a bone-crushing bite within reach.",
+      "es": "Cómo un cazador de varias toneladas se desplazaba, percibía su entorno y acercaba a su presa una mordida capaz de aplastar huesos."
     },
     "overview": {
-      "en": "T. rex patrolled western North America’s rivers and floodplains around 68–66 million years ago. A healed bite wound, a scanned skull, and a thin slice of leg bone let scientists separate hard evidence from modeled estimates.",
-      "es": "T. rex recorría los ríos y llanuras del oeste de Norteamérica hace unos 68–66 millones de años. Una mordida cicatrizada, un cráneo escaneado y un corte de hueso de pata permiten separar la evidencia directa de las estimaciones."
+      "en": "Picture Tyrannosaurus rex walking across a floodplain, its tail rising and falling with each step. Its size probably put a true run beyond reach, yet it could turn with surprising agility for such a heavy animal. A keen nose, overlapping fields of vision and powerful jaws helped shape the life of a hunter that began life weighing only a few kilograms.",
+      "es": "Imagina a Tyrannosaurus rex caminando por una llanura de inundación, con la cola subiendo y bajando a cada paso. Su tamaño probablemente le impedía correr de verdad, pero podía girar con sorprendente agilidad para un animal tan pesado. Un olfato agudo, campos visuales superpuestos y mandíbulas poderosas dieron forma a la vida de un cazador que comenzó con apenas unos kilogramos de peso."
     },
     "heroWidgets": [
       {
-        "id": "trex-adult-mass-vs-car",
+        "id": "adult-mass-comparison",
         "kind": "scale_comparison",
         "title": {
-          "en": "How heavy was an adult?",
-          "es": "¿Cuánto pesaba un adulto?"
+          "en": "Eight tonnes for scale",
+          "es": "Ocho toneladas como referencia"
         },
         "metric": "mass_kg",
-        "subjectMin": 6000,
+        "subjectMin": 8000,
         "subjectMax": 8000,
         "unit": "kg",
         "referenceObjectKey": "compact_car",
         "analogyText": {
-          "en": "Estimates span roughly 4 to 6 compact cars (~1,400 kg each), depending on reconstructed body shape.",
-          "es": "Las estimaciones equivalen a unos 4 a 6 autos compactos (~1,400 kg cada uno), según la silueta corporal reconstruida."
+          "en": "Imagine the combined weight of several compact cars balanced over two legs.",
+          "es": "Imagina el peso combinado de varios autos compactos, sostenido sobre dos patas."
         },
-        "evidenceLevel": "inferred",
+        "evidenceLevel": "model_reconstruction",
+        "note": {
+          "en": "Eight tonnes is a point of comparison. Earlier growth reconstructions suggest that T. rex could grow even heavier.",
+          "es": "Ocho toneladas sirven como punto de comparación. Reconstrucciones de crecimiento anteriores sugieren que T. rex podía alcanzar un peso aún mayor."
+        },
         "citations": [
           {
-            "label": "Farlow et al., 1995",
-            "url": "https://doi.org/10.1080/02724634.1995.10011257",
-            "year": 1995
-          },
-          {
-            "label": "Longrich et al., 2026",
-            "url": "https://doi.org/10.3390/biology15131090",
+            "label": "Woodward et al.: Growth and extended subadult development",
+            "url": "https://doi.org/10.7717/peerj.20469",
             "year": 2026
           }
         ]
@@ -185,75 +184,386 @@
     ],
     "chapters": [
       {
-        "id": "growth-and-nanotyrannus-debate",
+        "id": "life-and-locomotion",
         "title": {
-          "en": "How long did it take to grow up?",
-          "es": "¿Cuánto tardaba en crecer?"
+          "en": "A steady walk and a quick turn",
+          "es": "Un paso constante y un giro rápido"
         },
         "shortTitle": {
-          "en": "Growth",
-          "es": "Crecimiento"
+          "en": "Life on foot",
+          "es": "A pie"
         },
         "summary": {
-          "en": "Fossil bones preserve yearly growth rings, much like a tree trunk. Counting them traces a life story—though researchers still debate whether small tyrannosaurs were young T. rex or a separate species, Nanotyrannus.",
-          "es": "Los huesos fósiles guardan anillos de crecimiento anuales, como el tronco de un árbol. Contarlos traza su vida, aunque sigue el debate sobre si los tiranosaurios pequeños eran T. rex jóvenes o una especie aparte, Nanotyrannus."
+          "en": "T. rex walked the river margins and floodplains of Late Cretaceous North America on an energy-saving stride. Biomechanical models suggest its massive skeleton could not safely handle a true running gait, and elastic ligaments in its tail stored springy energy tuned to roughly 4.6 km/h.\n\nWalking slowly did not make it clumsy. Compared with other giant theropods such as allosauroids, tyrannosaurids had strong leg muscle attachments and lower rotational inertia, allowing faster pivots toward moving prey or shifting ground.",
+          "es": "T. rex recorría las márgenes de ríos y llanuras aluviales del Cretácico Tardío en Norteamérica con un paso económico. Los modelos biomecánicos sugieren que su enorme esqueleto no soportaba con seguridad una carrera real, y los ligamentos elásticos de su cola almacenaban energía a un ritmo cercano a los 4.6 km/h.\n\nCaminar despacio no lo volvía torpe. En comparación con otros terópodos gigantes como los alosauroideos, los tiranosáuridos tenían grandes inserciones musculares y menor inercia rotacional, lo que les permitía girar con más rapidez hacia presas en movimiento."
         },
         "claims": [
           {
             "text": {
-              "en": "Carr’s proposed growth series links increasing maturity with a deeper skull, broader teeth and fewer tooth positions. The reconstruction depends partly on how smaller tyrannosaurs are classified.",
-              "es": "La serie de crecimiento propuesta por Carr relaciona una mayor madurez con un cráneo más profundo, dientes más anchos y menos posiciones dentales. La reconstrucción depende en parte de cómo se clasifiquen los tiranosaurios más pequeños."
+              "en": "T. rex fossils occur in both sandstone and mudstone in the Hell Creek Formation and equivalent deposits. These rocks generally record river and floodplain environments respectively.",
+              "es": "Se han encontrado fósiles de T. rex tanto en arenisca como en lutita de la Formación Hell Creek y depósitos equivalentes. En general, estas rocas registran ambientes fluviales y de llanura de inundación, respectivamente."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Carr, 1999",
-                "url": "https://doi.org/10.1080/02724634.1999.10011161",
-                "year": 1999
-              },
-              {
-                "label": "Carr, 2020",
-                "url": "https://doi.org/10.7717/peerj.9192",
-                "year": 2020
+                "label": "Lyson and Longrich: Spatial niche partitioning",
+                "url": "https://doi.org/10.1098/rspb.2010.1444",
+                "year": 2011
               }
             ]
           },
           {
             "text": {
-              "en": "Earlier studies interpreted some small tyrannosaurs as immature T. rex. Longrich and Saitta argued that anatomical differences and slowing growth supported a distinct Nanotyrannus. Zanno and Napoli subsequently reported evidence for coexistence of the two genera. The assignment of individual small specimens remains important when reconstructing T. rex growth.",
-              "es": "Estudios anteriores interpretaron algunos tiranosaurios pequeños como T. rex inmaduros. Longrich y Saitta sostuvieron que las diferencias anatómicas y la desaceleración del crecimiento respaldaban la existencia de un Nanotyrannus distinto. Posteriormente, Zanno y Napoli informaron indicios de coexistencia de los dos géneros. La asignación de cada espécimen pequeño sigue siendo importante para reconstruir el crecimiento de T. rex."
+              "en": "The distribution of fossils suggests that T. rex used both riverside and floodplain habitats, while several herbivore groups showed stronger associations with one environment.",
+              "es": "La distribución de los fósiles sugiere que T. rex utilizaba tanto hábitats ribereños como llanuras de inundación, mientras que varios grupos de herbívoros mostraban una asociación más marcada con uno de esos ambientes."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Lyson and Longrich: Spatial niche partitioning",
+                "url": "https://doi.org/10.1098/rspb.2010.1444",
+                "year": 2011
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A simulation combining body movement with skeletal stress found that true running would probably have placed excessive loads on the skeleton. Even the relatively long limb bones contributed to this mechanical limit.",
+              "es": "Una simulación que combinó el movimiento corporal con la tensión del esqueleto concluyó que correr de verdad probablemente habría sometido los huesos a cargas excesivas. Incluso los huesos relativamente largos de sus extremidades contribuían a este límite mecánico."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Sellers et al.: Running ability and skeletal stress",
+                "url": "https://doi.org/10.7717/peerj.3420",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Matching the rhythm of the steps to the natural bounce of the tail yielded a preferred walking speed of 1.28 m/s, or about 4.6 km/h. The modeled range was 0.80–1.64 m/s, equivalent to approximately 2.9–5.9 km/h.",
+              "es": "Al ajustar el ritmo de los pasos al rebote natural de la cola, se obtuvo una velocidad preferida al caminar de 1.28 m/s, o aproximadamente 4.6 km/h. El intervalo modelado fue de 0.80–1.64 m/s, equivalente a cerca de 2.9–5.9 km/h."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "van Bijlert et al.: Tail mechanics and preferred walking speed",
+                "url": "https://doi.org/10.1098/rsos.201441",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Compared with other large theropods of similar mass, tyrannosaurids had lower modeled resistance to rotation and large attachment areas for leg muscles. These features suggest an advantage when turning with both feet planted or pivoting over one leg.",
+              "es": "En comparación con otros terópodos grandes de masa similar, los tiranosáuridos presentaban una menor resistencia modelada a la rotación y amplias zonas de inserción para los músculos de las patas. Estas características sugieren una ventaja al girar con ambos pies apoyados o al pivotar sobre una sola pata."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Snively et al.: Turning agility in tyrannosaurids",
+                "url": "https://doi.org/10.7717/peerj.6432",
+                "year": 2019
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "preferred-walking-pace",
+            "kind": "range_meter",
+            "title": {
+              "en": "Finding a comfortable stride",
+              "es": "Encontrar un paso cómodo"
+            },
+            "unit": {
+              "en": "km/h",
+              "es": "km/h"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "Preferred walking speed",
+                  "es": "Velocidad preferida al caminar"
+                },
+                "min": 4.6,
+                "max": 4.6,
+                "analogy": {
+                  "en": "Close to the preferred walking pace of many living animals",
+                  "es": "Cercana al ritmo preferido al caminar de muchos animales actuales"
+                },
+                "sourceNote": {
+                  "en": "Central estimate of 1.28 m/s.",
+                  "es": "Estimación central de 1.28 m/s."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Range of modeled estimates",
+                  "es": "Intervalo de estimaciones modeladas"
+                },
+                "min": 2.9,
+                "max": 5.9,
+                "sourceNote": {
+                  "en": "The model yielded 0.80–1.64 m/s under different assumptions.",
+                  "es": "El modelo arrojó 0.80–1.64 m/s bajo distintos supuestos."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": false
+              }
+            ],
+            "note": {
+              "en": "These estimates describe an economical walking pace. Maximum speed is a separate question.",
+              "es": "Estas estimaciones describen un paso económico al caminar. La velocidad máxima es una cuestión aparte."
+            }
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Hadrosaurs were especially associated with riverside deposits, while horned dinosaurs occurred more often in floodplain deposits. T. rex fossils occur in both settings.",
+          "es": "Los hadrosaurios se asociaban especialmente con depósitos ribereños, mientras que los dinosaurios con cuernos aparecían con mayor frecuencia en depósitos de llanuras de inundación. Los fósiles de T. rex se encuentran en ambos ambientes."
+        },
+        "linkedSpeciesSlugs": [
+          "triceratops-horridus",
+          "edmontosaurus-annectens"
+        ]
+      },
+      {
+        "id": "senses-and-soft-tissues",
+        "title": {
+          "en": "Following a scent, holding a steady gaze",
+          "es": "Seguir un rastro, mantener la mirada"
+        },
+        "shortTitle": {
+          "en": "Senses and face",
+          "es": "Sentidos y rostro"
+        },
+        "summary": {
+          "en": "T. rex relied on sharp senses to find food across large territories. Its enlarged olfactory bulbs point to strong odor detection, useful for locating prey, finding carcasses, or moving around in low light, while an elongated inner ear suggests sensitivity to low-frequency sounds.\n\nIts broad skull shifted both eyes forward, giving an estimated 45 to 60 degrees of binocular overlap. That exceeds a modern hawk and far surpasses the roughly 20 degrees estimated for Allosaurus. Coordinated inner-ear reflexes helped steady its gaze as the head turned. Tooth histology and comparisons with living lizards also suggest scaly lips likely covered its teeth when the mouth closed.",
+          "es": "T. rex dependía de sentidos agudos para hallar alimento en territorios extensos. Sus bulbos olfativos agrandados apuntan a un olfato potente, útil para rastrear presas, localizar carroña o desplazarse con poca luz, mientras un oído interno alargado sugiere sensibilidad a sonidos de baja frecuencia.\n\nSu cráneo ancho orientaba ambos ojos hacia delante, con una superposición binocular estimada de 45 a 60 grados. Eso supera a un halcón moderno y está muy por encima de los cerca de 20 grados estimados para Allosaurus. Los reflejos del oído interno ayudaban a estabilizar la mirada al girar la cabeza. La histología dental y las comparaciones con lagartos actuales también sugieren que unos labios escamosos probablemente cubrían sus dientes con la boca cerrada."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CT reconstructions of the T. rex braincase indicate relatively large olfactory bulbs, although earlier reconstructions overestimated their size. Comparative analyses also found unusually large olfactory bulbs in tyrannosaurids after accounting for body mass.",
+              "es": "Las reconstrucciones por tomografía computarizada de la caja craneana de T. rex indican bulbos olfatorios relativamente grandes, aunque reconstrucciones anteriores sobreestimaron su tamaño. Los análisis comparativos también encontraron bulbos olfatorios inusualmente grandes en los tiranosáuridos, incluso al considerar la masa corporal."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Witmer and Ridgely: Tyrannosaur braincase and senses",
+                "url": "https://doi.org/10.1002/ar.20983",
+                "year": 2009
+              },
+              {
+                "label": "Zelenitsky et al.: Olfactory acuity in theropods",
+                "url": "https://doi.org/10.1098/rspb.2008.1075",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The enlarged olfactory apparatus suggests that smell played an important role in tyrannosaur life. Finding food, navigating and moving in poor light are possible uses.",
+              "es": "El aparato olfativo agrandado sugiere que el olfato cumplía una función importante en la vida de los tiranosaurios. Encontrar alimento, orientarse y desplazarse con poca luz son posibles usos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Zelenitsky et al.: Olfactory acuity in theropods",
+                "url": "https://doi.org/10.1098/rspb.2008.1075",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Reconstructed head shapes place Tyrannosaurus among theropods with broad binocular fields. The reported span of 45–60 degrees covers several reconstructed taxa and is not an individual measurement for T. rex.",
+              "es": "Las formas reconstruidas de la cabeza ubican a Tyrannosaurus entre los terópodos con amplios campos de visión binocular. El intervalo reportado de 45–60 grados abarca varios taxones reconstruidos y no corresponde a una medición individual de T. rex."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Stevens: Binocular vision in theropod dinosaurs",
+                "url": "https://doi.org/10.1671/0272-4634(2006)26[321:BVITD]2.0.CO;2",
+                "year": 2006
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The shape of the inner-ear balance canals suggests reflexes that coordinated rapid movements of the eyes and head. The elongated cochlea and surrounding air spaces also suggest sensitivity to low-frequency sounds.",
+              "es": "La forma de los canales de equilibrio del oído interno sugiere reflejos que coordinaban movimientos rápidos de los ojos y la cabeza. La cóclea alargada y los espacios de aire que la rodean también sugieren sensibilidad a los sonidos de baja frecuencia."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Witmer and Ridgely: Tyrannosaur braincase and senses",
+                "url": "https://doi.org/10.1002/ar.20983",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Comparisons of tooth size, skull length and microscopic tooth structure favor complete coverage of the teeth by gums and scaly lips when the mouth closed. The precise appearance of those soft tissues remains uncertain.",
+              "es": "Las comparaciones del tamaño de los dientes, la longitud del cráneo y la estructura microscópica de los dientes favorecen la hipótesis de que las encías y los labios escamosos cubrían por completo los dientes cuando la boca estaba cerrada. El aspecto preciso de esos tejidos blandos sigue siendo incierto."
             },
             "evidenceLevel": "uncertain",
             "verificationState": "provisional",
             "citations": [
               {
-                "label": "Woodward et al., 2020",
-                "url": "https://doi.org/10.1126/sciadv.aax6250",
-                "year": 2020
-              },
+                "label": "Cullen et al.: Theropod facial soft tissues",
+                "url": "https://doi.org/10.1126/science.abo7877",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "teeth-behind-scaly-lips",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Could you see its teeth when its mouth was closed?",
+              "es": "¿Se le veían los dientes cuando tenía la boca cerrada?"
+            },
+            "reveal": {
+              "en": "Perhaps very little of them. A study of tooth proportions and microscopic structure favors gums and scaly lips that covered the entire tooth row. Exactly how the face looked remains open.",
+              "es": "Quizá se veían muy poco. Un estudio de las proporciones y la estructura microscópica de los dientes favorece la idea de que las encías y los labios escamosos cubrían toda la hilera dental. El aspecto exacto del rostro sigue sin resolverse."
+            },
+            "analogy": {
+              "en": "Living monitor lizards offer a comparison for how soft tissues can cover surprisingly large teeth.",
+              "es": "Los lagartos varanos actuales sirven de referencia para entender cómo los tejidos blandos pueden cubrir dientes sorprendentemente grandes."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
               {
-                "label": "Longrich and Saitta, 2024",
-                "url": "https://doi.org/10.3390/fossils2010001",
-                "year": 2024
-              },
+                "label": "Cullen et al.: Theropod facial soft tissues",
+                "url": "https://doi.org/10.1126/science.abo7877",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Enhanced smell, binocular vision and coordinated head movements",
+          "es": "Olfato agudo, visión binocular y movimientos coordinados de la cabeza"
+        },
+        "evolutionaryContext": {
+          "en": "Tyrannosaurs shared aspects of their inner-ear anatomy with other members of their broader evolutionary group. Their unusually developed sense of smell stands out even among those relatives.",
+          "es": "Los tiranosaurios compartían aspectos de la anatomía de su oído interno con otros miembros de su grupo evolutivo más amplio. Su olfato inusualmente desarrollado destaca incluso entre esos parientes."
+        }
+      },
+      {
+        "id": "growing-up-and-changing-roles",
+        "title": {
+          "en": "Growing into a giant",
+          "es": "Crecer hasta ser gigante"
+        },
+        "shortTitle": {
+          "en": "Growing up",
+          "es": "Crecimiento"
+        },
+        "summary": {
+          "en": "A newly hatched T. rex weighed around 1.7 to 2.5 kg, light enough to cradle in your arms, and likely received less parental care than many modern birds. Over decades, its body multiplied in mass while its skull deepened and its jaws grew far stronger.\n\nAcross 43 Mesozoic ecosystems spanning 136 million years, communities with giant predators over 1,000 kg generally lacked separate carnivores of 100 to 1,000 kg, suggesting growing megatheropods often filled that middle tier. In Hell Creek, however, landmark 2024 to 2026 studies strongly support Nanotyrannus as a distinct, smaller predator living alongside T. rex rather than a teenage T. rex, prompting researchers to revisit how much of that middle role young T. rex actually filled.",
+          "es": "Un T. rex recién nacido pesaba entre 1.7 y 2.5 kg, lo bastante ligero como para sostenerlo en brazos, y probablemente recibía menos cuidado parental que muchas aves actuales. Con los años, su masa se multiplicó mientras el cráneo se hacía más profundo y la mordida mucho más potente.\n\nEn 43 ecosistemas mesozoicos a lo largo de 136 millones de años, las comunidades con grandes depredadores de más de 1,000 kg solían carecer de carnívoros independientes de entre 100 y 1,000 kg, lo que sugiere que los megaterópodos jóvenes ocupaban ese nivel intermedio. En Hell Creek, sin embargo, varios estudios de 2024 a 2026 respaldan con fuerza que Nanotyrannus era un depredador más pequeño y distinto que coexistía con T. rex, y no un T. rex adolescente, por lo que hoy se revisa cuánto de ese nicho ocupaban realmente los jóvenes T. rex."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "A small foot bone attributed to T. rex lacks annual growth lines and contains abundant primary vascular canals. Its microscopic structure is consistent with a hatchling less than a year old.",
+              "es": "A un pequeño hueso del pie atribuido a T. rex le faltan líneas de crecimiento anual y presenta abundantes canales vasculares primarios. Su estructura microscópica es compatible con la de una cría de menos de un año."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
               {
-                "label": "Zanno and Napoli, 2025",
-                "url": "https://doi.org/10.1038/s41586-025-09801-6",
-                "year": 2025
+                "label": "Longrich et al.: Tyrannosaurus hatchlings",
+                "url": "https://doi.org/10.3390/biology15131090",
+                "year": 2026
               }
             ]
           },
           {
             "text": {
-              "en": "A 2026 study examined thigh and shin bones from 17 individuals assigned to the T. rex species complex. Its best-supported model counted all visible growth marks and estimated a lower peak growth rate and a longer period of development than earlier models. Two immature individuals did not fit the main growth series statistically.",
-              "es": "Un estudio de 2026 examinó huesos de muslo y de la parte inferior de la pierna de 17 individuos asignados al complejo de especies de T. rex. El modelo mejor respaldado contó todas las marcas de crecimiento visibles y estimó una tasa máxima de crecimiento menor y un periodo de desarrollo más prolongado que los modelos anteriores. Dos individuos inmaduros no se ajustaron estadísticamente a la serie de crecimiento principal."
+              "en": "The reconstructed tyrannosaur hatchlings weighed at most about 2.5 kg at death. The estimated mass of T. rex on emerging from the egg was approximately 1.7 kg.",
+              "es": "Las crías de tiranosaurio reconstruidas pesaban como máximo unos 2.5 kg al morir. Se estima que T. rex pesaba aproximadamente 1.7 kg al salir del huevo."
             },
             "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Longrich et al.: Tyrannosaurus hatchlings",
+                "url": "https://doi.org/10.3390/biology15131090",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Carr's 2020 growth series linked maturity with a deeper skull around ages 13 to 15. Because Zanno and Napoli (2025) and Griffin et al. (2026) subsequently supported separating Nanotyrannus from T. rex, older growth curves that combined both genera are now being revised.",
+              "es": "La serie de crecimiento de Carr (2020) vinculaba la madurez con un cráneo más profundo alrededor de los 13 a 15 años. Dado que Zanno y Napoli (2025) y Griffin et al. (2026) respaldaron posteriormente separar a Nanotyrannus de T. rex, las curvas de crecimiento previas que mezclaban ambos géneros se están revisando."
+            },
+            "evidenceLevel": "inferred",
             "verificationState": "provisional",
             "citations": [
               {
-                "label": "Woodward et al., 2026",
+                "label": "Carr: A high-resolution growth series",
+                "url": "https://doi.org/10.7717/peerj.9192",
+                "year": 2020
+              },
+              {
+                "label": "Zanno and Napoli: Nanotyrannus and Tyrannosaurus",
+                "url": "https://doi.org/10.1038/s41586-025-09801-6",
+                "year": 2025
+              },
+              {
+                "label": "Griffin et al.: A diminutive tyrannosaur lived alongside Tyrannosaurus rex",
+                "url": "https://doi.org/10.1126/science.adx8706",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Scaling analyses suggest that bite force increased disproportionately as T. rex grew. This may have allowed adults to tackle a wider range of prey, including some of the largest animals around them.",
+              "es": "Los análisis de escala sugieren que la fuerza de mordida aumentaba de manera desproporcionada a medida que T. rex crecía. Esto pudo haber permitido a los adultos enfrentarse a una mayor variedad de presas, incluidos algunos de los animales más grandes de su entorno."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Bates and Falkingham: Maximum bite performance",
+                "url": "https://doi.org/10.1098/rsbl.2012.0056",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A 2026 study examined thigh and shin bones from 17 individuals. Its best-supported growth model counted all visible growth marks and placed the approach to full size at approximately 35–40 years. Earlier models had proposed masses exceeding 8,000 kg within two decades.",
+              "es": "Un estudio de 2026 examinó huesos del muslo y la espinilla de 17 individuos. Su modelo de crecimiento con mayor respaldo contó todas las marcas de crecimiento visibles y situó la aproximación al tamaño adulto alrededor de los 35–40 años. Modelos anteriores habían propuesto masas superiores a 8,000 kg en apenas dos décadas."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Woodward et al.: Growth and extended subadult development",
                 "url": "https://doi.org/10.7717/peerj.20469",
                 "year": 2026
               }
@@ -261,15 +571,45 @@
           },
           {
             "text": {
-              "en": "Rare bones attributed to a T. rex hatchling yielded an estimated body mass of approximately 2.5 kg.",
-              "es": "Huesos raros atribuidos a una cría de T. rex dieron lugar a una estimación de masa corporal de aproximadamente 2.5 kg."
+              "en": "Across 43 dinosaur communities, those with giant predatory theropods showed a scarcity of carnivores in the 100–1,000 kg range. Growing juveniles may have occupied this middle-sized predator role. Applying that community-wide hypothesis specifically to young T. rex remains tentative.",
+              "es": "En 43 comunidades de dinosaurios, aquellas con terópodos depredadores gigantes mostraban escasez de carnívoros de 100–1,000 kg. Los juveniles en crecimiento pudieron haber ocupado ese papel de depredador de tamaño intermedio. Aplicar esta hipótesis, formulada para comunidades enteras, específicamente a T. rex joven sigue siendo tentativo."
             },
             "evidenceLevel": "inferred",
             "verificationState": "provisional",
             "citations": [
               {
-                "label": "Longrich et al., 2026",
-                "url": "https://doi.org/10.3390/biology15131090",
+                "label": "Schroeder et al.: Juvenile dinosaurs and community structure",
+                "url": "https://doi.org/10.1126/science.abd9220",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Multiple 2024 to 2026 studies strongly support Nanotyrannus as a distinct, smaller tyrannosaur coexisting with T. rex rather than a juvenile T. rex. Zanno and Napoli (2025) analyzed a near-mature skeleton (NCSM 40000), naming a second species (N. lethaeus), and Griffin et al. (2026) independently found skeletal maturity in the holotype (CMNH 7541) hyoid bone. Woodward et al. (2026) also found two immature individuals that did not fit the main T. rex growth series, prompting re-evaluation of earlier growth and niche models.",
+              "es": "Varios estudios publicados entre 2024 y 2026 respaldan con fuerza que Nanotyrannus era un tiranosaurio más pequeño y distinto que coexistía con T. rex, en lugar de un T. rex juvenil. Zanno y Napoli (2025) analizaron un esqueleto casi maduro (NCSM 40000) y nombraron una segunda especie (N. lethaeus), mientras Griffin et al. (2026) hallaron de forma independiente madurez esquelética en el hueso hioides del holotipo (CMNH 7541). Woodward et al. (2026) también encontraron dos individuos inmaduros que no encajaban en la serie principal de crecimiento de T. rex, lo que impulsa a revisar modelos previos de crecimiento y nicho."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Longrich and Saitta: Taxonomic status of Nanotyrannus",
+                "url": "https://doi.org/10.3390/fossils2010001",
+                "year": 2024
+              },
+              {
+                "label": "Zanno and Napoli: Nanotyrannus and Tyrannosaurus",
+                "url": "https://doi.org/10.1038/s41586-025-09801-6",
+                "year": 2025
+              },
+              {
+                "label": "Griffin et al.: A diminutive tyrannosaur lived alongside Tyrannosaurus rex",
+                "url": "https://doi.org/10.1126/science.adx8706",
+                "year": 2026
+              },
+              {
+                "label": "Woodward et al.: Growth and extended subadult development",
+                "url": "https://doi.org/10.7717/peerj.20469",
                 "year": 2026
               }
             ]
@@ -277,108 +617,78 @@
         ],
         "widgets": [
           {
-            "id": "trex-growth-curve",
+            "id": "hatchling-to-adult",
             "kind": "growth_arc",
             "title": {
-              "en": "From hatchling to giant",
-              "es": "De cría a gigante"
+              "en": "From the egg to more than eight tonnes",
+              "es": "Del huevo a más de ocho toneladas"
             },
             "unitLabel": {
-              "en": "Life-stage sequence",
-              "es": "Secuencia de vida"
+              "en": "Estimated body mass in kg",
+              "es": "Masa corporal estimada en kg"
             },
             "stages": [
               {
                 "label": {
-                  "en": "Hatchling",
-                  "es": "Cría"
+                  "en": "Emerging from the egg",
+                  "es": "Al salir del huevo"
                 },
                 "ageLabel": {
-                  "en": "< 1 yr",
-                  "es": "< 1 año"
+                  "en": "At hatching",
+                  "es": "Al nacer"
                 },
                 "sizeLabel": {
-                  "en": "~2.5 kg",
-                  "es": "~2.5 kg"
+                  "en": "~1.7 kg",
+                  "es": "~1.7 kg"
                 },
-                "relativeScale": 0.08,
+                "relativeScale": 0.05,
                 "detail": {
-                  "en": "Rare bones attributed to a hatchling suggest a starting weight near 2.5 kg—though very few young fossils survive.",
-                  "es": "Huesos raros atribuidos a una cría sugieren un peso inicial cercano a 2.5 kg, aunque sobreviven muy pocos fósiles juveniles."
+                  "en": "A reconstruction of how much a newly hatched T. rex may have weighed.",
+                  "es": "Una reconstrucción de cuánto pudo haber pesado un T. rex recién nacido."
                 },
-                "evidenceLevel": "inferred"
+                "evidenceLevel": "model_reconstruction"
               },
               {
                 "label": {
-                  "en": "Small tyrannosaurs",
-                  "es": "Tiranosaurios pequeños"
+                  "en": "Early hatchling",
+                  "es": "Cría joven"
                 },
                 "ageLabel": {
-                  "en": "Debated",
-                  "es": "En debate"
+                  "en": "Under one year",
+                  "es": "Menos de un año"
                 },
                 "sizeLabel": {
-                  "en": "Identity uncertain",
-                  "es": "Identidad incierta"
+                  "en": "Up to ~2.5 kg",
+                  "es": "Hasta ~2.5 kg"
                 },
-                "relativeScale": 0.42,
-                "uncertainZone": true,
+                "relativeScale": 0.06,
                 "detail": {
-                  "en": "Some teams interpret these skeletons as immature T. rex; others argue anatomical differences support a separate, coexisting Nanotyrannus.",
-                  "es": "Algunos equipos interpretan estos esqueletos como T. rex inmaduros; otros sostienen que las diferencias anatómicas respaldan un Nanotyrannus distinto."
+                  "en": "An estimated upper mass for the young hatchlings at death. Their reconstructed length was about 70 cm.",
+                  "es": "Una estimación de la masa máxima de las crías jóvenes al morir. Su longitud reconstruida era de unos 70 cm."
                 },
-                "evidenceLevel": "uncertain"
+                "evidenceLevel": "model_reconstruction"
               },
               {
                 "label": {
-                  "en": "Large adults",
-                  "es": "Adultos grandes"
-                },
-                "ageLabel": {
-                  "en": "~20–40 yr modeled",
-                  "es": "~20–40 años (modelo)"
+                  "en": "Large adult",
+                  "es": "Adulto grande"
                 },
                 "sizeLabel": {
-                  "en": "6–8+ t",
-                  "es": "6–8+ t"
+                  "en": "Over 8,000 kg",
+                  "es": "Más de 8,000 kg"
                 },
                 "relativeScale": 1,
                 "detail": {
-                  "en": "Earlier models topped 8,000 kg in ~20 years. A 2026 study pushed full adult size closer to 35–40 years.",
-                  "es": "Modelos previos superaban los 8,000 kg en ~20 años. Un estudio de 2026 acercó la talla adulta máxima a los 35–40 años."
+                  "en": "Earlier reconstructions include adults exceeding this mass. A newer model suggests growth could continue for 35–40 years before leveling off.",
+                  "es": "Reconstrucciones anteriores incluyen adultos que superaban esta masa. Un modelo más reciente sugiere que el crecimiento pudo continuar durante 35–40 años antes de estabilizarse."
                 },
-                "evidenceLevel": "inferred"
+                "evidenceLevel": "model_reconstruction"
               }
             ],
             "debateNote": {
-              "en": "Select a stage to read the evidence. The dashed step marks small skeletons whose species is still debated.",
-              "es": "Toca una etapa para leer la evidencia. El paso discontinuo señala esqueletos pequeños cuya especie sigue en debate."
+              "en": "These stages come from separate studies, not one individual skeleton. Strong evidence from 2024 to 2026 supports Nanotyrannus as a distinct genus coexisting with T. rex, so older growth timelines that included Nanotyrannus specimens are being updated.",
+              "es": "Estas etapas provienen de estudios distintos, no de un solo esqueleto. La evidencia reciente de 2024 a 2026 respalda con fuerza a Nanotyrannus como un género distinto que coexistía con T. rex, por lo que las cronologías previas que incluían especímenes de Nanotyrannus se están actualizando."
             }
-          },
-          {
-            "id": "trex-2026-growth-question",
-            "kind": "reveal_card",
-            "mode": "question",
-            "prompt": {
-              "en": "Why did a 2026 study stretch T. rex’s growing-up years?",
-              "es": "¿Por qué un estudio de 2026 alargó el periodo de crecimiento de T. rex?"
-            },
-            "reveal": {
-              "en": "Under polarized light, scientists spotted faint extra growth bands across 17 individuals. Counting every band stretched the modeled path to full adult size closer to 35–40 years.",
-              "es": "Con luz polarizada se detectaron bandas tenues adicionales en 17 individuos. Contar todas las marcas extendió el crecimiento modelado hasta cerca de los 35–40 años."
-            },
-            "analogy": {
-              "en": "Like inspecting fainter tree rings with better lighting: spotting extra rings changes the estimated age.",
-              "es": "Como observar anillos de árbol más tenues con mejor luz: detectar anillos adicionales cambia la edad estimada."
-            },
-            "evidenceLevel": "model_reconstruction",
-            "citations": [
-              {
-                "label": "Woodward et al., 2026",
-                "url": "https://doi.org/10.7717/peerj.20469",
-                "year": 2026
-              }
-            ]
           }
         ],
         "kind": "ontogeny",
@@ -389,72 +699,117 @@
               "es": "Cría recién nacida"
             },
             "estimatedSize": {
-              "en": "Approximately 2.5 kg in one published estimate",
-              "es": "Aproximadamente 2.5 kg según una estimación publicada"
+              "en": "About 1.7 kg at emergence, up to about 2.5 kg in the reconstructed hatchlings",
+              "es": "Unos 1.7 kg al salir del huevo; hasta unos 2.5 kg en las crías reconstruidas"
             },
             "notes": {
-              "en": "Bones attributed to an individual less than a year old offer a rare glimpse of early development. The scarcity of such fossils limits estimates of typical hatchling size.",
-              "es": "Los huesos atribuidos a un individuo de menos de un año ofrecen una rara ventana al desarrollo temprano. La escasez de estos fósiles limita las estimaciones del tamaño típico de una cría recién nacida."
+              "en": "A tiny foot bone preserves microscopic signs of very early growth.",
+              "es": "Un diminuto hueso del pie conserva indicios microscópicos de un crecimiento muy temprano."
             },
             "evidenceLevel": "inferred"
           },
           {
             "stageName": {
-              "en": "Growing subadult",
-              "es": "Subadulto en crecimiento"
+              "en": "Juvenile to subadult",
+              "es": "Juvenil a subadulto"
             },
             "estimatedSize": {
-              "en": "No reliable single length marks this transition.",
-              "es": "Ninguna longitud única y fiable marca esta transición."
+              "en": "Intermediate mass unresolved",
+              "es": "Masa intermedia sin determinar"
             },
             "notes": {
-              "en": "A 2020 study of two immature individuals supported a rapid increase in size during adolescence. The expanded 2026 analysis tested four ways of counting growth marks, including faint bands visible under polarized light. Its preferred model suggests a more prolonged subadult period. Disputed small-bodied animals are excluded from a definitive T. rex sequence here.",
-              "es": "Un estudio de 2020 sobre dos individuos inmaduros respaldó un rápido aumento de tamaño durante la adolescencia. El análisis ampliado de 2026 evaluó cuatro maneras de contar las marcas de crecimiento, incluidas las bandas tenues visibles bajo luz polarizada. Su modelo preferido sugiere un periodo subadulto más prolongado. Aquí se excluyen de una secuencia definitiva de T. rex los animales pequeños cuya clasificación está en debate."
+              "en": "One reconstruction places substantial skull deepening around ages 13–15. The identities of some proposed juveniles remain disputed.",
+              "es": "Una reconstrucción sitúa un aumento considerable de la profundidad del cráneo alrededor de los 13–15 años. La identidad de algunos juveniles propuestos sigue en disputa."
             },
             "evidenceLevel": "inferred"
           },
           {
             "stageName": {
-              "en": "Approaching full adult size",
-              "es": "Cerca del tamaño adulto completo"
+              "en": "Large adult",
+              "es": "Adulto grande"
             },
             "estimatedSize": {
-              "en": "Several tonnes, with substantial variation among reconstructions",
-              "es": "Varias toneladas, con una variación considerable entre reconstrucciones"
+              "en": "Over 8 tonnes in earlier growth reconstructions",
+              "es": "Más de 8 toneladas en reconstrucciones de crecimiento anteriores"
             },
             "notes": {
-              "en": "Large adult skeletons have deep skulls and robust teeth. Earlier growth models placed individuals above 8,000 kg within about two decades. The preferred 2026 model for the broader species complex placed the approach to maximum size at roughly 35–40 years. That estimate describes a modeled growth curve and does not establish a typical lifespan.",
-              "es": "Los esqueletos de adultos grandes tienen cráneos profundos y dientes robustos. Los modelos de crecimiento anteriores situaban a individuos de más de 8,000 kg dentro de unos dos decenios. El modelo preferido de 2026 para el complejo de especies más amplio situó la aproximación al tamaño máximo alrededor de los 35–40 años. Esa estimación describe una curva de crecimiento modelada y no establece una esperanza de vida típica."
+              "en": "The 2026 growth model suggests an extended subadult period and an approach to full size around 35–40 years. This age is not an estimate of sexual maturity.",
+              "es": "El modelo de crecimiento de 2026 sugiere un período subadulto prolongado y una aproximación al tamaño adulto alrededor de los 35–40 años. Esta edad no es una estimación de la madurez sexual."
             },
             "evidenceLevel": "inferred"
           }
         ]
       },
       {
-        "id": "jaw-architecture-and-osteophagy",
+        "id": "huge-jaws-and-tiny-arms",
         "title": {
-          "en": "How a tooth breaks bone",
-          "es": "Cómo un diente rompe el hueso"
+          "en": "When the jaws took the lead",
+          "es": "Cuando las mandíbulas tomaron la delantera"
         },
         "shortTitle": {
-          "en": "Bite",
-          "es": "Mordida"
+          "en": "Jaws and arms",
+          "es": "Mandíbulas y brazos"
         },
         "summary": {
-          "en": "Raw force was only half the trick. Thick, sturdy teeth concentrated huge pressure onto tiny contact points, letting repeated bites fracture solid bone into swallowable pieces.",
-          "es": "La fuerza bruta era solo la mitad del secreto. Unos dientes gruesos y firmes concentraban una presión enorme en puntos diminutos para fracturar hueso macizo con mordidas repetidas."
+          "en": "The tiny arms of T. rex reflect a clear evolutionary trade-off. Across at least five lineages of giant meat-eating dinosaurs, including tyrannosaurids, abelisaurids, and carcharodontosaurids, smaller forelimbs evolved alongside huge bodies and heavier, stronger skulls.\n\nAs prey grew larger, these predators shifted from grabbing animals with their hands to subduing them head-first. Thick, reinforced teeth concentrated 35 to 57 kN of force on a single rear tooth in one biomechanical model, letting repeated bites fracture solid bone. A healed T. rex tooth sealed inside a living hadrosaur tail backs up its role as a hunter of live prey.",
+          "es": "Los diminutos brazos de T. rex reflejan una compensación evolutiva clara. En al menos cinco linajes de grandes dinosaurios carnívoros, incluidos tiranosáuridos, abelisáuridos y carcarodontosáuridos, las extremidades anteriores pequeñas evolucionaron junto con cuerpos enormes y cráneos más robustos.\n\nA medida que las presas crecían, estos depredadores pasaron de sujetarlas con las manos a someterlas con la cabeza. Dientes gruesos y reforzados concentraban entre 35 y 57 kN de fuerza en un solo diente posterior según un modelo biomecánico, permitiendo fracturar hueso sólido con mordidas repetidas. Un diente de T. rex cicatrizado dentro de la cola de un hadrosaurio vivo respalda su papel como cazador de presas vivas."
         },
         "claims": [
           {
             "text": {
-              "en": "Feeding traces and studies of tooth contact suggest that T. rex repeatedly bit into bones, breaking them into fragments small enough to consume.",
-              "es": "Las marcas de alimentación y los estudios del contacto entre dientes sugieren que T. rex mordía repetidamente los huesos y los rompía en fragmentos lo bastante pequeños para consumirlos."
+              "en": "A comparative evolutionary study identified at least five theropod lineages in which forelimb reduction evolved alongside larger bodies and more robust skulls. Tyrannosaurids were among the groups with the most reduced arms relative to skull size.",
+              "es": "Un estudio evolutivo comparativo identificó al menos cinco linajes de terópodos en los que la reducción de las extremidades delanteras evolucionó junto con cuerpos más grandes y cráneos más robustos. Los tiranosáuridos estaban entre los grupos con brazos más reducidos en relación con el tamaño del cráneo."
             },
             "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Gignac and Erickson, 2017",
+                "label": "Scherer, Steell and Upchurch: Convergent forelimb reduction",
+                "url": "https://doi.org/10.1098/rspb.2026.0528",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The researchers interpret the repeated association as a shift from grasping prey with the forelimbs toward subduing it with powerful jaws. The correlation does not establish every function of the arms or a direct mechanical exchange between arm length and bite force.",
+              "es": "Los investigadores interpretan esta asociación repetida como un cambio: de sujetar a las presas con las extremidades delanteras a someterlas con mandíbulas poderosas. La correlación no permite determinar todas las funciones de los brazos ni demuestra un intercambio mecánico directo entre la longitud de los brazos y la fuerza de mordida."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Scherer, Steell and Upchurch: Convergent forelimb reduction",
+                "url": "https://doi.org/10.1098/rspb.2026.0528",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Bates and Falkingham's dynamic model estimated a sustained maximum force of 35–57 kN at a single rear tooth in adult T. rex.",
+              "es": "El modelo dinámico de Bates y Falkingham estimó una fuerza máxima sostenida de 35–57 kN en un solo diente posterior de un T. rex adulto."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Bates and Falkingham: Maximum bite performance",
+                "url": "https://doi.org/10.1098/rsbl.2012.0056",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Gignac and Erickson estimated lower maximum rear-tooth forces of 18,014–34,522 N across seven adults. The highest estimate came from FMNH PR 2081. Differences in reconstructed jaw muscles and force generation may explain part of the disagreement between models.",
+              "es": "Gignac y Erickson estimaron fuerzas máximas menores en los dientes posteriores, de 18,014–34,522 N, en siete adultos. La estimación más alta correspondió a FMNH PR 2081. Las diferencias en los músculos mandibulares reconstruidos y en la generación de fuerza podrían explicar parte del desacuerdo entre los modelos."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Gignac and Erickson: The biomechanics of bone crushing",
                 "url": "https://doi.org/10.1038/s41598-017-02161-w",
                 "year": 2017
               }
@@ -462,91 +817,86 @@
           },
           {
             "text": {
-              "en": "One simulation estimated a sustained adult bite of 35–57 kN at a single rear tooth. A separate study estimated forces of 8,526–34,522 N and tooth pressures of 718–2,974 MPa. The two studies modeled different aspects of biting.",
-              "es": "Una simulación estimó una mordida sostenida de un adulto de 35–57 kN en un solo diente posterior. Otro estudio estimó fuerzas de 8,526–34,522 N y presiones dentales de 718–2,974 MPa. Los dos estudios modelaron aspectos diferentes de la mordida."
+              "en": "Tooth shape concentrated stress in bone, allowing cracks to spread as the widening crowns penetrated. Repeated bites in the same area could break bone into small fragments.",
+              "es": "La forma de los dientes concentraba la tensión en el hueso y permitía que las grietas se extendieran mientras las coronas, cada vez más anchas, penetraban. Las mordidas repetidas en una misma zona podían romper el hueso en fragmentos pequeños."
             },
-            "evidenceLevel": "model_reconstruction",
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Gignac and Erickson: The biomechanics of bone crushing",
+                "url": "https://doi.org/10.1038/s41598-017-02161-w",
+                "year": 2017
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Two fused hadrosaur tail vertebrae from South Dakota preserve a T. rex tooth crown surrounded by healed bone.",
+              "es": "Dos vértebras fusionadas de la cola de un hadrosaurio de Dakota del Sur conservan una corona de diente de T. rex rodeada de hueso cicatrizado."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "DePalma et al.: Physical evidence of predation",
+                "url": "https://doi.org/10.1073/pnas.1216534110",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Healing around the embedded tooth indicates that the hadrosaur survived the bite. This encounter provides strong evidence that T. rex attacked living prey.",
+              "es": "La cicatrización alrededor del diente incrustado indica que el hadrosaurio sobrevivió a la mordida. Este encuentro aporta evidencia sólida de que T. rex atacaba presas vivas."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "DePalma et al.: Physical evidence of predation",
+                "url": "https://doi.org/10.1073/pnas.1216534110",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A Utah bonebed containing a tyrannosaurid tentatively identified as Teratophoneus curriei raises the possibility that this relative sometimes gathered in groups. Flood transport complicates the interpretation. The site provides only indirect comparative context for T. rex and cannot establish cooperative hunting.",
+              "es": "Un yacimiento de huesos en Utah que contiene un tiranosáurido identificado de manera tentativa como Teratophoneus curriei plantea la posibilidad de que este pariente a veces se reuniera en grupos. El transporte por una inundación complica la interpretación. El sitio solo aporta contexto comparativo indirecto para T. rex y no puede demostrar que cazara de manera cooperativa."
+            },
+            "evidenceLevel": "uncertain",
             "verificationState": "provisional",
             "citations": [
               {
-                "label": "Bates and Falkingham, 2012",
-                "url": "https://doi.org/10.1098/rsbl.2012.0056",
-                "year": 2012
-              },
-              {
-                "label": "Gignac and Erickson, 2017",
-                "url": "https://doi.org/10.1038/s41598-017-02161-w",
-                "year": 2017
+                "label": "Titus et al.: A Utah tyrannosaurid bonebed",
+                "url": "https://doi.org/10.7717/peerj.11013",
+                "year": 2021
               }
             ]
           }
         ],
         "widgets": [
           {
-            "id": "trex-bite-force-models",
-            "kind": "range_meter",
-            "title": {
-              "en": "Two bite-force models",
-              "es": "Dos modelos de mordida"
+            "id": "hunting-alone-or-together",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Did T. rex hunt alone or with others?",
+              "es": "¿T. rex cazaba a solas o con otros?"
             },
-            "unit": {
-              "en": "kN",
-              "es": "kN"
+            "reveal": {
+              "en": "We do not yet know. Several individuals tentatively assigned to its relative Teratophoneus curriei were buried together in Utah. A flood may have brought them together. Even evidence of gathering would leave coordinated hunting an open question for T. rex.",
+              "es": "Aún no lo sabemos. Varios individuos asignados de manera tentativa a su pariente Teratophoneus curriei quedaron enterrados juntos en Utah. Una inundación pudo haberlos reunido. Incluso si hay evidencia de que se congregaban, la caza coordinada de T. rex seguiría siendo una pregunta abierta."
             },
-            "entries": [
+            "evidenceLevel": "uncertain",
+            "citations": [
               {
-                "label": {
-                  "en": "Bone-fragmentation model",
-                  "es": "Modelo de fragmentación ósea"
-                },
-                "min": 8.5,
-                "max": 34.5,
-                "analogy": {
-                  "en": "Downward force of roughly 0.9–3.5 metric tons",
-                  "es": "Fuerza equivalente a ~0.9–3.5 toneladas métricas"
-                },
-                "sourceNote": {
-                  "en": "Gignac & Erickson, 2017 (8,526–34,522 N)",
-                  "es": "Gignac y Erickson, 2017 (8,526–34,522 N)"
-                },
-                "evidenceLevel": "model_reconstruction"
-              },
-              {
-                "label": {
-                  "en": "Sustained rear-tooth bite",
-                  "es": "Mordida sostenida en diente posterior"
-                },
-                "min": 35,
-                "max": 57,
-                "analogy": {
-                  "en": "Downward force of roughly 3.6–5.8 metric tons",
-                  "es": "Fuerza equivalente a ~3.6–5.8 toneladas métricas"
-                },
-                "sourceNote": {
-                  "en": "Bates & Falkingham, 2012",
-                  "es": "Bates y Falkingham, 2012"
-                },
-                "evidenceLevel": "model_reconstruction",
-                "highlight": true
+                "label": "Titus et al.: A Utah tyrannosaurid bonebed",
+                "url": "https://doi.org/10.7717/peerj.11013",
+                "year": 2021
               }
-            ],
-            "note": {
-              "en": "1 kN ≈ 102 kgf. Each study simulated a different biting setup.",
-              "es": "1 kN ≈ 102 kgf. Cada estudio simuló un escenario de mordida distinto."
-            }
-          },
-          {
-            "id": "trex-tooth-pressure",
-            "kind": "stat_callout",
-            "headline": {
-              "en": "718–2,974 MPa",
-              "es": "718–2,974 MPa"
-            },
-            "subtext": {
-              "en": "Estimated pressure where teeth met bone—about 7,000 to 29,000× normal sea-level air pressure.",
-              "es": "Presión estimada en el contacto dental: entre ~7,000 y 29,000 veces la presión atmosférica al nivel del mar."
-            },
-            "evidenceLevel": "model_reconstruction"
+            ]
           }
         ],
         "kind": "biomechanics",
@@ -561,88 +911,68 @@
               "es": "35–57 kN"
             },
             "method": {
-              "en": "Bates and Falkingham simulated maximum biting with a dynamic model of adult jaws and muscles.",
-              "es": "Bates y Falkingham simularon la mordida máxima mediante un modelo dinámico de las mandíbulas y los músculos de un adulto."
+              "en": "Bates and Falkingham's 2012 dynamic simulation of adult jaw muscles and movement.",
+              "es": "Simulación dinámica de 2012 de Bates y Falkingham sobre los músculos y el movimiento de la mandíbula adulta."
             },
             "evidenceLevel": "model_reconstruction"
           },
           {
             "label": {
-              "en": "Bite force in the bone-fragmentation study",
-              "es": "Fuerza de mordida en el estudio de fragmentación ósea"
+              "en": "Maximum rear-tooth force across seven adults",
+              "es": "Fuerza máxima en dientes posteriores de siete adultos"
             },
             "value": {
-              "en": "8,526–34,522 N",
-              "es": "8,526–34,522 N"
+              "en": "18.0–34.5 kN",
+              "es": "18.0–34.5 kN"
             },
             "method": {
-              "en": "Gignac and Erickson estimated bite forces as part of an analysis of feeding traces and contacts between teeth and bone.",
-              "es": "Gignac y Erickson estimaron las fuerzas de mordida como parte de un análisis de marcas de alimentación y contactos entre dientes y huesos."
-            },
-            "evidenceLevel": "model_reconstruction"
-          },
-          {
-            "label": {
-              "en": "Pressure where teeth contacted bone",
-              "es": "Presión en el punto de contacto entre dientes y hueso"
-            },
-            "value": {
-              "en": "718–2,974 MPa",
-              "es": "718–2,974 MPa"
-            },
-            "method": {
-              "en": "Gignac and Erickson estimated the pressure concentrated at tooth contacts and examined how it could promote cracking.",
-              "es": "Gignac y Erickson estimaron la presión concentrada en los contactos dentales y examinaron cómo podía favorecer la formación de grietas."
+              "en": "Gignac and Erickson's 2017 reconstruction using a different approach to jaw musculature and force generation.",
+              "es": "Reconstrucción de 2017 de Gignac y Erickson, con un enfoque distinto para modelar la musculatura mandibular y la generación de fuerza."
             },
             "evidenceLevel": "model_reconstruction"
           }
         ]
       },
       {
-        "id": "hell-creek-predator-prey-web",
+        "id": "three-fossils-windows-into-life",
         "title": {
-          "en": "The dinosaur that escaped",
-          "es": "El dinosaurio que escapó"
+          "en": "Three glimpses of a living animal",
+          "es": "Tres vislumbres de un animal vivo"
         },
         "shortTitle": {
-          "en": "Ecosystem",
-          "es": "Ecosistema"
+          "en": "Fossil clues",
+          "es": "Pistas fósiles"
         },
         "summary": {
-          "en": "Two fused tail vertebrae from South Dakota hold a broken T. rex tooth sealed inside healed bone. Only a living animal heals around a wound—showing this hunter struck living prey.",
-          "es": "Dos vértebras caudales fusionadas de Dakota del Sur conservan un diente roto de T. rex rodeado de hueso cicatrizado. Solo un animal vivo cicatriza una herida, lo que apunta a que atacó a una presa viva."
+          "en": "These clues about how T. rex lived come from rare skeletons found across western North America. Museum specimens connect direct measurements, such as a hatchling-sized foot, an adult skull filled with air cavities, or bone healed around a bite, with reconstructions built from models.\n\nExplore these fossils on the Fossil Record map to see where they were uncovered, how much of each skeleton survives, and which questions remain open.",
+          "es": "Estas pistas sobre la vida de T. rex provienen de esqueletos escasos hallados en el oeste de Norteamérica. Los especímenes de museo conectan mediciones directas, como un pie de cría, un cráneo adulto lleno de cavidades o hueso cicatrizado tras una mordida, con reconstrucciones basadas en modelos.\n\nExplora estos fósiles en el mapa del Registro Fósil para ver dónde fueron descubiertos, cuánto de cada esqueleto se conserva y qué preguntas siguen abiertas."
         },
         "claims": [
           {
             "text": {
-              "en": "Two fused hadrosaur tail vertebrae from the Hell Creek Formation contain a tooth crown identified as T. rex. Healed bone surrounds the embedded crown.",
-              "es": "Dos vértebras caudales fusionadas de un hadrosaurio de la Formación Hell Creek contienen una corona dental identificada como T. rex. Hay hueso cicatrizado alrededor de la corona incrustada."
+              "en": "A small third metatarsal from Saskatchewan attributed to T. rex preserves abundant vascular canals and lacks lines of arrested growth. These features support its interpretation as a very young hatchling.",
+              "es": "Un pequeño tercer metatarsiano de Saskatchewan, atribuido a T. rex, conserva abundantes canales vasculares y carece de líneas de detención del crecimiento. Estas características respaldan su interpretación como una cría muy joven."
             },
-            "evidenceLevel": "observed",
+            "evidenceLevel": "inferred",
             "verificationState": "verified",
             "citations": [
               {
-                "label": "DePalma et al., 2013",
-                "url": "https://doi.org/10.1073/pnas.1216534110",
-                "year": 2013
+                "label": "Longrich et al.: Tyrannosaurus hatchlings",
+                "url": "https://doi.org/10.3390/biology15131090",
+                "year": 2026
               }
             ]
           },
           {
             "text": {
-              "en": "Healing shows that the hadrosaur survived the bite, providing strong evidence of active predation. Other feeding traces show that T. rex processed carcasses, but those traces alone cannot establish whether it killed the animal or found it already dead.",
-              "es": "La cicatrización muestra que el hadrosaurio sobrevivió a la mordida, lo que aporta pruebas sólidas de depredación activa. Otras marcas de alimentación muestran que T. rex procesaba cadáveres, pero por sí solas no permiten establecer si mató al animal o lo encontró ya muerto."
+              "en": "FMNH PR 2081 had a skull width of 90.2 cm, the widest in the adult sample measured by Gignac and Erickson.",
+              "es": "FMNH PR 2081 tenía un cráneo de 90.2 cm de ancho, el más ancho de la muestra de adultos medida por Gignac y Erickson."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "DePalma et al., 2013",
-                "url": "https://doi.org/10.1073/pnas.1216534110",
-                "year": 2013
-              },
-              {
-                "label": "Gignac and Erickson, 2017",
+                "label": "Gignac and Erickson: Adult skull measurements",
                 "url": "https://doi.org/10.1038/s41598-017-02161-w",
                 "year": 2017
               }
@@ -650,257 +980,43 @@
           },
           {
             "text": {
-              "en": "A survey of Hell Creek and equivalent deposits found T. rex in both sandstone and mudstone without a strong preference for either. The researchers inferred that it occupied riverside and floodplain habitats.",
-              "es": "Un estudio de los depósitos de Hell Creek y otros equivalentes halló T. rex tanto en arenisca como en lutita, sin una preferencia marcada por ninguna. Los investigadores infirieron que ocupaba hábitats ribereños y llanuras de inundación."
+              "en": "The reconstructed bite of FMNH PR 2081 reached 34,522 N at a rear tooth in Gignac and Erickson's model.",
+              "es": "En el modelo de Gignac y Erickson, la mordida reconstruida de FMNH PR 2081 alcanzó 34,522 N en un diente posterior."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Lyson and Longrich, 2010",
-                "url": "https://doi.org/10.1098/rspb.2010.1444",
-                "year": 2010
+                "label": "Gignac and Erickson: The biomechanics of bone crushing",
+                "url": "https://doi.org/10.1038/s41598-017-02161-w",
+                "year": 2017
               }
             ]
-          }
-        ],
-        "widgets": [
+          },
           {
-            "id": "trex-hunter-scavenger-reveal",
-            "kind": "reveal_card",
-            "mode": "question",
-            "prompt": {
-              "en": "Hunter or scavenger—what does one healed tail bone settle?",
-              "es": "¿Cazador o carroñero? ¿Qué resuelve una sola cola cicatrizada?"
+            "text": {
+              "en": "A T. rex tooth crown remains embedded in healed hadrosaur tail bones from the Hell Creek Formation of South Dakota. The reported evidence identifies the injured animal as a hadrosaurid without specifying its species.",
+              "es": "Una corona de diente de T. rex sigue incrustada en huesos cicatrizados de la cola de un hadrosaurio de la Formación Hell Creek, en Dakota del Sur. La evidencia reportada identifica al animal herido como un hadrosáurido, pero no especifica su especie."
             },
-            "reveal": {
-              "en": "Healing only happens in a living animal, so a tooth sealed inside healed tail bone points strongly to active hunting—even though other fossils show T. rex also fed on carcasses.",
-              "es": "La cicatrización solo ocurre en vida: un diente sellado en hueso cicatrizado apunta con fuerza a caza activa, aunque otros fósiles muestran que también aprovechaba cadáveres."
-            },
-            "analogy": {
-              "en": "A fossilized receipt that the prey escaped alive.",
-              "es": "Un recibo fósil de que la presa escapó con vida."
-            },
-            "evidenceLevel": "inferred",
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "DePalma et al., 2013",
+                "label": "DePalma et al.: Physical evidence of predation",
                 "url": "https://doi.org/10.1073/pnas.1216534110",
                 "year": 2013
               }
             ]
           }
         ],
-        "kind": "ecology",
-        "coexistingTaxaNote": {
-          "en": "Fossils place T. rex across both riverside sands (favored by duck-billed dinosaurs) and floodplain muds (favored by horned dinosaurs). It scavenged carcasses too—we just cannot tell how often.",
-          "es": "Los fósiles ubican a T. rex tanto en arenas ribereñas (frecuentes en hadrosaurios) como en lutitas de llanura (frecuentes en ceratópsidos). También carroñeaba, aunque no sabemos con qué frecuencia."
-        },
-        "linkedSpeciesSlugs": [
-          "triceratops-horridus",
-          "edmontosaurus-annectens"
-        ]
-      },
-      {
-        "id": "observed-vs-reconstructed-rex",
-        "title": {
-          "en": "Three fossils, three ways to read a giant",
-          "es": "Tres fósiles, tres formas de leer a un gigante"
-        },
-        "shortTitle": {
-          "en": "Fossils",
-          "es": "Fósiles"
-        },
-        "summary": {
-          "en": "Different skeletons answer different questions. Together, three landmark finds reveal body shape, hidden skull cavities, and clues about egg-laying.",
-          "es": "Cada esqueleto responde una pregunta distinta. Juntos, tres hallazgos clave revelan proporciones corporales, cavidades craneales ocultas y pistas sobre la puesta de huevos."
-        },
-        "claims": [
-          {
-            "text": {
-              "en": "Researchers used several well-preserved adult skeletons, including Sue, to compare body and limb proportions. Their three-dimensional reconstructions also allowed them to investigate uncertainty in estimates of body mass.",
-              "es": "Los investigadores usaron varios esqueletos de adultos bien conservados, incluido Sue, para comparar las proporciones del cuerpo y las extremidades. Sus reconstrucciones tridimensionales también les permitieron investigar la incertidumbre en las estimaciones de masa corporal."
-            },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Hutchinson et al., 2011",
-                "url": "https://doi.org/10.1371/journal.pone.0026037",
-                "year": 2011
-              }
-            ]
-          },
-          {
-            "text": {
-              "en": "Brochu described fused vomers in the roof of Sue’s mouth. CT scans revealed complex internal cavities in several skull bones. The vomers are separate anatomical elements from the nasal bones on top of the snout.",
-              "es": "Brochu describió vómeres fusionados en el techo de la boca de Sue. Las tomografías computarizadas revelaron cavidades internas complejas en varios huesos del cráneo. Los vómeres son elementos anatómicos distintos de los huesos nasales situados sobre el hocico."
-            },
-            "evidenceLevel": "observed",
-            "verificationState": "verified",
-            "citations": [
-              {
-                "label": "Brochu, 2003",
-                "url": "https://doi.org/10.1080/02724634.2003.10010947",
-                "year": 2003
-              }
-            ]
-          },
-          {
-            "text": {
-              "en": "Researchers identified tissue lining the marrow cavities of MOR 1125’s hindlimb bones. Its structure and chemistry support identification as medullary bone, a tissue associated with egg production in living birds.",
-              "es": "Los investigadores identificaron tejido que recubría las cavidades medulares de los huesos de las patas traseras de MOR 1125. Su estructura y composición química respaldan su identificación como hueso medular, un tejido asociado con la producción de huevos en las aves actuales."
-            },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Schweitzer et al., 2005",
-                "url": "https://doi.org/10.1126/science.1112158",
-                "year": 2005
-              },
-              {
-                "label": "Schweitzer et al., 2016",
-                "url": "https://doi.org/10.1038/srep23099",
-                "year": 2016
-              }
-            ]
-          }
-        ],
-        "widgets": [
-          {
-            "id": "trex-adult-anatomy-overview",
-            "kind": "completeness_matrix",
-            "title": {
-              "en": "What key skeletons preserve",
-              "es": "Qué conservan los esqueletos clave"
-            },
-            "specimenLabel": {
-              "en": "Sue, MOR 555 & MOR 1125",
-              "es": "Sue, MOR 555 y MOR 1125"
-            },
-            "zones": [
-              {
-                "zone": "skull",
-                "status": "recovered",
-                "note": {
-                  "en": "CT-scanned (Sue)",
-                  "es": "Con tomografía (Sue)"
-                }
-              },
-              {
-                "zone": "jaw_teeth",
-                "status": "recovered",
-                "note": {
-                  "en": "Teeth & bite traces",
-                  "es": "Dientes y marcas"
-                }
-              },
-              {
-                "zone": "trunk_back",
-                "status": "recovered",
-                "note": {
-                  "en": "Anchors mass models",
-                  "es": "Base de modelos"
-                }
-              },
-              {
-                "zone": "hindlimbs",
-                "status": "recovered",
-                "note": {
-                  "en": "Medullary tissue (B-rex)",
-                  "es": "Tejido medular (B-rex)"
-                }
-              },
-              {
-                "zone": "neck",
-                "status": "partial",
-                "note": {
-                  "en": "Soft tissue modeled",
-                  "es": "Tejido blando inferido"
-                }
-              },
-              {
-                "zone": "tail",
-                "status": "partial",
-                "note": {
-                  "en": "Tips often restored",
-                  "es": "Punta restaurada"
-                }
-              },
-              {
-                "zone": "armor_integument",
-                "status": "unknown",
-                "note": {
-                  "en": "Skin & color inferred",
-                  "es": "Piel y color inferidos"
-                }
-              }
-            ],
-            "summaryNote": {
-              "en": "Story overview—not a formal bone-count completeness percentage.",
-              "es": "Panorama de esta historia, no un porcentaje formal de huesos conservados."
-            }
-          },
-          {
-            "id": "trex-b-rex-bonus",
-            "kind": "reveal_card",
-            "mode": "fun_fact",
-            "prompt": {
-              "en": "A clue inside a leg bone suggests one T. rex was laying eggs",
-              "es": "Una pista en un hueso de pata sugiere que una T. rex ponía huevos"
-            },
-            "reveal": {
-              "en": "Inside MOR 1125 (“B-rex”), scientists found tissue matching medullary bone—a temporary calcium layer living birds form only when producing eggs. It points to a reproductively active female.",
-              "es": "En MOR 1125 («B-rex»), los científicos hallaron tejido compatible con hueso medular, una capa temporal de calcio que las aves actuales forman solo al producir huevos. Sugiere una hembra en etapa reproductiva."
-            },
-            "analogy": {
-              "en": "Think of it as a short-term calcium pantry tucked inside the thigh bone.",
-              "es": "Imagínalo como una despensa temporal de calcio guardada dentro del fémur."
-            },
-            "evidenceLevel": "inferred",
-            "citations": [
-              {
-                "label": "Schweitzer et al., 2005",
-                "url": "https://doi.org/10.1126/science.1112158",
-                "year": 2005
-              },
-              {
-                "label": "Schweitzer et al., 2016",
-                "url": "https://doi.org/10.1038/srep23099",
-                "year": 2016
-              }
-            ]
-          },
-          {
-            "id": "trex-sue-ct-closer-look",
-            "kind": "reveal_card",
-            "mode": "closer_look",
-            "prompt": {
-              "en": "What CT scans uncovered hidden inside Sue’s skull",
-              "es": "Qué descubrieron las tomografías dentro del cráneo de Sue"
-            },
-            "reveal": {
-              "en": "CT scans exposed fused palate bones (vomers) and intricate hollow air chambers inside Sue’s face and braincase—hidden anatomy invisible from outside a museum mount.",
-              "es": "Las tomografías revelaron vómeres fusionados en el paladar y cámaras huecas dentro del rostro y la caja craneana de Sue: anatomía invisible desde fuera del montaje."
-            },
-            "evidenceLevel": "observed",
-            "citations": [
-              {
-                "label": "Brochu, 2003",
-                "url": "https://doi.org/10.1080/02724634.2003.10010947",
-                "year": 2003
-              }
-            ]
-          }
-        ],
+        "widgets": [],
         "kind": "fossil_evidence",
         "recoveredSummary": {
           "en": "MOR 555 and Sue preserve substantial adult skeletons, including a skull studied by CT scan. MOR 1125 preserves hindlimb bones with rare internal tissue.",
           "es": "MOR 555 y Sue conservan esqueletos adultos considerables, incluido un cráneo estudiado con tomografía. MOR 1125 preserva huesos de las patas traseras con tejido interno excepcional."
         },
         "reconstructedSummary": {
-          "en": "Living weight, muscle volume, and soft tissues are built around those bones using comparisons with living animals—each step adds assumptions.",
+          "en": "Living weight, muscle volume, and soft tissues are built around those bones using comparisons with living animals, each step adds assumptions.",
           "es": "El peso en vida, el volumen muscular y los tejidos blandos se reconstruyen a partir de esos huesos comparando con animales actuales; cada paso suma supuestos."
         },
         "specimenIds": [
