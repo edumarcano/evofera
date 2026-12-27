@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "a3be3d384ca257aabdfa0673513eed7e91a00642ade4db08b28a8ebe414d628c",
+  "localizedBundleDigest": "00ac7e12d6f26d743125cf889123b4d275a4ac368eb0947cd714fbe82e88e303",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -74,28 +74,79 @@
         "en": "The 155–148 Ma interval is the regional display window. The independent PBDB extract spans 154.8–143.1 Ma in aggregate. Neither establishes presence at exactly 150 Ma, the age selected for the map. The replacement API endpoint could not be independently retrieved during revision. The hero image is a provisional artistic reconstruction credited to Evofera Concept Illustration (Reference-Guided), with a declared CC BY 4.0 license. Its visual accuracy, creation record and licensing authority remain unverified.",
         "es": "El intervalo de 155–148 Ma corresponde a la ventana temporal de la representación regional. El extracto independiente de PBDB abarca en conjunto 154.8–143.1 Ma. Ninguno de los dos establece presencia exactamente en 150 Ma, la edad seleccionada para el mapa. No se pudo recuperar de forma independiente el endpoint de reemplazo de la API durante la revisión. La imagen principal es una reconstrucción artística provisional acreditada a Evofera Concept Illustration (Reference-Guided), con una licencia CC BY 4.0 declarada. Su precisión visual, registro de creación y autoridad de licencia siguen sin verificarse."
       }
-    }
+    },
+    "wowFact": {
+      "en": "A low muscle attachment at the back of Allosaurus’s skull gave it more than twice the downward head acceleration of a control model—built to pull flesh straight back.",
+      "es": "Una inserción muscular baja atrás del cráneo daba a Allosaurus más del doble de aceleración descendente que el modelo de control, ideal para arrancar carne tirando hacia atrás."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Head pull model",
+          "es": "Modelo de tirón"
+        },
+        "value": {
+          "en": "> 2× accel.",
+          "es": "> 2× aceler."
+        },
+        "analogy": {
+          "en": "Vs. control neck model",
+          "es": "Frente a modelo control"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Morrison records",
+          "es": "Registros Morrison"
+        },
+        "value": {
+          "en": "29 occ.",
+          "es": "29 registros"
+        },
+        "analogy": {
+          "en": "PBDB U.S. extract",
+          "es": "Extracto PBDB (EE. UU.)"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Nasal cavities",
+          "es": "Cavidades nasales"
+        },
+        "value": {
+          "en": "2 vs. 3",
+          "es": "2 frente a 3"
+        },
+        "analogy": {
+          "en": "Asymmetric in USNM 4734",
+          "es": "Asimétricas en USNM 4734"
+        },
+        "evidenceLevel": "observed"
+      }
+    ]
   },
   "story": {
     "speciesSlug": "allosaurus-fragilis",
     "subtitle": {
-      "en": "A curved cheekbone and a powerful downward pull",
-      "es": "Un hueso yugal curvo y un potente tirón hacia abajo"
+      "en": "An S-curved cheek, a snapping neck, and a case of mistaken identity",
+      "es": "Un yugal curvo, un cuello potente y un caso de identidad fósil"
     },
     "overview": {
-      "en": "Follow the lower edge of an Allosaurus fragilis cheekbone and you can trace a curve that helps distinguish it from a close relative. At the back of the skull, another feature tells a different story. The position of a neck muscle gave researchers a way to test how this Jurassic carnivore might have fed.",
-      "es": "Sigue el borde inferior del hueso yugal de Allosaurus fragilis y podrás apreciar una curva que ayuda a distinguirlo de un pariente cercano. En la parte posterior del cráneo, otro rasgo cuenta una historia diferente. La posición de un músculo del cuello permitió a los investigadores poner a prueba cómo podría haberse alimentado este carnívoro jurásico."
+      "en": "Look under an Allosaurus fragilis eye and an S-shaped cheekbone sets it apart from its close cousin. Behind the skull, neck-muscle simulations explain how this Jurassic hunter stripped flesh from bone.",
+      "es": "Bajo el ojo de Allosaurus fragilis, un hueso yugal en forma de S lo distingue de su pariente cercano. Detrás del cráneo, simulaciones musculares explican cómo arrancaba carne."
     },
     "chapters": [
       {
         "id": "allosaurus-slash-and-neck-mechanics",
         "title": {
-          "en": "How the neck moved the head",
-          "es": "Cómo movía el cuello la cabeza"
+          "en": "Built to yank backward, not shake sideways",
+          "es": "Hecho para tirar hacia atrás, no sacudir"
         },
         "summary": {
-          "en": "A computer simulation tested how the position of a single muscle attachment affected the downward motion of the head.",
-          "es": "Una simulación por computadora puso a prueba cómo afectaba la posición de una sola inserción muscular al movimiento descendente de la cabeza."
+          "en": "CT-based simulations suggest Allosaurus drove its head down and pulled straight back to strip flesh—while joint models suggest its hands could grip prey near its chest.",
+          "es": "Las simulaciones por tomografía sugieren que bajaba la cabeza y tiraba hacia atrás para desgarrar carne, y modelos articulares sugieren que podía sujetar presas cerca del pecho."
         },
         "claims": [
           {
@@ -146,17 +197,65 @@
             },
             "evidenceLevel": "model_reconstruction"
           }
+        ],
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Alimentación"
+        },
+        "widgets": [
+          {
+            "id": "allosaurus-neck-vs-shake-reveal",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Did Allosaurus shake its head side to side to tear meat?",
+              "es": "¿Sacudía Allosaurus la cabeza de lado a lado para desgarrar?"
+            },
+            "reveal": {
+              "en": "Models favor a backward pull instead. A low-anchored neck muscle produced more than double the downward head acceleration of the control setup.",
+              "es": "Los modelos favorecen un tirón hacia atrás. Un músculo cervical anclado bajo generaba más del doble de aceleración descendente que el modelo control."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "citations": [
+              {
+                "label": "Snively et al., 2013",
+                "url": "https://doi.org/10.26879/338",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "id": "allosaurus-hands-reveal",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "How useful were Allosaurus’s three-fingered hands?",
+              "es": "¿Qué tan útiles eran las manos de tres dedos de Allosaurus?"
+            },
+            "reveal": {
+              "en": "Joint-motion models show its fingers and shoulders could clutch prey near its chest or under its neck—though an injured right shoulder in the studied fossil limits exact reach.",
+              "es": "Los modelos de movimiento muestran que sus dedos y hombros podían sujetar presas cerca del pecho o bajo el cuello, aunque un hombro lesionado complica el alcance exacto."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Liang et al., 2024",
+                "url": "https://researchonline.ljmu.ac.uk/id/eprint/24278/",
+                "year": 2024
+              }
+            ]
+          }
         ]
       },
       {
         "id": "morrison-floodplain-guild",
         "title": {
-          "en": "Sharing the Morrison landscape",
-          "es": "Compartir el paisaje de Morrison"
+          "en": "Sharing the Morrison map",
+          "es": "Compartir el mapa de Morrison"
         },
         "summary": {
-          "en": "The Morrison Formation preserves evidence of both Allosaurus fragilis and the plated herbivore Stegosaurus stenops. Its fossil beds accumulated over millions of years.",
-          "es": "La Formación Morrison conserva evidencia tanto de Allosaurus fragilis como del herbívoro acorazado Stegosaurus stenops. Sus yacimientos fosilíferos se formaron a lo largo de millones de años."
+          "en": "Both Allosaurus fragilis and Stegosaurus stenops come from Morrison beds deposited over millions of years—overlapping regionally, though exact timing still needs tighter layering.",
+          "es": "Tanto Allosaurus fragilis como Stegosaurus stenops provienen de estratos de Morrison acumulados durante millones de años: coinciden en región, no aún en fecha exacta."
         },
         "claims": [
           {
@@ -182,22 +281,41 @@
         ],
         "kind": "ecology",
         "coexistingTaxaNote": {
-          "en": "A Stegosaurus stenops skeleton from Garden Park, Colorado, preserves all 17 of its back plates. Other Morrison fossils document Allosaurus fragilis. Establishing whether the two species met at a particular place and time requires more precise comparisons between fossil-bearing layers.",
-          "es": "Un esqueleto de Stegosaurus stenops de Garden Park, Colorado, conserva sus 17 placas dorsales. Otros fósiles de Morrison documentan Allosaurus fragilis. Para establecer si las dos especies se encontraron en un lugar y momento determinados, se necesitan comparaciones más precisas entre los estratos fosilíferos."
+          "en": "The Colorado Stegosaurus holotype and Morrison Allosaurus finds share a basin, not yet a proven single moment. Tighter rock-layer correlations are needed to show direct encounters.",
+          "es": "El holotipo de Stegosaurus en Colorado y los fósiles de Allosaurus comparten cuenca, aunque falta afinar los estratos para demostrar un encuentro concreto."
         },
         "linkedSpeciesSlugs": [
           "stegosaurus-stenops"
+        ],
+        "shortTitle": {
+          "en": "Habitat",
+          "es": "Hábitat"
+        },
+        "widgets": [
+          {
+            "id": "allosaurus-morrison-stat",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "29 occurrences",
+              "es": "29 registros"
+            },
+            "subtext": {
+              "en": "U.S. Morrison Formation records in the independent PBDB extract (154.8–143.1 Ma aggregate).",
+              "es": "Registros en la Formación Morrison de EE. UU. según el extracto independiente de PBDB (154.8–143.1 Ma en conjunto)."
+            },
+            "evidenceLevel": "observed"
+          }
         ]
       },
       {
         "id": "allosaurus-neotype-record",
         "title": {
-          "en": "Which fossils define Allosaurus fragilis?",
-          "es": "¿Qué fósiles definen Allosaurus fragilis?"
+          "en": "How to tell two Allosaurus species apart",
+          "es": "Cómo distinguir dos especies de Allosaurus"
         },
         "summary": {
-          "en": "The original fossil used to name Allosaurus fragilis was too fragmentary to distinguish the species reliably. More complete skulls reveal features that help paleontologists tell closely related species apart.",
-          "es": "El fósil original utilizado para nombrar Allosaurus fragilis estaba demasiado fragmentado para distinguir la especie de manera fiable. Cráneos más completos revelan rasgos que ayudan a los paleontólogos a diferenciar especies estrechamente emparentadas."
+          "en": "Because the original naming bones were too fragmentary, better skulls like USNM 4734 help separate A. fragilis from its crested cousin, A. jimmadseni.",
+          "es": "Como los huesos originales eran muy fragmentarios, cráneos más completos como USNM 4734 ayudan a separar a A. fragilis de A. jimmadseni."
         },
         "claims": [
           {
@@ -253,16 +371,76 @@
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "Chure and Loewen describe a small asymmetry in the nasal bones of USNM 4734. The right nasal has two air-filled recesses and the left has three. They interpret such variation as a difference between individuals.",
-          "es": "Chure y Loewen describen una pequeña asimetría en los huesos nasales de USNM 4734. El nasal derecho tiene dos recesos llenos de aire y el izquierdo, tres. Interpretan esta variación como una diferencia entre individuos."
+          "en": "USNM 4734 preserves nasal bones with a curious quirk: two hollow air chambers on the right side and three on the left—evidence of natural individual variation.",
+          "es": "USNM 4734 conserva huesos nasales con una rareza: dos cavidades de aire a la derecha y tres a la izquierda, señal de variación natural."
         },
         "reconstructedSummary": {
-          "en": "The published anatomy provides a basis for reconstructing parts of the skull. The available evidence does not establish which elements were restored in museum displays. The retrieved abstracts also leave the formal neotype designation of USNM PAL 4734 under ICZN Opinion 2486 unverified.",
-          "es": "La anatomía publicada ofrece una base para reconstruir partes del cráneo. La evidencia disponible no establece qué elementos se restauraron en las exhibiciones de museo. Los resúmenes recuperados tampoco permiten verificar la designación formal de USNM PAL 4734 como neotipo conforme a la Opinión 2486 de la ICZN."
+          "en": "Skull anatomy supports accurate restoration, though historic museum repairs and the formal ICZN Opinion 2486 neotype status remain unverified in the retrieved sources.",
+          "es": "La anatomía craneal guía la reconstrucción, pero las restauraciones históricas y el estatus formal de neotipo bajo la Opinión 2486 de la ICZN siguen sin verificarse aquí."
         },
         "specimenIds": [
           "usnm-4734"
+        ],
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
+        "widgets": [
+          {
+            "id": "allosaurus-nasal-asymmetry-stat",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "2 vs. 3 pockets",
+              "es": "2 frente a 3 cavidades"
+            },
+            "subtext": {
+              "en": "Air-filled recesses in the nasal bones of USNM 4734: two on the right, three on the left—no two skulls are strictly identical.",
+              "es": "Recesos neumáticos en los nasales de USNM 4734: dos a la derecha y tres a la izquierda, reflejo de variación individual."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "id": "allosaurus-jimmadseni-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "What separates A. fragilis from A. jimmadseni?",
+              "es": "¿Qué diferencia a A. fragilis de A. jimmadseni?"
+            },
+            "reveal": {
+              "en": "Look at the cheekbone and brow: A. fragilis has a pronounced S-curved lower jugal edge, while A. jimmadseni has a nearly straight edge, taller lacrimal horns, and paired blade-like nasal crests.",
+              "es": "La mejilla y la frente: A. fragilis tiene un yugal en forma de S, mientras que A. jimmadseni lo tiene casi recto, cuernos lagrimales más altos y crestas nasales en hoja."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Chure and Loewen, 2020",
+                "url": "https://doi.org/10.7717/peerj.7803",
+                "year": 2020
+              },
+              {
+                "label": "Chure and Loewen, 2020 (PMC6984342 open-access full text)",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6984342/",
+                "year": 2020
+              }
+            ]
+          }
         ]
+      }
+    ],
+    "heroWidgets": [
+      {
+        "id": "allosaurus-neck-accel-stat",
+        "kind": "stat_callout",
+        "headline": {
+          "en": "> 2× acceleration",
+          "es": "> 2× más aceleración"
+        },
+        "subtext": {
+          "en": "Simulated downward head acceleration compared with an alternative neck-muscle placement (Snively et al., 2013).",
+          "es": "Aceleración descendente simulada de la cabeza frente a una inserción muscular alternativa en el cuello (Snively et al., 2013)."
+        },
+        "evidenceLevel": "model_reconstruction"
       }
     ]
   },

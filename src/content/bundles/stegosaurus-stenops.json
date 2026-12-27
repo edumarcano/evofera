@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "d33eb65b9e1a1285a4157f61e3f5d2046af773131d69dd4328ee1bb10315b475",
+  "localizedBundleDigest": "e2b5adb6f65b62cedf4e8bef17a4967e09dc33bb0a0197531a1d3e6f3821ff26",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -74,28 +74,79 @@
         "en": "The 155–148 Ma interval represents the regional exhibit window. The aggregate PBDB occurrence interval is 154.8–143.1 Ma. Both overlap the 150 Ma snapshot, which does not establish a precisely dated occurrence at 150 Ma. The hero illustration is a provisional AI-generated model reconstruction credited to Evofera Concept Illustration (Reference-Guided). Its CC BY 4.0 declaration comes from the supplied asset metadata. Independent visual and rights verification remains pending. The anatomical publication serves as a scientific reference only.",
         "es": "El intervalo de 155–148 Ma representa la ventana de exhibición regional. El intervalo agregado de ocurrencias de PBDB es 154.8–143.1 Ma. Ambos se superponen con la referencia de 150 Ma, lo que no establece una ocurrencia fechada con precisión en 150 Ma. La ilustración principal es una reconstrucción provisional del modelo generada por IA, acreditada a Evofera Concept Illustration (Reference-Guided). La declaración CC BY 4.0 procede de los metadatos del recurso proporcionados. La verificación visual y de derechos independiente sigue pendiente. La publicación anatómica sirve únicamente como referencia científica."
       }
-    }
+    },
+    "wowFact": {
+      "en": "One famous Stegosaurus skeleton preserves 17 back plates, another preserves 18—and scientists still debate whether it originally wore a 19th.",
+      "es": "Un célebre esqueleto de Stegosaurus conserva 17 placas dorsales y otro conserva 18; aún se debate si originalmente tenía una decimonovena."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Holotype plates",
+          "es": "Placas del holotipo"
+        },
+        "value": {
+          "en": "17 plates",
+          "es": "17 placas"
+        },
+        "analogy": {
+          "en": "USNM PAL 4934 (Colorado)",
+          "es": "USNM PAL 4934 (Colorado)"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Sophie plates",
+          "es": "Placas de Sophie"
+        },
+        "value": {
+          "en": "18 (or 19?)",
+          "es": "18 (¿o 19?)"
+        },
+        "analogy": {
+          "en": "18 found; 19th debated",
+          "es": "18 halladas; la 19.ª en debate"
+        },
+        "evidenceLevel": "uncertain"
+      },
+      {
+        "label": {
+          "en": "Tail spines",
+          "es": "Espinas caudales"
+        },
+        "value": {
+          "en": "2 pairs",
+          "es": "2 pares"
+        },
+        "analogy": {
+          "en": "4 spines at the tail tip",
+          "es": "4 espinas en la cola"
+        },
+        "evidenceLevel": "observed"
+      }
+    ]
   },
   "story": {
     "speciesSlug": "stegosaurus-stenops",
     "subtitle": {
-      "en": "Counting plates and reconstructing a Jurassic herbivore",
-      "es": "Contar placas y reconstruir a un herbívoro jurásico"
+      "en": "Counting plates on a Jurassic icon",
+      "es": "Contar placas en un icono del Jurásico"
     },
     "overview": {
-      "en": "The skeletons of Stegosaurus stenops preserve an extraordinary assortment of bony plates and spines. Comparing discoveries from Colorado and Wyoming reveals how paleontologists reconstruct this armor, investigate feeding and recognize an animal that was still growing when it died.",
-      "es": "Los esqueletos de Stegosaurus stenops conservan una extraordinaria variedad de placas y espinas óseas. Comparar hallazgos de Colorado y Wyoming revela cómo los paleontólogos reconstruyen esta armadura, investigan la alimentación e identifican a un animal que todavía estaba creciendo cuando murió."
+      "en": "Broad back plates and four tail spines make Stegosaurus unmistakable—yet comparing Colorado and Wyoming skeletons shows that even a nearly complete fossil leaves room to debate one missing plate.",
+      "es": "Sus anchas placas dorsales y cuatro espinas caudales hacen inconfundible a Stegosaurus, pero comparar esqueletos de Colorado y Wyoming demuestra que incluso un fósil casi completo deja dudas sobre una placa."
     },
     "chapters": [
       {
         "id": "stegosaurus-plates-and-spikes",
         "title": {
-          "en": "Plates along the back, spines on the tail",
+          "en": "Plates on the back, spikes on the tail",
           "es": "Placas en el dorso, espinas en la cola"
         },
         "summary": {
-          "en": "Stegosaur armor took several forms. In Stegosaurus stenops, broad plates and pointed tail spines have left distinct fossil evidence.",
-          "es": "La armadura de los estegosaurios adoptó varias formas. En Stegosaurus stenops, las placas anchas y las espinas caudales puntiagudas han dejado un registro fósil distintivo."
+          "en": "Like bony armor embedded in the skin, two rows of broad plates lined the back while two pairs of sharp spines tipped the tail.",
+          "es": "Como placas óseas incrustadas en la piel, dos hileras anchas recorrían el dorso y dos pares de espinas remataban la cola."
         },
         "claims": [
           {
@@ -140,19 +191,46 @@
           "es": "Placas óseas y espinas caudales emparejadas"
         },
         "evolutionaryContext": {
-          "en": "Stegosaurs developed rows of bones within their skin, extending from the neck toward the tail. The plates and spines of Stegosaurus stenops illustrate how differently these bones could develop along one animal's body. Fossil associations help researchers reconstruct their positions, while their precise functions remain open questions.",
-          "es": "Los estegosaurios desarrollaron hileras de huesos dentro de la piel, desde el cuello hasta la cola. Las placas y espinas de Stegosaurus stenops ilustran cuánto podían variar estos huesos a lo largo del cuerpo de un mismo animal. Las asociaciones fósiles ayudan a los investigadores a reconstruir su posición, mientras que sus funciones precisas siguen siendo cuestiones abiertas."
-        }
+          "en": "All of these plates and spines grew inside the skin rather than fusing to the skeleton. Exact angles and functions remain active areas of study.",
+          "es": "Todas estas placas y espinas crecían dentro de la piel sin fusionarse al esqueleto. Sus ángulos exactos y funciones siguen estudiándose."
+        },
+        "shortTitle": {
+          "en": "Armor",
+          "es": "Armadura"
+        },
+        "widgets": [
+          {
+            "id": "stegosaurus-tail-spikes-reveal",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "How did the tail spines actually point in life?",
+              "es": "¿Hacia dónde apuntaban en vida las espinas de la cola?"
+            },
+            "reveal": {
+              "en": "Fossil associations preserve two pairs (four spines), with articulated bone evidence favoring flatter, more sideways-splayed angles than upward-tilted restorations.",
+              "es": "Los fósiles conservan dos pares (cuatro espinas) y la osteología articulada favorece ángulos más planos y laterales que las posturas erguidas hacia arriba."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
+                "url": "https://zenodo.org/records/4460690",
+                "year": 2020
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "stegosaurus-morrison-coexistence",
         "title": {
-          "en": "What could Stegosaurus bite?",
-          "es": "¿Qué podía morder Stegosaurus?"
+          "en": "Surprisingly strong jaws for a plant-eater",
+          "es": "Mandíbulas sorprendentemente fuertes"
         },
         "summary": {
-          "en": "The shape of the skull and computer models of the jaws offer clues to how this Morrison herbivore fed.",
-          "es": "La forma del cráneo y los modelos computacionales de las mandíbulas ofrecen pistas sobre cómo se alimentaba este herbívoro de Morrison."
+          "en": "Despite a tiny head, computer simulations suggest Stegosaurus delivered a relatively strong bite for slicing Jurassic plants.",
+          "es": "A pesar de su cabeza pequeña, las simulaciones digitales sugieren una mordida relativamente potente para cortar plantas jurásicas."
         },
         "claims": [
           {
@@ -188,22 +266,49 @@
         ],
         "kind": "ecology",
         "coexistingTaxaNote": {
-          "en": "The feeding study helps explain what the jaws could do. It leaves the animal's preferred plants and feeding height unresolved. Allosaurus fragilis is included for regional comparison. The evidence presented here does not establish an encounter between these species or their presence at the same fossil locality.",
-          "es": "El estudio de la alimentación ayuda a explicar qué podían hacer las mandíbulas. No resuelve cuáles eran las plantas preferidas del animal ni a qué altura se alimentaba. Allosaurus fragilis se incluye para una comparación regional. Las pruebas presentadas aquí no establecen un encuentro entre estas especies ni su presencia en una misma localidad fósil."
+          "en": "Preferred plants and feeding height remain unresolved. Allosaurus fragilis appears here for Morrison regional context—these fossils do not prove a direct encounter.",
+          "es": "Las plantas preferidas y la altura de alimentación siguen sin resolverse. Allosaurus fragilis se incluye como contexto regional de Morrison, sin probar un encuentro directo."
         },
         "linkedSpeciesSlugs": [
           "allosaurus-fragilis"
+        ],
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Dieta"
+        },
+        "widgets": [
+          {
+            "id": "stegosaurus-bite-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "Tiny skull, weak bite—right?",
+              "es": "Cráneo pequeño, mordida débil… ¿cierto?"
+            },
+            "reveal": {
+              "en": "Not according to skull simulations! Computer models of three dinosaur skulls estimated relatively strong bite forces for Stegosaurus stenops, though exact preferred plants remain unknown.",
+              "es": "No según los modelos digitales: las simulaciones de tres cráneos estimaron una mordida relativamente fuerte para Stegosaurus stenops, aunque sus plantas favoritas siguen sin conocerse."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "citations": [
+              {
+                "label": "Lautenschlager et al., 2016",
+                "url": "https://doi.org/10.1038/srep26495",
+                "year": 2016
+              }
+            ]
+          }
         ]
       },
       {
         "id": "stegosaurus-sophie-and-usnm-record",
         "title": {
-          "en": "Two skeletons and a missing plate?",
-          "es": "¿Dos esqueletos y una placa faltante?"
+          "en": "Two skeletons and one missing plate?",
+          "es": "¿Dos esqueletos y una placa perdida?"
         },
         "summary": {
-          "en": "The Colorado holotype preserves 17 plates. The Wyoming skeleton preserves 18, and researchers disagree about whether it originally carried a nineteenth.",
-          "es": "El holotipo de Colorado conserva 17 placas. El esqueleto de Wyoming conserva 18, y los investigadores discrepan sobre si originalmente tenía una decimonovena."
+          "en": "Colorado’s holotype preserves 17 plates; Wyoming’s “Sophie” preserves 18—and still had some growing left to do.",
+          "es": "El holotipo de Colorado conserva 17 placas; «Sophie» en Wyoming conserva 18 y aún estaba creciendo al morir."
         },
         "claims": [
           {
@@ -269,17 +374,146 @@
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "The Garden Park skeleton preserves much of the body with its bones still connected. The exceptionally complete Shell skeleton preserves vertebrae, pelvic bones and armor. Its toothless lower jaw tip and distinctive neck vertebrae helped researchers identify it as Stegosaurus stenops.",
-          "es": "El esqueleto de Garden Park conserva gran parte del cuerpo, con los huesos aún conectados. El excepcionalmente completo esqueleto de Shell conserva vértebras, huesos pélvicos y armadura. La punta desdentada de su mandíbula inferior y sus vértebras cervicales distintivas ayudaron a los investigadores a identificarlo como Stegosaurus stenops."
+          "en": "USNM PAL 4934 preserves much of the body articulated. NHMUK PV R36730 (“Sophie”) retains skull, vertebrae, pelvis, and 18 plates—key traits confirming it is S. stenops.",
+          "es": "USNM PAL 4934 conserva gran parte del cuerpo articulado. NHMUK PV R36730 («Sophie») guarda cráneo, vértebras, pelvis y 18 placas clave para identificar la especie."
         },
         "reconstructedSummary": {
-          "en": "To restore the Wyoming skeleton, researchers had to decide whether a gap near the pelvis once held another plate. One reconstruction fills that gap with a nineteenth plate. A competing interpretation considers the 18 recovered plates sufficient. The difference illustrates how even an unusually complete skeleton can support more than one reconstruction.",
-          "es": "Para restaurar el esqueleto de Wyoming, los investigadores tuvieron que decidir si en un espacio cerca de la pelvis había habido otra placa. Una reconstrucción llena ese espacio con una decimonovena placa. Una interpretación alternativa considera que las 18 placas recuperadas forman la serie completa. La diferencia ilustra cómo incluso un esqueleto inusualmente completo puede admitir más de una reconstrucción."
+          "en": "A small gap near Sophie’s pelvis led one team to restore a 19th plate; another argues 18 was complete. Both interpretations remain on the table.",
+          "es": "Un hueco cerca de la pelvis de Sophie llevó a un equipo a restituir una 19.ª placa; otro sostiene que las 18 estaban completas. Ambas lecturas siguen abiertas."
         },
         "specimenIds": [
           "usnm-4934",
           "nhmuk-pv-r36730"
+        ],
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
+        "widgets": [
+          {
+            "id": "stegosaurus-sophie-matrix",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What “Sophie” preserves",
+              "es": "Qué conserva «Sophie»"
+            },
+            "specimenLabel": {
+              "en": "NHMUK PV R36730 (subadult)",
+              "es": "NHMUK PV R36730 (subadulto)"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "recovered",
+                "note": {
+                  "en": "Key toothless jaw tip",
+                  "es": "Punta mandibular sin dientes"
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "recovered",
+                "note": {
+                  "en": "Diagnostic neck vertebrae",
+                  "es": "Vértebras diagnósticas"
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "Vertebrae & pelvis",
+                  "es": "Vértebras y pelvis"
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "partial",
+                "note": {
+                  "en": "18 plates (19th debated)",
+                  "es": "18 placas (19.ª en debate)"
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "Story overview—not a formal bone-count completeness percentage.",
+              "es": "Panorama de esta historia, no un porcentaje formal de integridad."
+            }
+          },
+          {
+            "id": "stegosaurus-sophie-name-reveal",
+            "kind": "reveal_card",
+            "mode": "bonus_note",
+            "prompt": {
+              "en": "Was “Sophie” actually female?",
+              "es": "¿Era «Sophie» realmente hembra?"
+            },
+            "reveal": {
+              "en": "Scientists cannot tell! Its biological sex is unknown—“Sophie” is a museum display nickname (and it was briefly called “Sarah” during earlier collection work).",
+              "es": "No se puede saber: su sexo biológico es desconocido. «Sophie» es un apodo de exhibición (y antes se la llamó «Sarah» durante su recolección)."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Maidment et al., 2015",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          }
         ]
+      }
+    ],
+    "heroWidgets": [
+      {
+        "id": "stegosaurus-plate-count-range",
+        "kind": "range_meter",
+        "title": {
+          "en": "How many back plates are preserved?",
+          "es": "¿Cuántas placas dorsales se conservan?"
+        },
+        "unit": "plates",
+        "entries": [
+          {
+            "label": {
+              "en": "USNM PAL 4934 (Colorado)",
+              "es": "USNM PAL 4934 (Colorado)"
+            },
+            "min": 17,
+            "max": 17,
+            "analogy": {
+              "en": "Articulated holotype skeleton",
+              "es": "Esqueleto holotipo articulado"
+            },
+            "sourceNote": {
+              "en": "Galton, 2020",
+              "es": "Galton, 2020"
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "NHMUK PV R36730 (“Sophie”)",
+              "es": "NHMUK PV R36730 («Sophie»)"
+            },
+            "min": 18,
+            "max": 19,
+            "analogy": {
+              "en": "18 recovered; 19th proposed for a pelvic gap",
+              "es": "18 recuperadas; la 19.ª propuesta para un hueco pélvico"
+            },
+            "sourceNote": {
+              "en": "Maidment et al., 2015",
+              "es": "Maidment et al., 2015"
+            },
+            "evidenceLevel": "uncertain",
+            "highlight": true
+          }
+        ],
+        "note": {
+          "en": "Markers show recovered counts; the span on Sophie reflects the debated 19th plate.",
+          "es": "Los marcadores muestran placas recuperadas; el tramo en Sophie refleja la 19.ª placa en debate."
+        }
       }
     ]
   },

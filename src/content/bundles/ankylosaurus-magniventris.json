@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "b2e93af2011a53e2586bf415597995fdf50d6c05ac323052354579e8156f7272",
+  "localizedBundleDigest": "7487e9fe2ab7214786ecd91c4aa903242b061c7869fc06691a686cd33dd92b6c",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -64,28 +64,79 @@
         "en": "The broad Maastrichtian interval does not establish that the species lived throughout that entire span. The best-described specimens come from the late Maastrichtian. The life illustration and silhouette reconstruct features missing from the fossil record.",
         "es": "El amplio intervalo maastrichtiense no demuestra que la especie viviera durante todo ese lapso. Los ejemplares mejor descritos proceden del Maastrichtiense tardío. La ilustración en vida y la silueta reconstruyen rasgos que faltan en el registro fósil."
       }
-    }
+    },
+    "wowFact": {
+      "en": "Its bony tail club alone measured 60 cm long by 49 cm wide—longer than a house cat—yet its nostrils hid facing downward beneath armored bone.",
+      "es": "Solo la maza ósea de su cola medía 60 cm de largo por 49 cm de ancho —más larga que un gato doméstico—, y sus narinas se ocultaban hacia abajo bajo hueso acorazado."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Tail club knob",
+          "es": "Pomo de la cola"
+        },
+        "value": {
+          "en": "60 × 49 cm",
+          "es": "60 × 49 cm"
+        },
+        "analogy": {
+          "en": "Longer than a house cat",
+          "es": "Más largo que un gato"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Club height",
+          "es": "Alto del pomo"
+        },
+        "value": {
+          "en": "19 cm",
+          "es": "19 cm"
+        },
+        "analogy": {
+          "en": "Surprisingly flat profile",
+          "es": "Perfil bastante plano"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Core fossils",
+          "es": "Fósiles clave"
+        },
+        "value": {
+          "en": "3 specimens",
+          "es": "3 ejemplares"
+        },
+        "analogy": {
+          "en": "None fully complete",
+          "es": "Ninguno completo"
+        },
+        "evidenceLevel": "observed"
+      }
+    ]
   },
   "story": {
     "speciesSlug": "ankylosaurus-magniventris",
     "subtitle": {
-      "en": "Reassembling one of the last armored giants",
-      "es": "Reconstrucción de uno de los últimos gigantes acorazados"
+      "en": "Piecing together an armored giant from three fossils",
+      "es": "Reconstruir a un gigante acorazado a partir de tres fósiles"
     },
     "overview": {
-      "en": "Ankylosaurus magniventris lived in western North America during the closing chapter of the dinosaur era. Its familiar outline comes from several incomplete skeletons. Together, they reveal a remarkable combination of protective armor, an enormous tail club and a skull unlike those of its closest relatives.",
-      "es": "Ankylosaurus magniventris vivió en el oeste de Norteamérica durante la etapa final de la era de los dinosaurios. Su silueta conocida se basa en varios esqueletos incompletos. En conjunto, estos revelan una combinación notable de armadura protectora, una enorme maza caudal y un cráneo distinto al de sus parientes más cercanos."
+      "en": "Despite being an icon, Ankylosaurus is known from surprisingly incomplete skeletons. Combining three key finds reveals downward-facing nostrils, shifting armor plates, and a flat 60 cm tail club.",
+      "es": "Aunque es un icono, Ankylosaurus se conoce por esqueletos bastante incompletos. Reunir tres hallazgos clave revela narinas hacia abajo, armadura suelta y una maza caudal plana de 60 cm."
     },
     "chapters": [
       {
         "id": "assembling-ankylosaurus",
         "title": {
-          "en": "A giant assembled from fragments",
-          "es": "Un gigante reconstruido a partir de fragmentos"
+          "en": "Built from three incomplete skeletons",
+          "es": "Armado a partir de tres esqueletos parciales"
         },
         "summary": {
-          "en": "A Montana skeleton gave the species its name. Discoveries in Alberta supplied much of the evidence behind its familiar appearance.",
-          "es": "Un esqueleto de Montana dio nombre a la especie. Los hallazgos de Alberta aportaron gran parte de la evidencia que sustenta su aspecto conocido."
+          "en": "Montana gave Ankylosaurus its name (AMNH 5895), but Alberta supplied its only known tail club (AMNH 5214) and its largest skull (CMN 8880).",
+          "es": "Montana dio nombre a la especie (AMNH 5895), pero Alberta aportó su única maza caudal conocida (AMNH 5214) y su cráneo más grande (CMN 8880)."
         },
         "claims": [
           {
@@ -136,28 +187,100 @@
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "Three important specimens preserve overlapping parts of the skeleton, including skulls, teeth, vertebrae, limbs, body armor and a tail club.",
-          "es": "Tres ejemplares importantes conservan partes superpuestas del esqueleto, incluidos cráneos, dientes, vértebras, extremidades, armadura corporal y una maza caudal."
+          "en": "Overlapping pieces across three specimens preserve skulls, teeth, vertebrae, limbs, armor bands, and one flattened tail club knob.",
+          "es": "Tres ejemplares con piezas complementarias conservan cráneos, dientes, vértebras, extremidades, bandas de armadura y un único pomo caudal plano."
         },
         "reconstructedSummary": {
-          "en": "Paleontologists combine these discoveries with comparisons to related dinosaurs to restore the missing skeleton and estimate where individual armor plates belonged.",
-          "es": "Los paleontólogos combinan estos hallazgos con comparaciones con dinosaurios emparentados para reconstruir el esqueleto faltante y estimar dónde se ubicaban las placas individuales de armadura."
+          "en": "Less complete than earlier relatives like Euoplocephalus, missing bones and exact plate layouts are restored using comparative anatomy.",
+          "es": "Al ser menos completo que parientes previos como Euoplocephalus, los huesos faltantes y la posición exacta de las placas se estiman por comparación."
         },
         "specimenIds": [
           "amnh-5895",
           "amnh-5214",
           "cmn-8880"
+        ],
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
+        "widgets": [
+          {
+            "id": "ankylosaurus-composite-matrix",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What the three core finds preserve",
+              "es": "Qué conservan los tres hallazgos clave"
+            },
+            "specimenLabel": {
+              "en": "AMNH 5895, AMNH 5214 & CMN 8880",
+              "es": "AMNH 5895, AMNH 5214 y CMN 8880"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "recovered",
+                "note": {
+                  "en": "All 3 (partial to large)",
+                  "es": "Los 3 (parcial a grande)"
+                }
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "recovered",
+                "note": {
+                  "en": "Jaws in 5214 & 8880",
+                  "es": "Mandíbulas en 5214 y 8880"
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "partial",
+                "note": {
+                  "en": "Ribs & vertebrae (5895)",
+                  "es": "Costillas y vértebras (5895)"
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Limb bones in 5214",
+                  "es": "Huesos en 5214"
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "Vertebrae & 1 club (5214)",
+                  "es": "Vértebras y 1 maza (5214)"
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "partial",
+                "note": {
+                  "en": "Many plates unplaced",
+                  "es": "Muchas placas sueltas"
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "Composite story overview—not a formal bone-count completeness percentage.",
+              "es": "Panorama compuesto de esta historia, no un porcentaje formal de integridad."
+            }
+          }
         ]
       },
       {
         "id": "the-unusual-snout",
         "title": {
-          "en": "Where are its nostrils?",
-          "es": "¿Dónde están sus narinas?"
+          "en": "Nostrils hidden under a roof of bone",
+          "es": "Narinas ocultas bajo un techo óseo"
         },
         "summary": {
-          "en": "Look at the skull from the front and the nasal openings disappear from view. They face outward and downward beneath a roof of bone.",
-          "es": "Al mirar el cráneo de frente, las aberturas nasales desaparecen de la vista. Se orientan hacia afuera y hacia abajo, bajo un techo óseo."
+          "en": "View the skull head-on and its nostrils vanish. Positioned far back on the snout, they open outward and downward beneath overhanging bony plates.",
+          "es": "De frente, sus narinas desaparecen: situadas muy atrás en el hocico, se abren hacia los lados y hacia abajo bajo placas óseas."
         },
         "claims": [
           {
@@ -197,19 +320,46 @@
           "es": "Aberturas nasales retraídas y orientadas hacia abajo"
         },
         "evolutionaryContext": {
-          "en": "The bony plates surrounding the nose formed a distinctive roof over the nasal entrance. This arrangement separates Ankylosaurus from several earlier North American relatives. Researchers have proposed that it helped protect the nose while rooting for food, but the behavior remains hypothetical.",
-          "es": "Las placas óseas que rodeaban la nariz formaban un techo distintivo sobre la entrada nasal. Esta disposición distingue a Ankylosaurus de varios parientes norteamericanos más antiguos. Se ha propuesto que ayudaba a proteger la nariz mientras buscaba alimento en el suelo, pero ese comportamiento sigue siendo hipotético."
-        }
+          "en": "This roofed design sets Ankylosaurus apart from earlier relatives. Scientists suggest it may have shielded the nose while foraging low, though its true function remains unresolved.",
+          "es": "Este diseño con techo óseo la distingue de parientes previos. Pudo proteger la nariz al buscar comida baja, aunque su función exacta sigue sin resolverse."
+        },
+        "shortTitle": {
+          "en": "Snout",
+          "es": "Hocico"
+        },
+        "widgets": [
+          {
+            "id": "ankylosaurus-nostril-reveal",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "If you stared Ankylosaurus straight in the face, what would be missing?",
+              "es": "Si miraras a Ankylosaurus de frente, ¿qué no verías?"
+            },
+            "reveal": {
+              "en": "Its nostrils! They sit recessed farther back on the snout and face down and sideways under a bony overhang—unlike many close relatives.",
+              "es": "¡Sus narinas! Están retrasadas en el hocico y apuntan hacia abajo y a los lados bajo un saliente óseo, a diferencia de muchos parientes."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "armor-in-the-skin",
         "title": {
-          "en": "How did the armor fit together?",
-          "es": "¿Cómo encajaba la armadura?"
+          "en": "Armor plates without a blueprint",
+          "es": "Placas de armadura sin plano fijo"
         },
         "summary": {
-          "en": "Bones embedded in the skin formed a protective covering. Some pieces can be placed with confidence, while others have lost their original positions.",
-          "es": "Huesos incrustados en la piel formaban una cubierta protectora. Algunas piezas pueden ubicarse con confianza, mientras que otras han perdido su posición original."
+          "en": "Bony skin plates (osteoderms) protected the body—yet most were found scattered, so museums arrange rows using better-preserved relatives as guides.",
+          "es": "Placas óseas en la piel (osteodermos) cubrían el cuerpo, pero casi todas aparecieron sueltas; su orden se estima usando parientes mejor conservados."
         },
         "claims": [
           {
@@ -251,27 +401,54 @@
         "mediaId": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
         "kind": "evidence_breakdown",
         "preservedElements": {
-          "en": "Fossils preserve individual armor plates of several shapes, fragments of two neck bands and the bony knob at the end of the tail.",
-          "es": "Los fósiles conservan placas individuales de armadura de varias formas, fragmentos de dos bandas cervicales y el pomo óseo en el extremo de la cola."
+          "en": "Individual osteoderms of varied shapes, fragments of two curved neck bands, and the single tail club knob.",
+          "es": "Osteodermos aislados de varias formas, fragmentos de dos bandas cervicales curvas y el único pomo caudal."
         },
         "inferredElements": {
-          "en": "The illustrated arrangement of plates across the back, flanks and limbs draws on their shapes and the armor patterns of more completely preserved relatives.",
-          "es": "La disposición ilustrada de las placas en el dorso, los flancos y las extremidades se basa en sus formas y en los patrones de armadura de parientes conservados de manera más completa."
+          "en": "Rows placed across the back, flanks, and forelimbs follow plate shapes and intact armor maps from related ankylosaurs.",
+          "es": "Las hileras sobre el dorso, flancos y patas delanteras siguen las formas de las placas y patrones de parientes articulados."
         },
         "uncertainQuestions": {
-          "en": "How many rows covered the torso? How extensively were the legs armored? A skeleton with its armor still in place could resolve these questions.",
-          "es": "¿Cuántas hileras cubrían el torso? ¿Hasta qué punto estaban acorazadas las patas? Un esqueleto con la armadura aún en su lugar podría resolver estas preguntas."
-        }
+          "en": "How many rows ran down the back? How heavily armored were the legs? Only an articulated skeleton can settle those details.",
+          "es": "¿Cuántas hileras cubrían el dorso? ¿Cuán protegidas estaban las patas? Solo un esqueleto articulado podría responderlo."
+        },
+        "shortTitle": {
+          "en": "Armor",
+          "es": "Armadura"
+        },
+        "widgets": [
+          {
+            "id": "ankylosaurus-osteoderm-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "Why do museum mounts differ on how Ankylosaurus’s armor is arranged?",
+              "es": "¿Por qué los museos acomodan distinto su armadura?"
+            },
+            "reveal": {
+              "en": "Because bony plates floated in the skin rather than attaching to ribs or spine, decay scattered them—leaving scientists to borrow layouts from better-preserved cousins.",
+              "es": "Porque las placas flotaban en la piel sin unirse a costillas ni columna, por lo que se dispersaron tras la muerte y su orden se compara con parientes."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "measuring-the-tail-club",
         "title": {
-          "en": "The club at the end of the tail",
-          "es": "La maza en el extremo de la cola"
+          "en": "A remarkably flat tail club",
+          "es": "Una maza caudal sorprendentemente plana"
         },
         "summary": {
-          "en": "Several enlarged armor bones enclosed the tip of the tail. Together they formed a broad, remarkably flat knob.",
-          "es": "Varios huesos de armadura agrandados rodeaban la punta de la cola. En conjunto formaban un pomo ancho y notablemente plano."
+          "en": "Enlarged armor bones wrapped the tail tip into a broad, flattened knob—60 cm long and 49 cm wide, yet only 19 cm tall.",
+          "es": "Huesos de armadura agrandados envolvían la punta de la cola en un pomo ancho y plano: 60 cm de largo y 49 cm de ancho, pero solo 19 cm de alto."
         },
         "claims": [
           {
@@ -357,17 +534,86 @@
             },
             "evidenceLevel": "observed"
           }
+        ],
+        "shortTitle": {
+          "en": "Tail club",
+          "es": "Maza"
+        },
+        "widgets": [
+          {
+            "id": "ankylosaurus-club-dimensions",
+            "kind": "range_meter",
+            "title": {
+              "en": "Tail club knob proportions (AMNH 5214)",
+              "es": "Proporciones del pomo caudal (AMNH 5214)"
+            },
+            "unit": "cm",
+            "entries": [
+              {
+                "label": {
+                  "en": "Front-to-back length",
+                  "es": "Largo (adelante a atrás)"
+                },
+                "min": 60,
+                "max": 60,
+                "analogy": {
+                  "en": "About as long as a carry-on suitcase",
+                  "es": "Similar al largo de una maleta de cabina"
+                },
+                "sourceNote": {
+                  "en": "Arbour & Mallon, 2017",
+                  "es": "Arbour y Mallon, 2017"
+                },
+                "evidenceLevel": "observed",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Side-to-side width",
+                  "es": "Ancho (lado a lado)"
+                },
+                "min": 49,
+                "max": 49,
+                "sourceNote": {
+                  "en": "Arbour & Mallon, 2017",
+                  "es": "Arbour y Mallon, 2017"
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Vertical height",
+                  "es": "Altura vertical"
+                },
+                "min": 19,
+                "max": 19,
+                "analogy": {
+                  "en": "Less than a third as tall as it is long",
+                  "es": "Menos de un tercio de su largo"
+                },
+                "sourceNote": {
+                  "en": "Arbour & Mallon, 2017",
+                  "es": "Arbour y Mallon, 2017"
+                },
+                "evidenceLevel": "observed"
+              }
+            ],
+            "note": {
+              "en": "Dimensions show the club could plausibly act as a weapon, though bones alone cannot prove how often it struck or what it hit.",
+              "es": "Las medidas respaldan su posible uso como arma, pero no prueban con qué frecuencia golpeaba ni contra qué."
+            }
+          }
         ]
       },
       {
         "id": "feeding-close-to-the-ground",
         "title": {
-          "en": "A giant feeding close to the ground",
-          "es": "Un gigante que se alimentaba cerca del suelo"
+          "en": "Built to crop low plants",
+          "es": "Diseñado para ramonear a ras de suelo"
         },
         "summary": {
-          "en": "A wide beak and rows of small teeth offer clues to how this enormous herbivore gathered its meals.",
-          "es": "Un pico ancho y hileras de dientes pequeños ofrecen pistas sobre cómo este enorme herbívoro obtenía su alimento."
+          "en": "A broad beak and compact build suited low-level grazing—likely sweeping up large mouthfuls of ferns and shrubs, though exact menu plants remain unknown.",
+          "es": "Un pico ancho y porte bajo encajaban con comer cerca del suelo: quizá grandes bocados de helechos y arbustos, aunque sus plantas exactas siguen sin saberse."
         },
         "claims": [
           {
@@ -418,10 +664,64 @@
         ],
         "kind": "ecology",
         "coexistingTaxaNote": {
-          "en": "Ankylosaurus shared parts of the Hell Creek landscape with another armored herbivore, Edmontonia. Differences in their beaks and teeth suggest that they may have selected different foods. The extent of that dietary overlap remains uncertain.",
-          "es": "Ankylosaurus compartía partes del paisaje de Hell Creek con otro herbívoro acorazado, Edmontonia. Las diferencias entre sus picos y dientes sugieren que quizá seleccionaban alimentos distintos. El grado de superposición de sus dietas sigue siendo incierto."
+          "en": "Ankylosaurus overlapped parts of Hell Creek with Edmontonia, another armored plant-eater. Different beaks and teeth hint they may have chosen different foods.",
+          "es": "Ankylosaurus compartió partes de Hell Creek con Edmontonia, otro herbívoro acorazado. Sus distintos picos y dientes sugieren dietas parcialmente diferentes."
         },
-        "linkedSpeciesSlugs": []
+        "linkedSpeciesSlugs": [],
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Dieta"
+        },
+        "widgets": [
+          {
+            "id": "ankylosaurus-teeth-reveal",
+            "kind": "reveal_card",
+            "mode": "bonus_note",
+            "prompt": {
+              "en": "Huge body—so were its teeth huge too?",
+              "es": "Cuerpo enorme… ¿tenía también dientes enormes?"
+            },
+            "reveal": {
+              "en": "Surprisingly tiny relative to its skull! It packed more upper-jaw teeth than relatives like Euoplocephalus and Anodontosaurus, suited for cropping low plants.",
+              "es": "¡Sorprendentemente pequeños para su cráneo! Tenía más dientes superiores que parientes como Euoplocephalus y Anodontosaurus, aptos para plantas bajas."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Arbour and Mallon, 2017",
+                "url": "https://doi.org/10.1139/facets-2017-0063",
+                "year": 2017
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "heroWidgets": [
+      {
+        "id": "ankylosaurus-club-vs-cat",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How big was just the tail club?",
+          "es": "¿Qué tamaño tenía solo la maza caudal?"
+        },
+        "metric": "length_m",
+        "subjectMin": 0.6,
+        "subjectMax": 0.6,
+        "unit": "m",
+        "referenceObjectKey": "house_cat",
+        "analogyText": {
+          "en": "The single preserved knob (AMNH 5214) spans 60 cm—roughly 1.3× the length of a typical house cat (~46 cm).",
+          "es": "El único pomo conservado (AMNH 5214) mide 60 cm: aproximadamente 1.3 veces el largo de un gato doméstico típico (~46 cm)."
+        },
+        "evidenceLevel": "observed",
+        "citations": [
+          {
+            "label": "Arbour and Mallon, 2017",
+            "url": "https://doi.org/10.1139/facets-2017-0063",
+            "year": 2017
+          }
+        ]
       }
     ]
   },

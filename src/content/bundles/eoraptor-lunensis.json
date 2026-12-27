@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "12eb8e49174b9227ccf7b7ebc25282bb781c493066434b6572162cfae070307b",
+  "localizedBundleDigest": "9d03fc1eeda608b7a19d4c461d45406cc356eea92e546843c1b64a7e1e2fe071",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -69,28 +69,79 @@
         "en": "The PBDB occurrence bracket is 233.6–227.3 Ma. The documented Ischigualasto Basin regional display window is 231.4–225.9 Ma, overlapping the PBDB bracket across 231.4–227.3 Ma. The 230 Ma snapshot represents that broader interval without establishing the exact age of the fossil. The hero illustration is a provisional model reconstruction. Its visual accuracy and asset-specific CC BY 4.0 provenance await independent verification.",
         "es": "El intervalo de presencia en PBDB es 233.6–227.3 Ma. La ventana regional de visualización documentada para la cuenca de Ischigualasto es 231.4–225.9 Ma y se superpone con el intervalo de PBDB en 231.4–227.3 Ma. La instantánea de 230 Ma representa ese intervalo más amplio, pero no establece la edad exacta del fósil. La ilustración principal es una reconstrucción provisional basada en un modelo. Su precisión visual y la procedencia específica del recurso bajo CC BY 4.0 aún requieren verificación independiente."
       }
-    }
+    },
+    "wowFact": {
+      "en": "Scientists once thought Eoraptor was an early meat-eater—then a 2011 study moved it onto the branch leading toward giant long-necked sauropods.",
+      "es": "Antes se pensaba que Eoraptor era un depredador temprano; en 2011 un estudio lo reubicó en la rama que condujo a los gigantescos saurópodos de cuello largo."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Age overlap",
+          "es": "Ventana común"
+        },
+        "value": {
+          "en": "~231–227 Ma",
+          "es": "~231–227 Ma"
+        },
+        "analogy": {
+          "en": "Ischigualasto overlap window",
+          "es": "Solapamiento en Ischigualasto"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Holotype link",
+          "es": "Registro tipo"
+        },
+        "value": {
+          "en": "5 records = 1",
+          "es": "5 registros = 1"
+        },
+        "analogy": {
+          "en": "All point to PVSJ 512",
+          "es": "Todos apuntan a PVSJ 512"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Diet status",
+          "es": "Dieta"
+        },
+        "value": {
+          "en": "Uncertain",
+          "es": "Incierta"
+        },
+        "analogy": {
+          "en": "More tooth data needed",
+          "es": "Faltan datos dentales"
+        },
+        "evidenceLevel": "uncertain"
+      }
+    ]
   },
   "story": {
     "speciesSlug": "eoraptor-lunensis",
     "subtitle": {
-      "en": "One skeleton and a changing dinosaur family tree",
-      "es": "Un esqueleto y un árbol genealógico de dinosaurios cambiante"
+      "en": "One early skeleton, one shifting branch on the family tree",
+      "es": "Un esqueleto temprano y una rama móvil en el árbol evolutivo"
     },
     "overview": {
-      "en": "The bones of Eoraptor offer a glimpse into the early diversification of dinosaurs in Argentina. Its skull and limbs provide evidence for anatomical comparisons, while its evolutionary relationships, diet and appearance in life require different kinds of interpretation.",
-      "es": "Los huesos de Eoraptor ofrecen una mirada a la diversificación temprana de los dinosaurios en Argentina. Su cráneo y sus extremidades aportan pruebas para las comparaciones anatómicas, mientras que sus relaciones evolutivas, su dieta y su aspecto en vida requieren distintos tipos de interpretación."
+      "en": "Eoraptor lived near the dawn of dinosaurs in Argentina. Its skull and legs anchor a classic scientific puzzle: where does it sit on the family tree, and what did it actually eat?",
+      "es": "Eoraptor vivió en los albores de los dinosaurios en Argentina. Su cráneo y patas sostienen un enigma clásico: ¿qué rama ocupa en el árbol evolutivo y qué comía?"
     },
     "chapters": [
       {
         "id": "eoraptor-phylogenetic-uncertainty",
         "title": {
-          "en": "A new branch on the family tree",
-          "es": "Una nueva rama en el árbol genealógico"
+          "en": "Switching branches on the family tree",
+          "es": "Cambiar de rama en el árbol genealógico"
         },
         "summary": {
-          "en": "In 2011, Martínez and colleagues reassessed Eoraptor as an early member of the sauropodomorph lineage.",
-          "es": "En 2011, Martínez y sus colegas reevaluaron a Eoraptor como un miembro temprano del linaje de los sauropodomorfos."
+          "en": "In 2011, Martínez and colleagues reassessed Eoraptor as an early sauropodomorph—placing it near the roots of future long-necked giants, though its exact spot stays open.",
+          "es": "En 2011, Martínez y sus colegas reevaluaron a Eoraptor como sauropodomorfo temprano —cerca de la raíz de futuros gigantes—, aunque su sitio exacto sigue abierto."
         },
         "claims": [
           {
@@ -111,27 +162,54 @@
         ],
         "kind": "evidence_breakdown",
         "preservedElements": {
-          "en": "The holotype, PVSJ 512, includes a skull and hindlimb bones, among them a femur and a tibia.",
-          "es": "El holotipo, PVSJ 512, incluye un cráneo y huesos de las extremidades posteriores, entre ellos un fémur y una tibia."
+          "en": "Holotype PVSJ 512 includes a skull plus hindlimb bones, notably a femur and a tibia.",
+          "es": "El holotipo PVSJ 512 incluye un cráneo y huesos de las patas traseras, entre ellos fémur y tibia."
         },
         "inferredElements": {
-          "en": "Researchers compare skeletal features across dinosaurs to reconstruct their relationships. The 2011 reassessment placed Eoraptor near the beginning of sauropodomorph evolution.",
-          "es": "Los investigadores comparan rasgos del esqueleto entre distintos dinosaurios para reconstruir sus relaciones. La reevaluación de 2011 situó a Eoraptor cerca del comienzo de la evolución de los sauropodomorfos."
+          "en": "Comparing skeletal traits across early dinosaurs led the 2011 team to shift Eoraptor toward the base of the sauropodomorph lineage.",
+          "es": "Comparar rasgos esqueléticos entre dinosaurios tempranos llevó al equipo de 2011 a mover a Eoraptor hacia la base de los sauropodomorfos."
         },
         "uncertainQuestions": {
-          "en": "How securely can Eoraptor be placed on the sauropodomorph branch? The available evidence supports the 2011 reassessment but does not establish how it compares with the earlier theropod interpretation.",
-          "es": "¿Con cuánta seguridad puede situarse a Eoraptor en la rama de los sauropodomorfos? Las pruebas disponibles respaldan la reevaluación de 2011, pero no establecen cómo se compara con la interpretación anterior que lo consideraba un terópodo."
-        }
+          "en": "How firm is that placement compared with the older theropod view? Our accessible records keep its exact early-saurischian position open.",
+          "es": "¿Qué tan firme es esa ubicación frente a la antigua hipótesis terópoda? Las fuentes accesibles mantienen abierta su posición exacta."
+        },
+        "shortTitle": {
+          "en": "Lineage",
+          "es": "Linaje"
+        },
+        "widgets": [
+          {
+            "id": "eoraptor-branch-reveal",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Why can a single dinosaur change branches decades after discovery?",
+              "es": "¿Por qué un dinosaurio puede cambiar de rama décadas después?"
+            },
+            "reveal": {
+              "en": "Early dinosaurs shared many starter traits. Adding new skeletons to family-tree analyses can tip the balance—as when the 2011 team placed Eoraptor near early sauropodomorphs.",
+              "es": "Los primeros dinosaurios compartían muchos rasgos básicos. Al sumar nuevos fósiles a los análisis, el equilibrio puede cambiar, como ocurrió en 2011."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "eoraptor-heterodont-comparison",
         "title": {
-          "en": "What the skull and legs can tell us",
-          "es": "Qué pueden revelar el cráneo y las patas"
+          "en": "Surprisingly stout for an early pioneer",
+          "es": "Más robusto de lo esperado"
         },
         "summary": {
-          "en": "The skull raises questions about feeding, while comparisons of limb bones reveal unexpected differences in build among early dinosaurs.",
-          "es": "El cráneo plantea preguntas sobre la alimentación, mientras que las comparaciones de los huesos de las extremidades revelan diferencias inesperadas en la constitución de los primeros dinosaurios."
+          "en": "A skull alone does not settle diet, yet limb-bone comparisons show some Eoraptor specimens were noticeably stouter than close contemporaries.",
+          "es": "El cráneo por sí solo no resuelve la dieta, pero comparar extremidades muestra que algunos Eoraptor eran más robustos que sus contemporáneos."
         },
         "claims": [
           {
@@ -217,17 +295,44 @@
             },
             "evidenceLevel": "observed"
           }
+        ],
+        "shortTitle": {
+          "en": "Build",
+          "es": "Complexión"
+        },
+        "widgets": [
+          {
+            "id": "eoraptor-diet-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "Was Eoraptor a meat-eater, plant-eater, or omnivore?",
+              "es": "¿Era Eoraptor carnívoro, herbívoro u omnívoro?"
+            },
+            "reveal": {
+              "en": "Evofera keeps it marked “unknown”: the accessible PBDB records list skull, femur, and tibia without enough dental detail to lock in one diet.",
+              "es": "Evofera lo mantiene como «desconocida»: los registros accesibles de PBDB listan cráneo, fémur y tibia sin suficiente detalle dental para fijar una dieta."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Paleobiology Database. PVSJ 512, specimen record 56334.",
+                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56334&show=coords,loc,strat,ages,ref,attr",
+                "year": 2026
+              }
+            ]
+          }
         ]
       },
       {
         "id": "eoraptor-ischigualasto-community",
         "title": {
-          "en": "Early dinosaurs of Ischigualasto",
-          "es": "Los primeros dinosaurios de Ischigualasto"
+          "en": "Life in Triassic Argentina",
+          "es": "Vida en la Argentina del Triásico"
         },
         "summary": {
-          "en": "The fossil-bearing rocks of northwestern Argentina preserve a record of dinosaur communities during the Late Triassic.",
-          "es": "Las rocas fosilíferas del noroeste de Argentina conservan un registro de comunidades de dinosaurios del Triásico tardío."
+          "en": "Radiometric dating anchors the Ischigualasto Formation around 230 million years ago, when early dinosaurs shared southwestern Pangaea.",
+          "es": "La datación radiométrica sitúa a la Formación Ischigualasto hace ~230 millones de años, cuando los primeros dinosaurios compartían el suroeste de Pangea."
         },
         "claims": [
           {
@@ -268,22 +373,70 @@
         ],
         "kind": "ecology",
         "coexistingTaxaNote": {
-          "en": "Explore Herrerasaurus ischigualastensis for regional context. The available records do not establish that the two species occupied the same fossil horizon or interacted directly.",
-          "es": "Explora Herrerasaurus ischigualastensis para conocer el contexto regional. Los registros disponibles no establecen que las dos especies habitaran el mismo horizonte fosilífero ni que interactuaran directamente."
+          "en": "Explore Herrerasaurus ischigualastensis for regional context—our records do not confirm whether the two lived in the exact same layer or crossed paths.",
+          "es": "Explora Herrerasaurus ischigualastensis como contexto regional; los registros no confirman que ambos coincidieran en el mismo estrato ni interactuaran."
         },
         "linkedSpeciesSlugs": [
           "herrerasaurus-ischigualastensis"
+        ],
+        "shortTitle": {
+          "en": "Habitat",
+          "es": "Hábitat"
+        },
+        "widgets": [
+          {
+            "id": "eoraptor-age-overlap-range",
+            "kind": "range_meter",
+            "title": {
+              "en": "How the age brackets overlap",
+              "es": "Cómo se solapan las ventanas de edad"
+            },
+            "unit": "Ma",
+            "entries": [
+              {
+                "label": {
+                  "en": "PBDB occurrence bracket",
+                  "es": "Rango en PBDB"
+                },
+                "min": 227.3,
+                "max": 233.6,
+                "sourceNote": {
+                  "en": "Paleobiology Database",
+                  "es": "Paleobiology Database"
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Ischigualasto display window",
+                  "es": "Ventana regional"
+                },
+                "min": 225.9,
+                "max": 231.4,
+                "analogy": {
+                  "en": "Overlaps PBDB across 231.4–227.3 Ma",
+                  "es": "Solapa con PBDB entre 231.4 y 227.3 Ma"
+                },
+                "evidenceLevel": "inferred",
+                "highlight": true
+              }
+            ],
+            "note": {
+              "en": "The 230 Ma map snapshot marks that broader interval, not an exact fossil death date.",
+              "es": "El mapa de 230 Ma representa ese intervalo amplio, no la fecha exacta del fósil."
+            }
+          }
         ]
       },
       {
         "id": "eoraptor-pvsj-512-record",
         "title": {
-          "en": "Five records, one holotype",
-          "es": "Cinco registros, un holotipo"
+          "en": "Five database rows, one holotype",
+          "es": "Cinco filas de datos, un holotipo"
         },
         "summary": {
-          "en": "A single museum catalog number connects five database entries to the fossil that defines Eoraptor lunensis.",
-          "es": "Un único número de catálogo de museo vincula cinco entradas de bases de datos con el fósil que define a Eoraptor lunensis."
+          "en": "Counting bone entries without checking catalog numbers can inflate fossil counts—all five PBDB element records map to PVSJ 512.",
+          "es": "Contar huesos sin revisar catálogos puede inflar cifras: los cinco registros de elementos de PBDB corresponden a PVSJ 512."
         },
         "claims": [
           {
@@ -324,16 +477,79 @@
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "The documented material includes a skull, a thigh bone and a shin bone. Together these elements provide evidence from both the head and the hindlimbs of the same individual.",
-          "es": "El material documentado incluye un cráneo, un hueso del muslo y un hueso de la pierna. En conjunto, estos elementos aportan pruebas tanto de la cabeza como de las extremidades posteriores de un mismo individuo."
+          "en": "Verified PBDB element entries record a skull, femur, and tibia from one individual in San Juan, Argentina.",
+          "es": "Los registros verificados de PBDB documentan cráneo, fémur y tibia de un mismo individuo de San Juan, Argentina."
         },
         "reconstructedSummary": {
-          "en": "A living reconstruction adds details such as skin, coloration and posture that the available skeletal records cannot establish. The precise age of this individual within the broader occurrence interval also remains unresolved.",
-          "es": "Una reconstrucción del animal en vida añade detalles como la piel, la coloración y la postura, que los registros esqueléticos disponibles no permiten establecer. La edad precisa de este individuo dentro del intervalo más amplio de presencia también sigue sin resolverse."
+          "en": "Skin, color, posture, and exact age within the 233.6–227.3 Ma window cannot be established from these records alone.",
+          "es": "La piel, el color, la postura y la edad exacta dentro de 233.6–227.3 Ma no se pueden precisar solo con estos registros."
         },
         "specimenIds": [
           "pvsj-512"
+        ],
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
+        "widgets": [
+          {
+            "id": "eoraptor-pvsj-512-matrix",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "Verified elements in PBDB records",
+              "es": "Elementos verificados en registros PBDB"
+            },
+            "specimenLabel": {
+              "en": "PVSJ 512 (holotype)",
+              "es": "PVSJ 512 (holotipo)"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "recovered",
+                "note": {
+                  "en": "Listed in PBDB",
+                  "es": "Registrado en PBDB"
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "recovered",
+                "note": {
+                  "en": "Femur & tibia listed",
+                  "es": "Fémur y tibia registrados"
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "unknown",
+                "note": {
+                  "en": "Skin & color inferred",
+                  "es": "Piel y color inferidos"
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "Database element snapshot only—not a formal full-skeleton completeness percentage.",
+              "es": "Instantánea de registros PBDB, no un porcentaje formal de integridad esquelética."
+            }
+          }
         ]
+      }
+    ],
+    "heroWidgets": [
+      {
+        "id": "eoraptor-holotype-records-stat",
+        "kind": "stat_callout",
+        "headline": {
+          "en": "5 entries, 1 fossil",
+          "es": "5 registros, 1 fósil"
+        },
+        "subtext": {
+          "en": "Five separate Paleobiology Database element records all point back to the same holotype skeleton: PVSJ 512 from Argentina.",
+          "es": "Cinco registros distintos de elementos en PBDB apuntan al mismo esqueleto holotipo: PVSJ 512, hallado en Argentina."
+        },
+        "evidenceLevel": "observed"
       }
     ]
   },
