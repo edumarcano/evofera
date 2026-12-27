@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "252ce4d1c3a99fd990156143bb3c248c7c17927df3083f6827c63c00718aa4b2",
+  "localizedBundleDigest": "9ed74a33dbea0e91b264771be30994af260f6befc03a2c69786fd3abbb958a17",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -27,16 +27,63 @@
       "morrison-basin"
     ],
     "hook": {
-      "en": "One Stegosaurus skeleton preserves 17 plates. Another preserves 18. How many belonged on the living animal?",
-      "es": "Un esqueleto de Stegosaurus conserva 17 placas. Otro conserva 18. ¿Cuántas tenía el animal en vida?"
+      "en": "A towering arch of plates, powerful jaws and four spikes at the end of its tail gave Stegosaurus stenops an unmistakable outline.",
+      "es": "Un arco imponente de placas, mandíbulas poderosas y cuatro espinas al final de la cola daban a Stegosaurus stenops una silueta inconfundible."
     },
+    "wowFact": {
+      "en": "Stegosaurus stenops could weigh an estimated 1,560 kg while still growing, with four bony spikes at the tip of its tail.",
+      "es": "Stegosaurus stenops podía pesar aproximadamente 1,560 kg mientras aún crecía, y tenía cuatro espinas óseas en la punta de la cola."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Estimated mass",
+          "es": "Masa estimada"
+        },
+        "value": {
+          "en": "1,560 kg",
+          "es": "1,560 kg"
+        },
+        "analogy": {
+          "en": "About the weight of a compact car",
+          "es": "Aproximadamente el peso de un auto compacto"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Preserved plates",
+          "es": "Placas preservadas"
+        },
+        "value": {
+          "en": "18",
+          "es": "18"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Tail spikes",
+          "es": "Espinas caudales"
+        },
+        "value": {
+          "en": "4",
+          "es": "4"
+        },
+        "analogy": {
+          "en": "Two pairs",
+          "es": "Dos pares"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
     "distinguishingFeature": {
-      "en": "Broad bony plates along the back and two pairs of tail spines distinguish the familiar silhouette of Stegosaurus stenops.",
-      "es": "Las placas óseas anchas a lo largo del dorso y dos pares de espinas caudales distinguen la silueta familiar de Stegosaurus stenops."
+      "en": "Broad plates marked by blood vessel grooves rose along an arched back, giving way to two pairs of spikes at the end of the tail.",
+      "es": "A lo largo de su espalda arqueada se alzaban placas anchas, marcadas por surcos de vasos sanguíneos, que daban paso a dos pares de espinas al final de la cola."
     },
     "ecologicalSummary": {
-      "en": "This Late Jurassic Morrison Formation dinosaur was probably a plant eater. Studies of its skull and jaws suggest a relatively powerful bite, although its preferred plants and usual feeding height remain uncertain.",
-      "es": "Este dinosaurio de la Formación Morrison del Jurásico Tardío probablemente se alimentaba de plantas. Los estudios de su cráneo y mandíbulas sugieren una mordida relativamente potente, aunque sus plantas preferidas y la altura habitual a la que se alimentaba siguen siendo inciertas."
+      "en": "A Late Jurassic plant eater from the Morrison Formation of western North America, Stegosaurus stenops had jaws capable of generating considerable bite force. Related Stegosaurus fossils also occur in Portugal.",
+      "es": "Herbívoro del Jurásico tardío, Stegosaurus stenops habitó la Formación Morrison, en el oeste de Norteamérica. Sus mandíbulas podían generar una fuerza de mordida considerable. También se han encontrado fósiles de Stegosaurus emparentados en Portugal."
     },
     "heroMediaId": "stegosaurus-stenops-paleoart",
     "scientificEvaluation": {
@@ -77,263 +124,381 @@
         "en": "The 155–148 Ma interval represents the regional exhibit window. The aggregate PBDB occurrence interval is 154.8–143.1 Ma. Both overlap the 150 Ma snapshot, which does not establish a precisely dated occurrence at 150 Ma. The hero illustration is a provisional AI-generated model reconstruction credited to Evofera Concept Illustration (Reference-Guided). Its CC BY 4.0 declaration comes from the supplied asset metadata. Independent visual and rights verification remains pending. The anatomical publication serves as a scientific reference only.",
         "es": "El intervalo de 155–148 Ma representa la ventana de exhibición regional. El intervalo agregado de ocurrencias de PBDB es 154.8–143.1 Ma. Ambos se superponen con la referencia de 150 Ma, lo que no establece una ocurrencia fechada con precisión en 150 Ma. La ilustración principal es una reconstrucción provisional del modelo generada por IA, acreditada a Evofera Concept Illustration (Reference-Guided). La declaración CC BY 4.0 procede de los metadatos del recurso proporcionados. La verificación visual y de derechos independiente sigue pendiente. La publicación anatómica sirve únicamente como referencia científica."
       }
-    },
-    "wowFact": {
-      "en": "One famous Stegosaurus skeleton preserves 17 back plates, another preserves 18—and scientists still debate whether it originally wore a 19th.",
-      "es": "Un célebre esqueleto de Stegosaurus conserva 17 placas dorsales y otro conserva 18; aún se debate si originalmente tenía una decimonovena."
-    },
-    "quickStats": [
-      {
-        "label": {
-          "en": "Holotype plates",
-          "es": "Placas del holotipo"
-        },
-        "value": {
-          "en": "17 plates",
-          "es": "17 placas"
-        },
-        "analogy": {
-          "en": "USNM PAL 4934 (Colorado)",
-          "es": "USNM PAL 4934 (Colorado)"
-        },
-        "evidenceLevel": "observed"
-      },
-      {
-        "label": {
-          "en": "Sophie plates",
-          "es": "Placas de Sophie"
-        },
-        "value": {
-          "en": "18 (or 19?)",
-          "es": "18 (¿o 19?)"
-        },
-        "analogy": {
-          "en": "18 found; 19th debated",
-          "es": "18 halladas; la 19.ª en debate"
-        },
-        "evidenceLevel": "uncertain"
-      },
-      {
-        "label": {
-          "en": "Tail spines",
-          "es": "Espinas caudales"
-        },
-        "value": {
-          "en": "2 pairs",
-          "es": "2 pares"
-        },
-        "analogy": {
-          "en": "4 spines at the tail tip",
-          "es": "4 espinas en la cola"
-        },
-        "evidenceLevel": "observed"
-      }
-    ]
+    }
   },
   "story": {
     "speciesSlug": "stegosaurus-stenops",
     "subtitle": {
-      "en": "Counting plates on a Jurassic icon",
-      "es": "Contar placas en un icono del Jurásico"
+      "en": "The life beneath the plates",
+      "es": "La vida bajo las placas"
     },
     "overview": {
-      "en": "Broad back plates and four tail spines make Stegosaurus unmistakable—yet comparing Colorado and Wyoming skeletons shows that even a nearly complete fossil leaves room to debate one missing plate.",
-      "es": "Sus anchas placas dorsales y cuatro espinas caudales hacen inconfundible a Stegosaurus, pero comparar esqueletos de Colorado y Wyoming demuestra que incluso un fósil casi completo deja dudas sobre una placa."
+      "en": "How much could a breeze cool a Stegosaurus? What could its jaws do with a mouthful of plants? From the grooves on its plates to the leverage of its jaws, the anatomy of Stegosaurus stenops offers clues to how this distinctive herbivore lived.",
+      "es": "¿Cuánto podía refrescar a un Stegosaurus una brisa? ¿Qué podía hacer con un bocado de plantas? Desde los surcos de sus placas hasta la palanca de sus mandíbulas, la anatomía de Stegosaurus stenops ofrece pistas sobre la vida de este herbívoro tan particular."
     },
+    "heroWidgets": [
+      {
+        "id": "sophie-body-mass",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "A growing Stegosaurus on the scales",
+          "es": "Un Stegosaurus en crecimiento en la balanza"
+        },
+        "metric": "mass_kg",
+        "subjectMin": 1082,
+        "subjectMax": 2256,
+        "unit": "kg",
+        "referenceObjectKey": "compact_car",
+        "analogyText": {
+          "en": "At an estimated 1,560 kg, Sophie weighed about as much as a compact car.",
+          "es": "Con una masa estimada de 1,560 kg, Sophie pesaba aproximadamente lo mismo que un auto compacto."
+        },
+        "evidenceLevel": "model_reconstruction",
+        "note": {
+          "en": "The range shows the volumetric model's 95% prediction interval for this individual. Its central estimate is 1,560 kg.",
+          "es": "El intervalo muestra el intervalo de predicción del 95% del modelo volumétrico para este ejemplar. La estimación central es de 1,560 kg."
+        },
+        "citations": [
+          {
+            "label": "Brassey et al., Body mass estimates of Stegosaurus",
+            "url": "https://doi.org/10.1098/rsbl.2014.0984",
+            "year": 2015
+          }
+        ]
+      }
+    ],
     "chapters": [
       {
-        "id": "stegosaurus-plates-and-spikes",
+        "id": "plates-heat-and-display",
         "title": {
-          "en": "Plates on the back, spikes on the tail",
-          "es": "Placas en el dorso, espinas en la cola"
+          "en": "What could a breeze do for Stegosaurus?",
+          "es": "¿Qué podía hacer una brisa por Stegosaurus?"
+        },
+        "shortTitle": {
+          "en": "Back plates",
+          "es": "Placas dorsales"
         },
         "summary": {
-          "en": "Like bony armor embedded in the skin, two rows of broad plates lined the back while two pairs of sharp spines tipped the tail.",
-          "es": "Como placas óseas incrustadas en la piel, dos hileras anchas recorrían el dorso y dos pares de espinas remataban la cola."
+          "en": "Stegosaurus may have shed body heat as wind passed over its broad plates. Blood flowing through them could have carried heat toward the surface, where moving air could draw it away. Wind tunnel experiments suggest that even the direction the animal faced could have made a difference.\n\nThe plates may also have caught the eye of potential mates. In the related species Stegosaurus mjosi, some individuals carried wide, oval plates and others had tall, narrow ones. That contrast inspired a courtship hypothesis, though its relevance to Stegosaurus stenops remains uncertain.",
+          "es": "Stegosaurus pudo haber disipado el calor corporal cuando el viento pasaba sobre sus placas anchas. La sangre que circulaba por ellas podía llevar el calor hacia la superficie, donde el aire en movimiento podía llevárselo. Los experimentos en túnel de viento sugieren que incluso la dirección hacia la que miraba el animal podía marcar una diferencia.\n\nLas placas también pudieron haber atraído la atención de posibles parejas. En la especie emparentada Stegosaurus mjosi, algunos individuos tenían placas anchas y ovaladas, mientras que otros las tenían altas y estrechas. Ese contraste inspiró una hipótesis sobre el cortejo, aunque su relevancia para Stegosaurus stenops sigue siendo incierta."
         },
         "claims": [
           {
             "text": {
-              "en": "The two rows of armor characteristic of stegosaurs provide a framework for reconstructing the plates of Stegosaurus stenops. The precise placement of individual plates and the angles of the tail spines require interpretation.",
-              "es": "Las dos hileras de armadura características de los estegosaurios ofrecen un marco para reconstruir las placas de Stegosaurus stenops. La ubicación precisa de cada placa y los ángulos de las espinas caudales requieren interpretación."
+              "en": "Fine grooves left by blood vessels cross both surfaces of the fifth preserved plate of NHMUK PV R36730.",
+              "es": "Surcos finos dejados por vasos sanguíneos cruzan ambas superficies de la quinta placa preservada de NHMUK PV R36730."
             },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Maidment et al., 2008",
-                "url": "https://doi.org/10.1017/S1477201908002459",
-                "year": 2008
-              },
-              {
-                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
-                "url": "https://zenodo.org/records/4460690",
-                "year": 2020
+                "label": "Maidment et al., Stegosaurus stenops dermal armor",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
               }
             ]
           },
           {
             "text": {
-              "en": "A group of armor bones attributed to one Stegosaurus stenops individual from Como Bluff, Wyoming, includes two pairs of tail spines.",
-              "es": "Un conjunto de huesos de la armadura atribuido a un individuo de Stegosaurus stenops de Como Bluff, Wyoming, incluye dos pares de espinas caudales."
+              "en": "Wind tunnel experiments and heat-transfer calculations support forced convection as a possible cooling mechanism. Blood flow, temperature and orientation to the wind affected heat loss in the models.",
+              "es": "Los experimentos en túnel de viento y los cálculos de transferencia de calor respaldan la convección forzada como un posible mecanismo de enfriamiento. En los modelos, el flujo sanguíneo, la temperatura y la orientación respecto al viento afectaban la pérdida de calor."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Farlow et al., Stegosaurus plates and forced convection",
+                "url": "https://doi.org/10.1126/science.192.4244.1123",
+                "year": 1976
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The comparative species Stegosaurus mjosi had two distinct plate shapes, wide and oval or tall and narrow. Both forms occur in fully grown individuals.",
+              "es": "La especie comparativa Stegosaurus mjosi tenía dos formas de placas bien diferenciadas: anchas y ovaladas, o altas y estrechas. Ambas formas aparecen en individuos adultos."
             },
             "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Saitta, Plate variation in Stegosaurus mjosi",
+                "url": "https://doi.org/10.1371/journal.pone.0123503",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Saitta proposed that mate choice helped shape the plates of Stegosaurus mjosi. Whether Stegosaurus stenops used its plates in courtship remains open.",
+              "es": "Saitta propuso que la elección de pareja contribuyó a dar forma a las placas de Stegosaurus mjosi. Sigue abierto si Stegosaurus stenops usaba sus placas durante el cortejo."
+            },
+            "evidenceLevel": "uncertain",
             "verificationState": "provisional",
             "citations": [
               {
-                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
-                "url": "https://zenodo.org/records/4460690",
-                "year": 2020
+                "label": "Saitta, Sexual dimorphism hypothesis for Stegosaurus mjosi",
+                "url": "https://doi.org/10.1371/journal.pone.0123503",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "NHMUK PV R36730 preserved 18 plates in place along the spine.",
+              "es": "NHMUK PV R36730 preservó 18 placas en su posición a lo largo de la columna vertebral."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Preserved plate sequence",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A gap above the base of the tail suggests that this individual originally carried 19 plates.",
+              "es": "Un espacio vacío sobre la base de la cola sugiere que este individuo originalmente tenía 19 placas."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Reconstruction of the plate sequence",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "missing-tail-plate",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Did Sophie carry more plates than survived?",
+              "es": "¿Sophie tenía más placas de las que se conservaron?"
+            },
+            "reveal": {
+              "en": "Eighteen plates lay in place along the spine. A gap above the base of the tail suggests a nineteenth plate came loose after death and was lost.",
+              "es": "Dieciocho placas permanecían en su posición a lo largo de la columna vertebral. Un espacio vacío sobre la base de la cola sugiere que una decimonovena placa se desprendió después de la muerte y se perdió."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Maidment et al., Stegosaurus stenops dermal armor",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
               }
             ]
           }
         ],
         "kind": "adaptive_trait",
         "traitName": {
-          "en": "Bony plates and paired tail spines",
-          "es": "Placas óseas y espinas caudales emparejadas"
+          "en": "Vascularized dermal plates",
+          "es": "Placas dérmicas vascularizadas"
         },
         "evolutionaryContext": {
-          "en": "All of these plates and spines grew inside the skin rather than fusing to the skeleton. Exact angles and functions remain active areas of study.",
-          "es": "Todas estas placas y espinas crecían dentro de la piel sin fusionarse al esqueleto. Sus ángulos exactos y funciones siguen estudiándose."
+          "en": "The wide and narrow plate forms of Stegosaurus mjosi offer a comparison for exploring how visual signals might have influenced plate evolution in Stegosaurus.",
+          "es": "Las formas anchas y estrechas de las placas de Stegosaurus mjosi sirven como referencia para explorar cómo las señales visuales pudieron haber influido en la evolución de las placas de Stegosaurus."
+        }
+      },
+      {
+        "id": "biting-low-and-tail-spikes",
+        "title": {
+          "en": "A stronger bite toward the back",
+          "es": "Una mordida más fuerte hacia atrás"
         },
         "shortTitle": {
-          "en": "Armor",
-          "es": "Armadura"
+          "en": "Bite mechanics",
+          "es": "Mecánica de mordida"
         },
+        "summary": {
+          "en": "Stegosaurus could bring more force to bear on plants held farther back in its mouth. As the bite point moved closer to the jaw joint, the jaw muscles gained leverage. Its skull also accommodated substantial muscle mass and converted that muscular effort efficiently into bite force.\n\nIn computer models, the jaws of Stegosaurus stenops generated 231 to 410 newtons, the strongest bite of the three herbivores tested. Behind those jaws was a considerable body. Sophie weighed an estimated 1,560 kg while still growing and carried four bony spikes at the end of the tail.",
+          "es": "Stegosaurus podía ejercer más fuerza sobre las plantas que sujetaba más atrás en la boca. A medida que el punto de mordida se acercaba a la articulación de la mandíbula, los músculos mandibulares ganaban palanca. Su cráneo también podía alojar una masa muscular considerable y convertir ese esfuerzo muscular en fuerza de mordida con eficiencia.\n\nEn modelos computacionales, las mandíbulas de Stegosaurus stenops generaron entre 231 y 410 newtons, la mordida más fuerte de los tres herbívoros analizados. Detrás de esas mandíbulas había un cuerpo considerable. Sophie pesaba aproximadamente 1,560 kg mientras aún crecía y tenía cuatro espinas óseas al final de la cola."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "At its original size, the Stegosaurus stenops skull model generated bite forces of 231 to 410 newtons, increasing toward the jaw joint.",
+              "es": "A su tamaño original, el modelo del cráneo de Stegosaurus stenops generó fuerzas de mordida de 231 a 410 newtons, que aumentaban hacia la articulación de la mandíbula."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Lautenschlager et al., Modeled herbivorous dinosaur bite forces",
+                "url": "https://doi.org/10.1038/srep26495",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Stegosaurus stenops generated higher modeled bite forces than the comparative herbivores Plateosaurus engelhardti and Erlikosaurus andrewsi, even when the skull models were scaled to equal surface area.",
+              "es": "Stegosaurus stenops generó fuerzas de mordida modeladas más altas que los herbívoros comparativos Plateosaurus engelhardti y Erlikosaurus andrewsi, incluso al ajustar los modelos de los cráneos para que tuvieran la misma superficie."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Lautenschlager et al., Comparative jaw biomechanics",
+                "url": "https://doi.org/10.1038/srep26495",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The simulations indicate that the Stegosaurus skull accommodated more jaw muscle and converted muscle force into bite force more efficiently than the skulls of the two comparison species, Plateosaurus engelhardti and Erlikosaurus andrewsi.",
+              "es": "Las simulaciones indican que el cráneo de Stegosaurus podía alojar más músculo mandibular y convertir la fuerza muscular en fuerza de mordida con mayor eficiencia que los cráneos de las dos especies comparativas, Plateosaurus engelhardti y Erlikosaurus andrewsi."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Lautenschlager et al., Skull form and feeding performance",
+                "url": "https://doi.org/10.1038/srep26495",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A volumetric reconstruction estimated Sophie's mass at 1,560 kg, with a 95% prediction interval of 1,082 to 2,256 kg.",
+              "es": "Una reconstrucción volumétrica estimó la masa de Sophie en 1,560 kg, con un intervalo de predicción del 95% de 1,082 a 2,256 kg."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Brassey et al., Volumetric body mass estimates",
+                "url": "https://doi.org/10.1098/rsbl.2014.0984",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Skeletal features indicate that Sophie had yet to reach full skeletal maturity.",
+              "es": "Las características del esqueleto indican que Sophie aún no había alcanzado la madurez esquelética completa."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Skeletal maturity of NHMUK PV R36730",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The end of Sophie's tail preserved four spikes arranged in an anterior pair and a posterior pair.",
+              "es": "El extremo de la cola de Sophie preservó cuatro espinas dispuestas en un par anterior y otro posterior."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Tail spikes, figure 84",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          }
+        ],
         "widgets": [
           {
-            "id": "stegosaurus-tail-spikes-reveal",
+            "id": "bite-point-leverage",
             "kind": "reveal_card",
             "mode": "closer_look",
             "prompt": {
-              "en": "How did the tail spines actually point in life?",
-              "es": "¿Hacia dónde apuntaban en vida las espinas de la cola?"
+              "en": "Where could Stegosaurus bite hardest?",
+              "es": "¿Dónde podía morder con más fuerza Stegosaurus?"
             },
             "reveal": {
-              "en": "Fossil associations preserve two pairs (four spines), with articulated bone evidence favoring flatter, more sideways-splayed angles than upward-tilted restorations.",
-              "es": "Los fósiles conservan dos pares (cuatro espinas) y la osteología articulada favorece ángulos más planos y laterales que las posturas erguidas hacia arriba."
+              "en": "Near the back of its mouth. Moving the bite closer to the jaw joint increased leverage, helping the jaws deliver up to 410 newtons in the original-size model.",
+              "es": "Cerca de la parte posterior de la boca. Al acercar la mordida a la articulación de la mandíbula, aumentaba la palanca y las mandíbulas podían ejercer hasta 410 newtons en el modelo de tamaño original."
             },
-            "evidenceLevel": "inferred",
+            "analogy": {
+              "en": "Try squeezing something with pliers. The jaws grip hardest close to the hinge.",
+              "es": "Prueba apretar algo con unas pinzas. Las mandíbulas sujetan con más fuerza cerca de la bisagra."
+            },
+            "evidenceLevel": "model_reconstruction",
             "citations": [
               {
-                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
-                "url": "https://zenodo.org/records/4460690",
-                "year": 2020
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "stegosaurus-morrison-coexistence",
-        "title": {
-          "en": "Surprisingly strong jaws for a plant-eater",
-          "es": "Mandíbulas sorprendentemente fuertes"
-        },
-        "summary": {
-          "en": "Despite a tiny head, computer simulations suggest Stegosaurus delivered a relatively strong bite for slicing Jurassic plants.",
-          "es": "A pesar de su cabeza pequeña, las simulaciones digitales sugieren una mordida relativamente potente para cortar plantas jurásicas."
-        },
-        "claims": [
-          {
-            "text": {
-              "en": "Comparative studies of the skull and teeth support a plant-based diet for Stegosaurus stenops.",
-              "es": "Los estudios comparativos del cráneo y los dientes respaldan una dieta basada en plantas para Stegosaurus stenops."
-            },
-            "evidenceLevel": "inferred",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Lautenschlager et al., 2016",
+                "label": "Lautenschlager et al., Bite force and jaw mechanics",
                 "url": "https://doi.org/10.1038/srep26495",
                 "year": 2016
               }
             ]
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Modeled bite force",
+              "es": "Fuerza de mordida modelada"
+            },
+            "value": {
+              "en": "231–410 N",
+              "es": "231–410 N"
+            },
+            "method": {
+              "en": "Multibody dynamics analysis of the original-size skull at different bite positions.",
+              "es": "Análisis de dinámica multicuerpo del cráneo de tamaño original en distintas posiciones de mordida."
+            },
+            "evidenceLevel": "model_reconstruction"
           },
           {
-            "text": {
-              "en": "Computer simulations of three dinosaur skulls estimated relatively high bite forces for Stegosaurus stenops.",
-              "es": "Las simulaciones computacionales de tres cráneos de dinosaurio estimaron fuerzas de mordida relativamente altas para Stegosaurus stenops."
+            "label": {
+              "en": "Estimated body mass",
+              "es": "Masa corporal estimada"
             },
-            "evidenceLevel": "model_reconstruction",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Lautenschlager et al., 2016",
-                "url": "https://doi.org/10.1038/srep26495",
-                "year": 2016
-              }
-            ]
-          }
-        ],
-        "kind": "ecology",
-        "coexistingTaxaNote": {
-          "en": "Preferred plants and feeding height remain unresolved. Allosaurus fragilis appears here for Morrison regional context—these fossils do not prove a direct encounter.",
-          "es": "Las plantas preferidas y la altura de alimentación siguen sin resolverse. Allosaurus fragilis se incluye como contexto regional de Morrison, sin probar un encuentro directo."
-        },
-        "linkedSpeciesSlugs": [
-          "allosaurus-fragilis"
-        ],
-        "shortTitle": {
-          "en": "Feeding",
-          "es": "Dieta"
-        },
-        "widgets": [
-          {
-            "id": "stegosaurus-bite-reveal",
-            "kind": "reveal_card",
-            "mode": "fun_fact",
-            "prompt": {
-              "en": "Tiny skull, weak bite—right?",
-              "es": "Cráneo pequeño, mordida débil… ¿cierto?"
+            "value": {
+              "en": "1,560 kg",
+              "es": "1,560 kg"
             },
-            "reveal": {
-              "en": "Not according to skull simulations! Computer models of three dinosaur skulls estimated relatively strong bite forces for Stegosaurus stenops, though exact preferred plants remain unknown.",
-              "es": "No según los modelos digitales: las simulaciones de tres cráneos estimaron una mordida relativamente fuerte para Stegosaurus stenops, aunque sus plantas favoritas siguen sin conocerse."
+            "method": {
+              "en": "Volumetric convex-hull reconstruction of a digital skeleton, with a 95% prediction interval of 1,082–2,256 kg.",
+              "es": "Reconstrucción volumétrica de envolvente convexa de un esqueleto digital, con un intervalo de predicción del 95% de 1,082–2,256 kg."
             },
-            "evidenceLevel": "model_reconstruction",
-            "citations": [
-              {
-                "label": "Lautenschlager et al., 2016",
-                "url": "https://doi.org/10.1038/srep26495",
-                "year": 2016
-              }
-            ]
+            "evidenceLevel": "model_reconstruction"
           }
         ]
       },
       {
-        "id": "stegosaurus-sophie-and-usnm-record",
+        "id": "morrison-floodplains-and-atlantic-reach",
         "title": {
-          "en": "Two skeletons and one missing plate?",
-          "es": "¿Dos esqueletos y una placa perdida?"
+          "en": "Stegosaurus on both sides of the Atlantic",
+          "es": "Stegosaurus a ambos lados del Atlántico"
+        },
+        "shortTitle": {
+          "en": "Jurassic range",
+          "es": "Distribución jurásica"
         },
         "summary": {
-          "en": "Colorado’s holotype preserves 17 plates; Wyoming’s “Sophie” preserves 18—and still had some growing left to do.",
-          "es": "El holotipo de Colorado conserva 17 placas; «Sophie» en Wyoming conserva 18 y aún estaba creciendo al morir."
+          "en": "Stegosaurus stenops lived in western North America during the Late Jurassic. Standing water was part of its surroundings in what is now Wyoming. There, a pond or similar body of water probably buried one individual rapidly after death, preserving much of its skeleton in place.\n\nOther members of the genus lived as far away as present-day Portugal. A partial skeleton identified as Stegosaurus cf. ungulatus comes from rocks comparable in age to the Morrison Formation. Temporary land connections between Newfoundland and Iberia may have allowed animals to move between the two regions.",
+          "es": "Stegosaurus stenops vivió en el oeste de Norteamérica durante el Jurásico tardío. En lo que hoy es Wyoming, el agua estancada formaba parte de su entorno. Allí, un estanque u otro cuerpo de agua probablemente enterró rápidamente a un individuo después de su muerte y preservó gran parte de su esqueleto en posición.\n\nOtros integrantes del género vivieron tan lejos como la actual Portugal. Un esqueleto parcial identificado como Stegosaurus cf. ungulatus proviene de rocas de una edad comparable a la de la Formación Morrison. Conexiones terrestres temporales entre Terranova e Iberia pudieron haber permitido el desplazamiento de animales entre ambas regiones."
         },
         "claims": [
           {
             "text": {
-              "en": "The articulated Garden Park holotype, USNM 4934, preserves 17 plates. The skeleton from near Shell, Wyoming, NHMUK PV R36730, preserves 18.",
-              "es": "El holotipo articulado de Garden Park, USNM 4934, conserva 17 placas. El esqueleto de las cercanías de Shell, Wyoming, NHMUK PV R36730, conserva 18."
+              "en": "The Stegosaurus stenops skeleton NHMUK PV R36730 came from Red Canyon Ranch Quarry near Shell, Wyoming, probably within the middle part of the Morrison Formation.",
+              "es": "El esqueleto de Stegosaurus stenops NHMUK PV R36730 proviene de Red Canyon Ranch Quarry, cerca de Shell, Wyoming, probablemente de la parte media de la Formación Morrison."
             },
             "evidenceLevel": "observed",
-            "verificationState": "provisional",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
-                "url": "https://zenodo.org/records/4460690",
-                "year": 2020
-              },
-              {
-                "label": "Saitta (2015). Evidence for sexual dimorphism in Stegosaurus mjosi, section on plate numbering of articulated specimens.",
-                "url": "https://doi.org/10.1371/journal.pone.0123503",
-                "year": 2015
-              },
-              {
-                "label": "Maidment et al., 2015",
+                "label": "Maidment et al., Wyoming Morrison Formation locality",
                 "url": "https://doi.org/10.1371/journal.pone.0138352",
                 "year": 2015
               }
@@ -341,43 +506,257 @@
           },
           {
             "text": {
-              "en": "The original skeletal description reconstructed a missing plate near the pelvis of the Wyoming animal. Other researchers have challenged the resulting total of 19 plates.",
-              "es": "La descripción original del esqueleto reconstruyó una placa faltante cerca de la pelvis del animal de Wyoming. Otros investigadores han cuestionado el total resultante de 19 placas."
-            },
-            "evidenceLevel": "uncertain",
-            "verificationState": "provisional",
-            "citations": [
-              {
-                "label": "Maidment et al., 2015",
-                "url": "https://doi.org/10.1371/journal.pone.0138352",
-                "year": 2015
-              },
-              {
-                "label": "Galton (2020). Dermal armor of Stegosaurus from the Morrison Formation of Colorado, Wyoming and Utah.",
-                "url": "https://zenodo.org/records/4460690",
-                "year": 2020
-              }
-            ]
-          },
-          {
-            "text": {
-              "en": "Features of the Wyoming skeleton indicate that the animal had yet to reach full skeletal maturity when it died.",
-              "es": "Las características del esqueleto de Wyoming indican que el animal aún no había alcanzado la madurez esquelética completa cuando murió."
+              "en": "Rapid burial in a pond or another body of standing water probably contributed to the exceptional preservation of the Wyoming skeleton.",
+              "es": "El enterramiento rápido en un estanque u otro cuerpo de agua estancada probablemente contribuyó a la preservación excepcional del esqueleto de Wyoming."
             },
             "evidenceLevel": "inferred",
-            "verificationState": "provisional",
+            "verificationState": "verified",
             "citations": [
               {
-                "label": "Maidment et al., 2015",
+                "label": "Maidment et al., Burial environment of NHMUK PV R36730",
                 "url": "https://doi.org/10.1371/journal.pone.0138352",
                 "year": 2015
               }
             ]
+          },
+          {
+            "text": {
+              "en": "Escaso and colleagues reported a partial Stegosaurus skeleton from Late Jurassic Portugal and tentatively assigned it to Stegosaurus cf. ungulatus. The find extends the geographic record of the genus beyond North America.",
+              "es": "Escaso y sus colegas describieron un esqueleto parcial de Stegosaurus del Jurásico tardío de Portugal y lo asignaron provisionalmente a Stegosaurus cf. ungulatus. El hallazgo amplía el registro geográfico del género más allá de Norteamérica."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Escaso et al., Stegosaurus from Portugal",
+                "url": "https://doi.org/10.1007/s00114-006-0209-8",
+                "year": 2007
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The Portuguese fossil and geological evidence support the possibility of intermittent land connections between Newfoundland and Iberia across the developing North Atlantic.",
+              "es": "El fósil portugués y la evidencia geológica respaldan la posibilidad de conexiones terrestres intermitentes entre Terranova e Iberia, a través del Atlántico Norte en formación."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Escaso et al., Late Jurassic Proto-North Atlantic connections",
+                "url": "https://doi.org/10.1007/s00114-006-0209-8",
+                "year": 2007
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "portuguese-stegosaurus",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Did Stegosaurus stenops reach Portugal?",
+              "es": "¿Stegosaurus stenops llegó a Portugal?"
+            },
+            "reveal": {
+              "en": "The Portuguese skeleton establishes that the genus Stegosaurus lived there. Its tentative identification as Stegosaurus cf. ungulatus leaves the European presence of Stegosaurus stenops unconfirmed.",
+              "es": "El esqueleto portugués confirma que el género Stegosaurus vivió allí. Su identificación provisional como Stegosaurus cf. ungulatus no confirma la presencia de Stegosaurus stenops en Europa."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Escaso et al., Stegosaurus from Portugal",
+                "url": "https://doi.org/10.1007/s00114-006-0209-8",
+                "year": 2007
+              }
+            ]
+          }
+        ],
+        "kind": "narrative",
+        "body": {
+          "en": "Stegosaurus stenops lived in western North America during the Late Jurassic. Standing water was part of its surroundings in what is now Wyoming. There, a pond or similar body of water probably buried one individual rapidly after death, preserving much of its skeleton in place.\n\nOther members of the genus lived as far away as present-day Portugal. A partial skeleton identified as Stegosaurus cf. ungulatus comes from rocks comparable in age to the Morrison Formation. Temporary land connections between Newfoundland and Iberia may have allowed animals to move between the two regions.",
+          "es": "Stegosaurus stenops lived in western North America during the Late Jurassic. Standing water was part of its surroundings in what is now Wyoming. There, a pond or similar body of water probably buried one individual rapidly after death, preserving much of its skeleton in place.\n\nOther members of the genus lived as far away as present-day Portugal. A partial skeleton identified as Stegosaurus cf. ungulatus comes from rocks comparable in age to the Morrison Formation. Temporary land connections between Newfoundland and Iberia may have allowed animals to move between the two regions."
+        }
+      },
+      {
+        "id": "sophie-and-usnm-record",
+        "title": {
+          "en": "Still growing beneath the plates",
+          "es": "Aún crecía bajo las placas"
+        },
+        "shortTitle": {
+          "en": "Fossil record",
+          "es": "Registro fósil"
+        },
+        "summary": {
+          "en": "Stegosaurus stenops already carried a striking array of plates and four tail spikes before its skeleton finished growing. Sophie, the individual now held in London, preserves evidence of that stage of life. Features of the bones agree with an earlier study of bone tissue indicating that growth was incomplete.\n\nSophie and the Smithsonian's USNM PAL 4934 also offer a rare chance to compare what two exceptionally complete skeletons lack. Neither yielded a bony breastplate. With Sophie's shoulder girdles almost complete, that shared absence suggests Stegosaurus may have lacked an ossified breastbone.",
+          "es": "Stegosaurus stenops ya tenía un llamativo conjunto de placas y cuatro espinas caudales antes de que su esqueleto terminara de crecer. Sophie, el individuo que hoy se conserva en Londres, ofrece evidencia de esa etapa de vida. Las características de sus huesos coinciden con un estudio anterior del tejido óseo que indica que su crecimiento estaba incompleto.\n\nSophie y el ejemplar USNM PAL 4934 del Smithsonian también ofrecen una rara oportunidad para comparar lo que falta en dos esqueletos excepcionalmente completos. En ninguno se encontró una placa ósea del pecho. Como las cinturas escapulares de Sophie están casi completas, esa ausencia compartida sugiere que Stegosaurus pudo haber carecido de un esternón osificado."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "NHMUK PV R36730 preserves a toothless front portion of the lower jaw and elevated rear joint projections on the neck vertebrae, features used to identify it as Stegosaurus stenops.",
+              "es": "NHMUK PV R36730 conserva una parte anterior desdentada de la mandíbula inferior y proyecciones articulares elevadas en la parte posterior de las vértebras del cuello, características que se usaron para identificarlo como Stegosaurus stenops."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Identification of NHMUK PV R36730",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Several skeletal features and an earlier study of bone tissue indicate that NHMUK PV R36730 was still growing at death.",
+              "es": "Varias características del esqueleto y un estudio anterior del tejido óseo indican que NHMUK PV R36730 aún crecía al morir."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Skeletal maturity",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Maidment and colleagues described NHMUK PV R36730 and USNM PAL 4934 as the two most complete Stegosaurus specimens known at the time of their study.",
+              "es": "Maidment y sus colegas describieron NHMUK PV R36730 y USNM PAL 4934 como los dos ejemplares de Stegosaurus más completos conocidos en el momento de su estudio."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Comparison of the London and Smithsonian skeletons",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Neither skeleton yielded ossified sternal elements, and NHMUK PV R36730 preserved almost complete shoulder girdles.",
+              "es": "En ninguno de los dos esqueletos se encontraron elementos esternales osificados, y NHMUK PV R36730 conservó las cinturas escapulares casi completas."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Pectoral girdle and forelimb",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The absence of sternal bones in both specimens led the researchers to infer that Stegosaurus lacked an ossified sternum.",
+              "es": "La ausencia de huesos esternales en ambos ejemplares llevó a los investigadores a inferir que Stegosaurus carecía de un esternón osificado."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "verified",
+            "citations": [
+              {
+                "label": "Maidment et al., Interpretation of the sternum",
+                "url": "https://doi.org/10.1371/journal.pone.0138352",
+                "year": 2015
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "sophie-preserved-anatomy",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "Which parts of Sophie survived?",
+              "es": "¿Qué partes de Sophie se conservaron?"
+            },
+            "specimenLabel": {
+              "en": "Sophie, NHMUK PV R36730",
+              "es": "Sophie, NHMUK PV R36730"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "unknown",
+                "note": {
+                  "en": "The extent of skull preservation is unspecified in the available anatomical description.",
+                  "es": "La descripción anatómica disponible no especifica cuánto del cráneo se conservó."
+                }
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "partial",
+                "note": {
+                  "en": "The preserved lower jaw includes a toothless section at its front.",
+                  "es": "La mandíbula inferior preservada incluye una sección desdentada en la parte anterior."
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "recovered",
+                "note": {
+                  "en": "Neck vertebrae preserve distinctive raised joint projections.",
+                  "es": "Las vértebras del cuello conservan proyecciones articulares elevadas y distintivas."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "The description documents vertebrae and the bones joining the spine to the pelvis.",
+                  "es": "La descripción documenta vértebras y los huesos que unen la columna vertebral con la pelvis."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "recovered",
+                "note": {
+                  "en": "The preserved armor sequence extends along the tail to two pairs of spikes.",
+                  "es": "La secuencia preservada de placas se extiende a lo largo de la cola hasta dos pares de espinas."
+                }
+              },
+              {
+                "zone": "forelimbs",
+                "status": "recovered",
+                "note": {
+                  "en": "The shoulder girdles are almost complete, and the study records limb measurements.",
+                  "es": "Las cinturas escapulares están casi completas, y el estudio registra medidas de las extremidades."
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "recovered",
+                "note": {
+                  "en": "The study records measurements of the girdle and limb bones.",
+                  "es": "El estudio registra medidas de la cintura y los huesos de las extremidades."
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "partial",
+                "note": {
+                  "en": "Eighteen plates and four spikes survived in place. A gap suggests one additional plate was lost.",
+                  "es": "Se conservaron en posición 18 placas y cuatro espinas. Un espacio vacío sugiere que se perdió una placa adicional."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "The skeleton preserves much of the animal's anatomy. The sequence of surviving plates is well supported, although their individual left or right inclinations remain uncertain.",
+              "es": "El esqueleto conserva gran parte de la anatomía del animal. Hay buen respaldo para la secuencia de placas preservadas, aunque sigue siendo incierta la inclinación individual hacia la izquierda o la derecha."
+            }
           }
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "USNM PAL 4934 preserves much of the body articulated. NHMUK PV R36730 (“Sophie”) retains skull, vertebrae, pelvis, and 18 plates—key traits confirming it is S. stenops.",
+          "en": "USNM PAL 4934 preserves much of the body articulated. NHMUK PV R36730 (“Sophie”) retains skull, vertebrae, pelvis, and 18 plates, key traits confirming it is S. stenops.",
           "es": "USNM PAL 4934 conserva gran parte del cuerpo articulado. NHMUK PV R36730 («Sophie») guarda cráneo, vértebras, pelvis y 18 placas clave para identificar la especie."
         },
         "reconstructedSummary": {
@@ -385,141 +764,9 @@
           "es": "Un hueco cerca de la pelvis de Sophie llevó a un equipo a restituir una 19.ª placa; otro sostiene que las 18 estaban completas. Ambas lecturas siguen abiertas."
         },
         "specimenIds": [
-          "usnm-4934",
-          "nhmuk-pv-r36730"
-        ],
-        "shortTitle": {
-          "en": "Fossils",
-          "es": "Fósiles"
-        },
-        "widgets": [
-          {
-            "id": "stegosaurus-sophie-matrix",
-            "kind": "completeness_matrix",
-            "title": {
-              "en": "What “Sophie” preserves",
-              "es": "Qué conserva «Sophie»"
-            },
-            "specimenLabel": {
-              "en": "NHMUK PV R36730 (subadult)",
-              "es": "NHMUK PV R36730 (subadulto)"
-            },
-            "zones": [
-              {
-                "zone": "skull",
-                "status": "recovered",
-                "note": {
-                  "en": "Key toothless jaw tip",
-                  "es": "Punta mandibular sin dientes"
-                }
-              },
-              {
-                "zone": "neck",
-                "status": "recovered",
-                "note": {
-                  "en": "Diagnostic neck vertebrae",
-                  "es": "Vértebras diagnósticas"
-                }
-              },
-              {
-                "zone": "trunk_back",
-                "status": "recovered",
-                "note": {
-                  "en": "Vertebrae & pelvis",
-                  "es": "Vértebras y pelvis"
-                }
-              },
-              {
-                "zone": "armor_integument",
-                "status": "partial",
-                "note": {
-                  "en": "18 plates (19th debated)",
-                  "es": "18 placas (19.ª en debate)"
-                }
-              }
-            ],
-            "summaryNote": {
-              "en": "Story overview—not a formal bone-count completeness percentage.",
-              "es": "Panorama de esta historia, no un porcentaje formal de integridad."
-            }
-          },
-          {
-            "id": "stegosaurus-sophie-name-reveal",
-            "kind": "reveal_card",
-            "mode": "bonus_note",
-            "prompt": {
-              "en": "Was “Sophie” actually female?",
-              "es": "¿Era «Sophie» realmente hembra?"
-            },
-            "reveal": {
-              "en": "Scientists cannot tell! Its biological sex is unknown—“Sophie” is a museum display nickname (and it was briefly called “Sarah” during earlier collection work).",
-              "es": "No se puede saber: su sexo biológico es desconocido. «Sophie» es un apodo de exhibición (y antes se la llamó «Sarah» durante su recolección)."
-            },
-            "evidenceLevel": "observed",
-            "citations": [
-              {
-                "label": "Maidment et al., 2015",
-                "url": "https://doi.org/10.1371/journal.pone.0138352",
-                "year": 2015
-              }
-            ]
-          }
+          "nhmuk-pv-r36730",
+          "usnm-4934"
         ]
-      }
-    ],
-    "heroWidgets": [
-      {
-        "id": "stegosaurus-plate-count-range",
-        "kind": "range_meter",
-        "title": {
-          "en": "How many back plates are preserved?",
-          "es": "¿Cuántas placas dorsales se conservan?"
-        },
-        "unit": {
-          "en": "plates",
-          "es": "placas"
-        },
-        "entries": [
-          {
-            "label": {
-              "en": "USNM PAL 4934 (Colorado)",
-              "es": "USNM PAL 4934 (Colorado)"
-            },
-            "min": 17,
-            "max": 17,
-            "analogy": {
-              "en": "Articulated holotype skeleton",
-              "es": "Esqueleto holotipo articulado"
-            },
-            "sourceNote": {
-              "en": "Galton, 2020",
-              "es": "Galton, 2020"
-            },
-            "evidenceLevel": "observed"
-          },
-          {
-            "label": {
-              "en": "NHMUK PV R36730 (“Sophie”)",
-              "es": "NHMUK PV R36730 («Sophie»)"
-            },
-            "min": 18,
-            "max": 19,
-            "analogy": {
-              "en": "18 recovered; 19th proposed for a pelvic gap",
-              "es": "18 recuperadas; la 19.ª propuesta para un hueco pélvico"
-            },
-            "sourceNote": {
-              "en": "Maidment et al., 2015",
-              "es": "Maidment et al., 2015"
-            },
-            "evidenceLevel": "uncertain",
-            "highlight": true
-          }
-        ],
-        "note": {
-          "en": "Markers show recovered counts; the span on Sophie reflects the debated 19th plate.",
-          "es": "Los marcadores muestran placas recuperadas; el tramo en Sophie refleja la 19.ª placa en debate."
-        }
       }
     ]
   },
