@@ -69,8 +69,8 @@ function ChapterFrame({
   const kindLabel = copy.story.chapterKinds[chapter.kind];
   const numberLabel =
     chapterIndex !== undefined
-      ? `${copy.story.chapterPrefix} ${String(chapterIndex + 1).padStart(2, '0')}`
-      : copy.story.chapterPrefix;
+      ? String(chapterIndex + 1).padStart(2, '0')
+      : null;
   const hasWidgets = Boolean(chapter.widgets && chapter.widgets.length > 0);
   const metaSummary = summarizeEvidenceText(chapter.claims, locale);
 
@@ -81,12 +81,16 @@ function ChapterFrame({
       data-testid={`story-chapter-${chapter.id}`}
       data-chapter-kind={chapter.kind}
     >
-      {/* Quiet Editorial Chapter Header */}
+      {/* Quiet Editorial Section Header */}
       <header className="max-w-3xl">
         <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#275653]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#B58C4F]" aria-hidden="true" />
-          <span>{numberLabel}</span>
-          <span aria-hidden="true" className="text-[#B58C4F]">·</span>
+          {numberLabel && (
+            <>
+              <span>{numberLabel}</span>
+              <span aria-hidden="true" className="text-[#B58C4F]">·</span>
+            </>
+          )}
           <span>{kindLabel}</span>
         </p>
 
