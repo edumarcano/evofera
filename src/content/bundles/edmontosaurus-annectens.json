@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "ec32d89dd24e446c0146b914af1643eb030adf7ec71063e67198a464cd8e873f",
-  "localizedBundleDigest": "943894fbf896e2c29c72c7e15c7f416aa89f77fbec4923996ee10422a70d835b",
+  "localizedBundleDigest": "836e662438bd68b7d28f74111328b0f1c63ff39d670da919551bb17bc490e438",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -85,28 +85,79 @@
         "en": "The 68–66 Ma range represents the approximate regional late Maastrichtian interval. The 70 Ma snapshot is a geographic reference and does not establish that this species lived precisely 70 million years ago. The broader PBDB age window reflects database age assignments. The Dinosaur Park Formation dental study provides comparative evidence from older hadrosaurids.",
         "es": "El intervalo de 68–66 Ma representa el intervalo regional aproximado del Maastrichtiense tardío. La referencia de 70 Ma es geográfica y no establece que esta especie viviera precisamente hace 70 millones de años. El intervalo de edad más amplio de PBDB refleja las asignaciones de edad de la base de datos. El estudio dental de la Formación Dinosaur Park aporta evidencia comparativa de hadrosáuridos más antiguos."
       }
-    }
+    },
+    "wowFact": {
+      "en": "Rare “mummy” fossils of Edmontosaurus captured a fleshy crest along its back and hoof-like toe coverings in a clay film thinner than a millimeter.",
+      "es": "Fósiles excepcionales de «momia» de Edmontosaurus conservaron una cresta carnosa dorsal y cubiertas tipo pezuña en una película de arcilla de menos de un milímetro."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Tooth tissues",
+          "es": "Tejidos dentales"
+        },
+        "value": {
+          "en": "6 types",
+          "es": "6 tipos"
+        },
+        "analogy": {
+          "en": "Self-wearing plant grinder",
+          "es": "Molino vegetal por desgaste"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Clay skin film",
+          "es": "Capa de arcilla"
+        },
+        "value": {
+          "en": "< 1 mm",
+          "es": "< 1 mm"
+        },
+        "analogy": {
+          "en": "Thinner than a coin edge",
+          "es": "Más fina que una moneda"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Bonebed groups",
+          "es": "Grupos de talla"
+        },
+        "value": {
+          "en": "5 sizes",
+          "es": "5 tamaños"
+        },
+        "analogy": {
+          "en": "Ruth Mason Quarry sample",
+          "es": "Cantera Ruth Mason"
+        },
+        "evidenceLevel": "observed"
+      }
+    ]
   },
   "story": {
     "speciesSlug": "edmontosaurus-annectens",
     "subtitle": {
-      "en": "Grinding teeth, fossil skin and the growth of a giant plant-eater",
-      "es": "Dientes trituradores, piel fósil y el crecimiento de un gran herbívoro"
+      "en": "Six-tissue teeth, fossil skin, and a quarry full of juveniles",
+      "es": "Dientes de seis tejidos, piel fósil y una cantera de juveniles"
     },
     "overview": {
-      "en": "A tooth can reveal how a dinosaur processed plants. A bonebed can reveal how it grew. Exceptional Edmontosaurus fossils add another dimension by preserving the outlines of scales, hoof-like coverings and a fleshy crest that the skeleton alone could scarcely predict.",
-      "es": "Un diente puede revelar cómo procesaba las plantas un dinosaurio. Un lecho de huesos puede mostrar cómo crecía. Los fósiles excepcionales de Edmontosaurus añaden otra dimensión al conservar los contornos de escamas, cubiertas semejantes a pezuñas y una cresta carnosa que difícilmente podría predecirse solo a partir del esqueleto."
+      "en": "Skeletons usually leave out skin, crests, and hooves. Exceptional Edmontosaurus fossils preserve all three—alongside grinding teeth and bonebeds spanning multiple life stages.",
+      "es": "Los esqueletos suelen perder la piel, las crestas y las pezuñas. Fósiles extraordinarios de Edmontosaurus preservan los tres rasgos, junto con dientes trituradores y lechos de distintas edades."
     },
     "chapters": [
       {
         "id": "six-tissue-grinding-mill",
         "title": {
-          "en": "Six tissues in a grinding tooth",
-          "es": "Seis tejidos en un diente triturador"
+          "en": "A jaw built like a plant mill",
+          "es": "Una mandíbula hecha para moler plantas"
         },
         "summary": {
-          "en": "The dental batteries of duck-billed dinosaurs contained teeth with an unusually complex internal structure. Wear models help explain how that structure could have processed plants.",
-          "es": "Las baterías dentales de los dinosaurios de pico de pato contenían dientes con una estructura interna inusualmente compleja. Los modelos de desgaste ayudan a explicar cómo esa estructura pudo procesar las plantas."
+          "en": "Instead of simple slicing teeth, duck-billed dinosaurs packed six distinct dental tissues into tightly interlocked grinding batteries.",
+          "es": "En lugar de dientes simples, los hadrosaurios empaquetaban seis tejidos dentales distintos en baterías trituradoras compactas."
         },
         "claims": [
           {
@@ -172,17 +223,48 @@
             },
             "evidenceLevel": "inferred"
           }
+        ],
+        "shortTitle": {
+          "en": "Teeth",
+          "es": "Dientes"
+        },
+        "widgets": [
+          {
+            "id": "edmontosaurus-mill-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "How did six tooth tissues work together while chewing?",
+              "es": "¿Cómo cooperaban seis tejidos dentales al masticar?"
+            },
+            "reveal": {
+              "en": "Harder and softer layers wore down unevenly, keeping rough grinding surfaces active across the whole battery—much like a stone mill textured to grip tough grain.",
+              "es": "Las capas duras y blandas se desgastaban de forma desigual, manteniendo superficies ásperas activas en toda la batería, como una piedra de molino."
+            },
+            "analogy": {
+              "en": "Self-renewing sandpaper powered by wear.",
+              "es": "Papel de lija autorrenovable activado por el desgaste."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Erickson et al., 2012",
+                "url": "https://doi.org/10.1126/science.1224495",
+                "year": 2012
+              }
+            ]
+          }
         ]
       },
       {
         "id": "mummies-and-scavenging-preservation",
         "title": {
-          "en": "How did Dakota's skin survive?",
+          "en": "How did Dakota’s skin survive?",
           "es": "¿Cómo sobrevivió la piel de Dakota?"
         },
         "summary": {
-          "en": "The fossil nicknamed Dakota preserves both damaged skin and remarkable surface detail. Its injuries offer clues to what happened before burial.",
-          "es": "El fósil apodado Dakota conserva tanto piel dañada como notables detalles de la superficie. Sus lesiones ofrecen pistas sobre lo ocurrido antes del enterramiento."
+          "en": "Dakota preserves scales, toe sheaths, and carnivore damage together. Opening the carcass may have helped the skin deflate, dry, and fossilize.",
+          "es": "Dakota conserva escamas, vainas en los dedos y marcas de carnívoros. Abrir el cadáver pudo ayudar a que la piel se desinflara, secara y fosilizara."
         },
         "claims": [
           {
@@ -233,19 +315,59 @@
         ],
         "kind": "narrative",
         "body": {
-          "en": "Look closely at Dakota's skin and two kinds of evidence emerge. Scales and the coverings of the digits record anatomy. Tears and other damage record encounters with carnivores. Drumheller and colleagues proposed that openings in the carcass allowed gases and fluids to escape as internal tissues disappeared. The skin may then have collapsed and dried around the skeleton. The fossil cannot establish exactly when each injury occurred. A separate study of two E. annectens specimens found that clay captured the contours of the body during decay after burial. Whether the same process preserved Dakota's surface remains an open question.",
-          "es": "Al observar de cerca la piel de Dakota, aparecen dos tipos de evidencia. Las escamas y las cubiertas de los dedos registran la anatomía. Los desgarros y otros daños registran encuentros con carnívoros. Drumheller y sus colegas propusieron que las aberturas en el cadáver permitieron que escaparan gases y líquidos a medida que desaparecían los tejidos internos. Luego, la piel pudo haberse colapsado y secado alrededor del esqueleto. El fósil no permite establecer exactamente cuándo ocurrió cada lesión. Un estudio independiente de dos ejemplares de E. annectens halló que la arcilla capturó los contornos del cuerpo durante la descomposición posterior al enterramiento. Sigue siendo una pregunta abierta si el mismo proceso preservó la superficie de Dakota."
-        }
+          "en": "Look closely at Dakota’s skin and two stories overlap: scales and digit coverings preserve anatomy, while tears record encounters with carnivores. Opening the body cavity could let gases and fluids escape so the skin collapsed and dried before burial. Elsewhere, two E. annectens fossils kept their body contours inside a clay film less than 1 mm thick. Whether the same mechanism saved Dakota remains an open question.",
+          "es": "En la piel de Dakota se cruzan dos historias: las escamas y cubiertas de los dedos muestran la anatomía, y los desgarros registran mordidas de carnívoros. Abrir el cuerpo pudo dejar escapar gases y líquidos para que la piel colapsara y se secara antes del enterramiento. Otros dos ejemplares de E. annectens conservaron sus contornos en una fina película de arcilla menor a 1 mm. Si ambos casos compartieron proceso sigue abierto."
+        },
+        "shortTitle": {
+          "en": "Skin",
+          "es": "Piel"
+        },
+        "widgets": [
+          {
+            "id": "edmontosaurus-clay-film-stat",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "< 1 mm",
+              "es": "< 1 mm"
+            },
+            "subtext": {
+              "en": "Thickness of the clay layer that cast outer skin, crest, and toe contours in two E. annectens specimens.",
+              "es": "Grosor de la capa de arcilla que moldeó la piel, la cresta y los dedos en dos ejemplares de E. annectens."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "id": "edmontosaurus-scavenging-reveal",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Could scavengers actually help preserve a dinosaur’s skin?",
+              "es": "¿Pudieron los carroñeros ayudar a conservar la piel?"
+            },
+            "reveal": {
+              "en": "Paradoxically, yes. Punctures in Dakota’s hide could let decay gases vent early so the outer skin collapsed and dried around the bones before burial.",
+              "es": "Paradójicamente, sí. Las aberturas en la piel de Dakota habrían permitido escapar los gases para que la cubierta colapsara y se secara sobre los huesos antes del enterramiento."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Drumheller et al., 2022",
+                "url": "https://doi.org/10.1371/journal.pone.0275240",
+                "year": 2022
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "lancian-scale-and-growth-record",
         "title": {
-          "en": "What skulls and skin reveal",
-          "es": "Qué revelan los cráneos y la piel"
+          "en": "Hidden crests and mistaken names",
+          "es": "Crestas ocultas y nombres confundidos"
         },
         "summary": {
-          "en": "Skull proportions help researchers trace changes during growth. Preserved skin reveals features that would otherwise be missing from the animal's outline.",
-          "es": "Las proporciones del cráneo ayudan a los investigadores a seguir los cambios durante el crecimiento. La piel preservada revela rasgos que, de otro modo, faltarían en el contorno del animal."
+          "en": "Long, low skulls once given their own name (Anatotitan) now fit the upper growth end of E. annectens—while clay impressions reveal a fleshy crest missing from bone alone.",
+          "es": "Cráneos largos y bajos antes llamados Anatotitan encajan en los adultos mayores de E. annectens, y la arcilla revela una cresta carnosa invisible en el hueso solo."
         },
         "claims": [
           {
@@ -326,17 +448,44 @@
             },
             "evidenceLevel": "observed"
           }
+        ],
+        "shortTitle": {
+          "en": "Anatomy",
+          "es": "Anatomía"
+        },
+        "widgets": [
+          {
+            "id": "edmontosaurus-anatotitan-reveal",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "Wait—it had no bony crest, yet still wore a crest?",
+              "es": "¿Sin cresta ósea, pero igualmente tenía cresta?"
+            },
+            "reveal": {
+              "en": "Yes. Two clay-cast specimens preserve a fleshy ridge running along the neck and back, a single row of spikes over the hips and tail, and hoof-like coverings on the hind toes.",
+              "es": "Sí. Dos ejemplares en arcilla conservan una cresta carnosa sobre el cuello y dorso, una hilera de espinas en caderas y cola, y cubiertas tipo pezuña en las patas traseras."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Sereno et al., 2026",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41129614/",
+                "year": 2026
+              }
+            ]
+          }
         ]
       },
       {
         "id": "lowland-foragers-and-predation-traces",
         "title": {
-          "en": "River habitats and a bite that healed",
-          "es": "Hábitats fluviales y una mordida que sanó"
+          "en": "Riverbanks and a brush with T. rex",
+          "es": "Riberas y un encuentro con T. rex"
         },
         "summary": {
-          "en": "The rocks surrounding dinosaur bones offer clues to habitat. A tooth embedded in a hadrosaur's tail records a much more personal encounter.",
-          "es": "Las rocas que rodean los huesos de dinosaurio ofrecen pistas sobre el hábitat. Un diente incrustado en la cola de un hadrosaurio registra un encuentro mucho más personal."
+          "en": "Hadrosaur bones cluster in ancient river sands, and tooth marks tell of violent encounters—including a healed T. rex tooth sealed in a hadrosaur’s tail.",
+          "es": "Sus huesos abundan en antiguas arenas fluviales, y las marcas dentales revelan encuentros violentos, como un diente de T. rex cicatrizado en una cola."
         },
         "claims": [
           {
@@ -402,23 +551,42 @@
         ],
         "kind": "ecology",
         "coexistingTaxaNote": {
-          "en": "Hadrosaurs, horned dinosaurs and Tyrannosaurus rex shared the coastal lowlands of western North America. Hadrosaur fossils occur preferentially in sandstone, horned dinosaur fossils in mudstone, and T. rex remains in both. The healed tail injury documents one surviving hadrosaur. The Wyoming tooth traces do not establish how often E. annectens was hunted or scavenged.",
-          "es": "Hadrosaurios, dinosaurios con cuernos y Tyrannosaurus rex compartían las tierras bajas costeras del oeste de Norteamérica. Los fósiles de hadrosaurios aparecen preferentemente en arenisca, los de dinosaurios con cuernos en lutita, y los restos de T. rex en ambos tipos de roca. La lesión cicatrizada en la cola documenta un hadrosaurio que sobrevivió. Las marcas dentales de Wyoming no establecen con qué frecuencia se cazaba o carroñeaba a E. annectens."
+          "en": "Hadrosaurs favored river sands, horned dinosaurs favored floodplain muds, and T. rex appears in both. The healed tail identifies a hadrosaur (not necessarily E. annectens), and Wyoming tooth marks leave hunting frequency open.",
+          "es": "Los hadrosaurios preferían arenas fluviales, los ceratópsidos lutitas de llanura y T. rex aparece en ambas. La cola cicatrizada solo se identifica a nivel de familia, y las marcas de Wyoming no precisan con qué frecuencia era cazado."
         },
         "linkedSpeciesSlugs": [
           "tyrannosaurus-rex",
           "triceratops-horridus"
+        ],
+        "shortTitle": {
+          "en": "Habitat",
+          "es": "Hábitat"
+        },
+        "widgets": [
+          {
+            "id": "edmontosaurus-wyoming-toothmarks",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "12 of 3,013",
+              "es": "12 de 3,013"
+            },
+            "subtext": {
+              "en": "Bones in a Wyoming E. annectens bonebed carrying tooth traces—some likely left by T. rex.",
+              "es": "Huesos con marcas dentales en un lecho de Wyoming de E. annectens, varias probablemente de T. rex."
+            },
+            "evidenceLevel": "inferred"
+          }
         ]
       },
       {
         "id": "edmontosaurus-taphonomy-record",
         "title": {
-          "en": "A bonebed full of growing dinosaurs",
-          "es": "Un lecho de huesos repleto de dinosaurios en crecimiento"
+          "en": "A quarry capturing five size groups",
+          "es": "Una cantera con cinco grupos de tamaño"
         },
         "summary": {
-          "en": "At South Dakota's Ruth Mason Dinosaur Quarry, limb bones of many sizes offer a rare opportunity to trace growth within a population of E. annectens.",
-          "es": "En la cantera de dinosaurios Ruth Mason, en Dakota del Sur, los huesos de las extremidades de muchos tamaños ofrecen una oportunidad poco común de seguir el crecimiento dentro de una población de E. annectens."
+          "en": "Ruth Mason Quarry sorts limb bones into five size classes, letting scientists track how young E. annectens grew alongside two famed skin-bearing mummies.",
+          "es": "La cantera Ruth Mason agrupa huesos en cinco clases de tamaño para seguir el crecimiento juvenil, junto a dos célebres momias con piel."
         },
         "claims": [
           {
@@ -489,17 +657,147 @@
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "The Ruth Mason quarry preserves numerous limb bones with visible growth marks. Separate discoveries in North Dakota and Wyoming preserve skin alongside skeletal material, revealing details of the animal's exterior.",
-          "es": "La cantera de Ruth Mason conserva numerosos huesos de las extremidades con marcas de crecimiento visibles. Otros hallazgos en Dakota del Norte y Wyoming preservan piel junto con material esquelético y revelan detalles del exterior del animal."
+          "en": "Ruth Mason preserves limb bones spanning multiple growth stages. Separate finds—Dakota (NDGS 2000) and the Sternberg mummy (AMNH FR 5060)—retain extensive skin impressions.",
+          "es": "Ruth Mason conserva huesos de extremidades de varias edades. Hallazgos aparte —Dakota (NDGS 2000) y la momia de Sternberg (AMNH FR 5060)— preservan extensas impresiones de piel."
         },
         "reconstructedSummary": {
-          "en": "Researchers use growth marks and bone measurements to estimate age. Herd organization, living coloration and the original volume of soft tissues remain uncertain. Reconstructions of the Sternberg mummy must also supply the missing tail, tibia, fibula and feet.",
-          "es": "Los investigadores utilizan marcas de crecimiento y mediciones óseas para estimar la edad. La organización de las manadas, la coloración en vida y el volumen original de los tejidos blandos siguen siendo inciertos. Las reconstrucciones de la momia de Sternberg también deben completar la cola, la tibia, el peroné y los pies faltantes."
+          "en": "Growth rings track age better in younger individuals than overlapping adults. Herd behavior, living color, and the Sternberg mummy’s missing tail, lower legs, and feet must be reconstructed.",
+          "es": "Los anillos indican la edad mejor en jóvenes que en adultos superpuestos. La conducta social, el color y la cola, tibia, peroné y pies faltantes de la momia de Sternberg requieren reconstrucción."
         },
         "specimenIds": [
           "ndgs-2000",
           "amnh-5060"
+        ],
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
+        "widgets": [
+          {
+            "id": "edmontosaurus-growth-groups-arc",
+            "kind": "growth_arc",
+            "title": {
+              "en": "What five quarry size groups show",
+              "es": "Qué muestran cinco grupos de tamaño"
+            },
+            "unitLabel": {
+              "en": "Bonebed snapshot",
+              "es": "Instantánea ósea"
+            },
+            "stages": [
+              {
+                "label": {
+                  "en": "Younger cohorts",
+                  "es": "Grupos jóvenes"
+                },
+                "sizeLabel": {
+                  "en": "Clear size steps",
+                  "es": "Saltos claros"
+                },
+                "relativeScale": 0.35,
+                "detail": {
+                  "en": "Among smaller arm, thigh, and shin bones, growth marks align neatly with distinct size groups.",
+                  "es": "En huesos pequeños de brazo, muslo y pierna, las marcas de crecimiento coinciden con grupos definidos."
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Subadults & adults",
+                  "es": "Subadultos y adultos"
+                },
+                "sizeLabel": {
+                  "en": "Overlapping sizes",
+                  "es": "Tallas superpuestas"
+                },
+                "relativeScale": 0.85,
+                "uncertainZone": true,
+                "detail": {
+                  "en": "Older limb bones overlap in length, making exact age hard to read from size alone without slicing bone.",
+                  "es": "Los huesos mayores se solapan en longitud, lo que dificulta calcular la edad solo por el tamaño."
+                },
+                "evidenceLevel": "observed"
+              }
+            ],
+            "debateNote": {
+              "en": "The bonebed may record a single catastrophic event, though exact living herd structure remains uncertain.",
+              "es": "El yacimiento podría reflejar un evento catastrófico único, aunque la estructura real de las manadas sigue sin precisarse."
+            }
+          },
+          {
+            "id": "edmontosaurus-sternberg-matrix",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What the Sternberg mummy preserves",
+              "es": "Qué conserva la momia de Sternberg"
+            },
+            "specimenLabel": {
+              "en": "AMNH FR 5060 (museum inventory)",
+              "es": "AMNH FR 5060 (inventario)"
+            },
+            "zones": [
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "Skeleton & extensive skin",
+                  "es": "Esqueleto y extensa piel"
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "recovered",
+                "note": {
+                  "en": "Broad scale impressions",
+                  "es": "Amplias impresiones de escamas"
+                }
+              },
+              {
+                "zone": "forelimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Skin & limb elements",
+                  "es": "Elementos óseos y piel"
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Tibia, fibula & feet missing",
+                  "es": "Faltan tibia, peroné y pies"
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "unknown",
+                "note": {
+                  "en": "Listed missing in catalog",
+                  "es": "Ausente según catálogo"
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "Catalog overview—not a formal bone-count completeness percentage.",
+              "es": "Panorama de catálogo, no un porcentaje formal de integridad ósea."
+            }
+          }
         ]
+      }
+    ],
+    "heroWidgets": [
+      {
+        "id": "edmontosaurus-six-tissues-stat",
+        "kind": "stat_callout",
+        "headline": {
+          "en": "6 dental tissues",
+          "es": "6 tejidos dentales"
+        },
+        "subtext": {
+          "en": "Packed into duck-billed grinding batteries—a miniature mill built directly into the jaws.",
+          "es": "Empaquetados en baterías dentales de hadrosáurido: un molino integrado en las mandíbulas."
+        },
+        "evidenceLevel": "observed"
       }
     ]
   },

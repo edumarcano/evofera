@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "9043091eae1efbc3645b5a7440d85de548de744312c2955c56c179073a5191eb",
+  "localizedBundleDigest": "98e20c8349fee10e859ad9f949e34a2a621a2e8ce9ea64e8fff7ad94f1960af4",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -75,28 +75,79 @@
         "en": "The age range represents the primary database window. Exact species endpoints remain unresolved. The 70 Ma date identifies the plate reconstruction and does not establish occurrence at that exact time. The CC0 silhouette is retained. The provisional reference-guided concept illustration (TotalDino CC BY 4.0 anatomical reference) and CC0 PhyloPic silhouette are retained; local WebP provenance is maintained in Evofera repository assets.",
         "es": "El intervalo de edad representa la ventana principal de la base de datos. Los límites temporales exactos de la especie siguen sin resolverse. La fecha de 70 Ma identifica la reconstrucción de la lámina y no demuestra que el animal viviera exactamente en ese momento. Se conserva la silueta CC0. Se conservan la ilustración conceptual provisional guiada por referencias (referencia anatómica de TotalDino CC BY 4.0) y la silueta CC0 de PhyloPic; se mantiene la procedencia local de WebP en los recursos del repositorio de Evofera."
       }
-    }
+    },
+    "wowFact": {
+      "en": "An adult Triceratops skull stretched roughly 2 meters long—longer than an adult human is tall—and its brow horns flipped direction as it grew.",
+      "es": "Un cráneo adulto de Triceratops medía unos 2 metros de largo —más que la estatura de una persona adulta— y sus cuernos frontales cambiaban de dirección al crecer."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Adult skull",
+          "es": "Cráneo adulto"
+        },
+        "value": {
+          "en": "~2 m",
+          "es": "~2 m"
+        },
+        "analogy": {
+          "en": "Longer than a person is tall",
+          "es": "Más largo que una persona"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Baby skull",
+          "es": "Cráneo infantil"
+        },
+        "value": {
+          "en": "38 cm",
+          "es": "38 cm"
+        },
+        "analogy": {
+          "en": "About 1/5 of adult length",
+          "es": "Casi 1/5 del largo adulto"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Frill lesions",
+          "es": "Lesiones en gola"
+        },
+        "value": {
+          "en": "10 of 69",
+          "es": "10 de 69"
+        },
+        "analogy": {
+          "en": "Vs. 3 of 87 in Centrosaurus",
+          "es": "Frente a 3 de 87 en Centrosaurus"
+        },
+        "evidenceLevel": "observed"
+      }
+    ]
   },
   "story": {
     "speciesSlug": "triceratops-horridus",
     "subtitle": {
-      "en": "Cutting teeth, changing horns and the evidence in a fossil frill",
-      "es": "Dientes cortantes, cuernos cambiantes y las pruebas en una gola fósil"
+      "en": "Slicing teeth, curving horns, and scars in bone",
+      "es": "Dientes cortantes, cuernos curvos y cicatrices en hueso"
     },
     "overview": {
-      "en": "A Triceratops skull preserves several chapters of the animal's life. Worn teeth reveal how it processed plants, changing horn shapes help trace its growth, and healing bone records injuries it survived. The rocks surrounding these fossils offer clues to a longer history of evolutionary change.",
-      "es": "Un cráneo de Triceratops conserva varios capítulos de la vida del animal. Los dientes desgastados muestran cómo procesaba las plantas, los cambios en la forma de los cuernos ayudan a seguir su crecimiento y el hueso cicatrizado registra lesiones que sobrevivió. Las rocas que rodean estos fósiles ofrecen pistas sobre una historia más larga de cambio evolutivo."
+      "en": "A Triceratops skull reads like a life diary. Self-sharpening teeth show how it sliced tough plants, shifting horns track its growth, and healed injuries point to hard-knock encounters.",
+      "es": "Un cráneo de Triceratops se lee como un diario de vida. Sus dientes muestran cómo cortaba plantas duras, sus cuernos cambiantes siguen su crecimiento y el hueso cicatrizado revela golpes a los que sobrevivió."
     },
     "chapters": [
       {
         "id": "tissue-wear-and-slicing-teeth",
         "title": {
-          "en": "How wear shaped a cutting edge",
-          "es": "Cómo el desgaste formó un filo cortante"
+          "en": "Teeth that sharpened as they chewed",
+          "es": "Dientes que se afilaban al masticar"
         },
         "summary": {
-          "en": "The chewing surfaces of Triceratops teeth developed shallow recesses as they wore, creating blades suited to slicing vegetation.",
-          "es": "Las superficies masticatorias de los dientes de Triceratops desarrollaban depresiones poco profundas al desgastarse, formando filos aptos para cortar vegetación."
+          "en": "Soft and hard tooth tissues wore down at different speeds, carving shallow grooves that reduced friction and sliced tough plants like shears.",
+          "es": "Los tejidos blandos y duros del diente se desgastaban a ritmos distintos, formando surcos que reducían la fricción y cortaban plantas duras como tijeras."
         },
         "claims": [
           {
@@ -136,19 +187,50 @@
           "es": "Dientes cortantes modelados por desgaste diferencial"
         },
         "evolutionaryContext": {
-          "en": "Horned dinosaurs evolved teeth capable of cutting bulky vegetation. In Triceratops, the interaction between dental tissues produced a shallow channel called a fuller along the chewing surface. Researchers used wear properties preserved in fossil teeth to reconstruct how this shape developed during feeding.",
-          "es": "Los dinosaurios con cuernos evolucionaron dientes capaces de cortar vegetación voluminosa. En Triceratops, la interacción entre los tejidos dentales producía un canal poco profundo llamado surco en la superficie masticatoria. Los investigadores utilizaron las propiedades de desgaste conservadas en dientes fósiles para reconstruir cómo se desarrollaba esta forma durante la alimentación."
-        }
+          "en": "Wear models show that differential erosion formed a shallow groove (a fuller) along each chewing surface, turning everyday meals into constant edge maintenance.",
+          "es": "Los modelos de desgaste muestran que la erosión diferencial creaba un surco poco profundo en cada superficie masticatoria, manteniendo el filo mientras se alimentaba."
+        },
+        "shortTitle": {
+          "en": "Teeth",
+          "es": "Dientes"
+        },
+        "widgets": [
+          {
+            "id": "triceratops-fuller-reveal",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Why do shallow hollows along a blade help it slice cleanly?",
+              "es": "¿Por qué los huecos poco profundos en una hoja ayudan a cortar mejor?"
+            },
+            "reveal": {
+              "en": "Like shallow grooves along a slicing blade, recessed wear channels (fullers) in Triceratops teeth reduced friction as the jaws sheared tough, fibrous plants.",
+              "es": "Como los rebajes en una hoja de corte, los canales de desgaste en los dientes de Triceratops reducían la fricción al cortar plantas fibrosas."
+            },
+            "analogy": {
+              "en": "Built-in slicing geometry shaped by use rather than sharpening stones.",
+              "es": "Geometría de corte integrada, moldeada por el uso diario."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "citations": [
+              {
+                "label": "Erickson et al., 2015",
+                "url": "https://doi.org/10.1126/sciadv.1500055",
+                "year": 2015
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "horns-frill-and-torosaurus-question",
         "title": {
-          "en": "Growing into three horns",
-          "es": "Al crecer, aparecen tres cuernos"
+          "en": "Horns that flipped forward with age",
+          "es": "Cuernos que se inclinaron hacia delante"
         },
         "summary": {
-          "en": "A growth series of ten Triceratops skulls reveals how brow horns changed direction and the frill margin became smoother. Whether further changes could produce the skull of Torosaurus remains disputed.",
-          "es": "Una serie de crecimiento de diez cráneos de Triceratops muestra cómo cambiaba la orientación de los cuernos sobre los ojos y cómo el borde de la gola se volvía más liso. Sigue siendo objeto de debate si otros cambios podían producir el cráneo de Torosaurus."
+          "en": "Ten skulls trace a dramatic makeover: young brow horns curved backward, then straightened and swept forward in adults as spiky frill bones flattened.",
+          "es": "Diez cráneos muestran una transformación notable: los cuernos juveniles se curvaban hacia atrás, luego se enderezaban y apuntaban hacia delante al aplanarse el borde de la gola."
         },
         "claims": [
           {
@@ -254,17 +336,136 @@
             },
             "evidenceLevel": "inferred"
           }
+        ],
+        "shortTitle": {
+          "en": "Growth",
+          "es": "Crecimiento"
+        },
+        "widgets": [
+          {
+            "id": "triceratops-horn-growth-arc",
+            "kind": "growth_arc",
+            "title": {
+              "en": "From 38 cm skull to 2 m adult",
+              "es": "De cráneo de 38 cm a adulto de 2 m"
+            },
+            "unitLabel": {
+              "en": "Cranial growth series",
+              "es": "Serie craneal"
+            },
+            "stages": [
+              {
+                "label": {
+                  "en": "Baby",
+                  "es": "Cría"
+                },
+                "sizeLabel": {
+                  "en": "38 cm skull",
+                  "es": "Cráneo de 38 cm"
+                },
+                "relativeScale": 0.19,
+                "detail": {
+                  "en": "Short, straight brow horns above the eyes and a deeply scalloped rear edge on the frill.",
+                  "es": "Cuernos frontales cortos y rectos, con un borde posterior muy festoneado en la gola."
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Juvenile",
+                  "es": "Juvenil"
+                },
+                "sizeLabel": {
+                  "en": "Rear-curving horns",
+                  "es": "Cuernos hacia atrás"
+                },
+                "relativeScale": 0.45,
+                "detail": {
+                  "en": "Brow horns curved backward while triangular epoccipital bones lined the edge of the frill.",
+                  "es": "Los cuernos se curvaban hacia atrás mientras huesos triangulares (epoccipitales) bordeaban la gola."
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Subadult",
+                  "es": "Subadulto"
+                },
+                "sizeLabel": {
+                  "en": "Straightening horns",
+                  "es": "Cuernos rectos"
+                },
+                "relativeScale": 0.72,
+                "detail": {
+                  "en": "Brow horns began straightening out and the frill-edge triangles grew flatter.",
+                  "es": "Los cuernos se enderezaban y los huesos del borde de la gola se volvían más planos."
+                },
+                "evidenceLevel": "observed"
+              },
+              {
+                "label": {
+                  "en": "Adult",
+                  "es": "Adulto"
+                },
+                "sizeLabel": {
+                  "en": "~2 m skull",
+                  "es": "Cráneo de ~2 m"
+                },
+                "relativeScale": 1,
+                "detail": {
+                  "en": "Horns swept forward and frill-edge bones fused flat. Whether older skulls ever transformed into Torosaurus remains disputed.",
+                  "es": "Los cuernos se curvaban hacia delante y los bordes se fusionaban planos. Si cráneos aún mayores llegaban a formar Torosaurus sigue en debate."
+                },
+                "evidenceLevel": "inferred"
+              }
+            ],
+            "debateNote": {
+              "en": "Select a stage to inspect how the skull changed. Separate studies still debate whether Torosaurus is an old Triceratops or its own genus.",
+              "es": "Toca una etapa para ver cómo cambiaba el cráneo. Aún se debate si Torosaurus era un Triceratops anciano o un género distinto."
+            }
+          },
+          {
+            "id": "triceratops-torosaurus-reveal",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Was Torosaurus just a very old Triceratops?",
+              "es": "¿Era Torosaurus simplemente un Triceratops muy viejo?"
+            },
+            "reveal": {
+              "en": "One team proposed that holes opened in the frill of extreme adults. Other teams found both young and mature individuals in each genus and distinct skull shapes—keeping the two separated for now.",
+              "es": "Un equipo propuso que se abrían huecos en la gola de adultos muy viejos. Otros hallaron jóvenes y maduros en ambos géneros con formas craneales distintas, manteniéndolos separados por ahora."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Scannella and Horner, 2010",
+                "url": "https://doi.org/10.1080/02724634.2010.483632",
+                "year": 2010
+              },
+              {
+                "label": "Longrich and Field, 2012",
+                "url": "https://doi.org/10.1371/journal.pone.0032623",
+                "year": 2012
+              },
+              {
+                "label": "Maiorino et al., 2013",
+                "url": "https://doi.org/10.1371/journal.pone.0081608",
+                "year": 2013
+              }
+            ]
+          }
         ]
       },
       {
         "id": "squamosal-lesions-and-combat",
         "title": {
-          "en": "An injury that began to heal",
-          "es": "Una lesión que empezó a cicatrizar"
+          "en": "A frill injury that started to heal",
+          "es": "Una herida en la gola que cicatrizó"
         },
         "summary": {
-          "en": "An irregular opening in the frill of a Triceratops horridus nicknamed Big John contains microscopic evidence of healing. Its cause is harder to establish.",
-          "es": "Una abertura irregular en la gola de un Triceratops horridus apodado Big John contiene indicios microscópicos de cicatrización. Es más difícil determinar su causa."
+          "en": "An irregular hole in Big John’s frill is ringed by newly grown bone, proving survival after trauma. Across museums, Triceratops frills show more injuries than Centrosaurus.",
+          "es": "Un orificio irregular en la gola de Big John está rodeado de hueso nuevo, prueba de que sobrevivió al golpe. Sus golas muestran más lesiones que las de Centrosaurus."
         },
         "claims": [
           {
@@ -320,27 +521,83 @@
         ],
         "kind": "evidence_breakdown",
         "preservedElements": {
-          "en": "Big John's frill preserves an irregular opening surrounded by bone that was healing. Across a larger sample, researchers found a higher proportion of frill lesions in Triceratops than in Centrosaurus.",
-          "es": "La gola de Big John conserva una abertura irregular rodeada por hueso que estaba cicatrizando. En una muestra más amplia, los investigadores hallaron una proporción mayor de lesiones en la gola de Triceratops que en la de Centrosaurus."
+          "en": "Big John’s right squamosal carries an irregular opening lined with healing bone. Across full-frill surveys, 10 of 69 Triceratops specimens showed lesions versus 3 of 87 Centrosaurus.",
+          "es": "El escamoso derecho de Big John presenta un orificio irregular con hueso en cicatrización. En muestreos completos, 10 de 69 Triceratops mostraban lesiones frente a 3 de 87 Centrosaurus."
         },
         "inferredElements": {
-          "en": "The healing tissue indicates that Big John survived a traumatic injury for some time. Combat with another Triceratops offers one possible explanation for that injury and for the broader pattern of lesions.",
-          "es": "El tejido en cicatrización indica que Big John sobrevivió durante algún tiempo a una lesión traumática. Un enfrentamiento con otro Triceratops es una posible explicación de esa lesión y del patrón más amplio de lesiones."
+          "en": "Healing proves Big John lived past the injury. The broader pattern of scars is consistent with sparring between Triceratops—though bone alone cannot prove every blow came from combat.",
+          "es": "La cicatrización prueba que sobrevivió al trauma. El patrón de cicatrices es compatible con combates entre individuos, aunque el hueso por sí solo no confirma cada causa."
         },
         "uncertainQuestions": {
-          "en": "Did individuals lock horns, strike with them or use several fighting techniques? How often did injuries arise from other causes? The appearance and possible display functions of soft tissues covering the frill also remain unresolved.",
-          "es": "¿Los individuos trababan los cuernos, golpeaban con ellos o empleaban varias técnicas de lucha? ¿Con qué frecuencia se debían las lesiones a otras causas? También siguen sin resolverse la apariencia y las posibles funciones de exhibición de los tejidos blandos que cubrían la gola."
-        }
+          "en": "Did rivals lock horns, slash sideways, or mix styles? How often did non-combat accidents cause similar wounds? Soft-tissue display features over the frill remain unknown.",
+          "es": "¿Trababan los cuernos, golpeaban de lado o combinaban técnicas? ¿Qué proporción se debió a accidentes? Los tejidos blandos de exhibición sobre la gola siguen sin conocerse."
+        },
+        "shortTitle": {
+          "en": "Injuries",
+          "es": "Lesiones"
+        },
+        "widgets": [
+          {
+            "id": "triceratops-vs-centrosaurus-lesions",
+            "kind": "range_meter",
+            "title": {
+              "en": "Specimens with frill lesions",
+              "es": "Especímenes con lesiones en la gola"
+            },
+            "unit": "specimens",
+            "entries": [
+              {
+                "label": {
+                  "en": "Triceratops (10 of 69 studied)",
+                  "es": "Triceratops (10 de 69 estudiados)"
+                },
+                "min": 10,
+                "max": 10,
+                "analogy": {
+                  "en": "Roughly 1 in 7 frills in the combined sample",
+                  "es": "Cerca de 1 de cada 7 golas en la muestra agrupada"
+                },
+                "sourceNote": {
+                  "en": "Farke et al., 2009",
+                  "es": "Farke et al., 2009"
+                },
+                "evidenceLevel": "observed",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Centrosaurus (3 of 87 studied)",
+                  "es": "Centrosaurus (3 de 87 estudiados)"
+                },
+                "min": 3,
+                "max": 3,
+                "analogy": {
+                  "en": "Closer to 1 in 29 frills in the same study",
+                  "es": "Cerca de 1 de cada 29 golas en el mismo estudio"
+                },
+                "sourceNote": {
+                  "en": "Farke et al., 2009",
+                  "es": "Farke et al., 2009"
+                },
+                "evidenceLevel": "observed"
+              }
+            ],
+            "note": {
+              "en": "Markers show exact specimen counts (combined Triceratops sample, counting reactive bone and fracture calluses).",
+              "es": "Los marcadores indican conteos exactos de ejemplares (muestra agrupada de Triceratops, con hueso reactivo y callos de fractura)."
+            }
+          }
+        ]
       },
       {
         "id": "maastrichtian-herbivore-coexistence",
         "title": {
-          "en": "Reading a floodplain in the rocks",
-          "es": "Leer una llanura aluvial en las rocas"
+          "en": "Mudstones vs. river sands",
+          "es": "Lutitas frente a arenas fluviales"
         },
         "summary": {
-          "en": "Mudstone and sandstone preserve different mixtures of dinosaurs, offering clues to how large herbivores shared the lowlands of western North America.",
-          "es": "Las lutitas y las areniscas conservan distintas combinaciones de dinosaurios y ofrecen pistas sobre cómo compartían las tierras bajas del oeste de Norteamérica los grandes herbívoros."
+          "en": "A 343-specimen rock survey hints at how Late Cretaceous neighbors divided the lowlands: horned dinosaurs favored floodplain muds, duck-bills favored river sands, and T. rex roamed both.",
+          "es": "Un estudio de 343 especímenes sugiere cómo se repartían las tierras bajas: los ceratópsidos preferían llanuras fangosas, los hadrosaurios zonas ribereñas y T. rex recorría ambas."
         },
         "claims": [
           {
@@ -376,22 +633,41 @@
         ],
         "kind": "ecology",
         "coexistingTaxaNote": {
-          "en": "Fine mud commonly accumulated on floodplains, while sand often collected in river environments. The regional distribution of horned dinosaurs, duck-billed dinosaurs, Thescelosaurus and Tyrannosaurus rex suggests that these animals used the landscape differently. The study grouped ceratopsians together, so the precise habitat preferences of T. horridus remain uncertain.",
-          "es": "El barro fino solía acumularse en las llanuras aluviales, mientras que la arena se depositaba a menudo en ambientes fluviales. La distribución regional de los dinosaurios con cuernos, los dinosaurios de pico de pato, Thescelosaurus y Tyrannosaurus rex sugiere que estos animales utilizaban el paisaje de distintas maneras. El estudio agrupó a los ceratopsios, por lo que las preferencias de hábitat precisas de T. horridus siguen siendo inciertas."
+          "en": "Fine mud settled on floodplains away from fast water, while sand lined river channels. Because the study grouped horned dinosaurs together, exact habitat preferences for T. horridus alone remain uncertain.",
+          "es": "El barro se acumulaba en llanuras lejos de las corrientes y la arena en los cauces. Al agrupar a todos los ceratópsidos, las preferencias exactas de T. horridus por sí solo siguen siendo inciertas."
         },
         "linkedSpeciesSlugs": [
           "tyrannosaurus-rex"
+        ],
+        "shortTitle": {
+          "en": "Habitat",
+          "es": "Hábitat"
+        },
+        "widgets": [
+          {
+            "id": "triceratops-rock-survey-stat",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "343 fossils",
+              "es": "343 fósiles"
+            },
+            "subtext": {
+              "en": "Rock-type survey in Hell Creek showing horned dinosaurs favored floodplain mudstones over river sands.",
+              "es": "Estudio en Hell Creek que muestra que los ceratópsidos preferían lutitas de llanura frente a arenas fluviales."
+            },
+            "evidenceLevel": "observed"
+          }
         ]
       },
       {
         "id": "triceratops-skull-abundance-record",
         "title": {
-          "en": "Two species in successive rock layers",
-          "es": "Dos especies en capas rocosas sucesivas"
+          "en": "Two species stacked in rock layers",
+          "es": "Dos especies apiladas en la roca"
         },
         "summary": {
-          "en": "The positions of more than fifty Triceratops skulls in Montana's Hell Creek Formation reveal a sequence of changing skull shapes through geological time.",
-          "es": "La ubicación de más de cincuenta cráneos de Triceratops en la Formación Hell Creek de Montana revela una secuencia de cambios en la forma del cráneo a lo largo del tiempo geológico."
+          "en": "More than 50 Montana skulls track evolutionary change through time—T. horridus sits lower in Hell Creek, T. prorsus higher up, with intermediate shapes in between.",
+          "es": "Más de 50 cráneos de Montana registran el cambio evolutivo: T. horridus aparece más abajo en Hell Creek, T. prorsus más arriba y formas intermedias en medio."
         },
         "claims": [
           {
@@ -442,15 +718,81 @@
         ],
         "kind": "fossil_evidence",
         "recoveredSummary": {
-          "en": "Hell Creek skulls document changes in cranial anatomy through successive rock layers, while Lance Formation bonebeds add limb histology data on growth. Evofera retains the curated Smithsonian skull reference USNM V 2100 (Lance Formation, Wyoming) as an unverified legacy catalog link pending structured museum record access.",
-          "es": "Los cráneos de Hell Creek documentan cambios en la anatomía craneal a través de capas rocosas sucesivas, mientras que los lechos óseos de la Formación Lance aportan datos histológicos de huesos de las extremidades sobre el crecimiento. Evofera conserva la referencia craneal curada del Smithsonian USNM V 2100 (Formación Lance, Wyoming) como un vínculo heredado de catálogo no verificado, pendiente de acceso a un registro estructurado del museo."
+          "en": "Hell Creek skulls chart changing proportions across rock layers, while Lance Formation bonebeds preserve limb-bone growth tissue. Our mapped reference skull (USNM V 2100) preserves brow horns, orbits, and frill.",
+          "es": "Los cráneos de Hell Creek trazan cambios a través de los estratos, y los lechos óseos de Lance conservan histología de extremidades. El cráneo de referencia USNM V 2100 conserva cuernos, órbitas y gola."
         },
         "reconstructedSummary": {
-          "en": "The succession of skull shapes offers evidence for evolutionary change, although exact ancestor-descendant versus branching relationships remain open. USNM V 2100 is mapped at generalized Niobrara County centroid precision rather than exact quarry coordinates, and any plaster restoration details remain provisional pending direct museum metadata.",
-          "es": "La sucesión de formas craneales aporta pruebas de cambio evolutivo, aunque siguen abiertas las relaciones exactas entre ancestros y descendientes frente a posibles ramificaciones. USNM V 2100 está ubicado con la precisión del centroide generalizado del condado de Niobrara, no mediante coordenadas exactas de la cantera; cualquier detalle de restauración con yeso sigue siendo provisional, a la espera de metadatos directos del museo."
+          "en": "Whether T. horridus evolved straight into T. prorsus or branched off remains open. USNM V 2100 uses generalized Niobrara County centroid coordinates; plaster snout restorations await direct museum metadata.",
+          "es": "Sigue abierto si T. horridus evolucionó directamente hacia T. prorsus o si se ramificó. USNM V 2100 usa coordenadas generalizadas del condado de Niobrara; los detalles de restauración esperan metadatos del museo."
         },
         "specimenIds": [
           "usnm-2100"
+        ],
+        "shortTitle": {
+          "en": "Fossils",
+          "es": "Fósiles"
+        },
+        "widgets": [
+          {
+            "id": "triceratops-hell-creek-layers",
+            "kind": "stat_callout",
+            "headline": {
+              "en": "50+ skulls",
+              "es": "50+ cráneos"
+            },
+            "subtext": {
+              "en": "Stratigraphically mapped in Montana’s Hell Creek Formation—T. horridus below, intermediates mid-layer, T. prorsus above.",
+              "es": "Ubicados por estrato en Hell Creek (Montana): T. horridus abajo, formas intermedias al centro y T. prorsus arriba."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "id": "triceratops-usnm-2100-note",
+            "kind": "reveal_card",
+            "mode": "bonus_note",
+            "prompt": {
+              "en": "What is original—and what is restored—on USNM V 2100?",
+              "es": "¿Qué es original y qué está restaurado en USNM V 2100?"
+            },
+            "reveal": {
+              "en": "The brow horns, eye sockets, and solid frill are preserved bone; the curated record notes the front snout tip was restored in plaster, pending direct museum metadata.",
+              "es": "Los cuernos frontales, las órbitas y la gola maciza son hueso conservado; el registro indica que la punta del hocico se restauró en yeso, pendiente de metadatos directos del museo."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Smithsonian National Museum of Natural History (NMNH) Catalog Record: USNM V 2100",
+                "url": "https://n2t.net/ark:/65665/3ad1ec3da-127e-400b-aaf9-8ec0a69b36e5"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "heroWidgets": [
+      {
+        "id": "triceratops-adult-skull-vs-human",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How big was an adult skull?",
+          "es": "¿Qué tan grande era un cráneo adulto?"
+        },
+        "metric": "height_m",
+        "subjectMin": 2,
+        "subjectMax": 2,
+        "unit": "m",
+        "referenceObjectKey": "adult_human",
+        "analogyText": {
+          "en": "In the studied sample, adult skulls reached ~2 m long—slightly longer than a typical adult human is tall (~1.7 m), compared with a 38 cm baby skull.",
+          "es": "En la muestra estudiada, los cráneos adultos alcanzaban ~2 m de largo —algo más que la estatura de una persona adulta (~1.7 m)—, frente a los 38 cm de una cría."
+        },
+        "evidenceLevel": "inferred",
+        "citations": [
+          {
+            "label": "Horner and Goodwin, 2006",
+            "url": "https://doi.org/10.1098/rspb.2006.3643",
+            "year": 2006
+          }
         ]
       }
     ]
