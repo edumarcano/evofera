@@ -37,7 +37,7 @@ const BASE_LEGAL_RIGHTS = {
   creator: 'Evofera Test',
   sourceUrl: 'https://example.com/asset',
   attributionRequired: true,
-  attributionText: 'Evofera Test (CC BY 4.0)',
+  attributionText: { en: 'Evofera Test (CC BY 4.0)', es: 'Evofera Test (CC BY 4.0)' },
   derivativesPermitted: true,
 };
 
@@ -244,7 +244,7 @@ describe('Scientific provenance and schema contracts', () => {
       ScientificEvaluationSchema.safeParse({
         status: 'observed',
         verificationState: 'placeholder',
-        evidenceBasis: 'Temporary prototype placeholder',
+        evidenceBasis: { en: 'Temporary prototype placeholder' },
         citations: [{ label: 'Placeholder note' }],
       }).success
     ).toBe(false);
@@ -261,7 +261,7 @@ describe('Scientific provenance and schema contracts', () => {
     expect(
       DatasetLicenseRecordSchema.safeParse({
         id: 'bad-ds',
-        title: 'Bad dataset',
+        title: { en: 'Bad dataset' },
         creators: 'Unknown',
         year: 2025,
         citation: 'Bad citation',
@@ -295,7 +295,7 @@ describe('Scientific provenance and schema contracts', () => {
         scientificEvaluation: {
           status: 'inferred',
           verificationState: 'verified',
-          evidenceBasis: 'Concept art',
+          evidenceBasis: { en: 'Concept art' },
           citations: [{ label: 'Mockup' }],
         },
       }).success
@@ -312,7 +312,7 @@ describe('Scientific provenance and schema contracts', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Concept art',
+          evidenceBasis: { en: 'Concept art' },
           citations: [{ label: 'Mockup' }],
         },
       }).success
@@ -337,7 +337,7 @@ describe('Scientific provenance and schema contracts', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Museum catalog record',
+          evidenceBasis: { en: 'Museum catalog record' },
           citations: [{ label: 'Smithsonian NMNH' }], // missing URL for verified_site
         },
       }).success
@@ -361,7 +361,7 @@ describe('Scientific provenance and schema contracts', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Museum catalog record',
+          evidenceBasis: { en: 'Museum catalog record' },
           citations: [{ label: 'Smithsonian NMNH', url: 'https://www.si.edu/' }],
         },
       }).success
@@ -421,7 +421,7 @@ describe('Scientific provenance and schema contracts', () => {
           scientificEvaluation: {
             status: 'inferred',
             verificationState: 'provisional',
-            evidenceBasis: 'Test',
+            evidenceBasis: { en: 'Test' },
             citations: [{ label: 'Test source' }],
           },
         },
@@ -441,7 +441,7 @@ describe('Scientific provenance and schema contracts', () => {
           scientificEvaluation: {
             status: 'observed',
             verificationState: 'verified',
-            evidenceBasis: 'Morrison Fm. records',
+            evidenceBasis: { en: 'Morrison Fm. records' },
             citations: [{ label: 'PBDB' }],
           },
         },
@@ -506,7 +506,7 @@ describe('Phase 5B Packet 5A: unknown diet category and scoped media/diagnostic 
       scientificEvaluation: {
         status: 'uncertain',
         verificationState: 'provisional',
-        evidenceBasis: 'Active debate over trophic ecology.',
+        evidenceBasis: { en: 'Active debate over trophic ecology.' },
         citations: [{ label: 'Novas et al. 2015' }],
       },
     });
@@ -726,5 +726,43 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
         ],
       }).success
     ).toBe(false);
+  });
+
+  it('localizes evidenceBasis, rightsNotes, attributionText, and DatasetLicenseRecord.title across all bundles and snapshots', () => {
+    const metadataKeys = new Set(['evidenceBasis', 'attributionText', 'rightsNotes']);
+    const bundlesDir = path.join(process.cwd(), 'src', 'content', 'bundles');
+    const bundleFiles = fs.readdirSync(bundlesDir).filter((f) => f.endsWith('.json')).sort();
+    expect(bundleFiles).toHaveLength(8);
+
+    const checkNoPlainMetadataStrings = (node: unknown, pointer: string) => {
+      if (Array.isArray(node)) {
+        node.forEach((item, idx) => checkNoPlainMetadataStrings(item, `${pointer}[${idx}]`));
+        return;
+      }
+      if (!node || typeof node !== 'object') return;
+      for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+        const nextPointer = pointer ? `${pointer}.${key}` : key;
+        if (metadataKeys.has(key)) {
+          expect(typeof value, `${nextPointer} must be LocalizedText`).toBe('object');
+          expect((value as { en?: string }).en?.trim().length, `${nextPointer}.en`).toBeGreaterThan(0);
+          expect((value as { es?: string }).es?.trim().length, `${nextPointer}.es`).toBeGreaterThan(0);
+        } else {
+          checkNoPlainMetadataStrings(value, nextPointer);
+        }
+      }
+    };
+
+    for (const file of bundleFiles) {
+      const bundle = JSON.parse(fs.readFileSync(path.join(bundlesDir, file), 'utf8'));
+      checkNoPlainMetadataStrings(bundle, file);
+    }
+
+    for (const snap of CONTENT_REGISTRY.snapshots) {
+      for (const ds of snap.datasets) {
+        expect(typeof ds.title).toBe('object');
+        expect(ds.title.en.trim().length).toBeGreaterThan(0);
+        expect(ds.title.es?.trim().length).toBeGreaterThan(0);
+      }
+    }
   });
 });

@@ -83,16 +83,23 @@ function buildLegacyMediaFixture(): {
       creator: 'Smithsonian Archive',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Allosaurus_skull.jpg',
       attributionRequired: true,
-      attributionText:
-        'Custom attribution: Smithsonian Archive / NMNH (CC BY 4.0, Wikimedia Commons).',
+      attributionText: {
+        en: 'Custom attribution: Smithsonian Archive / NMNH (CC BY 4.0, Wikimedia Commons).',
+        es: 'Atribución personalizada: Smithsonian Archive / NMNH (CC BY 4.0, Wikimedia Commons).',
+      },
       derivativesPermitted: true,
-      rightsNotes:
-        'Stored locally at /media/species/allosaurus-fragilis.webp; sourceUrl links to the Wikimedia Commons original.',
+      rightsNotes: {
+        en: 'Stored locally at /media/species/allosaurus-fragilis.webp; sourceUrl links to the Wikimedia Commons original.',
+        es: 'Almacenado localmente en /media/species/allosaurus-fragilis.webp; sourceUrl enlaza al original de Wikimedia Commons.',
+      },
     },
     scientificEvaluation: {
       status: 'observed',
       verificationState: 'verified',
-      evidenceBasis: 'Direct photograph of mounted cranial specimen USNM 4734.',
+      evidenceBasis: {
+        en: 'Direct photograph of mounted cranial specimen USNM 4734.',
+        es: 'Fotografía directa del espécimen craneal montado USNM 4734.',
+      },
       citations: [
         {
           label: 'Smithsonian NMNH Specimen Record USNM 4734',
@@ -186,7 +193,7 @@ function buildLegacyMediaFixture(): {
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'provisional',
-        evidenceBasis: 'Morrison fossils.',
+        evidenceBasis: { en: 'Morrison fossils.', es: 'Fósiles de Morrison.' },
         citations: [
           { label: 'Morrison Monograph', url: 'https://example.org/morrison-monograph' },
         ],
@@ -434,8 +441,10 @@ describe('Phase 6 Packet 2: Migration preservation', () => {
     expect(heroAfter?.aspectHint).toBe('landscape');
     expect(heroAfter?.alt.es).toBeTruthy();
     expect(heroAfter?.caption?.es).toBeTruthy();
-    expect(heroAfter?.legalRights.rightsNotes).toBeTruthy();
-    expect(heroAfter?.legalRights.attributionText).toContain('Connor Ashbridge');
+    expect(heroAfter?.legalRights.rightsNotes?.en).toBeTruthy();
+    expect(heroAfter?.legalRights.rightsNotes?.es).toBeTruthy();
+    expect(heroAfter?.legalRights.attributionText.en).toContain('Connor Ashbridge');
+    expect(heroAfter?.legalRights.attributionText.es).toContain('Connor Ashbridge');
     expect(heroAfter?.scientificEvaluation.notes?.es).toBeTruthy();
   });
 
@@ -830,7 +839,10 @@ describe('Phase 6 Packet 2: Migration preservation', () => {
     ).toThrow(/Strict mode/);
 
     const mutatedMedia = structuredClone(fixture.mediaAssets);
-    mutatedMedia[0]!.legalRights.attributionText = 'Tampered Attribution';
+    mutatedMedia[0]!.legalRights.attributionText = {
+      en: 'Tampered Attribution',
+      es: 'Atribución alterada',
+    };
     expect(() =>
       packageAuditedSpeciesBundle({
         draft: fixture.draft,

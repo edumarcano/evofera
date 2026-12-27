@@ -267,7 +267,7 @@ export function SpecimenDetailTabs({
                 <strong className="font-semibold text-[#113536]">
                   {copy.story.drawer.evidenceBasisLabel}:{' '}
                 </strong>
-                {specimen.scientificEvaluation.evidenceBasis}
+                {resolveText(specimen.scientificEvaluation.evidenceBasis, locale)}
               </p>
               {specimen.scientificEvaluation.notes && (
                 <p className="mt-1.5 leading-relaxed text-[#275653]">

@@ -53,7 +53,7 @@ const StrictCitationRefSchema = z.object({
 const StrictScientificEvaluationSchema = z.object({
   status: StrictEvidenceLevelSchema,
   verificationState: StrictVerificationStateSchema,
-  evidenceBasis: z.string(),
+  evidenceBasis: StrictLocalizedTextSchema,
   citations: z.array(StrictCitationRefSchema),
   notes: StrictLocalizedTextSchema.nullable(),
 });
@@ -269,13 +269,13 @@ function mapScientificEvaluation(evalInput: StrictScientificEvaluation) {
   const mapped: {
     status: StrictScientificEvaluation['status'];
     verificationState: StrictScientificEvaluation['verificationState'];
-    evidenceBasis: string;
+    evidenceBasis: { en: string; es?: string };
     citations: Array<{ label: string; url?: string; year?: number }>;
     notes?: { en: string; es?: string };
   } = {
     status: evalInput.status,
     verificationState: evalInput.verificationState,
-    evidenceBasis: evalInput.evidenceBasis.trim(),
+    evidenceBasis: mapLocalizedText(evalInput.evidenceBasis),
     citations: evalInput.citations.map(mapCitationRef),
   };
   if (evalInput.notes) {
@@ -640,7 +640,7 @@ if (isEntrypoint && process.argv.includes('--self-check')) {
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'provisional',
-        evidenceBasis: 'Holotype OUMNH J.12144 postcranial skeleton.',
+        evidenceBasis: { en: 'Holotype OUMNH J.12144 postcranial skeleton.', es: null },
         citations: [
           {
             label: 'von Huene (1923)',
@@ -717,7 +717,7 @@ if (isEntrypoint && process.argv.includes('--self-check')) {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Museum holotype catalog and redescription.',
+          evidenceBasis: { en: 'Museum holotype catalog and redescription.', es: null },
           citations: [
             {
               label: 'Walker (1964)',

@@ -117,7 +117,9 @@ export function ProvenanceModal({
                 className="rounded-xl border border-[#182E2C]/12 bg-white/65 p-3.5 text-xs"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h4 className="font-semibold text-[#113536]">{ds.title}</h4>
+                  <h4 className="font-semibold text-[#113536]">
+                    {resolveText(ds.title, locale)}
+                  </h4>
                   <div className="flex flex-wrap gap-1.5">
                     <EvidenceBadge level={ds.scientificEvaluation.status} locale={locale} />
                     <VerificationBadge

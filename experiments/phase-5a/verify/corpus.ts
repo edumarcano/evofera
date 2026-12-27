@@ -148,8 +148,9 @@ function buildTrexFaultedItem(): VerificationCorpusItem {
       scientificEvaluation: {
         status: 'inferred',
         verificationState: 'provisional',
-        evidenceBasis:
-          'Synthesis of Hell Creek studies, histological growth research, and museum specimen records.',
+        evidenceBasis: {
+          en: 'Synthesis of Hell Creek studies, histological growth research, and museum specimen records.',
+        },
         citations: [
           {
             label: 'Field Museum specimen record, FMNH PR 2081',
@@ -352,7 +353,7 @@ function buildTrexFaultedItem(): VerificationCorpusItem {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Museum specimen record.',
+          evidenceBasis: { en: 'Museum specimen record.' },
           citations: [
             {
               label: 'Field Museum specimen record, FMNH PR 2081',
@@ -450,7 +451,7 @@ function buildSpinosaurusFaultedItem(): VerificationCorpusItem {
       scientificEvaluation: {
         status: 'inferred',
         verificationState: 'provisional',
-        evidenceBasis: 'Neotype description and tail biomechanics literature.',
+        evidenceBasis: { en: 'Neotype description and tail biomechanics literature.' },
         citations: [
           {
             label: 'Ibrahim et al. 2014, Semiaquatic adaptations in a giant predatory dinosaur',
@@ -593,7 +594,7 @@ function buildSpinosaurusFaultedItem(): VerificationCorpusItem {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Neotype description in Ibrahim et al. 2014.',
+          evidenceBasis: { en: 'Neotype description in Ibrahim et al. 2014.' },
           citations: [
             {
               label: 'Ibrahim et al. 2014',
@@ -677,7 +678,7 @@ function buildMetriacanthosaurusFaultedItem(): VerificationCorpusItem {
       scientificEvaluation: {
         status: 'inferred',
         verificationState: 'provisional',
-        evidenceBasis: 'Holotype OUM J.12144 and Walker 1964 redescription.',
+        evidenceBasis: { en: 'Holotype OUM J.12144 and Walker 1964 redescription.' },
         citations: [
           {
             label: 'Walker 1964, original genus assignment',
@@ -813,7 +814,7 @@ function buildMetriacanthosaurusFaultedItem(): VerificationCorpusItem {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Museum record.',
+          evidenceBasis: { en: 'Museum record.' },
           citations: [
             {
               label: 'Oxford University Museum specimen record, OUM J.12144/17',
@@ -907,8 +908,9 @@ function buildMetriacanthosaurusControlItem(): VerificationCorpusItem {
         scientificEvaluation: {
           status: 'inferred',
           verificationState: 'provisional',
-          evidenceBasis:
-            'The taxon is based on the partial postcranial holotype OUM J.12144 from Jordan Cliff, Dorset.',
+          evidenceBasis: {
+            en: 'The taxon is based on the partial postcranial holotype OUM J.12144 from Jordan Cliff, Dorset.',
+          },
           citations: [
             {
               label: 'Walker 1964, original genus assignment',
@@ -1096,7 +1098,7 @@ function buildMetriacanthosaurusControlItem(): VerificationCorpusItem {
           scientificEvaluation: {
             status: 'observed',
             verificationState: 'provisional',
-            evidenceBasis: 'Oxford museum catalog and Martill 1988 review.',
+            evidenceBasis: { en: 'Oxford museum catalog and Martill 1988 review.' },
             citations: [
               {
                 label: 'Oxford University Museum of Natural History, OUM J.12144/17',

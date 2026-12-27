@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "b8b27d72479197c9b055b69720e12d85ecb355092fef58b8c249d0ed0a590f00",
+  "localizedBundleDigest": "252ce4d1c3a99fd990156143bb3c248c7c17927df3083f6827c63c00718aa4b2",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -42,7 +42,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "Morrison Formation occurrence records and published skeletal descriptions support the species identification and preserved armor. Comparative cranial anatomy supports inferred herbivory. The 2008 revision provides historical context for stegosaur anatomy, while the 2015 description explicitly identifies the Wyoming specimen as Stegosaurus stenops.",
+      "evidenceBasis": {
+        "en": "Morrison Formation occurrence records and published skeletal descriptions support the species identification and preserved armor. Comparative cranial anatomy supports inferred herbivory. The 2008 revision provides historical context for stegosaur anatomy, while the 2015 description explicitly identifies the Wyoming specimen as Stegosaurus stenops.",
+        "es": "Los registros de aparición en la Formación Morrison y las descripciones esqueléticas publicadas respaldan la identificación de la especie y la armadura preservada. La anatomía craneal comparativa respalda la herbivoría inferida. La revisión de 2008 proporciona contexto histórico para la anatomía de los estegosaurios, mientras que la descripción de 2015 identifica explícitamente al espécimen de Wyoming como Stegosaurus stenops."
+      },
       "citations": [
         {
           "label": "Maidment et al., 2008",
@@ -555,7 +558,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "PBDB specimen record 18740 associates USNM 4934 with the Colorado Morrison Formation. The 2015 skeletal description identifies the holotype, and Galton reports the articulated Garden Park skeleton and its 17 plates. The numerical age interval belongs to the PBDB collection record.",
+        "evidenceBasis": {
+          "en": "PBDB specimen record 18740 associates USNM 4934 with the Colorado Morrison Formation. The 2015 skeletal description identifies the holotype, and Galton reports the articulated Garden Park skeleton and its 17 plates. The numerical age interval belongs to the PBDB collection record.",
+          "es": "El registro de espécimen 18740 de PBDB asocia USNM 4934 con la Formación Morrison en Colorado. La descripción esquelética de 2015 identifica el holotipo y Galton informa sobre el esqueleto articulado de Garden Park y sus 17 placas. El intervalo de edad numérica pertenece al registro de colección de PBDB."
+        },
         "citations": [
           {
             "label": "Paleobiology Database (2026). Specimen record 18740, USNM 4934.",
@@ -614,7 +620,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "The full 2015 description explicitly identifies NHMUK PV R36730 as Stegosaurus stenops and places its discovery near Shell in the probable middle Morrison Formation. Its inferred Tithonian age is represented using International Commission on Stratigraphy stage boundaries. The competing armor interpretations distinguish recovered material from the proposed additional plate.",
+        "evidenceBasis": {
+          "en": "The full 2015 description explicitly identifies NHMUK PV R36730 as Stegosaurus stenops and places its discovery near Shell in the probable middle Morrison Formation. Its inferred Tithonian age is represented using International Commission on Stratigraphy stage boundaries. The competing armor interpretations distinguish recovered material from the proposed additional plate.",
+          "es": "La descripción completa de 2015 identifica explícitamente NHMUK PV R36730 como Stegosaurus stenops y sitúa su hallazgo cerca de Shell, probablemente en la parte media de la Formación Morrison. Su edad Titoniense inferida se representa usando los límites de piso de la Comisión Internacional de Estratigrafía. Las interpretaciones en debate sobre la armadura distinguen el material recuperado de la placa adicional propuesta."
+        },
         "citations": [
           {
             "label": "Maidment et al., 2015",
@@ -669,13 +678,19 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://doi.org/10.1371/journal.pone.0138352",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Maidment et al. (2015) NHMUK PV R36730 (\"Sophie\") & USNM PAL 4934.",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Maidment et al. (2015) NHMUK PV R36730 (\"Sophie\") & USNM PAL 4934.",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: Maidment et al. (2015), NHMUK PV R36730 (\"Sophie\") y USNM PAL 4934."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration reflecting alternating diamond-shaped dorsal plates and four caudal osteoderm spikes documented in Stegosaurus stenops.",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration reflecting alternating diamond-shaped dorsal plates and four caudal osteoderm spikes documented in Stegosaurus stenops.",
+          "es": "Ilustración conceptual provisional guiada por referencias que refleja las placas dorsales alternas en forma de diamante y las cuatro púas caudales de osteodermo documentadas en Stegosaurus stenops."
+        },
         "citations": [
           {
             "label": "Maidment, S. C. R., Brassey, C., & Barrett, P. M. (2015). The postcranial skeleton of an exceptionally complete individual of the plated dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A. PLOS ONE, 10(10), e0138352.",

@@ -72,7 +72,10 @@ export const TRIASSIC_230MA_SNAPSHOT: PaleoSnapshotRecord = {
   datasets: [
     {
       id: 'paleomap-paleodem-map46',
-      title: 'PALEOMAP Paleodigital Elevation Models (Map 46 · 6 arc-minute)',
+      title: {
+        en: 'PALEOMAP Paleodigital Elevation Models (Map 46 · 6 arc-minute)',
+        es: 'Modelos Paleodigitales de Elevación PALEOMAP (Mapa 46 · 6 minutos de arco)',
+      },
       creators: 'Christopher R. Scotese & Nicky M. Wright',
       year: 2018,
       citation:
@@ -97,7 +100,10 @@ export const TRIASSIC_230MA_SNAPSHOT: PaleoSnapshotRecord = {
     },
     {
       id: 'paleomap-coastlines-230ma-v7',
-      title: 'PaleoMAP PaleoCoastlines Data v7 (230Ma_CS_v7 & 230Ma_CM_v7)',
+      title: {
+        en: 'PaleoMAP PaleoCoastlines Data v7 (230Ma_CS_v7 & 230Ma_CM_v7)',
+        es: 'Datos PaleoMAP PaleoCoastlines v7 (230Ma_CS_v7 y 230Ma_CM_v7)',
+      },
       creators: 'Ádám T. Kocsis & Christopher R. Scotese',
       year: 2021,
       citation:

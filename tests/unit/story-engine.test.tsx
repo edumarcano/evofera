@@ -257,7 +257,7 @@ describe('StoryChapterRenderer & EvidenceDrawer', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Museum specimen record',
+          evidenceBasis: { en: 'Museum specimen record' },
           citations: [{ label: 'Smithsonian NMNH', url: 'https://www.si.edu/' }],
         },
       }),

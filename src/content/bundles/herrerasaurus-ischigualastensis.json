@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "8b034f24065eb59220d786907db8f93ff9f6026ac0dba7cd950df16ccaa19a0c",
-  "localizedBundleDigest": "b715511ef3bc52c3662f875d4fa39332faf3250e2fa5ec771e26bb4e8e997b36",
+  "localizedBundleDigest": "f7110db1301c4144d2460efff025710134e4f87cb1d0da1e5e70367848629e3b",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -42,7 +42,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "Published skeletal evidence supports the interpretation of Herrerasaurus as a bipedal predator with short, specialized forelimbs. PBDB records establish its Argentine Ischigualasto occurrence and provide the broad age window used here. The regional chronology supports inclusion in the 230 Ma snapshot.",
+      "evidenceBasis": {
+        "en": "Published skeletal evidence supports the interpretation of Herrerasaurus as a bipedal predator with short, specialized forelimbs. PBDB records establish its Argentine Ischigualasto occurrence and provide the broad age window used here. The regional chronology supports inclusion in the 230 Ma snapshot.",
+        "es": "La evidencia esquelética publicada respalda la interpretación de Herrerasaurus como un depredador bípedo con extremidades anteriores cortas y especializadas. Los registros de PBDB establecen su aparición en Ischigualasto, Argentina, y proporcionan la ventana temporal amplia usada aquí. La cronología regional respalda su inclusión en el corte de 230 Ma."
+      },
       "citations": [
         {
           "label": "Sereno and Novas, 1992",
@@ -470,7 +473,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "The supplied verification report identifies PBDB specimen lead 61827 as a humerus record for PVSJ 407. Its locality, coordinates, repository and age fields are unavailable. Formation and age here provide taxon-level context inherited from the occurrence dataset. The curated repository attribution awaits independent confirmation.",
+        "evidenceBasis": {
+          "en": "The supplied verification report identifies PBDB specimen lead 61827 as a humerus record for PVSJ 407. Its locality, coordinates, repository and age fields are unavailable. Formation and age here provide taxon-level context inherited from the occurrence dataset. The curated repository attribution awaits independent confirmation.",
+          "es": "El informe de verificación suministrado identifica el registro de espécimen 61827 de PBDB como un húmero de PVSJ 407. Sus campos de localidad, coordenadas, repositorio y edad no están disponibles. La formación y la edad aportan aquí contexto a nivel de taxón heredado del conjunto de apariciones. La atribución curada del repositorio aguarda confirmación independiente."
+        },
         "citations": [
           {
             "label": "Paleobiology Database. Specimen record 61827, PVSJ 407.",
@@ -516,13 +522,19 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://doi.org/10.1126/science.258.5085.1137",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno & Novas (1992) PVSJ 407 cranial & postcranial descriptions.",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno & Novas (1992) PVSJ 407 cranial & postcranial descriptions.",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: descripciones craneales y postcraneales de PVSJ 407 de Sereno & Novas (1992)."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration grounded in PVSJ 407 skeletal proportions, intramandibular jaw joint, and grasping manual claws.",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration grounded in PVSJ 407 skeletal proportions, intramandibular jaw joint, and grasping manual claws.",
+          "es": "Ilustración conceptual provisional guiada por referencias basada en las proporciones esqueléticas de PVSJ 407, la articulación mandibular intramandibular y las garras prensiles de la mano."
+        },
         "citations": [
           {
             "label": "Sereno, P. C., & Novas, F. E. (1992). The complete skull and skeleton of an early dinosaur. Science, 258(5085), 1137–1140.",

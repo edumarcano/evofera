@@ -363,7 +363,7 @@ export function buildStrictDraftForPrompt(prompt: string): StrictSynthesisDraft 
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'provisional',
-        evidenceBasis: 'PBDB occurrences and open literature.',
+        evidenceBasis: { en: 'PBDB occurrences and open literature.', es: null },
         citations: [cit],
         notes: null,
       },
@@ -437,7 +437,7 @@ export function buildStrictDraftForPrompt(prompt: string): StrictSynthesisDraft 
             scientificEvaluation: {
               status: 'observed',
               verificationState: 'provisional',
-              evidenceBasis: 'Museum specimen record.',
+              evidenceBasis: { en: 'Museum specimen record.', es: null },
               citations: [cit],
               notes: null,
             },
@@ -525,6 +525,7 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
       quickStats: Array<{ label: string; value: string; analogy: string | null }> | null;
       distinguishingFeature: string;
       ecologicalSummary: string;
+      scientificEvaluationEvidenceBasis: string;
       scientificEvaluationNotes: string | null;
     };
     story: {
@@ -609,12 +610,16 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
       preservedMaterial: string;
       reconstructedNote: string;
       revealsNote: string;
+      scientificEvaluationEvidenceBasis: string;
       scientificEvaluationNotes: string | null;
     }>;
     mediaAssets: Array<{
       id: string;
       alt: string;
       caption: string | null;
+      attributionText: string;
+      rightsNotes: string | null;
+      scientificEvaluationEvidenceBasis: string;
       scientificEvaluationNotes: string | null;
     }>;
   };
@@ -725,6 +730,9 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
         : null,
       distinguishingFeature: translateKeepUnits(payload.summary.distinguishingFeature),
       ecologicalSummary: translateKeepUnits(payload.summary.ecologicalSummary),
+      scientificEvaluationEvidenceBasis: translateKeepUnits(
+        payload.summary.scientificEvaluationEvidenceBasis
+      ),
       scientificEvaluationNotes: payload.summary.scientificEvaluationNotes
         ? translateKeepUnits(payload.summary.scientificEvaluationNotes)
         : null,
@@ -806,6 +814,9 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
       preservedMaterial: translateKeepUnits(sp.preservedMaterial),
       reconstructedNote: translateKeepUnits(sp.reconstructedNote),
       revealsNote: translateKeepUnits(sp.revealsNote),
+      scientificEvaluationEvidenceBasis: translateKeepUnits(
+        sp.scientificEvaluationEvidenceBasis
+      ),
       scientificEvaluationNotes: sp.scientificEvaluationNotes
         ? translateKeepUnits(sp.scientificEvaluationNotes)
         : null,
@@ -814,6 +825,11 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
       id: m.id,
       alt: translateKeepUnits(m.alt),
       caption: m.caption ? translateKeepUnits(m.caption) : null,
+      attributionText: translateKeepUnits(m.attributionText),
+      rightsNotes: m.rightsNotes ? translateKeepUnits(m.rightsNotes) : null,
+      scientificEvaluationEvidenceBasis: translateKeepUnits(
+        m.scientificEvaluationEvidenceBasis
+      ),
       scientificEvaluationNotes: m.scientificEvaluationNotes
         ? translateKeepUnits(m.scientificEvaluationNotes)
         : null,

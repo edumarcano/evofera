@@ -815,7 +815,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'provisional',
-          evidenceBasis: 'Morrison fossils.',
+          evidenceBasis: { en: 'Morrison fossils.', es: 'Fósiles de Morrison.' },
           citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
         },
       },
@@ -860,7 +860,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
           scientificEvaluation: {
             status: 'observed' as const,
             verificationState: 'provisional' as const,
-            evidenceBasis: 'PBDB',
+            evidenceBasis: { en: 'PBDB', es: 'PBDB' },
             citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
           },
         },
@@ -904,7 +904,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
     const genusAsset = assets.find((a) => a.id === 'genus-silhouette')!;
     expect(genusAsset.scientificEvaluation.status).toBe('inferred');
     expect(genusAsset.caption?.en).toMatch(/genus-level representative/i);
-    expect(genusAsset.scientificEvaluation.evidenceBasis).toMatch(/genus-level/i);
+    expect(genusAsset.scientificEvaluation.evidenceBasis.en).toMatch(/genus-level/i);
 
     const badHeroDraft = structuredClone(validDraft);
     badHeroDraft.summary.heroMediaId = 'genus-silhouette';
@@ -1320,7 +1320,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
         scientificEvaluation: {
           status: 'inferred',
           verificationState: 'provisional',
-          evidenceBasis: 'Morrison literature.',
+          evidenceBasis: { en: 'Morrison literature.', es: 'Literatura de Morrison.' },
           citations: [{ label: 'Morrison Monograph', url: 'https://example.org/paper' }],
         },
       },
@@ -1346,7 +1346,7 @@ describe('Phase 5B Packet 5 & 6: Workflows & CLI Offline Suite', () => {
         verificationState: 'provisional',
       },
     });
-    expect(mapAssets[0]!.scientificEvaluation.evidenceBasis).toContain('distribution/range map');
+    expect(mapAssets[0]!.scientificEvaluation.evidenceBasis.en).toContain('distribution/range map');
 
     // Run add_species end-to-end with heroMediaId: null and silhouetteMediaId: null (mediaAssets: [])
     const root = makeTempDir('evofera-wf-empty-media-');

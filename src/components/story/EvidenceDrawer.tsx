@@ -120,7 +120,7 @@ export function EvidenceDrawer({
                 <strong className="font-semibold text-[#113536]">
                   {copy.story.drawer.evidenceBasisLabel}:{' '}
                 </strong>
-                {scientificEvaluation.evidenceBasis}
+                {resolveText(scientificEvaluation.evidenceBasis, locale)}
               </p>
               {scientificEvaluation.notes && (
                 <p className="leading-relaxed text-[#275653]">
@@ -213,7 +213,7 @@ export function EvidenceDrawer({
                     <dt className="inline font-semibold text-[#113536]">
                       {copy.story.drawer.attributionLabel}:{' '}
                     </dt>
-                    <dd className="inline">{media.legalRights.attributionText}</dd>
+                    <dd className="inline">{resolveText(media.legalRights.attributionText, locale)}</dd>
                   </div>
                 </dl>
                 <p className="mt-2 text-[#275653]">
@@ -223,7 +223,7 @@ export function EvidenceDrawer({
                 </p>
                 {media.legalRights.rightsNotes && (
                   <p className="mt-1.5 leading-relaxed text-[#275653]">
-                    {media.legalRights.rightsNotes}
+                    {resolveText(media.legalRights.rightsNotes, locale)}
                   </p>
                 )}
                 <a
@@ -258,7 +258,7 @@ export function EvidenceDrawer({
                   />
                 </div>
                 <p className="mt-2 leading-relaxed text-[#182E2C]">
-                  {media.scientificEvaluation.evidenceBasis}
+                  {resolveText(media.scientificEvaluation.evidenceBasis, locale)}
                 </p>
                 {media.scientificEvaluation.notes && (
                   <p className="mt-1.5 leading-relaxed text-[#275653]">
@@ -313,7 +313,7 @@ export function EvidenceDrawer({
                 <strong className="font-semibold text-[#113536]">
                   {copy.story.drawer.attributionLabel}:{' '}
                 </strong>
-                {silhouetteMedia.legalRights.attributionText}
+                {resolveText(silhouetteMedia.legalRights.attributionText, locale)}
               </p>
               <a
                 href={silhouetteMedia.legalRights.sourceUrl}

@@ -151,9 +151,11 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   );
   // Expand dark-surface Evidence & Credits citations to verify >= 44x44 citation link touch targets
   await page.click('[data-testid="species-evidence-toggle-tyrannosaurus-rex"]');
-  await expect(
-    page.locator('[data-testid="species-evidence-panel-tyrannosaurus-rex"]')
-  ).toBeVisible();
+  const evidencePanel = page.locator('[data-testid="species-evidence-panel-tyrannosaurus-rex"]');
+  await expect(evidencePanel).toBeVisible();
+  await expect(evidencePanel).toContainText('El agregado suministrado de PBDB informa 70 apariciones');
+  await expect(evidencePanel).toContainText('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
+  await expect(evidencePanel).not.toContainText('[object Object]');
   await assertLayoutAndTargets(page, isMobile);
 
   // 4. /species/tyrannosaurus-rex with ?locale=es + EvidenceDrawer
@@ -168,6 +170,11 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   const evidenceDrawer = page.locator('[data-testid="evidence-drawer"]');
   await expect(evidenceDrawer).toBeVisible();
   await expect(evidenceDrawer).toContainText('Evidencia y procedencia de medios');
+  await expect(evidenceDrawer).toContainText('El agregado suministrado de PBDB informa 70 apariciones');
+  await expect(evidenceDrawer).toContainText('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
+  await expect(evidenceDrawer).toContainText('Almacenado en /media/species/tyrannosaurus-rex.webp como ilustración conceptual provisional');
+  await expect(evidenceDrawer).toContainText('Richard Rich vía PhyloPic (CC0 1.0 Public Domain Dedication).');
+  await expect(evidenceDrawer).not.toContainText('[object Object]');
   await page.click('[data-testid="close-evidence-drawer-btn"]');
   await expect(evidenceDrawer).toBeHidden();
   await assertLayoutAndTargets(page, isMobile);
@@ -213,6 +220,13 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page.locator('[data-testid="about-provenance-directory"]')).toContainText(
     'Fuentes, licencias y estándares de evidencia'
   );
+  await expect(page.locator('[data-testid="about-snapshots-section"]')).toContainText(
+    'Modelos Paleodigitales de Elevación PALEOMAP (Mapa 17'
+  );
+  await expect(page.locator('[data-testid="about-media-section"]')).toContainText(
+    'revisado por FunkMonk (CC BY-SA 3.0)'
+  );
+  await expect(page.locator('main')).not.toContainText('[object Object]');
   await assertLayoutAndTargets(page, isMobile);
 
   await page.click('[data-testid="locale-btn-en"]');

@@ -53,9 +53,9 @@ export const LegalRightsSchema = z.object({
   creator: z.string().min(1),
   sourceUrl: z.string().url(),
   attributionRequired: z.boolean(),
-  attributionText: z.string().min(1),
+  attributionText: LocalizedTextSchema,
   derivativesPermitted: z.boolean(),
-  rightsNotes: z.string().min(1).optional(),
+  rightsNotes: LocalizedTextSchema.optional(),
 });
 export type LegalRights = z.infer<typeof LegalRightsSchema>;
 
@@ -70,7 +70,7 @@ export const ScientificEvaluationSchema = z
   .object({
     status: EvidenceLevelSchema,
     verificationState: VerificationStateSchema,
-    evidenceBasis: z.string().min(1),
+    evidenceBasis: LocalizedTextSchema,
     citations: z.array(CitationRefSchema).min(1),
     notes: LocalizedTextSchema.optional(),
   })
@@ -122,7 +122,7 @@ export type MediaAssetRecord = z.infer<typeof MediaAssetRecordSchema>;
 
 export const DatasetLicenseRecordSchema = z.object({
   id: z.string().min(1),
-  title: z.string().min(1),
+  title: LocalizedTextSchema,
   creators: z.string().min(1),
   year: z.number().int().min(1900).max(2100),
   citation: z.string().min(1),

@@ -80,6 +80,11 @@ function collectMissingSpanishPaths(
   );
   checkLocalizedEs(summary.ecologicalSummary, 'summary.ecologicalSummary', missing);
   checkLocalizedEs(
+    summary.scientificEvaluation.evidenceBasis,
+    'summary.scientificEvaluation.evidenceBasis',
+    missing
+  );
+  checkLocalizedEs(
     summary.scientificEvaluation.notes,
     'summary.scientificEvaluation.notes',
     missing
@@ -188,6 +193,11 @@ function collectMissingSpanishPaths(
     checkLocalizedEs(spec.reconstructedNote, `${base}.reconstructedNote`, missing);
     checkLocalizedEs(spec.revealsNote, `${base}.revealsNote`, missing);
     checkLocalizedEs(
+      spec.scientificEvaluation.evidenceBasis,
+      `${base}.scientificEvaluation.evidenceBasis`,
+      missing
+    );
+    checkLocalizedEs(
       spec.scientificEvaluation.notes,
       `${base}.scientificEvaluation.notes`,
       missing
@@ -198,6 +208,21 @@ function collectMissingSpanishPaths(
     const base = `mediaAssets[${mi}]`;
     checkLocalizedEs(asset.alt, `${base}.alt`, missing);
     checkLocalizedEs(asset.caption, `${base}.caption`, missing);
+    checkLocalizedEs(
+      asset.legalRights.attributionText,
+      `${base}.legalRights.attributionText`,
+      missing
+    );
+    checkLocalizedEs(
+      asset.legalRights.rightsNotes,
+      `${base}.legalRights.rightsNotes`,
+      missing
+    );
+    checkLocalizedEs(
+      asset.scientificEvaluation.evidenceBasis,
+      `${base}.scientificEvaluation.evidenceBasis`,
+      missing
+    );
     checkLocalizedEs(
       asset.scientificEvaluation.notes,
       `${base}.scientificEvaluation.notes`,

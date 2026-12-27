@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "ec32d89dd24e446c0146b914af1643eb030adf7ec71063e67198a464cd8e873f",
-  "localizedBundleDigest": "ccf77c6ce76222140840b968c663473a21948998d716ff0be966911d2f889b96",
+  "localizedBundleDigest": "e61b83d6f0bee331f112aea7283b81bb4b5a81e9e92962847bff73ef73ffc8d9",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -43,7 +43,10 @@
     "scientificEvaluation": {
       "status": "inferred",
       "verificationState": "provisional",
-      "evidenceBasis": "The taxonomic revision identifies late Maastrichtian edmontosaurs from western North America as E. annectens and places them among large herbivores. The independent PBDB aggregate reports 30 occurrences in the United States and Canada, including records from the Hell Creek, Lance and Frenchman formations. One age outlier is flagged in the dossier. Formation-specific counts and the identity of the outlier cannot be independently established from the aggregate. Dental studies support herbivory, and regional fossil distributions inform habitat interpretations.",
+      "evidenceBasis": {
+        "en": "The taxonomic revision identifies late Maastrichtian edmontosaurs from western North America as E. annectens and places them among large herbivores. The independent PBDB aggregate reports 30 occurrences in the United States and Canada, including records from the Hell Creek, Lance and Frenchman formations. One age outlier is flagged in the dossier. Formation-specific counts and the identity of the outlier cannot be independently established from the aggregate. Dental studies support herbivory, and regional fossil distributions inform habitat interpretations.",
+        "es": "La revisión taxonómica identifica a los edmontosaurios del Maastrichtiense tardío del oeste de Norteamérica como E. annectens y los sitúa entre los grandes herbívoros. El agregado independiente de PBDB informa 30 apariciones en Estados Unidos y Canadá, incluidos registros de las formaciones Hell Creek, Lance y Frenchman. Un valor atípico de edad está señalado en el dossier. Los recuentos por formación y la identidad del valor atípico no pueden establecerse independientemente a partir del agregado. Los estudios dentales respaldan la herbivoría y las distribuciones fósiles regionales informan las interpretaciones de hábitat."
+      },
       "citations": [
         {
           "label": "Campione and Evans, 2011",
@@ -837,7 +840,10 @@
       "scientificEvaluation": {
         "status": "uncertain",
         "verificationState": "provisional",
-        "evidenceBasis": "Drumheller and colleagues document NDGS 2000 as Edmontosaurus sp. from approximately 25 m below the Cretaceous–Paleogene boundary in the Hell Creek Formation. Its association with E. annectens is a contextual inference based on the regional taxonomic record.",
+        "evidenceBasis": {
+          "en": "Drumheller and colleagues document NDGS 2000 as Edmontosaurus sp. from approximately 25 m below the Cretaceous–Paleogene boundary in the Hell Creek Formation. Its association with E. annectens is a contextual inference based on the regional taxonomic record.",
+          "es": "Drumheller y colegas documentan NDGS 2000 como Edmontosaurus sp. aproximadamente a 25 m por debajo del límite Cretácico–Paleógeno en la Formación Hell Creek. Su asociación con E. annectens es una inferencia contextual basada en el registro taxonómico regional."
+        },
         "citations": [
           {
             "label": "Drumheller et al., 2022",
@@ -891,7 +897,10 @@
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
-        "evidenceBasis": "The AMNH catalog (AMNH FR 5060, specimen_id=47798; direct AMNH web link returns HTTP 403 to automated fetchers) confirms the specimen number, collector, Lance Formation locality, Maastrichtian age and skeletal inventory listing the tail, tibia, fibula and feet as missing. Its preferred identification is Edmontosaurus sp. Campione and Evans (2011) refer AMNH 5060 to E. annectens.",
+        "evidenceBasis": {
+          "en": "The AMNH catalog (AMNH FR 5060, specimen_id=47798; direct AMNH web link returns HTTP 403 to automated fetchers) confirms the specimen number, collector, Lance Formation locality, Maastrichtian age and skeletal inventory listing the tail, tibia, fibula and feet as missing. Its preferred identification is Edmontosaurus sp. Campione and Evans (2011) refer AMNH 5060 to E. annectens.",
+          "es": "El catálogo de AMNH (AMNH FR 5060, specimen_id=47798; el enlace web directo de AMNH devuelve HTTP 403 a los recolectores automatizados) confirma el número de espécimen, el colector, la localidad en la Formación Lance, la edad Maastrichtiense y el inventario esquelético que enumera la cola, la tibia, el peroné y los pies como ausentes. Su identificación preferida es Edmontosaurus sp. Campione y Evans (2011) refieren AMNH 5060 a E. annectens."
+        },
         "citations": [
           {
             "label": "Campione and Evans, 2011",
@@ -927,14 +936,23 @@
         "creator": "Evofera Concept Illustration (Reference-Guided)",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png",
         "attributionRequired": true,
-        "attributionText": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, Edmontosaurus annectens reconstruction (CC BY 4.0, Wikimedia Commons).",
+        "attributionText": {
+          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, Edmontosaurus annectens reconstruction (CC BY 4.0, Wikimedia Commons).",
+          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); referencia de perfil anatómico: Connor Ashbridge, reconstrucción de Edmontosaurus annectens (CC BY 4.0, Wikimedia Commons)."
+        },
         "derivativesPermitted": true,
-        "rightsNotes": "Stored at /media/species/edmontosaurus-annectens.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions."
+        "rightsNotes": {
+          "en": "Stored at /media/species/edmontosaurus-annectens.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.",
+          "es": "Almacenado en /media/species/edmontosaurus-annectens.webp como ilustración conceptual provisional guiada por referencias; sourceUrl cita la referencia anatómica de licencia abierta empleada para las proporciones."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
-        "evidenceBasis": "Provisional reference-guided concept illustration grounded in Edmontosaurus annectens cranial proportions and preserved integument envelopes (tuberculate scales and midline ridge).",
+        "evidenceBasis": {
+          "en": "Provisional reference-guided concept illustration grounded in Edmontosaurus annectens cranial proportions and preserved integument envelopes (tuberculate scales and midline ridge).",
+          "es": "Ilustración conceptual provisional guiada por referencias basada en las proporciones craneales de Edmontosaurus annectens y en las envolturas de tegumento preservadas (escamas tuberculadas y cresta de la línea media)."
+        },
         "citations": [
           {
             "label": "Campione, N. E., & Evans, D. C. (2011). Cranial growth and variation in edmontosaurs (Dinosauria: Hadrosauridae): implications for latest Cretaceous megaherbivore diversity in North America. PLOS ONE, 6(9), e25186.",
@@ -973,13 +991,19 @@
         "creator": "artrociraptor",
         "sourceUrl": "https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543",
         "attributionRequired": false,
-        "attributionText": "artrociraptor via PhyloPic (CC0 1.0 Public Domain Dedication).",
+        "attributionText": {
+          "en": "artrociraptor via PhyloPic (CC0 1.0 Public Domain Dedication).",
+          "es": "artrociraptor vía PhyloPic (CC0 1.0 Public Domain Dedication)."
+        },
         "derivativesPermitted": true
       },
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "verified",
-        "evidenceBasis": "Verified PhyloPic v2 taxonomic silhouette assigned to Edmontosaurus annectens (build 564).",
+        "evidenceBasis": {
+          "en": "Verified PhyloPic v2 taxonomic silhouette assigned to Edmontosaurus annectens (build 564).",
+          "es": "Silueta taxonómica verificada de PhyloPic v2 asignada a Edmontosaurus annectens (build 564)."
+        },
         "citations": [
           {
             "label": "PhyloPic: Edmontosaurus annectens silhouette by artrociraptor (CC0 1.0)",

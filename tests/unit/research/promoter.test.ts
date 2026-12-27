@@ -100,13 +100,16 @@ function buildPromotionFixture(options: {
             creator: 'Museum Archive',
             sourceUrl: 'https://commons.wikimedia.org/wiki/File:Daspletosaurus.jpg',
             attributionRequired: true,
-            attributionText: 'Museum Archive (CC BY 4.0)',
+            attributionText: { en: 'Museum Archive (CC BY 4.0)', es: 'Museum Archive (CC BY 4.0)' },
             derivativesPermitted: true,
           },
           scientificEvaluation: {
             status: 'observed',
             verificationState: 'provisional',
-            evidenceBasis: 'Wikimedia Commons photograph.',
+            evidenceBasis: {
+              en: 'Wikimedia Commons photograph.',
+              es: 'Fotografía de Wikimedia Commons.',
+            },
             citations: [
               {
                 label: 'Wikimedia Commons',

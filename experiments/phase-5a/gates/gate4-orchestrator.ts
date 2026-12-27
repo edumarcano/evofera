@@ -133,13 +133,13 @@ export async function runGate4(options: Gate4Options = {}) {
         creator: 'Wikimedia Commons Contributor',
         sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_FMNH_PR_2081.jpg',
         attributionRequired: true,
-        attributionText: 'Wikimedia Commons Contributor (CC BY-SA 4.0)',
+        attributionText: { en: 'Wikimedia Commons Contributor (CC BY-SA 4.0)' },
         derivativesPermitted: true,
       },
       scientificEvaluation: {
         status: 'observed',
         verificationState: 'provisional',
-        evidenceBasis: 'FMNH PR 2081 specimen photograph metadata',
+        evidenceBasis: { en: 'FMNH PR 2081 specimen photograph metadata' },
         citations: [
           {
             label: 'FMNH PR 2081 specimen record',

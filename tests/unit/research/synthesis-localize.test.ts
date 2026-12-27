@@ -192,7 +192,7 @@ function makeStrictDraft(
       scientificEvaluation: {
         status: 'inferred',
         verificationState: 'provisional',
-        evidenceBasis: 'Partial holotype skull and postcranial elements.',
+        evidenceBasis: { en: 'Partial holotype skull and postcranial elements.', es: null },
         citations: [
           {
             label: 'Brusatte et al. (2009)',
@@ -346,7 +346,7 @@ function makeUnmappedSpecimen(): StrictSynthesisDraft['specimens'][number] {
     scientificEvaluation: {
       status: 'observed',
       verificationState: 'provisional',
-      evidenceBasis: 'Holotype catalog description.',
+      evidenceBasis: { en: 'Holotype catalog description.', es: null },
       citations: [
         {
           label: 'Brusatte et al. (2009)',
@@ -646,7 +646,10 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Multiple articulated adult skeletons including FMNH PR 2081.',
+          evidenceBasis: {
+            en: 'Multiple articulated adult skeletons including FMNH PR 2081.',
+            es: null,
+          },
           citations: [
             {
               label: 'Carr (2020)',
@@ -741,7 +744,7 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           scientificEvaluation: {
             status: 'observed',
             verificationState: 'verified',
-            evidenceBasis: 'Museum catalog and monograph.',
+            evidenceBasis: { en: 'Museum catalog and monograph.', es: null },
             citations: [
               {
                 label: 'Carr (2020)',
@@ -778,13 +781,13 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           creator: 'Museum contributor',
           sourceUrl: 'https://commons.wikimedia.org/wiki/File:FMNH_PR_2081.jpg',
           attributionRequired: true,
-          attributionText: 'Museum contributor (CC BY 4.0)',
+          attributionText: { en: 'Museum contributor (CC BY 4.0)' },
           derivativesPermitted: true,
         },
         scientificEvaluation: {
           status: 'observed',
           verificationState: 'verified',
-          evidenceBasis: 'Mounted fossil specimen photograph.',
+          evidenceBasis: { en: 'Mounted fossil specimen photograph.' },
           citations: [
             {
               label: 'Carr (2020)',
@@ -808,6 +811,8 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           'Huesos nasales profundamente fusionados y mecánica de mordida osteófaga extrema.',
         ecologicalSummary:
           'Depredador terrestre principal en las llanuras aluviales del Maastrichtiense tardío.',
+        scientificEvaluationEvidenceBasis:
+          'Múltiples esqueletos adultos articulados, incluido FMNH PR 2081.',
         scientificEvaluationNotes: null,
       },
       story: {
@@ -855,6 +860,7 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           preservedMaterial: 'Esqueleto articulado casi completo (~12 m).',
           reconstructedNote: 'La musculatura de tejidos blandos es inferida.',
           revealsNote: 'Fusión craneal adulta en Tyrannosaurus rex.',
+          scientificEvaluationEvidenceBasis: 'Catálogo del museo y monografía.',
           scientificEvaluationNotes: null,
         },
       ],
@@ -863,6 +869,9 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
           id: 'trex-skeletal-photo',
           alt: 'Esqueleto montado FMNH PR 2081 de Tyrannosaurus rex.',
           caption: 'Espécimen FMNH PR 2081 (~12 m de longitud total).',
+          attributionText: 'Museum contributor (CC BY 4.0)',
+          rightsNotes: null,
+          scientificEvaluationEvidenceBasis: 'Fotografía de espécimen fósil montado.',
           scientificEvaluationNotes: null,
         },
       ],
@@ -1388,7 +1397,7 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
         scientificEvaluation: {
           status: 'inferred',
           verificationState: 'provisional',
-          evidenceBasis: 'Holotype.',
+          evidenceBasis: { en: 'Holotype.' },
           citations: [{ label: 'Brusatte et al., 2009', url: 'https://doi.org/10.1073/pnas.0906911106' }],
         },
       },
@@ -1434,7 +1443,7 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
         scientificEvaluation: {
           status: 'inferred' as const,
           verificationState: 'provisional' as const,
-          evidenceBasis: 'Literature.',
+          evidenceBasis: { en: 'Literature.', es: 'Literatura.' },
           citations: [{ label: 'Carpenter, 2004', url: 'https://doi.org/10.1139/e04-043' }],
         },
       },
