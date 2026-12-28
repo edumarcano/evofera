@@ -272,7 +272,7 @@ export function SpeciesStoryView({
                     {story.chapters.map((chapter, index) => (
                       <a
                         key={chapter.id}
-                        data-section-link
+                        data-journey-replace
                         href={sectionHref(chapter.id)}
                         data-testid={`story-section-${chapter.id}`}
                         aria-current={selectedId === chapter.id ? 'step' : undefined}

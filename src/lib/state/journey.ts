@@ -9,6 +9,7 @@ export interface Destination {
   locale: LocaleCode;
   mapAge?: number;
   section?: string;
+  specimen?: string;
 }
 
 export function destination(url: URL): Destination {
@@ -26,6 +27,7 @@ export function destination(url: URL): Destination {
     href: pathname + (params.size ? '?' + params : '') + url.hash,
     locale: state.locale ?? 'en',
     section: chapter?.id,
+    specimen: state.specimen,
     mapAge: pathname === '/' ? resolveMapContext(params).snapshot.plateModelAgeMa : undefined,
   };
 }
@@ -60,7 +62,13 @@ export interface WidgetValues {
   growth_arc: number;
 }
 
+export interface FossilVisit {
+  record?: { id: string; tab: 'found' | 'reconstructed' | 'reveals' | 'sources' };
+  layers: { geology: boolean };
+}
+
 export interface Visit {
+  fossils: FossilVisit;
   mapVisit: { current?: EarthSnapshot };
   widgets: Map<string, Partial<WidgetValues>>;
   id: string;
@@ -77,6 +85,7 @@ export class Journey {
   private pending?: { href: string; caller?: string; snapshot: VisitSnapshot };
   current?: Visit;
   homeMa = 70;
+  private readonly layers = { geology: false };
 
   get parent() {
     return this.current?.parentId ? this.visits.get(this.current.parentId) : undefined;
@@ -109,7 +118,7 @@ export class Journey {
     if (pending && this.current) this.current.snapshot = pending.snapshot;
     return this.activate({
       id: crypto.getRandomValues(new Uint32Array(4)).join('-'),
-      destination: target, mapVisit: {}, widgets: new Map(), entryKey, parentId: pending?.caller,
+      destination: target, fossils: { layers: this.layers }, mapVisit: {}, widgets: new Map(), entryKey, parentId: pending?.caller,
     });
   }
 
@@ -119,6 +128,8 @@ export class Journey {
     const sameSection = previous.pathname === target.pathname && previous.section === target.section;
     return this.activate({
       ...this.current, destination: target,
+      fossils: this.current.fossils.record?.id === target.specimen
+        ? this.current.fossils : { layers: this.layers },
       widgets: sameSection ? this.current.widgets : new Map(),
       snapshot: sameSection ? this.current.snapshot : undefined,
     });

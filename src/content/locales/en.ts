@@ -252,12 +252,22 @@ export interface UiCopy {
     };
   };
   fossilRecord: {
-    eyebrow: string;
     title: string;
+    filterAll: string;
+    filterHeading: string;
+    chooseSpecimen: string;
+    showDirectory: string;
+    browseMap: string;
+    hideMap: string;
+    modernMap: string;
+    staleSpecimen: string;
+    emptyDirectory: string;
+    unavailablePoint: string;
+    imageCredits: string;
+    specimenCount: string;
+    specimensCount: string;
     caveat: string;
     noLocations: string;
-    filterHeading: string;
-    filterAll: string;
     macrostratLabel: string;
     macrostratAttribution: string;
     directoryHeading: string;
@@ -270,17 +280,11 @@ export interface UiCopy {
     zoomIn: string;
     zoomOut: string;
     resetView: string;
-    openSheetExplore: string;
-    openSheetExpanded: string;
-    openSheetPeek: string;
     loadingMap: string;
-    specimensCountSuffix: string;
     directoryAriaLabel: string;
     inspectorAriaLabel: string;
-    mobileSheetAriaLabel: string;
     mapCanvasAriaLabel: string;
     tabsAriaLabel: string;
-    switchSheetAriaPrefix: string;
     mapFallbackNotice: string;
     tabs: {
       found: string;
@@ -591,16 +595,26 @@ export const uiCopyEn: UiCopy = {
     },
   },
   fossilRecord: {
-    eyebrow: 'Modern Locality & Museum Explorer',
-    title: 'Evofera Fossil Record',
+    title: 'Fossil collection',
+    filterAll: 'All animals',
+    filterHeading: 'Filter by animal',
+    chooseSpecimen: 'Choose a specimen',
+    showDirectory: 'View collection',
+    browseMap: 'Explore locations',
+    hideMap: 'Hide map',
+    modernMap: 'Modern geography',
+    staleSpecimen: 'We couldn’t find that specimen. Choose another record below.',
+    emptyDirectory: 'No specimens in this selection.',
+    unavailablePoint: 'See Locality & Sources for the recorded locality and its evidence.',
+    imageCredits: 'Illustration credits',
+    specimenCount: '{count} specimen',
+    specimensCount: '{count} specimens',
     noLocations: 'No map points for these specimens. See each record for locality details and sources.',
     caveat:
       'Points mark county or formation reference areas on a modern map. They do not identify exact dig sites or show which animals lived together.',
-    filterHeading: 'Filter by Species',
-    filterAll: 'All Taxa',
     macrostratLabel: 'Macrostrat Geology',
     macrostratAttribution:
-      'Basemap © OpenFreeMap / OpenMapTiles / OSM · Geology © Macrostrat, CC BY 4.0',
+      'Basemap © OpenFreeMap / OpenMapTiles / OpenStreetMap · Geology © Macrostrat, CC BY 4.0',
     directoryHeading: 'Specimens',
     colocatedHeading: 'Shared reference area',
     colocatedNotice:
@@ -612,17 +626,11 @@ export const uiCopyEn: UiCopy = {
     zoomIn: 'Zoom in fossil map',
     zoomOut: 'Zoom out fossil map',
     resetView: 'Reset specimen map view',
-    openSheetExplore: 'Specimens',
-    openSheetExpanded: 'Details',
-    openSheetPeek: 'Map',
     loadingMap: 'Loading fossil locality map...',
-    specimensCountSuffix: 'Specimens',
     directoryAriaLabel: 'Specimen directory and species filters',
     inspectorAriaLabel: 'Selected fossil specimen details',
-    mobileSheetAriaLabel: 'Fossil record mobile specimen sheet',
     mapCanvasAriaLabel: 'Interactive modern fossil discovery map across the Americas',
     tabsAriaLabel: 'Specimen details',
-    switchSheetAriaPrefix: 'Switch fossil sheet view (current:',
     mapFallbackNotice:
       'Interactive vector basemap offline or unavailable; specimen directory remains active.',
     tabs: {
@@ -942,16 +950,26 @@ export const uiCopyEs: UiCopy = {
     },
   },
   fossilRecord: {
-    eyebrow: 'Explorador moderno de localidades y museos',
-    title: 'Registro Fósil de Evofera',
+    title: 'Colección de fósiles',
+    filterAll: 'Todos los animales',
+    filterHeading: 'Filtrar por animal',
+    chooseSpecimen: 'Elegir un espécimen',
+    showDirectory: 'Ver colección',
+    browseMap: 'Explorar ubicaciones',
+    hideMap: 'Ocultar mapa',
+    modernMap: 'Geografía actual',
+    staleSpecimen: 'No encontramos ese espécimen. Elige otra ficha a continuación.',
+    emptyDirectory: 'No hay especímenes en esta selección.',
+    unavailablePoint: 'Consulta Localidad y fuentes para ver la localidad registrada y las pruebas disponibles.',
+    imageCredits: 'Créditos de las ilustraciones',
+    specimenCount: '{count} espécimen',
+    specimensCount: '{count} especímenes',
     noLocations: 'Sin puntos en el mapa para estos especímenes. Consulta la localidad y las fuentes en cada ficha.',
     caveat:
       'Los puntos señalan áreas de referencia de condados o formaciones en un mapa moderno. No indican yacimientos exactos ni qué animales convivieron.',
-    filterHeading: 'Filtrar por especie',
-    filterAll: 'Todos los taxones',
     macrostratLabel: 'Geología Macrostrat',
     macrostratAttribution:
-      'Mapa base © OpenFreeMap / OpenMapTiles / OSM · Geología © Macrostrat, CC BY 4.0',
+      'Mapa base © OpenFreeMap / OpenMapTiles / OpenStreetMap · Geología © Macrostrat, CC BY 4.0',
     directoryHeading: 'Especímenes',
     colocatedHeading: 'Área de referencia compartida',
     colocatedNotice:
@@ -963,17 +981,11 @@ export const uiCopyEs: UiCopy = {
     zoomIn: 'Acercar mapa fósil',
     zoomOut: 'Alejar mapa fósil',
     resetView: 'Restablecer vista de especímenes',
-    openSheetExplore: 'Especímenes',
-    openSheetExpanded: 'Detalles',
-    openSheetPeek: 'Mapa',
     loadingMap: 'Cargando mapa de localidades fósiles...',
-    specimensCountSuffix: 'Especímenes',
     directoryAriaLabel: 'Directorio de especímenes y filtros por especie',
     inspectorAriaLabel: 'Detalles del espécimen fósil seleccionado',
-    mobileSheetAriaLabel: 'Panel móvil de registro fósil',
     mapCanvasAriaLabel: 'Mapa interactivo moderno de descubrimientos fósiles en las Américas',
     tabsAriaLabel: 'Detalles del espécimen',
-    switchSheetAriaPrefix: 'Cambiar vista del panel fósil (actual:',
     mapFallbackNotice:
       'Mapa base vectorial sin conexión o no disponible; el directorio de especímenes sigue activo.',
     tabs: {

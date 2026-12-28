@@ -1,31 +1,22 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
-import {
-  Layers,
-  Maximize2,
-  Minimize2,
-  ShieldAlert,
-} from 'lucide-react';
-import { mapHref, resolveSpeciesContext, specimenHref, specimenStoryHref } from '@/lib/state/destinations';
-import { parseExploreState } from '@/lib/state/explore-url';
-import {
-  CONTENT_REGISTRY,
-  getSpecimenById,
-  getSpeciesBySlug,
-  type ContentRegistry,
-} from '@/content/registry';
-import { getUiCopy, resolveText } from '@/content/locales/en';
+import { MapPinned } from 'lucide-react';
+import { useFossilState, useJourney } from '@/components/layout/JourneyProvider';
+import { PaperFrame } from '@/components/layout/PaperFrame';
 import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
-import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
+import { getUiCopy } from '@/content/locales/en';
+import { CONTENT_REGISTRY, getSpeciesBySlug, getSpecimenById, type ContentRegistry } from '@/content/registry';
 import { locationFor, specimenPresentation } from '@/content/specimen-presentation';
-import { findColocatedSpecimens } from '@/components/fossil/specimen-geo';
-import { type MobileSheetState } from '@/components/ui/sheet-snaps';
+import { mapHref, resolveSpeciesContext, specimenHref, specimenStoryHref } from '@/lib/state/destinations';
+import { parseExploreState, type ExploreState } from '@/lib/state/explore-url';
+import { SpecimenDetailTabs } from './SpecimenDetailTabs';
+import { SpecimenDirectory } from './SpecimenDirectory';
+import { findColocatedSpecimens } from './specimen-geo';
 
 const FossilRecordMap = dynamic(
   () => import('@/components/fossil/FossilRecordMap').then((mod) => mod.FossilRecordMap),
@@ -46,396 +37,187 @@ const FossilRecordMap = dynamic(
   }
 );
 
-export function FossilRecordView({
-  registry = CONTENT_REGISTRY,
-}: {
-  registry?: ContentRegistry;
-}) {
+function resolveFossilView(state: ExploreState, registry: ContentRegistry) {
+  const record = state.specimen ? getSpecimenById(state.specimen, registry) : undefined;
+  const filter = state.species ? getSpeciesBySlug(state.species, registry)?.slug : undefined;
+  return record
+    ? { kind: 'specimen' as const, record, filter: filter === record.speciesSlug ? filter : undefined }
+    : { kind: 'directory' as const, filter };
+}
+
+const selectStyle = 'min-h-11 w-full min-w-0 rounded-lg border border-[#aea999] bg-[#fffcf5] px-2 text-sm font-medium text-(--evo-forest) focus-visible:outline-2 focus-visible:outline-[#85480e]';
+
+export function FossilRecordView({ registry = CONTENT_REGISTRY }: { registry?: ContentRegistry }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const originState = useMemo(() => parseExploreState(searchParams), [searchParams]);
-  const locale = originState.locale ?? 'en';
-  const copy = getUiCopy(locale);
+  const search = useSearchParams();
+  const state = parseExploreState(search);
+  const locale = state.locale ?? 'en';
+  const copy = getUiCopy(locale).fossilRecord;
+  const { record, filter } = resolveFossilView(state, registry);
+  const specimens = useMemo(() => filter
+    ? registry.specimens.filter(item => item.speciesSlug === filter)
+    : registry.specimens, [filter, registry.specimens]);
+  const species = record && getSpeciesBySlug(record.speciesSlug, registry);
+  const owner = record?.speciesSlug ?? filter;
+  const context = owner ? resolveSpeciesContext(owner, state.region, registry) : undefined;
+  const region = context?.region.slug ?? state.region;
+  const { activeTab, setActiveTab, showMacrostrat, setShowMacrostrat } = useFossilState(record?.id);
+  const { parent } = useJourney();
+  const keepStory = parent?.href.startsWith('/species/') ?? false;
+  const [browseMap, setBrowseMap] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const opening = useRef(false);
 
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [sheetState, setSheetState] = useState<MobileSheetState>('peek');
-  const [showMacrostrat, setShowMacrostrat] = useState(true);
-  const [provenanceOpen, setProvenanceOpen] = useState(false);
-
+  // Only move focus after an explicit selection. Traversals restore their own scroll and focus.
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(max-width: 767px)');
-    const sync = () => setIsMobileViewport(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
+    if (!opening.current) return;
+    opening.current = false;
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [record?.id]);
 
-  const requested = originState.specimen ? getSpecimenById(originState.specimen, registry) : undefined;
-  const filter = originState.species ? getSpeciesBySlug(originState.species, registry) : undefined;
-  const speciesFilter = requested && requested.speciesSlug !== filter?.slug ? undefined : filter?.slug;
-  const filteredSpecimens = useMemo(
-    () => speciesFilter
-      ? registry.specimens.filter((s) => s.speciesSlug === speciesFilter)
-      : registry.specimens,
-    [registry.specimens, speciesFilter]
-  );
-  const activeSpecimen = requested ?? filteredSpecimens[0];
-  const activeLabels = activeSpecimen && specimenPresentation(activeSpecimen, locale);
-  const caveat = filteredSpecimens.some((specimen) => locationFor(specimen).kind === 'reference')
-    ? copy.fossilRecord.caveat
-    : copy.fossilRecord.noLocations;
-  const context = activeSpecimen && resolveSpeciesContext(
-    activeSpecimen.speciesSlug, originState.region, registry
-  );
-  const snapshot = context?.snapshot;
-  const resolvedMa = snapshot?.plateModelAgeMa;
-  const resolvedRegionSlug = context?.region.slug;
+  const selectSpecimen = useCallback((id: string) => {
+    if (record?.id === id) return;
+    opening.current = true;
+    const href = specimenHref({ specimen: id || undefined, species: filter, region, locale, registry });
+    if (record || keepStory) router.replace(href, { scroll: false });
+    else router.push(href);
+  }, [filter, keepStory, locale, record, region, registry, router]);
 
-  const activeSpecies = useMemo(
-    () => (activeSpecimen ? getSpeciesBySlug(activeSpecimen.speciesSlug, registry) : undefined),
-    [activeSpecimen, registry]
-  );
-
-  const colocatedSpecimens = useMemo(
-    () =>
-      activeSpecimen ? findColocatedSpecimens(activeSpecimen, filteredSpecimens) : [],
-    [activeSpecimen, filteredSpecimens]
-  );
-
-  const updateUrlState = useCallback(
-    (next: { species?: string; specimen?: string }) => {
-      const targetUrl = specimenHref({ ...next, region: resolvedRegionSlug, locale, registry });
-      router.replace(targetUrl, { scroll: false });
-    },
-    [router, resolvedRegionSlug, locale, registry]
-  );
-
-  const handleFilterSpecies = useCallback(
-    (slug: string | undefined) => {
-      const nextList = slug
-        ? registry.specimens.filter((s) => s.speciesSlug === slug)
-        : registry.specimens;
-      const keepActive = activeSpecimen && nextList.some((s) => s.id === activeSpecimen.id);
-      updateUrlState({
-        species: slug,
-        specimen: keepActive ? activeSpecimen.id : nextList[0]?.id,
-      });
-    },
-    [registry.specimens, activeSpecimen, updateUrlState]
-  );
-
-  const handleSelectSpecimen = useCallback(
-    (specimenId: string) => {
-      updateUrlState({
-        species: speciesFilter,
-        specimen: specimenId,
-      });
-    },
-    [speciesFilter, updateUrlState]
-  );
-
-  const target = { region: resolvedRegionSlug, locale, registry };
-  const backToMapHref = mapHref(target);
-  const backToStoryHref = activeSpecimen && activeSpecies && context
-    ? specimenStoryHref(activeSpecimen, target) : undefined;
-
-  const cycleMobileSheet = () => {
-    if (sheetState === 'peek') setSheetState('half');
-    else if (sheetState === 'half') setSheetState('expanded');
-    else setSheetState('peek');
-  };
-
-  const renderFilterAndDirectory = (compact = false) => (
-    <div className="space-y-4">
-      {/* Species Filters */}
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
-          {copy.fossilRecord.filterHeading}
-        </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => handleFilterSpecies(undefined)}
-            aria-pressed={!speciesFilter}
-            className={`inline-flex min-h-11 items-center rounded-full border px-3.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
-              !speciesFilter
-                ? 'border-[#B58C4F] bg-[#B58C4F]/25 text-[#F5F1E9]'
-                : 'border-[#275653] bg-[#08181a]/75 text-[#c7dedb] hover:border-[#B58C4F]'
-            }`}
-            data-testid="filter-species-all"
-          >
-            {copy.fossilRecord.filterAll}
-          </button>
-          {registry.speciesSummaries.map((sp) => {
-            const active = speciesFilter === sp.slug;
-            return (
-              <button
-                key={sp.slug}
-                type="button"
-                onClick={() => handleFilterSpecies(sp.slug)}
-                aria-pressed={active}
-                className={`inline-flex min-h-11 items-center rounded-full border px-3 text-xs font-medium italic transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
-                  active
-                    ? 'border-[#B58C4F] bg-[#B58C4F]/25 text-[#F5F1E9]'
-                    : 'border-[#275653] bg-[#08181a]/75 text-[#c7dedb] hover:border-[#B58C4F]'
-                }`}
-                data-testid={`filter-species-${sp.slug}`}
-              >
-                {sp.commonLabel ? resolveText(sp.commonLabel, locale) : sp.binomialName}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Specimen Directory */}
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
-          {copy.fossilRecord.directoryHeading} ({filteredSpecimens.length})
-        </p>
-        <ul
-          className={`mt-2 ${compact ? 'grid grid-cols-1 gap-2' : 'space-y-2'}`}
-          data-testid="specimen-directory"
-        >
-          {filteredSpecimens.map((spec) => {
-            const labels = specimenPresentation(spec, locale);
-            const isSelected = activeSpecimen?.id === spec.id;
-            return (
-              <li key={spec.id}>
-                <button
-                  type="button"
-                  onClick={() => handleSelectSpecimen(spec.id)}
-                  aria-pressed={isSelected}
-                  className={`flex min-h-11 w-full flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
-                    isSelected
-                      ? 'border-[#B58C4F] bg-[#113536] text-[#F5F1E9]'
-                      : 'border-[#275653]/80 bg-[#08181a]/75 text-[#d2e7e4] hover:border-[#B58C4F]'
-                  }`}
-                  data-testid={`specimen-dir-${spec.id}`}
-                >
-                  <span className="text-xs font-semibold">
-                    {spec.catalogNumber}
-                    {labels.title !== spec.catalogNumber && ` · ${labels.title}`}
-                  </span>
-                  <span className="mt-0.5 text-[11px] text-[#9ec2be]">
-                    {labels.formation} · {resolveText(spec.localityLabel, locale)}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </div>
-  );
-
-  const renderBackLinks = () => (
-    <div className="flex flex-wrap gap-2">
-      <ReturnLink
-        locale={locale}
-        registry={registry}
-        className="flex-auto justify-center rounded-full border border-[#275653] bg-[#08181a] px-3.5 hover:border-[#B58C4F]"
-        destinations={[
-          ...(backToStoryHref && activeSpecies ? [{
-            href: backToStoryHref,
-            label: copy.fossilRecord.readSpeciesStoryCta.replace('{name}', activeSpecies.binomialName),
-            testId: 'back-to-story-link',
-          }] : []),
-          {
-            href: backToMapHref,
-            label: copy.fossilRecord.backToMap + (resolvedMa ? ` (${resolvedMa} Ma)` : ''),
-            testId: 'back-to-map-link',
-          },
-        ]}
-      />
-      {snapshot && (
-        <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+  const mapped = record
+    ? locationFor(record).kind === 'reference'
+    : specimens.some(item => locationFor(item).kind === 'reference');
+  const geography = (
+    <section aria-label={copy.modernMap} className="min-w-0">
+      <h2 className="font-display text-2xl font-semibold">{copy.modernMap}</h2>
+      <p className="mt-1 mb-3 text-sm leading-relaxed text-(--evo-moss)" data-testid="fossil-record-caveat">
+        {mapped ? copy.caveat : record ? copy.unavailablePoint : copy.noLocations}
+      </p>
+      {mapped && (
+        <figure>
+          <div className="isolate h-[clamp(320px,48dvh,520px)] overflow-hidden rounded-xl">
+            <FossilRecordMap
+              specimens={specimens}
+              selectedSpecimenId={record?.id}
+              onSelectSpecimen={selectSpecimen}
+              showMacrostrat={showMacrostrat}
+              onToggleMacrostrat={() => setShowMacrostrat(value => !value)}
+              locale={locale}
+            />
+          </div>
+          <figcaption className="mt-2 text-xs leading-relaxed text-(--evo-moss)">
+            {copy.macrostratAttribution}
+          </figcaption>
+        </figure>
       )}
-    </div>
+    </section>
   );
 
   return (
-    <main className="relative h-dvh w-screen overflow-hidden bg-[#08181a] text-[#F5F1E9]">
+    <>
       <SiteHeader locale={locale} />
-
-      {/* Interactive MapLibre GL JS + Macrostrat Basemap */}
-      <div className="h-full w-full">
-        <FossilRecordMap
-          specimens={filteredSpecimens}
-          selectedSpecimenId={activeSpecimen?.id}
-          onSelectSpecimen={handleSelectSpecimen}
-          showMacrostrat={showMacrostrat}
-          onToggleMacrostrat={() => setShowMacrostrat((v) => !v)}
-          hideMobileControls={isMobileViewport && sheetState !== 'peek'}
-          locale={locale}
-        />
-      </div>
-
-      {/* Desktop Left Directory & Filters Rail */}
-      {!isMobileViewport && (
-        <aside
-          aria-label={copy.fossilRecord.directoryAriaLabel}
-          className="fixed top-[calc(var(--header-height)+1rem)] bottom-14 left-4 z-20 hidden w-80 flex-col overflow-hidden rounded-2xl border border-[#275653] bg-[#0e2d2e]/95 shadow-2xl backdrop-blur-md md:flex"
-          data-testid="fossil-directory-desktop"
-        >
-          <div className="border-b border-[#275653]/80 p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-              {copy.fossilRecord.eyebrow}
-            </p>
-            <h1 className="font-display mt-0.5 text-2xl font-semibold text-[#F5F1E9]">
-              {copy.fossilRecord.title}
-            </h1>
-            <p
-              className="mt-2 flex items-start gap-2 rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-2.5 text-[11px] leading-relaxed text-[#ebd2a4]"
-              data-testid="fossil-record-caveat"
+      <PaperFrame>
+        <div className="flex flex-wrap gap-x-4 empty:hidden [&_a]:text-[#704916] [&_a:hover]:underline">
+          <ReturnLink locale={locale} registry={registry} />
+        </div>
+        {!record && (
+          <p className="text-xs font-semibold text-[#85480e]" aria-live="polite">
+            {(specimens.length === 1 ? copy.specimenCount : copy.specimensCount).replace('{count}', String(specimens.length))}
+          </p>
+        )}
+        <h1 ref={heading} tabIndex={-1} className={`font-display mb-4 leading-tight font-semibold ${record ? 'text-2xl' : 'mt-1 text-4xl sm:text-[42px]'}`}>
+          {copy.title}
+        </h1>
+        <div className="grid gap-2 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+          <select
+            className={selectStyle}
+            aria-label={copy.filterHeading}
+            data-testid="fossil-filter"
+            value={filter ?? ''}
+            onChange={event => {
+              const species = event.target.value || undefined;
+              router.replace(specimenHref({ species, region, locale, registry }), { scroll: false });
+            }}
+          >
+            <option value="">{copy.filterAll}</option>
+            {registry.speciesSummaries.map(animal => (
+              <option key={animal.slug} value={animal.slug}>{animal.binomialName}</option>
+            ))}
+          </select>
+          {record ? (
+            <select
+              className={selectStyle}
+              aria-label={copy.chooseSpecimen}
+              data-testid="specimen-chooser"
+              value={record.id}
+              onChange={event => selectSpecimen(event.target.value)}
             >
-              <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
-              <span>{caveat}</span>
-            </p>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-4">{renderFilterAndDirectory(false)}</div>
-
-          <div className="border-t border-[#275653]/80 bg-[#0b2324]/95 p-3">
-            {renderBackLinks()}
-          </div>
-        </aside>
-      )}
-
-      {/* Desktop Right Warm Paper Specimen Inspector */}
-      {!isMobileViewport && activeSpecimen && (
-        <aside
-          aria-label={copy.fossilRecord.inspectorAriaLabel}
-          className="fixed top-[calc(var(--header-height)+1rem)] right-4 z-20 hidden max-h-[calc(100dvh-20rem)] w-[420px] flex-col overflow-y-auto md:flex"
-          data-testid="fossil-inspector-desktop"
-        >
-          <SpecimenDetailTabs
-            specimen={activeSpecimen}
-            species={activeSpecies}
-            colocatedSpecimens={colocatedSpecimens}
-            onSelectSpecimen={handleSelectSpecimen}
-            registry={registry}
-            originRegion={resolvedRegionSlug}
-            locale={locale}
-          />
-        </aside>
-      )}
-
-      {/* Mobile Non-Modal 3-State Specimen Sheet */}
-      {isMobileViewport && activeSpecimen && (
-        <NonModalBottomSheet
-          open={true}
-          state={sheetState}
-          onStateChange={setSheetState}
-          ariaLabel={copy.fossilRecord.mobileSheetAriaLabel}
-          testId="fossil-sheet-mobile"
-        >
-          {/* Drag Handle & Header */}
-          <div className="shrink-0 touch-none px-4 pt-2.5 pb-2.5">
-            <div className="mx-auto mb-2 h-1.5 w-11 rounded-full bg-[#3f7571]" aria-hidden="true" />
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-                  {activeLabels?.formation} · {filteredSpecimens.length}{' '}
-                  {copy.fossilRecord.specimensCountSuffix}
-                </p>
-                <h1 className="font-display truncate text-xl font-semibold text-[#F5F1E9]">
-                  {activeSpecimen.catalogNumber}
-                  {activeLabels && activeLabels.title !== activeSpecimen.catalogNumber && ` · ${activeLabels.title}`}
-                </h1>
-              </div>
-
-              <button
-                type="button"
-                onClick={cycleMobileSheet}
-                aria-label={`${copy.fossilRecord.switchSheetAriaPrefix} ${copy.regionPreview.sheetStateLabels[sheetState]})`}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#B58C4F]/75 bg-[#113536] px-3.5 text-xs font-medium text-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                data-testid="mobile-fossil-sheet-toggle"
-              >
-                {sheetState === 'peek' && <Layers className="h-3.5 w-3.5" aria-hidden="true" />}
-                {sheetState === 'half' && (
-                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                {sheetState === 'expanded' && (
-                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>
-                  {sheetState === 'peek'
-                    ? copy.fossilRecord.openSheetExplore
-                    : sheetState === 'half'
-                      ? copy.fossilRecord.openSheetExpanded
-                      : copy.fossilRecord.openSheetPeek}
-                </span>
-              </button>
-            </div>
-
-            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#c7dedb]">
-              {activeLabels?.status}
-            </p>
-          </div>
-
-          {sheetState !== 'expanded' && (
-            <div data-sheet-no-drag className="px-4">
-              <ReturnLink locale={locale} registry={registry} />
-            </div>
-          )}
-
-          {sheetState === 'peek' && (
-            <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <p
-                className="line-clamp-2 rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 px-3 py-2 text-[11px] text-[#ebd2a4]"
-                data-testid="fossil-record-caveat"
-              >
-                {caveat}
-              </p>
-            </div>
-          )}
-
-          {sheetState === 'half' && (
-            <div
-              data-sheet-no-drag
-              className="flex-1 space-y-3 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
+              <option value="">{copy.showDirectory}</option>
+              {specimens.map(item => {
+                const { title } = specimenPresentation(item, locale);
+                return (
+                  <option key={item.id} value={item.id}>
+                    {item.catalogNumber}{title !== item.catalogNumber && ` · ${title}`}
+                  </option>
+                );
+              })}
+            </select>
+          ) : (
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-(--evo-forest) px-4 text-sm font-semibold text-(--evo-paper) hover:bg-[#275653] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e] sm:justify-self-start"
+              data-testid="fossil-browse-map"
+              aria-expanded={browseMap}
+              onClick={() => setBrowseMap(value => !value)}
             >
-              {renderFilterAndDirectory(true)}
-            </div>
+              <MapPinned className="size-4" aria-hidden="true" />
+              {browseMap ? copy.hideMap : copy.browseMap}
+            </button>
           )}
-
-          {sheetState === 'expanded' && (
-            <div
-              data-sheet-no-drag
-              className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
-            >
-              {renderBackLinks()}
-              <p
-                className="rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-3 text-xs leading-relaxed text-[#ebd2a4]"
-                data-testid="fossil-record-caveat"
-              >
-                {caveat}
-              </p>
-              {renderFilterAndDirectory(true)}
+        </div>
+        {record ? (
+          <div className="mt-5 grid items-start gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-8">
+            <div className="min-w-0">
               <SpecimenDetailTabs
-                specimen={activeSpecimen}
-                species={activeSpecies}
-                colocatedSpecimens={colocatedSpecimens}
-                onSelectSpecimen={handleSelectSpecimen}
+                specimen={record}
+                activeTab={activeTab}
+                onTabChange={setActiveTab}
+                species={species}
+                colocatedSpecimens={findColocatedSpecimens(record, specimens)}
+                onSelectSpecimen={selectSpecimen}
                 registry={registry}
-                originRegion={resolvedRegionSlug}
+                originRegion={region}
                 locale={locale}
               />
+              {species && context && (
+                <div className="mt-4 flex flex-wrap gap-x-5 border-t border-[#d2cec2] text-sm font-semibold text-[#704916] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:underline">
+                  <Link href={specimenStoryHref(record, { region, locale, registry })} data-testid="back-to-story-link">
+                    {copy.readSpeciesStoryCta.replace('{name}', species.binomialName)}
+                  </Link>
+                  <Link href={mapHref({ region, locale, registry })} data-testid="back-to-map-link">
+                    {copy.backToMap} ({context.snapshot.plateModelAgeMa} Ma)
+                  </Link>
+                </div>
+              )}
             </div>
-          )}
-        </NonModalBottomSheet>
-      )}
-
-      {snapshot && (
-        <ProvenanceModal
-          open={provenanceOpen}
-          onClose={() => setProvenanceOpen(false)}
-          snapshot={snapshot}
-          locale={locale}
-        />
-      )}
-    </main>
+            {geography}
+          </div>
+        ) : (
+          <>
+            {search.get('specimen') && <p role="status" className="mt-4 text-sm">{copy.staleSpecimen}</p>}
+            {browseMap && <div className="mt-5">{geography}</div>}
+            <SpecimenDirectory
+              specimens={specimens}
+              registry={registry}
+              locale={locale}
+              region={region}
+              speciesFilter={filter}
+              keepStory={keepStory}
+              onOpen={() => { opening.current = true; }}
+            />
+          </>
+        )}
+      </PaperFrame>
+    </>
   );
 }

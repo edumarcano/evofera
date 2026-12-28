@@ -11,6 +11,7 @@ import {
 interface JourneyContextValue {
   homeMa: number;
   mapVisit: Visit['mapVisit'];
+  fossils?: Visit['fossils'];
   widgets?: Visit['widgets'];
   parent?: { href: string };
   returnToParent: () => void;
@@ -21,6 +22,25 @@ const JourneyContext = createContext(initial);
 
 export function useJourney() {
   return useContext(JourneyContext);
+}
+
+export function useFossilState(specimenId?: string) {
+  const { fossils } = useJourney();
+  const local = useRef<Visit['fossils']>({ layers: { geology: false } });
+  const state = fossils ?? local.current;
+  const [, refresh] = useReducer(count => count + 1, 0);
+  return {
+    activeTab: state.record && state.record.id === specimenId ? state.record.tab : 'found' as const,
+    setActiveTab(tab: NonNullable<typeof state.record>['tab']) {
+      if (specimenId) state.record = { id: specimenId, tab };
+      refresh();
+    },
+    showMacrostrat: state.layers.geology,
+    setShowMacrostrat(value: boolean | ((previous: boolean) => boolean)) {
+      state.layers.geology = typeof value === 'function' ? value(state.layers.geology) : value;
+      refresh();
+    },
+  };
 }
 
 export function useStoryWidget<K extends keyof WidgetValues>(kind: K, id: string, initialValue: WidgetValues[K]) {
@@ -90,6 +110,11 @@ function restorePosition(visit: Visit, saved: VisitSnapshot) {
     const links = Array.from(document.links).filter((link): link is HTMLAnchorElement =>
       link instanceof HTMLAnchorElement && !!link.getClientRects().length);
     const byId = saved.focus.testId && links.find(link => link.dataset.testid === saved.focus.testId);
+    // A restored panel can mount after a different link to the same story.
+    if (saved.focus.testId && !byId && ++attempts < 12) {
+      frame = requestAnimationFrame(apply);
+      return;
+    }
     const target = localizedHref(saved.focus.href, visit.destination.locale);
     const anchor = byId || links.find(link => link.origin === location.origin &&
       localizedHref(destination(new URL(link.href)).href, visit.destination.locale) === target);
@@ -156,8 +181,8 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
           (anchor.target && anchor.target !== '_self') || anchor.origin !== location.origin) return;
       const target = destination(new URL(anchor.href));
       if (target.href === journey.current?.destination.href) return;
-      // Topic links replace this history entry, including on browsers without Navigation API keys.
-      if (anchor.hasAttribute('data-section-link')) return;
+      // Topic and in-place specimen links replace this history entry, including on browsers without Navigation API keys.
+      if (anchor.hasAttribute('data-journey-replace')) return;
       // Check cancellation at the anchor before Next handles the bubbling event.
       const capture = () => {
         if (event.defaultPrevented) return;
@@ -227,6 +252,7 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
     publish({
       homeMa: journey.homeMa,
       mapVisit: visit.mapVisit,
+      fossils: visit.fossils,
       widgets: visit.widgets,
       parent: href ? { href } : undefined,
       returnToParent() {

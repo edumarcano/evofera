@@ -93,7 +93,7 @@ describe('journey visits', () => {
       const { parent } = useJourney();
       return createElement('a', {
         href: location.pathname === directory.pathname ? legacy : section,
-        'data-section-link': location.pathname === directory.pathname ? undefined : true,
+        'data-journey-replace': location.pathname === directory.pathname ? undefined : true,
         onClick: (event: React.MouseEvent) => event.preventDefault(),
       }, parent?.href ?? 'Open');
     }
@@ -244,4 +244,19 @@ describe('journey visits', () => {
     expect(localizedHref(localizedHref(href, 'es'), 'en')).toBe(href);
     expect(route('/?region=sample&ma=150').href).toBe(route('/?ma=150&region=sample').href);
   });
+});
+
+it('keeps the layer across visits but scopes the panel to a single specimen', () => {
+  const journey = new Journey();
+  const record = journey.enter(fossil);
+  expect(record.fossils.layers.geology).toBe(false);
+  record.fossils.layers.geology = true;
+  record.fossils.record = { id: 'amnh-5895', tab: 'sources' };
+  journey.enter(story);
+  const restored = journey.restore(record.id, fossil);
+  expect(restored.fossils.record?.tab).toBe('sources');
+  expect(journey.replace(route('/fossil-record?specimen=amnh-5895&locale=es')).fossils.record?.tab).toBe('sources');
+  expect(journey.replace(route('/fossil-record?specimen=amnh-5214')).fossils.record).toBeUndefined();
+  expect(journey.enter(fossil).fossils.layers.geology).toBe(true);
+  expect(new Journey().enter(fossil).fossils.layers.geology).toBe(false);
 });

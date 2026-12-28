@@ -5,7 +5,7 @@ import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollection
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { getUiCopy } from '@/content/locales/en';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { findColocatedSpecimens, specimensToGeoJson } from '@/components/fossil/specimen-geo';
 import { specimenPresentation } from '@/content/specimen-presentation';
 import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
@@ -89,8 +89,12 @@ describe('published species bundles', () => {
     expect(ecology.container.textContent).not.toContain(copy.story.fields.linkedSpecies);
     ecology.unmount();
 
-    const detail = render(createElement(SpecimenDetailTabs, { specimen: specimens[0], locale }));
+    const onTabChange = vi.fn();
+    const props = { specimen: specimens[0], locale, onTabChange };
+    const detail = render(createElement(SpecimenDetailTabs, { ...props, activeTab: 'found' }));
     fireEvent.click(detail.getByTestId('specimen-tab-sources'));
+    expect(onTabChange).toHaveBeenCalledWith('sources');
+    detail.rerender(createElement(SpecimenDetailTabs, { ...props, activeTab: 'sources' }));
     expect(detail.container.textContent).toContain(copy.fossilRecord.fields.coordinatesUnavailable);
     expect(detail.container.textContent).toContain(specimenPresentation(specimens[0], locale).status);
     detail.unmount();
