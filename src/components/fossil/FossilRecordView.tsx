@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
 import {
-  ArrowLeft,
   Layers,
   Maximize2,
   Minimize2,
@@ -21,6 +19,7 @@ import {
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
+import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
@@ -232,27 +231,23 @@ export function FossilRecordView({
 
   const renderBackLinks = () => (
     <div className="flex flex-wrap gap-2">
-      {backToStoryHref && (
-        <Link
-          href={backToStoryHref}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#113536] px-3.5 text-xs font-medium text-[#F5F1E9] transition-colors hover:border-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-          data-testid="back-to-story-link"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 text-[#d2b27b]" aria-hidden="true" />
-          <span>{copy.fossilRecord.backToStory}</span>
-        </Link>
-      )}
-      <Link
-        href={backToMapHref}
-        className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#275653] bg-[#08181a] px-3.5 text-xs font-medium text-[#ebd2a4] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-        data-testid="back-to-map-link"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>
-          {copy.fossilRecord.backToMap}
-          {resolvedMa ? ` (${resolvedMa} Ma)` : ''}
-        </span>
-      </Link>
+      <ReturnLink
+        locale={locale}
+        registry={registry}
+        className="flex-auto justify-center rounded-full border border-[#275653] bg-[#08181a] px-3.5 hover:border-[#B58C4F]"
+        destinations={[
+          ...(backToStoryHref && activeSpecies ? [{
+            href: backToStoryHref,
+            label: copy.fossilRecord.readSpeciesStoryCta.replace('{name}', activeSpecies.binomialName),
+            testId: 'back-to-story-link',
+          }] : []),
+          {
+            href: backToMapHref,
+            label: copy.fossilRecord.backToMap + (resolvedMa ? ` (${resolvedMa} Ma)` : ''),
+            testId: 'back-to-map-link',
+          },
+        ]}
+      />
       {snapshot && (
         <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
       )}
@@ -261,7 +256,7 @@ export function FossilRecordView({
 
   return (
     <main className="relative h-dvh w-screen overflow-hidden bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader locale={locale} homeMa={70} />
+      <SiteHeader locale={locale} />
 
       {/* Interactive MapLibre GL JS + Macrostrat Basemap */}
       <div className="h-full w-full">
@@ -379,6 +374,12 @@ export function FossilRecordView({
             </p>
           </div>
 
+          {sheetState !== 'expanded' && (
+            <div data-sheet-no-drag className="px-4">
+              <ReturnLink locale={locale} registry={registry} />
+            </div>
+          )}
+
           {sheetState === 'peek' && (
             <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <p
@@ -404,6 +405,7 @@ export function FossilRecordView({
               data-sheet-no-drag
               className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
+              {renderBackLinks()}
               <p
                 className="rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-3 text-xs leading-relaxed text-[#ebd2a4]"
                 data-testid="fossil-record-caveat"
@@ -420,7 +422,6 @@ export function FossilRecordView({
                 originRegion={resolvedRegionSlug}
                 locale={locale}
               />
-              {renderBackLinks()}
             </div>
           )}
         </NonModalBottomSheet>

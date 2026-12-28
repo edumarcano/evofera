@@ -15,6 +15,8 @@ import {
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
+import { useJourney } from '@/components/layout/JourneyProvider';
+import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { EvidenceBadge, MediaOriginBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
@@ -37,6 +39,7 @@ export function SpeciesStoryView({
   story?: SpeciesStoryRecord;
   registry?: ContentRegistry;
 }) {
+  const { replaceFragment } = useJourney();
   const searchParams = useSearchParams();
   const originState = useMemo(() => parseExploreState(searchParams), [searchParams]);
   const locale = originState.locale ?? 'en';
@@ -138,7 +141,7 @@ export function SpeciesStoryView({
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader locale={locale} homeMa={70} />
+      <SiteHeader locale={locale} />
 
       <div className="mx-auto max-w-[1260px] px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-10">
         {/* Quiet Left Editorial Rail (desktop sticky TOC) / Compact Inline Strip (mobile) */}
@@ -148,30 +151,22 @@ export function SpeciesStoryView({
             className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:flex-col lg:items-start lg:gap-0.5"
             data-testid="story-breadcrumbs"
           >
-            {backToRegionHref && (
-              <Link
-                href={backToRegionHref}
-                className="inline-flex min-h-11 max-w-full items-center gap-1.5 text-xs font-medium text-[#d2e7e4] transition-colors hover:text-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                data-testid="back-to-region-link"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
-                <span className="truncate">
-                  {resolveText(resolvedRegion.name, locale)}
-                </span>
-              </Link>
-            )}
-
-            <Link
-              href={backToMapHref}
-              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#9ec2be] transition-colors hover:text-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid="back-to-map-link"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>
-                {copy.story.backToMap}
-                {` (${resolvedMa} Ma)`}
-              </span>
-            </Link>
+            <ReturnLink
+              locale={locale}
+              registry={registry}
+              destinations={[
+                {
+                  href: backToRegionHref,
+                  label: resolveText(resolvedRegion.name, locale),
+                  testId: 'back-to-region-link',
+                },
+                {
+                  href: backToMapHref,
+                  label: `${copy.story.backToMap} (${resolvedMa} Ma)`,
+                  testId: 'back-to-map-link',
+                },
+              ]}
+            />
           </div>
 
           {/* Single Responsive Chapter Jump Navigation (underline tabs mobile, left-rule rail desktop) */}
@@ -191,7 +186,18 @@ export function SpeciesStoryView({
                     key={chapter.id}
                     href={`#chapter-${chapter.id}`}
                     aria-current={isActive ? 'true' : undefined}
-                    onClick={() => setActiveChapterId(chapter.id)}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                      event.preventDefault();
+                      replaceFragment(event.currentTarget.hash);
+                      setActiveChapterId(chapter.id);
+                      const article = document.getElementById(`chapter-${chapter.id}`);
+                      if (article) {
+                        article.tabIndex = -1;
+                        article.scrollIntoView();
+                        article.focus({ preventScroll: true });
+                      }
+                    }}
                     className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 border-b-2 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2 sm:text-xs lg:justify-start lg:border-b-0 lg:border-l-2 lg:pl-3 ${
                       isActive
                         ? 'border-[#B58C4F] font-semibold text-[#ebd2a4]'
@@ -498,6 +504,7 @@ export function SpeciesStoryView({
                   return (
                     <Link
                       key={linkedSlug}
+                      data-testid={`related-story-${linkedSlug}`}
                       href={href}
                       className="flex min-h-11 flex-col justify-between gap-2 rounded-2xl border border-[#275653]/80 bg-[#0d2829]/75 p-4 transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                     >

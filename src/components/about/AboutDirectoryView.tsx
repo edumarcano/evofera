@@ -39,7 +39,7 @@ export function AboutDirectoryView({
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader locale={locale} homeMa={70} />
+      <SiteHeader locale={locale} />
 
       <main className="mx-auto max-w-5xl px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">

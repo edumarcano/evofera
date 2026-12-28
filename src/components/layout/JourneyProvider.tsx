@@ -1,0 +1,232 @@
+'use client';
+
+import {
+  createContext, Suspense, useContext, useEffect, useRef, useState, type ReactNode,
+} from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+  destination, Journey, localizedHref, visitKey, type Visit, type VisitSnapshot,
+} from '@/lib/state/journey';
+
+interface JourneyContextValue {
+  homeMa: number;
+  parent?: { href: string };
+  returnToParent: () => void;
+  replaceFragment: (hash: string) => void;
+}
+
+const initial: JourneyContextValue = { homeMa: 70, returnToParent: () => {}, replaceFragment: () => {} };
+const JourneyContext = createContext(initial);
+
+export function useJourney() {
+  return useContext(JourneyContext);
+}
+
+// Where available, the browser key distinguishes pushes from replacements even
+// when Next has rewritten the state object or discarded its custom fields.
+interface BrowserNavigation {
+  currentEntry?: { key: string; index: number };
+  entries(): { key: string }[];
+}
+
+function navigation() {
+  return (window as Window & { navigation?: BrowserNavigation }).navigation;
+}
+
+function entryKey() {
+  return navigation()?.currentEntry?.key;
+}
+
+function adjacent(parent: Visit) {
+  const browser = navigation();
+  if (!browser?.currentEntry) return !parent.entryKey;
+  return browser.entries()[browser.currentEntry.index - 1]?.key === parent.entryKey;
+}
+
+function matches(visit: Visit) {
+  return history.state?.[visitKey] === visit.id && entryKey() === visit.entryKey &&
+    destination(new URL(location.href)).href === visit.destination.href;
+}
+
+function snapshot(anchor: HTMLAnchorElement): VisitSnapshot {
+  const containers: VisitSnapshot['containers'] = [];
+  let depth = 0;
+  for (let node = anchor.parentElement; node; node = node.parentElement) {
+    depth++;
+    if (node !== document.scrollingElement && (node.scrollTop || node.scrollLeft)) {
+      containers.push({ depth, top: node.scrollTop, left: node.scrollLeft });
+    }
+  }
+  return {
+    focus: { testId: anchor.dataset.testid, href: destination(new URL(anchor.href)).href },
+    windowY: window.scrollY,
+    containers,
+  };
+}
+
+function restorePosition(visit: Visit, saved: VisitSnapshot) {
+  let frame = 0;
+  let attempts = 0;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+      window.removeEventListener(event, stop, true);
+    }
+  };
+  function apply() {
+    if (!matches(visit)) return stop();
+    const links = Array.from(document.links).filter((link): link is HTMLAnchorElement =>
+      link instanceof HTMLAnchorElement && !!link.getClientRects().length);
+    const byId = saved.focus.testId && links.find(link => link.dataset.testid === saved.focus.testId);
+    const target = localizedHref(saved.focus.href, visit.destination.locale);
+    const anchor = byId || links.find(link => link.origin === location.origin &&
+      localizedHref(destination(new URL(link.href)).href, visit.destination.locale) === target);
+    if (!anchor && ++attempts < 60) {
+      frame = requestAnimationFrame(apply);
+      return;
+    }
+    stop();
+    if (anchor) {
+      for (const { depth, top, left } of saved.containers) {
+        let node: HTMLElement | null = anchor;
+        for (let i = 0; i < depth; i++) node = node?.parentElement ?? null;
+        if (node) {
+          node.scrollTop = top;
+          node.scrollLeft = left;
+        }
+      }
+      window.scrollTo({ top: saved.windowY, behavior: 'instant' });
+      anchor.focus({ preventScroll: true });
+    } else {
+      const heading = Array.from(document.querySelectorAll<HTMLElement>('h1,h2,h3'))
+        .find(node => node.getClientRects().length);
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+        heading.focus();
+      }
+    }
+  }
+  for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+    window.addEventListener(event, stop, true);
+  }
+  frame = requestAnimationFrame(apply);
+  return stop;
+}
+
+function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) => void }) {
+  const pathname = usePathname();
+  const query = useSearchParams().toString();
+  const router = useRouter();
+  const [journey] = useState(() => new Journey());
+  const [traversal, setTraversal] = useState(0);
+  const pop = useRef<{ id?: string } | null>(null);
+  const returning = useRef<{ id: string; href: string } | null>(null);
+  const restoring = useRef<string | null>(null);
+
+  useEffect(() => {
+    let expiry: number;
+    function click(event: MouseEvent) {
+      journey.cancel();
+      window.clearTimeout(expiry);
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.altKey || event.shiftKey || !(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.hasAttribute('download') || anchor.closest('[data-journey-return]') ||
+          (anchor.target && anchor.target !== '_self') || anchor.origin !== location.origin) return;
+      const target = destination(new URL(anchor.href));
+      if (target.href === journey.current?.destination.href) return;
+      // Check cancellation at the anchor before Next handles the bubbling event.
+      const capture = () => {
+        if (event.defaultPrevented) return;
+        journey.capture(target, snapshot(anchor), !!anchor.closest('.site-header,[data-journey-global]'));
+        expiry = window.setTimeout(() => journey.cancel(), 10000);
+      };
+      anchor.addEventListener('click', capture, { once: true });
+      window.setTimeout(() => anchor.removeEventListener('click', capture), 0);
+    }
+    function onPop(event: PopStateEvent) {
+      journey.cancel();
+      pop.current = { id: event.state?.[visitKey] };
+      setTraversal(count => count + 1);
+    }
+    document.addEventListener('click', click, true);
+    // Observe traversal before the framework can commit its route during bubbling.
+    window.addEventListener('popstate', onPop, true);
+    return () => {
+      window.clearTimeout(expiry);
+      document.removeEventListener('click', click, true);
+      window.removeEventListener('popstate', onPop, true);
+    };
+  }, [journey]);
+
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (pathname !== url.pathname || query !== url.searchParams.toString()) return;
+    const target = destination(url);
+    const key = entryKey();
+    const previous = journey.current;
+    const traversalEntry = pop.current;
+    // Next may commit the URL before our popstate listener runs. An existing
+    // different entry ID belongs to a traversal, never to a fresh push.
+    const existingId = history.state?.[visitKey];
+    if (!traversalEntry && previous && existingId && existingId !== previous.id) return;
+    pop.current = null;
+    let visit: Visit;
+    if (traversalEntry) {
+      visit = journey.restore(traversalEntry.id, target, key);
+      restoring.current = visit.id;
+    } else if (previous && (key ? key === previous.entryKey :
+      !journey.hasTransition(target) && previous.destination.pathname === pathname &&
+      (pathname !== '/' || localizedHref(previous.destination.href, target.locale) === target.href))) {
+      visit = journey.replace(target);
+    } else {
+      visit = journey.enter(target, key);
+    }
+    if (history.state?.[visitKey] !== visit.id) {
+      history.replaceState({ ...history.state, [visitKey]: visit.id }, '');
+    }
+    const requested = returning.current;
+    returning.current = null;
+    if (traversalEntry && requested?.id === visit.id && requested.href !== target.href) {
+      router.replace(requested.href, { scroll: false });
+      return;
+    }
+    const parent = journey.parent;
+    const href = parent && !parent.destination.href.startsWith('//')
+      ? localizedHref(parent.destination.href, target.locale) : undefined;
+    publish({
+      homeMa: journey.homeMa,
+      parent: href ? { href } : undefined,
+      replaceFragment(hash) {
+        if (!hash.startsWith('#')) return;
+        journey.cancel();
+        history.replaceState(history.state, '', hash);
+        setTraversal(count => count + 1);
+      },
+      returnToParent() {
+        if (!parent || !href || returning.current) return;
+        if (!matches(visit) || journey.current !== visit || !adjacent(parent)) {
+          router.push(href);
+          return;
+        }
+        returning.current = { id: parent.id, href };
+        history.back();
+      },
+    });
+    const restore = restoring.current === visit.id;
+    restoring.current = null;
+    if (restore && visit.snapshot) return restorePosition(visit, visit.snapshot);
+  }, [pathname, query, traversal, journey, publish, router]);
+
+  return null;
+}
+
+export function JourneyProvider({ children }: { children: ReactNode }) {
+  const [value, setValue] = useState(initial);
+  return (
+    <JourneyContext.Provider value={value}>
+      <Suspense fallback={null}><JourneyObserver publish={setValue} /></Suspense>
+      {children}
+    </JourneyContext.Provider>
+  );
+}

@@ -218,8 +218,9 @@ export function SpecimenDetailTabs({
               data-testid={`specimen-story-link-${specimen.speciesSlug}`}
             >
               <span>
-                {copy.fossilRecord.readSpeciesStoryCta}:{' '}
-                <span className="italic">{species ? species.binomialName : specimen.speciesSlug}</span>
+                {copy.fossilRecord.readSpeciesStoryCta.replace(
+                  '{name}', species?.binomialName ?? specimen.speciesSlug
+                )}
               </span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#d2b27b]" aria-hidden="true" />
             </Link>

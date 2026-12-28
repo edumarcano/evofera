@@ -11,6 +11,7 @@ import {
   getSpeciesForRegion,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
+import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
@@ -58,21 +59,20 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
 
   return (
     <div className="min-h-dvh bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader locale={locale} homeMa={70} />
+      <SiteHeader locale={locale} />
 
       <main className="mx-auto max-w-6xl px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6">
         {/* Back Breadcrumb */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href={returnToMapHref}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#275653] bg-[#0d2829] px-4 text-xs font-medium text-[#ebd2a4] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-            data-testid="back-to-map-link"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>
-              {copy.exhibition.backToMapPrefix} ({snapshot.plateModelAgeMa} Ma)
-            </span>
-          </Link>
+          <ReturnLink
+            locale={locale}
+            className="rounded-full border border-[#275653] bg-[#0d2829] px-4 hover:border-[#B58C4F]"
+            destinations={[{
+              href: returnToMapHref,
+              label: `${copy.exhibition.backToMapPrefix} (${snapshot.plateModelAgeMa} Ma)`,
+              testId: 'back-to-map-link',
+            }]}
+          />
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#275653] bg-[#0b2324] px-3 py-1 text-xs text-[#a9cac6]">
             <Layers className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
