@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './fossil-providers';
 
 const EXPECTED_SLUGS = ['tyrannosaurus-rex', 'triceratops-horridus', 'edmontosaurus-annectens', 'ankylosaurus-magniventris'];
 
@@ -96,9 +97,15 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
   for (const slug of EXPECTED_SLUGS) {
     const card = grid.locator(`[data-testid="species-card-${slug}"]`);
     await expect(card).toBeVisible();
-    await expect(card.getByText('Concept Illustration')).toBeVisible();
+    await expect(card.locator('img').first()).toHaveCSS('object-fit', 'contain');
+    await expect(card.getByRole('link')).toHaveCount(1);
     const licensed = slug === 'ankylosaurus-magniventris';
-    await expect(card.getByText(licensed ? 'License: CC BY-SA 3.0' : 'License: CC BY 4.0')).toBeVisible();
+    await page.getByTestId('species-evidence-toggle-' + slug).click();
+    const drawer = page.getByTestId('evidence-drawer');
+    await expect(drawer).toContainText(licensed ? 'CC BY-SA 3.0' : 'CC BY 4.0');
+    await expect(drawer).toContainText('Concept Illustration');
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('species-evidence-toggle-' + slug)).toBeFocused();
     await expect(card.getByText(licensed ? 'Licensed paleoart' : 'AI-generated illustration').first()).toBeVisible();
   }
 
@@ -118,8 +125,10 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
   await edmontoToggle.scrollIntoViewIfNeeded();
   await edmontoToggle.click();
   await expect(
-    page.locator('[data-testid="species-evidence-panel-edmontosaurus-annectens"]')
+    page.getByTestId('evidence-drawer')
   ).toBeVisible();
+  await page.getByTestId('close-evidence-drawer-btn').click();
+  await expect(edmontoToggle).toBeFocused();
   if (isMobile) {
     const scrollY = await page.evaluate(() => window.scrollY);
     expect(scrollY).toBeGreaterThan(100);
@@ -162,5 +171,86 @@ test('maintains zero horizontal overflow across 360px mobile and 768px tablet vi
       () => document.documentElement.scrollWidth > window.innerWidth
     );
     expect(overflow).toBe(false);
+  }
+});
+
+for (const locale of ['en', 'es']) {
+  test(`shares a pair, swaps animals and returns from both details in ${locale}`, async ({ page }, info) => {
+    const gallery = '/ecosystems/western-north-america' + (locale === 'es' ? '?locale=es' : '');
+    await page.goto(gallery);
+    const compare = page.getByTestId('open-comparison');
+    await expect(page.locator('main img').first()).toBeInViewport();
+    await compare.click();
+    const selects = page.locator('main select');
+    await expect(selects).toHaveCount(2);
+    await expect(page.getByTestId('view-exhibition')).toHaveCount(0);
+    const first = await selects.first().inputValue();
+    const second = await selects.last().inputValue();
+    await selects.first().selectOption(second);
+    await expect(selects.last()).toHaveValue(first);
+    await selects.last().selectOption('ankylosaurus-magniventris');
+    await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');
+    const pair = second + ',ankylosaurus-magniventris';
+    await expect.poll(() => new URL(page.url()).searchParams.get('compare')).toBe(pair);
+    for (const prefix of ['/species/', '/fossil-record']) {
+      const detail = page.locator('main a[href^="' + prefix + '"]').last();
+      await detail.click();
+      await expect(page).toHaveURL(url => url.pathname.startsWith(prefix));
+      if (prefix === '/fossil-record' && info.project.name === 'mobile-touch') {
+        await page.getByTestId('mobile-fossil-sheet-toggle').click();
+        await page.getByTestId('mobile-fossil-sheet-toggle').click();
+      }
+      await page.getByTestId('journey-return').click();
+      await expect(detail).toBeFocused();
+      await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');
+      expect(new URL(page.url()).searchParams.get('compare')).toBe(pair);
+    }
+    await page.goBack();
+    await expect(page).toHaveURL(gallery);
+    await expect(compare).toBeFocused();
+    await page.goForward();
+    await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');
+    await page.reload();
+    await expect(page.getByTestId('view-exhibition')).toHaveAttribute('href', /western-north-america/);
+    await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');
+    await page.getByTestId(locale === 'es' ? 'locale-btn-en' : 'locale-btn-es').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', locale === 'es' ? 'en' : 'es');
+    expect(new URL(page.url()).searchParams.get('compare')).toBe(pair);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}
+
+test('gallery evidence never resizes siblings', async ({ page }) => {
+  await page.setViewportSize({ width: 1402, height: 877 });
+  await page.goto('/ecosystems/western-north-america');
+  const trigger = page.getByTestId('species-evidence-toggle-tyrannosaurus-rex');
+  await trigger.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  const heights = () => page.locator('[data-testid^="species-card-"]').evaluateAll(cards =>
+    cards.map(card => card.getBoundingClientRect().height));
+  const original = await heights();
+  expect(original).toHaveLength(4);
+  await trigger.click();
+  await expect(page.getByTestId('evidence-drawer')).toBeVisible();
+  expect(await heights()).toEqual(original);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
+test('invalid comparison links recover to the dated gallery', async ({ page }) => {
+  const path = '/ecosystems/morrison-basin?locale=es&compare=';
+  for (const value of [
+    'allosaurus-fragilis,tyrannosaurus-rex',
+    'allosaurus-fragilis,allosaurus-fragilis',
+    'allosaurus-fragilis',
+    'allosaurus-fragilis,stegosaurus-stenops&compare=stegosaurus-stenops,allosaurus-fragilis',
+  ]) {
+    await page.goto(path + value);
+    await expect(page.getByTestId('exhibition-species-grid')).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText('Esta comparación no está disponible.');
+    await expect(page.locator('main select')).toHaveCount(0);
+    await expect(page.getByTestId('back-to-map-link')).toHaveAttribute('href', '/?ma=150&region=morrison-basin&locale=es');
+    await page.getByTestId('open-comparison').click();
+    await expect(page.locator('main select')).toHaveCount(2);
   }
 });

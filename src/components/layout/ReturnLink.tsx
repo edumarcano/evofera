@@ -7,7 +7,7 @@ import {
   CONTENT_REGISTRY, getRegionBySlug, getSpeciesBySlug, getSpecimenById, getStoryForSpecies,
   type ContentRegistry,
 } from '@/content/registry';
-import { resolveMapContext } from '@/lib/state/destinations';
+import { resolveComparison, resolveMapContext } from '@/lib/state/destinations';
 import { parseExploreState } from '@/lib/state/explore-url';
 import { localizedHref } from '@/lib/state/journey';
 import { useJourney } from '@/components/layout/JourneyProvider';
@@ -35,7 +35,11 @@ function callerLabel(href: string, locale: LocaleCode, registry: ContentRegistry
   }
   if (path.startsWith('/ecosystems/')) {
     const region = getRegionBySlug(path.slice('/ecosystems/'.length), registry);
-    if (region) return resolveText(region.name, locale);
+    if (region) {
+      const pair = resolveComparison(region.slug, state.compare, registry);
+      if (pair) return pair.map(s => s.commonLabel ? resolveText(s.commonLabel, locale) : s.binomialName).join(' ↔ ');
+      return resolveText(region.name, locale);
+    }
   }
   if (path.startsWith('/species/')) {
     const species = getSpeciesBySlug(path.slice('/species/'.length), registry);

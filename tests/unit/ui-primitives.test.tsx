@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { RegionalExhibitionView } from '@/components/collection/RegionalExhibitionView';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SearchDialog } from '@/components/search/SearchDialog';
@@ -221,38 +222,83 @@ describe('UI provenance primitives and header', () => {
     window.history.replaceState(null, '', '/');
   });
 
-  it('renders SpeciesCollectionCard with separated media provenance and toggleable citations', () => {
-    const [trex] = getSpeciesForRegion('western-north-america');
-    const hero = getMediaById(trex.heroMediaId);
-    const silhouette = trex.silhouetteMediaId ? getMediaById(trex.silhouetteMediaId) : undefined;
-
-    render(
-      <SpeciesCollectionCard
-        species={trex}
-        heroMedia={hero}
-        silhouetteMedia={silhouette}
-        regionSlug="western-north-america"
-        variant="gallery"
-      />
-    );
-
+  it('opens gallery evidence outside the grid and restores focus to the selected animal', () => {
+    render(<RegionalExhibitionView slug="western-north-america" />);
+    const grid = screen.getByTestId('exhibition-species-grid');
+    const card = within(screen.getByTestId('species-card-tyrannosaurus-rex'));
     expect(screen.getByText('Tyrannosaurus rex')).toBeTruthy();
-    expect(screen.getByText('AI-generated illustration')).toBeTruthy();
-    expect(screen.getByText('Concept Illustration')).toBeTruthy();
-    expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
+    expect(card.getByText('AI-generated illustration')).toBeTruthy();
+    expect(card.getAllByRole('link')).toHaveLength(1);
     expect(screen.queryByText(/Key trait:/)).toBeNull();
     expect(screen.queryByText(/Paleoecology:/)).toBeNull();
     expect(screen.getByTestId('open-story-tyrannosaurus-rex').getAttribute('href')).toBe(
       '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
     );
-    expect(screen.queryByTestId('species-evidence-panel-tyrannosaurus-rex')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const trigger = card.getByRole('button', { name: /Evidence.*Credits/i });
+    fireEvent.click(trigger);
+    const drawer = screen.getByRole('dialog', { name: 'Tyrannosaurus rex' });
+    expect(grid.contains(drawer)).toBe(false);
+    const science = screen.getByTestId('evidence-drawer-scientific');
+    expect(science.textContent).toContain('Key trait:');
+    expect(science.textContent).toContain('Paleoecology:');
+    expect(science.textContent).toMatch(/Bates.*Falkingham.*2012/);
+    expect(screen.getByTestId('evidence-drawer-media-science').textContent).toContain('Concept Illustration');
+    expect(screen.getByTestId('evidence-drawer-media-legal').textContent).toContain('License: CC BY 4.0');
+    expect(screen.getByTestId('evidence-drawer-silhouette')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
 
-    fireEvent.click(screen.getByTestId('species-evidence-toggle-tyrannosaurus-rex'));
-    const evidencePanel = screen.getByTestId('species-evidence-panel-tyrannosaurus-rex');
-    expect(evidencePanel).toBeTruthy();
-    expect(evidencePanel.textContent).toContain('Key trait:');
-    expect(evidencePanel.textContent).toContain('Paleoecology:');
-    expect(screen.getByText(/Bates.*Falkingham.*2012/)).toBeTruthy();
+  it('shows localized gallery evidence and attribution in Spanish', () => {
+    mockSearchParams = 'locale=es';
+    render(<RegionalExhibitionView slug="western-north-america" />);
+    const trigger = screen.getByTestId('species-evidence-toggle-tyrannosaurus-rex');
+    fireEvent.click(trigger);
+    expect(screen.getByTestId('evidence-drawer-scientific').textContent).toContain(
+      'El agregado suministrado de PBDB informa 70 apariciones'
+    );
+    expect(screen.getByTestId('evidence-drawer-media-legal').textContent).toContain(
+      'Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)'
+    );
+    fireEvent.click(screen.getByTestId('close-evidence-drawer-btn'));
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('offers the first regional pair and a direct return from a shared comparison', () => {
+    const slug = 'western-north-america';
+    mockSearchParams = 'locale=es';
+    const { rerender } = render(<RegionalExhibitionView slug={slug} />);
+    const link = screen.getByTestId('open-comparison') as HTMLAnchorElement;
+    const params = new URL(link.href).searchParams;
+    expect(params.get('compare')).toBe(getSpeciesForRegion(slug).slice(0, 2).map(s => s.slug).join(','));
+    expect(params.get('locale')).toBe('es');
+    mockSearchParams = params.toString();
+    rerender(<RegionalExhibitionView slug={slug} />);
+    expect(screen.getAllByRole('combobox')).toHaveLength(2);
+    expect(screen.queryByTestId('exhibition-species-grid')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Ver exhibición' }).getAttribute('href')).toBe(
+      '/ecosystems/western-north-america?fromMa=70&fromRegion=western-north-america&locale=es'
+    );
+  });
+
+  it.each(['', 'tyrannosaurus-rex,eoraptor-lunensis'])('explains an invalid pair "%s" in the gallery', pair => {
+    mockSearchParams = `compare=${pair}`;
+    render(<RegionalExhibitionView slug="western-north-america" />);
+    expect(screen.getByRole('status').textContent).toBe(uiCopyEn.exhibition.invalidComparison);
+    expect(screen.getByTestId('exhibition-species-grid')).toBeTruthy();
+    expect(screen.queryByRole('combobox')).toBeNull();
+  });
+
+  it('keeps a single animal accessible without Compare or artwork', () => {
+    const [animal] = getSpeciesForRegion('western-north-america');
+    const registry = { ...CONTENT_REGISTRY, speciesSummaries: [animal], mediaAssets: [] };
+    render(<RegionalExhibitionView slug="western-north-america" registry={registry} />);
+    expect(screen.queryByTestId('open-comparison')).toBeNull();
+    expect(screen.getByTestId('exhibition-species-grid').querySelector('img')).toBeNull();
+    fireEvent.click(screen.getByTestId(`species-evidence-toggle-${animal.slug}`));
+    expect(screen.getByTestId('evidence-drawer-media').textContent).toContain(uiCopyEn.story.drawer.noMediaAttached);
   });
 
   it('exposes accessible story link on preview rows for mobile half-sheet exploration', () => {

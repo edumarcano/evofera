@@ -4,10 +4,11 @@ import {
   getSnapshotById,
   getSnapshotByMa,
   getSpeciesBySlug,
+  getSpeciesForRegion,
   getSpecimenById,
   type ContentRegistry,
 } from '@/content/registry';
-import type { LocaleCode } from '@/lib/schemas/science';
+import type { LocaleCode, SpeciesCollectionSummary } from '@/lib/schemas/science';
 import { buildExploreUrl, parseExploreState, type ExploreState } from './explore-url';
 
 export function resolveRegionContext(slug: string, registry = CONTENT_REGISTRY) {
@@ -70,9 +71,35 @@ export function storyHref(slug: string, { region, locale, registry }: LinkOption
   return buildExploreUrl(`/species/${slug}`, origin(context, locale), { asOriginContext: true });
 }
 
+export function resolveComparison(
+  regionSlug: string,
+  pair: ExploreState['compare'],
+  registry = CONTENT_REGISTRY
+): readonly [SpeciesCollectionSummary, SpeciesCollectionSummary] | undefined {
+  if (!pair || pair[0] === pair[1]) return undefined;
+  const members = getSpeciesForRegion(regionSlug, registry);
+  const left = members.find(member => member.slug === pair[0]);
+  const right = members.find(member => member.slug === pair[1]);
+  return left && right ? [left, right] : undefined;
+}
+
+export function comparisonHref(
+  regionSlug: string,
+  pair: readonly [string, string],
+  locale: LocaleCode,
+  registry = CONTENT_REGISTRY
+): string {
+  const compare = resolveComparison(regionSlug, pair, registry) ? pair : undefined;
+  return exhibitionUrl(regionSlug, locale, registry, compare);
+}
+
 export function exhibitionHref(slug: string, locale: LocaleCode, registry = CONTENT_REGISTRY) {
+  return exhibitionUrl(slug, locale, registry);
+}
+
+function exhibitionUrl(slug: string, locale: LocaleCode, registry: ContentRegistry, compare?: ExploreState['compare']) {
   const context = resolveRegionContext(slug, registry);
-  return buildExploreUrl(`/ecosystems/${slug}`, origin(context, locale), { asOriginContext: true });
+  return buildExploreUrl(`/ecosystems/${slug}`, { ...origin(context, locale), compare }, { asOriginContext: true });
 }
 
 export function specimenHref({

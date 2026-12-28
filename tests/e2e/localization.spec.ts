@@ -115,20 +115,22 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page).toHaveURL(/\/ecosystems\/western-north-america/);
   await expect(page).toHaveURL(/locale=es/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.locator('[data-testid="exhibition-species-grid"]')).toContainText(
-    'Licencia: CC BY 4.0'
-  );
+  await expect(page.getByTestId('exhibition-species-grid')).toContainText('Ilustración generada con IA');
   await expect(page.locator('[data-testid="open-story-tyrannosaurus-rex"]')).toContainText(
     'Leer historia'
   );
-  // Expand dark-surface Evidence & Credits citations to verify >= 44x44 citation link touch targets
+  // Open gallery Evidence & Credits to verify >= 44x44 citation link touch targets
   await page.click('[data-testid="species-evidence-toggle-tyrannosaurus-rex"]');
-  const evidencePanel = page.locator('[data-testid="species-evidence-panel-tyrannosaurus-rex"]');
+  const evidencePanel = page.getByTestId('evidence-drawer');
+  await expect(evidencePanel).toContainText('CC BY 4.0');
   await expect(evidencePanel).toBeVisible();
   await expect(evidencePanel).toContainText('El agregado suministrado de PBDB informa 70 apariciones');
   await expect(evidencePanel).toContainText('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
   await expect(evidencePanel).not.toContainText('[object Object]');
   await assertLayoutAndTargets(page, isMobile);
+
+  await page.getByTestId('close-evidence-drawer-btn').click();
+  await expect(page.getByTestId('species-evidence-toggle-tyrannosaurus-rex')).toBeFocused();
 
   // 4. /species/tyrannosaurus-rex with ?locale=es + EvidenceDrawer
   await page.click('[data-testid="open-story-tyrannosaurus-rex"]');

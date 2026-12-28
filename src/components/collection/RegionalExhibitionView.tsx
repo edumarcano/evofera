@@ -1,38 +1,38 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, Compass, Layers, ShieldAlert } from 'lucide-react';
-import { mapHref, resolveRegionContext } from '@/lib/state/destinations';
+import { ArrowLeft, ArrowLeftRight } from 'lucide-react';
+import { comparisonHref, exhibitionHref, mapHref, resolveComparison, resolveRegionContext } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
-  getSpeciesForRegion,
+  getMediaById, getSpeciesForRegion, type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
+import { useJourney } from '@/components/layout/JourneyProvider';
 import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { PaperFrame } from '@/components/layout/PaperFrame';
+import { SpeciesComparison } from '@/components/collection/SpeciesComparison';
+import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
 
-export function RegionalExhibitionView({ slug }: { slug: string }) {
+export function RegionalExhibitionView({ slug, registry = CONTENT_REGISTRY }: {
+  slug: string;
+  registry?: ContentRegistry;
+}) {
+  const { parent } = useJourney();
   const searchParams = useSearchParams();
-  const originState = useMemo(() => parseExploreState(searchParams), [searchParams]);
-  const locale = originState.locale ?? 'en';
+  const { locale = 'en', compare } = parseExploreState(searchParams);
   const copy = getUiCopy(locale);
-
-  const context = resolveRegionContext(slug);
-  const region = context?.region;
-  const species = useMemo(() => (region ? getSpeciesForRegion(region.slug) : []), [region]);
-  const mediaById = useMemo(
-    () => new Map(CONTENT_REGISTRY.mediaAssets.map((m) => [m.id, m])),
-    []
-  );
-
+  const context = resolveRegionContext(slug, registry);
   const [provenanceOpen, setProvenanceOpen] = useState(false);
+  const [selectedSlug, setSelectedSlug] = useState<string>();
 
-  if (!region || !context) {
+  if (!context) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center bg-[#08181a] px-6 text-center text-[#F5F1E9]">
         <h1 className="font-display text-3xl font-semibold">{copy.exhibition.notFound}</h1>
@@ -47,133 +47,112 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
     );
   }
 
-  const { snapshot } = context;
-  const resolvedRegionSlug = region.slug;
-  const target = { region: region.slug, locale };
-  const returnToMapHref = mapHref(target);
-
-  const featuredDinosaursHeading = copy.exhibition.featuredDinosaursHeading.replace(
-    '{era}',
-    resolveText(snapshot.eraLabel, locale)
-  );
+  const { region, snapshot } = context;
+  const resolved = resolveComparison(slug, compare, registry);
+  const species = getSpeciesForRegion(slug, registry);
+  const selected = species.find(animal => animal.slug === selectedSlug);
+  // A direct gallery entry may omit origin hints that the canonical link includes.
+  const returningToGallery = resolved && parent?.href.split('?')[0] === `/ecosystems/${slug}`;
+  const destination = resolved
+    ? {
+        href: exhibitionHref(slug, locale, registry),
+        label: copy.exhibition.viewExhibition,
+        testId: 'view-exhibition',
+      }
+    : {
+        href: mapHref({ region: slug, locale, registry }),
+        label: `${copy.exhibition.backToMapPrefix} (${snapshot.plateModelAgeMa} Ma)`,
+        testId: 'back-to-map-link',
+      };
 
   return (
-    <div className="min-h-dvh bg-[#08181a] text-[#F5F1E9]">
+    <>
       <SiteHeader locale={locale} />
-
-      <main className="mx-auto max-w-6xl px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6">
-        {/* Back Breadcrumb */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <PaperFrame>
+        {!resolved && (
+          <>
+            <p className="text-xs font-semibold tracking-wide text-[#85480e]">
+              {copy.regionPreview.fossilWindowLabel} · {resolveText(region.fossilWindowLabel, locale)}
+            </p>
+            <h1 className="font-display mt-2 text-[32px] leading-[1.1] font-semibold tracking-tight sm:text-[42px]">
+              {resolveText(region.name, locale)}
+            </h1>
+            <p className="mt-3 max-w-3xl leading-relaxed">{resolveText(region.ecologicalSummary, locale)}</p>
+            {searchParams.has('compare') && (
+              <p role="status" className="mt-3 text-sm font-medium text-[#85480e]">
+                {copy.exhibition.invalidComparison}
+              </p>
+            )}
+          </>
+        )}
+        <div className="my-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {!resolved && species.length >= 2 && (
+            <Link
+              data-testid="open-comparison"
+              href={comparisonHref(slug, [species[0].slug, species[1].slug], locale, registry)}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#113536] px-4 text-sm font-semibold text-white hover:bg-[#275653] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e]"
+            >
+              {copy.exhibition.compare}
+              <ArrowLeftRight className="size-4" aria-hidden="true" />
+            </Link>
+          )}
           <ReturnLink
             locale={locale}
-            className="rounded-full border border-[#275653] bg-[#0d2829] px-4 hover:border-[#B58C4F]"
-            destinations={[{
-              href: returnToMapHref,
-              label: `${copy.exhibition.backToMapPrefix} (${snapshot.plateModelAgeMa} Ma)`,
-              testId: 'back-to-map-link',
-            }]}
+            registry={registry}
+            destinations={returningToGallery ? [] : [destination]}
+            className="text-[#275653]! underline underline-offset-4 hover:text-[#85480e]!"
           />
-
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#275653] bg-[#0b2324] px-3 py-1 text-xs text-[#a9cac6]">
-            <Layers className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
-            <span>
-              {species.length} {copy.exhibition.taxaCountLabel}
-            </span>
-          </span>
         </div>
-
-        {/* Regional Header Banner */}
-        <section className="rounded-3xl border border-[#275653] bg-gradient-to-br from-[#113536]/90 via-[#0d2829]/95 to-[#08181a] p-6 shadow-2xl sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#d2b27b]">
-            {resolveText(region.paleoLandmass, locale)} {copy.exhibition.paleoCorridorSuffix}
-          </p>
-          <h1 className="font-display mt-1 text-3xl font-semibold text-[#F5F1E9] sm:text-5xl">
-            {resolveText(region.name, locale)}
-          </h1>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#e6e1d7] sm:text-lg">
-            {resolveText(region.ecologicalSummary, locale)}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {region.environmentTags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="rounded-full border border-[#275653] bg-[#08181a]/75 px-3 py-1 text-xs font-medium text-[#c8e0dd]"
-              >
-                {resolveText(tag, locale)}
-              </span>
-            ))}
-          </div>
-
-          <dl className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#275653]/80 bg-[#08181a]/70 p-4 text-xs sm:grid-cols-2">
-            <div className="flex items-start gap-2.5">
-              <Compass className="mt-0.5 h-4 w-4 shrink-0 text-[#B58C4F]" aria-hidden="true" />
-              <div>
-                <dt className="text-[#9ec2be]">{copy.regionPreview.mapModelLabel}</dt>
-                <dd className="mt-0.5 font-semibold text-[#F5F1E9]">
-                  {resolveText(region.mapReconstructionLabel, locale)}
-                </dd>
-              </div>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#ebd2a4]" aria-hidden="true" />
-              <div>
-                <dt className="text-[#9ec2be]">{copy.regionPreview.fossilWindowLabel}</dt>
-                <dd className="mt-0.5 font-semibold text-[#ebd2a4]">
-                  {resolveText(region.fossilWindowLabel, locale)}
-                </dd>
-              </div>
-            </div>
-          </dl>
-          <div className="mt-3">
-            <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
-          </div>
-
-          <p className="mt-4 rounded-xl border border-[#B58C4F]/35 bg-[#1a221c]/60 px-4 py-3 text-xs leading-relaxed text-[#ebd2a4]">
-            {resolveText(region.caveat, locale)}
-          </p>
-        </section>
-
-        {/* Curated Species Grid */}
-        <section aria-label={copy.exhibition.sectionAriaLabel} className="mt-8">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="font-display text-2xl font-semibold text-[#F5F1E9]">
-                {featuredDinosaursHeading}
-              </h2>
-              <p className="mt-1 text-sm text-[#a9cac6]">
-                {copy.exhibition.cardProvenanceSubheading}
+        {resolved ? (
+          <SpeciesComparison region={region} pair={resolved} locale={locale} registry={registry} />
+        ) : (
+          <>
+            <section
+              aria-label={copy.exhibition.sectionAriaLabel}
+              className="grid gap-x-[22px] gap-y-[18px] sm:grid-cols-2"
+              data-testid="exhibition-species-grid"
+            >
+              {species.map(animal => (
+                <SpeciesCollectionCard
+                  key={animal.slug}
+                  species={animal}
+                  heroMedia={getMediaById(animal.heroMediaId, registry)}
+                  regionSlug={slug}
+                  registry={registry}
+                  locale={locale}
+                  variant="gallery"
+                  onEvidence={() => setSelectedSlug(animal.slug)}
+                />
+              ))}
+            </section>
+            <footer className="mt-5 space-y-3 text-sm leading-relaxed text-[#3a5a54]">
+              <p>{resolveText(region.caveat, locale)}</p>
+              <p>
+                <strong>{resolveText(region.paleoLandmass, locale)}</strong> ·{' '}
+                {region.environmentTags.map(tag => resolveText(tag, locale)).join(' · ')}
               </p>
-            </div>
-          </div>
-
-          <div
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-            data-testid="exhibition-species-grid"
-          >
-            {species.map((sp) => (
-              <SpeciesCollectionCard
-                key={sp.slug}
-                species={sp}
-                heroMedia={sp.heroMediaId ? mediaById.get(sp.heroMediaId) : undefined}
-                silhouetteMedia={
-                  sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
-                }
-                regionSlug={resolvedRegionSlug}
-                locale={locale}
-                variant="gallery"
-              />
-            ))}
-          </div>
-        </section>
-      </main>
-
+              <p>{copy.regionPreview.mapModelLabel} · {resolveText(region.mapReconstructionLabel, locale)}</p>
+              <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+            </footer>
+          </>
+        )}
+      </PaperFrame>
+      <EvidenceDrawer
+        open={!!selected && !resolved}
+        onClose={() => setSelectedSlug(undefined)}
+        title={selected?.binomialName ?? ''}
+        summary={selected}
+        scientificEvaluation={selected?.scientificEvaluation}
+        media={getMediaById(selected?.heroMediaId, registry)}
+        silhouetteMedia={getMediaById(selected?.silhouetteMediaId, registry)}
+        locale={locale}
+      />
       <ProvenanceModal
         open={provenanceOpen}
         onClose={() => setProvenanceOpen(false)}
         snapshot={snapshot}
         locale={locale}
       />
-    </div>
+    </>
   );
 }
