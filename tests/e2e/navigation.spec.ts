@@ -452,3 +452,26 @@ test('keyboard search opens a compact catalog ID and keeps terms private', async
   await expect(page).not.toHaveURL(/AMNH5895/i);
   await expect(page.getByTestId('specimen-tabpanel-found')).toBeVisible();
 });
+
+test('header controls stay reachable when root text doubles', async ({ page }) => {
+  await page.goto('/species?locale=es');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important }' });
+  for (const width of [320, 360, 1024]) {
+    await page.setViewportSize({ width, height: 740 });
+    const compact = width < 1024;
+    await expect(page.getByTestId(compact ? 'open-search-btn-mobile' : 'open-search-btn')).toBeVisible();
+    await expect(page.getByTestId('locale-btn-en')).toBeVisible();
+    if (compact) await expect(page.getByTestId('mobile-menu-btn')).toBeVisible();
+    else await expect(page.locator('header nav:visible a:visible')).toHaveCount(5);
+    await expect(page.locator('header > a')).toBeVisible();
+    const covered = await page.locator('header a:visible, header button:visible').evaluateAll(controls =>
+      controls.filter(control => {
+        const r = control.getBoundingClientRect();
+        return r.left < 0 || r.right > innerWidth || r.width < 44 || r.height < 44 ||
+          !control.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }).map(control => control.getAttribute('aria-label') ?? control.textContent)
+    );
+    expect(covered).toEqual([]);
+  }
+});

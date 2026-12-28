@@ -1,3 +1,4 @@
+import { expectImagesLoaded } from './images';
 import { readSection } from './reader';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
@@ -77,12 +78,7 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
   );
   expect(hasOverflow).toBe(false);
 
-  const brokenImages = await page.locator('img').evaluateAll((imgs) =>
-    imgs
-      .filter((img) => !(img as HTMLImageElement).complete || (img as HTMLImageElement).naturalWidth === 0)
-      .map((img) => img.getAttribute('src'))
-  );
-  expect(brokenImages).toEqual([]);
+  await expectImagesLoaded(page);
 
   if (isMobile) {
     await page.setViewportSize({ width: 360, height: 740 });

@@ -1,10 +1,8 @@
 # Evofera roadmap and agent handoff
 
-**Baseline:** 26 December 2026 | [Phase 6 closeout (PR #33, merged `f826f4a`)](https://github.com/edumarcano/evofera/pull/33)
+**28 December 2026.** [Phase 6 closed in PR #33](https://github.com/edumarcano/evofera/pull/33). Phase 7 is in progress. The [navigation and presentation stack #48](https://github.com/edumarcano/evofera/stack/48) is open through `6d3c6e4` (PRs #46, #47 and #49 through #55). Review the complete journey on desktop and phones before deciding whether to expand the catalog.
 
-Phase 6 is complete. **The recommended next step is a visitor walkthrough before expanding the catalog.** Follow one animal from Ancient Earth to a fossil and back, then decide what deserves a fix before repeating the same design across dozens of species.
-
-Phases 7–11 below are proposals. Their numbering, order, and catalog sizes remain open to change. This document grants no approval to run live workers, publish content, merge changes, or start a new phase.
+[Architecture](architecture.md) records approved scope. The remaining priorities and later phases below are proposals. This handoff grants no approval to run live workers, publish content, merge changes or start a new phase.
 
 ## Start here in a fresh session
 
@@ -27,15 +25,15 @@ Evofera grew out of a lifelong fascination with dinosaurs and evolution. The per
 
 ## Baseline at handoff
 
-Three snapshots (230, 150, and 70 Ma) connect the Ischigualasto Basin, Morrison Basin, and Western North America to eight bilingual species stories and fourteen specimens. The seven original species were audited and *Ankylosaurus magniventris* was published. [Issue #13](https://github.com/edumarcano/evofera/issues/13) is closed; [Issue #34](https://github.com/edumarcano/evofera/issues/34) tracks deferred metadata localization.
+Three snapshots (230, 150, and 70 Ma) connect the Ischigualasto Basin, Morrison Basin, and Western North America to eight bilingual species stories and fourteen specimens. The seven original species were audited and *Ankylosaurus magniventris* was published. [Issue #13](https://github.com/edumarcano/evofera/issues/13) is closed; [Issue #34](https://github.com/edumarcano/evofera/issues/34) closed with the metadata localization in PR #40.
 
 All eight species use unified JSON bundles on a single publication path so future corrections and new additions share the same workflow. Revisions must preserve local media, credits, translations, specimen IDs, locality precision, region order, and ecological links without reviving a second legacy path.
 
 All eight bundles received `pass_with_caveats` with zero blocking issues. Automated checks expose inconsistencies, but they do not establish professional peer review, confirm inaccessible sources, or certify the anatomy of an unseen illustration.
 
-## Proposed Phase 7: Make the current collection worth revisiting
+## Phase 7 follow-up proposals
 
-### First walkthrough
+### Visitor walkthrough
 
 Use *Tyrannosaurus rex*, the original benchmark favorite. Start at 70 Ma, open Western North America, follow the growth and bite stories, inspect a cited fossil, and return to the map. Try a related species such as *Triceratops*, repeat in Spanish and on a phone, then compare the journey with *Ankylosaurus* and a shorter Triassic story.
 
@@ -43,22 +41,13 @@ Use *Tyrannosaurus rex*, the original benchmark favorite. Start at 70 Ma, open W
 - Ask what stands out after five minutes and what invites the next click.
 - Keep real visitor feedback separate from agent observations. Deliver a short ranked list with reproduction steps, screenshots where useful, and a suggested fix per confirmed issue.
 
-### 7A: Close known gaps
+### Remaining checks and imagery
 
-1. **Reconcile scientific caveats against published content.** Classify each flagged item as already corrected, still uncertain with adequate disclosure, or requiring a change, keeping historical reports intact. Avoid rerunning the seven-species audit from scratch.
-   - The [Edmontosaurus report](../research/evidence/edmontosaurus-annectens/verification-report.json) flagged multiple rows of spikes, while the [published bundle](../src/content/bundles/edmontosaurus-annectens.json) already states a single interdigitating row. Historical flags alone do not prove an open defect.
-   - For Sophie (`NHMUK PV R36730`), the [Stegosaurus report](../research/evidence/stegosaurus-stenops/verification-report.json) (`specimens[1]`) flags the [bundle](../src/content/bundles/stegosaurus-stenops.json) point `[-107.98, 44.52]` against the cited U.S. Census TIGERweb Big Horn County centroid `[-107.9941156, 44.5264405]` (rounded `[-107.99, 44.53]`). Verify that candidate point, decide whether to update the bundle, and confirm the nickname citation while keeping the location generalized.
-2. **Complete [#34](https://github.com/edumarcano/evofera/issues/34).** Localize `evidenceBasis`, `rightsNotes`, `attributionText`, and `DatasetLicenseRecord.title` while preserving required credit wording, names, and source identifiers. Coordinate schema, pipeline, bundle migration, UI, registry validation, and digest handling.
-3. **Test actual devices.** Physical Android and iOS testing remains open. Exercise pinch zoom, sheet dragging, back navigation, narrow screens, language switching, keyboard focus, reduced motion, screen readers, slow loading, and unavailable map tiles, reporting actual device coverage honestly.
+The merged Phase 7 work reconciled the initial caveats, including Sophie's county centroid and nickname citation, and extended the museum-folio layout and animal-first revisions to all eight stories. Preserve the original audit reports when checking new findings against the published bundles.
 
-### 7B–7D: Improve discovery, stories, and visuals
-
-- Review map legibility, collection cards, typography, contrast, spacing, chapter pacing, evidence drawers, and back navigation on desktop and mobile. Let walkthrough findings drive priorities.
-- Shape one flagship *T. rex* story before revising the rest: how scientists infer growth from bones, why specimen identity matters, and what teeth reveal about feeding. Keep the Phase 6 *Nanotyrannus* framing and verify that readers can distinguish observations from hypotheses in both languages.
-- Apply that editorial bar to the other seven species with varied chapter structures. Each story should offer a memorable question, an evidence-backed answer, an honest limit, and a meaningful next discovery where available.
-- Review all eight provisional hero images (seven AI concept plates and the adapted Wikimedia *Ankylosaurus* reconstruction). Prioritize the disclosed *Stegosaurus* tail-spike posture and the provisional *T. rex* silhouette, seeking stronger licensed paleoart, museum photographs, scans, or clear anatomical comparisons while keeping useful provisional plates visibly labeled. Consider short reference-grounded animations only where they clarify something.
-
-**Suggested finish line.** Known evidence flags have documented dispositions, bilingual metadata works, physical device results and gaps are recorded, and representative journeys feel scientifically clear and enjoyable.
+1. Test physical iOS Safari and Android Chrome for pinch zoom, sheet scrolling, rotation, search keyboards, safe areas and back gestures. Record device and browser versions. Check focus, announcements and return navigation with assistive technology.
+2. When a hosted preview is available, refresh directory, comparison, section and Spanish fossil links directly. Repeat the local AMNH 5895 map check with OpenFreeMap and Macrostrat and check each layer's failure state.
+3. Follow [#45](https://github.com/edumarcano/evofera/issues/45) for replacement imagery. Start with *Stegosaurus* tail posture and review the *T. rex* silhouette. Check anatomical support, rights and credits independently before replacing any plate.
 
 ## Proposed Phase 8: Grow by ecosystem
 

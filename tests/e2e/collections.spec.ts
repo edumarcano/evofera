@@ -1,3 +1,4 @@
+import { expectImagesLoaded } from './images';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
 
@@ -110,12 +111,7 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
   }
 
   // Verify every rendered <img> on the exhibition page loaded with non-zero naturalWidth
-  const brokenImages = await page.locator('img').evaluateAll((imgs) =>
-    imgs
-      .filter((img) => !(img as HTMLImageElement).complete || (img as HTMLImageElement).naturalWidth === 0)
-      .map((img) => img.getAttribute('src'))
-  );
-  expect(brokenImages).toEqual([]);
+  await expectImagesLoaded(page);
 
   // Verify exhibition page scrolls vertically and bottom species evidence is reachable
   const bodyOverflowY = await page.evaluate(() => getComputedStyle(document.body).overflowY);
@@ -180,6 +176,8 @@ for (const locale of ['en', 'es']) {
     await page.goto(gallery);
     const compare = page.getByTestId('open-comparison');
     await expect(page.locator('main img').first()).toBeInViewport();
+    await page.evaluate(() => window.scrollTo({ top: 80, behavior: 'instant' }));
+    const galleryY = await page.evaluate(() => window.scrollY);
     await compare.click();
     const selects = page.locator('main select');
     await expect(selects).toHaveCount(2);
@@ -196,14 +194,40 @@ for (const locale of ['en', 'es']) {
       const detail = page.locator('main a[href^="' + prefix + '"]').last();
       await detail.click();
       await expect(page).toHaveURL(url => url.pathname.startsWith(prefix));
+      if (prefix === '/fossil-record') {
+        const specimen = page.getByTestId('specimen-chooser');
+        const geology = page.getByTestId('toggle-macrostrat-btn');
+        const reveals = page.getByTestId('specimen-tab-reveals');
+        const story = page.getByTestId('specimen-story-link-ankylosaurus-magniventris');
+        await expect(specimen).toHaveValue('amnh-5895');
+        await expect(geology).toHaveAttribute('aria-pressed', 'false');
+        await geology.click();
+        await expect(geology).toHaveAttribute('aria-pressed', 'true');
+        await reveals.click();
+        await story.click();
+        await expect(page).toHaveURL(url =>
+          url.pathname === '/species/ankylosaurus-magniventris' &&
+          url.searchParams.get('section') === 'piecing-together-a-rare-giant');
+        await expect(page.locator('html')).toHaveAttribute('lang', locale);
+        await expect(page.getByTestId('story-chapter-piecing-together-a-rare-giant')).toBeVisible();
+        await page.getByTestId('journey-return').click();
+        await expect(story).toBeFocused();
+        await expect(specimen).toHaveValue('amnh-5895');
+        await expect(reveals).toHaveAttribute('aria-selected', 'true');
+        await expect(page.getByTestId('specimen-tabpanel-reveals')).toBeVisible();
+        await expect(geology).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.getByTestId('fossil-map-canvas')).toHaveAttribute('data-macrostrat-visible', 'true');
+      }
       await page.getByTestId('journey-return').click();
       await expect(detail).toBeFocused();
+      await expect(selects.first()).toHaveValue(second);
       await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');
       expect(new URL(page.url()).searchParams.get('compare')).toBe(pair);
     }
     await page.goBack();
     await expect(page).toHaveURL(gallery);
     await expect(compare).toBeFocused();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(galleryY);
     await page.goForward();
     await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');
     await page.reload();

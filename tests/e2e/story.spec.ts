@@ -1,3 +1,4 @@
+import { expectImagesLoaded } from './images';
 import { readSection } from './reader';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -143,12 +144,7 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(drawer).toBeHidden();
 
   // Verify all rendered <img> loaded cleanly
-  const brokenImages = await page.locator('img').evaluateAll((imgs) =>
-    imgs
-      .filter((img) => !(img as HTMLImageElement).complete || (img as HTMLImageElement).naturalWidth === 0)
-      .map((img) => img.getAttribute('src'))
-  );
-  expect(brokenImages).toEqual([]);
+  await expectImagesLoaded(page);
 
   // Verify visible buttons and links in main content + header controls meet >= 44x44 CSS px
   const smallTargets = await page

@@ -88,7 +88,7 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
         href={path === '/' ? homeHref : buildExploreUrl(path, { locale })}
         aria-current={active ? 'page' : undefined}
         onClick={close}
-        className="flex min-h-11 min-w-11 items-center justify-center border-b-2 border-transparent px-2 hover:text-[#ebd2a4] aria-[current=page]:border-[#d2b27b] aria-[current=page]:text-[#ebd2a4]"
+        className="flex min-h-[44px] min-w-[44px] items-center justify-center border-b-2 border-transparent px-[8px] hover:text-[#ebd2a4] aria-[current=page]:border-[#d2b27b] aria-[current=page]:text-[#ebd2a4]"
       >
         {resolveText(copy.nav[key], locale)}
       </Link>
@@ -98,16 +98,16 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
   return (
     <>
       <header
-        className="site-header fixed inset-x-0 top-0 z-30 mx-auto flex h-[var(--header-height)] max-w-[1080px] items-center justify-between rounded-xl bg-[#0d3030] px-2 text-[13px] font-semibold text-[#F5F1E9] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-4"
+        className="site-header fixed inset-x-0 top-0 z-30 mx-auto flex h-[var(--header-height)] max-w-[1080px] items-center justify-between rounded-xl bg-[#0d3030] px-[8px] text-[13px] font-semibold text-[#F5F1E9] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-[16px]"
         onBlur={(event) => {
           if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) close();
         }}
       >
-        <Link href={homeHref} onClick={close} className="flex min-h-11 items-center gap-2 px-1 lg:justify-self-start">
-          <Compass className="size-5 text-[#d2b27b]" aria-hidden="true" />
-          <span className="font-display text-2xl">{copy.brand.name}</span>
+        <Link href={homeHref} onClick={close} className="flex min-h-[44px] items-center gap-[8px] px-[4px] lg:justify-self-start">
+          <Compass className="size-[20px] text-[#d2b27b]" aria-hidden="true" />
+          <span className="font-display text-[min(1.5rem,8vw,32px)] leading-tight">{copy.brand.name}</span>
         </Link>
-        <nav aria-label={copy.header.primaryNavAria} className="hidden gap-2 lg:flex">
+        <nav aria-label={copy.header.primaryNavAria} className="hidden gap-[8px] lg:flex">
           {links}
         </nav>
         <div className="flex items-center justify-end">
@@ -121,17 +121,17 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
               }}
               aria-haspopup="dialog"
               aria-label={copy.search.dialogTitle}
-              className={`size-11 items-center justify-center ${size === 'desktop' ? 'hidden lg:flex' : 'flex lg:hidden'}`}
+              className={`size-[44px] items-center justify-center ${size === 'desktop' ? 'hidden lg:flex' : 'flex lg:hidden'}`}
               data-testid={size === 'desktop' ? 'open-search-btn' : 'open-search-btn-mobile'}
             >
-              <Search className="size-5" aria-hidden="true" />
+              <Search className="size-[20px]" aria-hidden="true" />
             </button>
           ))}
           <button
             type="button"
             onClick={switchLocale}
             aria-label={copy.localeSwitcher[`${targetLocale}Aria`]}
-            className="size-11"
+            className="size-[44px]"
             data-testid={`locale-btn-${targetLocale}`}
           >
             {copy.localeSwitcher[`${targetLocale}Label`]}
@@ -143,10 +143,10 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
             aria-expanded={menuOpen}
             aria-controls={menuOpen ? 'mobile-nav-drawer' : undefined}
             aria-label={menuOpen ? copy.header.closeMenu : copy.header.openMenu}
-            className="flex size-11 items-center justify-center lg:hidden"
+            className="flex size-[44px] items-center justify-center lg:hidden"
             data-testid="mobile-menu-btn"
           >
-            {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+            {menuOpen ? <X className="size-[20px]" aria-hidden="true" /> : <Menu className="size-[20px]" aria-hidden="true" />}
           </button>
         </div>
         {menuOpen && (

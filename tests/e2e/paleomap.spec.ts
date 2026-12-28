@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { test as fossilTest } from './fossil-providers';
+import { readSection } from './reader';
 
 test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobile interactions', async ({
   page,
@@ -76,47 +78,62 @@ test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobil
 test.describe('Ancient Earth visits', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  for (const method of ['named', 'history']) {
-    test(`restores the fourth animal and the panned camera by ${method}`, async ({ page }) => {
-      await page.goto('/?ma=70');
-      const canvas = page.getByTestId('paleomap-canvas');
-      await expect(canvas).toHaveAttribute('data-map-ready', 'true');
-      const marker = page.getByTestId('marker-western-north-america');
-      await marker.focus();
-      await marker.press('Enter');
-      const picker = page.locator('[data-earth-picker]:visible');
-      const rows = picker.locator('a[href^="/species/"]');
-      await expect(rows).toHaveCount(4);
-      for (let i = 0; i < 2 && !await rows.first().evaluate(el => document.activeElement === el); i++) {
-        await page.keyboard.press('Tab');
-      }
-      await expect(rows.first()).toBeFocused();
-      const position = () => marker.evaluate(el => {
-        const { x, y } = el.getBoundingClientRect();
-        return [Math.round(x), Math.round(y)];
+  for (const locale of ['en', 'es']) {
+    for (const method of ['named', 'history']) {
+      fossilTest(`restores the fourth animal and the panned camera by ${method} in ${locale}`, async ({ page }) => {
+        const suffix = locale === 'es' ? '&locale=es' : '';
+        await page.goto('/?ma=70' + suffix);
+        const canvas = page.getByTestId('paleomap-canvas');
+        await expect(canvas).toHaveAttribute('data-map-ready', 'true');
+        const marker = page.getByTestId('marker-western-north-america');
+        await marker.focus();
+        await marker.press('Enter');
+        const picker = page.locator('[data-earth-picker]:visible');
+        const rows = picker.locator('a[href^="/species/"]');
+        await expect(rows).toHaveCount(4);
+        // Opening the picker moves focus after the map frames the region.
+        // Pressing Tab while that happens can skip the first animal.
+        await expect(rows.first()).toBeFocused();
+        const position = () => marker.evaluate(el => {
+          const { x, y } = el.getBoundingClientRect();
+          return [Math.round(x), Math.round(y)];
+        });
+        const start = await position();
+        await canvas.press('ArrowRight');
+        await expect.poll(position).not.toEqual(start);
+        const last = rows.last();
+        await last.scrollIntoViewIfNeeded();
+        await expect(last).toBeInViewport();
+        const href = await last.getAttribute('href');
+        const before = await position();
+        await last.click();
+        await expect(page).toHaveURL(href!);
+        const back = page.getByTestId('journey-return');
+        await expect(back).toBeVisible();
+        const leave = async () => {
+          if (method === 'named') await back.click();
+          else await page.goBack();
+        };
+        await readSection(page, 'piecing-together-a-rare-giant');
+        const specimen = page.getByTestId('inspect-specimen-amnh-5895');
+        await specimen.click();
+        const chooser = page.getByTestId('specimen-chooser');
+        await expect(chooser).toHaveValue('amnh-5895');
+        await chooser.selectOption('amnh-5214');
+        await expect(chooser).toHaveValue('amnh-5214');
+        await leave();
+        await expect(specimen).toBeFocused();
+        await expect(specimen).toBeInViewport();
+        await leave();
+        await expect(canvas).toHaveAttribute('data-map-ready', 'true');
+        await expect(last).toBeFocused();
+        await expect(last).toBeInViewport();
+        await expect.poll(position).toEqual(before);
+        await page.getByTestId('timeline-epoch-150').click();
+        await expect(page).toHaveURL('/?ma=150' + suffix);
+        await expect(picker).toBeHidden();
       });
-      const start = await position();
-      await canvas.press('ArrowRight');
-      await expect.poll(position).not.toEqual(start);
-      const last = rows.last();
-      await last.scrollIntoViewIfNeeded();
-      await expect(last).toBeInViewport();
-      const href = await last.getAttribute('href');
-      const before = await position();
-      await last.click();
-      await expect(page).toHaveURL(href!);
-      const back = page.getByTestId('journey-return');
-      await expect(back).toBeVisible();
-      if (method === 'named') await back.click();
-      else await page.goBack();
-      await expect(canvas).toHaveAttribute('data-map-ready', 'true');
-      await expect(last).toBeFocused();
-      await expect(last).toBeInViewport();
-      await expect.poll(position).toEqual(before);
-      await page.getByTestId('timeline-epoch-150').click();
-      await expect(page).toHaveURL('/?ma=150');
-      await expect(picker).toBeHidden();
-    });
+    }
   }
 });
 
