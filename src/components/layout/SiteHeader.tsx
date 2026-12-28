@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Compass, Menu, Search, X } from 'lucide-react';
@@ -29,7 +29,20 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
   const menuButton = useRef<HTMLButtonElement>(null);
   const [overlay, setOverlay] = useState<'menu' | 'search' | null>(null);
   const menuOpen = overlay === 'menu';
+  const searchOpen = overlay === 'search' || !!journey.restoredSearch;
   const close = useCallback(() => setOverlay(null), []);
+  const closeSearch = useCallback(() => {
+    journey.restoredSearch?.dismiss();
+    close();
+  }, [journey.restoredSearch, close]);
+
+  useLayoutEffect(() => {
+    // Give the trap a live opener even when navigation remounted this header.
+    if (journey.restoredSearch) {
+      const buttons = document.querySelectorAll<HTMLButtonElement>('.site-header [aria-haspopup="dialog"]');
+      Array.from(buttons).find(button => button.getClientRects().length)?.focus({ preventScroll: true });
+    }
+  }, [journey.restoredSearch]);
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -37,6 +50,7 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.isComposing || event.keyCode === 229) return;
       if (event.key === 'Escape' && menuOpen && !document.querySelector('[aria-modal="true"]')) {
         event.preventDefault();
         menuButton.current?.focus();
@@ -44,14 +58,15 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
       }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        if (overlay !== 'search' && document.querySelector('[aria-modal="true"]')) return;
+        if (searchOpen) return closeSearch();
+        if (document.querySelector('[aria-modal="true"]')) return;
         if (menuOpen) menuButton.current?.focus();
-        setOverlay(overlay === 'search' ? null : 'search');
+        setOverlay('search');
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
     return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [overlay, menuOpen, close]);
+  }, [searchOpen, menuOpen, close, closeSearch]);
 
   function switchLocale() {
     const params = new URLSearchParams(searchParams.toString());
@@ -100,7 +115,11 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
             <button
               key={size}
               type="button"
-              onClick={() => setOverlay('search')}
+              onClick={event => {
+                event.currentTarget.focus({ preventScroll: true });
+                setOverlay('search');
+              }}
+              aria-haspopup="dialog"
               aria-label={copy.search.dialogTitle}
               className={`size-11 items-center justify-center ${size === 'desktop' ? 'hidden lg:flex' : 'flex lg:hidden'}`}
               data-testid={size === 'desktop' ? 'open-search-btn' : 'open-search-btn-mobile'}
@@ -141,8 +160,10 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
         )}
       </header>
       <SearchDialog
-        open={overlay === 'search'}
-        onClose={close}
+        open={searchOpen}
+        restoredQuery={journey.restoredSearch?.query}
+        restoreFocus={journey.restoredSearch?.restoreFocus}
+        onClose={closeSearch}
         locale={locale}
         originRegion={parseExploreState(searchParams).region}
       />

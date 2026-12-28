@@ -399,3 +399,56 @@ test('returns to the exact related card and keeps chapter jumps in one visit', a
   await page.goBack();
   await expect(row).toBeFocused();
 });
+
+for (const action of ['named', 'back']) {
+  test(`search resets edited results and restores the selected result via ${action}`, async ({ page }, info) => {
+    const mobile = info.project.name === 'mobile-touch';
+    if (mobile) await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/?ma=230' + (mobile ? '&locale=es' : ''));
+    const opener = page.getByTestId(mobile ? 'open-search-btn-mobile' : 'open-search-btn');
+    await opener.click();
+    const input = page.getByTestId('search-input');
+    const list = page.getByTestId('search-results');
+    await input.fill('a');
+    await list.evaluate(el => { el.scrollTop = 1100; });
+    await expect.poll(() => list.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await input.press('m');
+    await expect(input).toHaveValue('am');
+    await expect.poll(() => list.evaluate(el => el.scrollTop)).toBe(0);
+    await expect(list.locator('[data-testid^="search-result-"]').first()).toBeInViewport();
+    await input.fill('a');
+    const result = page.getByTestId('search-result-species-allosaurus-fragilis');
+    await result.scrollIntoViewIfNeeded();
+    const top = await list.evaluate(el => el.scrollTop);
+    await result.click();
+    await expect(page).toHaveURL(/species\/allosaurus-fragilis\?fromMa=150&fromRegion=morrison-basin/);
+    const back = page.getByTestId('journey-return');
+    await expect(back).toContainText(mobile ? 'resultados de búsqueda' : 'search results');
+    if (action === 'named') await back.click();
+    else await page.goBack();
+    await expect(input).toHaveValue('a');
+    await expect(result).toBeFocused();
+    await expect.poll(() => list.evaluate(el => el.scrollTop)).toBe(top);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('search-dialog')).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(page.getByTestId('timeline-epoch-230')).toHaveAttribute('aria-pressed', 'true');
+    await opener.click();
+    await expect(input).toHaveValue('');
+  });
+}
+
+test('keyboard search opens a compact catalog ID and keeps terms private', async ({ page }) => {
+  await page.goto('/about?locale=es');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.keyboard.press('Control+k');
+  const input = page.getByTestId('search-input');
+  await expect(input).toBeFocused();
+  await input.fill('AMNH5895');
+  await expect(page.getByTestId('search-result-specimens-amnh-5895')).toBeInViewport();
+  await input.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/fossil-record\?.*specimen=amnh-5895/);
+  await expect(page).not.toHaveURL(/AMNH5895/i);
+  await expect(page.getByTestId('specimen-tabpanel-found')).toBeVisible();
+});

@@ -361,19 +361,23 @@ describe('UI provenance primitives and header', () => {
     );
     expect(document.activeElement).toBe(triggerBtn);
 
-    // Verify SearchDialog Tab wrap between search-input and close-search-btn
+    // Include the examples and directory link in the focus cycle.
     const onCloseSearch = vi.fn();
     render(<SearchDialog open={true} onClose={onCloseSearch} locale="es" />);
     const searchInput = screen.getByTestId('search-input');
     const closeSearchBtn = screen.getByTestId('close-search-btn');
     expect(document.activeElement).toBe(searchInput);
 
-    // Tab from last element (search-input when empty) wraps to closeSearchBtn
+    const controls = screen.getByTestId('search-dialog').querySelectorAll<HTMLElement>(
+      'button:not([disabled]), input, a[href]'
+    );
+    const lastControl = controls[controls.length - 1];
+    expect(lastControl).not.toBe(searchInput);
+    lastControl.focus();
     fireEvent.keyDown(window, { key: 'Tab' });
     expect(document.activeElement).toBe(closeSearchBtn);
-    // Shift+Tab from first element (closeSearchBtn) wraps back to searchInput
     fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
-    expect(document.activeElement).toBe(searchInput);
+    expect(document.activeElement).toBe(lastControl);
 
     cleanup();
 

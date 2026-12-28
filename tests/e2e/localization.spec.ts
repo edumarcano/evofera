@@ -203,3 +203,38 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
     'Sources, Licensing & Evidence Standards'
   );
 });
+
+test('opening a credit link reveals its group and puts the record in view', async ({ page }, info) => {
+  const path = info.project.name === 'mobile-touch' ? '/about?locale=es' : '/about';
+  await page.goto(path + '#specimen-amnh-5895');
+  await expect(page.locator('#specimen-amnh-5895')).toBeFocused();
+  for (const [prefix, count] of [['map-', 3], ['media-', 12], ['specimen-', 14]] as const) {
+    const entries = page.locator('main [id^="' + prefix + '"]').filter({ has: page.locator('a[href^="#' + prefix + '"]') });
+    await expect(entries).toHaveCount(count);
+    const ids = await entries.evaluateAll(nodes => nodes.map(node => node.id));
+    for (const id of ids) {
+      await page.evaluate(value => { location.hash = value; }, id);
+      const entry = page.locator('[id="' + id + '"]');
+      await expect(entry).toBeFocused();
+      await expect(entry).toBeInViewport();
+      if (prefix === 'specimen-') {
+        const href = await entry.locator('a[href^="/fossil-record"]').first().getAttribute('href');
+        expect(new URL(href!, page.url()).searchParams.get('specimen')).toBe(id.slice(prefix.length));
+      }
+    }
+  }
+  await page.reload();
+  await expect(page.locator('main :focus')).toBeInViewport();
+});
+
+test('returning from a fossil reopens its About credit group', async ({ page }) => {
+  await page.goto('/about?locale=es');
+  const link = page.getByTestId('about-record-amnh-5895');
+  const group = page.locator('details').filter({ has: link });
+  await group.locator('summary').click();
+  await link.click();
+  await expect(page.getByTestId('specimen-chooser')).toHaveValue('amnh-5895');
+  await page.getByTestId('journey-return').click();
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
+});

@@ -110,7 +110,10 @@ describe('Atlas Search index & SearchDialog', () => {
     expect(document.activeElement).toBe(input);
 
     fireEvent.change(input, { target: { value: 'Morrison' } });
-    expect(within(dialog).getByTestId('search-result-regions-morrison-basin')).toBeTruthy();
+    const exhibition = within(dialog).getByTestId('search-result-regions-morrison-basin');
+    expect(dialog.querySelector('[data-testid^="search-result-"]')).toBe(exhibition);
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    expect(onClose).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByTestId('clear-search-btn'));
     expect(input.value).toBe('');
