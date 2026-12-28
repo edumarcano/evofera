@@ -4,7 +4,8 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { FossilSpecimenRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
-import { buildExploreUrl } from '@/lib/state/explore-url';
+import type { ContentRegistry } from '@/content/registry';
+import { storyHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
@@ -18,7 +19,7 @@ export function SpecimenDetailTabs({
   species,
   colocatedSpecimens = [],
   onSelectSpecimen,
-  originMa,
+  registry,
   originRegion,
   locale = 'en',
 }: {
@@ -26,7 +27,7 @@ export function SpecimenDetailTabs({
   species?: SpeciesCollectionSummary;
   colocatedSpecimens?: FossilSpecimenRecord[];
   onSelectSpecimen?: (specimenId: string) => void;
-  originMa?: number;
+  registry?: ContentRegistry;
   originRegion?: string;
   locale?: LocaleCode;
 }) {
@@ -54,11 +55,7 @@ export function SpecimenDetailTabs({
     tabRefs.current[nextTab]?.focus();
   };
 
-  const speciesStoryHref = buildExploreUrl(
-    `/species/${specimen.speciesSlug}`,
-    { ma: originMa, region: originRegion, locale },
-    { asOriginContext: true }
-  );
+  const speciesStoryHref = storyHref(specimen.speciesSlug, { region: originRegion, locale, registry });
 
   const precisionText = copy.fossilRecord.precisionLabels[specimen.localityPrecision];
 

@@ -13,12 +13,11 @@ import {
   Minimize2,
   ShieldAlert,
 } from 'lucide-react';
-import type { FossilSpecimenRecord } from '@/lib/schemas/science';
+import { exhibitionHref, mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
-  getRegionBySlug,
-  getSnapshotByMa,
+  getSpecimenById,
   getSpeciesBySlug,
   type ContentRegistry,
 } from '@/content/registry';
@@ -73,33 +72,22 @@ export function FossilRecordView({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  const snapshot = useMemo(
-    () =>
-      (originState.ma ? getSnapshotByMa(originState.ma, registry) : undefined) ??
-      registry.snapshots[0],
-    [originState.ma, registry]
+  const requested = originState.specimen ? getSpecimenById(originState.specimen, registry) : undefined;
+  const filter = originState.species ? getSpeciesBySlug(originState.species, registry) : undefined;
+  const speciesFilter = requested && requested.speciesSlug !== filter?.slug ? undefined : filter?.slug;
+  const filteredSpecimens = useMemo(
+    () => speciesFilter
+      ? registry.specimens.filter((s) => s.speciesSlug === speciesFilter)
+      : registry.specimens,
+    [registry.specimens, speciesFilter]
   );
-  const resolvedMa = originState.ma ?? snapshot?.plateModelAgeMa;
-  const resolvedRegionSlug = originState.region ?? registry.regions[0]?.slug;
-  const resolvedRegion = useMemo(
-    () => (resolvedRegionSlug ? getRegionBySlug(resolvedRegionSlug, registry) : undefined),
-    [resolvedRegionSlug, registry]
+  const activeSpecimen = requested ?? filteredSpecimens[0];
+  const context = activeSpecimen && resolveSpeciesContext(
+    activeSpecimen.speciesSlug, originState.region, registry
   );
-
-  const speciesFilter = originState.species;
-  const filteredSpecimens = useMemo(() => {
-    if (!speciesFilter) return registry.specimens;
-    const matches = registry.specimens.filter((s) => s.speciesSlug === speciesFilter);
-    return matches.length > 0 ? matches : registry.specimens;
-  }, [registry.specimens, speciesFilter]);
-
-  const activeSpecimen: FossilSpecimenRecord | undefined = useMemo(() => {
-    if (originState.specimen) {
-      const exact = filteredSpecimens.find((s) => s.id === originState.specimen);
-      if (exact) return exact;
-    }
-    return filteredSpecimens[0] ?? registry.specimens[0];
-  }, [originState.specimen, filteredSpecimens, registry.specimens]);
+  const snapshot = context?.snapshot;
+  const resolvedMa = snapshot?.plateModelAgeMa;
+  const resolvedRegionSlug = context?.region.slug;
 
   const activeSpecies = useMemo(
     () => (activeSpecimen ? getSpeciesBySlug(activeSpecimen.speciesSlug, registry) : undefined),
@@ -114,20 +102,10 @@ export function FossilRecordView({
 
   const updateUrlState = useCallback(
     (next: { species?: string; specimen?: string }) => {
-      const targetUrl = buildExploreUrl(
-        '/fossil-record',
-        {
-          ma: resolvedMa,
-          region: resolvedRegionSlug,
-          species: next.species,
-          specimen: next.specimen,
-          locale,
-        },
-        { asOriginContext: true }
-      );
+      const targetUrl = specimenHref({ ...next, region: resolvedRegionSlug, locale, registry });
       router.replace(targetUrl, { scroll: false });
     },
-    [router, resolvedMa, resolvedRegionSlug, locale]
+    [router, resolvedRegionSlug, locale, registry]
   );
 
   const handleFilterSpecies = useCallback(
@@ -154,27 +132,11 @@ export function FossilRecordView({
     [speciesFilter, updateUrlState]
   );
 
-  const backToMapHref = buildExploreUrl('/', {
-    ma: resolvedMa,
-    region: resolvedRegionSlug,
-    locale,
-  });
-
-  const storySlug = speciesFilter ?? activeSpecimen?.speciesSlug ?? registry.speciesSummaries[0]?.slug;
-  const backToStoryHref = storySlug
-    ? buildExploreUrl(
-        `/species/${storySlug}`,
-        { ma: resolvedMa, region: resolvedRegionSlug, locale },
-        { asOriginContext: true }
-      )
-    : undefined;
-
+  const target = { region: resolvedRegionSlug, locale, registry };
+  const backToMapHref = mapHref(target);
+  const backToStoryHref = activeSpecies && context ? storyHref(activeSpecies.slug, target) : undefined;
   const backToRegionHref = resolvedRegionSlug
-    ? buildExploreUrl(
-        `/ecosystems/${resolvedRegionSlug}`,
-        { ma: resolvedMa, region: resolvedRegionSlug, locale },
-        { asOriginContext: true }
-      )
+    ? exhibitionHref(resolvedRegionSlug, locale, registry)
     : undefined;
 
   const navLinks: NavLinkItem[] = [
@@ -204,17 +166,7 @@ export function FossilRecordView({
     {
       id: 'fossil-record',
       label: copy.nav.fossilRecord,
-      href: buildExploreUrl(
-        '/fossil-record',
-        {
-          ma: resolvedMa,
-          region: resolvedRegionSlug,
-          species: speciesFilter,
-          specimen: activeSpecimen?.id,
-          locale,
-        },
-        { asOriginContext: true }
-      ),
+      href: specimenHref({ ...target, species: speciesFilter, specimen: activeSpecimen?.id }),
       active: true,
     },
     {
@@ -411,8 +363,8 @@ export function FossilRecordView({
             species={activeSpecies}
             colocatedSpecimens={colocatedSpecimens}
             onSelectSpecimen={handleSelectSpecimen}
-            originMa={resolvedMa}
-            originRegion={resolvedRegion?.slug ?? resolvedRegionSlug}
+            registry={registry}
+            originRegion={resolvedRegionSlug}
             locale={locale}
           />
         </aside>
@@ -509,8 +461,8 @@ export function FossilRecordView({
                 species={activeSpecies}
                 colocatedSpecimens={colocatedSpecimens}
                 onSelectSpecimen={handleSelectSpecimen}
-                originMa={resolvedMa}
-                originRegion={resolvedRegion?.slug ?? resolvedRegionSlug}
+                registry={registry}
+                originRegion={resolvedRegionSlug}
                 locale={locale}
               />
               {renderBackLinks()}

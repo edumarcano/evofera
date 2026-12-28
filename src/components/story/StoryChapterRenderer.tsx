@@ -4,7 +4,7 @@ import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import type { MediaAssetRecord, StoryChapter } from '@/lib/schemas/science';
-import { buildExploreUrl } from '@/lib/state/explore-url';
+import { specimenHref, storyHref } from '@/lib/state/destinations';
 import {
   CONTENT_REGISTRY,
   getMediaById,
@@ -20,9 +20,7 @@ import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRende
 export interface StoryChapterRendererProps {
   chapter: StoryChapter;
   chapterIndex?: number;
-  speciesSlug?: string;
   locale?: LocaleCode;
-  originMa?: number;
   originRegion?: string;
   registry?: ContentRegistry;
   silhouetteMedia?: MediaAssetRecord;
@@ -187,9 +185,7 @@ function ChapterFrame({
 
 function renderChapterBody(
   chapter: StoryChapter,
-  speciesSlug: string | undefined,
   locale: LocaleCode,
-  originMa: number | undefined,
   originRegion: string | undefined,
   registry: ContentRegistry
 ): { body: ReactNode; fullWidthBelow: boolean } {
@@ -390,11 +386,7 @@ function renderChapterBody(
                 <div className="mt-2 flex flex-wrap gap-2">
                   {chapter.linkedSpeciesSlugs.map((linkedSlug) => {
                     const linkedSpecies = getSpeciesBySlug(linkedSlug, registry);
-                    const href = buildExploreUrl(
-                      `/species/${linkedSlug}`,
-                      { ma: originMa, region: originRegion, locale },
-                      { asOriginContext: true }
-                    );
+                    const href = storyHref(linkedSlug, { region: originRegion, locale, registry });
                     return (
                       <Link
                         key={linkedSlug}
@@ -463,17 +455,13 @@ function renderChapterBody(
                         </div>
                       );
                     }
-                    const inspectHref = buildExploreUrl(
-                      '/fossil-record',
-                      {
-                        ma: originMa,
-                        region: originRegion,
-                        species: speciesSlug ?? specimen.speciesSlug,
-                        specimen: specimen.id,
-                        locale,
-                      },
-                      { asOriginContext: true }
-                    );
+                    const inspectHref = specimenHref({
+                      specimen: specimen.id,
+                      species: specimen.speciesSlug,
+                      region: originRegion,
+                      locale,
+                      registry,
+                    });
                     const approx = isApproximateLocality(
                       specimen.formation,
                       specimen.localityLabel.en
@@ -548,9 +536,7 @@ function renderChapterBody(
 export function StoryChapterRenderer({
   chapter,
   chapterIndex,
-  speciesSlug,
   locale = 'en',
-  originMa,
   originRegion,
   registry = CONTENT_REGISTRY,
   silhouetteMedia,
@@ -569,9 +555,7 @@ export function StoryChapterRenderer({
 
   const { body, fullWidthBelow } = renderChapterBody(
     chapter,
-    speciesSlug,
     locale,
-    originMa,
     originRegion,
     registry
   );

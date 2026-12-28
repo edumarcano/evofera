@@ -272,7 +272,6 @@ describe('StoryChapterRenderer & EvidenceDrawer', () => {
             key={chapter.id}
             chapter={chapter}
             chapterIndex={idx}
-            originMa={70}
             originRegion="western-north-america"
             registry={specimenRegistry}
           />
@@ -305,7 +304,6 @@ describe('StoryChapterRenderer & EvidenceDrawer', () => {
       <StoryChapterRenderer
         chapter={ALL_NINE_CHAPTERS[0]}
         chapterIndex={0}
-        originMa={70}
         originRegion="western-north-america"
       />
     );
@@ -515,7 +513,6 @@ describe('SpeciesStoryView', () => {
       <StoryChapterRenderer
         chapter={ALL_NINE_CHAPTERS[0]}
         chapterIndex={0}
-        originMa={70}
         originRegion="western-north-america"
       />
     );
@@ -523,4 +520,16 @@ describe('SpeciesStoryView', () => {
     fireEvent.click(screen.getByTestId('chapter-evidence-btn-ch-narrative'));
     expect(screen.getByText('Occurrences span multiple Lancian formations.')).toBeTruthy();
   });
+});
+
+it('resolves Eoraptor independently of a Cretaceous origin', () => {
+  render(<SpeciesStoryView slug="eoraptor-lunensis" />);
+  const species = getSpeciesBySlug('eoraptor-lunensis')!;
+  expect(screen.getByText(species.ageRangeMa.join('\u2013') + ' Ma')).toBeTruthy();
+  expect(screen.getByText(/Target Collection Window: .*Ischigualasto Formation/)).toBeTruthy();
+  expect(screen.getByText(/Paleomap Slice: ~230 Ma PALEOMAP/)).toBeTruthy();
+  expect(screen.getByText(/~230 Ma Reconstruction/)).toBeTruthy();
+  expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
+    '/?ma=230&region=ischigualasto-basin'
+  );
 });

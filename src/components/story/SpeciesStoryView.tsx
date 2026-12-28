@@ -5,12 +5,11 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, BookOpen, Compass, Info, Sparkles } from 'lucide-react';
 import type { SpeciesStoryRecord, StoryChapter } from '@/lib/schemas/science';
+import { exhibitionHref, mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
   getMediaById,
-  getRegionBySlug,
-  getSnapshotById,
   getSpeciesBySlug,
   getStoryForSpecies,
   type ContentRegistry,
@@ -59,18 +58,7 @@ export function SpeciesStoryView({
     [species, registry]
   );
 
-  const resolvedRegionSlug = originState.region ?? species?.regionSlugs[0];
-  const resolvedRegion = useMemo(
-    () => (resolvedRegionSlug ? getRegionBySlug(resolvedRegionSlug, registry) : undefined),
-    [resolvedRegionSlug, registry]
-  );
-  const snapshot = useMemo(
-    () =>
-      (resolvedRegion ? getSnapshotById(resolvedRegion.snapshotId, registry) : undefined) ??
-      registry.snapshots[0],
-    [resolvedRegion, registry]
-  );
-  const resolvedMa = originState.ma ?? snapshot?.plateModelAgeMa;
+  const context = resolveSpeciesContext(slug, originState.region, registry);
 
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [drawerTarget, setDrawerTarget] = useState<DrawerTarget>(null);
@@ -117,7 +105,7 @@ export function SpeciesStoryView({
     return Array.from(seen);
   }, [story, species]);
 
-  if (!species) {
+  if (!species || !context) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center bg-[#08181a] px-6 text-center text-[#F5F1E9]">
         <h1 className="font-display text-3xl font-semibold">{copy.story.notFoundTitle}</h1>
@@ -133,33 +121,14 @@ export function SpeciesStoryView({
     );
   }
 
-  const backToMapHref = buildExploreUrl('/', {
-    ma: resolvedMa,
-    region: resolvedRegionSlug,
-    locale,
-  });
-
-  const backToRegionHref = resolvedRegionSlug
-    ? buildExploreUrl(
-        `/ecosystems/${resolvedRegionSlug}`,
-        {
-          ma: resolvedMa,
-          region: resolvedRegionSlug,
-          locale,
-        },
-        { asOriginContext: true }
-      )
-    : undefined;
-
-  const currentStoryHref = buildExploreUrl(
-    `/species/${species.slug}`,
-    {
-      ma: resolvedMa,
-      region: resolvedRegionSlug,
-      locale,
-    },
-    { asOriginContext: true }
-  );
+  const { region: resolvedRegion, snapshot } = context;
+  const resolvedRegionSlug = resolvedRegion.slug;
+  const resolvedMa = snapshot.plateModelAgeMa;
+  const target = { region: resolvedRegionSlug, locale, registry };
+  const backToMapHref = mapHref(target);
+  const backToRegionHref = exhibitionHref(resolvedRegionSlug, locale, registry);
+  const currentStoryHref = storyHref(species.slug, target);
+  const fossilRecordHref = specimenHref({ ...target, species: species.slug });
 
   const navLinks: NavLinkItem[] = [
     {
@@ -167,15 +136,11 @@ export function SpeciesStoryView({
       label: copy.nav.explore,
       href: backToMapHref,
     },
-    ...(backToRegionHref
-      ? [
-          {
-            id: 'ecosystems' as const,
-            label: copy.nav.ecosystems,
-            href: backToRegionHref,
-          },
-        ]
-      : []),
+    {
+      id: 'ecosystems',
+      label: copy.nav.ecosystems,
+      href: backToRegionHref,
+    },
     {
       id: 'species',
       label: copy.nav.species,
@@ -185,16 +150,7 @@ export function SpeciesStoryView({
     {
       id: 'fossil-record',
       label: copy.nav.fossilRecord,
-      href: buildExploreUrl(
-        '/fossil-record',
-        {
-          ma: resolvedMa,
-          region: resolvedRegionSlug,
-          species: species.slug,
-          locale,
-        },
-        { asOriginContext: true }
-      ),
+      href: fossilRecordHref,
     },
     {
       id: 'about',
@@ -212,31 +168,16 @@ export function SpeciesStoryView({
     ? getMediaById(activeChapter.mediaId, registry)
     : undefined;
 
-  const fossilRecordHref = buildExploreUrl(
-    '/fossil-record',
-    {
-      ma: resolvedMa,
-      region: resolvedRegionSlug,
-      species: species.slug,
-      locale,
-    },
-    { asOriginContext: true }
-  );
-
   const hasHeroWidgets = Boolean(story?.heroWidgets && story.heroWidgets.length > 0);
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader
         locale={locale}
-        eraBadge={snapshot ? resolveText(snapshot.eraLabel, locale) : copy.snapshot.eraBadge}
-        modelAgePill={
-          snapshot
-            ? `~${snapshot.plateModelAgeMa} ${copy.snapshot.modelReconstructionSuffix}`
-            : copy.snapshot.modelAgePill
-        }
+        eraBadge={resolveText(snapshot.eraLabel, locale)}
+        modelAgePill={`~${resolvedMa} ${copy.snapshot.modelReconstructionSuffix}`}
         navLinks={navLinks}
-        onOpenSources={snapshot ? () => setProvenanceOpen(true) : undefined}
+        onOpenSources={() => setProvenanceOpen(true)}
         sourcesLabel={copy.controls.openProvenance}
         originMa={resolvedMa}
         originRegion={resolvedRegionSlug}
@@ -259,7 +200,7 @@ export function SpeciesStoryView({
               >
                 <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
                 <span className="truncate">
-                  {resolvedRegion ? resolveText(resolvedRegion.name, locale) : copy.story.backToRegion}
+                  {resolveText(resolvedRegion.name, locale)}
                 </span>
               </Link>
             )}
@@ -272,7 +213,7 @@ export function SpeciesStoryView({
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
                 {copy.story.backToMap}
-                {resolvedMa ? ` (${resolvedMa} Ma)` : ''}
+                {` (${resolvedMa} Ma)`}
               </span>
             </Link>
           </div>
@@ -394,6 +335,15 @@ export function SpeciesStoryView({
                     ({resolveText(species.commonLabel, locale)})
                   </span>
                 )}
+              </div>
+
+              <div className="mt-2 space-y-1 text-sm text-[#275653]">
+                <p>
+                  {copy.regionPreview.fossilWindowLabel}: {resolveText(resolvedRegion.fossilWindowLabel, locale)}
+                </p>
+                <p>
+                  {copy.regionPreview.mapModelLabel}: {resolveText(resolvedRegion.mapReconstructionLabel, locale)}
+                </p>
               </div>
 
               {story ? (
@@ -543,9 +493,7 @@ export function SpeciesStoryView({
                     key={chapter.id}
                     chapter={chapter}
                     chapterIndex={idx}
-                    speciesSlug={species.slug}
                     locale={locale}
-                    originMa={resolvedMa}
                     originRegion={resolvedRegionSlug}
                     registry={registry}
                     silhouetteMedia={silhouetteMedia}
@@ -587,11 +535,7 @@ export function SpeciesStoryView({
                 {linkedSpeciesSlugs.map((linkedSlug) => {
                   const linkedSpecies = getSpeciesBySlug(linkedSlug, registry);
                   if (!linkedSpecies) return null;
-                  const href = buildExploreUrl(
-                    `/species/${linkedSlug}`,
-                    { ma: resolvedMa, region: resolvedRegionSlug, locale },
-                    { asOriginContext: true }
-                  );
+                  const href = storyHref(linkedSlug, target);
                   return (
                     <Link
                       key={linkedSlug}
@@ -613,7 +557,7 @@ export function SpeciesStoryView({
           )}
 
           {/* Fallback hint to check global paleomap provenance */}
-          {!story && snapshot && (
+          {!story && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#275653]/70 bg-[#0d2829]/80 px-4 py-3 text-xs text-[#b8d4d1]">
               <span>
                 {snapshot.plateModelName} · {resolveText(snapshot.intendedCollectionWindow, locale)}

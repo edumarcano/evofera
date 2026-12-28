@@ -7,7 +7,7 @@ import type {
   MediaAssetRecord,
   SpeciesCollectionSummary,
 } from '@/lib/schemas/science';
-import { buildExploreUrl } from '@/lib/state/explore-url';
+import { exhibitionHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 
@@ -15,7 +15,6 @@ export function RegionCollectionDesktop({
   region,
   species,
   mediaAssets,
-  snapshotMa,
   locale = 'en',
   onClose,
   onOpenSources,
@@ -23,18 +22,13 @@ export function RegionCollectionDesktop({
   region: AncientRegionRecord;
   species: SpeciesCollectionSummary[];
   mediaAssets: MediaAssetRecord[];
-  snapshotMa: number;
   locale?: LocaleCode;
   onClose: () => void;
   onOpenSources: () => void;
 }) {
   const copy = getUiCopy(locale);
   const mediaById = new Map(mediaAssets.map((m) => [m.id, m]));
-  const exhibitionHref = buildExploreUrl(
-    `/ecosystems/${region.slug}`,
-    { ma: snapshotMa, region: region.slug, locale },
-    { asOriginContext: true }
-  );
+  const href = exhibitionHref(region.slug, locale);
 
   const featuredCountLabel = copy.regionPreview.featuredSpeciesPrefix
     ? `${copy.regionPreview.featuredSpeciesPrefix} ${species.length} ${copy.regionPreview.featuredSpeciesSuffix}`
@@ -98,7 +92,6 @@ export function RegionCollectionDesktop({
             silhouetteMedia={
               sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
             }
-            snapshotMa={snapshotMa}
             regionSlug={region.slug}
             locale={locale}
             variant="drawer"
@@ -113,7 +106,7 @@ export function RegionCollectionDesktop({
       {/* Sticky Footer CTA */}
       <div className="flex items-center justify-between gap-2 border-t border-[#275653]/80 bg-[#0b2324]/95 px-5 py-3">
         <Link
-          href={exhibitionHref}
+          href={href}
           className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#B58C4F] bg-[#B58C4F]/20 px-4 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
           data-testid="open-exhibition-desktop"
         >

@@ -14,7 +14,7 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 
 ## 2. Architecture and Product Status Matrix
 
-### Implemented Behavior (Phase 0A through Phase 7 Pilot)
+### Implemented Behavior through Phase 7
 
 | Component | Implementation | Location |
 | :--- | :--- | :--- |
@@ -48,6 +48,20 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 | **Deterministic typed story widgets (`StoryWidgetSchema`)** | Scale comparisons, range meters, growth arcs, completeness matrices, tap-to-reveal cards, and pull-stats render through React/SVG components anchored to everyday `REFERENCE_OBJECTS` instead of LLM-drawn anatomical SVGs. Optional fields (`wowFact`, `quickStats`, `shortTitle`, `heroWidgets`, `chapter.widgets`) let bundles adopt widgets progressively without breaking sparser records. |
 | **Bilingual EN/ES architecture via URL query state** | Keeping `?locale=es` (omitting `locale` for default `en`) preserves static-export URL parity, deep-linking, and clean `<html lang>` synchronization without multiplying static route directories. |
 
+### Phase 7 navigation and presentation (approved scope)
+
+Ancient Earth remains the entry point. A link identifies a destination independently of the visitor's previous screen. The registry determines each animal's region and reconstruction. The animal's age range, regional fossil window and map date describe different things. Existing exhibition, story and fossil links remain valid, including legacy `fromMa` and `fromRegion` hints.
+
+The following work is approved for incremental delivery. The implementation matrix above tracks available features.
+
+| Area | Intended experience |
+| :--- | :--- |
+| Navigation | One responsive header, teal framing around Warm Paper, all three dated collections at `/regions` and an alphabetical `/species` directory. Named returns restore the actual visit. |
+| Exploration | A regional invitation for each reconstruction and shareable comparisons of two animals within an exhibition. Membership alone does not establish coexistence. |
+| Reading | Shareable story sections with sequential navigation, direct jumps and access to evidence. |
+| Fossils and media | Keep every record readable. Plot only reviewed, supported reference areas. Identify image origins independently of rights and scientific confidence. [Issue #45](https://github.com/edumarcano/evofera/issues/45) covers sourcing and replacement. |
+| Discovery | Bilingual search from every screen and an introduction to Evofera with direct access to sources and credits. |
+
 ### Phase 5B Scientific Research, Verification, and Integration Pipeline (Implemented)
 
 Phase 5B implements the production scientific pipeline under [scripts/research/](../scripts/research/). In Phase 6, all 8 live species were migrated to `src/content/bundles/*.json` and legacy `.ts` content modules were retired. Phase 5A and Phase 6 evaluations are preserved in [phase-5a-feasibility-report.md](evaluations/phase-5a-feasibility-report.md) and [phase-6-scientific-audit-report.md](evaluations/phase-6-scientific-audit-report.md).
@@ -70,7 +84,7 @@ Phase 5B implements the production scientific pipeline under [scripts/research/]
 ### Open Questions and Pending Validations
 
 1. **Physical Mobile Validation:** Emulated mobile touch (`390x844`), narrow viewport (`360x740`), and tablet (`768x1024`) Playwright checks pass, while physical iOS/Android hardware testing remains open.
-2. **Metadata String Localization (`Q3`):** Migrating plain-string metadata (`evidenceBasis`, `rightsNotes`, `attributionText`, `DatasetLicenseRecord.title`) to `LocalizedText` for full `?locale=es` parity is deferred to a separate post-Phase 6 follow-up split out of [Issue #13](https://github.com/edumarcano/evofera/issues/13).
+2. **Specimen qualifiers:** Some `repository` and `formation` values include English explanations alongside proper names. These need bilingual presentation. PR #40 completed the separate Q3 migration of `evidenceBasis`, `rightsNotes`, `attributionText` and `DatasetLicenseRecord.title` to `LocalizedText`.
 3. **Replacement of Provisional Concept Paleoart:** The 7 original species hero plates (`/media/species/*.webp`, `CC BY 4.0`) and the mirrored *Ankylosaurus* reconstruction (`CC BY-SA 3.0`) remain marked `isConceptIllustration: true` and `verificationState: 'provisional'`, alongside 4 CC0 PhyloPic silhouettes (`/media/silhouettes/*.svg`, 3 `verified` and 1 `provisional`). `stegosaurus-stenops.webp` is the top future swap candidate due to its upward-tilted tail-spike posture.
 4. **Modern Basemap Self-Hosting:** The Fossil Record map currently uses public `OpenFreeMap` and `Macrostrat` tile endpoints with an offline fallback background; migrating to self-hosted `Protomaps PMTiles` remains an optional future infrastructure step.
 5. **Pipeline Defaults Calibration (`defaults.ts`):** Following the Phase 6 4-way *Ankylosaurus* comparison and Waves C/D telemetry (`10.83M` total tokens across `63` calls; `79.8%` cached input), `DEFAULT_MODEL_CONFIGS.research` is set to `gpt-6.3-astra` (`medium`) and `DEFAULT_BUDGET_CAPS.maxTokens` is set to `1_500_000` (with `verify`: `gpt-6.3-astra` `medium`, `localize`: `gpt-6-luna` `medium`, `maxCalls`: `24`). See [phase-6-scientific-audit-report.md](evaluations/phase-6-scientific-audit-report.md).
@@ -115,4 +129,4 @@ Evofera is built for agent-assisted development and maintenance while keeping th
 | **Phase 5A** | Scientific pipeline feasibility harness (`experiments/phase-5a/`) and sanitized evaluation report ([phase-5a-feasibility-report.md](evaluations/phase-5a-feasibility-report.md)) | Merged (PR `#17`, `3163dde`) |
 | **Phase 5B** | Production scientific research, verification, localization & bundle integration pipeline (`scripts/research/`) | Merged (PRs `#19`–`#23`, `87a87ca`) |
 | **Phase 6** | Scientific audit ([Issue #13](https://github.com/edumarcano/evofera/issues/13)), 4-way model comparison, *Ankylosaurus* promotion, unified `SpeciesBundle` migration, and legacy `.ts` retirement ([phase-6-scientific-audit-report.md](evaluations/phase-6-scientific-audit-report.md)) | Merged (PRs `#24`, `#25`, `#27`–`#33`, `f826f4a`) |
-| **Phase 7 (ongoing)** | Neutral-voice roadmap ([roadmap.md](roadmap.md)), Phase 7A.1 caveat reconciliation, *T. rex* calm museum-folio pilot with `StoryWidgetSchema` & `'half'` mobile sheet, Packet 4 pipeline sync, 8/8 bundle museum-folio rollout, card declutter / ES header / widget polish, Issue `#34` metadata localization (`Q3`), 2-species "living animal first" pilot (*T. rex*, *Triceratops*), pipeline editorial/paleobiology rule sync, and remaining-6-species "living animal first" refresh | PRs `#35`–`#43` merged (`aad0fe6`, Issue `#34` closed); 8/8 "living animal first" refresh PR in progress |
+| **Phase 7 (ongoing)** | [Roadmap](roadmap.md), scientific caveats, museum-folio layout and widgets, mobile sheet and collection improvements, metadata localization (Q3), living-animal-first editorial refresh across all eight species and corresponding research pipeline rules | PRs #35 through #44 merged (`172d2dd`, Issue #34 closed). Navigation and presentation work is underway. |

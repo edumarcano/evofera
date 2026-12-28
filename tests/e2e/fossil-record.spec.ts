@@ -1,39 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
-
-function attachOwnOriginErrorCollectors(page: Page) {
-  const consoleErrors: string[] = [];
-  const ownOriginFailures: string[] = [];
-
-  page.on('console', (msg) => {
-    if (msg.type() !== 'error') return;
-    const text = msg.text();
-    const locUrl = msg.location().url || '';
-    // Ignore benign third-party tile/style fetch logs if external hosts are unreachable in offline environments
-    if (
-      text.includes('openfreemap.org') ||
-      text.includes('macrostrat.org') ||
-      locUrl.includes('openfreemap.org') ||
-      locUrl.includes('macrostrat.org')
-    ) {
-      return;
-    }
-    consoleErrors.push(text);
-  });
-  page.on('pageerror', (err) => consoleErrors.push(err.message));
-  page.on('response', (res) => {
-    const url = res.url();
-    if (url.startsWith('http://127.0.0.1:4173') && res.status() >= 400) {
-      ownOriginFailures.push(`${res.status()} ${url}`);
-    }
-  });
-
-  return { consoleErrors, ownOriginFailures };
-}
+import { expect } from '@playwright/test';
+import { test } from './fossil-providers';
 
 test('navigates T. rex story into Fossil Record explorer, filters/switches specimens, toggles Macrostrat, and returns with context intact', async ({
   page,
 }, testInfo) => {
-  const { consoleErrors, ownOriginFailures } = attachOwnOriginErrorCollectors(page);
   const isMobile = testInfo.project.name === 'mobile-touch';
 
   // 1. Start from T. rex story with origin context
@@ -55,11 +25,8 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
 
   const mapCanvas = page.locator('[data-testid="fossil-map-canvas"]');
   await expect(mapCanvas).toBeVisible();
-  await expect(async () => {
-    const ready = await mapCanvas.getAttribute('data-map-ready');
-    const fallbackVisible = await page.locator('[data-testid="fossil-map-fallback-notice"]').isVisible();
-    expect(ready === 'true' || fallbackVisible).toBe(true);
-  }).toPass({ timeout: 15_000 });
+  await expect(mapCanvas).toHaveAttribute('data-map-ready', 'true', { timeout: 15_000 });
+  await expect(page.getByTestId('fossil-map-fallback-notice')).toBeHidden();
   await expect(page.locator('[data-testid="fossil-record-caveat"]')).toBeVisible();
 
   // 3. Toggle Macrostrat overlay (visible on desktop and in mobile Peek state)
@@ -174,7 +141,33 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
   await page.click('[data-testid="back-to-map-link"]');
   await expect(page).toHaveURL(/ma=70/);
   await expect(page).toHaveURL(/region=western-north-america/);
-
-  expect(consoleErrors).toEqual([]);
-  expect(ownOriginFailures).toEqual([]);
 });
+
+for (const providerFailure of [null, 'style', 'overlay'] as const) {
+  test.describe(providerFailure ? `${providerFailure} unavailable` : 'both providers available', () => {
+    test.use({ providerFailure, reducedMotion: 'reduce' });
+
+    test('selects the rendered Allosaurus point with the local worker', async ({ page }) => {
+      const worker = page.waitForResponse('**/workers/maplibre-gl-worker.js');
+      const tile = providerFailure === 'overlay'
+        ? page.waitForEvent('requestfailed', (request) =>
+            request.url().startsWith('https://tiles.macrostrat.org/carto/'))
+        : page.waitForResponse('https://tiles.macrostrat.org/carto/**/*.png');
+      await page.goto('/fossil-record?species=allosaurus-fragilis');
+      expect((await worker).ok()).toBe(true);
+      await tile;
+      const map = page.getByTestId('fossil-map-canvas');
+      await expect(map).toHaveAttribute('data-map-ready', 'true');
+      await expect(page.getByTestId('fossil-map-fallback-notice')).toBeVisible({
+        visible: providerFailure === 'style',
+      });
+
+      // The filter centers its single record. Only clicking the point should add its ID.
+      await expect(page).not.toHaveURL(/specimen=/);
+      await expect(async () => {
+        await map.locator('canvas.maplibregl-canvas').click();
+        await expect(page).toHaveURL(/specimen=usnm-4734/, { timeout: 500 });
+      }).toPass({ timeout: 10_000 });
+    });
+  });
+}
