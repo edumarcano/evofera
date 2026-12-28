@@ -31,7 +31,6 @@ export function searchAtlasContent(
   rawQuery: string,
   options?: {
     locale?: LocaleCode;
-    originMa?: number;
     originRegion?: string;
     registry?: ContentRegistry;
   }

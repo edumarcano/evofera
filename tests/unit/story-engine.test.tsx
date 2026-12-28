@@ -528,7 +528,9 @@ it('resolves Eoraptor independently of a Cretaceous origin', () => {
   expect(screen.getByText(species.ageRangeMa.join('\u2013') + ' Ma')).toBeTruthy();
   expect(screen.getByText(/Target Collection Window: .*Ischigualasto Formation/)).toBeTruthy();
   expect(screen.getByText(/Paleomap Slice: ~230 Ma PALEOMAP/)).toBeTruthy();
-  expect(screen.getByText(/~230 Ma Reconstruction/)).toBeTruthy();
+  expect(screen.getByText(/Paleomap Slice: .*Late Triassic/)).toBeTruthy();
+  fireEvent.click(screen.getByTestId('open-provenance-btn'));
+  expect(screen.getByTestId('provenance-dialog').textContent).toContain('230 Ma');
   expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
     '/?ma=230&region=ischigualasto-basin'
   );

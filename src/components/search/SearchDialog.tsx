@@ -14,13 +14,11 @@ export function SearchDialog({
   open,
   onClose,
   locale = 'en',
-  originMa,
   originRegion,
 }: {
   open: boolean;
   onClose: () => void;
   locale?: LocaleCode;
-  originMa?: number;
   originRegion?: string;
 }) {
   const copy = getUiCopy(locale);
@@ -38,8 +36,8 @@ export function SearchDialog({
   });
 
   const results = useMemo(
-    () => searchAtlasContent(query, { locale, originMa, originRegion }),
-    [query, locale, originMa, originRegion]
+    () => searchAtlasContent(query, { locale, originRegion }),
+    [query, locale, originRegion]
   );
 
   if (!open || typeof document === 'undefined') return null;

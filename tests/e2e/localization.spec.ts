@@ -56,13 +56,14 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   });
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('[data-testid="locale-btn-en"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-testid="locale-btn-es"]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('locale-btn-es')).toHaveAccessibleName(/Spanish|Español/i);
+  await expect(page.getByTestId('locale-btn-en')).toBeHidden();
 
   await page.click('[data-testid="locale-btn-es"]');
   await expect(page).toHaveURL(/locale=es/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.locator('[data-testid="locale-btn-es"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('locale-btn-en')).toHaveAccessibleName(/inglés|English/i);
+  await expect(page.getByTestId('locale-btn-es')).toBeHidden();
   await expect(page.locator('[data-testid="explore-laramidia-pill"]')).toContainText('Seleccionar');
   await assertLayoutAndTargets(page, isMobile);
 

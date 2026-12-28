@@ -9,7 +9,7 @@ import {
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
-import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SearchDialog } from '@/components/search/SearchDialog';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
 import { getUiCopy, uiCopyEn, uiCopyEs } from '@/content/locales/en';
@@ -125,95 +125,90 @@ describe('UI provenance primitives and header', () => {
     expect(screen.getByText('Model Reconstruction')).toBeTruthy();
   });
 
-  it('renders responsive navigation, mobile drawer toggle, Escape close, and sources callback', () => {
-    const onOpenSources = vi.fn();
-    render(
-      <SiteHeader
-        eraBadge="Late Cretaceous"
-        onOpenSources={onOpenSources}
-        navLinks={[
-          { id: 'explore', label: { en: 'Explore' }, href: '/', active: true },
-          { id: 'ecosystems', label: { en: 'Ecosystems' }, href: '/?region=western-north-america' },
-          {
-            id: 'species',
-            label: { en: 'Species' },
-            href: '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america',
-          },
-        ]}
-      />
-    );
+  it('opens sources for the local reconstruction', () => {
+    const onOpen = vi.fn();
+    const snapshot = CONTENT_REGISTRY.snapshots[0];
+    render(<MapSourcesButton locale="es" snapshot={snapshot} onOpen={onOpen} />);
+    fireEvent.click(screen.getByRole('button', {
+      name: `${uiCopyEs.header.compactSources} · ${snapshot.plateModelAgeMa} Ma`,
+    }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
 
-    expect(screen.getByRole('link', { name: 'Evofera' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Explore' }).getAttribute('aria-current')).toBe('page');
-
-    fireEvent.click(screen.getByTestId('open-provenance-btn'));
-    expect(onOpenSources).toHaveBeenCalledTimes(1);
+  it('clears selection on Home and restores the menu opener on Escape', () => {
+    render(<SiteHeader locale="en" homeMa={150} />);
+    expect(screen.getByRole('link', { name: 'Evofera' }).getAttribute('href')).toBe('/?ma=150');
+    const home = screen.getByRole('link', { name: 'Ancient Earth' });
+    expect(home.getAttribute('aria-current')).toBe('page');
+    expect(home.getAttribute('href')).toBe('/?ma=150');
 
     const menuBtn = screen.getByTestId('mobile-menu-btn');
     expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(menuBtn);
     expect(menuBtn.getAttribute('aria-expanded')).toBe('true');
-    expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeTruthy();
-
-    fireEvent.keyDown(window, { key: 'Escape' });
+    const menu = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    expect(menu.id).toBe(menuBtn.getAttribute('aria-controls'));
+    within(menu).getByRole('link', { name: 'About' }).focus();
+    expect(fireEvent.keyDown(document.activeElement!, { key: 'Escape' })).toBe(false);
+    expect(document.activeElement).toBe(menuBtn);
     expect(menuBtn.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
   });
 
-  it('switches EN <-> ES via SiteHeader, updates URL locale param while preserving context, and syncs html lang', () => {
+  it('closes the menu before Search and returns focus to Search', () => {
+    render(<SiteHeader locale="en" homeMa={70} />);
+    const menu = screen.getByTestId('mobile-menu-btn');
+    fireEvent.click(menu);
+    const search = screen.getByTestId('open-search-btn-mobile');
+    search.focus();
+    fireEvent.click(search);
+    expect(menu.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(search);
+  });
+
+  it.each([
+    ['/ecosystems/morrison-basin', 'Regiones'],
+    ['/species/tyrannosaurus-rex', 'Especies'],
+    ['/fossil-record', 'Fósiles'],
+  ])('starts a fresh browse with an active indicator on %s', (path, label) => {
+    mockPathname = path;
+    mockSearchParams = 'species=tyrannosaurus-rex&specimen=mor-1125&locale=es';
+    render(<SiteHeader locale="es" homeMa={70} />);
+    const nav = screen.getByRole('navigation');
+    expect(within(nav).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
+      '/?ma=70&locale=es', '/regions?locale=es', '/species?locale=es',
+      '/fossil-record?locale=es', '/about?locale=es',
+    ]);
+    expect(within(nav).getByRole('link', { current: 'page' }).textContent).toBe(label);
+  });
+
+  it('switches languages in place, preserving query and fragment and syncing html lang', () => {
     mockPathname = '/species/tyrannosaurus-rex';
     mockSearchParams = 'fromMa=70&fromRegion=western-north-america';
-
-    const { rerender } = render(
-      <SiteHeader
-        locale="en"
-        originMa={70}
-        originRegion="western-north-america"
-        navLinks={[
-          { id: 'explore', label: uiCopyEn.nav.explore, href: '/?ma=70&region=western-north-america' },
-        ]}
-      />
-    );
-
+    window.history.replaceState(null, '', '#chapter-fossils');
+    const { rerender } = render(<SiteHeader locale="en" homeMa={70} />);
     expect(document.documentElement.lang).toBe('en');
-    const enBtn = screen.getByTestId('locale-btn-en');
-    const esBtn = screen.getByTestId('locale-btn-es');
-    expect(enBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(esBtn.getAttribute('aria-pressed')).toBe('false');
-
-    fireEvent.click(esBtn);
+    expect(screen.queryByTestId('locale-btn-en')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: uiCopyEn.localeSwitcher.esAria }));
     expect(replaceMock).toHaveBeenCalledWith(
-      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america&locale=es',
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america&locale=es#chapter-fossils',
       { scroll: false }
     );
 
-    mockSearchParams = 'fromMa=70&fromRegion=western-north-america&locale=es';
-    rerender(
-      <SiteHeader
-        locale="es"
-        originMa={70}
-        originRegion="western-north-america"
-        navLinks={[
-          {
-            id: 'explore',
-            label: uiCopyEs.nav.explore,
-            href: '/?ma=70&region=western-north-america&locale=es',
-          },
-        ]}
-      />
-    );
-
+    mockSearchParams += '&locale=es';
+    rerender(<SiteHeader locale="es" homeMa={70} />);
     expect(document.documentElement.lang).toBe('es');
-    expect(screen.getByTestId('locale-btn-es').getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByRole('link', { name: 'Evofera' }).getAttribute('href')).toBe(
-      '/?ma=70&region=western-north-america&locale=es'
-    );
-
-    fireEvent.click(screen.getByTestId('locale-btn-en'));
+    expect(screen.queryByTestId('locale-btn-es')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Evofera' }).getAttribute('href')).toBe('/?ma=70&locale=es');
+    fireEvent.click(screen.getByRole('button', { name: uiCopyEs.localeSwitcher.enAria }));
     expect(replaceMock).toHaveBeenLastCalledWith(
-      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america',
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america#chapter-fossils',
       { scroll: false }
     );
+    window.history.replaceState(null, '', '/');
   });
 
   it('renders SpeciesCollectionCard with separated media provenance and toggleable citations', () => {

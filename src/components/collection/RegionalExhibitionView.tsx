@@ -4,16 +4,16 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, Compass, Layers, ShieldAlert } from 'lucide-react';
-import { exhibitionHref, mapHref, resolveRegionContext, specimenHref, storyHref } from '@/lib/state/destinations';
+import { mapHref, resolveRegionContext } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
   getSpeciesForRegion,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
+import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
-import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 
 export function RegionalExhibitionView({ slug }: { slug: string }) {
   const searchParams = useSearchParams();
@@ -47,48 +47,9 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
   }
 
   const { snapshot } = context;
-  const resolvedMa = snapshot.plateModelAgeMa;
   const resolvedRegionSlug = region.slug;
-  const featuredSpeciesSlug = species[0]?.slug;
   const target = { region: region.slug, locale };
   const returnToMapHref = mapHref(target);
-
-  const navLinks: NavLinkItem[] = [
-    {
-      id: 'explore',
-      label: copy.nav.explore,
-      href: returnToMapHref,
-    },
-    {
-      id: 'ecosystems',
-      label: copy.nav.ecosystems,
-      href: exhibitionHref(region.slug, locale),
-      active: true,
-    },
-    ...(featuredSpeciesSlug
-      ? [
-          {
-            id: 'species' as const,
-            label: copy.nav.species,
-            href: storyHref(featuredSpeciesSlug, target),
-          },
-        ]
-      : []),
-    {
-      id: 'fossil-record',
-      label: copy.nav.fossilRecord,
-      href: specimenHref(target),
-    },
-    {
-      id: 'about',
-      label: copy.nav.about,
-      href: buildExploreUrl('/about', {
-        ma: resolvedMa,
-        region: resolvedRegionSlug,
-        locale,
-      }),
-    },
-  ];
 
   const featuredDinosaursHeading = copy.exhibition.featuredDinosaursHeading.replace(
     '{era}',
@@ -97,18 +58,9 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
 
   return (
     <div className="min-h-dvh bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader
-        locale={locale}
-        eraBadge={resolveText(snapshot.eraLabel, locale)}
-        modelAgePill={`~${snapshot.plateModelAgeMa} ${copy.snapshot.modelReconstructionSuffix}`}
-        navLinks={navLinks}
-        onOpenSources={() => setProvenanceOpen(true)}
-        sourcesLabel={copy.controls.openProvenance}
-        originMa={resolvedMa}
-        originRegion={resolvedRegionSlug}
-      />
+      <SiteHeader locale={locale} homeMa={70} />
 
-      <main className="mx-auto max-w-6xl px-4 pt-32 pb-16 sm:px-6 md:pt-24">
+      <main className="mx-auto max-w-6xl px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6">
         {/* Back Breadcrumb */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
@@ -173,6 +125,9 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
               </div>
             </div>
           </dl>
+          <div className="mt-3">
+            <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+          </div>
 
           <p className="mt-4 rounded-xl border border-[#B58C4F]/35 bg-[#1a221c]/60 px-4 py-3 text-xs leading-relaxed text-[#ebd2a4]">
             {resolveText(region.caveat, locale)}

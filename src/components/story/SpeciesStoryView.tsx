@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, BookOpen, Compass, Info, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, BookOpen, Compass, Sparkles } from 'lucide-react';
 import type { SpeciesStoryRecord, StoryChapter } from '@/lib/schemas/science';
 import { exhibitionHref, mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
@@ -15,8 +15,8 @@ import {
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
-import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
@@ -127,41 +127,7 @@ export function SpeciesStoryView({
   const target = { region: resolvedRegionSlug, locale, registry };
   const backToMapHref = mapHref(target);
   const backToRegionHref = exhibitionHref(resolvedRegionSlug, locale, registry);
-  const currentStoryHref = storyHref(species.slug, target);
   const fossilRecordHref = specimenHref({ ...target, species: species.slug });
-
-  const navLinks: NavLinkItem[] = [
-    {
-      id: 'explore',
-      label: copy.nav.explore,
-      href: backToMapHref,
-    },
-    {
-      id: 'ecosystems',
-      label: copy.nav.ecosystems,
-      href: backToRegionHref,
-    },
-    {
-      id: 'species',
-      label: copy.nav.species,
-      href: currentStoryHref,
-      active: true,
-    },
-    {
-      id: 'fossil-record',
-      label: copy.nav.fossilRecord,
-      href: fossilRecordHref,
-    },
-    {
-      id: 'about',
-      label: copy.nav.about,
-      href: buildExploreUrl('/about', {
-        ma: resolvedMa,
-        region: resolvedRegionSlug,
-        locale,
-      }),
-    },
-  ];
 
   const activeChapter = drawerTarget?.kind === 'chapter' ? drawerTarget.chapter : undefined;
   const activeChapterMedia = activeChapter?.mediaId
@@ -172,21 +138,11 @@ export function SpeciesStoryView({
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader
-        locale={locale}
-        eraBadge={resolveText(snapshot.eraLabel, locale)}
-        modelAgePill={`~${resolvedMa} ${copy.snapshot.modelReconstructionSuffix}`}
-        navLinks={navLinks}
-        onOpenSources={() => setProvenanceOpen(true)}
-        sourcesLabel={copy.controls.openProvenance}
-        originMa={resolvedMa}
-        originRegion={resolvedRegionSlug}
-        solidBackdrop={true}
-      />
+      <SiteHeader locale={locale} homeMa={70} />
 
-      <div className="mx-auto max-w-[1260px] px-4 pt-32 pb-16 sm:px-6 md:pt-24 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-10">
+      <div className="mx-auto max-w-[1260px] px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-10">
         {/* Quiet Left Editorial Rail (desktop sticky TOC) / Compact Inline Strip (mobile) */}
-        <aside className="mb-4 lg:sticky lg:top-[92px] lg:mb-0 lg:self-start">
+        <aside className="mb-4 lg:sticky lg:top-[calc(var(--header-height)+1rem)] lg:mb-0 lg:self-start">
           {/* Quiet Back Links */}
           <div
             className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:flex-col lg:items-start lg:gap-0.5"
@@ -343,6 +299,7 @@ export function SpeciesStoryView({
                 </p>
                 <p>
                   {copy.regionPreview.mapModelLabel}: {resolveText(resolvedRegion.mapReconstructionLabel, locale)}
+                  {' · '}{resolveText(snapshot.eraLabel, locale)}
                 </p>
               </div>
 
@@ -556,22 +513,9 @@ export function SpeciesStoryView({
             </section>
           )}
 
-          {/* Fallback hint to check global paleomap provenance */}
-          {!story && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#275653]/70 bg-[#0d2829]/80 px-4 py-3 text-xs text-[#b8d4d1]">
-              <span>
-                {snapshot.plateModelName} · {resolveText(snapshot.intendedCollectionWindow, locale)}
-              </span>
-              <button
-                type="button"
-                onClick={() => setProvenanceOpen(true)}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-[#275653] px-3.5 text-xs font-medium text-[#ebd2a4] hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              >
-                <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{copy.controls.openProvenance}</span>
-              </button>
-            </div>
-          )}
+          <div className="mt-6">
+            <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+          </div>
         </main>
       </div>
 

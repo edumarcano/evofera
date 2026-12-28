@@ -3,13 +3,7 @@ import AncientEarthMap from '@/components/map/AncientEarthMap';
 
 export default function HomePage() {
   return (
-    <Suspense
-      fallback={
-        <main className="flex h-dvh w-screen items-center justify-center bg-[#08181a] text-sm text-[#a9cac6]">
-          Loading Maastrichtian paleomap...
-        </main>
-      }
-    >
+    <Suspense fallback={<div className="route-skeleton" aria-hidden="true" />}>
       <AncientEarthMap />
     </Suspense>
   );

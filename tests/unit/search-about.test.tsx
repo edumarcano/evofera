@@ -95,7 +95,7 @@ describe('Atlas Search index & SearchDialog', () => {
 
   it('opens SearchDialog, filters live, clears input, and closes on Escape', () => {
     const onClose = vi.fn();
-    render(<SearchDialog open={true} onClose={onClose} originMa={70} />);
+    render(<SearchDialog open={true} onClose={onClose} />);
 
     const dialog = screen.getByTestId('search-dialog');
     expect(dialog.getAttribute('role')).toBe('dialog');
@@ -176,13 +176,19 @@ describe('AboutDirectoryView', () => {
 });
 
 it.each(['ma=70&region=western-north-america', 'fromMa=230&locale=es'])(
-  'links About to a correctly dated Allosaurus from %s',
+  'links About to all species and resolves Allosaurus search results from %s',
   (query) => {
     mockSearchParamsValue = query;
     const { container } = render(<AboutDirectoryView />);
-    expect(container.querySelector('header a[href^="/species/"]')?.getAttribute('href')).toBe(
+    const es = query.includes('locale=es');
+    expect(container.querySelector('header a[href^="/species"]')?.getAttribute('href')).toBe(
+      es ? '/species?locale=es' : '/species'
+    );
+    fireEvent.click(screen.getByTestId('open-search-btn'));
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Allosaurus' } });
+    expect(screen.getByRole('dialog').querySelector('a[href^="/species/"]')?.getAttribute('href')).toBe(
       '/species/allosaurus-fragilis?fromMa=150&fromRegion=morrison-basin' +
-        (query.includes('locale=es') ? '&locale=es' : '')
+        (es ? '&locale=es' : '')
     );
   }
 );

@@ -2,6 +2,7 @@
 @import "ol/ol.css";
 
 :root {
+  --header-height: 52px;
   --evo-abyss: #08181a;
   --evo-forest: #113536;
   --evo-moss: #275653;
@@ -9,6 +10,45 @@
   --evo-ink: #182e2c;
   --evo-brass: #b58c4f;
   --evo-brass-soft: #d2b27b;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 56px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 8px);
+}
+
+.site-header :focus-visible {
+  outline: 2px solid var(--evo-brass-soft);
+  outline-offset: -2px;
+}
+
+[data-sheet-state] {
+  max-height: calc(100dvh - var(--header-height) - 8px);
+}
+
+.ancient-earth [data-sheet-state] {
+  max-height: calc(100dvh - var(--header-height) - 60px);
+}
+
+@media (max-height: 500px) and (width < 48rem) {
+  .map-controls {
+    top: calc(var(--header-height) + 8px);
+    bottom: auto;
+    flex-direction: row;
+  }
+}
+
+.route-skeleton {
+  height: var(--header-height);
+  max-width: 1080px;
+  margin-inline: auto;
+  border-radius: 12px;
+  background: var(--evo-forest);
 }
 
 html,

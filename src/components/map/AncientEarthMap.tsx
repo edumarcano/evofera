@@ -22,8 +22,8 @@ import { register } from 'ol/proj/proj4';
 import proj4 from 'proj4';
 import { MapPin, Minus, Plus, RotateCcw } from 'lucide-react';
 import type { AncientRegionRecord } from '@/lib/schemas/science';
-import { exhibitionHref, mapHref, resolveMapContext, specimenHref, storyHref } from '@/lib/state/destinations';
-import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
+import { mapHref, resolveMapContext } from '@/lib/state/destinations';
+import { parseExploreState } from '@/lib/state/explore-url';
 import { prefersReducedMotion } from '@/lib/ui/motion';
 import {
   CONTENT_REGISTRY,
@@ -31,8 +31,8 @@ import {
   getSpeciesForRegion,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
-import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { TimelineBar } from '@/components/map/TimelineBar';
 import { RegionCollectionDesktop } from '@/components/collection/RegionCollectionDesktop';
 import {
@@ -40,10 +40,9 @@ import {
   type MobileSheetState,
 } from '@/components/collection/RegionCollectionMobile';
 
+import { EQEARTH_PROJ4, X_MAX } from '@/lib/equal-earth';
+
 const EQEARTH_CODE = 'EPSG:8857';
-const EQEARTH_PROJ4 =
-  '+proj=eqearth +lon_0=0 +x_0=0 +y_0=0 +R=6371008.7714 +units=m +no_defs +type=crs';
-const X_MAX = 17243963.367;
 const HALF_H = 8621981.684;
 const TILE_EXTENT: [number, number, number, number] = [-X_MAX, -HALF_H, X_MAX, HALF_H];
 const RESOLUTIONS = [0, 1, 2, 3, 4].map((z) => (2 * X_MAX) / (512 * 2 ** z));
@@ -130,58 +129,6 @@ export default function AncientEarthMap() {
   const hoveredRef = useRef<string | null>(null);
   selectedRef.current = selectedSlug;
   hoveredRef.current = hoveredSlug;
-
-  const navLinks: NavLinkItem[] = useMemo(() => {
-    const items: NavLinkItem[] = [
-      {
-        id: 'explore',
-        label: copy.nav.explore,
-        href: mapHref({
-          ma: snapshot.plateModelAgeMa,
-          region: selectedSlug ?? undefined,
-          locale,
-        }),
-        active: true,
-      },
-    ];
-    if (primaryRegion) {
-      items.push({
-        id: 'ecosystems',
-        label: copy.nav.ecosystems,
-        href: exhibitionHref(selectedSlug ?? primaryRegion.slug, locale),
-      });
-    }
-    const featuredSpeciesSlug = selectedSlug
-      ? selectedSpecies[0]?.slug
-      : primaryRegion?.featuredSpeciesSlugs[0];
-    if (featuredSpeciesSlug) {
-      items.push({
-        id: 'species',
-        label: copy.nav.species,
-        href: storyHref(featuredSpeciesSlug, { region: selectedSlug ?? primaryRegion?.slug, locale }),
-      });
-    }
-    items.push({
-      id: 'fossil-record',
-      label: copy.nav.fossilRecord,
-      href: specimenHref({
-        ma: snapshot.plateModelAgeMa,
-        region: selectedSlug ?? undefined,
-        species: selectedSlug ? featuredSpeciesSlug : undefined,
-        locale,
-      }),
-    });
-    items.push({
-      id: 'about',
-      label: copy.nav.about,
-      href: buildExploreUrl('/about', {
-        ma: snapshot.plateModelAgeMa,
-        region: selectedSlug ?? undefined,
-        locale,
-      }),
-    });
-    return items;
-  }, [snapshot.plateModelAgeMa, selectedSlug, selectedSpecies, primaryRegion, locale, copy.nav]);
 
   const selectRegion = useCallback(
     (slug: string | null) => {
@@ -509,18 +456,15 @@ export default function AncientEarthMap() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.defaultPrevented) return;
-      if (e.key === 'Escape') {
-        if (provenanceOpen) setProvenanceOpen(false);
-        else if (selectedSlug) clearSelection();
-      }
+      if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
+      if (selectedSlug) clearSelection();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [provenanceOpen, selectedSlug, clearSelection]);
+  }, [selectedSlug, clearSelection]);
 
   return (
-    <main className="relative h-dvh w-screen overflow-hidden bg-[#08181a] text-[#F5F1E9] select-none">
+    <main className="ancient-earth relative h-dvh w-screen overflow-hidden bg-[#08181a] text-[#F5F1E9] select-none">
       {/* OpenLayers 2D Equal Earth Canvas */}
       <div
         ref={mapHostRef}
@@ -575,16 +519,16 @@ export default function AncientEarthMap() {
       })}
 
       {/* Shared Responsive Top Bar */}
-      <SiteHeader
-        locale={locale}
-        eraBadge={resolveText(snapshot.eraLabel, locale)}
-        modelAgePill={`~${snapshot.plateModelAgeMa} ${copy.snapshot.modelReconstructionSuffix}`}
-        navLinks={navLinks}
-        onOpenSources={() => setProvenanceOpen(true)}
-        sourcesLabel={copy.controls.openProvenance}
-        originMa={snapshot.plateModelAgeMa}
-        originRegion={selectedSlug ?? undefined}
-      />
+      <SiteHeader locale={locale} homeMa={snapshot.plateModelAgeMa} />
+
+      <div className="fixed top-[calc(var(--header-height)+0.5rem)] left-3 z-10 sm:left-5">
+        <div className="hidden lg:block">
+          <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+        </div>
+        <div className="lg:hidden">
+          <MapSourcesButton mobile locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+        </div>
+      </div>
 
       {/* Desktop Telemetry / Model Reminder */}
       <div className="pointer-events-none fixed bottom-20 left-4 z-10 hidden items-center gap-2 rounded-full border border-[#275653]/70 bg-[#0b2324]/80 px-3.5 py-1.5 text-[11px] text-[#a9cac6] backdrop-blur-sm lg:flex">
@@ -613,7 +557,7 @@ export default function AncientEarthMap() {
 
       {/* Map Controls (44x44+ touch targets) */}
       <div
-        className={`fixed right-3 z-20 flex-col gap-2 transition-all sm:right-5 ${
+        className={`map-controls fixed right-3 z-20 flex-col gap-2 transition-all sm:right-5 ${
           selectedRegion && mobileSheetState !== 'peek'
             ? 'hidden md:flex md:bottom-6'
             : selectedRegion

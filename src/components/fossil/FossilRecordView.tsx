@@ -13,8 +13,8 @@ import {
   Minimize2,
   ShieldAlert,
 } from 'lucide-react';
-import { exhibitionHref, mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
-import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
+import { mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
+import { parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
   getSpecimenById,
@@ -22,8 +22,8 @@ import {
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
-import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
 import { findColocatedSpecimens } from '@/components/fossil/specimen-geo';
 import { type MobileSheetState } from '@/components/ui/sheet-snaps';
@@ -135,50 +135,6 @@ export function FossilRecordView({
   const target = { region: resolvedRegionSlug, locale, registry };
   const backToMapHref = mapHref(target);
   const backToStoryHref = activeSpecies && context ? storyHref(activeSpecies.slug, target) : undefined;
-  const backToRegionHref = resolvedRegionSlug
-    ? exhibitionHref(resolvedRegionSlug, locale, registry)
-    : undefined;
-
-  const navLinks: NavLinkItem[] = [
-    {
-      id: 'explore',
-      label: copy.nav.explore,
-      href: backToMapHref,
-    },
-    ...(backToRegionHref
-      ? [
-          {
-            id: 'ecosystems' as const,
-            label: copy.nav.ecosystems,
-            href: backToRegionHref,
-          },
-        ]
-      : []),
-    ...(backToStoryHref
-      ? [
-          {
-            id: 'species' as const,
-            label: copy.nav.species,
-            href: backToStoryHref,
-          },
-        ]
-      : []),
-    {
-      id: 'fossil-record',
-      label: copy.nav.fossilRecord,
-      href: specimenHref({ ...target, species: speciesFilter, specimen: activeSpecimen?.id }),
-      active: true,
-    },
-    {
-      id: 'about',
-      label: copy.nav.about,
-      href: buildExploreUrl('/about', {
-        ma: resolvedMa,
-        region: resolvedRegionSlug,
-        locale,
-      }),
-    },
-  ];
 
   const cycleMobileSheet = () => {
     if (sheetState === 'peek') setSheetState('half');
@@ -292,20 +248,15 @@ export function FossilRecordView({
           {resolvedMa ? ` (${resolvedMa} Ma)` : ''}
         </span>
       </Link>
+      {snapshot && (
+        <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
+      )}
     </div>
   );
 
   return (
     <main className="relative h-dvh w-screen overflow-hidden bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader
-        locale={locale}
-        eraBadge={copy.fossilRecord.title}
-        navLinks={navLinks}
-        onOpenSources={snapshot ? () => setProvenanceOpen(true) : undefined}
-        sourcesLabel={copy.controls.openProvenance}
-        originMa={resolvedMa}
-        originRegion={resolvedRegionSlug}
-      />
+      <SiteHeader locale={locale} homeMa={70} />
 
       {/* Interactive MapLibre GL JS + Macrostrat Basemap */}
       <div className="h-full w-full">
@@ -324,7 +275,7 @@ export function FossilRecordView({
       {!isMobileViewport && (
         <aside
           aria-label={copy.fossilRecord.directoryAriaLabel}
-          className="fixed top-20 bottom-14 left-4 z-20 hidden w-80 flex-col overflow-hidden rounded-2xl border border-[#275653] bg-[#0e2d2e]/95 shadow-2xl backdrop-blur-md md:flex"
+          className="fixed top-[calc(var(--header-height)+1rem)] bottom-14 left-4 z-20 hidden w-80 flex-col overflow-hidden rounded-2xl border border-[#275653] bg-[#0e2d2e]/95 shadow-2xl backdrop-blur-md md:flex"
           data-testid="fossil-directory-desktop"
         >
           <div className="border-b border-[#275653]/80 p-4">
@@ -355,7 +306,7 @@ export function FossilRecordView({
       {!isMobileViewport && activeSpecimen && (
         <aside
           aria-label={copy.fossilRecord.inspectorAriaLabel}
-          className="fixed top-20 right-4 z-20 hidden max-h-[calc(100dvh-20rem)] w-[420px] flex-col overflow-y-auto md:flex"
+          className="fixed top-[calc(var(--header-height)+1rem)] right-4 z-20 hidden max-h-[calc(100dvh-20rem)] w-[420px] flex-col overflow-y-auto md:flex"
           data-testid="fossil-inspector-desktop"
         >
           <SpecimenDetailTabs

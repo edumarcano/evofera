@@ -1,11 +1,38 @@
 'use client';
 
 import { useRef } from 'react';
-import { BookOpen, ShieldCheck, X } from 'lucide-react';
+import { BookOpen, Info, ShieldCheck, X } from 'lucide-react';
 import type { PaleoSnapshotRecord } from '@/lib/schemas/science';
 import { useDialogFocusTrap } from '@/lib/ui/use-dialog-focus-trap';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
+
+export function MapSourcesButton({
+  locale,
+  snapshot,
+  onOpen,
+  mobile = false,
+}: {
+  locale: LocaleCode;
+  snapshot: PaleoSnapshotRecord;
+  onOpen: () => void;
+  mobile?: boolean;
+}) {
+  const copy = getUiCopy(locale);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      title={copy.controls.openProvenance}
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#ebd2a4] hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+      data-testid={mobile ? 'open-provenance-btn-mobile' : 'open-provenance-btn'}
+    >
+      <Info className="size-4" aria-hidden="true" />
+      {copy.header.compactSources} · {snapshot.plateModelAgeMa} Ma
+    </button>
+  );
+}
 
 export function ProvenanceModal({
   open,

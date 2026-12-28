@@ -16,13 +16,7 @@ export default async function SpeciesStoryPage({
   const { slug } = await params;
 
   return (
-    <Suspense
-      fallback={
-        <main className="flex min-h-dvh items-center justify-center bg-[#08181a] text-sm text-[#a9cac6]">
-          Loading species dossier...
-        </main>
-      }
-    >
+    <Suspense fallback={<div className="route-skeleton" aria-hidden="true" />}>
       <SpeciesStoryView slug={slug} />
     </Suspense>
   );
