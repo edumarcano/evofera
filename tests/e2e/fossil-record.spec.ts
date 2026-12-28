@@ -1,3 +1,4 @@
+import { readSection } from './reader';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
 
@@ -11,6 +12,7 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
     waitUntil: 'domcontentloaded',
   });
 
+  await readSection(page, 'three-fossils-windows-into-life');
   const inspectUsnm = page.locator('[data-testid="inspect-specimen-usnm-555000"]');
   await inspectUsnm.scrollIntoViewIfNeeded();
   await expect(inspectUsnm).toBeVisible();

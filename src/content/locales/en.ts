@@ -206,6 +206,10 @@ export interface UiCopy {
       claimSingular: string;
       claimPlural: string;
       jumpToChapterAria: string;
+      previousSection: string;
+      nextSection: string;
+      previous: string;
+      overview: string;
       jumpToFossils: string;
       bonusFactsHeading: string;
       nextHeading: string;
@@ -537,10 +541,14 @@ export const uiCopyEn: UiCopy = {
       evolutionaryContext: 'Evolutionary Context',
     },
     navigation: {
-      whyWeKnowThis: 'Why do we know this?',
+      whyWeKnowThis: 'How do we know?',
       claimSingular: 'claim',
       claimPlural: 'claims',
       jumpToChapterAria: 'Jump to story section',
+      previousSection: 'Previous section',
+      nextSection: 'Next section',
+      previous: 'Previous',
+      overview: 'Overview',
       jumpToFossils: 'Fossil Map',
       bonusFactsHeading: 'Quick discoveries',
       nextHeading: 'What to explore next',
@@ -884,10 +892,14 @@ export const uiCopyEs: UiCopy = {
       evolutionaryContext: 'Contexto evolutivo',
     },
     navigation: {
-      whyWeKnowThis: '¿Por qué sabemos esto?',
+      whyWeKnowThis: '¿Cómo lo sabemos?',
       claimSingular: 'afirmación',
       claimPlural: 'afirmaciones',
       jumpToChapterAria: 'Ir a una sección de la historia',
+      previousSection: 'Sección anterior',
+      nextSection: 'Sección siguiente',
+      previous: 'Anterior',
+      overview: 'Resumen',
       jumpToFossils: 'Mapa fósil',
       bonusFactsHeading: 'Hallazgos rápidos',
       nextHeading: 'Qué explorar después',

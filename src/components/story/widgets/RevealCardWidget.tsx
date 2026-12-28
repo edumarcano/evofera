@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useStoryWidget } from '@/components/layout/JourneyProvider';
 import { ChevronDown, HelpCircle, Microscope, Sparkles, StickyNote } from 'lucide-react';
 import type { StoryWidget } from '@/lib/schemas/science';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
@@ -29,7 +29,7 @@ export function RevealCardWidget({
   locale?: LocaleCode;
 }) {
   const copy = getUiCopy(locale);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useStoryWidget(widget.kind, widget.id, false);
   const panelId = `reveal-panel-${widget.id}`;
 
   return (
@@ -39,7 +39,7 @@ export function RevealCardWidget({
     >
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={panelId}
         className="flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#e4dcc8]/75 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B58C4F]"

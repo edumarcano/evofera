@@ -1,26 +1,37 @@
 'use client';
 
 import {
-  createContext, Suspense, useContext, useEffect, useRef, useState, type ReactNode,
+  createContext, Suspense, useContext, useEffect, useReducer, useRef, useState, type ReactNode,
 } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  destination, Journey, localizedHref, visitKey, type Visit, type VisitSnapshot,
+  destination, Journey, localizedHref, visitKey, type Visit, type VisitSnapshot, type WidgetValues,
 } from '@/lib/state/journey';
 
 interface JourneyContextValue {
   homeMa: number;
   mapVisit: Visit['mapVisit'];
+  widgets?: Visit['widgets'];
   parent?: { href: string };
   returnToParent: () => void;
-  replaceFragment: (hash: string) => void;
 }
 
-const initial: JourneyContextValue = { homeMa: 70, mapVisit: {}, returnToParent: () => {}, replaceFragment: () => {} };
+const initial: JourneyContextValue = { homeMa: 70, mapVisit: {}, returnToParent: () => {} };
 const JourneyContext = createContext(initial);
 
 export function useJourney() {
   return useContext(JourneyContext);
+}
+
+export function useStoryWidget<K extends keyof WidgetValues>(kind: K, id: string, initialValue: WidgetValues[K]) {
+  const { widgets } = useJourney();
+  const [local, setLocal] = useState(initialValue);
+  const [, refresh] = useReducer(count => count + 1, 0);
+  if (!widgets) return [local, setLocal] as const;
+  return [widgets.get(id)?.[kind] ?? initialValue, (value: WidgetValues[K]) => {
+    widgets.set(id, { [kind]: value });
+    refresh();
+  }] as const;
 }
 
 // Where available, the browser key distinguishes pushes from replacements even
@@ -145,6 +156,8 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
           (anchor.target && anchor.target !== '_self') || anchor.origin !== location.origin) return;
       const target = destination(new URL(anchor.href));
       if (target.href === journey.current?.destination.href) return;
+      // Topic links replace this history entry, including on browsers without Navigation API keys.
+      if (anchor.hasAttribute('data-section-link')) return;
       // Check cancellation at the anchor before Next handles the bubbling event.
       const capture = () => {
         if (event.defaultPrevented) return;
@@ -159,13 +172,20 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
       pop.current = { id: event.state?.[visitKey] };
       setTraversal(count => count + 1);
     }
+    function onHashChange() {
+      if (location.pathname.startsWith('/species/') && journey.current && !matches(journey.current)) {
+        setTraversal(count => count + 1);
+      }
+    }
     document.addEventListener('click', click, true);
     // Observe traversal before the framework can commit its route during bubbling.
     window.addEventListener('popstate', onPop, true);
+    window.addEventListener('hashchange', onHashChange);
     return () => {
       window.clearTimeout(expiry);
       document.removeEventListener('click', click, true);
       window.removeEventListener('popstate', onPop, true);
+      window.removeEventListener('hashchange', onHashChange);
     };
   }, [journey]);
 
@@ -207,13 +227,8 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
     publish({
       homeMa: journey.homeMa,
       mapVisit: visit.mapVisit,
+      widgets: visit.widgets,
       parent: href ? { href } : undefined,
-      replaceFragment(hash) {
-        if (!hash.startsWith('#')) return;
-        journey.cancel();
-        history.replaceState(history.state, '', hash);
-        setTraversal(count => count + 1);
-      },
       returnToParent() {
         if (!parent || !href || returning.current) return;
         if (!matches(visit) || journey.current !== visit || !adjacent(parent)) {

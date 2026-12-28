@@ -1,3 +1,4 @@
+import { readSection } from './reader';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
 
@@ -46,6 +47,7 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
   await expect(
     page.locator('[data-testid="story-chapter-allosaurus-slash-and-neck-mechanics"]')
   ).toBeVisible();
+  await readSection(page, 'neotype-and-allosaurus-species');
   await expect(page.locator('[data-testid="specimen-card-usnm-4734"]')).toBeVisible();
 
   // 3. Switch TimelineBar to 230 Ma (Ischigualasto Rift Valley)

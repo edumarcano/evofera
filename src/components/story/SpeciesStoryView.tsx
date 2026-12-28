@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, BookOpen, Compass, Sparkles } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { ArrowLeft, ArrowUpRight, ArrowRight, ArrowUp, BookOpen, Sparkles } from 'lucide-react';
 import type { SpeciesStoryRecord, StoryChapter } from '@/lib/schemas/science';
-import { exhibitionHref, mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
+import { exhibitionHref, mapHref, resolveSection, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
@@ -15,7 +15,6 @@ import {
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { useJourney } from '@/components/layout/JourneyProvider';
 import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
@@ -24,6 +23,17 @@ import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
 import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
+
+function subscribeToFragment(update: () => void) {
+  window.addEventListener('hashchange', update);
+  return () => window.removeEventListener('hashchange', update);
+}
+
+function focusSection(id: string) {
+  const heading = document.getElementById(`story-heading-${id}`);
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView({ block: 'start' });
+}
 
 type DrawerTarget =
   | { kind: 'dossier' }
@@ -39,7 +49,7 @@ export function SpeciesStoryView({
   story?: SpeciesStoryRecord;
   registry?: ContentRegistry;
 }) {
-  const { replaceFragment } = useJourney();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const originState = useMemo(() => parseExploreState(searchParams), [searchParams]);
   const locale = originState.locale ?? 'en';
@@ -65,35 +75,31 @@ export function SpeciesStoryView({
 
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [drawerTarget, setDrawerTarget] = useState<DrawerTarget>(null);
-  const [activeChapterId, setActiveChapterId] = useState<string | null>(
-    story?.chapters[0]?.id ?? null
-  );
+  const hash = useSyncExternalStore(subscribeToFragment, () => window.location.hash, () => '');
+  const query = resolveSection(story, originState.section);
+  // The resolver also returns the opening chapter for missing or foreign IDs.
+  const hasExplicitSection = originState.section && query?.chapter.id === originState.section;
+  const legacyId = hasExplicitSection ? undefined : hash.match(/^#chapter-([a-z0-9-]+)$/)?.[1];
+  const selected = legacyId ? resolveSection(story, legacyId) : query;
+  const selectedId = selected?.chapter.id;
+  const pendingFocus = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!story || story.chapters.length === 0 || typeof IntersectionObserver === 'undefined') {
-      return;
+    setDrawerTarget(null);
+  }, [slug, selectedId]);
+
+  useEffect(() => {
+    if (selectedId && pendingFocus.current === selectedId) {
+      pendingFocus.current = null;
+      focusSection(selectedId);
     }
-    setActiveChapterId(story.chapters[0].id);
-    const elements = story.chapters
-      .map((ch) => document.getElementById(`chapter-${ch.id}`))
-      .filter((el): el is HTMLElement => el !== null);
-    if (elements.length === 0) return;
+  }, [selectedId]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) {
-          setActiveChapterId(visible[0].target.id.replace(/^chapter-/, ''));
-        }
-      },
-      { rootMargin: '-120px 0px -55% 0px', threshold: 0 }
-    );
-
-    for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
-  }, [story]);
+  useEffect(() => {
+    if (legacyId && legacyId === selectedId) {
+      document.getElementById(`chapter-${legacyId}`)?.scrollIntoView();
+    }
+  }, [legacyId, selectedId]);
 
   const linkedSpeciesSlugs = useMemo(() => {
     if (!story || !species) return [];
@@ -137,171 +143,227 @@ export function SpeciesStoryView({
     ? getMediaById(activeChapter.mediaId, registry)
     : undefined;
 
+  const previous = story && selected ? story.chapters[selected.index - 1] : undefined;
+  const next = story && selected ? story.chapters[selected.index + 1] : undefined;
+  const nav = copy.story.navigation;
+  const sectionHref = (section: string) => storyHref(slug, { ...target, section });
+  const compact = story && (story.chapters.length > 6 || story.chapters.some(
+    chapter => resolveText(chapter.shortTitle ?? chapter.title, locale).length > 36
+  ));
+
+  function jump(id: string) {
+    pendingFocus.current = id === selectedId ? null : id;
+    if (id === selectedId) focusSection(id);
+    router.replace(sectionHref(id), { scroll: false });
+  }
+
+  function showOverview() {
+    const opening = document.getElementById('story-opening');
+    opening?.focus({ preventScroll: true });
+    opening?.scrollIntoView();
+  }
+
   const hasHeroWidgets = Boolean(story?.heroWidgets && story.heroWidgets.length > 0);
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
       <SiteHeader locale={locale} />
 
-      <div className="mx-auto max-w-[1260px] px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-10">
-        {/* Quiet Left Editorial Rail (desktop sticky TOC) / Compact Inline Strip (mobile) */}
-        <aside className="mb-4 lg:sticky lg:top-[calc(var(--header-height)+1rem)] lg:mb-0 lg:self-start">
-          {/* Quiet Back Links */}
+      <div className="mx-auto max-w-[1100px] px-3 pt-[var(--header-height)] pb-16 sm:px-6">
+        <div
+          className="flex flex-wrap items-center gap-x-4"
+          data-testid="story-breadcrumbs"
+        >
+          <ReturnLink
+            locale={locale}
+            registry={registry}
+            destinations={[
+              {
+                href: backToRegionHref,
+                label: resolveText(resolvedRegion.name, locale),
+                testId: 'back-to-region-link',
+              },
+              {
+                href: backToMapHref,
+                label: `${copy.story.backToMap} (${resolvedMa} Ma)`,
+                testId: 'back-to-map-link',
+              },
+            ]}
+          />
+        </div>
+
+        <main>
           <div
-            className="flex flex-wrap items-center gap-x-4 gap-y-1 lg:flex-col lg:items-start lg:gap-0.5"
-            data-testid="story-breadcrumbs"
-          >
-            <ReturnLink
-              locale={locale}
-              registry={registry}
-              destinations={[
-                {
-                  href: backToRegionHref,
-                  label: resolveText(resolvedRegion.name, locale),
-                  testId: 'back-to-region-link',
-                },
-                {
-                  href: backToMapHref,
-                  label: `${copy.story.backToMap} (${resolvedMa} Ma)`,
-                  testId: 'back-to-map-link',
-                },
-              ]}
-            />
-          </div>
-
-          {/* Single Responsive Chapter Jump Navigation (underline tabs mobile, left-rule rail desktop) */}
-          {story && story.chapters.length > 1 && (
-            <nav
-              aria-label={copy.story.navigation.jumpToChapterAria}
-              className="mt-1 flex items-center gap-2.5 overflow-x-auto border-b border-[#275653]/50 pb-1 lg:mt-6 lg:flex-col lg:items-stretch lg:gap-0.5 lg:overflow-visible lg:border-t lg:border-b-0 lg:border-[#275653]/45 lg:pt-5 lg:pb-0"
-              data-testid="story-chapter-jump-nav"
-            >
-              <p className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9ec2be] lg:mb-2 lg:block lg:pl-3">
-                {story.chapters.length} {copy.story.chaptersCountSuffix}
-              </p>
-              {story.chapters.map((chapter, idx) => {
-                const isActive = activeChapterId === chapter.id;
-                return (
-                  <a
-                    key={chapter.id}
-                    href={`#chapter-${chapter.id}`}
-                    aria-current={isActive ? 'true' : undefined}
-                    onClick={(event) => {
-                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-                      event.preventDefault();
-                      replaceFragment(event.currentTarget.hash);
-                      setActiveChapterId(chapter.id);
-                      const article = document.getElementById(`chapter-${chapter.id}`);
-                      if (article) {
-                        article.tabIndex = -1;
-                        article.scrollIntoView();
-                        article.focus({ preventScroll: true });
-                      }
-                    }}
-                    className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 border-b-2 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-2 sm:text-xs lg:justify-start lg:border-b-0 lg:border-l-2 lg:pl-3 ${
-                      isActive
-                        ? 'border-[#B58C4F] font-semibold text-[#ebd2a4]'
-                        : 'border-transparent text-[#b8d4d1] hover:text-[#F5F1E9]'
-                    }`}
-                  >
-                    <span className="tabular-nums text-[11px] opacity-80">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="whitespace-nowrap">
-                      {resolveText(chapter.shortTitle ?? chapter.title, locale)}
-                    </span>
-                  </a>
-                );
-              })}
-
-              <Link
-                href={fossilRecordHref}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1 border-b-2 border-transparent text-[11px] font-medium text-[#d2b27b] transition-colors hover:text-[#ebd2a4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] sm:gap-1.5 sm:text-xs lg:mt-3 lg:border-t lg:border-b-0 lg:border-[#275653]/40 lg:pt-3 lg:pl-3"
-              >
-                <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="whitespace-nowrap">{copy.story.navigation.jumpToFossils}</span>
-              </Link>
-            </nav>
-          )}
-        </aside>
-
-        {/* Continuous Warm Paper Museum Folio */}
-        <main className="min-w-0">
-          <div
-            className="overflow-hidden rounded-3xl border border-[#275653]/65 bg-[#F5F1E9] text-[#182E2C] shadow-2xl"
+            className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#275653]/65 bg-[#F5F1E9] text-[#182E2C] shadow-2xl"
             data-testid="story-warm-paper-surface"
           >
-            {/* Hero Image */}
-            <div
-              className={`relative w-full overflow-hidden bg-[#061415] ${
-                heroMedia ? 'aspect-video max-h-[380px] sm:max-h-[440px]' : 'min-h-24'
-              }`}
+            <header
+              id="story-opening"
+              tabIndex={-1}
+              className={`grid items-center bg-[#103232] text-[#fff9ef] ${heroMedia ? 'md:grid-cols-[46%_1fr]' : ''}`}
             >
               {heroMedia && (
-                <img
-                  src={heroMedia.src}
-                  alt={resolveText(heroMedia.alt, locale)}
-                  className="h-full w-full object-cover"
-                />
+                <figure className="bg-[#061415]">
+                  <img
+                    src={heroMedia.src}
+                    alt={resolveText(heroMedia.alt, locale)}
+                    className="h-[min(46vw,190px)] w-full object-contain md:h-[280px]"
+                  />
+                  <figcaption className="flex items-center justify-between gap-2 px-3 py-1">
+                    <MediaOriginBadge asset={heroMedia} locale={locale} />
+                    {silhouetteMedia && (
+                      <img
+                        src={silhouetteMedia.src}
+                        alt={resolveText(silhouetteMedia.alt, locale)}
+                        title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
+                        className="h-5 max-w-20 object-contain brightness-0 invert"
+                      />
+                    )}
+                  </figcaption>
+                </figure>
               )}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08181a]/65 via-transparent to-transparent"
-              />
-              <div className="absolute top-3 left-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08181a]/78 px-3 py-1 text-xs font-medium text-[#F5F1E9] backdrop-blur-sm">
-                  <span>{resolveText(copy.diets[species.dietCategory], locale)}</span>
-                  <span aria-hidden="true" className="text-[#B58C4F]">·</span>
-                  <span className="tabular-nums text-[#ebd2a4]">
-                    {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
-                  </span>
-                </span>
-              </div>
-              <div className="absolute inset-x-2.5 bottom-2.5 flex items-end gap-2">
-                {heroMedia && <MediaOriginBadge asset={heroMedia} locale={locale} />}
-                {silhouetteMedia && (
-                  <div
-                    className="ml-auto shrink-0 rounded-lg bg-[#08181a]/65 px-2 py-1 backdrop-blur-sm"
-                    title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
-                  >
-                    <img
-                      src={silhouetteMedia.src}
-                      alt={resolveText(silhouetteMedia.alt, locale)}
-                      className="h-6 w-auto brightness-0 invert opacity-90"
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Hero Editorial Intro */}
-            <header className="px-5 pt-6 pb-8 sm:px-10 sm:pt-8 sm:pb-10">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#275653]">
-                  {resolveText(species.cladeLabel, locale)}
+              <div className="min-w-0 px-4 py-3 md:p-6">
+                <p className="text-xs font-semibold text-[#f6ce91]">
+                  {resolveText(copy.diets[species.dietCategory], locale)} · {species.ageRangeMa[0]}–{species.ageRangeMa[1]} Ma
                 </p>
-                {!story && (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <EvidenceBadge level={species.scientificEvaluation.status} locale={locale} />
-                    <VerificationBadge
-                      state={species.scientificEvaluation.verificationState}
-                      locale={locale}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h1 className="font-display text-3xl font-semibold italic text-[#113536] sm:text-5xl">
+                <h1 className="font-display my-2 text-[30px] leading-tight font-semibold italic [overflow-wrap:anywhere] lg:text-[44px]">
                   {species.binomialName}
                 </h1>
-                {species.commonLabel && (
-                  <span className="text-base font-medium text-[#275653]">
-                    ({resolveText(species.commonLabel, locale)})
-                  </span>
-                )}
+                <p className="text-sm leading-snug text-[#d8e8dd] sm:text-base" data-testid="story-wow-fact">
+                  {resolveText(species.wowFact ?? species.hook, locale)}
+                </p>
               </div>
+            </header>
 
+            {species.quickStats && species.quickStats.length > 0 && (
+              <dl
+                className="order-1 grid gap-3 border-y border-[#275653]/18 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-[#275653]/18 lg:order-none lg:px-10"
+                data-testid="story-quick-stats"
+              >
+                {species.quickStats.map((stat, idx) => (
+                  <div
+                    key={idx}
+                    className={idx === 0 ? 'sm:pr-6' : 'sm:px-6'}
+                  >
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#275653]">
+                      {resolveText(stat.label, locale)}
+                    </dt>
+                    <dd className="font-display mt-1 text-xl font-semibold text-[#113536]">
+                      {resolveText(stat.value, locale)}
+                    </dd>
+                    {stat.analogy && (
+                      <p className="mt-0.5 text-xs leading-snug text-[#275653]">
+                        {resolveText(stat.analogy, locale)}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {story && selected && (
+              <>
+                <nav
+                  aria-label={nav.jumpToChapterAria}
+                  className="mx-3 border-b border-[#275653]/20 sm:mx-8"
+                  data-testid="story-chapter-jump-nav"
+                >
+                  <div className={compact ? 'hidden' : 'hidden gap-2 lg:flex'}>
+                    {story.chapters.map((chapter, index) => (
+                      <a
+                        key={chapter.id}
+                        data-section-link
+                        href={sectionHref(chapter.id)}
+                        data-testid={`story-section-${chapter.id}`}
+                        aria-current={selectedId === chapter.id ? 'step' : undefined}
+                        onClick={(event) => {
+                          if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+                              event.ctrlKey || event.shiftKey || event.altKey) return;
+                          event.preventDefault();
+                          jump(chapter.id);
+                        }}
+                        className="min-h-11 min-w-0 flex-1 border-b-[3px] border-transparent px-2 py-3 text-sm font-semibold text-[#375857] [overflow-wrap:anywhere] hover:bg-[#e8e6db] aria-[current=step]:border-[#a76a29] aria-[current=step]:text-[#844712]"
+                      >
+                        <span className="block text-xs text-[#826240]">{String(index + 1).padStart(2, '0')}</span>
+                        {resolveText(chapter.shortTitle ?? chapter.title, locale)}
+                      </a>
+                    ))}
+                  </div>
+                  <div className={`flex items-center gap-1 py-2 ${compact ? '' : 'lg:hidden'}`}>
+                    <button
+                      type="button"
+                      aria-label={nav.previousSection}
+                      disabled={!previous}
+                      onClick={() => previous && jump(previous.id)}
+                      className="grid size-11 place-items-center disabled:opacity-40"
+                    >
+                      <ArrowLeft aria-hidden="true" size={19} />
+                    </button>
+                    <select
+                      aria-label={nav.jumpToChapterAria}
+                      data-testid="story-section-select"
+                      value={selectedId}
+                      onChange={event => jump(event.target.value)}
+                      className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#275653]/40 bg-[#fff9ef] px-2 text-sm font-semibold"
+                    >
+                      {story.chapters.map((chapter, index) => (
+                        <option key={chapter.id} value={chapter.id}>
+                          {index + 1} / {story.chapters.length} · {resolveText(chapter.shortTitle ?? chapter.title, locale)}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      aria-label={nav.nextSection}
+                      disabled={!next}
+                      onClick={() => next && jump(next.id)}
+                      className="grid size-11 place-items-center disabled:opacity-40"
+                    >
+                      <ArrowRight aria-hidden="true" size={19} />
+                    </button>
+                  </div>
+                </nav>
+                <section aria-label={copy.story.chaptersAriaLabel}>
+                  <StoryChapterRenderer
+                    key={`${slug}:${selected.chapter.id}`}
+                    chapter={selected.chapter}
+                    chapterIndex={selected.index}
+                    locale={locale}
+                    originRegion={resolvedRegionSlug}
+                    registry={registry}
+                    silhouetteMedia={silhouetteMedia}
+                    onInspectEvidence={chapter => setDrawerTarget({ kind: 'chapter', chapter })}
+                  />
+                  <div className="flex items-center justify-between gap-3 px-5 pb-6 sm:px-10">
+                    <button
+                      type="button"
+                      onClick={() => previous ? jump(previous.id) : showOverview()}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold"
+                    >
+                      {previous ? <ArrowLeft size={16} aria-hidden="true" /> : <ArrowUp size={16} aria-hidden="true" />}
+                      {previous ? nav.previous : nav.overview}
+                    </button>
+                    {(previous || next) && (
+                      <button
+                        type="button"
+                        onClick={() => next ? jump(next.id) : showOverview()}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#113536] px-4 py-2 text-sm font-semibold text-[#fff9ef]"
+                      >
+                        {next ? resolveText(next.shortTitle ?? next.title, locale) : nav.overview}
+                        {next ? <ArrowRight size={16} aria-hidden="true" /> : <ArrowUp size={16} aria-hidden="true" />}
+                      </button>
+                    )}
+                  </div>
+                </section>
+              </>
+            )}
+
+            <section className="order-2 border-t border-[#275653]/20 px-5 py-6 sm:px-10">
+              <h2 className="font-display text-2xl font-semibold">{copy.story.overviewHeading}</h2>
+              <p className="mt-2 text-sm font-semibold text-[#275653]">
+                {resolveText(species.cladeLabel, locale)}
+                {species.commonLabel && <> · {resolveText(species.commonLabel, locale)}</>}
+              </p>
               <div className="mt-2 space-y-1 text-sm text-[#275653]">
                 <p>
                   {copy.regionPreview.fossilWindowLabel}: {resolveText(resolvedRegion.fossilWindowLabel, locale)}
@@ -317,41 +379,6 @@ export function SpeciesStoryView({
                   <p className="font-display mt-1.5 text-xl font-medium text-[#275653] sm:text-2xl">
                     {resolveText(story.subtitle, locale)}
                   </p>
-
-                  {species.wowFact && (
-                    <p
-                      className="mt-5 max-w-[65ch] border-l-2 border-[#B58C4F] pl-4 text-base font-medium leading-relaxed text-[#113536] sm:text-lg"
-                      data-testid="story-wow-fact"
-                    >
-                      {resolveText(species.wowFact, locale)}
-                    </p>
-                  )}
-
-                  {species.quickStats && species.quickStats.length > 0 && (
-                    <dl
-                      className="mt-7 grid grid-cols-1 gap-4 border-y border-[#275653]/18 py-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#275653]/18"
-                      data-testid="story-quick-stats"
-                    >
-                      {species.quickStats.map((stat, idx) => (
-                        <div
-                          key={idx}
-                          className={idx === 0 ? 'sm:pr-6' : 'sm:px-6'}
-                        >
-                          <dt className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#275653]">
-                            {resolveText(stat.label, locale)}
-                          </dt>
-                          <dd className="font-display mt-1 text-2xl font-semibold text-[#113536]">
-                            {resolveText(stat.value, locale)}
-                          </dd>
-                          {stat.analogy && (
-                            <p className="mt-0.5 text-xs leading-snug text-[#275653]">
-                              {resolveText(stat.analogy, locale)}
-                            </p>
-                          )}
-                        </div>
-                      ))}
-                    </dl>
-                  )}
 
                   {/* Crisp Overview paired horizontally with Hero Visual Widget on desktop */}
                   <div
@@ -385,10 +412,10 @@ export function SpeciesStoryView({
                 </>
               ) : (
                 <>
-                  <p className="mt-3 max-w-3xl text-lg leading-relaxed text-[#182E2C]">
-                    {resolveText(species.hook, locale)}
-                  </p>
-
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <EvidenceBadge level={species.scientificEvaluation.status} locale={locale} />
+                    <VerificationBadge state={species.scientificEvaluation.verificationState} locale={locale} />
+                  </div>
                   <div
                     className="mt-5 flex items-start gap-3 border-l-2 border-[#B58C4F] bg-[#ebe4d4]/60 px-4 py-3 text-sm"
                     data-testid="story-fallback-notice"
@@ -424,7 +451,6 @@ export function SpeciesStoryView({
                   </dl>
                 </>
               )}
-
               {/* Quiet media provenance & dossier evidence trigger */}
               <div className="mt-7 flex flex-col gap-3 border-t border-[#275653]/18 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 {heroMedia ? (
@@ -448,27 +474,7 @@ export function SpeciesStoryView({
                   <span>{copy.story.dossierEvidenceButton}</span>
                 </button>
               </div>
-            </header>
-
-            {/* Continuous Editorial Chapters separated by calm hairlines */}
-            {story && story.chapters.length > 0 && (
-              <section aria-label={copy.story.chaptersAriaLabel}>
-                {story.chapters.map((chapter, idx) => (
-                  <StoryChapterRenderer
-                    key={chapter.id}
-                    chapter={chapter}
-                    chapterIndex={idx}
-                    locale={locale}
-                    originRegion={resolvedRegionSlug}
-                    registry={registry}
-                    silhouetteMedia={silhouetteMedia}
-                    onInspectEvidence={(selectedChapter) =>
-                      setDrawerTarget({ kind: 'chapter', chapter: selectedChapter })
-                    }
-                  />
-                ))}
-              </section>
-            )}
+            </section>
           </div>
 
           {/* Guided Next Steps Bridge on Dark Teal Desk */}
@@ -537,7 +543,8 @@ export function SpeciesStoryView({
         scientificEvaluation={
           drawerTarget?.kind === 'dossier' ? species.scientificEvaluation : undefined
         }
-        media={drawerTarget?.kind === 'chapter' ? activeChapterMedia : heroMedia}
+        summary={drawerTarget?.kind === 'dossier' ? species : undefined}
+        media={activeChapterMedia ?? heroMedia}
         silhouetteMedia={drawerTarget?.kind === 'dossier' ? silhouetteMedia : undefined}
         locale={locale}
       />

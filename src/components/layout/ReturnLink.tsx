@@ -44,9 +44,9 @@ function callerLabel(href: string, locale: LocaleCode, registry: ContentRegistry
   if (path.startsWith('/species/')) {
     const species = getSpeciesBySlug(path.slice('/species/'.length), registry);
     if (!species) return;
-    const chapter = url.hash && getStoryForSpecies(species.slug, registry)?.chapters.find(
-      (item) => url.hash === `#chapter-${item.id}`
-    );
+    const chapters = getStoryForSpecies(species.slug, registry)?.chapters;
+    const chapter = chapters?.find(item => item.id === state.section)
+      ?? chapters?.find(item => url.hash === `#chapter-${item.id}`);
     return chapter
       ? `${species.binomialName} · ${resolveText(chapter.shortTitle ?? chapter.title, locale)}`
       : species.binomialName;

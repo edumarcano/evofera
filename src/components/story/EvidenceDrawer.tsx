@@ -198,6 +198,9 @@ export function EvidenceDrawer({
           {media ? (
             <div className="mt-3 space-y-3">
               <MediaOriginBadge asset={media} locale={locale} />
+              <p className="text-sm leading-relaxed text-[#275653]">
+                {resolveText(media.caption ?? media.alt, locale)}
+              </p>
               {/* Legal Rights */}
               <div
                 className="rounded-xl border border-[#275653]/25 bg-white/75 p-4 text-xs"

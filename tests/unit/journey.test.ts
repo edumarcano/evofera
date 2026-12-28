@@ -3,6 +3,8 @@ import { createElement } from 'react';
 import { cleanup, fireEvent, render, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { JourneyProvider, useJourney } from '@/components/layout/JourneyProvider';
+import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
+import { getStoryForSpecies } from '@/content/registry';
 import { destination, Journey, localizedHref, type VisitSnapshot } from '@/lib/state/journey';
 
 const router = { replace: vi.fn(), push: vi.fn() };
@@ -25,6 +27,89 @@ const position: VisitSnapshot = {
 };
 
 describe('journey visits', () => {
+  it.each(['reveal_card', 'growth_arc'] as const)('restores %s only on the original visit and section', kind => {
+    const chapter = getStoryForSpecies('tyrannosaurus-rex')!.chapters.find(
+      chapter => chapter.widgets?.some(widget => widget.kind === kind)
+    )!;
+    const widget = chapter.widgets!.find(widget => widget.kind === kind)!;
+    const href = '/species/tyrannosaurus-rex?section=' + chapter.id;
+    const spanish = localizedHref(href, 'es');
+    history.replaceState({}, '', href);
+    const view = () => createElement(JourneyProvider, {
+      children: location.pathname.startsWith('/species/')
+        ? createElement(StoryWidgetRenderer, { widget, locale: location.search.includes('locale=es') ? 'es' : 'en' })
+        : null,
+    });
+    const { getByTestId, rerender } = render(view());
+    const button = () => getByTestId(kind === 'growth_arc' ? `growth-arc-stage-${widget.id}-1` : `reveal-toggle-${widget.id}`);
+    const active = () => button().getAttribute(kind === 'growth_arc' ? 'aria-pressed' : 'aria-expanded');
+    fireEvent.click(button());
+    history.replaceState({}, '', spanish);
+    rerender(view());
+    expect(active()).toBe('true');
+    const saved = history.state;
+    history.pushState({}, '', fossil.href);
+    rerender(view());
+    history.pushState({}, '', spanish);
+    rerender(view());
+    expect(active()).toBe('false');
+    history.replaceState(saved, '', spanish);
+    fireEvent(window, new PopStateEvent('popstate', { state: saved }));
+    expect(active()).toBe('true');
+    history.replaceState({}, '', '/species/tyrannosaurus-rex?section=life-and-locomotion');
+    rerender(view());
+    expect(active()).toBe('false');
+    history.replaceState({}, '', spanish);
+    rerender(view());
+    expect(active()).toBe('false');
+  });
+
+  it('tracks legacy hash changes and gives valid query sections priority', () => {
+    const animal = '/species/tyrannosaurus-rex';
+    const legacy = '#chapter-senses-and-soft-tissues';
+    history.replaceState({}, '', animal + legacy);
+    const { result } = renderHook(useJourney, { wrapper: JourneyProvider });
+    const widgets = result.current.widgets;
+    history.replaceState(history.state, '', animal + '#chapter-life-and-locomotion');
+    fireEvent(window, new HashChangeEvent('hashchange'));
+    expect(result.current.widgets).not.toBe(widgets);
+    expect(route(animal + '?section=unknown' + legacy).section).toBe('senses-and-soft-tissues');
+    expect(route(animal + '?section=life-and-locomotion' + legacy).section).toBe('life-and-locomotion');
+  });
+
+  it('resets widget values when replacing the animal even if the section ID matches', () => {
+    const journey = new Journey();
+    const visit = journey.enter(story);
+    visit.widgets.set('question', { reveal_card: true });
+    const other = route('/species/tyrannosaurus-rex');
+    expect(journey.replace({ ...other, section: story.section }).widgets.size).toBe(0);
+  });
+
+  it('keeps the original caller when a legacy story arrival replaces its section', () => {
+    history.replaceState({}, '', directory.href);
+    const legacy = story.href + '#chapter-piecing-together-a-rare-giant';
+    const section = story.href + '&section=' + story.section;
+    function Probe() {
+      const { parent } = useJourney();
+      return createElement('a', {
+        href: location.pathname === directory.pathname ? legacy : section,
+        onClick: (event: React.MouseEvent) => event.preventDefault(),
+      }, parent?.href ?? 'Open');
+    }
+    const view = () => createElement(JourneyProvider, { children: createElement(Probe) });
+    const { getByRole, rerender } = render(view());
+    fireEvent.click(getByRole('link'));
+    history.pushState({}, '', legacy);
+    rerender(view());
+    expect(getByRole('link').textContent).toBe(directory.href);
+    const id = history.state.evoferaVisitId;
+    fireEvent.click(getByRole('link'));
+    history.replaceState({}, '', section);
+    rerender(view());
+    expect(getByRole('link').textContent).toBe(directory.href);
+    expect(history.state.evoferaVisitId).toBe(id);
+  });
+
   it('has a safe default outside the application shell', () => {
     const { result } = renderHook(useJourney);
     expect(result.current.homeMa).toBe(70);

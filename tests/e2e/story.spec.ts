@@ -1,3 +1,4 @@
+import { readSection } from './reader';
 import { expect, test, type Page } from '@playwright/test';
 
 function attachErrorCollectors(page: Page) {
@@ -45,19 +46,24 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page.getByRole('heading', { level: 1, name: 'Tyrannosaurus rex' })).toBeVisible();
   await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
 
+  await readSection(page, 'life-and-locomotion');
   // Verify T. rex living-animal pilot chapters render
   await expect(
     page.locator('[data-testid="story-chapter-life-and-locomotion"]')
   ).toBeVisible();
+  await readSection(page, 'senses-and-soft-tissues');
   await expect(
     page.locator('[data-testid="story-chapter-senses-and-soft-tissues"]')
   ).toBeVisible();
+  await readSection(page, 'growing-up-and-changing-roles');
   await expect(
     page.locator('[data-testid="story-chapter-growing-up-and-changing-roles"]')
   ).toBeVisible();
+  await readSection(page, 'huge-jaws-and-tiny-arms');
   await expect(
     page.locator('[data-testid="story-chapter-huge-jaws-and-tiny-arms"]')
   ).toBeVisible();
+  await readSection(page, 'three-fossils-windows-into-life');
   await expect(
     page.locator('[data-testid="story-chapter-three-fossils-windows-into-life"]')
   ).toBeVisible();
@@ -71,14 +77,17 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page.locator('[data-testid="story-quick-stats"]')).toBeVisible();
   await expect(page.locator('[data-testid="story-chapter-jump-nav"]')).toBeVisible();
   await expect(page.locator('[data-testid="widget-scale-comparison-adult-mass-comparison"]')).toBeVisible();
+  await readSection(page, 'life-and-locomotion');
   await expect(page.locator('[data-testid="widget-range-meter-preferred-walking-pace"]')).toContainText('4.6');
   await expect(page.locator('[data-testid="story-explore-next"]')).toBeVisible();
 
+  await readSection(page, 'senses-and-soft-tissues');
   const lipsToggle = page.locator('[data-testid="reveal-toggle-teeth-behind-scaly-lips"]');
   await expect(lipsToggle).toHaveAttribute('aria-expanded', 'false');
   await lipsToggle.click();
   await expect(lipsToggle).toHaveAttribute('aria-expanded', 'true');
 
+  await readSection(page, 'growing-up-and-changing-roles');
   const growthStage = page.locator('[data-testid="growth-arc-stage-hatchling-to-adult-1"]');
   await growthStage.click();
   await expect(growthStage).toHaveAttribute('aria-pressed', 'true');
@@ -104,6 +113,7 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(drawer).toBeHidden();
 
   // Follow linked ecology species card to Triceratops horridus preserving origin context
+  await readSection(page, 'life-and-locomotion');
   const triceratopsLink = page.locator('[data-testid="ecology-link-triceratops-horridus"]');
   await triceratopsLink.scrollIntoViewIfNeeded();
   await triceratopsLink.click();
@@ -113,12 +123,15 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page).toHaveURL(/fromRegion=western-north-america/);
   await expect(page.getByRole('heading', { level: 1, name: 'Triceratops horridus' })).toBeVisible();
   await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
+  await readSection(page, 'horns-and-frill-hypotheses');
   await expect(
     page.locator('[data-testid="story-chapter-horns-and-frill-hypotheses"]')
   ).toBeVisible();
+  await readSection(page, 'evolution-in-rock-layers');
   await expect(page.locator('[data-testid="specimen-card-usnm-2100"]')).toBeVisible();
   await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
 
+  await readSection(page, 'horns-and-frill-hypotheses');
   // Open Triceratops horns & frill evidence drawer & verify Farke DOI citation
   await page.click('[data-testid="chapter-evidence-btn-horns-and-frill-hypotheses"]');
   await expect(drawer).toBeVisible();
@@ -186,9 +199,11 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   await expect(page.getByRole('heading', { level: 1, name: 'Edmontosaurus annectens' })).toBeVisible();
   await expect(page.locator('[data-testid="story-fallback-notice"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="story-chapter-six-tissue-grinding-mill"]')).toBeVisible();
+  await readSection(page, 'mummies-and-scavenging-preservation');
   await expect(
     page.locator('[data-testid="story-chapter-mummies-and-scavenging-preservation"]')
   ).toBeVisible();
+  await readSection(page, 'dakota-and-sternberg-fossils');
   await expect(page.locator('[data-testid="specimen-card-ndgs-2000"]')).toBeVisible();
   await expect(page.locator('[data-testid="specimen-card-amnh-5060"]')).toBeVisible();
   await expect(page.locator('[data-testid^="specimen-pill-"]')).toHaveCount(0);
@@ -224,6 +239,7 @@ test('mobile half-sheet list exposes accessible T. rex story link and 360px stor
   await expect(page).toHaveURL(/fromMa=70/);
   await expect(page).toHaveURL(/fromRegion=western-north-america/);
 
+  await readSection(page, 'growing-up-and-changing-roles');
   await page.setViewportSize({ width: 360, height: 740 });
   await expect(page.locator('[data-testid="story-warm-paper-surface"]')).toBeVisible();
   await expect(
@@ -236,4 +252,58 @@ test('mobile half-sheet list exposes accessible T. rex story link and 360px stor
 
   expect(consoleErrors).toEqual([]);
   expect(failedResponses).toEqual([]);
+});
+
+test('an explicit section wins over a legacy fragment and survives reload and locale changes', async ({ page }) => {
+  const path = '/species/ankylosaurus-magniventris';
+  const target = 'piecing-together-a-rare-giant';
+  const card = page.getByTestId('story-chapter-' + target);
+  await page.goto(path + '?section=' + target + '#chapter-tail-club-physics');
+  await expect(card).toBeVisible();
+  await expect(page.getByTestId('story-chapter-tail-club-physics')).toHaveCount(0);
+  await page.reload();
+  await expect(card).toBeVisible();
+  await page.getByTestId('locale-btn-es').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(card).toBeVisible();
+  await page.goto(path + '#chapter-' + target);
+  await expect(card).toBeVisible();
+  await page.goto(path + '?section=nonexistent');
+  await expect(page.getByTestId('story-chapter-looping-airways-and-armor')).toBeVisible();
+  await expect(card).toHaveCount(0);
+});
+
+test('Back restores each section’s widget and fossil link focus', async ({ page }) => {
+  await page.goto('/species/tyrannosaurus-rex');
+  for (const [section, widget, attribute] of [
+    ['growing-up-and-changing-roles', 'growth-arc-stage-hatchling-to-adult-1', 'aria-pressed'],
+    ['senses-and-soft-tissues', 'reveal-toggle-teeth-behind-scaly-lips', 'aria-expanded'],
+  ]) {
+    await readSection(page, section);
+    await expect(page.locator('#story-heading-' + section)).toBeFocused();
+    const control = page.getByTestId(widget);
+    await control.click();
+    await expect(control).toHaveAttribute(attribute, 'true');
+    const link = page.getByTestId('story-next-fossil-record');
+    await link.click();
+    await expect(page).toHaveURL(/fossil-record/);
+    await page.goBack();
+    await expect(control).toHaveAttribute(attribute, 'true');
+    await expect(link).toBeFocused();
+  }
+});
+
+test('changing a legacy topic closes its evidence and same-animal search retains the caller', async ({ page }) => {
+  await page.goto('/species/tyrannosaurus-rex#chapter-growing-up-and-changing-roles');
+  await page.getByTestId('chapter-evidence-btn-growing-up-and-changing-roles').click();
+  await expect(page.getByTestId('evidence-drawer')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'chapter-senses-and-soft-tissues'; });
+  await expect(page.getByTestId('story-chapter-senses-and-soft-tissues')).toBeVisible();
+  await expect(page.getByTestId('evidence-drawer')).toBeHidden();
+  await readSection(page, 'huge-jaws-and-tiny-arms');
+  await page.locator('[data-testid^="open-search-btn"]:visible').click();
+  await page.getByTestId('search-input').fill('Tyrannosaurus');
+  await page.getByTestId('search-result-species-tyrannosaurus-rex').click();
+  await expect(page.getByTestId('story-chapter-life-and-locomotion')).toBeVisible();
+  await expect(page.getByTestId('journey-return')).toHaveAttribute('href', /section=huge-jaws-and-tiny-arms/);
 });
