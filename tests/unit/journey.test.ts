@@ -93,6 +93,7 @@ describe('journey visits', () => {
       const { parent } = useJourney();
       return createElement('a', {
         href: location.pathname === directory.pathname ? legacy : section,
+        'data-section-link': location.pathname === directory.pathname ? undefined : true,
         onClick: (event: React.MouseEvent) => event.preventDefault(),
       }, parent?.href ?? 'Open');
     }
