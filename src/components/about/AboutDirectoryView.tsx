@@ -1,5 +1,6 @@
 'use client';
 
+import { specimenPresentation } from '@/content/specimen-presentation';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -15,6 +16,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import {
   ConceptIllustrationBadge,
+  MediaOriginBadge,
   EvidenceBadge,
   VerificationBadge,
 } from '@/components/ui/EvidenceBadge';
@@ -171,6 +173,7 @@ export function AboutDirectoryView({
                 className="rounded-2xl border border-[#275653]/25 bg-white/80 p-4 text-xs"
               >
                 <div className="flex flex-wrap items-center gap-1.5">
+                  <MediaOriginBadge asset={asset} locale={locale} />
                   {asset.isConceptIllustration && <ConceptIllustrationBadge locale={locale} />}
                   <EvidenceBadge level={asset.scientificEvaluation.status} locale={locale} />
                   <VerificationBadge
@@ -191,6 +194,17 @@ export function AboutDirectoryView({
                 <p className="mt-1 text-[#182E2C]">
                   {resolveText(asset.legalRights.attributionText, locale)}
                 </p>
+                {asset.legalRights.rightsNotes && (
+                  <p className="mt-1 text-[#182E2C]">
+                    {resolveText(asset.legalRights.rightsNotes, locale)}
+                  </p>
+                )}
+                <a
+                  href={asset.legalRights.sourceUrl}
+                  className="inline-flex min-h-11 items-center font-medium underline"
+                >
+                  {copy.story.drawer.sourceRecordLabel}
+                </a>
                 {asset.scientificEvaluation.notes && (
                   <p className="mt-1.5 text-[#275653]">
                     {resolveText(asset.scientificEvaluation.notes, locale)}
@@ -214,33 +228,36 @@ export function AboutDirectoryView({
             </span>
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {registry.specimens.map((spec) => (
-              <article
-                key={spec.id}
-                className="rounded-2xl border border-[#275653]/25 bg-white/80 p-4 text-xs"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-[#113536]">
-                    {spec.catalogNumber}
-                    {spec.nickname ? ` · "${spec.nickname}"` : ''}
-                  </h3>
-                  <VerificationBadge
-                    state={spec.scientificEvaluation.verificationState}
-                    locale={locale}
-                  />
-                </div>
-                <p className="mt-1 text-[#275653]">
-                  {spec.repository} · {spec.formation} · {resolveText(spec.localityLabel, locale)}
-                </p>
-                <div className="mt-2">
-                  <CitationList
-                    citations={spec.scientificEvaluation.citations}
-                    variant="paper"
-                    locale={locale}
-                  />
-                </div>
-              </article>
-            ))}
+            {registry.specimens.map((spec) => {
+              const display = specimenPresentation(spec, locale);
+              return (
+                <article
+                  key={spec.id}
+                  className="rounded-2xl border border-[#275653]/25 bg-white/80 p-4 text-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-semibold text-[#113536]">
+                      {spec.catalogNumber}
+                      {spec.nickname ? ` · "${spec.nickname}"` : ''}
+                    </h3>
+                    <VerificationBadge
+                      state={spec.scientificEvaluation.verificationState}
+                      locale={locale}
+                    />
+                  </div>
+                  <p className="mt-1 text-[#275653]">
+                    {display.repository} · {display.formation} · {display.status}
+                  </p>
+                  <div className="mt-2">
+                    <CitationList
+                      citations={spec.scientificEvaluation.citations}
+                      variant="paper"
+                      locale={locale}
+                    />
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </main>

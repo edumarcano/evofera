@@ -57,11 +57,11 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
     await page.click('[data-testid="specimen-dir-amnh-5060"]');
     await expect(page).toHaveURL(/specimen=amnh-5060/);
 
-    // Half -> Expanded: inspect all 4 tabs & co-located switcher
+    // Half -> Expanded: inspect all 4 tabs
     await page.click('[data-testid="mobile-fossil-sheet-toggle"]');
     await expect(sheet).toHaveAttribute('data-sheet-state', 'expanded');
   } else {
-    // Desktop: switch to FMNH PR 2081 (1990), then All Taxa -> AMNH 5060 -> co-located USNM V 2100
+    // Desktop: switch to FMNH PR 2081 (1990), then All Taxa -> AMNH 5060 -> directory entry USNM V 2100
     await page.click('[data-testid="specimen-dir-fmnh-pr-2081"]');
     await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
     await expect(page.locator('[data-testid="specimen-detail-sheet"]')).toContainText('FMNH PR 2081');
@@ -72,14 +72,11 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
     await expect(page).toHaveURL(/specimen=amnh-5060/);
   }
 
-  // Verify co-located Niobrara County specimen switcher & switch to USNM V 2100
-  const colocatedBar = page.locator('[data-testid="colocated-specimens-bar"]');
-  await expect(colocatedBar).toBeVisible();
-  await page.click('[data-testid="select-colocated-usnm-2100"]');
+  // Identical stored coordinates do not establish a shared public reference area.
+  await expect(page.getByTestId('colocated-specimens-bar')).toHaveCount(0);
+  await page.getByTestId('specimen-dir-usnm-2100').click();
   await expect(page).toHaveURL(/specimen=usnm-2100/);
-  await expect(page.locator('[data-testid="specimen-precision-badge"]')).toContainText(
-    'County Centroid'
-  );
+  await expect(page.getByTestId('specimen-precision-badge')).toContainText('withheld');
 
   // Verify all 4 tabs
   await expect(page.locator('[data-testid="specimen-tabpanel-found"]')).toBeVisible();
@@ -143,17 +140,34 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
   await expect(page).toHaveURL(/region=western-north-america/);
 });
 
+for (const locale of ['en', 'es']) {
+  test(`Sue retains readable sources without a published point in ${locale}`, async ({ page }, info) => {
+    await page.goto('/fossil-record?species=tyrannosaurus-rex&specimen=fmnh-pr-2081&locale=' + locale);
+    if (info.project.name === 'mobile-touch') {
+      const toggle = page.getByTestId('mobile-fossil-sheet-toggle');
+      await toggle.click();
+      await toggle.click();
+    }
+    await page.getByTestId('specimen-tab-sources').click();
+    const sources = page.getByTestId('specimen-tabpanel-sources');
+    await expect(sources).toContainText('Brochu');
+    await expect(sources).toContainText(locale === 'es' ? 'El mapa actual' : 'current map');
+    await expect(sources).not.toContainText('-101.66');
+    if (locale === 'es') await expect(sources).not.toContainText('Unverified');
+  });
+}
+
 for (const providerFailure of [null, 'style', 'overlay'] as const) {
   test.describe(providerFailure ? `${providerFailure} unavailable` : 'both providers available', () => {
     test.use({ providerFailure, reducedMotion: 'reduce' });
 
-    test('selects the rendered Allosaurus point with the local worker', async ({ page }) => {
+    test('selects the rendered Eoraptor point with the local worker', async ({ page }) => {
       const worker = page.waitForResponse('**/workers/maplibre-gl-worker.js');
       const tile = providerFailure === 'overlay'
         ? page.waitForEvent('requestfailed', (request) =>
             request.url().startsWith('https://tiles.macrostrat.org/carto/'))
         : page.waitForResponse('https://tiles.macrostrat.org/carto/**/*.png');
-      await page.goto('/fossil-record?species=allosaurus-fragilis');
+      await page.goto('/fossil-record?species=eoraptor-lunensis');
       expect((await worker).ok()).toBe(true);
       await tile;
       const map = page.getByTestId('fossil-map-canvas');
@@ -166,7 +180,7 @@ for (const providerFailure of [null, 'style', 'overlay'] as const) {
       await expect(page).not.toHaveURL(/specimen=/);
       await expect(async () => {
         await map.locator('canvas.maplibregl-canvas').click();
-        await expect(page).toHaveURL(/specimen=usnm-4734/, { timeout: 500 });
+        await expect(page).toHaveURL(/specimen=pvsj-512/, { timeout: 500 });
       }).toPass({ timeout: 10_000 });
     });
   });

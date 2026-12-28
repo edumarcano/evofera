@@ -17,7 +17,7 @@ import {
 import { getUiCopy, resolveText } from '@/content/locales/en';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
-import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
+import { EvidenceBadge, MediaOriginBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
@@ -251,18 +251,21 @@ export function SpeciesStoryView({
                   </span>
                 </span>
               </div>
-              {silhouetteMedia && (
-                <div
-                  className="absolute right-3 bottom-3 rounded-lg bg-[#08181a]/65 px-2 py-1 backdrop-blur-sm"
-                  title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
-                >
-                  <img
-                    src={silhouetteMedia.src}
-                    alt={resolveText(silhouetteMedia.alt, locale)}
-                    className="h-6 w-auto brightness-0 invert opacity-90"
-                  />
-                </div>
-              )}
+              <div className="absolute inset-x-2.5 bottom-2.5 flex items-end gap-2">
+                {heroMedia && <MediaOriginBadge asset={heroMedia} locale={locale} />}
+                {silhouetteMedia && (
+                  <div
+                    className="ml-auto shrink-0 rounded-lg bg-[#08181a]/65 px-2 py-1 backdrop-blur-sm"
+                    title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
+                  >
+                    <img
+                      src={silhouetteMedia.src}
+                      alt={resolveText(silhouetteMedia.alt, locale)}
+                      className="h-6 w-auto brightness-0 invert opacity-90"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Hero Editorial Intro */}
@@ -420,9 +423,8 @@ export function SpeciesStoryView({
               <div className="mt-7 flex flex-col gap-3 border-t border-[#275653]/18 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 {heroMedia ? (
                   <ProvenanceTag
-                    legalRights={heroMedia.legalRights}
-                    scientificEvaluation={heroMedia.scientificEvaluation}
-                    isConceptIllustration={heroMedia.isConceptIllustration}
+                    asset={heroMedia}
+                    originPlacement="image"
                     compact={true}
                     locale={locale}
                   />

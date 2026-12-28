@@ -1,5 +1,6 @@
 'use client';
 
+import { specimenPresentation } from '@/content/specimen-presentation';
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
@@ -35,13 +36,6 @@ function summarizeEvidenceText(claims: StoryChapter['claims'], locale: LocaleCod
     claims.length === 1 ? copy.story.navigation.claimSingular : copy.story.navigation.claimPlural
   }`;
   return levelNames ? `${countText} · ${levelNames}` : countText;
-}
-
-function isApproximateLocality(formation: string, localityEn: string): boolean {
-  return (
-    formation.toLowerCase() === 'unverified' ||
-    localityEn.toLowerCase().includes('unverified')
-  );
 }
 
 function ChapterFrame({
@@ -132,9 +126,7 @@ function ChapterFrame({
                   </p>
                 )}
                 <ProvenanceTag
-                  legalRights={media.legalRights}
-                  scientificEvaluation={media.scientificEvaluation}
-                  isConceptIllustration={media.isConceptIllustration}
+                  asset={media}
                   compact={true}
                   locale={locale}
                 />
@@ -462,10 +454,7 @@ function renderChapterBody(
                       locale,
                       registry,
                     });
-                    const approx = isApproximateLocality(
-                      specimen.formation,
-                      specimen.localityLabel.en
-                    );
+                    const display = specimenPresentation(specimen, locale);
 
                     return (
                       <div
@@ -475,21 +464,17 @@ function renderChapterBody(
                       >
                         <div>
                           <h3 className="font-display text-base font-semibold leading-snug text-[#113536]">
-                            {specimen.nickname ?? specimen.catalogNumber}
+                            {specimen.nickname ?? display.title}
                           </h3>
                           <p className="mt-0.5 text-[11px] text-[#275653]">
-                            {specimen.nickname ? `${specimen.catalogNumber} · ` : ''}
-                            {specimen.repository}
+                            {specimen.nickname || display.title !== specimen.catalogNumber ? `${specimen.catalogNumber} · ` : ''}
+                            {display.repository}
                           </p>
                           <p className="mt-2 leading-relaxed text-[#182E2C]">
                             {resolveText(specimen.preservedMaterial, locale)}
                           </p>
                           <p className="mt-1.5 text-[11px] text-[#275653]/90">
-                            {approx
-                              ? specimen.formation.toLowerCase() === 'unverified'
-                                ? copy.story.widgets.approximateLocation
-                                : `${specimen.formation} · ${copy.story.widgets.approximateLocation}`
-                              : `${specimen.formation} · ${resolveText(specimen.localityLabel, locale)}`}
+                            {display.formation} · {display.status}
                           </p>
                         </div>
 

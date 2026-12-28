@@ -1,0 +1,30 @@
+import type { MediaAssetRecord } from '@/lib/schemas/science';
+
+const labels = {
+  'ai-generated': { en: 'AI-generated illustration', es: 'Ilustración generada con IA' },
+  'licensed-paleoart': { en: 'Licensed paleoart', es: 'Paleoarte con licencia' },
+  silhouette: { en: 'Silhouette', es: 'Silueta' },
+  unclassified: { en: 'Image', es: 'Imagen' },
+};
+
+// Reviewed against THIRD_PARTY_NOTICES.md and the published species bundles.
+// Concept status describes scientific uncertainty, independent of how the art was made.
+const reviewed = new Map<string, Exclude<keyof typeof labels, 'unclassified'>>([
+  ['allosaurus-fragilis-paleoart', 'ai-generated'],
+  ['edmontosaurus-annectens-paleoart', 'ai-generated'],
+  ['eoraptor-lunensis-paleoart', 'ai-generated'],
+  ['herrerasaurus-ischigualastensis-paleoart', 'ai-generated'],
+  ['stegosaurus-stenops-paleoart', 'ai-generated'],
+  ['triceratops-horridus-paleoart', 'ai-generated'],
+  ['tyrannosaurus-rex-paleoart', 'ai-generated'],
+  ['wikimedia-file-ankylosaurus-magniventris-reconstruction-png', 'licensed-paleoart'],
+  ['phylopic-ankylosaurus-magniventris', 'silhouette'],
+  ['edmontosaurus-annectens-silhouette', 'silhouette'],
+  ['triceratops-horridus-silhouette', 'silhouette'],
+  ['tyrannosaurus-rex-silhouette', 'silhouette'],
+]);
+
+export function mediaOrigin(asset: Pick<MediaAssetRecord, 'id'>) {
+  const kind = reviewed.get(asset.id) ?? 'unclassified';
+  return { kind, label: labels[kind], needsReview: kind === 'unclassified' };
+}

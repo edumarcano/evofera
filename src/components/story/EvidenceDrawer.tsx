@@ -12,6 +12,7 @@ import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import {
   ConceptIllustrationBadge,
+  MediaOriginBadge,
   EvidenceBadge,
   VerificationBadge,
 } from '@/components/ui/EvidenceBadge';
@@ -180,6 +181,7 @@ export function EvidenceDrawer({
 
           {media ? (
             <div className="mt-3 space-y-3">
+              <MediaOriginBadge asset={media} locale={locale} />
               {/* Legal Rights */}
               <div
                 className="rounded-xl border border-[#275653]/25 bg-white/75 p-4 text-xs"

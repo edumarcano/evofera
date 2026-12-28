@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
+import { locationFor, specimenPresentation } from '@/content/specimen-presentation';
 import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { FossilSpecimenRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
@@ -57,7 +58,8 @@ export function SpecimenDetailTabs({
 
   const speciesStoryHref = storyHref(specimen.speciesSlug, { region: originRegion, locale, registry });
 
-  const precisionText = copy.fossilRecord.precisionLabels[specimen.localityPrecision];
+  const location = locationFor(specimen);
+  const labels = specimenPresentation(specimen, locale);
 
   return (
     <section
@@ -81,11 +83,11 @@ export function SpecimenDetailTabs({
 
         <h2 className="font-display mt-1 text-2xl font-semibold text-[#113536]">
           {specimen.catalogNumber}
-          {specimen.nickname ? ` · "${specimen.nickname}"` : ''}
+          {labels.title !== specimen.catalogNumber && ` · ${labels.title}`}
         </h2>
 
         <p className="mt-1 text-xs text-[#275653]">
-          {specimen.formation} · {resolveText(specimen.localityLabel, locale)} (
+          {labels.formation} · {resolveText(specimen.localityLabel, locale)} (
           {specimen.ageRangeMa[0]}–{specimen.ageRangeMa[1]} Ma)
         </p>
 
@@ -93,10 +95,10 @@ export function SpecimenDetailTabs({
           <span
             className="inline-flex items-center gap-1.5 rounded-full border border-[#B58C4F]/65 bg-white/80 px-2.5 py-1 text-[11px] font-medium text-[#113536]"
             data-testid="specimen-precision-badge"
-            data-locality-precision={specimen.localityPrecision}
+            data-locality-precision={location.kind === 'reference' ? location.precision : location.kind}
           >
-            <MapPin className="h-3 w-3 text-[#B58C4F]" aria-hidden="true" />
-            <span>{precisionText}</span>
+            {location.kind === 'reference' && <MapPin className="h-3 w-3 text-[#B58C4F]" aria-hidden="true" />}
+            <span>{labels.status}</span>
           </span>
         </div>
 
@@ -189,7 +191,7 @@ export function SpecimenDetailTabs({
                 <dt className="font-semibold text-[#113536]">
                   {copy.fossilRecord.fields.formation}
                 </dt>
-                <dd className="text-[#275653]">{specimen.formation}</dd>
+                <dd className="text-[#275653]">{labels.formation}</dd>
               </div>
               <div>
                 <dt className="font-semibold text-[#113536]">
@@ -231,7 +233,7 @@ export function SpecimenDetailTabs({
                 <dt className="inline font-semibold text-[#113536]">
                   {copy.fossilRecord.fields.repository}:{' '}
                 </dt>
-                <dd className="inline text-[#182E2C]">{specimen.repository}</dd>
+                <dd className="inline text-[#182E2C]">{labels.repository}</dd>
               </div>
               <div>
                 <dt className="inline font-semibold text-[#113536]">
@@ -245,19 +247,22 @@ export function SpecimenDetailTabs({
                 <dt className="inline font-semibold text-[#113536]">
                   {copy.fossilRecord.fields.precision}:{' '}
                 </dt>
-                <dd className="inline text-[#182E2C]">{precisionText}</dd>
+                <dd className="inline text-[#182E2C]">{labels.status}</dd>
               </div>
               <div>
                 <dt className="inline font-semibold text-[#113536]">
                   {copy.fossilRecord.fields.coordinates}:{' '}
                 </dt>
                 <dd className="inline font-mono text-[#275653]">
-                  {specimen.coordinatesLonLat
-                    ? specimen.coordinatesLonLat.map((value) => value.toFixed(2)).join(', ')
+                  {location.kind === 'reference'
+                    ? location.coordinates.map((value) => value.toFixed(2)).join(', ')
                     : copy.fossilRecord.fields.coordinatesUnavailable}
                 </dd>
               </div>
             </dl>
+            {location.kind === 'withheld' && (
+              <p className="leading-relaxed text-[#275653]">{copy.fossilRecord.fields.sourceMapNote}</p>
+            )}
 
             <div className="border-t border-[#275653]/15 pt-2.5">
               <p className="leading-relaxed text-[#182E2C]">

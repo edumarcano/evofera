@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Layers, Minus, Plus, RotateCcw } from 'lucide-react';
 import type {
   ErrorEvent as MapLibreErrorEvent,
@@ -57,13 +57,15 @@ export function FossilRecordMap({
   const fallbackAppliedRef = useRef(false);
   const lastCenteredIdRef = useRef<string | undefined>(undefined);
 
-  const specimensRef = useRef(specimens);
-  const selectedIdRef = useRef(selectedSpecimenId);
+  const geojson = useMemo(() => specimensToGeoJson(specimens), [specimens]);
+  const selected = geojson.features.find((feature) => feature.properties.id === selectedSpecimenId);
+  const geojsonRef = useRef(geojson);
+  const selectedRef = useRef(selected);
   const showMacrostratRef = useRef(showMacrostrat);
   const onSelectRef = useRef(onSelectSpecimen);
 
-  specimensRef.current = specimens;
-  selectedIdRef.current = selectedSpecimenId;
+  geojsonRef.current = geojson;
+  selectedRef.current = selected;
   showMacrostratRef.current = showMacrostrat;
   onSelectRef.current = onSelectSpecimen;
 
@@ -94,7 +96,7 @@ export function FossilRecordMap({
       });
     }
 
-    const geojson = specimensToGeoJson(specimensRef.current);
+    const geojson = geojsonRef.current;
     const existingSource = map.getSource('specimens') as GeoJSONSource | undefined;
     if (existingSource) {
       existingSource.setData(geojson);
@@ -149,13 +151,13 @@ export function FossilRecordMap({
         paint: {
           'circle-color': [
             'case',
-            ['==', ['get', 'id'], selectedIdRef.current ?? ''],
+            ['==', ['get', 'id'], selectedRef.current?.properties.id ?? ''],
             '#B58C4F',
             '#113536',
           ],
           'circle-radius': [
             'case',
-            ['==', ['get', 'id'], selectedIdRef.current ?? ''],
+            ['==', ['get', 'id'], selectedRef.current?.properties.id ?? ''],
             10,
             7.5,
           ],
@@ -164,6 +166,22 @@ export function FossilRecordMap({
         },
       });
     }
+  };
+
+  const centerSelection = (map: MapLibreMap) => {
+    const target = selectedRef.current;
+    if (!target) {
+      if (lastCenteredIdRef.current) map.stop();
+      lastCenteredIdRef.current = undefined;
+      return;
+    }
+    if (lastCenteredIdRef.current === target.properties.id) return;
+    lastCenteredIdRef.current = target.properties.id;
+    map.easeTo({
+      center: target.geometry.coordinates,
+      zoom: Math.max(map.getZoom(), 5.5),
+      duration: prefersReducedMotion() ? 0 : 450,
+    });
   };
 
   useEffect(() => {
@@ -195,18 +213,7 @@ export function FossilRecordMap({
           if (cancelled) return;
           styleReadyRef.current = true;
           syncSpecimenAndGeologyLayers(map);
-          const initialId = selectedIdRef.current;
-          if (initialId && lastCenteredIdRef.current !== initialId) {
-            const target = specimensRef.current.find((s) => s.id === initialId);
-            if (target?.coordinatesLonLat) {
-              lastCenteredIdRef.current = initialId;
-              map.easeTo({
-                center: target.coordinatesLonLat,
-                zoom: Math.max(map.getZoom(), 5.5),
-                duration: prefersReducedMotion() ? 0 : 450,
-              });
-            }
-          }
+          centerSelection(map);
           setMapReady(true);
         });
 
@@ -252,7 +259,7 @@ export function FossilRecordMap({
         map.on('click', 'specimen-points', (e: MapLayerMouseEvent) => {
           const feature = e.features?.[0];
           const id = feature?.properties?.id;
-          if (typeof id === 'string') {
+          if (typeof id === 'string' && geojsonRef.current.features.some((f) => f.properties.id === id)) {
             onSelectRef.current(id);
           }
         });
@@ -300,38 +307,24 @@ export function FossilRecordMap({
     if (!map || !styleReadyRef.current) return;
     const source = map.getSource('specimens') as GeoJSONSource | undefined;
     if (source) {
-      source.setData(specimensToGeoJson(specimens));
+      source.setData(geojson);
     }
     if (map.getLayer('specimen-points')) {
       map.setPaintProperty('specimen-points', 'circle-color', [
         'case',
-        ['==', ['get', 'id'], selectedSpecimenId ?? ''],
+        ['==', ['get', 'id'], selected?.properties.id ?? ''],
         '#B58C4F',
         '#113536',
       ]);
       map.setPaintProperty('specimen-points', 'circle-radius', [
         'case',
-        ['==', ['get', 'id'], selectedSpecimenId ?? ''],
+        ['==', ['get', 'id'], selected?.properties.id ?? ''],
         10,
         7.5,
       ]);
     }
-  }, [specimens, selectedSpecimenId]);
-
-  // Center map smoothly when selected specimen changes
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !styleReadyRef.current || !selectedSpecimenId) return;
-    if (lastCenteredIdRef.current === selectedSpecimenId) return;
-    const target = specimens.find((s) => s.id === selectedSpecimenId);
-    if (!target?.coordinatesLonLat) return;
-    lastCenteredIdRef.current = selectedSpecimenId;
-    map.easeTo({
-      center: target.coordinatesLonLat,
-      zoom: Math.max(map.getZoom(), 5.5),
-      duration: prefersReducedMotion() ? 0 : 500,
-    });
-  }, [selectedSpecimenId, specimens]);
+    centerSelection(map);
+  }, [geojson, selected]);
 
   // Toggle Macrostrat geological overlay
   useEffect(() => {

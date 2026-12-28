@@ -1,3 +1,4 @@
+import { locationFor } from '@/content/specimen-presentation';
 import type { FossilSpecimenRecord } from '@/lib/schemas/science';
 
 export interface SpecimenGeoProperties {
@@ -23,43 +24,38 @@ export interface SpecimenFeatureCollection {
   features: SpecimenGeoFeature[];
 }
 
-function isMapped(specimen: FossilSpecimenRecord): specimen is FossilSpecimenRecord & {
-  coordinatesLonLat: [number, number];
-} {
-  return specimen.localityPrecision !== 'unmapped' && specimen.coordinatesLonLat !== undefined;
-}
-
 export function specimensToGeoJson(specimens: FossilSpecimenRecord[]): SpecimenFeatureCollection {
-  return {
-    type: 'FeatureCollection',
-    features: specimens.filter(isMapped).map((specimen) => ({
+  const features: SpecimenGeoFeature[] = [];
+  for (const specimen of specimens) {
+    const location = locationFor(specimen);
+    if (location.kind !== 'reference') continue;
+    features.push({
       type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [specimen.coordinatesLonLat[0], specimen.coordinatesLonLat[1]],
-      },
+      geometry: { type: 'Point', coordinates: [...location.coordinates] },
       properties: {
         id: specimen.id,
         catalogNumber: specimen.catalogNumber,
         nickname: specimen.nickname ?? '',
         speciesSlug: specimen.speciesSlug,
-        localityPrecision: specimen.localityPrecision,
+        localityPrecision: location.precision,
         formation: specimen.formation,
       },
-    })),
-  };
+    });
+  }
+  return { type: 'FeatureCollection', features };
 }
 
 export function findColocatedSpecimens(
   target: FossilSpecimenRecord,
   specimens: FossilSpecimenRecord[]
 ): FossilSpecimenRecord[] {
-  if (!isMapped(target)) return [];
-  const [targetLon, targetLat] = target.coordinatesLonLat;
-  return specimens.filter(
-    (s) =>
-      isMapped(s) &&
-      Math.abs(s.coordinatesLonLat[0] - targetLon) < 1e-6 &&
-      Math.abs(s.coordinatesLonLat[1] - targetLat) < 1e-6
-  );
+  const location = locationFor(target);
+  if (location.kind !== 'reference') return [];
+  const [targetLon, targetLat] = location.coordinates;
+  return specimens.filter((specimen) => {
+    const candidate = locationFor(specimen);
+    return candidate.kind === 'reference' &&
+      Math.abs(candidate.coordinates[0] - targetLon) < 1e-6 &&
+      Math.abs(candidate.coordinates[1] - targetLat) < 1e-6;
+  });
 }

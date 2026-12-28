@@ -1,27 +1,28 @@
-import type { LegalRights, LocaleCode, ScientificEvaluation } from '@/lib/schemas/science';
+import type { LocaleCode, MediaAssetRecord } from '@/lib/schemas/science';
 import {
   ConceptIllustrationBadge,
   EvidenceBadge,
+  MediaOriginBadge,
   VerificationBadge,
 } from '@/components/ui/EvidenceBadge';
 import { getUiCopy } from '@/content/locales/en';
 
 export function ProvenanceTag({
-  legalRights,
-  scientificEvaluation,
-  isConceptIllustration = false,
+  asset,
+  originPlacement = 'tag',
   compact = false,
   inline = false,
   locale = 'en',
 }: {
-  legalRights: LegalRights;
-  scientificEvaluation: ScientificEvaluation;
-  isConceptIllustration?: boolean;
+  asset: Pick<MediaAssetRecord, 'id' | 'legalRights' | 'scientificEvaluation' | 'isConceptIllustration'>;
+  originPlacement?: 'tag' | 'image';
   compact?: boolean;
   inline?: boolean;
   locale?: LocaleCode;
 }) {
   const copy = getUiCopy(locale);
+  const { legalRights, scientificEvaluation, isConceptIllustration } = asset;
+  const origin = originPlacement === 'tag' && <MediaOriginBadge asset={asset} locale={locale} />;
 
   if (inline) {
     const evidenceLabels = copy.provenance.evidenceLabels;
@@ -32,6 +33,7 @@ export function ProvenanceTag({
         data-license={legalRights.license}
         data-evidence-level={scientificEvaluation.status}
       >
+        {origin}
         {isConceptIllustration && (
           <>
             <span className="text-[#ebd2a4]">{copy.provenance.conceptIllustration}</span>
@@ -49,6 +51,7 @@ export function ProvenanceTag({
 
   return (
     <div className="flex flex-wrap items-center gap-1.5" data-testid="provenance-tag">
+      {origin}
       {isConceptIllustration && <ConceptIllustrationBadge locale={locale} />}
       <EvidenceBadge level={scientificEvaluation.status} locale={locale} />
       {!compact && (

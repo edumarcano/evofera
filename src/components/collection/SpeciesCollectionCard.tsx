@@ -7,7 +7,7 @@ import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/s
 import { storyHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
-import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
+import { EvidenceBadge, MediaOriginBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 
 export function SpeciesCollectionCard({
@@ -64,18 +64,21 @@ export function SpeciesCollectionCard({
           </span>
         </div>
 
-        {silhouetteMedia && (
-          <div
-            className="absolute right-3 bottom-2.5 flex items-center gap-1.5 rounded-lg bg-[#08181a]/75 px-2 py-1 backdrop-blur-sm"
-            title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
-          >
-            <img
-              src={silhouetteMedia.src}
-              alt={resolveText(silhouetteMedia.alt, locale)}
-              className="h-6 w-auto brightness-0 invert opacity-90"
-            />
-          </div>
-        )}
+        <div className="absolute inset-x-2.5 bottom-2.5 flex items-end gap-2">
+          {heroMedia && <MediaOriginBadge asset={heroMedia} locale={locale} />}
+          {silhouetteMedia && (
+            <div
+              className="ml-auto shrink-0 rounded-lg bg-[#08181a]/75 px-2 py-1 backdrop-blur-sm"
+              title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
+            >
+              <img
+                src={silhouetteMedia.src}
+                alt={resolveText(silhouetteMedia.alt, locale)}
+                className="h-6 w-auto brightness-0 invert opacity-90"
+              />
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Natural history summary */}
@@ -121,9 +124,8 @@ export function SpeciesCollectionCard({
         {heroMedia && (
           <div className={variant === 'carousel' ? 'pt-0.5' : 'mt-auto pt-1'}>
             <ProvenanceTag
-              legalRights={heroMedia.legalRights}
-              scientificEvaluation={heroMedia.scientificEvaluation}
-              isConceptIllustration={heroMedia.isConceptIllustration}
+              asset={heroMedia}
+              originPlacement="image"
               compact={true}
               inline={variant === 'carousel'}
               locale={locale}
