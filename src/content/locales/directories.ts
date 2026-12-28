@@ -6,7 +6,6 @@ export const directoryCopy = {
   windows: { en: '{count} windows into the past', es: '{count} ventanas al pasado' },
   dinosaur: { en: '1 dinosaur', es: '1 dinosaurio' },
   dinosaurs: { en: '{count} dinosaurs', es: '{count} dinosaurios' },
-  exhibition: { en: 'View exhibition', es: 'Ver exposición' },
   map: { en: 'View on Ancient Earth', es: 'Ver en Tierra Antigua' },
   mapSources: { en: 'Map sources', es: 'Fuentes de los mapas' },
   mapCredit: {

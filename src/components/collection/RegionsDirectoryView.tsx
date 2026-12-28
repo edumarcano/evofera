@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Plus } from 'lucide-react';
+import { ArrowRight, Map, Plus } from 'lucide-react';
 import proj4 from 'proj4';
 import { EQEARTH_PROJ4, X_MAX } from '@/lib/equal-earth';
 import { PaperFrame } from '@/components/layout/PaperFrame';
@@ -58,31 +58,32 @@ export function RegionsDirectoryView({ registry = CONTENT_REGISTRY }: { registry
             const name = resolveText(region.name, locale);
             const animals = getSpeciesForRegion(region.slug, registry);
             return (
-              <li key={region.slug} className="grid grid-cols-[auto_1fr] items-start gap-x-3 border-t border-[#d2cec2] pt-3 pb-1 sm:gap-x-5 sm:py-5 lg:grid-cols-[auto_1fr_auto] lg:items-center">
+              <li key={region.slug} className="relative grid grid-cols-[auto_1fr] items-start gap-x-3 border-t border-[#d2cec2] pt-3 pb-1 sm:gap-x-5 sm:py-5 lg:grid-cols-[auto_1fr_auto] lg:items-center">
                 <RegionThumbnail region={region} snapshot={snapshot} />
                 <div>
                   <p className="text-xs leading-relaxed font-semibold text-[#85480e]">
                     {resolveText(snapshot.eraLabel, locale).split(' · ')[0]} · <span className="inline-block">~{region.ageRangeMa.join('–')} Ma</span>
                   </p>
-                  <h2 id={region.slug} className="font-display my-1 text-[22px] leading-[1.1] font-semibold sm:text-[28px]">{name}</h2>
+                  <h2 id={region.slug} className="font-display my-1 text-[22px] leading-[1.1] font-semibold sm:text-[28px]">
+                    <Link
+                      href={exhibitionHref(region.slug, locale, registry)}
+                      className="flex w-fit items-center gap-2 decoration-(--evo-brass) underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e] active:text-[#85480e] active:after:bg-(--evo-brass)/10"
+                    >
+                      {name}
+                      <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--evo-brass) sm:size-5" />
+                    </Link>
+                  </h2>
                   <p className="text-xs leading-relaxed text-(--evo-moss) sm:text-sm">
                     {animals.map((animal) => animal.commonLabel ? resolveText(animal.commonLabel, locale) : animal.binomialName).join(' · ')}
                   </p>
                 </div>
-                <div className="col-span-full flex flex-wrap items-center justify-between gap-x-3 text-xs font-semibold text-(--evo-moss) sm:col-start-2 sm:justify-start sm:gap-x-6 sm:text-sm lg:col-span-1 lg:col-start-3">
-                  <Link
-                    href={exhibitionHref(region.slug, locale, registry)}
-                    className="inline-flex min-h-11 items-center underline decoration-[#b58c4f] underline-offset-4 hover:decoration-current"
-                  >
-                    {resolveText(copy.exhibition, locale)}<span className="sr-only"> · {name}</span>
-                  </Link>
-                  <Link
-                    href={mapHref({ region: region.slug, locale, registry })}
-                    className="inline-flex min-h-11 items-center hover:underline"
-                  >
-                    {resolveText(copy.map, locale)} · {snapshot.plateModelAgeMa} Ma<span className="sr-only"> · {name}</span>
-                  </Link>
-                </div>
+                <Link
+                  href={mapHref({ region: region.slug, locale, registry })}
+                  className="relative z-10 col-span-full inline-flex min-h-11 items-center justify-self-start gap-1.5 text-xs font-semibold text-(--evo-moss) underline decoration-(--evo-brass) underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e] sm:col-start-2 sm:text-sm lg:col-span-1 lg:col-start-3"
+                >
+                  <Map aria-hidden="true" className="size-4 shrink-0" />
+                  {resolveText(copy.map, locale)} · {snapshot.plateModelAgeMa} Ma<span className="sr-only"> · {name}</span>
+                </Link>
               </li>
             );
           }))}

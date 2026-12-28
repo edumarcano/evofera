@@ -214,6 +214,28 @@ for (const locale of ['en', 'es']) {
     }
   });
 
+  test(`region rows open exhibitions independently of the map in ${locale}`, async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/regions' + query);
+    const row = page.getByRole('listitem').filter({ has: page.locator('#morrison-basin') });
+    const links = row.getByRole('link');
+    await expect(links).toHaveCount(2);
+    await links.first().focus();
+    await page.keyboard.press('Tab');
+    await expect(links.last()).toBeFocused();
+    await expect(links.last()).toHaveAttribute('href', /ma=150&region=morrison-basin/);
+    await row.scrollIntoViewIfNeeded();
+    const point = await row.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return { x: rect.left + 24, y: rect.top + 40 };
+    });
+    // Tap the map thumbnail, away from both text links.
+    if (isMobile) await page.touchscreen.tap(point.x, point.y);
+    else await page.mouse.click(point.x, point.y);
+    await expect(page).toHaveURL('/ecosystems/morrison-basin?fromMa=150&fromRegion=morrison-basin' +
+      (locale === 'es' ? '&locale=es' : ''));
+  });
+
   test(`directories survive refresh and open the selected animal and reconstruction in ${locale}`, async ({ page }) => {
     await page.goto('/species' + query);
     await page.reload();
