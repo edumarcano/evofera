@@ -16,12 +16,15 @@ import Point from 'ol/geom/Point';
 import Overlay from 'ol/Overlay';
 import { Fill, Stroke, Style, Text } from 'ol/style';
 import { defaults as defaultInteractions } from 'ol/interaction';
+import KeyboardPan from 'ol/interaction/KeyboardPan';
+import KeyboardZoom from 'ol/interaction/KeyboardZoom';
 import { defaults as defaultControls } from 'ol/control';
 import { get as getProjection } from 'ol/proj';
 import { register } from 'ol/proj/proj4';
 import proj4 from 'proj4';
-import { MapPin, Minus, Plus, RotateCcw } from 'lucide-react';
-import type { AncientRegionRecord } from '@/lib/schemas/science';
+import { MapPin } from 'lucide-react';
+import { useJourney } from '@/components/layout/JourneyProvider';
+import { mapPadding, markerVisible, readCamera, visiblePicker, type Camera } from './earth-camera';
 import { mapHref, resolveMapContext } from '@/lib/state/destinations';
 import { parseExploreState } from '@/lib/state/explore-url';
 import { prefersReducedMotion } from '@/lib/ui/motion';
@@ -32,8 +35,9 @@ import {
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
-import { TimelineBar } from '@/components/map/TimelineBar';
+import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { useSidePicker } from '@/components/ui/sheet-snaps';
+import { EarthControls } from '@/components/map/EarthControls';
 import { RegionCollectionDesktop } from '@/components/collection/RegionCollectionDesktop';
 import {
   RegionCollectionMobile,
@@ -82,19 +86,10 @@ function projectBoundsToEqEarth(
   ];
 }
 
-function getWorldFitPadding(): [number, number, number, number] {
-  if (typeof window !== 'undefined' && window.innerWidth < 768) {
-    return [118, 10, 96, 10];
-  }
-  return [88, 36, 72, 36];
-}
-
-function getRegionFitPadding(): [number, number, number, number] {
-  if (typeof window !== 'undefined' && window.innerWidth < 768) {
-    return [112, 24, 236, 24];
-  }
-  return [96, 560, 80, 64];
-}
+type CameraAction =
+  | { kind: 'open'; before: Camera; opener?: string }
+  | { kind: 'close'; before?: Camera; opener?: string }
+  | { kind: 'world' };
 
 export default function AncientEarthMap() {
   const router = useRouter();
@@ -106,7 +101,8 @@ export default function AncientEarthMap() {
   const { snapshot, region: selectedRegion } = resolveMapContext(searchParams);
   const regions = useMemo(() => getRegionsForSnapshot(snapshot.id), [snapshot.id]);
   const selectedSlug = selectedRegion?.slug ?? null;
-  const primaryRegion = regions[0] ?? null;
+  const sidePicker = useSidePicker();
+  const { mapVisit } = useJourney();
   const selectedSpecies = useMemo(
     () => (selectedRegion ? getSpeciesForRegion(selectedRegion.slug) : []),
     [selectedRegion]
@@ -116,14 +112,14 @@ export default function AncientEarthMap() {
   const mapRef = useRef<Map | null>(null);
   const regionLayerRef = useRef<VectorLayer | null>(null);
   const labelsSourceRef = useRef<VectorSource | null>(null);
-  const lastCameraSlugRef = useRef<string | null | undefined>(undefined);
+  const pending = useRef<{ from: typeof mapVisit; action: CameraAction } | null>(null);
 
   const [markerHosts, setMarkerHosts] = useState<Record<string, HTMLDivElement>>({});
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
-  const [mobileSheetState, setMobileSheetState] = useState<MobileSheetState>('peek');
+  const [sheet, setSheet] = useState<{ visit: typeof mapVisit; state: MobileSheetState }>();
+  const mobileSheetState = sheet?.visit === mapVisit ? sheet.state : mapVisit.current?.sheet ?? 'half';
   const [provenanceOpen, setProvenanceOpen] = useState(false);
   const [mapReady, setMapReady] = useState(false);
-  const [zoomLevel, setZoomLevel] = useState<number>(1);
 
   const selectedRef = useRef<string | null>(null);
   const hoveredRef = useRef<string | null>(null);
@@ -131,54 +127,47 @@ export default function AncientEarthMap() {
   hoveredRef.current = hoveredSlug;
 
   const selectRegion = useCallback(
-    (slug: string | null) => {
-      if (slug === selectedSlug) return;
-      const targetUrl = slug
-        ? mapHref({ ma: snapshot.plateModelAgeMa, region: slug, locale })
-        : mapHref({ ma: snapshot.plateModelAgeMa, locale });
-      router.push(targetUrl, { scroll: false });
+    (slug: string | null, opener?: string) => {
+      const view = mapRef.current?.getView();
+      if (!view || slug === selectedSlug) return;
+      const saved = mapVisit.current;
+      pending.current = {
+        from: mapVisit,
+        action: slug
+          ? { kind: 'open', before: saved?.before ?? readCamera(view),
+              opener: opener ?? document.querySelector<HTMLElement>('[data-earth-dock] button')?.dataset.testid }
+          : { kind: 'close', before: saved?.before, opener: saved?.opener },
+      };
+      router.push(mapHref({ ma: snapshot.plateModelAgeMa, region: slug ?? undefined, locale }), { scroll: false });
     },
-    [router, selectedSlug, snapshot.plateModelAgeMa, locale]
+    [router, selectedSlug, snapshot.plateModelAgeMa, locale, mapVisit]
   );
 
-  const fitRegion = useCallback((region: AncientRegionRecord, animate: boolean) => {
-    const map = mapRef.current;
-    if (!map) return;
-    const duration = animate && !prefersReducedMotion() ? 650 : 0;
-    map.getView().fit(projectBoundsToEqEarth(region.focusBoundsPaleoLonLat), {
-      padding: getRegionFitPadding(),
-      duration,
-      maxZoom: 3.1,
-    });
-  }, []);
+  const clearSelection = useCallback(() => selectRegion(null), [selectRegion]);
 
-  const fitWorldView = useCallback((animate = true) => {
-    const map = mapRef.current;
-    if (!map) return;
-    const duration = animate && !prefersReducedMotion() ? 550 : 0;
-    map.getView().fit(TILE_EXTENT, {
-      padding: getWorldFitPadding(),
-      duration,
-    });
-  }, []);
-
-  const clearSelection = useCallback(() => {
-    setMobileSheetState('peek');
+  const world = () => {
     if (selectedSlug) {
-      selectRegion(null);
-    } else {
-      fitWorldView(true);
+      pending.current = { from: mapVisit, action: { kind: 'world' } };
+      router.push(mapHref({ ma: snapshot.plateModelAgeMa, locale }), { scroll: false });
+    } else if (mapRef.current) {
+      const map = mapRef.current;
+      map.getView().cancelAnimations();
+      map.getView().fit(TILE_EXTENT, { padding: mapPadding(map) });
     }
-  }, [selectedSlug, selectRegion, fitWorldView]);
+  };
 
-  const adjustZoom = useCallback((delta: number) => {
+  const adjustZoom = (delta: number) => {
     const map = mapRef.current;
     if (!map) return;
     const view = map.getView();
-    const current = view.getZoom() ?? 1;
-    const duration = prefersReducedMotion() ? 0 : 240;
-    view.animate({ zoom: current + delta, duration });
-  }, []);
+    const marker = selectedRegion && lonLatToEqEarth(...selectedRegion.markerPaleoLonLat);
+    view.cancelAnimations();
+    view.animate({
+      zoom: view.getZoom()! + delta,
+      anchor: marker && markerVisible(map, marker, mapPadding(map)) ? marker : undefined,
+      duration: prefersReducedMotion() ? 0 : 240,
+    });
+  };
 
   const selectRegionRef = useRef(selectRegion);
   selectRegionRef.current = selectRegion;
@@ -201,7 +190,7 @@ export default function AncientEarthMap() {
         tileGrid,
         url: snapshot.tileUrlTemplate,
         wrapX: false,
-        transition: 180,
+        transition: prefersReducedMotion() ? 0 : 180,
       }),
     });
 
@@ -281,6 +270,7 @@ export default function AncientEarthMap() {
     const displayFont = computedRoot.getPropertyValue('--font-display').trim() || 'Georgia, serif';
     const sansFont = computedRoot.getPropertyValue('--font-sans').trim() || 'system-ui, sans-serif';
 
+    const markers = regions.map(region => lonLatToEqEarth(...region.markerPaleoLonLat));
     const labelsLayer = new VectorLayer({
       source: labelsSource,
       declutter: true,
@@ -291,6 +281,10 @@ export default function AncientEarthMap() {
 
         const kind = feature.get('labelKind') as 'landmass' | 'ocean';
         const text = feature.get('labelText') as string;
+        const [x, y] = (feature.getGeometry() as Point).getCoordinates();
+        if (markers.some(([mx, my]) =>
+          Math.abs(x - mx) / resolution < 32 + text.length * 6 &&
+          Math.abs(y - my) / resolution < 40)) return undefined;
         const isOcean = kind === 'ocean';
         return new Style({
           text: new Text({
@@ -315,13 +309,14 @@ export default function AncientEarthMap() {
       projection: EQEARTH_CODE,
       center: [0, 0],
       zoom: 1.3,
-      maxResolution: (2 * X_MAX) / 280,
+      maxResolution: (2 * X_MAX) / 128,
       minResolution: RESOLUTIONS[4] * 0.45,
       extent: [-X_MAX * 1.08, -HALF_H * 1.15, X_MAX * 1.08, HALF_H * 1.15],
       constrainOnlyCenter: true,
       smoothExtentConstraint: true,
     });
 
+    const duration = prefersReducedMotion() ? 0 : 120;
     const map = new Map({
       target: mapHostRef.current,
       layers: [rasterLayer, baseVectorsLayer, regionLayer, labelsLayer],
@@ -330,7 +325,12 @@ export default function AncientEarthMap() {
       interactions: defaultInteractions({
         altShiftDragRotate: false,
         pinchRotate: false,
-      }),
+        keyboard: false,
+        zoomDuration: duration,
+      }).extend([
+        new KeyboardPan({ duration, pixelDelta: 64 }),
+        new KeyboardZoom({ duration }),
+      ]),
     });
     mapRef.current = map;
 
@@ -389,32 +389,16 @@ export default function AncientEarthMap() {
         { hitTolerance: 6 }
       );
       if (clickedSlug) {
-        selectRegionRef.current(clickedSlug);
+        selectRegionRef.current(clickedSlug, 'paleomap-canvas');
       }
     });
 
-    view.on('change:resolution', () => {
-      const z = view.getZoom();
-      if (typeof z === 'number') setZoomLevel(Number(z.toFixed(1)));
-    });
-
-    map.once('rendercomplete', () => {
-      setMapReady(true);
-    });
-
-    lastCameraSlugRef.current = undefined;
-    const onResize = () => {
-      map.updateSize();
-    };
-    window.addEventListener('resize', onResize);
-
     return () => {
-      window.removeEventListener('resize', onResize);
+      view.cancelAnimations();
       setMarkerHosts({});
       labelsSourceRef.current = null;
       map.setTarget(undefined);
       mapRef.current = null;
-      lastCameraSlugRef.current = undefined;
     };
   }, [snapshot, regions]);
 
@@ -436,19 +420,93 @@ export default function AncientEarthMap() {
   }, [snapshot, locale]);
 
   useEffect(() => {
-    if (!mapRef.current) return;
-    if (lastCameraSlugRef.current === selectedSlug) return;
-    const isInitialFit = lastCameraSlugRef.current === undefined;
-    lastCameraSlugRef.current = selectedSlug;
-    setMobileSheetState('peek');
-
-    if (selectedRegion) {
-      fitRegion(selectedRegion, !isInitialFit);
-    } else {
-      fitWorldView(!isInitialFit);
-    }
+    const map = mapRef.current;
+    if (!map || pending.current?.from === mapVisit) return;
+    const view = map.getView();
     regionLayerRef.current?.changed();
-  }, [snapshot.id, selectedSlug, selectedRegion, fitRegion, fitWorldView]);
+    let observer: ResizeObserver | undefined;
+    let save: (() => void) | undefined;
+
+    // JourneyObserver publishes the visit after the route commits. Measure the
+    // rendered picker and dock on the next frame, independent of tile loading.
+    const frame = requestAnimationFrame(() => {
+      const saved = mapVisit.current?.snapshotId === snapshot.id ? mapVisit.current : undefined;
+      const action = pending.current?.action;
+      pending.current = null;
+      map.updateSize();
+      view.cancelAnimations();
+      const marker = selectedRegion && lonLatToEqEarth(...selectedRegion.markerPaleoLonLat);
+      const fit = () => {
+        const padding = mapPadding(map);
+        if (selectedRegion && marker) {
+          view.fit(projectBoundsToEqEarth(selectedRegion.focusBoundsPaleoLonLat), { padding, maxZoom: 4.2 });
+          // The southern limit can clip the Triassic marker above a tall sheet.
+          if (!markerVisible(map, marker, padding)) {
+            const size = map.getSize()!;
+            view.adjustZoom(1);
+            view.centerOn(marker, size, [
+              (size[0] + padding[3] - padding[1]) / 2,
+              (size[1] + padding[0] - padding[2]) / 2,
+            ]);
+          }
+        } else {
+          view.fit(TILE_EXTENT, { padding });
+          if (!action && regions.length === 1 && map.getSize()![0] < 768) {
+            view.adjustZoom(1.15, lonLatToEqEarth(...regions[0].markerPaleoLonLat));
+          }
+        }
+      };
+      const restore = saved ?? (action?.kind === 'close' ? action.before : undefined);
+      if (restore) {
+        view.setZoom(restore.zoom);
+        view.setCenter(restore.center);
+        if (saved && marker && saved.sidePicker !== sidePicker &&
+            !markerVisible(map, marker, mapPadding(map))) fit();
+      } else {
+        fit();
+      }
+
+      const opened = action?.kind === 'open' ? action : undefined;
+      mapVisit.current = saved ?? {
+        snapshotId: snapshot.id, ...readCamera(view), sheet: 'half',
+        before: opened?.before, opener: opened?.opener,
+      };
+      Object.assign(mapVisit.current, readCamera(view), { sidePicker });
+      save = () => Object.assign(mapVisit.current!, readCamera(view));
+      view.on(['change:center', 'change:resolution'], save);
+      setMapReady(true);
+
+      if (opened) {
+        visiblePicker()?.querySelector<HTMLElement>('a[href^="/species/"]')?.focus({ preventScroll: true });
+      } else if (action?.kind === 'close') {
+        const opener = action.opener && document.querySelector<HTMLElement>(
+          '[data-testid="' + CSS.escape(action.opener) + '"]'
+        );
+        (opener || mapHostRef.current)?.focus({ preventScroll: true });
+      }
+
+      let size = map.getSize()!.slice();
+      let padding = mapPadding(map);
+      observer = new ResizeObserver(() => {
+        map.updateSize();
+        const next = map.getSize()!;
+        const nextPadding = mapPadding(map);
+        if (size[0] === next[0] && size[1] === next[1] &&
+            padding.every((value, i) => value === nextPadding[i])) return;
+        padding = nextPadding;
+        size = next.slice();
+        if (marker && !markerVisible(map, marker, mapPadding(map))) fit();
+      });
+      observer.observe(map.getTargetElement()!);
+      const picker = visiblePicker();
+      if (picker) observer.observe(picker);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      if (save) view.un(['change:center', 'change:resolution'], save);
+    };
+  }, [mapVisit, snapshot.id, selectedRegion, regions, sidePicker]);
 
   useEffect(() => {
     regionLayerRef.current?.changed();
@@ -491,7 +549,7 @@ export default function AncientEarthMap() {
         return createPortal(
           <button
             type="button"
-            onClick={() => selectRegion(isSelected ? null : region.slug)}
+            onClick={() => selectRegion(isSelected ? null : region.slug, `marker-${region.slug}`)}
             aria-pressed={isSelected}
             aria-label={`${copy.a11y.selectRegionPrefix} ${resolveText(region.name, locale)} (${resolveText(region.paleoLandmass, locale)})`}
             className={`group relative flex h-12 w-12 items-center justify-center rounded-full transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d2b27b] ${
@@ -521,126 +579,15 @@ export default function AncientEarthMap() {
       {/* Shared Responsive Top Bar */}
       <SiteHeader locale={locale} homeMa={snapshot.plateModelAgeMa} />
 
-      <div className="fixed top-[calc(var(--header-height)+0.5rem)] left-3 z-10 sm:left-5">
-        <div className="hidden lg:block">
-          <MapSourcesButton locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
-        </div>
-        <div className="lg:hidden">
-          <MapSourcesButton mobile locale={locale} snapshot={snapshot} onOpen={() => setProvenanceOpen(true)} />
-        </div>
-      </div>
-
-      {/* Desktop Telemetry / Model Reminder */}
-      <div className="pointer-events-none fixed bottom-20 left-4 z-10 hidden items-center gap-2 rounded-full border border-[#275653]/70 bg-[#0b2324]/80 px-3.5 py-1.5 text-[11px] text-[#a9cac6] backdrop-blur-sm lg:flex">
-        <span>{copy.map.projectionBadge}</span>
-        <span aria-hidden="true">·</span>
-        <span>
-          PALEOMAP {snapshot.plateModelAgeMa} {copy.map.modelCoastlinesSuffix}
-        </span>
-        <span aria-hidden="true">·</span>
-        <span>
-          {copy.map.zoomLabel} {zoomLevel}
-        </span>
-      </div>
-
-      {/* Multi-Epoch Chronological Timeline Bar (230 Ma -> 150 Ma -> 70 Ma) */}
-      <TimelineBar
-        snapshots={CONTENT_REGISTRY.snapshots}
-        activeMa={snapshot.plateModelAgeMa}
-        onSelectEpoch={(ma) => {
-          setMobileSheetState('peek');
+      <EarthControls
+        {...{ snapshot, regions, locale, selectedRegion, selectRegion, adjustZoom }}
+        onWorld={world}
+        onSources={() => setProvenanceOpen(true)}
+        onEpoch={(ma) => {
+          pending.current = null;
           router.push(mapHref({ ma, locale }), { scroll: false });
         }}
-        hiddenOnMobile={Boolean(selectedRegion)}
-        locale={locale}
       />
-
-      {/* Map Controls (44x44+ touch targets) */}
-      <div
-        className={`map-controls fixed right-3 z-20 flex-col gap-2 transition-all sm:right-5 ${
-          selectedRegion && mobileSheetState !== 'peek'
-            ? 'hidden md:flex md:bottom-6'
-            : selectedRegion
-              ? 'flex bottom-56 md:bottom-6'
-              : 'flex bottom-36 md:bottom-6'
-        }`}
-      >
-        {primaryRegion && (
-          <button
-            type="button"
-            onClick={() => selectRegion(primaryRegion.slug)}
-            aria-label={`${copy.regionPreview.focusRegionAction} ${resolveText(primaryRegion.name, locale)} (${resolveText(primaryRegion.paleoLandmass, locale)})`}
-            title={`${copy.regionPreview.focusRegionAction} ${resolveText(primaryRegion.name, locale)}`}
-            className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${
-              selectedSlug === primaryRegion.slug
-                ? 'border-[#B58C4F] bg-[#B58C4F]/25 text-[#F5F1E9]'
-                : 'border-[#275653] bg-[#0d2829]/90 text-[#d2b27b] hover:border-[#B58C4F]'
-            }`}
-            data-testid={
-              primaryRegion.slug === 'western-north-america'
-                ? 'focus-laramidia-btn'
-                : 'focus-region-btn'
-            }
-          >
-            <MapPin className="h-4 w-4" aria-hidden="true" />
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={() => adjustZoom(0.8)}
-          aria-label={copy.controls.zoomIn}
-          title={copy.controls.zoomIn}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-          data-testid="zoom-in-btn"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => adjustZoom(-0.8)}
-          aria-label={copy.controls.zoomOut}
-          title={copy.controls.zoomOut}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-          data-testid="zoom-out-btn"
-        >
-          <Minus className="h-4 w-4" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={clearSelection}
-          aria-label={copy.controls.resetView}
-          title={copy.controls.resetView}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] bg-[#0d2829]/90 text-[#F5F1E9] backdrop-blur-md transition-colors hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-          data-testid="reset-view-btn"
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
-
-      {/* Unselected Prompt Pill */}
-      {!selectedRegion && primaryRegion && (
-        <div className="pointer-events-none fixed inset-x-3 bottom-20 z-10 flex justify-center md:bottom-20">
-          <button
-            type="button"
-            onClick={() => selectRegion(primaryRegion.slug)}
-            className="pointer-events-auto flex min-h-11 items-center gap-2.5 rounded-full border border-[#B58C4F]/55 bg-[#113536]/92 px-4 py-2 text-xs font-medium text-[#F5F1E9] shadow-lg backdrop-blur-md transition-colors hover:border-[#d2b27b] hover:bg-[#164546] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-            data-testid={
-              primaryRegion.slug === 'western-north-america'
-                ? 'explore-laramidia-pill'
-                : 'explore-region-pill'
-            }
-          >
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#d2b27b]" aria-hidden="true" />
-            <span>
-              {copy.regionPreview.selectRegionAction}{' '}
-              <strong className="font-semibold text-[#ebd2a4]">
-                {resolveText(primaryRegion.name, locale)}
-              </strong>{' '}
-              · {resolveText(snapshot.intendedCollectionWindow, locale)}
-            </span>
-          </button>
-        </div>
-      )}
 
       {/* Desktop Regional Collection Drawer */}
       {selectedRegion && (
@@ -662,7 +609,11 @@ export default function AncientEarthMap() {
           mediaAssets={CONTENT_REGISTRY.mediaAssets}
           locale={locale}
           onClose={clearSelection}
-          onSheetStateChange={setMobileSheetState}
+          state={mobileSheetState}
+          onStateChange={(state) => {
+            if (mapVisit.current) mapVisit.current.sheet = state;
+            setSheet({ visit: mapVisit, state });
+          }}
         />
       )}
 

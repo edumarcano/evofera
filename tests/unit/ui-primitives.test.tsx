@@ -255,7 +255,7 @@ describe('UI provenance primitives and header', () => {
     expect(screen.getByText(/Bates.*Falkingham.*2012/)).toBeTruthy();
   });
 
-  it('exposes accessible story link on carousel cards for mobile half-sheet exploration', () => {
+  it('exposes accessible story link on preview rows for mobile half-sheet exploration', () => {
     const [trex] = getSpeciesForRegion('western-north-america');
     const hero = getMediaById(trex.heroMediaId);
 
@@ -264,7 +264,7 @@ describe('UI provenance primitives and header', () => {
         species={trex}
         heroMedia={hero}
         regionSlug="western-north-america"
-        variant="carousel"
+        variant="preview"
       />
     );
 

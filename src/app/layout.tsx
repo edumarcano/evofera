@@ -34,6 +34,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+      <head><link rel="icon" href="/icon.svg" type="image/svg+xml" /></head>
       <body className="min-h-dvh bg-[#08181a] text-[#F5F1E9] antialiased">
         <JourneyProvider>{children}</JourneyProvider>
       </body>

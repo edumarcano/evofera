@@ -64,7 +64,7 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.getByTestId('locale-btn-en')).toHaveAccessibleName(/inglés|English/i);
   await expect(page.getByTestId('locale-btn-es')).toBeHidden();
-  await expect(page.locator('[data-testid="explore-laramidia-pill"]')).toContainText('Seleccionar');
+  await expect(page.locator('[data-testid="explore-laramidia-pill"]')).toContainText('Oeste de Norteamérica');
   await assertLayoutAndTargets(page, isMobile);
 
   // 2. Switch across 70 -> 150 -> 230 Ma preserving ?locale=es

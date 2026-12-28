@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
 import { storyHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
+import { mediaOrigin } from '@/content/media-origin';
 import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, MediaOriginBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
@@ -16,32 +17,67 @@ export function SpeciesCollectionCard({
   silhouetteMedia,
   regionSlug,
   locale = 'en',
-  variant = 'drawer',
+  variant = 'gallery',
 }: {
   species: SpeciesCollectionSummary;
   heroMedia?: MediaAssetRecord;
   silhouetteMedia?: MediaAssetRecord;
   regionSlug?: string;
   locale?: LocaleCode;
-  variant?: 'carousel' | 'drawer' | 'gallery';
+  variant?: 'preview' | 'gallery';
 }) {
   const copy = getUiCopy(locale);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const href = storyHref(species.slug, { region: regionSlug, locale });
 
+  if (variant === 'preview') {
+    const origin = heroMedia && mediaOrigin(heroMedia);
+    const name = species.commonLabel ? resolveText(species.commonLabel, locale) : species.binomialName;
+    return (
+      <article data-testid={`species-card-${species.slug}`} className="border-t border-[#ccd3c6]">
+        <Link
+          href={href}
+          aria-label={`${copy.collectionCard.openStoryAria} ${name} (${species.binomialName})`}
+          data-testid={`open-story-${species.slug}`}
+          className="group flex min-h-11 items-center gap-3 rounded-sm py-2 [@media(max-height:480px)]:py-1 text-(--evo-ink) hover:bg-[#e8e9dd] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#85480e]"
+        >
+          {heroMedia && (
+            <img
+              src={heroMedia.src}
+              alt=""
+              className="aspect-video w-[29%] shrink-0 rounded object-contain"
+            />
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="font-display block text-[22px] leading-[1.1] font-bold wrap-anywhere group-hover:underline">
+              {name}
+            </span>
+            <span className="mt-0.5 line-clamp-2 [@media(max-height:480px)]:line-clamp-1 text-xs leading-4 text-[#3a5a54]">
+              {resolveText(species.hook, locale)}
+            </span>
+            {origin && (
+              <span
+                data-media-origin={origin.kind}
+                data-needs-review={origin.needsReview || undefined}
+                className="mt-1 block text-[11px] leading-3.5 text-[#76531f]"
+              >
+                {origin.label[locale]}
+              </span>
+            )}
+          </span>
+          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#85480e]" />
+        </Link>
+      </article>
+    );
+  }
+
   return (
     <article
-      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#275653]/90 bg-[#0a2122]/90 shadow-lg transition-colors hover:border-[#B58C4F] focus-within:border-[#B58C4F] ${
-        variant === 'carousel' ? 'w-[280px] shrink-0 snap-start' : 'w-full'
-      }`}
+      className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#275653]/90 bg-[#0a2122]/90 shadow-lg transition-colors hover:border-[#B58C4F] focus-within:border-[#B58C4F]"
       data-testid={`species-card-${species.slug}`}
     >
       {/* Living-animal paleoart showcase */}
-      <div
-        className={`relative w-full overflow-hidden bg-[#061415] ${
-          variant === 'carousel' ? 'h-24' : 'aspect-video'
-        }`}
-      >
+      <div className="relative aspect-video w-full overflow-hidden bg-[#061415]">
         {heroMedia ? (
           <img
             src={heroMedia.src}
@@ -82,7 +118,7 @@ export function SpeciesCollectionCard({
       </div>
 
       {/* Natural history summary */}
-      <div className={`flex flex-1 flex-col ${variant === 'carousel' ? 'gap-1.5 p-2.5' : 'gap-2.5 p-4'}`}>
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#d2b27b]">
             {resolveText(species.cladeLabel, locale)}
@@ -97,15 +133,11 @@ export function SpeciesCollectionCard({
           </div>
         </div>
 
-        <p
-          className={`text-sm leading-relaxed text-[#e6e1d7] ${
-            variant === 'carousel' ? 'line-clamp-2 text-xs leading-snug' : ''
-          }`}
-        >
+        <p className="text-sm leading-relaxed text-[#e6e1d7]">
           {resolveText(species.wowFact ?? species.hook, locale)}
         </p>
 
-        {variant !== 'carousel' && species.quickStats && species.quickStats.length > 0 && (
+        {species.quickStats && species.quickStats.length > 0 && (
           <div className="flex flex-wrap gap-1.5" data-testid={`species-quick-stats-${species.slug}`}>
             {species.quickStats.slice(0, 2).map((stat, idx) => (
               <span
@@ -122,61 +154,44 @@ export function SpeciesCollectionCard({
         )}
 
         {heroMedia && (
-          <div className={variant === 'carousel' ? 'pt-0.5' : 'mt-auto pt-1'}>
+          <div className="mt-auto pt-1">
             <ProvenanceTag
               asset={heroMedia}
               originPlacement="image"
               compact={true}
-              inline={variant === 'carousel'}
               locale={locale}
             />
           </div>
         )}
 
-        {variant === 'carousel' && (
-          <div className="mt-auto border-t border-[#275653]/70 pt-2">
-            <Link
-              href={href}
-              aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid={`open-story-${species.slug}`}
-            >
-              <span>{copy.collectionCard.readStory}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
-            </Link>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#275653]/70 pt-3">
+          <button
+            type="button"
+            onClick={() => setDetailsOpen((v) => !v)}
+            aria-expanded={detailsOpen}
+            className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#d2b27b] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+            data-testid={`species-evidence-toggle-${species.slug}`}
+          >
+            <span>{copy.collectionCard.evidenceAndCredits}</span>
+            {detailsOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
 
-        {variant !== 'carousel' && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#275653]/70 pt-3">
-            <button
-              type="button"
-              onClick={() => setDetailsOpen((v) => !v)}
-              aria-expanded={detailsOpen}
-              className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#d2b27b] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid={`species-evidence-toggle-${species.slug}`}
-            >
-              <span>{copy.collectionCard.evidenceAndCredits}</span>
-              {detailsOpen ? (
-                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
+          <Link
+            href={href}
+            aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+            data-testid={`open-story-${species.slug}`}
+          >
+            <span>{copy.collectionCard.readStory}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
+          </Link>
+        </div>
 
-            <Link
-              href={href}
-              aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid={`open-story-${species.slug}`}
-            >
-              <span>{copy.collectionCard.readStory}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#ebd2a4]" aria-hidden="true" />
-            </Link>
-          </div>
-        )}
-
-        {variant !== 'carousel' && detailsOpen && (
+        {detailsOpen && (
           <div
             className="relative z-10 mt-1 space-y-2.5 rounded-xl border border-[#275653]/80 bg-[#08181a]/85 p-3 text-xs"
             data-testid={`species-evidence-panel-${species.slug}`}

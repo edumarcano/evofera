@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type PointerEvent, type ReactNode } from 'react';
-import { sheetHeightClass, type MobileSheetState } from '@/components/ui/sheet-snaps';
+import { pickerHeightClass, sheetHeightClass, type MobileSheetState } from '@/components/ui/sheet-snaps';
 
 const SWIPE_THRESHOLD_PX = 32;
 
@@ -15,6 +15,7 @@ export function NonModalBottomSheet({
   state,
   onStateChange,
   dismissible = false,
+  earthPicker = false,
   onClose,
   ariaLabel,
   testId,
@@ -24,6 +25,7 @@ export function NonModalBottomSheet({
   state: MobileSheetState;
   onStateChange: (next: MobileSheetState) => void;
   dismissible?: boolean;
+  earthPicker?: boolean;
   onClose?: () => void;
   ariaLabel: string;
   testId: string;
@@ -36,6 +38,7 @@ export function NonModalBottomSheet({
   const handlePointerDown = (e: PointerEvent<HTMLElement>) => {
     const target = e.target as HTMLElement | null;
     if (
+      (earthPicker && !target?.closest('[data-sheet-handle]')) ||
       target?.closest('button, a, input, select, textarea, [data-sheet-no-drag]')
     ) {
       dragStartYRef.current = null;
@@ -81,7 +84,13 @@ export function NonModalBottomSheet({
       onPointerCancel={() => {
         dragStartYRef.current = null;
       }}
-      className={`fixed inset-x-0 bottom-0 z-20 flex flex-col overflow-hidden rounded-t-2xl border-t border-[#275653] bg-[#0e2d2e]/97 text-[#F5F1E9] shadow-2xl backdrop-blur-md transition-[height] duration-200 ease-out md:hidden ${sheetHeightClass(state)}`}
+      data-earth-picker={earthPicker || undefined}
+      style={earthPicker ? { maxHeight: 'calc(100dvh - var(--header-height) - 208px)' } : undefined}
+      className={`fixed inset-x-0 z-20 flex flex-col overflow-hidden rounded-t-2xl shadow-2xl motion-safe:transition-[height] motion-safe:duration-200 motion-safe:ease-out ${
+        earthPicker
+          ? `bottom-16 bg-(--evo-paper) text-(--evo-forest) min-[768px]:hidden [@media(min-width:568px)_and_(max-height:480px)]:hidden ${pickerHeightClass(state)}`
+          : `bottom-0 border-t border-[#275653] bg-[#0e2d2e]/97 text-[#F5F1E9] backdrop-blur-md md:hidden ${sheetHeightClass(state)}`
+      }`}
       data-testid={testId}
       data-sheet-state={state}
     >

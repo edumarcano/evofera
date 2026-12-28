@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Info, X } from 'lucide-react';
+import { ArrowRight, Info, X } from 'lucide-react';
 import type {
   AncientRegionRecord,
   MediaAssetRecord,
@@ -10,118 +10,110 @@ import type {
 import { exhibitionHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
+import { useSidePicker } from '@/components/ui/sheet-snaps';
 
-export function RegionCollectionDesktop({
-  region,
-  species,
-  mediaAssets,
-  locale = 'en',
-  onClose,
-  onOpenSources,
-}: {
+export interface RegionPickerProps {
   region: AncientRegionRecord;
   species: SpeciesCollectionSummary[];
   mediaAssets: MediaAssetRecord[];
   locale?: LocaleCode;
   onClose: () => void;
-  onOpenSources: () => void;
-}) {
-  const copy = getUiCopy(locale);
-  const mediaById = new Map(mediaAssets.map((m) => [m.id, m]));
-  const href = exhibitionHref(region.slug, locale);
+  onOpenSources?: () => void;
+}
 
-  const featuredCountLabel = copy.regionPreview.featuredSpeciesPrefix
-    ? `${copy.regionPreview.featuredSpeciesPrefix} ${species.length} ${copy.regionPreview.featuredSpeciesSuffix}`
-    : `${species.length} ${copy.regionPreview.featuredSpeciesSuffix}`;
+export function RegionPickerList({
+  region, species, mediaAssets, locale = 'en', onOpenSources, layout,
+}: Omit<RegionPickerProps, 'onClose'> & { layout: 'desktop' | 'half' | 'expanded' }) {
+  const copy = getUiCopy(locale);
+  const mediaById = new Map(mediaAssets.map((asset) => [asset.id, asset]));
+  const platform = layout === 'desktop' ? 'desktop' : 'mobile';
+
+  return (
+    <>
+      <div
+        key={region.slug}
+        data-sheet-no-drag
+        data-picker-list
+        data-testid={`${platform}-species-${layout === 'expanded' ? 'expanded-' : ''}list`}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5"
+      >
+        {species.map((animal) => (
+          <SpeciesCollectionCard
+            key={animal.slug}
+            species={animal}
+            heroMedia={animal.heroMediaId ? mediaById.get(animal.heroMediaId) : undefined}
+            regionSlug={region.slug}
+            locale={locale}
+            variant="preview"
+          />
+        ))}
+        <div className="space-y-2 border-t border-[#ccd3c6] py-3 text-xs leading-relaxed text-[#3a5a54]">
+          <p>{resolveText(region.hook, locale)}</p>
+          <p>
+            <strong>{copy.regionPreview.fossilWindowLabel}</strong>{' '}
+            {resolveText(region.fossilWindowLabel, locale)}
+          </p>
+          <p>{resolveText(region.caveat, locale)}</p>
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center gap-1 border-t border-[#ccd3c6] px-3 py-2 [@media(max-height:480px)]:py-1">
+        <Link
+          href={exhibitionHref(region.slug, locale)}
+          className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md bg-(--evo-forest) px-2 text-center text-xs font-semibold text-(--evo-paper) hover:bg-[#205750] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e]"
+          data-testid={`open-exhibition-${platform}`}
+        >
+          {copy.regionPreview.openExhibition}
+          <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+        </Link>
+        {onOpenSources && (
+          <button
+            type="button"
+            onClick={onOpenSources}
+            aria-label={copy.header.compactSources}
+            title={copy.header.compactSources}
+            className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-[#e8e9dd] focus-visible:outline-[#85480e]"
+          >
+            <Info className="size-5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+export function RegionCollectionDesktop(props: RegionPickerProps) {
+  const { region, species, locale = 'en', onClose } = props;
+  const copy = getUiCopy(locale);
+  const name = resolveText(region.name, locale);
+  if (!useSidePicker()) return null;
 
   return (
     <aside
-      aria-label={`${resolveText(region.name, locale)} ${copy.regionPreview.drawerAriaSuffix}`}
-      className="fixed top-20 right-20 bottom-6 z-20 hidden w-[440px] flex-col overflow-hidden rounded-2xl border border-[#275653] bg-[#0e2d2e]/95 shadow-2xl backdrop-blur-md md:flex lg:w-[468px]"
+      aria-label={`${name} ${copy.regionPreview.drawerAriaSuffix}`}
+      data-earth-picker
+      className="fixed top-[66px] right-3 bottom-[82px] z-20 flex w-[min(380px,45vw)] flex-col overflow-hidden rounded-xl bg-(--evo-paper) text-(--evo-forest) shadow-2xl"
       data-testid="region-collection-desktop"
     >
-      {/* Header */}
-      <div className="border-b border-[#275653]/80 p-5 pb-4">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-              {resolveText(region.paleoLandmass, locale)} · {featuredCountLabel}
-            </p>
-            <h2 className="font-display mt-0.5 text-2xl font-semibold text-[#F5F1E9]">
-              {resolveText(region.name, locale)}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={copy.regionPreview.closeDrawerAria}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#275653] text-[#c7dedb] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-            data-testid="close-region-collection-desktop"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+      <div className="flex shrink-0 items-center justify-between gap-1 py-3 pr-2 pl-3.5 [@media(max-height:480px)]:py-0.5">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold tracking-widest text-[#76531f] uppercase [@media(max-height:480px)]:hidden">
+            {resolveText(region.paleoLandmass, locale)} · {species.length} {copy.regionPreview.speciesCountSuffix}
+          </p>
+          <h2 className="font-display text-[25px] leading-[1.05] font-bold text-balance [@media(max-height:480px)]:text-xl">
+            {name}
+          </h2>
         </div>
-
-        <p className="mt-2 text-sm leading-relaxed text-[#e6e1d7]">
-          {resolveText(region.hook, locale)}
-        </p>
-
-        <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-[#275653]/80 bg-[#08181a]/65 p-2.5 text-[11px]">
-          <div>
-            <dt className="text-[#9ec2be]">{copy.regionPreview.mapModelLabel}</dt>
-            <dd className="font-medium text-[#F5F1E9]">
-              {resolveText(region.mapReconstructionLabel, locale)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[#9ec2be]">{copy.regionPreview.fossilWindowLabel}</dt>
-            <dd className="font-medium text-[#ebd2a4]">
-              {resolveText(region.fossilWindowLabel, locale)}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      {/* Scrollable Species Gallery */}
-      <div className="flex-1 space-y-4 overflow-y-auto p-5">
-        {species.map((sp) => (
-          <SpeciesCollectionCard
-            key={sp.slug}
-            species={sp}
-            heroMedia={sp.heroMediaId ? mediaById.get(sp.heroMediaId) : undefined}
-            silhouetteMedia={
-              sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
-            }
-            regionSlug={region.slug}
-            locale={locale}
-            variant="drawer"
-          />
-        ))}
-
-        <p className="rounded-xl border border-[#275653]/75 bg-[#08181a]/65 p-3 text-xs leading-relaxed text-[#b5d0cd]">
-          {resolveText(region.caveat, locale)}
-        </p>
-      </div>
-
-      {/* Sticky Footer CTA */}
-      <div className="flex items-center justify-between gap-2 border-t border-[#275653]/80 bg-[#0b2324]/95 px-5 py-3">
-        <Link
-          href={href}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-[#B58C4F] bg-[#B58C4F]/20 px-4 text-xs font-semibold text-[#F5F1E9] transition-colors hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-          data-testid="open-exhibition-desktop"
-        >
-          <span>{copy.regionPreview.openExhibition}</span>
-          <ArrowUpRight className="h-4 w-4 text-[#ebd2a4]" aria-hidden="true" />
-        </Link>
         <button
           type="button"
-          onClick={onOpenSources}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#275653] px-3.5 text-xs font-medium text-[#c7dedb] transition-colors hover:border-[#B58C4F] hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
+          onClick={onClose}
+          aria-label={copy.regionPreview.closeDrawerAria}
+          className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-[#e8e9dd] focus-visible:outline-[#85480e]"
+          data-testid="close-region-collection-desktop"
         >
-          <Info className="h-3.5 w-3.5 text-[#B58C4F]" aria-hidden="true" />
-          <span>{copy.header.compactSources}</span>
+          <X className="size-5" aria-hidden="true" />
         </button>
       </div>
+      <RegionPickerList {...props} layout="desktop" />
     </aside>
   );
 }

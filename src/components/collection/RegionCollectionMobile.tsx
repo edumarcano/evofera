@@ -1,229 +1,71 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ArrowUpRight, Layers, Maximize2, Minimize2, X } from 'lucide-react';
-import type {
-  AncientRegionRecord,
-  MediaAssetRecord,
-  SpeciesCollectionSummary,
-} from '@/lib/schemas/science';
-import { exhibitionHref } from '@/lib/state/destinations';
-import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
-import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
+import { Layers, Maximize2, Minimize2, X } from 'lucide-react';
+import { getUiCopy, resolveText } from '@/content/locales/en';
+import { RegionPickerList, type RegionPickerProps } from './RegionCollectionDesktop';
 import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
-import { type MobileSheetState } from '@/components/ui/sheet-snaps';
+import { useSidePicker, type MobileSheetState } from '@/components/ui/sheet-snaps';
 
 export type { MobileSheetState };
 
+const nextState = { peek: 'half', half: 'expanded', expanded: 'peek' } as const;
+
 export function RegionCollectionMobile({
-  region,
-  species,
-  mediaAssets,
-  locale = 'en',
-  onClose,
-  onSheetStateChange,
-}: {
-  region: AncientRegionRecord;
-  species: SpeciesCollectionSummary[];
-  mediaAssets: MediaAssetRecord[];
-  locale?: LocaleCode;
-  onClose: () => void;
-  onSheetStateChange?: (state: MobileSheetState) => void;
+  state, onStateChange, ...props
+}: RegionPickerProps & {
+  state: MobileSheetState;
+  onStateChange: (state: MobileSheetState) => void;
 }) {
-  const copy = getUiCopy(locale);
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [sheetState, setSheetState] = useState<MobileSheetState>('half');
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const sync = () => setIsMobileViewport(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-
-  useEffect(() => {
-    setSheetState('half');
-  }, [region.slug]);
-
-  useEffect(() => {
-    onSheetStateChange?.(sheetState);
-  }, [sheetState, onSheetStateChange]);
-
-  if (!isMobileViewport) return null;
-
-  const mediaById = new Map(mediaAssets.map((m) => [m.id, m]));
-  const href = exhibitionHref(region.slug, locale);
-
-  const cycleSheetState = () => {
-    if (sheetState === 'peek') setSheetState('half');
-    else if (sheetState === 'half') setSheetState('expanded');
-    else setSheetState('peek');
-  };
-
-  const cycleLabel =
-    sheetState === 'peek'
-      ? copy.regionPreview.sheetExplore
-      : sheetState === 'half'
-        ? copy.regionPreview.sheetFullView
-        : copy.regionPreview.sheetPeek;
+  const { region, species, locale = 'en', onClose } = props;
+  const copy = getUiCopy(locale).regionPreview;
+  const name = resolveText(region.name, locale);
+  const Icon = { peek: Layers, half: Maximize2, expanded: Minimize2 }[state];
+  const action = { peek: copy.sheetExplore, half: copy.sheetFullView, expanded: copy.sheetPeek }[state];
+  if (useSidePicker()) return null;
 
   return (
     <NonModalBottomSheet
-      open={true}
-      state={sheetState}
-      onStateChange={setSheetState}
-      dismissible={true}
+      open
+      earthPicker
+      state={state}
+      onStateChange={onStateChange}
+      dismissible
       onClose={onClose}
-      ariaLabel={`${resolveText(region.name, locale)} ${copy.regionPreview.mobileSheetAriaSuffix}`}
+      ariaLabel={`${name} ${copy.mobileSheetAriaSuffix}`}
       testId="region-collection-mobile"
     >
-      {/* Drag handle & Header */}
-      <div className="shrink-0 touch-none px-4 pt-2.5 pb-3">
-        <div className="mx-auto mb-2.5 h-1.5 w-11 rounded-full bg-[#3f7571]" aria-hidden="true" />
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-              {resolveText(region.paleoLandmass, locale)} · {species.length}{' '}
-              {copy.regionPreview.speciesCountSuffix}
+      <div data-sheet-handle className="shrink-0 cursor-grab touch-none px-3 py-2 select-none active:cursor-grabbing">
+        <div className="mx-auto mb-1 h-1 w-11 rounded-full bg-[#78918a]" aria-hidden="true" />
+        <div className="flex items-center gap-1">
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-semibold tracking-widest text-[#76531f] uppercase">
+              {species.length} {copy.speciesCountSuffix}
             </p>
-            <h2 className="font-display truncate text-xl font-semibold text-[#F5F1E9]">
-              {resolveText(region.name, locale)}
-            </h2>
+            <h2 className="font-display text-[22px] leading-none font-bold text-balance">{name}</h2>
           </div>
-
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              type="button"
-              onClick={cycleSheetState}
-              aria-label={`${copy.regionPreview.switchSheetAriaPrefix} ${copy.regionPreview.sheetStateLabels[sheetState]})`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/70 bg-[#113536] px-3.5 text-xs font-medium text-[#ebd2a4] transition-colors hover:border-[#d2b27b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid="mobile-sheet-toggle"
-            >
-              {sheetState === 'peek' && <Layers className="h-3.5 w-3.5" aria-hidden="true" />}
-              {sheetState === 'half' && (
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              {sheetState === 'expanded' && (
-                <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{cycleLabel}</span>
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={copy.regionPreview.closeDrawerAria}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#275653] text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-              data-testid="close-region-collection-mobile"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onStateChange(nextState[state])}
+            aria-label={`${action}. ${copy.switchSheetAriaPrefix} ${copy.sheetStateLabels[state]})`}
+            title={action}
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full border border-[#a9b9af] px-2 text-xs font-semibold focus-visible:outline-[#85480e]"
+            data-testid="mobile-sheet-toggle"
+          >
+            <Icon className="size-4 max-[359px]:hidden" aria-hidden="true" />
+            {action}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={copy.closeDrawerAria}
+            className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-[#85480e]"
+            data-testid="close-region-collection-mobile"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
         </div>
-
-        <p
-          className={`mt-1.5 text-xs leading-snug text-[#d9e5e3] ${
-            sheetState === 'peek' ? 'line-clamp-1' : 'line-clamp-2'
-          }`}
-        >
-          {resolveText(region.hook, locale)}
-        </p>
       </div>
-
-      {/* Peek teaser */}
-      {sheetState === 'peek' && (
-        <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#275653]/80 bg-[#08181a]/70 px-3 py-2 text-[11px] text-[#b8d4d1]">
-            <span className="truncate">{resolveText(region.fossilWindowLabel, locale)}</span>
-            <span className="shrink-0 font-medium text-[#ebd2a4]">
-              {copy.regionPreview.tapExploreHint}
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* Half: horizontal swipeable carousel isolated from vertical drag */}
-      {sheetState === 'half' && (
-        <div
-          data-sheet-no-drag
-          className="flex-1 overflow-x-hidden overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
-        >
-          <div
-            data-testid="mobile-species-carousel"
-            className="flex snap-x snap-mandatory gap-3 overflow-x-auto touch-pan-x pb-2"
-          >
-            {species.map((sp) => (
-              <SpeciesCollectionCard
-                key={sp.slug}
-                species={sp}
-                heroMedia={sp.heroMediaId ? mediaById.get(sp.heroMediaId) : undefined}
-                silhouetteMedia={
-                  sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
-                }
-                regionSlug={region.slug}
-                locale={locale}
-                variant="carousel"
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Expanded: scrollable showcase + sticky gallery footer */}
-      {sheetState === 'expanded' && (
-        <>
-          <div
-            data-sheet-no-drag
-            className="flex-1 space-y-4 overflow-y-auto px-4 pt-1 pb-4"
-            data-testid="mobile-species-expanded-list"
-          >
-            <dl className="grid grid-cols-1 gap-2 rounded-xl border border-[#275653]/80 bg-[#08181a]/65 p-3 text-xs sm:grid-cols-2">
-              <div>
-                <dt className="text-[#9ec2be]">{copy.regionPreview.mapModelLabel}</dt>
-                <dd className="font-medium text-[#F5F1E9]">
-                  {resolveText(region.mapReconstructionLabel, locale)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[#9ec2be]">{copy.regionPreview.fossilWindowLabel}</dt>
-                <dd className="font-medium text-[#ebd2a4]">
-                  {resolveText(region.fossilWindowLabel, locale)}
-                </dd>
-              </div>
-            </dl>
-
-            {species.map((sp) => (
-              <SpeciesCollectionCard
-                key={sp.slug}
-                species={sp}
-                heroMedia={sp.heroMediaId ? mediaById.get(sp.heroMediaId) : undefined}
-                silhouetteMedia={
-                  sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
-                }
-                regionSlug={region.slug}
-                locale={locale}
-                variant="drawer"
-              />
-            ))}
-
-            <p className="rounded-xl border border-[#275653]/75 bg-[#08181a]/65 p-3 text-xs leading-relaxed text-[#b5d0cd]">
-              {resolveText(region.caveat, locale)}
-            </p>
-          </div>
-
-          <div className="shrink-0 border-t border-[#275653]/80 bg-[#0b2324]/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-            <Link
-              href={href}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#B58C4F] bg-[#B58C4F]/25 px-4 text-xs font-semibold text-[#F5F1E9]"
-              data-testid="open-exhibition-mobile"
-            >
-              <span>{copy.regionPreview.openExhibition}</span>
-              <ArrowUpRight className="h-4 w-4 text-[#ebd2a4]" aria-hidden="true" />
-            </Link>
-          </div>
-        </>
-      )}
+      {state !== 'peek' && <RegionPickerList {...props} layout={state} />}
     </NonModalBottomSheet>
   );
 }

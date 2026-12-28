@@ -10,12 +10,13 @@ import {
 
 interface JourneyContextValue {
   homeMa: number;
+  mapVisit: Visit['mapVisit'];
   parent?: { href: string };
   returnToParent: () => void;
   replaceFragment: (hash: string) => void;
 }
 
-const initial: JourneyContextValue = { homeMa: 70, returnToParent: () => {}, replaceFragment: () => {} };
+const initial: JourneyContextValue = { homeMa: 70, mapVisit: {}, returnToParent: () => {}, replaceFragment: () => {} };
 const JourneyContext = createContext(initial);
 
 export function useJourney() {
@@ -97,6 +98,15 @@ function restorePosition(visit: Visit, saved: VisitSnapshot) {
       }
       window.scrollTo({ top: saved.windowY, behavior: 'instant' });
       anchor.focus({ preventScroll: true });
+      // A side panel can become a shorter sheet while its story is open.
+      const list = anchor.closest('[data-picker-list]');
+      if (list) {
+        const row = anchor.getBoundingClientRect();
+        const bounds = list.getBoundingClientRect();
+        if (row.top < bounds.top || row.bottom > bounds.bottom) {
+          anchor.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        }
+      }
     } else {
       const heading = Array.from(document.querySelectorAll<HTMLElement>('h1,h2,h3'))
         .find(node => node.getClientRects().length);
@@ -196,6 +206,7 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
       ? localizedHref(parent.destination.href, target.locale) : undefined;
     publish({
       homeMa: journey.homeMa,
+      mapVisit: visit.mapVisit,
       parent: href ? { href } : undefined,
       replaceFragment(hash) {
         if (!hash.startsWith('#')) return;

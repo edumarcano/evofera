@@ -80,6 +80,20 @@ describe('journey visits', () => {
     expect(journey.restore(record.id, sibling).destination.locale).toBe('es');
   });
 
+  it('keeps the camera on its own map visit across locale changes and repeated URLs', () => {
+    const journey = new Journey();
+    const map = route('/?ma=70&region=western-north-america');
+    const first = journey.enter(map);
+    first.mapVisit.current = {
+      snapshotId: 'maastrichtian-70ma', center: [10, 20], zoom: 3, sheet: 'expanded',
+    };
+    const spanish = route(localizedHref(map.href, 'es'));
+    expect(journey.replace(spanish).mapVisit).toBe(first.mapVisit);
+    expect(journey.enter(route('/?ma=150')).mapVisit.current).toBeUndefined();
+    expect(journey.enter(spanish).mapVisit.current).toBeUndefined();
+    expect(journey.restore(first.id, spanish).mapVisit.current).toEqual(first.mapVisit.current);
+  });
+
   it('distinguishes repeated resources reached from different directories', () => {
     const journey = new Journey();
     const list = journey.enter(directory);

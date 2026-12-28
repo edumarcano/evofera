@@ -5,7 +5,7 @@ function attachErrorCollectors(page: Page) {
   const failedResponses: string[] = [];
 
   page.on('console', (msg) => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text());
+    if (msg.type() === 'error') consoleErrors.push(`${msg.text()} ${msg.location().url}`);
   });
   page.on('pageerror', (err) => consoleErrors.push(err.message));
   page.on('response', (res) => {
@@ -197,7 +197,7 @@ test('navigates regional exhibition to T. rex story, inspects evidence drawer, c
   expect(failedResponses).toEqual([]);
 });
 
-test('mobile half-sheet carousel exposes accessible T. rex story link and 360px story page has zero horizontal overflow', async ({
+test('mobile half-sheet list exposes accessible T. rex story link and 360px story page has zero horizontal overflow', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile-touch', 'Mobile touch sheet verification');
@@ -211,15 +211,15 @@ test('mobile half-sheet carousel exposes accessible T. rex story link and 360px 
   await expect(sheet).toBeVisible();
   await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
 
-  const carouselStoryLink = page
-    .locator('[data-testid="mobile-species-carousel"] [data-testid="open-story-tyrannosaurus-rex"]');
-  await expect(carouselStoryLink).toBeVisible();
-  await expect(carouselStoryLink).toBeInViewport();
-  const box = await carouselStoryLink.boundingBox();
+  const previewStoryLink = page
+    .locator('[data-testid="region-collection-mobile"] [data-testid="open-story-tyrannosaurus-rex"]');
+  await expect(previewStoryLink).toBeVisible();
+  await expect(previewStoryLink).toBeInViewport();
+  const box = await previewStoryLink.boundingBox();
   expect(box).not.toBeNull();
   expect(box!.height).toBeGreaterThanOrEqual(44);
 
-  await carouselStoryLink.click();
+  await previewStoryLink.click();
   await expect(page).toHaveURL(/\/species\/tyrannosaurus-rex/);
   await expect(page).toHaveURL(/fromMa=70/);
   await expect(page).toHaveURL(/fromRegion=western-north-america/);
