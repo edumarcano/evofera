@@ -48,6 +48,10 @@ export interface UiCopy {
     collapseDetails: string;
   };
   map: {
+    world: string;
+    sources: string;
+    fossilDates: string;
+    datesExplanation: string;
     projectionBadge: string;
     modelCoastlinesSuffix: string;
     zoomLabel: string;
@@ -378,6 +382,10 @@ export const uiCopyEn: UiCopy = {
     collapseDetails: 'Minimize panel',
   },
   map: {
+    world: 'World',
+    sources: 'Map sources and dates',
+    fossilDates: 'Fossils from ~{range} Ma',
+    datesExplanation: 'Ma means million years ago. The map shows Earth {age} million years ago. The fossils in a collection can come from a different span of time, even outside the date shown on the map.',
     projectionBadge: 'Equal Earth (EPSG:8857)',
     modelCoastlinesSuffix: 'Ma + PBDB Coastlines',
     zoomLabel: 'Zoom',
@@ -720,6 +728,10 @@ export const uiCopyEs: UiCopy = {
     collapseDetails: 'Minimizar panel',
   },
   map: {
+    world: 'Mundo',
+    sources: 'Fuentes del mapa y fechas',
+    fossilDates: 'Fósiles de hace ~{range} Ma',
+    datesExplanation: 'Ma significa millones de años. El mapa muestra la Tierra hace {age} millones de años. Los fósiles de una colección pueden corresponder a un intervalo que no incluye la fecha del mapa.',
     projectionBadge: 'Equal Earth (EPSG:8857)',
     modelCoastlinesSuffix: 'Ma + Líneas de costa PBDB',
     zoomLabel: 'Zoom',

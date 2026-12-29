@@ -1,3 +1,21 @@
+import { useSyncExternalStore } from 'react';
+
+const sidePickerQuery = '(min-width: 768px), (min-width: 568px) and (max-height: 480px)';
+
+function subscribeToLayout(notify: () => void) {
+  const query = window.matchMedia(sidePickerQuery);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+
+export function useSidePicker() {
+  return useSyncExternalStore(
+    subscribeToLayout,
+    () => window.matchMedia(sidePickerQuery).matches,
+    () => false,
+  );
+}
+
 export type MobileSheetState = 'peek' | 'half' | 'expanded';
 
 export const SNAP_PEEK = '210px';
@@ -15,4 +33,10 @@ export function sheetHeightClass(state: MobileSheetState): string {
   if (state === 'half') return 'h-[56dvh]';
   if (state === 'expanded') return 'h-[85dvh]';
   return 'h-[210px]';
+}
+
+export function pickerHeightClass(state: MobileSheetState): string {
+  if (state === 'peek') return 'h-auto';
+  if (state === 'half') return 'h-[56dvh]';
+  return 'h-[76dvh]';
 }

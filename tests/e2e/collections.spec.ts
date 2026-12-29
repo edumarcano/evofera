@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const EXPECTED_SLUGS = ['tyrannosaurus-rex', 'triceratops-horridus', 'edmontosaurus-annectens'];
+const EXPECTED_SLUGS = ['tyrannosaurus-rex', 'triceratops-horridus', 'edmontosaurus-annectens', 'ankylosaurus-magniventris'];
 
 test('explores Western North America collection, 3-state mobile sheet, and static exhibition round-trip', async ({
   page,
@@ -28,16 +28,13 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     await expect(sheet).toBeVisible();
     await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
 
-    // Half state opens immediately with swipeable species cards
-    const carousel = page.locator('[data-testid="mobile-species-carousel"]');
-    await expect(carousel).toBeVisible();
-    await expect(async () => {
-      const scrolled = await carousel.evaluate((el) => {
-        el.scrollLeft = 180;
-        return el.scrollLeft;
-      });
-      expect(scrolled).toBeGreaterThan(0);
-    }).toPass({ timeout: 3000 });
+    // A vertical list keeps the exhibition action reachable independently.
+    await expect(page.getByTestId('open-exhibition-mobile')).toBeInViewport();
+    const rows = sheet.locator('a[href^="/species/"]');
+    await expect(rows).toHaveCount(4);
+    await rows.last().scrollIntoViewIfNeeded();
+    await expect(rows.last()).toBeInViewport();
+    await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
 
     // Transition Half -> Expanded
     await page.click('[data-testid="mobile-sheet-toggle"]');
@@ -80,12 +77,10 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
       await expect(drawer.locator(`[data-testid="species-card-${slug}"]`)).toBeVisible();
     }
 
-    // Toggle evidence & credits panel on T. rex card (must NOT navigate away via stretched link)
-    await page.click('[data-testid="species-evidence-toggle-tyrannosaurus-rex"]');
-    await expect(page).not.toHaveURL(/\/species\//);
-    await expect(
-      drawer.locator('[data-testid="species-evidence-panel-tyrannosaurus-rex"]')
-    ).toBeVisible();
+    // The preview offers one destination per animal. Evidence stays in the gallery.
+    const rows = drawer.locator('a[href^="/species/"]');
+    await expect(rows).toHaveCount(4);
+    for (const link of await rows.all()) await expect(link).toBeInViewport({ ratio: 1 });
 
     // Open Full Regional Exhibition preserving origin context
     await page.click('[data-testid="open-exhibition-desktop"]');
@@ -102,7 +97,9 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     const card = grid.locator(`[data-testid="species-card-${slug}"]`);
     await expect(card).toBeVisible();
     await expect(card.getByText('Concept Illustration')).toBeVisible();
-    await expect(card.getByText('License: CC BY 4.0')).toBeVisible();
+    const licensed = slug === 'ankylosaurus-magniventris';
+    await expect(card.getByText(licensed ? 'License: CC BY-SA 3.0' : 'License: CC BY 4.0')).toBeVisible();
+    await expect(card.getByText(licensed ? 'Licensed paleoart' : 'AI-generated illustration').first()).toBeVisible();
   }
 
   // Verify every rendered <img> on the exhibition page loaded with non-zero naturalWidth

@@ -36,7 +36,18 @@ export interface VisitSnapshot {
   containers: { depth: number; top: number; left: number }[];
 }
 
+export interface EarthSnapshot {
+  sidePicker?: boolean;
+  snapshotId: string;
+  center: number[];
+  zoom: number;
+  before?: { center: number[]; zoom: number };
+  opener?: string;
+  sheet: 'peek' | 'half' | 'expanded';
+}
+
 export interface Visit {
+  mapVisit: { current?: EarthSnapshot };
   id: string;
   parentId?: string;
   destination: Destination;
@@ -83,7 +94,7 @@ export class Journey {
     if (pending && this.current) this.current.snapshot = pending.snapshot;
     return this.activate({
       id: crypto.getRandomValues(new Uint32Array(4)).join('-'),
-      destination: target, entryKey, parentId: pending?.caller,
+      destination: target, mapVisit: {}, entryKey, parentId: pending?.caller,
     });
   }
 

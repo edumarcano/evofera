@@ -24,7 +24,7 @@ test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobil
     // Verify key mobile header & map controls meet >= 44 x 44 CSS px touch targets
     const buttonBoxes = await page
       .locator(
-        '[data-testid="open-provenance-btn-mobile"], [data-testid="mobile-menu-btn"], [data-testid="focus-laramidia-btn"], [data-testid="zoom-in-btn"], [data-testid="zoom-out-btn"], [data-testid="reset-view-btn"], [data-testid="explore-laramidia-pill"]'
+        '[data-testid="open-provenance-btn-mobile"], [data-testid="mobile-menu-btn"], [data-testid="zoom-in-btn"], [data-testid="zoom-out-btn"], [data-testid="reset-view-btn"], [data-testid="explore-laramidia-pill"]'
       )
       .evaluateAll((els) =>
         els.map((el) => {
@@ -32,6 +32,7 @@ test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobil
           return { width: r.width, height: r.height };
         })
       );
+    expect(buttonBoxes).toHaveLength(6);
     for (const box of buttonBoxes) {
       expect(box.width).toBeGreaterThanOrEqual(44);
       expect(box.height).toBeGreaterThanOrEqual(44);
@@ -70,4 +71,115 @@ test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobil
 
   expect(consoleErrors).toEqual([]);
   expect(failedResponses).toEqual([]);
+});
+
+test.describe('Ancient Earth visits', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  for (const method of ['named', 'history']) {
+    test(`restores the fourth animal and the panned camera by ${method}`, async ({ page }) => {
+      await page.goto('/?ma=70');
+      const canvas = page.getByTestId('paleomap-canvas');
+      await expect(canvas).toHaveAttribute('data-map-ready', 'true');
+      const marker = page.getByTestId('marker-western-north-america');
+      await marker.focus();
+      await marker.press('Enter');
+      const picker = page.locator('[data-earth-picker]:visible');
+      const rows = picker.locator('a[href^="/species/"]');
+      await expect(rows).toHaveCount(4);
+      for (let i = 0; i < 2 && !await rows.first().evaluate(el => document.activeElement === el); i++) {
+        await page.keyboard.press('Tab');
+      }
+      await expect(rows.first()).toBeFocused();
+      const position = () => marker.evaluate(el => {
+        const { x, y } = el.getBoundingClientRect();
+        return [Math.round(x), Math.round(y)];
+      });
+      const start = await position();
+      await canvas.press('ArrowRight');
+      await expect.poll(position).not.toEqual(start);
+      const last = rows.last();
+      await last.scrollIntoViewIfNeeded();
+      await expect(last).toBeInViewport();
+      const href = await last.getAttribute('href');
+      const before = await position();
+      await last.click();
+      await expect(page).toHaveURL(href!);
+      const back = page.getByTestId('journey-return');
+      await expect(back).toBeVisible();
+      if (method === 'named') await back.click();
+      else await page.goBack();
+      await expect(canvas).toHaveAttribute('data-map-ready', 'true');
+      await expect(last).toBeFocused();
+      await expect(last).toBeInViewport();
+      await expect.poll(position).toEqual(before);
+      await page.getByTestId('timeline-epoch-150').click();
+      await expect(page).toHaveURL('/?ma=150');
+      await expect(picker).toBeHidden();
+    });
+  }
+});
+
+test('missing raster tiles leave region and directory navigation available', async ({ page }) => {
+  let failed = 0;
+  await page.route('**/tiles/**/*.webp', route => {
+    failed++;
+    return route.abort();
+  });
+  await page.goto('/?ma=70&locale=es');
+  await expect.poll(() => failed).toBeGreaterThan(0);
+  await page.getByTestId('explore-laramidia-pill').click();
+  await expect(page.locator('[data-earth-picker]:visible a[href^="/species/"]')).toHaveCount(4);
+  await page.getByTestId('timeline-epoch-150').click();
+  await expect(page).toHaveURL('/?ma=150&locale=es');
+  if (await page.getByTestId('mobile-menu-btn').isVisible()) await page.getByTestId('mobile-menu-btn').click();
+  await page.locator('header nav a[href^="/regions"]:visible').click();
+  await expect(page).toHaveURL('/regions?locale=es');
+});
+
+test('keeps the last row reachable after a layout change and leaves room for map tools', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/?ma=70&region=western-north-america&locale=es');
+  const last = page.locator('[data-picker-list] a').last();
+  await last.click();
+  await expect(page).toHaveURL(/species\/ankylosaurus/);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.getByTestId('journey-return').click();
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 0.95 });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByTestId('region-collection-desktop')).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByTestId('region-collection-mobile')).toBeVisible();
+  await page.getByTestId('mobile-sheet-toggle').click();
+  await expect(page.getByTestId('region-collection-mobile')).toHaveAttribute('data-sheet-state', 'expanded');
+  await expect.poll(() => page.evaluate(() => {
+    const top = document.querySelector('[data-earth-tools]')!.getBoundingClientRect().bottom;
+    const bottom = document.querySelector('[data-earth-picker]')!.getBoundingClientRect().top;
+    const marker = document.querySelector('[data-testid="marker-western-north-america"]')!.getBoundingClientRect();
+    return top <= marker.top && marker.bottom <= bottom;
+  })).toBe(true);
+});
+
+test('close restores the invitation and prior framing while World resets the camera', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/?ma=70');
+  const canvas = page.getByTestId('paleomap-canvas');
+  await expect(canvas).toHaveAttribute('data-map-ready', 'true');
+  const marker = page.getByTestId('marker-western-north-america');
+  const position = () => marker.evaluate(el => Math.round(el.getBoundingClientRect().left));
+  await page.getByTestId('reset-view-btn').click();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const world = await position();
+  await page.getByTestId('zoom-in-btn').click();
+  await expect.poll(position).not.toEqual(world);
+  const prior = await position();
+  const open = page.getByTestId('explore-laramidia-pill');
+  await open.click();
+  await page.locator('[data-testid^="close-region-collection-"]:visible').click();
+  await expect(open).toBeFocused();
+  await expect.poll(position).toEqual(prior);
+  await page.getByTestId('reset-view-btn').click();
+  await expect.poll(position).toEqual(world);
 });

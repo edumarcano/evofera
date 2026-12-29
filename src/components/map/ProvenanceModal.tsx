@@ -6,17 +6,21 @@ import type { PaleoSnapshotRecord } from '@/lib/schemas/science';
 import { useDialogFocusTrap } from '@/lib/ui/use-dialog-focus-trap';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
+import { getMediaById, getRegionsForSnapshot, getSpeciesForRegion } from '@/content/registry';
+
+export function invitationSilhouette(species: ReturnType<typeof getSpeciesForRegion>) {
+  return species.map((item) => getMediaById(item.silhouetteMediaId))
+    .find((asset) => asset?.kind === 'silhouette');
+}
 
 export function MapSourcesButton({
   locale,
   snapshot,
   onOpen,
-  mobile = false,
 }: {
   locale: LocaleCode;
   snapshot: PaleoSnapshotRecord;
   onOpen: () => void;
-  mobile?: boolean;
 }) {
   const copy = getUiCopy(locale);
   return (
@@ -26,7 +30,7 @@ export function MapSourcesButton({
       aria-haspopup="dialog"
       title={copy.controls.openProvenance}
       className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-[#275653] bg-[#0d2829] px-3 text-xs font-medium text-[#ebd2a4] hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-      data-testid={mobile ? 'open-provenance-btn-mobile' : 'open-provenance-btn'}
+      data-testid="open-provenance-btn"
     >
       <Info className="size-4" aria-hidden="true" />
       {copy.header.compactSources} · {snapshot.plateModelAgeMa} Ma
@@ -58,6 +62,11 @@ export function ProvenanceModal({
 
   if (!open) return null;
 
+  const regions = getRegionsForSnapshot(snapshot.id);
+  const rights = regions.length === 1
+    ? invitationSilhouette(getSpeciesForRegion(regions[0].slug))?.legalRights
+    : undefined;
+
   return (
     <div
       className="fixed inset-0 z-40 flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-4"
@@ -72,7 +81,7 @@ export function ProvenanceModal({
       <div
         ref={dialogPanelRef}
         tabIndex={-1}
-        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl focus:outline-none sm:rounded-2xl sm:p-6"
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl [overflow-wrap:anywhere] focus:outline-none sm:rounded-2xl sm:p-6"
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#182E2C]/15 pb-4">
           <div>
@@ -94,6 +103,9 @@ export function ProvenanceModal({
         </div>
 
         <section className="mt-4">
+          <p className="mb-4 text-sm leading-relaxed">
+            {copy.map.datesExplanation.replace('{age}', String(snapshot.plateModelAgeMa))}
+          </p>
           <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#275653]">
             <ShieldCheck className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
             {copy.provenance.scientificHeading}
@@ -179,6 +191,16 @@ export function ProvenanceModal({
             ))}
           </div>
         </section>
+        {rights && (
+          <section className="mt-4 border-t border-[#182E2C]/15 pt-3 text-xs">
+            <h3 className="font-semibold">{copy.collectionCard.silhouetteLabel}</h3>
+            <p>{resolveText(rights.attributionText, locale)}</p>
+            <div className="flex flex-wrap gap-x-4">
+              <a href={rights.sourceUrl} className="inline-flex min-h-11 items-center underline">{copy.provenance.sourceRecordPrefix}</a>
+              <a href={rights.licenseUrl} className="inline-flex min-h-11 items-center underline">{rights.license}</a>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
