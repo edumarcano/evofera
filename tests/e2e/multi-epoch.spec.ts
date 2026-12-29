@@ -1,3 +1,4 @@
+import { expectImagesLoaded } from './images';
 import { readSection } from './reader';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
@@ -127,12 +128,7 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
     );
   expect(smallTargets).toEqual([]);
 
-  const brokenImages = await page.locator('img').evaluateAll((imgs) =>
-    imgs
-      .filter((img) => !(img as HTMLImageElement).complete || (img as HTMLImageElement).naturalWidth === 0)
-      .map((img) => img.getAttribute('src'))
-  );
-  expect(brokenImages).toEqual([]);
+  await expectImagesLoaded(page);
 
   if (isMobile) {
     await page.setViewportSize({ width: 360, height: 740 });

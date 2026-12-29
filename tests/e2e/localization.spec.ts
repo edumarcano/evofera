@@ -1,3 +1,4 @@
+import { expectImagesLoaded } from './images';
 import { expect, type Page } from '@playwright/test';
 import { test } from './fossil-providers';
 
@@ -21,12 +22,7 @@ async function assertLayoutAndTargets(page: Page, isMobile: boolean) {
     );
   expect(smallTargets).toEqual([]);
 
-  const brokenImages = await page.locator('img').evaluateAll((imgs) =>
-    imgs
-      .filter((img) => !(img as HTMLImageElement).complete || (img as HTMLImageElement).naturalWidth === 0)
-      .map((img) => img.getAttribute('src'))
-  );
-  expect(brokenImages).toEqual([]);
+  await expectImagesLoaded(page);
 
   if (isMobile) {
     await page.setViewportSize({ width: 360, height: 740 });

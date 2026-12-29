@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  createContext, Suspense, useContext, useEffect, useReducer, useRef, useState, type ReactNode,
+  createContext, Suspense, useContext, useEffect, useLayoutEffect, useReducer, useRef, useState, type ReactNode,
 } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -222,7 +222,9 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
     };
   }, [journey]);
 
-  useEffect(() => {
+  // Next updates history during commit. Record the caller before paint so
+  // immediate Back cannot discard the pending snapshot between frames.
+  useLayoutEffect(() => {
     const url = new URL(location.href);
     if (pathname !== url.pathname || query !== url.searchParams.toString()) return;
     const target = destination(url);
