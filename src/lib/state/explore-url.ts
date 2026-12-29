@@ -5,6 +5,7 @@ export interface ExploreState {
   region?: string;
   species?: string;
   specimen?: string;
+  compare?: readonly [string, string];
   locale?: LocaleCode;
 }
 
@@ -20,13 +21,10 @@ function isValidMa(value: number | undefined): value is number {
   return value !== undefined && Number.isFinite(value) && value > 0 && value <= 550;
 }
 
-function readParam(input: SearchParamsInput, key: string): string | undefined {
+function readParam(input: SearchParamsInput, key: string, unique = false): string | undefined {
   if (!input) return undefined;
-  if (input instanceof URLSearchParams) {
-    return input.get(key) ?? undefined;
-  }
-  const raw = input[key];
-  if (Array.isArray(raw)) return raw[0];
+  const raw = input instanceof URLSearchParams ? input.getAll(key) : input[key];
+  if (Array.isArray(raw)) return unique && raw.length !== 1 ? undefined : raw[0];
   return raw;
 }
 
@@ -34,6 +32,13 @@ function sanitizeSlug(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
   const trimmed = raw.trim().toLowerCase();
   return SLUG_RE.test(trimmed) ? trimmed : undefined;
+}
+
+function sanitizePair(parts?: readonly string[]): ExploreState['compare'] {
+  if (parts?.length !== 2) return undefined;
+  const left = sanitizeSlug(parts[0]);
+  const right = sanitizeSlug(parts[1]);
+  return left && right && left !== right ? [left, right] : undefined;
 }
 
 export function parseExploreState(input: SearchParamsInput): ExploreState {
@@ -55,6 +60,9 @@ export function parseExploreState(input: SearchParamsInput): ExploreState {
 
   const specimen = sanitizeSlug(readParam(input, 'specimen'));
   if (specimen) state.specimen = specimen;
+
+  const compare = sanitizePair(readParam(input, 'compare', true)?.split(','));
+  if (compare) state.compare = compare;
 
   const localeNormalized = readParam(input, 'locale')?.trim().toLowerCase();
   if (localeNormalized === 'en' || localeNormalized === 'es') {
@@ -86,6 +94,10 @@ export function buildExploreUrl(
   const specimen = sanitizeSlug(state.specimen);
   if (specimen) {
     params.set('specimen', specimen);
+  }
+  const compare = sanitizePair(state.compare);
+  if (compare && /^\/ecosystems\/[a-z0-9-]+\/?$/.test(basePath)) {
+    params.set('compare', compare.join(','));
   }
   if (state.locale && state.locale !== 'en') {
     params.set('locale', state.locale);

@@ -96,10 +96,9 @@ export interface UiCopy {
     notFound: string;
     returnToMap: string;
     backToMapPrefix: string;
-    taxaCountLabel: string;
-    paleoCorridorSuffix: string;
-    featuredDinosaursHeading: string;
-    cardProvenanceSubheading: string;
+    compare: string;
+    viewExhibition: string;
+    invalidComparison: string;
     sectionAriaLabel: string;
   };
   provenance: {
@@ -430,11 +429,9 @@ export const uiCopyEn: UiCopy = {
     notFound: 'Region not found',
     returnToMap: 'Return to Ancient Earth',
     backToMapPrefix: 'Ancient Earth',
-    taxaCountLabel: 'Verified Regional Taxa',
-    paleoCorridorSuffix: 'Paleogeographic Corridor',
-    featuredDinosaursHeading: 'Featured {era} Dinosaurs',
-    cardProvenanceSubheading:
-      'Each card tracks legal media licensing separately from scientific reliability and cites primary sources.',
+    compare: 'Compare two dinosaurs',
+    viewExhibition: 'View exhibition',
+    invalidComparison: 'This comparison is unavailable.',
     sectionAriaLabel: 'Species exhibition',
   },
   provenance: {
@@ -777,11 +774,9 @@ export const uiCopyEs: UiCopy = {
     notFound: 'Región no encontrada',
     returnToMap: 'Volver a Tierra Antigua',
     backToMapPrefix: 'Tierra Antigua',
-    taxaCountLabel: 'Taxones regionales verificados',
-    paleoCorridorSuffix: '· Corredor paleogeográfico',
-    featuredDinosaursHeading: 'Dinosaurios destacados · {era}',
-    cardProvenanceSubheading:
-      'Cada ficha registra las licencias legales de los medios por separado de la confiabilidad científica y cita fuentes primarias.',
+    compare: 'Comparar dos dinosaurios',
+    viewExhibition: 'Ver exhibición',
+    invalidComparison: 'Esta comparación no está disponible.',
     sectionAriaLabel: 'Exhibición de especies',
   },
   provenance: {

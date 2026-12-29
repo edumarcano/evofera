@@ -5,6 +5,7 @@ import { BookOpen, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import type {
   MediaAssetRecord,
   ScientificEvaluation,
+  SpeciesCollectionSummary,
   StoryChapter,
 } from '@/lib/schemas/science';
 import { useDialogFocusTrap } from '@/lib/ui/use-dialog-focus-trap';
@@ -25,6 +26,7 @@ export interface EvidenceDrawerProps {
   title: string;
   subtitle?: string;
   claims?: StoryClaimItem[];
+  summary?: Pick<SpeciesCollectionSummary, 'distinguishingFeature' | 'ecologicalSummary'>;
   scientificEvaluation?: ScientificEvaluation;
   media?: MediaAssetRecord;
   silhouetteMedia?: MediaAssetRecord;
@@ -37,6 +39,7 @@ export function EvidenceDrawer({
   title,
   subtitle,
   claims = [],
+  summary,
   scientificEvaluation,
   media,
   silhouetteMedia,
@@ -70,7 +73,7 @@ export function EvidenceDrawer({
       <div
         ref={dialogPanelRef}
         tabIndex={-1}
-        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl focus:outline-none sm:rounded-2xl sm:p-6"
+        className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[#275653] bg-[#F5F1E9] p-5 text-[#182E2C] shadow-2xl [overflow-wrap:anywhere] focus:outline-none sm:rounded-2xl sm:p-6"
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#275653]/25 pb-4">
           <div className="min-w-0">
@@ -103,6 +106,19 @@ export function EvidenceDrawer({
             <ShieldCheck className="h-4 w-4 text-[#B58C4F]" aria-hidden="true" />
             <span>{copy.story.drawer.scientificSectionTitle}</span>
           </h3>
+
+          {summary && (
+            <div className="mt-3 space-y-2 text-sm leading-relaxed">
+              <p>
+                <strong>{copy.collectionCard.keyTraitLabel}</strong>
+                {resolveText(summary.distinguishingFeature, locale)}
+              </p>
+              <p>
+                <strong>{copy.collectionCard.paleoecologyLabel}</strong>
+                {resolveText(summary.ecologicalSummary, locale)}
+              </p>
+            </div>
+          )}
 
           {scientificEvaluation && (
             <div className="mt-3 space-y-2.5 rounded-xl border border-[#275653]/25 bg-white/75 p-4 text-xs">
