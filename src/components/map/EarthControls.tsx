@@ -23,7 +23,7 @@ interface EarthControlsProps {
   onEpoch: (ma: number) => void;
 }
 
-const invitationStyle = 'flex min-h-14 w-full max-w-[640px] items-center gap-2 rounded-xl bg-(--evo-paper) px-3 py-2 text-left text-[#153e3a] shadow-lg hover:bg-[#fff9ed] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efc585] md:gap-3 lg:gap-4 lg:px-4 lg:py-3';
+const invitationStyle = 'flex min-h-14 w-full max-w-[640px] items-center gap-2 rounded-xl bg-[#123839] px-3 py-2 text-left text-(--evo-paper) inset-ring inset-ring-[#977c50] hover:bg-[#1c4949] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efc585] md:gap-3 lg:gap-4 lg:px-4 lg:py-3';
 const toolStyle = 'min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg text-xs font-semibold hover:bg-white/10 hover:text-[#efc585] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#efc585]';
 
 function RegionInvitation({ region, locale, selectRegion }: {
@@ -52,23 +52,23 @@ function RegionInvitation({ region, locale, selectRegion }: {
           src={silhouette.src}
           alt=""
           title={resolveText(silhouette.legalRights.attributionText, locale)}
-          className="h-12 w-[20%] max-w-28 shrink-0 object-contain opacity-85 lg:h-16"
+          className="h-12 w-[20%] max-w-28 shrink-0 object-contain opacity-85 brightness-0 invert-[96%] sepia-[10%] lg:h-16"
           onError={() => setFailed(true)}
         />
       ) : (
-        <MapPinned aria-hidden="true" className="size-8 shrink-0 text-[#49726c] lg:size-11" />
+        <MapPinned aria-hidden="true" className="size-8 shrink-0 text-[#bfd6ce] lg:size-11" />
       )}
       <span>
-        <span className="block text-[11px] font-semibold text-[#845a25] lg:text-xs">
+        <span className="block text-[11px] font-semibold text-[#efc585] lg:text-xs">
           {copy.map.fossilDates.replace('{range}', range)}
         </span>
         <strong className="font-display block text-xl leading-[1.08] tracking-tight lg:text-2xl xl:text-[28px]">
           <span className="sr-only">{copy.regionPreview.selectRegionAction} </span>
           {resolveText(region.name, locale)}
         </strong>
-        <span className="block text-xs text-[#3c5d57] lg:text-sm">{count.replace('{count}', String(species.length))}</span>
+        <span className="block text-xs text-[#bfd6ce] lg:text-sm">{count.replace('{count}', String(species.length))}</span>
       </span>
-      <span className="ml-auto grid size-9 shrink-0 place-items-center rounded-full bg-[#103e3b] text-[#f9d494] lg:size-11">
+      <span className="ml-auto grid size-9 shrink-0 place-items-center rounded-full bg-[#214b48] text-[#efc585] inset-ring inset-ring-[#987e52] lg:size-11">
         <ArrowRight aria-hidden="true" className="size-5" />
       </span>
     </button>

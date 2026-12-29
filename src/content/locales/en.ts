@@ -95,7 +95,8 @@ export interface UiCopy {
   exhibition: {
     notFound: string;
     returnToMap: string;
-    backToMapPrefix: string;
+    fossilWindow: string;
+    animals: string;
     compare: string;
     viewExhibition: string;
     invalidComparison: string;
@@ -439,7 +440,8 @@ export const uiCopyEn: UiCopy = {
   exhibition: {
     notFound: 'Region not found',
     returnToMap: 'Return to Ancient Earth',
-    backToMapPrefix: 'Ancient Earth',
+    fossilWindow: 'Fossil window',
+    animals: 'Dinosaurs of this region',
     compare: 'Compare two dinosaurs',
     viewExhibition: 'View exhibition',
     invalidComparison: 'This comparison is unavailable.',
@@ -793,7 +795,8 @@ export const uiCopyEs: UiCopy = {
   exhibition: {
     notFound: 'Región no encontrada',
     returnToMap: 'Volver a Tierra Antigua',
-    backToMapPrefix: 'Tierra Antigua',
+    fossilWindow: 'Intervalo fósil',
+    animals: 'Dinosaurios de esta región',
     compare: 'Comparar dos dinosaurios',
     viewExhibition: 'Ver exhibición',
     invalidComparison: 'Esta comparación no está disponible.',

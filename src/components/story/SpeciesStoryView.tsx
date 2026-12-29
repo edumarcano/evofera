@@ -170,27 +170,16 @@ export function SpeciesStoryView({
       <SiteHeader locale={locale} />
 
       <div className="mx-auto max-w-[1100px] px-3 pt-[var(--header-height)] pb-16 sm:px-6">
-        <div
-          className="flex flex-wrap items-center gap-x-4"
-          data-testid="story-breadcrumbs"
-        >
-          <ReturnLink
-            locale={locale}
-            registry={registry}
-            destinations={[
-              {
-                href: backToRegionHref,
-                label: resolveText(resolvedRegion.name, locale),
-                testId: 'back-to-region-link',
-              },
-              {
-                href: backToMapHref,
-                label: `${copy.story.backToMap} (${resolvedMa} Ma)`,
-                testId: 'back-to-map-link',
-              },
-            ]}
-          />
-        </div>
+        <ReturnLink
+          locale={locale}
+          registry={registry}
+          map={{ href: backToMapHref, age: resolvedMa }}
+          destinations={[{
+            href: backToRegionHref,
+            label: resolveText(resolvedRegion.name, locale),
+            testId: 'back-to-region-link',
+          }]}
+        />
 
         <main>
           <div

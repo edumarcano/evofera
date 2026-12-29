@@ -1,0 +1,42 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.marker {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffda93;
+  box-shadow: 0 0 0 4px #142e2cb0, 0 0 0 5px #f4ce8e, 0 0 0 11px #edc58338;
+}
+
+.card::before {
+  background:
+    linear-gradient(90deg, #103435 28%, #103435ea 48%, transparent 88%),
+    linear-gradient(0deg, #103435aa, transparent 60%);
+}
+
+.exhibition::before {
+  background: linear-gradient(180deg, transparent 12px, #103435 110px);
+}
+
+@media (min-width: 900px) {
+  .card::before {
+    background: linear-gradient(180deg, transparent 66px, #103435 190px);
+  }
+
+  .exhibition::before {
+    background: linear-gradient(90deg, #103435 38%, #103435ee 51%, transparent 77%);
+  }
+}
