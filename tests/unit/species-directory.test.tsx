@@ -34,11 +34,15 @@ test('both layouts keep all eight story destinations, aliases and artwork credit
   const credits = screen.getByText('Artwork credits').closest('details')!;
   fireEvent.click(credits.querySelector('summary')!);
   for (const animal of CONTENT_REGISTRY.speciesSummaries) {
-    const rights = getMediaById(animal.heroMediaId)!.legalRights;
-    const section = within(credits).getByText(animal.binomialName).closest('section')!;
-    expect(section.textContent).toContain(rights.attributionText.en);
-    expect(Array.from(section.querySelectorAll('a')).map(a => a.getAttribute('href')))
-      .toEqual([rights.sourceUrl, rights.licenseUrl]);
+    for (const id of [animal.heroMediaId, animal.silhouetteMediaId]) {
+      if (!id) continue;
+      const rights = getMediaById(id)!.legalRights;
+      const section = credits.querySelector(`section[data-credit="${id}"]`)!;
+      expect(section.querySelector('h2')?.textContent).toContain(animal.binomialName);
+      expect(section.textContent).toContain(rights.attributionText.en);
+      expect(Array.from(section.querySelectorAll('a')).map(a => a.getAttribute('href')))
+        .toEqual([rights.sourceUrl, rights.licenseUrl]);
+    }
   }
 });
 

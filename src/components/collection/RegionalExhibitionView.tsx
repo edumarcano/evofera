@@ -78,11 +78,13 @@ export function RegionalExhibitionView({ slug, registry = CONTENT_REGISTRY }: {
           <SpeciesComparison region={region} pair={resolved} locale={locale} registry={registry} />
         ) : (
           <>
-            <header className="relative isolate -mx-2 -mt-3 overflow-hidden rounded-xl border border-[#41615b] bg-(--evo-forest) px-4 pt-[110px] pb-5 text-(--evo-paper) sm:-mx-4 sm:-mt-4 min-[900px]:p-8">
+            <header className="relative isolate -mx-2 -mt-3 overflow-hidden rounded-xl border border-[#41615b] bg-(--evo-forest) px-4 pb-5 text-(--evo-paper) sm:-mx-4 sm:-mt-4 min-[900px]:p-8">
               <RegionScene region={region} snapshot={snapshot} variant="exhibition" />
-              <span className="absolute top-3 left-3 rounded-md bg-[#092326]/90 px-2 py-1 text-xs text-[#f2d699] min-[900px]:inset-auto min-[900px]:right-4 min-[900px]:bottom-4">
-                {resolveText(copy.nav.explore, locale)} · {snapshot.plateModelAgeMa} Ma
-              </span>
+              <div className="min-h-[110px] max-w-[60%] py-3 min-[900px]:absolute min-[900px]:right-4 min-[900px]:bottom-4 min-[900px]:min-h-0 min-[900px]:max-w-[32%] min-[900px]:py-0">
+                <span className="inline-block rounded-md bg-[#092326]/90 px-2 py-1 text-xs text-[#f2d699]">
+                  {resolveText(copy.nav.explore, locale)} · <span className="whitespace-nowrap">{snapshot.plateModelAgeMa} Ma</span>
+                </span>
+              </div>
               <div className="min-[900px]:max-w-[56%]">
                 <p className="text-xs font-semibold tracking-wide text-[#efc585]">
                   {copy.exhibition.fossilWindow} · {resolveText(region.fossilWindowLabel, locale)}

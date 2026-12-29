@@ -118,7 +118,7 @@ export function SpeciesDirectoryView({ registry = CONTENT_REGISTRY }: { registry
           <h1 className="font-display text-[32px] leading-[1.08] font-semibold sm:text-[40px]">
             {resolveText(ui.nav.species, locale)}
           </h1>
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             <span className="text-xs font-semibold text-[#edc88e]">
               {count.replace('{count}', String(entries.length))}
             </span>
@@ -182,9 +182,9 @@ export function SpeciesDirectoryView({ registry = CONTENT_REGISTRY }: { registry
               if (!media) return null;
               const rights = media.legalRights;
               return (
-                <section key={media.id} className="border-t border-[#365654] pt-3">
-                  <h2 className="font-display text-xl font-semibold">{species.binomialName}</h2>
-                  <p>{mediaOrigin(media).label[locale]} · {rights.creator}</p>
+                <section key={media.id} data-credit={media.id} className="border-t border-[#365654] pt-3">
+                  <h2 className="font-display text-xl font-semibold">{species.binomialName} · {mediaOrigin(media).label[locale]}</h2>
+                  <p>{rights.creator}</p>
                   <p>{resolveText(rights.attributionText, locale)}</p>
                   {rights.rightsNotes && <p>{resolveText(rights.rightsNotes, locale)}</p>}
                   <div className="flex flex-wrap gap-x-5 text-[#edc88e] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline">
