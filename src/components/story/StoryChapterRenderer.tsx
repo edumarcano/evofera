@@ -69,7 +69,7 @@ function ChapterFrame({
   return (
     <article
       id={`chapter-${chapter.id}`}
-      className="min-w-0 scroll-mt-32 border-t border-[#275653]/20 bg-[#F5F1E9] px-5 py-9 text-[#182E2C] sm:px-10 sm:py-12 md:scroll-mt-36"
+      className="min-w-0 scroll-mt-20 bg-[#F5F1E9] px-5 py-6 text-[#182E2C] sm:px-10 sm:py-8"
       data-testid={`story-chapter-${chapter.id}`}
       data-chapter-kind={chapter.kind}
     >
@@ -86,7 +86,11 @@ function ChapterFrame({
           <span>{kindLabel}</span>
         </p>
 
-        <h2 className="font-display mt-2 text-2xl font-semibold leading-tight text-[#113536] sm:text-3xl">
+        <h2
+          id={`story-heading-${chapter.id}`}
+          tabIndex={-1}
+          className="font-display mt-2 scroll-mt-24 text-2xl font-semibold leading-tight text-[#113536] sm:text-3xl"
+        >
           {resolveText(chapter.title, locale)}
         </h2>
       </header>
@@ -116,7 +120,7 @@ function ChapterFrame({
                   src={media.src}
                   alt={resolveText(media.alt, locale)}
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <figcaption className="space-y-1.5 border-t border-[#275653]/15 px-3.5 py-2.5 text-xs text-[#275653]">

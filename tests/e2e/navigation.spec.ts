@@ -1,3 +1,4 @@
+import { readSection } from './reader';
 import { expect, type Page } from '@playwright/test';
 import { test } from './fossil-providers';
 
@@ -79,7 +80,7 @@ for (const locale of ['en', 'es']) {
       await page.getByTestId('filter-species-allosaurus-fragilis').click();
       await expect(page).toHaveURL(/specimen=usnm-4734/);
       await page.getByTestId('specimen-tab-reveals').click();
-      await expect(page.getByTestId(action)).toHaveAttribute('href', allosaurus);
+      await expect(page.getByTestId(action)).toHaveAttribute('href', allosaurus.replace(suffix || /$/, '&section=neotype-and-allosaurus-species' + suffix));
       await page.getByTestId(action).click();
       await checkStory(page, 'allosaurus-fragilis', 150, 'morrison-basin', locale);
     });
@@ -92,9 +93,10 @@ test('Eoraptor separates its age from the regional window and links to its own s
     await checkStory(page, 'eoraptor-lunensis', 230, 'ischigualasto-basin', 'en');
     await expect(page.getByTestId('back-to-region-link')).toContainText('Ischigualasto');
     await expect(page.getByTestId('story-warm-paper-surface')).toContainText('233.6–227.3 Ma');
-    await expect(page.getByTestId('story-warm-paper-surface').locator('header:has(h1)')).toContainText(
+    await expect(page.getByTestId('story-warm-paper-surface')).toContainText(
       '231.4–225.9 Ma'
     );
+  await readSection(page, 'pvsj-512-window-into-the-dawn');
     await expect(page.getByTestId('inspect-specimen-pvsj-512')).toHaveAttribute(
       'href', '/fossil-record?fromMa=230&fromRegion=ischigualasto-basin&species=eoraptor-lunensis&specimen=pvsj-512'
     );
@@ -295,6 +297,7 @@ test('restores a keyboard caller across a fossil visit and language change', asy
   await row.press('Enter');
   const back = page.getByTestId('journey-return');
   await expect(back).toHaveAttribute('href', '/species');
+  await readSection(page, 'piecing-together-a-rare-giant');
   const record = page.getByTestId('inspect-specimen-amnh-5895');
   await record.click();
   await expect(page).toHaveURL(/specimen=amnh-5895/);
@@ -305,9 +308,12 @@ test('restores a keyboard caller across a fossil visit and language change', asy
     await toggle.click();
     await toggle.click();
   }
+  await page.getByTestId('specimen-dir-amnh-5214').click();
+  await expect(page).toHaveURL(/specimen=amnh-5214/);
   await back.click();
   await expect(page).toHaveURL(/species\/ankylosaurus-magniventris\?.*locale=es/);
   await expect(record).toBeFocused();
+  expect(new URL(page.url()).searchParams.get('section')).toBe('piecing-together-a-rare-giant');
   await back.click();
   await expect(page).toHaveURL('/species?locale=es');
   await expect(row).toBeFocused();
@@ -386,6 +392,7 @@ test('returns to the exact related card and keeps chapter jumps in one visit', a
   await page.goto('/species');
   const row = page.locator('#edmontosaurus-annectens');
   await row.click();
+  await readSection(page, 'floodplains-and-predator-encounters');
   const related = page.getByTestId('related-story-tyrannosaurus-rex');
   await expect(page.getByTestId('ecology-link-tyrannosaurus-rex')).toBeAttached();
   await related.click();
@@ -393,9 +400,9 @@ test('returns to the exact related card and keeps chapter jumps in one visit', a
   const back = page.getByTestId('journey-return');
   await back.click();
   await expect(related).toBeFocused();
-  await page.getByTestId('story-chapter-jump-nav').locator('a[href^="#chapter-"]').last().click();
-  await expect(page).toHaveURL(/#chapter-/);
-  await expect(page.locator(new URL(page.url()).hash)).toBeFocused();
+  await readSection(page, 'dakota-and-sternberg-fossils');
+  await expect(page).toHaveURL(/section=dakota-and-sternberg-fossils/);
+  await expect(page.locator('[id="chapter-dakota-and-sternberg-fossils"] :focus, [id="chapter-dakota-and-sternberg-fossils"]:focus')).toHaveCount(1);
   await expect(back).toHaveAttribute('href', '/species');
   await page.goBack();
   await expect(row).toBeFocused();

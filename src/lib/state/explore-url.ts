@@ -5,6 +5,7 @@ export interface ExploreState {
   region?: string;
   species?: string;
   specimen?: string;
+  section?: string;
   compare?: readonly [string, string];
   locale?: LocaleCode;
 }
@@ -61,6 +62,9 @@ export function parseExploreState(input: SearchParamsInput): ExploreState {
   const specimen = sanitizeSlug(readParam(input, 'specimen'));
   if (specimen) state.specimen = specimen;
 
+  const section = sanitizeSlug(readParam(input, 'section', true));
+  if (section) state.section = section;
+
   const compare = sanitizePair(readParam(input, 'compare', true)?.split(','));
   if (compare) state.compare = compare;
 
@@ -94,6 +98,10 @@ export function buildExploreUrl(
   const specimen = sanitizeSlug(state.specimen);
   if (specimen) {
     params.set('specimen', specimen);
+  }
+  const section = sanitizeSlug(state.section);
+  if (section && /^\/species\/[a-z0-9-]+\/?$/.test(basePath)) {
+    params.set('section', section);
   }
   const compare = sanitizePair(state.compare);
   if (compare && /^\/ecosystems\/[a-z0-9-]+\/?$/.test(basePath)) {

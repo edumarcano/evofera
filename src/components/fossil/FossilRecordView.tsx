@@ -10,7 +10,7 @@ import {
   Minimize2,
   ShieldAlert,
 } from 'lucide-react';
-import { mapHref, resolveSpeciesContext, specimenHref, storyHref } from '@/lib/state/destinations';
+import { mapHref, resolveSpeciesContext, specimenHref, specimenStoryHref } from '@/lib/state/destinations';
 import { parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
@@ -137,7 +137,8 @@ export function FossilRecordView({
 
   const target = { region: resolvedRegionSlug, locale, registry };
   const backToMapHref = mapHref(target);
-  const backToStoryHref = activeSpecies && context ? storyHref(activeSpecies.slug, target) : undefined;
+  const backToStoryHref = activeSpecimen && activeSpecies && context
+    ? specimenStoryHref(activeSpecimen, target) : undefined;
 
   const cycleMobileSheet = () => {
     if (sheetState === 'peek') setSheetState('half');

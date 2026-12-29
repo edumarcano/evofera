@@ -20,16 +20,17 @@ import { SpeciesStoryView } from '@/components/story/SpeciesStoryView';
 import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
 import { StoryWidgetSchema } from '@/lib/schemas/science';
 
+let topic = '';
 vi.mock('next/navigation', () => ({
   usePathname: () => '/species/tyrannosaurus-rex',
-  useSearchParams: () => new URLSearchParams('fromMa=70&fromRegion=western-north-america'),
+  useSearchParams: () => new URLSearchParams('fromMa=70&fromRegion=western-north-america' + topic),
   useRouter: () => ({
     replace: vi.fn(),
     push: vi.fn(),
   }),
 }));
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); topic = ''; });
 
 const ALL_NINE_CHAPTERS: StoryChapter[] = [
   StoryChapterSchema.parse({
@@ -378,14 +379,19 @@ describe('SpeciesStoryView', () => {
       chapters: ALL_NINE_CHAPTERS,
     });
 
-    render(<SpeciesStoryView slug="tyrannosaurus-rex" story={sampleStory} />);
+    const reader = () => <SpeciesStoryView slug="tyrannosaurus-rex" story={sampleStory} />;
+    const { rerender } = render(reader());
 
     expect(screen.queryByTestId('story-fallback-notice')).toBeNull();
-    expect(screen.getByText('9 Sections')).toBeTruthy();
     for (const chapter of ALL_NINE_CHAPTERS) {
+      topic = '&section=' + chapter.id;
+      rerender(reader());
+      expect(screen.getAllByTestId(/^story-chapter-ch-/)).toHaveLength(1);
       expect(screen.getByTestId(`story-chapter-${chapter.id}`)).toBeTruthy();
     }
 
+    topic = '&section=ch-biomechanics';
+    rerender(reader());
     fireEvent.click(screen.getByTestId('chapter-evidence-btn-ch-biomechanics'));
     const drawer = screen.getByTestId('evidence-drawer');
     expect(within(drawer).getByText('Bite Force Modeling')).toBeTruthy();
@@ -528,7 +534,7 @@ describe('SpeciesStoryView', () => {
 it('resolves Eoraptor independently of a Cretaceous origin', () => {
   render(<SpeciesStoryView slug="eoraptor-lunensis" />);
   const species = getSpeciesBySlug('eoraptor-lunensis')!;
-  expect(screen.getByText(species.ageRangeMa.join('\u2013') + ' Ma')).toBeTruthy();
+  expect(screen.getByText(species.ageRangeMa.join('\u2013') + ' Ma', { exact: false })).toBeTruthy();
   expect(screen.getByText(/Target Collection Window: .*Ischigualasto Formation/)).toBeTruthy();
   expect(screen.getByText(/Paleomap Slice: ~230 Ma PALEOMAP/)).toBeTruthy();
   expect(screen.getByText(/Paleomap Slice: .*Late Triassic/)).toBeTruthy();

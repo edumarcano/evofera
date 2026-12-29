@@ -1,4 +1,5 @@
 import type { LocaleCode } from '@/lib/schemas/science';
+import { getStoryForSpecies } from '@/content/registry';
 import { resolveMapContext } from './destinations';
 import { parseExploreState } from './explore-url';
 
@@ -7,16 +8,24 @@ export interface Destination {
   href: string;
   locale: LocaleCode;
   mapAge?: number;
+  section?: string;
 }
 
 export function destination(url: URL): Destination {
   const { pathname, searchParams } = url;
   const params = new URLSearchParams(searchParams);
   params.sort();
+  const state = parseExploreState(params);
+  const slug = /^\/species\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1];
+  const chapters = slug ? getStoryForSpecies(slug)?.chapters : undefined;
+  const chapter = chapters?.find(item => item.id === state.section)
+    ?? chapters?.find(item => url.hash === `#chapter-${item.id}`)
+    ?? chapters?.[0];
   return {
     pathname,
     href: pathname + (params.size ? '?' + params : '') + url.hash,
-    locale: parseExploreState(params).locale ?? 'en',
+    locale: state.locale ?? 'en',
+    section: chapter?.id,
     mapAge: pathname === '/' ? resolveMapContext(params).snapshot.plateModelAgeMa : undefined,
   };
 }
@@ -46,8 +55,14 @@ export interface EarthSnapshot {
   sheet: 'peek' | 'half' | 'expanded';
 }
 
+export interface WidgetValues {
+  reveal_card: boolean;
+  growth_arc: number;
+}
+
 export interface Visit {
   mapVisit: { current?: EarthSnapshot };
+  widgets: Map<string, Partial<WidgetValues>>;
   id: string;
   parentId?: string;
   destination: Destination;
@@ -94,13 +109,19 @@ export class Journey {
     if (pending && this.current) this.current.snapshot = pending.snapshot;
     return this.activate({
       id: crypto.getRandomValues(new Uint32Array(4)).join('-'),
-      destination: target, mapVisit: {}, entryKey, parentId: pending?.caller,
+      destination: target, mapVisit: {}, widgets: new Map(), entryKey, parentId: pending?.caller,
     });
   }
 
   replace(target: Destination) {
     if (!this.current) return this.enter(target);
-    return this.activate({ ...this.current, destination: target });
+    const previous = this.current.destination;
+    const sameSection = previous.pathname === target.pathname && previous.section === target.section;
+    return this.activate({
+      ...this.current, destination: target,
+      widgets: sameSection ? this.current.widgets : new Map(),
+      snapshot: sameSection ? this.current.snapshot : undefined,
+    });
   }
 
   restore(id: string | undefined, target: Destination, entryKey?: string) {

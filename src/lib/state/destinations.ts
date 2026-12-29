@@ -6,9 +6,12 @@ import {
   getSpeciesBySlug,
   getSpeciesForRegion,
   getSpecimenById,
+  getStoryForSpecies,
   type ContentRegistry,
 } from '@/content/registry';
-import type { LocaleCode, SpeciesCollectionSummary } from '@/lib/schemas/science';
+import type {
+  FossilSpecimenRecord, LocaleCode, SpeciesCollectionSummary, SpeciesStoryRecord,
+} from '@/lib/schemas/science';
 import { buildExploreUrl, parseExploreState, type ExploreState } from './explore-url';
 
 export function resolveRegionContext(slug: string, registry = CONTENT_REGISTRY) {
@@ -66,9 +69,34 @@ function origin(context: ReturnType<typeof resolveRegionContext>, locale?: Local
   return { ma: context?.snapshot.plateModelAgeMa, region: context?.region.slug, locale };
 }
 
-export function storyHref(slug: string, { region, locale, registry }: LinkOptions) {
+export function resolveSection(story: SpeciesStoryRecord | undefined, id?: string) {
+  if (!story?.chapters.length) return undefined;
+  const index = Math.max(0, story.chapters.findIndex(chapter => chapter.id === id));
+  return { chapter: story.chapters[index], index };
+}
+
+export function sectionForSpecimen(story: SpeciesStoryRecord | undefined, specimenId: string) {
+  return story?.chapters.find(chapter =>
+    chapter.kind === 'fossil_evidence' && chapter.specimenIds.includes(specimenId)
+  )?.id;
+}
+
+export function specimenStoryHref(specimen: FossilSpecimenRecord, options: LinkOptions) {
+  const story = getStoryForSpecies(specimen.speciesSlug, options.registry);
+  return storyHref(specimen.speciesSlug, {
+    ...options, section: sectionForSpecimen(story, specimen.id),
+  });
+}
+
+export function storyHref(
+  slug: string,
+  { region, locale, registry, section }: LinkOptions & Pick<ExploreState, 'section'>
+) {
   const context = resolveSpeciesContext(slug, region, registry);
-  return buildExploreUrl(`/species/${slug}`, origin(context, locale), { asOriginContext: true });
+  const selected = section && getStoryForSpecies(slug, registry)?.chapters.find(c => c.id === section);
+  return buildExploreUrl(`/species/${slug}`, {
+    ...origin(context, locale), section: selected ? selected.id : undefined,
+  }, { asOriginContext: true });
 }
 
 export function resolveComparison(

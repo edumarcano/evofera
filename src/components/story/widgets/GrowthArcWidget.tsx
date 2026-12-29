@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useStoryWidget } from '@/components/layout/JourneyProvider';
 import { HelpCircle, TrendingUp } from 'lucide-react';
 import type { StoryWidget } from '@/lib/schemas/science';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
@@ -15,7 +15,7 @@ export function GrowthArcWidget({
   locale?: LocaleCode;
 }) {
   const copy = getUiCopy(locale);
-  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [selectedIdx, setSelectedIdx] = useStoryWidget(widget.kind, widget.id, 0);
   const activeStage = widget.stages[selectedIdx] ?? widget.stages[0];
 
   return (

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { FossilSpecimenRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
 import type { ContentRegistry } from '@/content/registry';
-import { storyHref } from '@/lib/state/destinations';
+import { specimenStoryHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
@@ -56,7 +56,7 @@ export function SpecimenDetailTabs({
     tabRefs.current[nextTab]?.focus();
   };
 
-  const speciesStoryHref = storyHref(specimen.speciesSlug, { region: originRegion, locale, registry });
+  const speciesStoryHref = specimenStoryHref(specimen, { region: originRegion, locale, registry });
 
   const location = locationFor(specimen);
   const labels = specimenPresentation(specimen, locale);

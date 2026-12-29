@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import * as presentation from '@/content/specimen-presentation';
 import { FossilRecordMap } from '@/components/fossil/FossilRecordMap';
-import { act, cleanup, waitFor, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, waitFor, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import * as journey from '@/components/layout/JourneyProvider';
+import { ReturnLink } from '@/components/layout/ReturnLink';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CONTENT_REGISTRY, getSpecimenById, getSpeciesBySlug } from '@/content/registry';
 import {
@@ -178,7 +180,7 @@ describe('SpecimenDetailTabs', () => {
     expect(screen.getByTestId('specimen-tabpanel-reveals')).toBeTruthy();
     expect(document.activeElement).toBe(screen.getByTestId('specimen-tab-reveals'));
     expect(screen.getByTestId('specimen-story-link-triceratops-horridus').getAttribute('href')).toBe(
-      '/species/triceratops-horridus?fromMa=70&fromRegion=western-north-america'
+      '/species/triceratops-horridus?fromMa=70&fromRegion=western-north-america&section=evolution-in-rock-layers'
     );
 
     // End -> Tab 4: Locality & Sources
@@ -201,15 +203,27 @@ describe('SpecimenDetailTabs', () => {
 
 describe('FossilRecordView', () => {
   it.each([
-    ['eoraptor-lunensis', '230', 'ischigualasto-basin'],
-    ['allosaurus-fragilis', '150', 'morrison-basin'],
-  ])('updates both story actions after filtering to %s', (slug, ma, region) => {
+    ['?section=piecing-together-a-rare-giant#chapter-tail-club-physics', 'es', 'Pistas fósiles'],
+    ['#chapter-piecing-together-a-rare-giant', 'en', 'Fossil clues'],
+  ] as const)('names the original story topic for %s', (suffix, locale, title) => {
+    const { result } = renderHook(journey.useJourney);
+    vi.spyOn(journey, 'useJourney').mockReturnValue({
+      ...result.current, parent: { href: `/species/ankylosaurus-magniventris${suffix}` },
+    });
+    render(<ReturnLink locale={locale} />);
+    expect(screen.getByTestId('journey-return').textContent).toContain(`Ankylosaurus magniventris · ${title}`);
+  });
+
+  it.each([
+    ['eoraptor-lunensis', '230', 'ischigualasto-basin', 'pvsj-512-window-into-the-dawn'],
+    ['allosaurus-fragilis', '150', 'morrison-basin', 'neotype-and-allosaurus-species'],
+  ])('updates both story actions after filtering to %s', (slug, ma, region, section) => {
     const view = render(<FossilRecordView />);
     fireEvent.click(screen.getByTestId(`filter-species-${slug}`));
     query = replaceMock.mock.calls[0][0].split('?')[1];
     view.rerender(<FossilRecordView />);
     fireEvent.click(screen.getByTestId('specimen-tab-reveals'));
-    const href = `/species/${slug}?fromMa=${ma}&fromRegion=${region}`;
+    const href = `/species/${slug}?fromMa=${ma}&fromRegion=${region}&section=${section}`;
     expect.soft(screen.getByTestId('back-to-story-link').getAttribute('href')).toBe(href);
     expect(screen.getByTestId(`specimen-story-link-${slug}`).getAttribute('href')).toBe(href);
   });
@@ -218,7 +232,7 @@ describe('FossilRecordView', () => {
     query = 'ma=70&region=western-north-america&species=tyrannosaurus-rex&specimen=pvsj-512&locale=es';
     render(<FossilRecordView />);
     expect(screen.getByTestId('back-to-story-link').getAttribute('href')).toBe(
-      '/species/eoraptor-lunensis?fromMa=230&fromRegion=ischigualasto-basin&locale=es'
+      '/species/eoraptor-lunensis?fromMa=230&fromRegion=ischigualasto-basin&section=pvsj-512-window-into-the-dawn&locale=es'
     );
     expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
       '/?ma=230&region=ischigualasto-basin&locale=es'
@@ -234,7 +248,7 @@ describe('FossilRecordView', () => {
 
     // Return-context URLs
     expect(screen.getByTestId('back-to-story-link').getAttribute('href')).toBe(
-      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america'
+      '/species/tyrannosaurus-rex?fromMa=70&fromRegion=western-north-america&section=three-fossils-windows-into-life'
     );
     expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
       '/?ma=70&region=western-north-america'
