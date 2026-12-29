@@ -16,13 +16,13 @@ afterEach(() => {
   query = '';
 });
 
-test('both layouts keep all eight story destinations, aliases and artwork credits', () => {
+test('both layouts keep all eight story destinations and artwork credits', () => {
   render(<SpeciesDirectoryView />);
   const animals = within(screen.getByRole('list'));
   const links = animals.getAllByRole('link');
   expect(links).toHaveLength(8);
   expect(links[0].getAttribute('href')).toBe('/species/allosaurus-fragilis?fromMa=150&fromRegion=morrison-basin');
-  expect(links[7].textContent).toContain('T. rex');
+  expect(links[7].textContent).not.toContain('T. rex');
   expect(links[0].textContent).not.toContain('Morrison');
   expect(screen.getByRole('button', { name: 'Grid view' }).getAttribute('aria-pressed')).toBe('true');
   expect(animals.getAllByText('AI-generated')).toHaveLength(7);
@@ -31,6 +31,7 @@ test('both layouts keep all eight story destinations, aliases and artwork credit
   fireEvent.click(screen.getByRole('button', { name: 'List view' }));
   expect(animals.getAllByRole('link')).toEqual(links);
   expect(links[0].textContent).toContain('Morrison');
+  expect(links[7].textContent).not.toContain('T. rex');
   const credits = screen.getByText('Artwork credits').closest('details')!;
   fireEvent.click(credits.querySelector('summary')!);
   for (const animal of CONTENT_REGISTRY.speciesSummaries) {
