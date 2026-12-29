@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { cleanup, fireEvent, render, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { JourneyProvider, useJourney } from '@/components/layout/JourneyProvider';
+import { SiteHeader } from '@/components/layout/SiteHeader';
 import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
 import { getStoryForSpecies } from '@/content/registry';
 import { destination, Journey, localizedHref, type VisitSnapshot } from '@/lib/state/journey';
@@ -27,6 +28,36 @@ const position: VisitSnapshot = {
 };
 
 describe('journey visits', () => {
+  it('resets an edited list and restores search only on the original same-path visit', () => {
+    history.replaceState({}, '', '/fossil-record?specimen=amnh-5895');
+    const view = () => createElement(JourneyProvider, {
+      children: createElement(SiteHeader, { locale: 'en' }),
+    });
+    const { getByTestId, queryByTestId, rerender } = render(view());
+    const caller = history.state;
+    fireEvent.click(getByTestId('open-search-btn'));
+    const input = getByTestId('search-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'a' } });
+    getByTestId('search-results').scrollTop = 1100;
+    fireEvent.change(input, { target: { value: 'Sue' } });
+    expect(getByTestId('search-results').scrollTop).toBe(0);
+    const result = getByTestId('search-result-specimens-fmnh-pr-2081') as HTMLAnchorElement;
+    document.addEventListener('click', event => event.preventDefault(), { once: true });
+    fireEvent.click(result);
+    history.pushState({}, '', result.href);
+    rerender(view());
+    expect(queryByTestId('search-dialog')).toBeNull();
+    expect(history.state.evoferaVisitId).not.toBe(caller.evoferaVisitId);
+    expect(JSON.stringify(caller)).not.toContain('Sue');
+    history.replaceState(caller, '', fossil.href);
+    fireEvent(window, new PopStateEvent('popstate', { state: caller }));
+    expect((getByTestId('search-input') as HTMLInputElement).value).toBe('Sue');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(queryByTestId('search-dialog')).toBeNull();
+    fireEvent(window, new PopStateEvent('popstate', { state: caller }));
+    expect(queryByTestId('search-dialog')).toBeNull();
+  });
+
   it.each(['reveal_card', 'growth_arc'] as const)('restores %s only on the original visit and section', kind => {
     const chapter = getStoryForSpecies('tyrannosaurus-rex')!.chapters.find(
       chapter => chapter.widgets?.some(widget => widget.kind === kind)

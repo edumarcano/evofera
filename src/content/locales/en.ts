@@ -314,7 +314,10 @@ export interface UiCopy {
     placeholder: string;
     clearLabel: string;
     closeLabel: string;
-    emptyPrompt: string;
+    examples: string;
+    allSpecies: string;
+    returnLabel: string;
+    resultCount: string;
     noResults: string;
     groups: {
       epochs: string;
@@ -662,13 +665,14 @@ export const uiCopyEn: UiCopy = {
     buttonLabel: 'Search',
     shortcutHint: 'Ctrl+K',
     dialogTitle: 'Search the Evofera Atlas',
-    placeholder:
-      'Search epochs, regions, dinosaurs, formations, or specimens (e.g. Sue, 150 Ma)...',
+    placeholder: 'Name, place or fossil',
     clearLabel: 'Clear search',
     closeLabel: 'Close search',
-    emptyPrompt:
-      'Type to search across {epochs} geologic epochs, {regions} regional faunas, {species} dinosaur species, and {specimens} museum specimens.',
-    noResults: 'No matching epochs, regions, species, or specimens found.',
+    examples: 'Explore',
+    allSpecies: 'All species ({count})',
+    returnLabel: 'search results',
+    resultCount: 'Results ({count})',
+    noResults: 'No matches. Try a shorter name or a catalog number.',
     groups: {
       epochs: 'Geologic Epochs',
       regions: 'Ancient Regions',
@@ -1017,13 +1021,14 @@ export const uiCopyEs: UiCopy = {
     buttonLabel: 'Buscar',
     shortcutHint: 'Ctrl+K',
     dialogTitle: 'Buscar en el Atlas Evofera',
-    placeholder:
-      'Buscar épocas, regiones, dinosaurios, formaciones o especímenes (ej. Sue, 150 Ma)...',
+    placeholder: 'Nombre, lugar o fósil',
     clearLabel: 'Limpiar búsqueda',
     closeLabel: 'Cerrar búsqueda',
-    emptyPrompt:
-      'Escribe para buscar entre {epochs} épocas geológicas, {regions} faunas regionales, {species} especies de dinosaurios y {specimens} especímenes de museo.',
-    noResults: 'No se encontraron épocas, regiones, especies ni especímenes coincidentes.',
+    examples: 'Explorar',
+    allSpecies: 'Todas las especies ({count})',
+    returnLabel: 'los resultados de búsqueda',
+    resultCount: 'Resultados ({count})',
+    noResults: 'Sin resultados. Prueba un nombre más corto o un número de catálogo.',
     groups: {
       epochs: 'Épocas geológicas',
       regions: 'Regiones antiguas',

@@ -64,7 +64,9 @@ export function ReturnLink({
   className?: string;
 }) {
   const { parent, returnToParent } = useJourney();
-  const name = parent && callerLabel(parent.href, locale, registry);
+  const name = parent?.search
+    ? getUiCopy(locale).search.returnLabel
+    : parent && callerLabel(parent.href, locale, registry);
   const callerHref = parent && name && localizedHref(parent.href, locale);
   const style = `inline-flex min-h-11 min-w-11 max-w-full items-center gap-1.5 text-xs font-medium transition-colors hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${className}`;
   return (

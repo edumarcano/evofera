@@ -13,7 +13,8 @@ interface JourneyContextValue {
   mapVisit: Visit['mapVisit'];
   fossils?: Visit['fossils'];
   widgets?: Visit['widgets'];
-  parent?: { href: string };
+  parent?: { href: string; search?: boolean };
+  restoredSearch?: { query: string; restoreFocus: () => () => void; dismiss: () => void };
   returnToParent: () => void;
 }
 
@@ -90,6 +91,7 @@ function snapshot(anchor: HTMLAnchorElement): VisitSnapshot {
     }
   }
   return {
+    searchQuery: anchor.closest('[data-journey-search]')?.querySelector<HTMLInputElement>('input')?.value,
     focus: { testId: anchor.dataset.testid, href: destination(new URL(anchor.href)).href },
     windowY: window.scrollY,
     containers,
@@ -106,8 +108,12 @@ function restorePosition(visit: Visit, saved: VisitSnapshot) {
     }
   };
   function apply() {
-    if (!matches(visit)) return stop();
-    const links = Array.from(document.links).filter((link): link is HTMLAnchorElement =>
+    if (!matches(visit) || visit.snapshot !== saved) return stop();
+    const allLinks = Array.from(document.links);
+    const group = saved.focus.testId && allLinks
+      .find(link => link.dataset.testid === saved.focus.testId)?.closest('details');
+    if (group && !group.open) group.open = true;
+    const links = allLinks.filter((link): link is HTMLAnchorElement =>
       link instanceof HTMLAnchorElement && !!link.getClientRects().length);
     const byId = saved.focus.testId && links.find(link => link.dataset.testid === saved.focus.testId);
     // A restored panel can mount after a different link to the same story.
@@ -117,6 +123,7 @@ function restorePosition(visit: Visit, saved: VisitSnapshot) {
     }
     const target = localizedHref(saved.focus.href, visit.destination.locale);
     const anchor = byId || links.find(link => link.origin === location.origin &&
+      (saved.searchQuery === undefined || link.closest('[data-journey-search]')) &&
       localizedHref(destination(new URL(link.href)).href, visit.destination.locale) === target);
     if (!anchor && ++attempts < 60) {
       frame = requestAnimationFrame(apply);
@@ -135,7 +142,8 @@ function restorePosition(visit: Visit, saved: VisitSnapshot) {
       window.scrollTo({ top: saved.windowY, behavior: 'instant' });
       anchor.focus({ preventScroll: true });
       // A side panel can become a shorter sheet while its story is open.
-      const list = anchor.closest('[data-picker-list]');
+      if (group) anchor.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      const list = anchor.closest('[data-picker-list], [data-search-list]');
       if (list) {
         const row = anchor.getBoundingClientRect();
         const bounds = list.getBoundingClientRect();
@@ -143,7 +151,7 @@ function restorePosition(visit: Visit, saved: VisitSnapshot) {
           anchor.scrollIntoView({ block: 'nearest', behavior: 'instant' });
         }
       }
-    } else {
+    } else if (saved.searchQuery === undefined) {
       const heading = Array.from(document.querySelectorAll<HTMLElement>('h1,h2,h3'))
         .find(node => node.getClientRects().length);
       if (heading) {
@@ -249,12 +257,14 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
     const parent = journey.parent;
     const href = parent && !parent.destination.href.startsWith('//')
       ? localizedHref(parent.destination.href, target.locale) : undefined;
-    publish({
+    const restore = restoring.current === visit.id;
+    restoring.current = null;
+    const value: JourneyContextValue = {
       homeMa: journey.homeMa,
       mapVisit: visit.mapVisit,
       fossils: visit.fossils,
       widgets: visit.widgets,
-      parent: href ? { href } : undefined,
+      parent: href ? { href, search: parent?.snapshot?.searchQuery !== undefined } : undefined,
       returnToParent() {
         if (!parent || !href || returning.current) return;
         if (!matches(visit) || journey.current !== visit || !adjacent(parent)) {
@@ -264,10 +274,21 @@ function JourneyObserver({ publish }: { publish: (value: JourneyContextValue) =>
         returning.current = { id: parent.id, href };
         history.back();
       },
-    });
-    const restore = restoring.current === visit.id;
-    restoring.current = null;
-    if (restore && visit.snapshot) return restorePosition(visit, visit.snapshot);
+    };
+    if (restore && visit.snapshot?.searchQuery !== undefined) {
+      const saved = visit.snapshot;
+      value.restoredSearch = {
+        query: visit.snapshot.searchQuery,
+        restoreFocus: () => restorePosition(visit, saved),
+        dismiss() {
+          if (journey.current !== visit) return;
+          visit.snapshot = undefined;
+          publish({ ...value, restoredSearch: undefined });
+        },
+      };
+    }
+    publish(value);
+    if (restore && visit.snapshot && !value.restoredSearch) return restorePosition(visit, visit.snapshot);
   }, [pathname, query, traversal, journey, publish, router]);
 
   return null;

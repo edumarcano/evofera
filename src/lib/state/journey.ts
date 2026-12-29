@@ -42,6 +42,8 @@ export function localizedHref(href: string, locale: LocaleCode) {
 }
 
 export interface VisitSnapshot {
+  // The focused link identifies the group and result. Only the visit ID goes into history.
+  searchQuery?: string;
   focus: { testId?: string; href: string };
   windowY: number;
   containers: { depth: number; top: number; left: number }[];
