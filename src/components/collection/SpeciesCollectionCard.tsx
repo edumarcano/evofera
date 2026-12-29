@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/science';
-import { buildExploreUrl } from '@/lib/state/explore-url';
+import { storyHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { CitationList } from '@/components/ui/CitationList';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
@@ -14,7 +14,6 @@ export function SpeciesCollectionCard({
   species,
   heroMedia,
   silhouetteMedia,
-  snapshotMa,
   regionSlug,
   locale = 'en',
   variant = 'drawer',
@@ -22,18 +21,13 @@ export function SpeciesCollectionCard({
   species: SpeciesCollectionSummary;
   heroMedia?: MediaAssetRecord;
   silhouetteMedia?: MediaAssetRecord;
-  snapshotMa?: number;
   regionSlug?: string;
   locale?: LocaleCode;
   variant?: 'carousel' | 'drawer' | 'gallery';
 }) {
   const copy = getUiCopy(locale);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const storyHref = buildExploreUrl(
-    `/species/${species.slug}`,
-    { ma: snapshotMa, region: regionSlug, locale },
-    { asOriginContext: true }
-  );
+  const href = storyHref(species.slug, { region: regionSlug, locale });
 
   return (
     <article
@@ -140,7 +134,7 @@ export function SpeciesCollectionCard({
         {variant === 'carousel' && (
           <div className="mt-auto border-t border-[#275653]/70 pt-2">
             <Link
-              href={storyHref}
+              href={href}
               aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
               className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`open-story-${species.slug}`}
@@ -169,7 +163,7 @@ export function SpeciesCollectionCard({
             </button>
 
             <Link
-              href={storyHref}
+              href={href}
               aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#B58C4F]/80 bg-[#B58C4F]/20 px-3.5 text-xs font-semibold text-[#F5F1E9] transition-colors after:absolute after:inset-0 group-hover:bg-[#B58C4F]/35 hover:bg-[#B58C4F]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
               data-testid={`open-story-${species.slug}`}

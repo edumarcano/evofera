@@ -1,41 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
-
-function attachErrorCollectors(page: Page) {
-  const consoleErrors: string[] = [];
-  const failedResponses: string[] = [];
-
-  page.on('console', (msg) => {
-    if (msg.type() !== 'error') return;
-    const text = msg.text();
-    const locUrl = msg.location().url || '';
-    if (
-      text.includes('openfreemap.org') ||
-      text.includes('macrostrat.org') ||
-      locUrl.includes('openfreemap.org') ||
-      locUrl.includes('macrostrat.org')
-    ) {
-      return;
-    }
-    consoleErrors.push(text);
-  });
-  page.on('pageerror', (err) => consoleErrors.push(err.message));
-  page.on('response', (res) => {
-    const url = res.url();
-    if (url.startsWith('http://127.0.0.1:4173') && res.status() >= 400) {
-      failedResponses.push(`${res.status()} ${url}`);
-    }
-  });
-
-  return { consoleErrors, failedResponses };
-}
+import { expect } from '@playwright/test';
+import { test } from './fossil-providers';
 
 test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verifies /about provenance directory', async ({
   page,
 }, testInfo) => {
-  const { consoleErrors, ownOriginFailures } = (() => {
-    const c = attachErrorCollectors(page);
-    return { consoleErrors: c.consoleErrors, ownOriginFailures: c.failedResponses };
-  })();
   const isMobile = testInfo.project.name === 'mobile-touch';
 
   // 1. Land on default 70 Ma Maastrichtian map
@@ -124,12 +92,14 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
   await page.click('[data-testid="search-result-specimens-fmnh-pr-2081"]');
   await expect(page).toHaveURL(/\/fossil-record/);
   await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
+  await expect(page).toHaveURL(/fromMa=70&fromRegion=western-north-america/);
 
   // Open SearchDialog again, search "Stegosaurus" -> /species/stegosaurus-stenops
   await page.click(searchBtnSelector);
   await page.fill('[data-testid="search-input"]', 'Stegosaurus');
   await page.click('[data-testid="search-result-species-stegosaurus-stenops"]');
   await expect(page).toHaveURL(/\/species\/stegosaurus-stenops/);
+  await expect(page).toHaveURL(/fromMa=150&fromRegion=morrison-basin/);
 
   // 5. Visit /about provenance directory
   await page.goto('/about', { waitUntil: 'domcontentloaded' });
@@ -169,7 +139,4 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
     () => document.documentElement.scrollWidth > window.innerWidth
   );
   expect(overflow).toBe(false);
-
-  expect(consoleErrors).toEqual([]);
-  expect(ownOriginFailures).toEqual([]);
 });

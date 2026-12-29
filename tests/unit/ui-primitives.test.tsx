@@ -226,7 +226,6 @@ describe('UI provenance primitives and header', () => {
         species={trex}
         heroMedia={hero}
         silhouetteMedia={silhouette}
-        snapshotMa={70}
         regionSlug="western-north-america"
         variant="gallery"
       />
@@ -258,7 +257,6 @@ describe('UI provenance primitives and header', () => {
       <SpeciesCollectionCard
         species={trex}
         heroMedia={hero}
-        snapshotMa={70}
         regionSlug="western-north-america"
         variant="carousel"
       />

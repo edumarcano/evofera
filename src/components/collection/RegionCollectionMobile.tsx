@@ -8,7 +8,7 @@ import type {
   MediaAssetRecord,
   SpeciesCollectionSummary,
 } from '@/lib/schemas/science';
-import { buildExploreUrl } from '@/lib/state/explore-url';
+import { exhibitionHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
@@ -20,7 +20,6 @@ export function RegionCollectionMobile({
   region,
   species,
   mediaAssets,
-  snapshotMa,
   locale = 'en',
   onClose,
   onSheetStateChange,
@@ -28,7 +27,6 @@ export function RegionCollectionMobile({
   region: AncientRegionRecord;
   species: SpeciesCollectionSummary[];
   mediaAssets: MediaAssetRecord[];
-  snapshotMa: number;
   locale?: LocaleCode;
   onClose: () => void;
   onSheetStateChange?: (state: MobileSheetState) => void;
@@ -56,11 +54,7 @@ export function RegionCollectionMobile({
   if (!isMobileViewport) return null;
 
   const mediaById = new Map(mediaAssets.map((m) => [m.id, m]));
-  const exhibitionHref = buildExploreUrl(
-    `/ecosystems/${region.slug}`,
-    { ma: snapshotMa, region: region.slug, locale },
-    { asOriginContext: true }
-  );
+  const href = exhibitionHref(region.slug, locale);
 
   const cycleSheetState = () => {
     if (sheetState === 'peek') setSheetState('half');
@@ -167,7 +161,6 @@ export function RegionCollectionMobile({
                 silhouetteMedia={
                   sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                 }
-                snapshotMa={snapshotMa}
                 regionSlug={region.slug}
                 locale={locale}
                 variant="carousel"
@@ -208,7 +201,6 @@ export function RegionCollectionMobile({
                 silhouetteMedia={
                   sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                 }
-                snapshotMa={snapshotMa}
                 regionSlug={region.slug}
                 locale={locale}
                 variant="drawer"
@@ -222,7 +214,7 @@ export function RegionCollectionMobile({
 
           <div className="shrink-0 border-t border-[#275653]/80 bg-[#0b2324]/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <Link
-              href={exhibitionHref}
+              href={href}
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[#B58C4F] bg-[#B58C4F]/25 px-4 text-xs font-semibold text-[#F5F1E9]"
               data-testid="open-exhibition-mobile"
             >

@@ -9,14 +9,14 @@ import {
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
 import { FossilRecordView } from '@/components/fossil/FossilRecordView';
 
+const initialQuery = 'fromMa=70&fromRegion=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000';
+let query = initialQuery;
 const replaceMock = vi.fn();
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/fossil-record',
   useSearchParams: () =>
-    new URLSearchParams(
-      'fromMa=70&fromRegion=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000'
-    ),
+    new URLSearchParams(query),
   useRouter: () => ({
     replace: replaceMock,
     push: vi.fn(),
@@ -25,6 +25,7 @@ vi.mock('next/navigation', () => ({
 
 afterEach(() => {
   cleanup();
+  query = initialQuery;
   replaceMock.mockReset();
 });
 
@@ -74,7 +75,6 @@ describe('SpecimenDetailTabs', () => {
         species={getSpeciesBySlug(usnm2100.speciesSlug)}
         colocatedSpecimens={[usnm2100, amnh5060]}
         onSelectSpecimen={onSelectSpecimen}
-        originMa={70}
         originRegion="western-north-america"
       />
     );
@@ -127,6 +127,32 @@ describe('SpecimenDetailTabs', () => {
 });
 
 describe('FossilRecordView', () => {
+  it.each([
+    ['eoraptor-lunensis', '230', 'ischigualasto-basin'],
+    ['allosaurus-fragilis', '150', 'morrison-basin'],
+  ])('updates both story actions after filtering to %s', (slug, ma, region) => {
+    const view = render(<FossilRecordView />);
+    fireEvent.click(screen.getByTestId(`filter-species-${slug}`));
+    query = replaceMock.mock.calls[0][0].split('?')[1];
+    view.rerender(<FossilRecordView />);
+    fireEvent.click(screen.getByTestId('specimen-tab-reveals'));
+    const href = `/species/${slug}?fromMa=${ma}&fromRegion=${region}`;
+    expect.soft(screen.getByTestId('back-to-story-link').getAttribute('href')).toBe(href);
+    expect(screen.getByTestId(`specimen-story-link-${slug}`).getAttribute('href')).toBe(href);
+  });
+
+  it('honors an explicit specimen over a conflicting filter and map context', () => {
+    query = 'ma=70&region=western-north-america&species=tyrannosaurus-rex&specimen=pvsj-512&locale=es';
+    render(<FossilRecordView />);
+    expect(screen.getByTestId('back-to-story-link').getAttribute('href')).toBe(
+      '/species/eoraptor-lunensis?fromMa=230&fromRegion=ischigualasto-basin&locale=es'
+    );
+    expect(screen.getByTestId('back-to-map-link').getAttribute('href')).toBe(
+      '/?ma=230&region=ischigualasto-basin&locale=es'
+    );
+    expect(screen.getByTestId('specimen-dir-usnm-555000')).toBeTruthy();
+  });
+
   it('renders URL-synced specimen explorer, Macrostrat toggle, species filter, and return links', async () => {
     render(<FossilRecordView />);
 

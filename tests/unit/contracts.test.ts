@@ -18,6 +18,15 @@ import {
   MediaCandidateSchema,
   ProviderDiagnosticSchema,
 } from '../../scripts/research/schemas/dossier';
+import {
+  exhibitionHref,
+  mapHref,
+  resolveMapContext,
+  resolveRegionContext,
+  resolveSpeciesContext,
+  specimenHref,
+  storyHref,
+} from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
@@ -782,5 +791,65 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
         expect(ds.title.es?.trim().length).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('Destination context', () => {
+  it.each(CONTENT_REGISTRY.speciesSummaries)('keeps $slug in its own region for every origin', (sp) => {
+    const region = CONTENT_REGISTRY.regions.find((r) => r.slug === sp.regionSlugs[0])!;
+    const ma = getSnapshotById(region.snapshotId)!.plateModelAgeMa;
+    for (const locale of ['en', 'es'] as const) {
+      const suffix = locale === 'es' ? '&locale=es' : '';
+      const expected = `fromMa=${ma}&fromRegion=${region.slug}`;
+      const queries = ['', 'ma=88&region=unknown', 'fromMa=bad&fromRegion=../invalid'];
+      for (const origin of CONTENT_REGISTRY.regions) {
+        const age = getSnapshotById(origin.snapshotId)!.plateModelAgeMa;
+        queries.push(`ma=${age}&region=${origin.slug}`, `fromMa=${age}&fromRegion=${origin.slug}`);
+      }
+      for (const query of queries) {
+        const state = parseExploreState(new URLSearchParams(`${query}&locale=${locale}`));
+        expect(storyHref(sp.slug, state)).toBe(`/species/${sp.slug}?${expected}${suffix}`);
+        expect(exhibitionHref(region.slug, locale)).toBe(`/ecosystems/${region.slug}?${expected}${suffix}`);
+        for (const specimen of CONTENT_REGISTRY.specimens.filter((s) => s.speciesSlug === sp.slug)) {
+          expect(specimenHref({ ...state, species: sp.slug, specimen: specimen.id })).toBe(
+            `/fossil-record?${expected}&species=${sp.slug}&specimen=${specimen.id}${suffix}`
+          );
+        }
+      }
+    }
+  });
+
+  it.each([
+    ['', 70, undefined],
+    ['region=morrison-basin', 150, 'morrison-basin'],
+    ['fromRegion=ischigualasto-basin', 230, 'ischigualasto-basin'],
+    ['ma=150&region=western-north-america', 150, undefined],
+    ['fromMa=230&fromRegion=ischigualasto-basin', 230, 'ischigualasto-basin'],
+    ['ma=71&region=western-north-america', 70, undefined],
+    ['ma=bad&region=morrison-basin', 70, undefined],
+    ['fromMa=-1&fromRegion=western-north-america', 70, undefined],
+    ['ma=&region=western-north-america', 70, undefined],
+    ['region=unknown', 70, undefined],
+  ] as const)('validates the map selection for "%s"', (query, ma, slug) => {
+    const { snapshot, region } = resolveMapContext(new URLSearchParams(query));
+    expect(snapshot.plateModelAgeMa).toBe(ma);
+    expect(region?.slug).toBe(slug);
+    expect(mapHref({ ma, region: slug })).toBe(`/?ma=${ma}${slug ? '&region=' + slug : ''}`);
+  });
+
+  it('requires a known association and skips unavailable snapshots', () => {
+    expect(resolveRegionContext('unknown')).toBeUndefined();
+    expect(resolveSpeciesContext('unknown', 'morrison-basin')).toBeUndefined();
+    const registry = { ...CONTENT_REGISTRY, snapshots: [] };
+    expect(resolveSpeciesContext('eoraptor-lunensis', 'western-north-america', registry)).toBeUndefined();
+    const sp = CONTENT_REGISTRY.speciesSummaries[0];
+    const alt = { ...CONTENT_REGISTRY.regions[0], slug: 'other' };
+    const multiple = {
+      ...CONTENT_REGISTRY,
+      regions: [...CONTENT_REGISTRY.regions, alt],
+      speciesSummaries: [{ ...sp, regionSlugs: ['unknown', ...sp.regionSlugs, alt.slug] }],
+    };
+    expect(resolveSpeciesContext(sp.slug, undefined, multiple)?.region.slug).toBe(sp.regionSlugs[0]);
+    expect(resolveSpeciesContext(sp.slug, alt.slug, multiple)?.region.slug).toBe(alt.slug);
   });
 });

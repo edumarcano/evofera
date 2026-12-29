@@ -4,11 +4,10 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, Compass, Layers, ShieldAlert } from 'lucide-react';
+import { exhibitionHref, mapHref, resolveRegionContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
-  getRegionBySlug,
-  getSnapshotById,
   getSpeciesForRegion,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
@@ -22,11 +21,8 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
   const locale = originState.locale ?? 'en';
   const copy = getUiCopy(locale);
 
-  const region = useMemo(() => getRegionBySlug(slug), [slug]);
-  const snapshot = useMemo(
-    () => (region ? getSnapshotById(region.snapshotId) : undefined) ?? CONTENT_REGISTRY.snapshots[0],
-    [region]
-  );
+  const context = resolveRegionContext(slug);
+  const region = context?.region;
   const species = useMemo(() => (region ? getSpeciesForRegion(region.slug) : []), [region]);
   const mediaById = useMemo(
     () => new Map(CONTENT_REGISTRY.mediaAssets.map((m) => [m.id, m])),
@@ -35,7 +31,7 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
 
   const [provenanceOpen, setProvenanceOpen] = useState(false);
 
-  if (!region) {
+  if (!region || !context) {
     return (
       <main className="flex min-h-dvh flex-col items-center justify-center bg-[#08181a] px-6 text-center text-[#F5F1E9]">
         <h1 className="font-display text-3xl font-semibold">{copy.exhibition.notFound}</h1>
@@ -50,18 +46,12 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
     );
   }
 
-  const resolvedMa = originState.ma ?? snapshot.plateModelAgeMa;
-  const resolvedRegionSlug = originState.region ?? region.slug;
-  const featuredSpeciesSlug =
-    species[0]?.slug ??
-    region.featuredSpeciesSlugs[0] ??
-    CONTENT_REGISTRY.speciesSummaries[0]?.slug;
-
-  const returnToMapHref = buildExploreUrl('/', {
-    ma: resolvedMa,
-    region: resolvedRegionSlug,
-    locale,
-  });
+  const { snapshot } = context;
+  const resolvedMa = snapshot.plateModelAgeMa;
+  const resolvedRegionSlug = region.slug;
+  const featuredSpeciesSlug = species[0]?.slug;
+  const target = { region: region.slug, locale };
+  const returnToMapHref = mapHref(target);
 
   const navLinks: NavLinkItem[] = [
     {
@@ -72,15 +62,7 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
     {
       id: 'ecosystems',
       label: copy.nav.ecosystems,
-      href: buildExploreUrl(
-        `/ecosystems/${region.slug}`,
-        {
-          ma: resolvedMa,
-          region: resolvedRegionSlug,
-          locale,
-        },
-        { asOriginContext: true }
-      ),
+      href: exhibitionHref(region.slug, locale),
       active: true,
     },
     ...(featuredSpeciesSlug
@@ -88,30 +70,14 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
           {
             id: 'species' as const,
             label: copy.nav.species,
-            href: buildExploreUrl(
-              `/species/${featuredSpeciesSlug}`,
-              {
-                ma: resolvedMa,
-                region: resolvedRegionSlug,
-                locale,
-              },
-              { asOriginContext: true }
-            ),
+            href: storyHref(featuredSpeciesSlug, target),
           },
         ]
       : []),
     {
       id: 'fossil-record',
       label: copy.nav.fossilRecord,
-      href: buildExploreUrl(
-        '/fossil-record',
-        {
-          ma: resolvedMa,
-          region: resolvedRegionSlug,
-          locale,
-        },
-        { asOriginContext: true }
-      ),
+      href: specimenHref(target),
     },
     {
       id: 'about',
@@ -238,7 +204,6 @@ export function RegionalExhibitionView({ slug }: { slug: string }) {
                 silhouetteMedia={
                   sp.silhouetteMediaId ? mediaById.get(sp.silhouetteMediaId) : undefined
                 }
-                snapshotMa={resolvedMa}
                 regionSlug={resolvedRegionSlug}
                 locale={locale}
                 variant="gallery"

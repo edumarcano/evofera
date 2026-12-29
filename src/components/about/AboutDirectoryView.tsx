@@ -4,10 +4,11 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, ExternalLink, Layers, ShieldCheck } from 'lucide-react';
+import { exhibitionHref, mapHref, resolveMapContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
-  getSnapshotByMa,
+  getRegionsForSnapshot,
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
@@ -30,22 +31,11 @@ export function AboutDirectoryView({
   const locale = originState.locale ?? 'en';
   const copy = getUiCopy(locale);
 
-  const snapshot = useMemo(
-    () =>
-      (originState.ma ? getSnapshotByMa(originState.ma, registry) : undefined) ??
-      registry.snapshots[0],
-    [originState.ma, registry]
-  );
-
+  const { snapshot, region } = resolveMapContext(searchParams, registry);
   const [provenanceOpen, setProvenanceOpen] = useState(false);
-
-  const backToMapHref = buildExploreUrl('/', {
-    ma: originState.ma ?? snapshot.plateModelAgeMa,
-    region: originState.region,
-    locale,
-  });
-
-  const primaryRegionSlug = originState.region ?? registry.regions[0]?.slug;
+  const target = { ma: snapshot.plateModelAgeMa, region: region?.slug, locale };
+  const backToMapHref = mapHref({ ...target, registry });
+  const primaryRegionSlug = region?.slug ?? getRegionsForSnapshot(snapshot.id, registry)[0]?.slug;
   const primarySpeciesSlug = registry.speciesSummaries[0]?.slug;
 
   const navLinks: NavLinkItem[] = [
@@ -59,11 +49,7 @@ export function AboutDirectoryView({
           {
             id: 'ecosystems' as const,
             label: copy.nav.ecosystems,
-            href: buildExploreUrl(
-              `/ecosystems/${primaryRegionSlug}`,
-              { ma: originState.ma ?? snapshot.plateModelAgeMa, region: primaryRegionSlug, locale },
-              { asOriginContext: true }
-            ),
+            href: exhibitionHref(primaryRegionSlug, locale, registry),
           },
         ]
       : []),
@@ -72,27 +58,19 @@ export function AboutDirectoryView({
           {
             id: 'species' as const,
             label: copy.nav.species,
-            href: buildExploreUrl(
-              `/species/${primarySpeciesSlug}`,
-              { ma: originState.ma ?? snapshot.plateModelAgeMa, region: primaryRegionSlug, locale },
-              { asOriginContext: true }
-            ),
+            href: storyHref(primarySpeciesSlug, { region: region?.slug, locale, registry }),
           },
         ]
       : []),
     {
       id: 'fossil-record',
       label: copy.nav.fossilRecord,
-      href: buildExploreUrl(
-        '/fossil-record',
-        { ma: originState.ma ?? snapshot.plateModelAgeMa, region: primaryRegionSlug, locale },
-        { asOriginContext: true }
-      ),
+      href: specimenHref({ ...target, registry }),
     },
     {
       id: 'about',
       label: copy.nav.about,
-      href: buildExploreUrl('/about', { ma: originState.ma, region: originState.region, locale }),
+      href: buildExploreUrl('/about', target),
       active: true,
     },
   ];
@@ -105,8 +83,8 @@ export function AboutDirectoryView({
         navLinks={navLinks}
         onOpenSources={() => setProvenanceOpen(true)}
         sourcesLabel={copy.controls.openProvenance}
-        originMa={originState.ma ?? snapshot.plateModelAgeMa}
-        originRegion={originState.region ?? primaryRegionSlug}
+        originMa={snapshot.plateModelAgeMa}
+        originRegion={region?.slug}
       />
 
       <main className="mx-auto max-w-5xl px-4 pt-32 pb-16 sm:px-6 md:pt-24">
@@ -176,7 +154,7 @@ export function AboutDirectoryView({
                     {resolveText(snap.title, locale)}
                   </h3>
                   <Link
-                    href={buildExploreUrl('/', { ma: snap.plateModelAgeMa, locale })}
+                    href={mapHref({ ma: snap.plateModelAgeMa, locale, registry })}
                     className="inline-flex min-h-11 items-center rounded-full border border-[#275653] bg-[#113536] px-3.5 text-xs font-semibold text-[#F5F1E9] hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
                   >
                     {copy.about.openMapPrefix} {snap.plateModelAgeMa} {copy.about.openMapSuffix}

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Compass, Info, Menu, Search, X } from 'lucide-react';
 import { getUiCopy, resolveText, type LocaleCode, type LocalizedText } from '@/content/locales/en';
-import { buildExploreUrl } from '@/lib/state/explore-url';
+import { mapHref } from '@/lib/state/destinations';
 import { SearchDialog } from '@/components/search/SearchDialog';
 
 export interface NavLinkItem {
@@ -88,7 +88,7 @@ export function SiteHeader({
     [locale, pathname, router, searchParams]
   );
 
-  const homeHref = buildExploreUrl('/', {
+  const homeHref = mapHref({
     ma: originMa,
     region: originRegion,
     locale,

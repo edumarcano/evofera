@@ -1,33 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-
-function attachErrorCollectors(page: Page) {
-  const consoleErrors: string[] = [];
-  const ownOriginFailures: string[] = [];
-
-  page.on('console', (msg) => {
-    if (msg.type() !== 'error') return;
-    const text = msg.text();
-    const locUrl = msg.location().url || '';
-    if (
-      text.includes('openfreemap.org') ||
-      text.includes('macrostrat.org') ||
-      locUrl.includes('openfreemap.org') ||
-      locUrl.includes('macrostrat.org')
-    ) {
-      return;
-    }
-    consoleErrors.push(text);
-  });
-  page.on('pageerror', (err) => consoleErrors.push(err.message));
-  page.on('response', (res) => {
-    const url = res.url();
-    if (url.startsWith('http://127.0.0.1:4173') && res.status() >= 400) {
-      ownOriginFailures.push(`${res.status()} ${url}`);
-    }
-  });
-
-  return { consoleErrors, ownOriginFailures };
-}
+import { expect, type Page } from '@playwright/test';
+import { test } from './fossil-providers';
 
 async function assertLayoutAndTargets(page: Page, isMobile: boolean) {
   const smallTargets = await page
@@ -75,7 +47,6 @@ async function assertLayoutAndTargets(page: Page, isMobile: boolean) {
 test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es across all routes and SearchDialog, and satisfies layout/touch checks', async ({
   page,
 }, testInfo) => {
-  const { consoleErrors, ownOriginFailures } = attachErrorCollectors(page);
   const isMobile = testInfo.project.name === 'mobile-touch';
 
   // 1. Land on default 70 Ma map in English and switch to Spanish via header toggle
@@ -235,7 +206,4 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page.locator('[data-testid="about-provenance-directory"]')).toContainText(
     'Sources, Licensing & Evidence Standards'
   );
-
-  expect(consoleErrors).toEqual([]);
-  expect(ownOriginFailures).toEqual([]);
 });

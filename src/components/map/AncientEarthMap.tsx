@@ -22,13 +22,12 @@ import { register } from 'ol/proj/proj4';
 import proj4 from 'proj4';
 import { MapPin, Minus, Plus, RotateCcw } from 'lucide-react';
 import type { AncientRegionRecord } from '@/lib/schemas/science';
+import { exhibitionHref, mapHref, resolveMapContext, specimenHref, storyHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import { prefersReducedMotion } from '@/lib/ui/motion';
 import {
   CONTENT_REGISTRY,
   getRegionsForSnapshot,
-  getSnapshotById,
-  getSnapshotByMa,
   getSpeciesForRegion,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
@@ -105,19 +104,8 @@ export default function AncientEarthMap() {
   const locale = exploreState.locale ?? 'en';
   const copy = getUiCopy(locale);
 
-  const snapshot = useMemo(
-    () =>
-      (exploreState.ma ? getSnapshotByMa(exploreState.ma) : undefined) ??
-      getSnapshotById('maastrichtian-70ma') ??
-      CONTENT_REGISTRY.snapshots[0],
-    [exploreState.ma]
-  );
-
+  const { snapshot, region: selectedRegion } = resolveMapContext(searchParams);
   const regions = useMemo(() => getRegionsForSnapshot(snapshot.id), [snapshot.id]);
-  const selectedRegion = useMemo(
-    () => regions.find((r) => r.slug === exploreState.region) ?? null,
-    [regions, exploreState.region]
-  );
   const selectedSlug = selectedRegion?.slug ?? null;
   const primaryRegion = regions[0] ?? null;
   const selectedSpecies = useMemo(
@@ -148,7 +136,7 @@ export default function AncientEarthMap() {
       {
         id: 'explore',
         label: copy.nav.explore,
-        href: buildExploreUrl('/', {
+        href: mapHref({
           ma: snapshot.plateModelAgeMa,
           region: selectedSlug ?? undefined,
           locale,
@@ -160,56 +148,35 @@ export default function AncientEarthMap() {
       items.push({
         id: 'ecosystems',
         label: copy.nav.ecosystems,
-        href: buildExploreUrl(
-          `/ecosystems/${selectedSlug ?? primaryRegion.slug}`,
-          {
-            ma: snapshot.plateModelAgeMa,
-            region: selectedSlug ?? primaryRegion.slug,
-            locale,
-          },
-          { asOriginContext: true }
-        ),
+        href: exhibitionHref(selectedSlug ?? primaryRegion.slug, locale),
       });
     }
-    const featuredSpeciesSlug =
-      selectedSpecies[0]?.slug ??
-      primaryRegion?.featuredSpeciesSlugs[0] ??
-      CONTENT_REGISTRY.speciesSummaries[0]?.slug;
+    const featuredSpeciesSlug = selectedSlug
+      ? selectedSpecies[0]?.slug
+      : primaryRegion?.featuredSpeciesSlugs[0];
     if (featuredSpeciesSlug) {
       items.push({
         id: 'species',
         label: copy.nav.species,
-        href: buildExploreUrl(
-          `/species/${featuredSpeciesSlug}`,
-          {
-            ma: snapshot.plateModelAgeMa,
-            region: selectedSlug ?? primaryRegion?.slug,
-            locale,
-          },
-          { asOriginContext: true }
-        ),
+        href: storyHref(featuredSpeciesSlug, { region: selectedSlug ?? primaryRegion?.slug, locale }),
       });
     }
     items.push({
       id: 'fossil-record',
       label: copy.nav.fossilRecord,
-      href: buildExploreUrl(
-        '/fossil-record',
-        {
-          ma: snapshot.plateModelAgeMa,
-          region: selectedSlug ?? primaryRegion?.slug,
-          species: selectedSlug ? featuredSpeciesSlug : undefined,
-          locale,
-        },
-        { asOriginContext: true }
-      ),
+      href: specimenHref({
+        ma: snapshot.plateModelAgeMa,
+        region: selectedSlug ?? undefined,
+        species: selectedSlug ? featuredSpeciesSlug : undefined,
+        locale,
+      }),
     });
     items.push({
       id: 'about',
       label: copy.nav.about,
       href: buildExploreUrl('/about', {
         ma: snapshot.plateModelAgeMa,
-        region: selectedSlug ?? primaryRegion?.slug,
+        region: selectedSlug ?? undefined,
         locale,
       }),
     });
@@ -220,8 +187,8 @@ export default function AncientEarthMap() {
     (slug: string | null) => {
       if (slug === selectedSlug) return;
       const targetUrl = slug
-        ? buildExploreUrl('/', { ma: snapshot.plateModelAgeMa, region: slug, locale })
-        : buildExploreUrl('/', { ma: snapshot.plateModelAgeMa, locale });
+        ? mapHref({ ma: snapshot.plateModelAgeMa, region: slug, locale })
+        : mapHref({ ma: snapshot.plateModelAgeMa, locale });
       router.push(targetUrl, { scroll: false });
     },
     [router, selectedSlug, snapshot.plateModelAgeMa, locale]
@@ -616,7 +583,7 @@ export default function AncientEarthMap() {
         onOpenSources={() => setProvenanceOpen(true)}
         sourcesLabel={copy.controls.openProvenance}
         originMa={snapshot.plateModelAgeMa}
-        originRegion={selectedSlug ?? primaryRegion?.slug}
+        originRegion={selectedSlug ?? undefined}
       />
 
       {/* Desktop Telemetry / Model Reminder */}
@@ -638,7 +605,7 @@ export default function AncientEarthMap() {
         activeMa={snapshot.plateModelAgeMa}
         onSelectEpoch={(ma) => {
           setMobileSheetState('peek');
-          router.push(buildExploreUrl('/', { ma, locale }), { scroll: false });
+          router.push(mapHref({ ma, locale }), { scroll: false });
         }}
         hiddenOnMobile={Boolean(selectedRegion)}
         locale={locale}
@@ -737,7 +704,6 @@ export default function AncientEarthMap() {
           region={selectedRegion}
           species={selectedSpecies}
           mediaAssets={CONTENT_REGISTRY.mediaAssets}
-          snapshotMa={snapshot.plateModelAgeMa}
           locale={locale}
           onClose={clearSelection}
           onOpenSources={() => setProvenanceOpen(true)}
@@ -750,7 +716,6 @@ export default function AncientEarthMap() {
           region={selectedRegion}
           species={selectedSpecies}
           mediaAssets={CONTENT_REGISTRY.mediaAssets}
-          snapshotMa={snapshot.plateModelAgeMa}
           locale={locale}
           onClose={clearSelection}
           onSheetStateChange={setMobileSheetState}

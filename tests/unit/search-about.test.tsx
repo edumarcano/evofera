@@ -83,11 +83,11 @@ describe('Atlas Search index & SearchDialog', () => {
     expect(esMatch.species.some((item) => item.id === 'test-unknown-taxon')).toBe(true);
 
     const { rerender } = render(
-      <SpeciesCollectionCard species={unknownSpecies} locale="en" snapshotMa={70} />
+      <SpeciesCollectionCard species={unknownSpecies} locale="en" />
     );
     expect(screen.getByTestId('species-card-test-unknown-taxon').textContent).toContain('Unknown');
 
-    rerender(<SpeciesCollectionCard species={unknownSpecies} locale="es" snapshotMa={70} />);
+    rerender(<SpeciesCollectionCard species={unknownSpecies} locale="es" />);
     expect(screen.getByTestId('species-card-test-unknown-taxon').textContent).toContain(
       'Desconocido'
     );
@@ -174,3 +174,15 @@ describe('AboutDirectoryView', () => {
     expect(mediaSection).not.toContain('[object Object]');
   });
 });
+
+it.each(['ma=70&region=western-north-america', 'fromMa=230&locale=es'])(
+  'links About to a correctly dated Allosaurus from %s',
+  (query) => {
+    mockSearchParamsValue = query;
+    const { container } = render(<AboutDirectoryView />);
+    expect(container.querySelector('header a[href^="/species/"]')?.getAttribute('href')).toBe(
+      '/species/allosaurus-fragilis?fromMa=150&fromRegion=morrison-basin' +
+        (query.includes('locale=es') ? '&locale=es' : '')
+    );
+  }
+);
