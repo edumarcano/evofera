@@ -196,10 +196,6 @@ for (const locale of ['en', 'es']) {
       const detail = page.locator('main a[href^="' + prefix + '"]').last();
       await detail.click();
       await expect(page).toHaveURL(url => url.pathname.startsWith(prefix));
-      if (prefix === '/fossil-record' && info.project.name === 'mobile-touch') {
-        await page.getByTestId('mobile-fossil-sheet-toggle').click();
-        await page.getByTestId('mobile-fossil-sheet-toggle').click();
-      }
       await page.getByTestId('journey-return').click();
       await expect(detail).toBeFocused();
       await expect(selects.last()).toHaveValue('ankylosaurus-magniventris');

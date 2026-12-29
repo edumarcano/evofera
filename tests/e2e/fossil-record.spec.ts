@@ -2,7 +2,7 @@ import { readSection } from './reader';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
 
-test('navigates T. rex story into Fossil Record explorer, filters/switches specimens, toggles Macrostrat, and returns with context intact', async ({
+test('navigates T. rex story into Fossil Record explorer, filters/switches specimens, reads evidence, and returns with context intact', async ({
   page,
 }, testInfo) => {
   const isMobile = testInfo.project.name === 'mobile-touch';
@@ -25,58 +25,20 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
   await expect(page).toHaveURL(/species=tyrannosaurus-rex/);
   await expect(page).toHaveURL(/specimen=usnm-555000/);
 
-  const mapCanvas = page.locator('[data-testid="fossil-map-canvas"]');
-  await expect(mapCanvas).toBeVisible();
-  await expect(mapCanvas).toHaveAttribute('data-map-ready', 'true', { timeout: 15_000 });
-  await expect(page.getByTestId('fossil-map-fallback-notice')).toBeHidden();
-  await expect(page.locator('[data-testid="fossil-record-caveat"]')).toBeVisible();
-
-  // 3. Toggle Macrostrat overlay (visible on desktop and in mobile Peek state)
-  const macrostratBtn = page.locator('[data-testid="toggle-macrostrat-btn"]');
-  await expect(macrostratBtn).toBeVisible();
-  await expect(macrostratBtn).toHaveAttribute('aria-pressed', 'true');
-  await expect(mapCanvas).toHaveAttribute('data-macrostrat-visible', 'true');
-  await macrostratBtn.click();
-  await expect(macrostratBtn).toHaveAttribute('aria-pressed', 'false');
-  await expect(mapCanvas).toHaveAttribute('data-macrostrat-visible', 'false');
-  await macrostratBtn.click();
-  await expect(macrostratBtn).toHaveAttribute('aria-pressed', 'true');
-  await expect(mapCanvas).toHaveAttribute('data-macrostrat-visible', 'true');
-
-  if (isMobile) {
-    const sheet = page.locator('[data-testid="fossil-sheet-mobile"]');
-    await expect(sheet).toBeVisible();
-    await expect(sheet).toHaveAttribute('data-sheet-state', 'peek');
-
-    // Peek -> Half: filter & switch specimens
-    await page.click('[data-testid="mobile-fossil-sheet-toggle"]');
-    await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
-
-    await page.click('[data-testid="specimen-dir-fmnh-pr-2081"]');
-    await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
-
-    await page.click('[data-testid="filter-species-all"]');
-    await page.click('[data-testid="specimen-dir-amnh-5060"]');
-    await expect(page).toHaveURL(/specimen=amnh-5060/);
-
-    // Half -> Expanded: inspect all 4 tabs
-    await page.click('[data-testid="mobile-fossil-sheet-toggle"]');
-    await expect(sheet).toHaveAttribute('data-sheet-state', 'expanded');
-  } else {
-    // Desktop: switch to FMNH PR 2081 (1990), then All Taxa -> AMNH 5060 -> directory entry USNM V 2100
-    await page.click('[data-testid="specimen-dir-fmnh-pr-2081"]');
-    await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
-    await expect(page.locator('[data-testid="specimen-detail-sheet"]')).toContainText('FMNH PR 2081');
-    await expect(page.locator('[data-testid="specimen-detail-sheet"]')).not.toContainText('1987');
-
-    await page.click('[data-testid="filter-species-all"]');
-    await page.click('[data-testid="specimen-dir-amnh-5060"]');
-    await expect(page).toHaveURL(/specimen=amnh-5060/);
-  }
+  await expect(page.getByTestId('specimen-tabpanel-found')).toBeInViewport();
+  const choose = page.getByTestId('specimen-chooser');
+  await choose.selectOption('fmnh-pr-2081');
+  await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
+  await expect(page.getByTestId('specimen-detail-sheet')).toContainText('FMNH PR 2081');
+  await expect(page.getByTestId('specimen-detail-sheet')).not.toContainText('1987');
+  await expect(page.getByTestId('fossil-map-canvas')).toHaveCount(0);
+  await page.getByTestId('fossil-filter').selectOption('');
+  await page.getByTestId('specimen-dir-amnh-5060').click();
+  await expect(page).toHaveURL(/specimen=amnh-5060/);
 
   // Identical stored coordinates do not establish a shared public reference area.
   await expect(page.getByTestId('colocated-specimens-bar')).toHaveCount(0);
-  await page.getByTestId('specimen-dir-usnm-2100').click();
+  await choose.selectOption('usnm-2100');
   await expect(page).toHaveURL(/specimen=usnm-2100/);
   await expect(page.getByTestId('specimen-precision-badge')).toContainText('withheld');
 
@@ -145,11 +107,6 @@ test('navigates T. rex story into Fossil Record explorer, filters/switches speci
 for (const locale of ['en', 'es']) {
   test(`Sue retains readable sources without a published point in ${locale}`, async ({ page }, info) => {
     await page.goto('/fossil-record?species=tyrannosaurus-rex&specimen=fmnh-pr-2081&locale=' + locale);
-    if (info.project.name === 'mobile-touch') {
-      const toggle = page.getByTestId('mobile-fossil-sheet-toggle');
-      await toggle.click();
-      await toggle.click();
-    }
     await page.getByTestId('specimen-tab-sources').click();
     const sources = page.getByTestId('specimen-tabpanel-sources');
     await expect(sources).toContainText('Brochu');
@@ -170,6 +127,11 @@ for (const providerFailure of [null, 'style', 'overlay'] as const) {
             request.url().startsWith('https://tiles.macrostrat.org/carto/'))
         : page.waitForResponse('https://tiles.macrostrat.org/carto/**/*.png');
       await page.goto('/fossil-record?species=eoraptor-lunensis');
+      await page.getByTestId('fossil-browse-map').click();
+      const geology = page.getByTestId('toggle-macrostrat-btn');
+      await expect(geology).toHaveAttribute('aria-pressed', 'false');
+      await geology.click();
+      await expect(geology).toHaveAttribute('aria-pressed', 'true');
       expect((await worker).ok()).toBe(true);
       await tile;
       const map = page.getByTestId('fossil-map-canvas');
@@ -178,6 +140,12 @@ for (const providerFailure of [null, 'style', 'overlay'] as const) {
         visible: providerFailure === 'style',
       });
 
+      await expect(page.getByTestId('fossil-overlay-fallback-notice')).toBeVisible({
+        visible: providerFailure === 'overlay',
+      });
+      await expect(map).toHaveAttribute('data-macrostrat-visible', 'true');
+      await geology.click();
+      await expect(map).toHaveAttribute('data-macrostrat-visible', 'false');
       // The filter centers its single record. Only clicking the point should add its ID.
       await expect(page).not.toHaveURL(/specimen=/);
       await expect(async () => {
@@ -187,3 +155,40 @@ for (const providerFailure of [null, 'style', 'overlay'] as const) {
     });
   });
 }
+
+test('the collection has no default selection and every record opens directly', async ({ page }, info) => {
+  const locale = info.project.name === 'mobile-touch' ? 'es' : 'en';
+  await page.goto('/fossil-record?specimen=unknown&locale=' + locale);
+  const links = page.locator('[data-testid^="specimen-dir-"]');
+  await expect(links).toHaveCount(14);
+  await expect(page.getByTestId('specimen-detail-sheet')).toHaveCount(0);
+  const ids = await links.evaluateAll(items => items.map(item => item.getAttribute('data-testid')!.slice(13)));
+  const areas = ['amnh-5895', 'amnh-5214', 'pvsj-512', 'usnm-4934', 'nhmuk-pv-r36730'];
+  for (const id of ids) {
+    await page.goto('/fossil-record?specimen=' + id + '&locale=' + locale);
+    await expect(page.getByTestId('specimen-chooser')).toHaveValue(id);
+    await expect(page.getByTestId('specimen-tabpanel-found')).toBeInViewport();
+    if (areas.includes(id)) await expect(page.getByTestId('fossil-map-canvas')).toBeVisible();
+    else await expect(page.getByTestId('fossil-map-canvas')).toHaveCount(0);
+    await page.getByTestId('specimen-tab-sources').click();
+    await expect(page.getByTestId('specimen-tabpanel-sources')).toBeVisible();
+  }
+});
+
+test('return from a supporting story restores the record, panel and geology', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/fossil-record?specimen=amnh-5895&locale=es');
+  const geology = page.getByTestId('toggle-macrostrat-btn');
+  await expect(geology).toHaveAttribute('aria-label', 'Geología Macrostrat');
+  await geology.click();
+  await page.getByTestId('specimen-tab-reveals').click();
+  const story = page.getByTestId('specimen-story-link-ankylosaurus-magniventris');
+  await story.click();
+  await expect(page.getByTestId('story-chapter-piecing-together-a-rare-giant')).toBeVisible();
+  await page.getByTestId('journey-return').click();
+  await expect(story).toBeFocused();
+  await expect(geology).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('specimen-chooser').selectOption('amnh-5214');
+  await expect(page.getByTestId('specimen-tabpanel-found')).toBeVisible();
+  await expect(geology).toHaveAttribute('aria-pressed', 'true');
+});

@@ -73,11 +73,8 @@ for (const locale of ['en', 'es']) {
   for (const action of ['back-to-story-link', 'specimen-story-link-allosaurus-fragilis']) {
     test(`${action} follows the changed Fossils filter in ${locale}`, async ({ page }, info) => {
       await page.goto('/fossil-record?fromMa=70&fromRegion=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000' + suffix);
-      if (info.project.name === 'mobile-touch') {
-        await page.getByTestId('mobile-fossil-sheet-toggle').click();
-        await page.getByTestId('mobile-fossil-sheet-toggle').click();
-      }
-      await page.getByTestId('filter-species-allosaurus-fragilis').click();
+      await page.getByTestId('fossil-filter').selectOption('allosaurus-fragilis');
+      await page.getByTestId('specimen-dir-usnm-4734').click();
       await expect(page).toHaveURL(/specimen=usnm-4734/);
       await page.getByTestId('specimen-tab-reveals').click();
       await expect(page.getByTestId(action)).toHaveAttribute('href', allosaurus.replace(suffix || /$/, '&section=neotype-and-allosaurus-species' + suffix));
@@ -303,12 +300,7 @@ test('restores a keyboard caller across a fossil visit and language change', asy
   await expect(page).toHaveURL(/specimen=amnh-5895/);
   await page.getByTestId('locale-btn-es').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  if (info.project.name === 'mobile-touch') {
-    const toggle = page.getByTestId('mobile-fossil-sheet-toggle');
-    await toggle.click();
-    await toggle.click();
-  }
-  await page.getByTestId('specimen-dir-amnh-5214').click();
+  await page.getByTestId('specimen-chooser').selectOption('amnh-5214');
   await expect(page).toHaveURL(/specimen=amnh-5214/);
   await back.click();
   await expect(page).toHaveURL(/species\/ankylosaurus-magniventris\?.*locale=es/);

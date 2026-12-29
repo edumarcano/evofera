@@ -177,14 +177,7 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page).toHaveURL(/specimen=fmnh-pr-2081/);
   await expect(page).toHaveURL(/locale=es/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.locator('[data-testid="toggle-macrostrat-btn"]')).toHaveAttribute(
-    'aria-label',
-    'Geología Macrostrat'
-  );
-  if (isMobile) {
-    await page.click('[data-testid="mobile-fossil-sheet-toggle"]');
-    await page.click('[data-testid="mobile-fossil-sheet-toggle"]');
-  }
+  await expect(page.getByTestId('fossil-map-canvas')).toHaveCount(0);
   await expect(page.locator('[data-testid="specimen-tab-found"]')).toContainText('Qué se encontró');
   await assertLayoutAndTargets(page, isMobile);
 
