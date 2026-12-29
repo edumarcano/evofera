@@ -4,16 +4,15 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, BookOpen, ExternalLink, Layers, ShieldCheck } from 'lucide-react';
-import { exhibitionHref, mapHref, resolveMapContext, specimenHref, storyHref } from '@/lib/state/destinations';
-import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
+import { mapHref, resolveMapContext } from '@/lib/state/destinations';
+import { parseExploreState } from '@/lib/state/explore-url';
 import {
   CONTENT_REGISTRY,
-  getRegionsForSnapshot,
   type ContentRegistry,
 } from '@/content/registry';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { SiteHeader, type NavLinkItem } from '@/components/layout/SiteHeader';
-import { ProvenanceModal } from '@/components/map/ProvenanceModal';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import {
   ConceptIllustrationBadge,
   EvidenceBadge,
@@ -32,62 +31,15 @@ export function AboutDirectoryView({
   const copy = getUiCopy(locale);
 
   const { snapshot, region } = resolveMapContext(searchParams, registry);
-  const [provenanceOpen, setProvenanceOpen] = useState(false);
+  const [sourceSnapshot, setSourceSnapshot] = useState<typeof snapshot>();
   const target = { ma: snapshot.plateModelAgeMa, region: region?.slug, locale };
   const backToMapHref = mapHref({ ...target, registry });
-  const primaryRegionSlug = region?.slug ?? getRegionsForSnapshot(snapshot.id, registry)[0]?.slug;
-  const primarySpeciesSlug = registry.speciesSummaries[0]?.slug;
-
-  const navLinks: NavLinkItem[] = [
-    {
-      id: 'explore',
-      label: copy.nav.explore,
-      href: backToMapHref,
-    },
-    ...(primaryRegionSlug
-      ? [
-          {
-            id: 'ecosystems' as const,
-            label: copy.nav.ecosystems,
-            href: exhibitionHref(primaryRegionSlug, locale, registry),
-          },
-        ]
-      : []),
-    ...(primarySpeciesSlug
-      ? [
-          {
-            id: 'species' as const,
-            label: copy.nav.species,
-            href: storyHref(primarySpeciesSlug, { region: region?.slug, locale, registry }),
-          },
-        ]
-      : []),
-    {
-      id: 'fossil-record',
-      label: copy.nav.fossilRecord,
-      href: specimenHref({ ...target, registry }),
-    },
-    {
-      id: 'about',
-      label: copy.nav.about,
-      href: buildExploreUrl('/about', target),
-      active: true,
-    },
-  ];
 
   return (
     <div className="min-h-dvh overflow-x-clip bg-[#08181a] text-[#F5F1E9]">
-      <SiteHeader
-        locale={locale}
-        eraBadge={copy.about.shortBadge}
-        navLinks={navLinks}
-        onOpenSources={() => setProvenanceOpen(true)}
-        sourcesLabel={copy.controls.openProvenance}
-        originMa={snapshot.plateModelAgeMa}
-        originRegion={region?.slug}
-      />
+      <SiteHeader locale={locale} homeMa={70} />
 
-      <main className="mx-auto max-w-5xl px-4 pt-32 pb-16 sm:px-6 md:pt-24">
+      <main className="mx-auto max-w-5xl px-4 pt-[calc(var(--header-height)+1rem)] pb-16 sm:px-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href={backToMapHref}
@@ -153,6 +105,7 @@ export function AboutDirectoryView({
                   <h3 className="font-display text-xl font-semibold text-[#113536]">
                     {resolveText(snap.title, locale)}
                   </h3>
+                  <MapSourcesButton locale={locale} snapshot={snap} onOpen={() => setSourceSnapshot(snap)} />
                   <Link
                     href={mapHref({ ma: snap.plateModelAgeMa, locale, registry })}
                     className="inline-flex min-h-11 items-center rounded-full border border-[#275653] bg-[#113536] px-3.5 text-xs font-semibold text-[#F5F1E9] hover:border-[#B58C4F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
@@ -293,9 +246,9 @@ export function AboutDirectoryView({
       </main>
 
       <ProvenanceModal
-        open={provenanceOpen}
-        onClose={() => setProvenanceOpen(false)}
-        snapshot={snapshot}
+        open={Boolean(sourceSnapshot)}
+        onClose={() => setSourceSnapshot(undefined)}
+        snapshot={sourceSnapshot ?? snapshot}
         locale={locale}
       />
     </div>

@@ -16,7 +16,6 @@ export interface UiCopy {
     subtitle: string;
   };
   localeSwitcher: {
-    switchLabel: string;
     enLabel: string;
     esLabel: string;
     enAria: string;
@@ -24,7 +23,7 @@ export interface UiCopy {
   };
   nav: {
     explore: LocalizedText;
-    ecosystems: LocalizedText;
+    regions: LocalizedText;
     species: LocalizedText;
     fossilRecord: LocalizedText;
     about: LocalizedText;
@@ -36,13 +35,6 @@ export interface UiCopy {
     openMenu: string;
     closeMenu: string;
     compactSources: string;
-    sourcesAria: string;
-  };
-  snapshot: {
-    eraBadge: string;
-    modelAgePill: string;
-    modelReconstructionSuffix: string;
-    collectionContextNote: string;
   };
   controls: {
     zoomIn: string;
@@ -327,7 +319,6 @@ export interface UiCopy {
   };
   about: {
     eyebrow: string;
-    shortBadge: string;
     title: string;
     intro: string;
     backToMap: string;
@@ -347,9 +338,9 @@ export interface UiCopy {
 
 const SHARED_NAV: UiCopy['nav'] = {
   explore: { en: 'Ancient Earth', es: 'Tierra Antigua' },
-  ecosystems: { en: 'Ecosystems', es: 'Ecosistemas' },
+  regions: { en: 'Regions', es: 'Regiones' },
   species: { en: 'Species', es: 'Especies' },
-  fossilRecord: { en: 'Fossil Record', es: 'Registro Fósil' },
+  fossilRecord: { en: 'Fossils', es: 'Fósiles' },
   about: { en: 'About', es: 'Acerca de' },
 };
 
@@ -366,7 +357,6 @@ export const uiCopyEn: UiCopy = {
     subtitle: 'Ancient Earth Atlas',
   },
   localeSwitcher: {
-    switchLabel: 'Language',
     enLabel: 'EN',
     esLabel: 'ES',
     enAria: 'Switch language to English',
@@ -380,13 +370,6 @@ export const uiCopyEn: UiCopy = {
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
     compactSources: 'Sources',
-    sourcesAria: 'Data & Limitations',
-  },
-  snapshot: {
-    eraBadge: 'Late Cretaceous · Maastrichtian',
-    modelAgePill: '~70 Ma Reconstruction',
-    modelReconstructionSuffix: 'Ma Reconstruction',
-    collectionContextNote: 'Western North America context: 68–66 Ma faunas',
   },
   controls: {
     zoomIn: 'Zoom in map',
@@ -684,7 +667,6 @@ export const uiCopyEn: UiCopy = {
   },
   about: {
     eyebrow: 'Scientific Provenance & Methodology',
-    shortBadge: 'Provenance Directory',
     title: 'Sources, Licensing & Evidence Standards',
     intro:
       'Evofera separates legal media licensing from scientific reliability, grounds claims in peer-reviewed literature and museum catalogs, and discloses model uncertainty openly.',
@@ -722,7 +704,6 @@ export const uiCopyEs: UiCopy = {
     subtitle: 'Atlas de la Tierra Antigua',
   },
   localeSwitcher: {
-    switchLabel: 'Idioma',
     enLabel: 'EN',
     esLabel: 'ES',
     enAria: 'Cambiar idioma a inglés',
@@ -736,13 +717,6 @@ export const uiCopyEs: UiCopy = {
     openMenu: 'Abrir menú de navegación',
     closeMenu: 'Cerrar menú de navegación',
     compactSources: 'Fuentes',
-    sourcesAria: 'Datos y limitaciones',
-  },
-  snapshot: {
-    eraBadge: 'Cretácico Tardío · Maastrichtiense',
-    modelAgePill: 'Reconstrucción ~70 Ma',
-    modelReconstructionSuffix: 'Ma (Reconstrucción)',
-    collectionContextNote: 'Contexto de Norteamérica occidental: faunas de 68–66 Ma',
   },
   controls: {
     zoomIn: 'Acercar mapa',
@@ -1043,7 +1017,6 @@ export const uiCopyEs: UiCopy = {
   },
   about: {
     eyebrow: 'Procedencia científica y metodología',
-    shortBadge: 'Directorio de procedencia',
     title: 'Fuentes, licencias y estándares de evidencia',
     intro:
       'Evofera separa las licencias legales de los medios de su confiabilidad científica, fundamenta cada afirmación en literatura revisada por pares y catálogos de museos, y expone abiertamente la incertidumbre de los modelos.',

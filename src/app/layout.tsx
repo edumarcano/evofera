@@ -20,7 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Evofera · Interactive Prehistoric Earth Atlas',
   description:
-    'Interactive 2D Equal Earth Late Cretaceous paleomap and Western North America dinosaur collection grounded in PALEOMAP PaleoDEM, PaleoCoastlines, and peer-reviewed paleobiology.',
+    'Explore ancient Earth across the Triassic, Jurassic and Cretaceous through interactive maps, dinosaur stories and fossil evidence.',
 };
 
 export const viewport: Viewport = {
