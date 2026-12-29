@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import * as presentation from '@/content/specimen-presentation';
+import { FossilRecordMap } from '@/components/fossil/FossilRecordMap';
+import { act, cleanup, waitFor, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CONTENT_REGISTRY, getSpecimenById, getSpeciesBySlug } from '@/content/registry';
 import {
@@ -8,6 +10,27 @@ import {
 } from '@/components/fossil/specimen-geo';
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
 import { FossilRecordView } from '@/components/fossil/FossilRecordView';
+
+const map = vi.hoisted(() => ({
+  on: vi.fn(),
+  addSource: vi.fn(),
+  getSource: vi.fn(),
+  getLayer: vi.fn(),
+  getStyle: vi.fn(),
+  addLayer: vi.fn(),
+  getZoom: () => 2,
+  easeTo: vi.fn(),
+  setPaintProperty: vi.fn(),
+  stop: vi.fn(),
+  remove: vi.fn(),
+}));
+
+vi.mock('maplibre-gl', () => ({
+  setWorkerUrl: vi.fn(),
+  Map: class {
+    constructor() { return map; }
+  },
+}));
 
 const initialQuery = 'fromMa=70&fromRegion=western-north-america&species=tyrannosaurus-rex&specimen=usnm-555000';
 let query = initialQuery;
@@ -25,68 +48,118 @@ vi.mock('next/navigation', () => ({
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   query = initialQuery;
   replaceMock.mockReset();
 });
 
 describe('Fossil specimen GeoJSON and co-location helpers', () => {
-  it('converts verified specimens into GeoJSON Point features with precision metadata', () => {
-    const geojson = specimensToGeoJson(CONTENT_REGISTRY.specimens);
-    expect(geojson.type).toBe('FeatureCollection');
-    const mappedSpecimens = CONTENT_REGISTRY.specimens.filter(
-      (s) => s.localityPrecision !== 'unmapped' && Boolean(s.coordinatesLonLat)
-    );
-    expect(geojson.features).toHaveLength(mappedSpecimens.length);
-
-    const sue = geojson.features.find((f) => f.properties.id === 'fmnh-pr-2081');
-    expect(sue?.geometry).toEqual({
-      type: 'Point',
-      coordinates: [-101.66, 44.98],
-    });
-    expect(sue?.properties.localityPrecision).toBe('county');
-    expect(sue?.properties.catalogNumber).toBe('FMNH PR 2081');
+  it('omits Sue and unreviewed records even with plausible coordinates', () => {
+    const sue = getSpecimenById('fmnh-pr-2081')!;
+    expect(specimensToGeoJson([sue, { ...sue, id: 'unreviewed' }]).features).toEqual([]);
   });
 
-  it('groups co-located county and formation centroid specimens without falsifying coordinates', () => {
-    const amnh = getSpecimenById('amnh-5060');
-    expect(amnh).toBeDefined();
-    const colocated = findColocatedSpecimens(amnh!, CONTENT_REGISTRY.specimens);
-    expect([...colocated.map((s) => s.id)].sort()).toEqual(['amnh-5060', 'usnm-2100']);
+  it('exports approved coordinates with the reviewed precision', () => {
+    const approved = getSpecimenById('amnh-5895')!;
+    const geojson = specimensToGeoJson(CONTENT_REGISTRY.specimens);
+    expect(geojson.type).toBe('FeatureCollection');
+    expect(geojson.features.find((f) => f.properties.id === approved.id)).toMatchObject({
+      geometry: { type: 'Point', coordinates: approved.coordinatesLonLat },
+      properties: { localityPrecision: 'county', catalogNumber: approved.catalogNumber },
+    });
+    expect(geojson.features.map((f) => f.properties.id)).toEqual(
+      CONTENT_REGISTRY.specimens.filter((s) => presentation.locationFor(s).kind === 'reference')
+        .map((s) => s.id)
+    );
+  });
 
-    const pvsj407 = getSpecimenById('pvsj-407');
-    const pvsj512 = getSpecimenById('pvsj-512');
-    expect(pvsj407).toBeDefined();
-    expect(pvsj512?.coordinatesLonLat).toEqual([-68.905, -31.101]);
-    expect(
-      findColocatedSpecimens(pvsj407!, CONTENT_REGISTRY.specimens).map((s) => s.id)
-    ).toEqual(['pvsj-407']);
+  it('groups only reviewed neighbors and lets the reader switch between them', () => {
+    const first = getSpecimenById('amnh-5895')!;
+    const second = { ...first, id: 'reviewed-neighbor', catalogNumber: 'Test 2' };
+    const unknown = { ...first, id: 'unreviewed' };
+    const records = [first, second, unknown, getSpecimenById('pvsj-512')!];
+    const actual = presentation.locationFor;
+    vi.spyOn(presentation, 'locationFor').mockImplementation((s) =>
+      s === second ? actual(first) : actual(s)
+    );
+    const colocated = findColocatedSpecimens(first, records);
+    expect(colocated).toEqual([first, second]);
+    expect(findColocatedSpecimens(unknown, records)).toEqual([]);
+    const onSelectSpecimen = vi.fn();
+    render(<SpecimenDetailTabs specimen={first} colocatedSpecimens={colocated} onSelectSpecimen={onSelectSpecimen} />);
+    expect(screen.getByText('County reference area')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('select-colocated-reviewed-neighbor'));
+    expect(onSelectSpecimen).toHaveBeenCalledWith(second.id);
+    fireEvent.click(screen.getByTestId('specimen-tab-sources'));
+    expect(screen.getByText(first.coordinatesLonLat!.map((v) => v.toFixed(2)).join(', '))).toBeTruthy();
+  });
+});
+
+describe('FossilRecordMap', () => {
+  it('gates initial and subsequent centering, stale clicks and marker highlighting', async () => {
+    const approved = getSpecimenById('amnh-5895')!;
+    const unknown = { ...approved, id: 'unreviewed' };
+    const sue = getSpecimenById('fmnh-pr-2081')!;
+    const onSelectSpecimen = vi.fn();
+    const props = {
+      specimens: [unknown, sue, approved], onSelectSpecimen,
+      showMacrostrat: false, onToggleMacrostrat: vi.fn(),
+    };
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    map.on.mockClear();
+    const view = render(<FossilRecordMap {...props} selectedSpecimenId={unknown.id} />);
+    await waitFor(() => expect(map.on).toHaveBeenCalledWith('style.load', expect.any(Function)));
+    const handler = (event: string, layer?: string) =>
+      map.on.mock.calls.find(([name, id]) => name === event && (!layer || id === layer))!.at(-1);
+    act(() => handler('style.load')());
+    expect(map.easeTo).not.toHaveBeenCalled();
+    expect(map.addSource).toHaveBeenCalledWith('specimens', expect.objectContaining({
+      cluster: true, data: specimensToGeoJson([approved]),
+    }));
+    const click = (id: string) =>
+      handler('click', 'specimen-points')({ features: [{ properties: { id } }] });
+    click(unknown.id);
+    click(sue.id);
+    expect(onSelectSpecimen).not.toHaveBeenCalled();
+    click(approved.id);
+    expect(onSelectSpecimen).toHaveBeenCalledWith(approved.id);
+
+    map.getLayer.mockReturnValue(true);
+    view.rerender(<FossilRecordMap {...props} selectedSpecimenId={approved.id} />);
+    expect(map.easeTo).toHaveBeenCalledWith(expect.objectContaining({ center: approved.coordinatesLonLat }));
+    view.rerender(<FossilRecordMap {...props} selectedSpecimenId={sue.id} />);
+    expect(map.stop).toHaveBeenCalledOnce();
+    expect(map.easeTo).toHaveBeenCalledOnce();
+    expect(map.setPaintProperty).toHaveBeenLastCalledWith('specimen-points', 'circle-radius',
+      ['case', ['==', ['get', 'id'], ''], 10, 7.5]);
+    view.rerender(<FossilRecordMap {...props} selectedSpecimenId={approved.id} />);
+    expect(map.easeTo).toHaveBeenCalledTimes(2);
+    map.getLayer.mockReset();
   });
 });
 
 describe('SpecimenDetailTabs', () => {
-  it('supports 4-tab click and ArrowLeft/ArrowRight keyboard navigation with county precision badge', () => {
-    const usnm2100 = getSpecimenById('usnm-2100')!;
-    const amnh5060 = getSpecimenById('amnh-5060')!;
-    const onSelectSpecimen = vi.fn();
+  it.each(['en', 'es'] as const)('keeps Sue and her sources available without a map point in %s', (locale) => {
+    const sue = getSpecimenById('fmnh-pr-2081')!;
+    render(<SpecimenDetailTabs specimen={sue} locale={locale} />);
+    expect(screen.getByTestId('specimen-precision-badge').dataset.localityPrecision).toBe('withheld');
+    fireEvent.click(screen.getByTestId('specimen-tab-sources'));
+    const panel = screen.getByTestId('specimen-tabpanel-sources');
+    expect(panel.textContent).toContain(presentation.specimenPresentation(sue, locale).status);
+    expect(panel.textContent).not.toContain('-101.66, 44.98');
+    expect(panel.querySelector('a')).toBeTruthy();
+  });
 
+  it('supports 4-tab click and ArrowLeft/ArrowRight keyboard navigation', () => {
+    const usnm2100 = getSpecimenById('usnm-2100')!;
     render(
       <SpecimenDetailTabs
         specimen={usnm2100}
         species={getSpeciesBySlug(usnm2100.speciesSlug)}
-        colocatedSpecimens={[usnm2100, amnh5060]}
-        onSelectSpecimen={onSelectSpecimen}
         originRegion="western-north-america"
       />
     );
-
-    expect(screen.getByTestId('specimen-precision-badge').getAttribute('data-locality-precision')).toBe(
-      'county'
-    );
-    expect(screen.getByText('County Centroid (Exact site withheld)')).toBeTruthy();
-
-    // Co-located switcher allows selecting AMNH 5060 directly
-    fireEvent.click(screen.getByTestId('select-colocated-amnh-5060'));
-    expect(onSelectSpecimen).toHaveBeenCalledWith('amnh-5060');
 
     // Tab 1: What was found (panel is focusable via tabIndex=0)
     const foundPanel = screen.getByTestId('specimen-tabpanel-found');
@@ -156,7 +229,7 @@ describe('FossilRecordView', () => {
   it('renders URL-synced specimen explorer, Macrostrat toggle, species filter, and return links', async () => {
     render(<FossilRecordView />);
 
-    expect(screen.getByTestId('fossil-record-caveat')).toBeTruthy();
+    expect(screen.getByTestId('fossil-record-caveat').textContent).toContain('No map points');
     expect(screen.getByRole('heading', { level: 2, name: /USNM PAL 555000/ })).toBeTruthy();
 
     // Return-context URLs

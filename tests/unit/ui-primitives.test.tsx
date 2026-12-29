@@ -57,13 +57,17 @@ describe('UI provenance primitives and header', () => {
   it('renders separate legal license and scientific status tags without conflating them', () => {
     render(
       <ProvenanceTag
-        isConceptIllustration={true}
-        legalRights={SAMPLE_RIGHTS}
-        scientificEvaluation={SAMPLE_EVAL}
+        asset={{
+          id: 'unknown-art',
+          isConceptIllustration: true,
+          legalRights: SAMPLE_RIGHTS,
+          scientificEvaluation: SAMPLE_EVAL,
+        }}
       />
     );
 
     expect(screen.getByText('Concept Illustration')).toBeTruthy();
+    expect(screen.getByText('Image').getAttribute('data-needs-review')).toBe('true');
     expect(screen.getByText('Inferred')).toBeTruthy();
     expect(screen.getByText('Provisional')).toBeTruthy();
     expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
@@ -75,9 +79,12 @@ describe('UI provenance primitives and header', () => {
 
     render(
       <ProvenanceTag
-        isConceptIllustration={true}
-        legalRights={SAMPLE_RIGHTS}
-        scientificEvaluation={SAMPLE_EVAL}
+        asset={{
+          id: 'unknown-art',
+          isConceptIllustration: true,
+          legalRights: SAMPLE_RIGHTS,
+          scientificEvaluation: SAMPLE_EVAL,
+        }}
         locale="es"
       />
     );
@@ -103,10 +110,13 @@ describe('UI provenance primitives and header', () => {
   it('supports compact mode and non-concept verified assets', () => {
     render(
       <ProvenanceTag
-        isConceptIllustration={false}
         compact={true}
-        legalRights={SAMPLE_RIGHTS}
-        scientificEvaluation={{ ...SAMPLE_EVAL, status: 'observed', verificationState: 'verified' }}
+        asset={{
+          id: 'unknown-photo',
+          isConceptIllustration: false,
+          legalRights: SAMPLE_RIGHTS,
+          scientificEvaluation: { ...SAMPLE_EVAL, status: 'observed', verificationState: 'verified' },
+        }}
       />
     );
 
@@ -227,6 +237,7 @@ describe('UI provenance primitives and header', () => {
     );
 
     expect(screen.getByText('Tyrannosaurus rex')).toBeTruthy();
+    expect(screen.getByText('AI-generated illustration')).toBeTruthy();
     expect(screen.getByText('Concept Illustration')).toBeTruthy();
     expect(screen.getByText('License: CC BY 4.0')).toBeTruthy();
     expect(screen.queryByText(/Key trait:/)).toBeNull();

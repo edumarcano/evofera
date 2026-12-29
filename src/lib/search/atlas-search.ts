@@ -1,3 +1,4 @@
+import { specimenPresentation } from '@/content/specimen-presentation';
 import type { LocaleCode, LocalizedText } from '@/lib/schemas/science';
 import { exhibitionHref, mapHref, specimenHref, storyHref } from '@/lib/state/destinations';
 import { resolveText, uiCopyEn } from '@/content/locales/en';
@@ -119,6 +120,8 @@ export function searchAtlasContent(
       matches([
         spec.catalogNumber,
         spec.nickname,
+        specimenPresentation(spec, 'en').title,
+        specimenPresentation(spec, 'es').title,
         spec.formation,
         ...textVariants(spec.localityLabel),
         spec.repository,
@@ -127,11 +130,12 @@ export function searchAtlasContent(
       ])
     )
     .map((spec) => {
+      const display = specimenPresentation(spec, locale);
       return {
         id: spec.id,
         group: 'specimens',
         title: `${spec.catalogNumber}${spec.nickname ? ` · "${spec.nickname}"` : ''}`,
-        subtitle: `${spec.formation} · ${resolveText(spec.localityLabel, locale)}`,
+        subtitle: `${display.formation} · ${display.status}`,
         href: specimenHref({
           species: spec.speciesSlug,
           specimen: spec.id,

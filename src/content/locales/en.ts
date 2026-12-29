@@ -215,7 +215,6 @@ export interface UiCopy {
       scaleUpperRangeLabel: string;
       studyMethodsToggle: string;
       detailedStageNotesToggle: string;
-      approximateLocation: string;
       uncertainDebateLabel: string;
       revealTapHint: string;
       revealHideHint: string;
@@ -248,6 +247,7 @@ export interface UiCopy {
     eyebrow: string;
     title: string;
     caveat: string;
+    noLocations: string;
     filterHeading: string;
     filterAll: string;
     macrostratLabel: string;
@@ -281,12 +281,6 @@ export interface UiCopy {
       reveals: string;
       sources: string;
     };
-    precisionLabels: {
-      county: string;
-      formation: string;
-      verified_site: string;
-      unmapped: string;
-    };
     fields: {
       repository: string;
       formation: string;
@@ -294,6 +288,7 @@ export interface UiCopy {
       ageRange: string;
       coordinates: string;
       coordinatesUnavailable: string;
+      sourceMapNote: string;
       precision: string;
     };
   };
@@ -545,7 +540,7 @@ export const uiCopyEn: UiCopy = {
       nextHeading: 'What to explore next',
       nextSubtitle: 'Keep following the evidence across species and museum localities.',
       exploreFossilRecord: 'Explore Fossil Record',
-      exploreFossilRecordDesc: 'Inspect curated museum specimens on a modern map.',
+      exploreFossilRecordDesc: 'Explore museum specimens and their sources.',
     },
     widgets: {
       illustrativeComparison: 'Illustrative comparison',
@@ -553,7 +548,6 @@ export const uiCopyEn: UiCopy = {
       scaleUpperRangeLabel: 'upper estimate',
       studyMethodsToggle: 'Study methods & raw values',
       detailedStageNotesToggle: 'Detailed stage notes',
-      approximateLocation: 'Approximate location · see Fossil Map',
       uncertainDebateLabel: 'Active debate / uncertain assignment',
       revealTapHint: 'Tap to reveal',
       revealHideHint: 'Tap to hide',
@@ -585,18 +579,19 @@ export const uiCopyEn: UiCopy = {
   fossilRecord: {
     eyebrow: 'Modern Locality & Museum Explorer',
     title: 'Evofera Fossil Record',
+    noLocations: 'No map points for these specimens. See each record for locality details and sources.',
     caveat:
-      'Coordinates show modern museum and county/formation discovery localities—not ancient prehistoric habitats or single-bed coexistence.',
+      'Points mark county or formation reference areas on a modern map. They do not identify exact dig sites or show which animals lived together.',
     filterHeading: 'Filter by Species',
     filterAll: 'All Taxa',
     macrostratLabel: 'Macrostrat Geology',
     macrostratAttribution:
       'Basemap © OpenFreeMap / OpenMapTiles / OSM · Geology © Macrostrat, CC BY 4.0',
-    directoryHeading: 'Verified Specimens',
-    colocatedHeading: 'Co-located County Centroid Records',
+    directoryHeading: 'Specimens',
+    colocatedHeading: 'Shared reference area',
     colocatedNotice:
-      'Multiple specimens share this county centroid where exact quarry coordinates are withheld.',
-    inspectSpecimenCta: 'Inspect on Fossil Record Map',
+      'These records share a map point. Their exact discovery sites may differ.',
+    inspectSpecimenCta: 'Inspect specimen',
     readSpeciesStoryCta: 'Read Species Story',
     backToStory: 'Back to Species Story',
     backToRegion: 'Back to Region',
@@ -623,20 +618,15 @@ export const uiCopyEn: UiCopy = {
       reveals: 'What it reveals',
       sources: 'Locality & Sources',
     },
-    precisionLabels: {
-      county: 'County Centroid (Exact site withheld)',
-      formation: 'Formation Centroid',
-      verified_site: 'Verified Locality',
-      unmapped: 'Unmapped',
-    },
     fields: {
       repository: 'Repository',
       formation: 'Geological Formation',
       locality: 'Discovery Locality',
       ageRange: 'Stratigraphic Window',
       coordinates: 'Mapped Coordinates (Lon, Lat)',
-      coordinatesUnavailable: 'Coordinates unavailable',
-      precision: 'Locality Precision',
+      coordinatesUnavailable: 'No coordinates shown',
+      sourceMapNote: 'The original notes below may describe a map point. It is withheld from the current map pending verification.',
+      precision: 'Map status',
     },
   },
   timeline: {
@@ -683,12 +673,12 @@ export const uiCopyEn: UiCopy = {
       },
       {
         title: 'Locality Precision & Non-Invention',
-        body: 'Modern specimen coordinates use county or formation centroids when exact quarry GPS is restricted, never conflate museum composites with single skeletons, and never elevate contested hypotheses to settled fact.',
+        body: 'Map points indicate general areas only. We distinguish composite mounts from individual skeletons and identify debated interpretations.',
       },
     ],
     snapshotsHeading: 'PALEOMAP Reconstructions & Cartographic Datasets',
     mediaHeading: 'Visual Media Provenance & Concept Disclosures',
-    specimensHeading: 'Verified Museum Specimen Repositories',
+    specimensHeading: 'Repositories',
     openMapPrefix: 'Open',
     openMapSuffix: 'Ma Map',
   },
@@ -895,7 +885,7 @@ export const uiCopyEs: UiCopy = {
       nextHeading: 'Qué explorar después',
       nextSubtitle: 'Sigue la evidencia entre especies y localidades de museo.',
       exploreFossilRecord: 'Explorar registro fósil',
-      exploreFossilRecordDesc: 'Inspecciona especímenes de museo en un mapa moderno.',
+      exploreFossilRecordDesc: 'Explora especímenes de museo y sus fuentes.',
     },
     widgets: {
       illustrativeComparison: 'Comparación ilustrativa',
@@ -903,7 +893,6 @@ export const uiCopyEs: UiCopy = {
       scaleUpperRangeLabel: 'estimación superior',
       studyMethodsToggle: 'Métodos de estudio y valores',
       detailedStageNotesToggle: 'Notas detalladas por etapa',
-      approximateLocation: 'Ubicación aproximada · ver Mapa fósil',
       uncertainDebateLabel: 'Debate activo / asignación incierta',
       revealTapHint: 'Toca para descubrir',
       revealHideHint: 'Toca para ocultar',
@@ -935,18 +924,19 @@ export const uiCopyEs: UiCopy = {
   fossilRecord: {
     eyebrow: 'Explorador moderno de localidades y museos',
     title: 'Registro Fósil de Evofera',
+    noLocations: 'Sin puntos en el mapa para estos especímenes. Consulta la localidad y las fuentes en cada ficha.',
     caveat:
-      'Las coordenadas muestran museos y localidades modernas de hallazgo (condado o formación), no hábitats prehistóricos antiguos ni coexistencia en un mismo estrato.',
+      'Los puntos señalan áreas de referencia de condados o formaciones en un mapa moderno. No indican yacimientos exactos ni qué animales convivieron.',
     filterHeading: 'Filtrar por especie',
     filterAll: 'Todos los taxones',
     macrostratLabel: 'Geología Macrostrat',
     macrostratAttribution:
       'Mapa base © OpenFreeMap / OpenMapTiles / OSM · Geología © Macrostrat, CC BY 4.0',
-    directoryHeading: 'Especímenes verificados',
-    colocatedHeading: 'Registros en el mismo centroide de condado',
+    directoryHeading: 'Especímenes',
+    colocatedHeading: 'Área de referencia compartida',
     colocatedNotice:
-      'Múltiples especímenes comparten este centroide de condado cuando las coordenadas exactas del yacimiento están restringidas.',
-    inspectSpecimenCta: 'Inspeccionar en el mapa de registro fósil',
+      'Estas fichas comparten un punto en el mapa. Los lugares exactos de hallazgo pueden variar.',
+    inspectSpecimenCta: 'Ver espécimen',
     readSpeciesStoryCta: 'Leer historia de la especie',
     backToStory: 'Volver a la historia',
     backToRegion: 'Volver a la región',
@@ -973,20 +963,15 @@ export const uiCopyEs: UiCopy = {
       reveals: 'Qué revela',
       sources: 'Localidad y fuentes',
     },
-    precisionLabels: {
-      county: 'Centroide de condado (sitio exacto reservado)',
-      formation: 'Centroide de formación',
-      verified_site: 'Localidad verificada',
-      unmapped: 'Sin ubicación en el mapa',
-    },
     fields: {
       repository: 'Repositorio',
       formation: 'Formación geológica',
       locality: 'Localidad de hallazgo',
       ageRange: 'Ventana estratigráfica',
       coordinates: 'Coordenadas mapeadas (Lon, Lat)',
-      coordinatesUnavailable: 'Coordenadas no disponibles',
-      precision: 'Precisión de localidad',
+      coordinatesUnavailable: 'No se muestran coordenadas',
+      sourceMapNote: 'Las notas originales pueden mencionar un punto en el mapa. El mapa actual lo omite hasta que se verifique.',
+      precision: 'Estado en el mapa',
     },
   },
   timeline: {
@@ -1033,12 +1018,12 @@ export const uiCopyEs: UiCopy = {
       },
       {
         title: 'Precisión de localidad y rigor de evidencia',
-        body: 'Las coordenadas modernas utilizan centroides de condado o formación cuando el GPS exacto del yacimiento está restringido, nunca mezclan esqueletos compuestos como individuos únicos ni presentan hipótesis debatidas como hechos cerrados.',
+        body: 'Los puntos del mapa indican áreas generales. Distinguimos los montajes compuestos de los esqueletos individuales y señalamos las interpretaciones debatidas.',
       },
     ],
     snapshotsHeading: 'Reconstrucciones PALEOMAP y conjuntos cartográficos',
     mediaHeading: 'Procedencia visual y avisos de ilustraciones conceptuales',
-    specimensHeading: 'Repositorios de especímenes de museo verificados',
+    specimensHeading: 'Repositorios',
     openMapPrefix: 'Abrir mapa de',
     openMapSuffix: 'Ma',
   },

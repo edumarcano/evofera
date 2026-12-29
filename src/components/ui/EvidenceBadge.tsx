@@ -1,4 +1,5 @@
-import type { EvidenceLevel, LocaleCode, VerificationState } from '@/lib/schemas/science';
+import type { EvidenceLevel, LocaleCode, MediaAssetRecord, VerificationState } from '@/lib/schemas/science';
+import { mediaOrigin } from '@/content/media-origin';
 import { getUiCopy } from '@/content/locales/en';
 
 const EVIDENCE_CLASSES: Record<EvidenceLevel, string> = {
@@ -70,6 +71,19 @@ export function VerificationBadge({
       data-verification-state={state}
     >
       {label}
+    </span>
+  );
+}
+
+export function MediaOriginBadge({ asset, locale }: { asset: Pick<MediaAssetRecord, 'id'>; locale: LocaleCode }) {
+  const origin = mediaOrigin(asset);
+  return (
+    <span
+      data-media-origin={origin.kind}
+      data-needs-review={origin.needsReview || undefined}
+      className="inline-flex rounded-full bg-[#08181a] px-2.5 py-1 text-[11px] font-medium text-[#f5dfb2]"
+    >
+      {origin.label[locale]}
     </span>
   );
 }

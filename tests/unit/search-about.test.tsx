@@ -35,6 +35,11 @@ describe('Atlas Search index & SearchDialog', () => {
       '/fossil-record?fromMa=70&fromRegion=western-north-america&species=tyrannosaurus-rex&specimen=fmnh-pr-2081'
     );
 
+    const sueEs = searchAtlasContent('FMNH PR 2081', { locale: 'es' }).specimens[0];
+    expect(sueEs.subtitle).not.toMatch(/Unverified|centroid/i);
+    expect(sueEs.subtitle).not.toBe(sueResults.specimens[0].subtitle);
+    expect(sueEs.href).toContain('locale=es');
+
     const stegoResults = searchAtlasContent('Stegosaurus');
     expect(stegoResults.species.some((item) => item.id === 'stegosaurus-stenops')).toBe(true);
     expect(stegoResults.specimens.some((item) => item.id === 'usnm-4934')).toBe(true);
@@ -170,6 +175,12 @@ describe('AboutDirectoryView', () => {
 
     const mediaSection = screen.getByTestId('about-media-section').textContent ?? '';
     expect(mediaSection).toContain('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
+    const media = within(screen.getByTestId('about-media-section'));
+    expect(media.getAllByText('Ilustración generada con IA')).toHaveLength(7);
+    expect(media.getAllByText('Silueta')).toHaveLength(4);
+    const ankylosaurus = media.getByText('Paleoarte con licencia').closest('article')!;
+    expect(ankylosaurus.textContent).toContain('WebP');
+    expect(ankylosaurus.textContent).not.toContain('generada con IA');
     expect(mediaSection).toContain('revisado por FunkMonk (CC BY-SA 3.0)');
     expect(mediaSection).not.toContain('[object Object]');
   });

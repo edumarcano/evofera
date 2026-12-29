@@ -7,6 +7,7 @@ import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { getUiCopy } from '@/content/locales/en';
 import { describe, expect, it } from 'vitest';
 import { findColocatedSpecimens, specimensToGeoJson } from '@/components/fossil/specimen-geo';
+import { specimenPresentation } from '@/content/specimen-presentation';
 import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
 import {
   buildContentRegistry,
@@ -91,7 +92,7 @@ describe('published species bundles', () => {
     const detail = render(createElement(SpecimenDetailTabs, { specimen: specimens[0], locale }));
     fireEvent.click(detail.getByTestId('specimen-tab-sources'));
     expect(detail.container.textContent).toContain(copy.fossilRecord.fields.coordinatesUnavailable);
-    expect(detail.container.textContent).toContain(copy.fossilRecord.precisionLabels.unmapped);
+    expect(detail.container.textContent).toContain(specimenPresentation(specimens[0], locale).status);
     detail.unmount();
   });
 
@@ -156,10 +157,12 @@ describe('published species bundles', () => {
     expect(FossilSpecimenSchema.safeParse({
       ...unmapped, coordinatesLonLat: mapped.coordinatesLonLat,
     }).success).toBe(false);
-    const mixed = [unmapped, mapped];
-    expect(specimensToGeoJson(mixed).features.map((feature) => feature.properties.id)).toEqual([mapped.id]);
-    expect(findColocatedSpecimens(unmapped, mixed)).toEqual([]);
-    expect(findColocatedSpecimens(mapped, mixed)).toEqual([mapped]);
+    // Structural validity alone does not authorize publication on the map.
+    const unreviewed = { ...mapped, id: 'new-discovery' };
+    expect(FossilSpecimenSchema.safeParse(unreviewed).success).toBe(true);
+    const mixed = [unmapped, mapped, unreviewed];
+    expect(specimensToGeoJson(mixed).features).toEqual([]);
+    for (const specimen of mixed) expect(findColocatedSpecimens(specimen, mixed)).toEqual([]);
   });
 
   it('matches computeLocalizedBundleDigest across every published bundle', () => {

@@ -8,7 +8,6 @@ import { NonModalBottomSheet } from '@/components/ui/NonModalBottomSheet';
 import {
   ArrowLeft,
   Layers,
-  MapPin,
   Maximize2,
   Minimize2,
   ShieldAlert,
@@ -25,6 +24,7 @@ import { getUiCopy, resolveText } from '@/content/locales/en';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { SpecimenDetailTabs } from '@/components/fossil/SpecimenDetailTabs';
+import { locationFor, specimenPresentation } from '@/content/specimen-presentation';
 import { findColocatedSpecimens } from '@/components/fossil/specimen-geo';
 import { type MobileSheetState } from '@/components/ui/sheet-snaps';
 
@@ -82,6 +82,10 @@ export function FossilRecordView({
     [registry.specimens, speciesFilter]
   );
   const activeSpecimen = requested ?? filteredSpecimens[0];
+  const activeLabels = activeSpecimen && specimenPresentation(activeSpecimen, locale);
+  const caveat = filteredSpecimens.some((specimen) => locationFor(specimen).kind === 'reference')
+    ? copy.fossilRecord.caveat
+    : copy.fossilRecord.noLocations;
   const context = activeSpecimen && resolveSpeciesContext(
     activeSpecimen.speciesSlug, originState.region, registry
   );
@@ -195,6 +199,7 @@ export function FossilRecordView({
           data-testid="specimen-directory"
         >
           {filteredSpecimens.map((spec) => {
+            const labels = specimenPresentation(spec, locale);
             const isSelected = activeSpecimen?.id === spec.id;
             return (
               <li key={spec.id}>
@@ -211,10 +216,10 @@ export function FossilRecordView({
                 >
                   <span className="text-xs font-semibold">
                     {spec.catalogNumber}
-                    {spec.nickname ? ` · "${spec.nickname}"` : ''}
+                    {labels.title !== spec.catalogNumber && ` · ${labels.title}`}
                   </span>
                   <span className="mt-0.5 text-[11px] text-[#9ec2be]">
-                    {spec.formation} · {resolveText(spec.localityLabel, locale)}
+                    {labels.formation} · {resolveText(spec.localityLabel, locale)}
                   </span>
                 </button>
               </li>
@@ -290,7 +295,7 @@ export function FossilRecordView({
               data-testid="fossil-record-caveat"
             >
               <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B58C4F]" aria-hidden="true" />
-              <span>{copy.fossilRecord.caveat}</span>
+              <span>{caveat}</span>
             </p>
           </div>
 
@@ -336,12 +341,12 @@ export function FossilRecordView({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d2b27b]">
-                  {activeSpecimen.formation} · {filteredSpecimens.length}{' '}
+                  {activeLabels?.formation} · {filteredSpecimens.length}{' '}
                   {copy.fossilRecord.specimensCountSuffix}
                 </p>
                 <h1 className="font-display truncate text-xl font-semibold text-[#F5F1E9]">
                   {activeSpecimen.catalogNumber}
-                  {activeSpecimen.nickname ? ` · "${activeSpecimen.nickname}"` : ''}
+                  {activeLabels && activeLabels.title !== activeSpecimen.catalogNumber && ` · ${activeLabels.title}`}
                 </h1>
               </div>
 
@@ -370,8 +375,7 @@ export function FossilRecordView({
             </div>
 
             <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#c7dedb]">
-              <MapPin className="mr-1 inline h-3 w-3 text-[#B58C4F]" aria-hidden="true" />
-              {copy.fossilRecord.precisionLabels[activeSpecimen.localityPrecision]}
+              {activeLabels?.status}
             </p>
           </div>
 
@@ -381,7 +385,7 @@ export function FossilRecordView({
                 className="line-clamp-2 rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 px-3 py-2 text-[11px] text-[#ebd2a4]"
                 data-testid="fossil-record-caveat"
               >
-                {copy.fossilRecord.caveat}
+                {caveat}
               </p>
             </div>
           )}
@@ -404,7 +408,7 @@ export function FossilRecordView({
                 className="rounded-xl border border-[#B58C4F]/40 bg-[#08181a]/75 p-3 text-xs leading-relaxed text-[#ebd2a4]"
                 data-testid="fossil-record-caveat"
               >
-                {copy.fossilRecord.caveat}
+                {caveat}
               </p>
               {renderFilterAndDirectory(true)}
               <SpecimenDetailTabs
