@@ -7,6 +7,7 @@ import { Compass, Menu, Search, X } from 'lucide-react';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { mapHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
+import { useJourney } from './JourneyProvider';
 import { SearchDialog } from '@/components/search/SearchDialog';
 
 const destinations = [
@@ -22,7 +23,8 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const copy = getUiCopy(locale);
-  const homeHref = mapHref({ ma: homeMa, locale });
+  const journey = useJourney();
+  const homeHref = mapHref({ ma: pathname === '/' ? homeMa : journey.homeMa, locale });
   const targetLocale = locale === 'en' ? 'es' : 'en';
   const menuButton = useRef<HTMLButtonElement>(null);
   const [overlay, setOverlay] = useState<'menu' | 'search' | null>(null);

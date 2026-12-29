@@ -136,7 +136,9 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
   expect(hasOverflow).toBe(false);
 
   // Return to Ancient Earth with region + epoch context intact
-  await page.click('[data-testid="back-to-map-link"]');
+  const caller = page.getByTestId('journey-return');
+  await expect(caller).toHaveAttribute('href', '/?ma=70&region=western-north-america');
+  await caller.click();
   await expect(page).toHaveURL(/ma=70/);
   await expect(page).toHaveURL(/region=western-north-america/);
   await expect(

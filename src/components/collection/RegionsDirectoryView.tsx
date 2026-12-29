@@ -45,7 +45,7 @@ export function RegionsDirectoryView({ registry = CONTENT_REGISTRY }: { registry
 
   return (
     <>
-      <SiteHeader locale={locale} homeMa={70} />
+      <SiteHeader locale={locale} />
       <PaperFrame>
         <p className="text-xs font-semibold tracking-wide text-[#85480e]">
           {count.replace('{count}', String(snapshots.length))}

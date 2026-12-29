@@ -275,3 +275,128 @@ test('switching language keeps the chapter fragment and closes the menu', async 
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   if (isMobile) await expect(page.getByTestId('mobile-menu-btn')).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('remembers the last map age across independent destinations', async ({ page }, info) => {
+  await page.goto('/?ma=230');
+  await expect(page.getByTestId('timeline-epoch-230')).toHaveAttribute('aria-pressed', 'true');
+  if (info.project.name === 'mobile-touch') await page.getByTestId('mobile-menu-btn').click();
+  await page.locator('header nav a[href="/species"]:visible').click();
+  await page.locator('#ankylosaurus-magniventris').click();
+  await expect(page.locator('header > a').first()).toHaveAttribute('href', '/?ma=230');
+  await page.locator('header > a').first().click();
+  await expect(page).toHaveURL('/?ma=230');
+  await expect(page.getByTestId('timeline-epoch-230')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('restores a keyboard caller across a fossil visit and language change', async ({ page }, info) => {
+  await page.goto('/species');
+  const row = page.locator('#ankylosaurus-magniventris');
+  await row.focus();
+  await row.press('Enter');
+  const back = page.getByTestId('journey-return');
+  await expect(back).toHaveAttribute('href', '/species');
+  const record = page.getByTestId('inspect-specimen-amnh-5895');
+  await record.click();
+  await expect(page).toHaveURL(/specimen=amnh-5895/);
+  await page.getByTestId('locale-btn-es').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  if (info.project.name === 'mobile-touch') {
+    const toggle = page.getByTestId('mobile-fossil-sheet-toggle');
+    await toggle.click();
+    await toggle.click();
+  }
+  await back.click();
+  await expect(page).toHaveURL(/species\/ankylosaurus-magniventris\?.*locale=es/);
+  await expect(record).toBeFocused();
+  await back.click();
+  await expect(page).toHaveURL('/species?locale=es');
+  await expect(row).toBeFocused();
+  await page.goForward();
+  await expect(page).toHaveURL(/species\/ankylosaurus-magniventris/);
+  await expect(back).toBeVisible();
+  await page.reload();
+  await expect(page.getByTestId('back-to-region-link')).toBeVisible();
+  await expect(back).toHaveCount(0);
+});
+
+test('repeated story visits restore their own browser entries', async ({ page }) => {
+  await page.goto('/species');
+  for (const slug of ['ankylosaurus-magniventris', 'allosaurus-fragilis', 'ankylosaurus-magniventris']) {
+    const row = page.locator('#' + slug);
+    await row.click();
+    await expect(page.getByTestId('journey-return')).toBeVisible();
+    expect(await page.evaluate(() => Boolean(history.state?.__NA))).toBe(true);
+    await page.goBack();
+    await expect(row).toBeFocused();
+    expect(await page.evaluate(() => Boolean(history.state?.__NA))).toBe(true);
+  }
+});
+
+test('cancelled links and new tabs do not inherit a named caller', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop-chrome', 'Desktop modifier keys');
+  await page.goto('/species');
+  const row = page.locator('#ankylosaurus-magniventris');
+  await row.evaluate((el) => el.addEventListener('click', (event) => event.preventDefault(), { once: true }));
+  await row.click();
+  await expect(page).toHaveURL('/species');
+  const [tab] = await Promise.all([page.context().waitForEvent('page'), row.click({ modifiers: ['ControlOrMeta'] })]);
+  try {
+    await expect(tab).toHaveURL(/species\/ankylosaurus-magniventris/);
+    await expect(tab.getByTestId('back-to-region-link')).toBeVisible();
+    await expect(tab.getByTestId('journey-return')).toHaveCount(0);
+  } finally {
+    await tab.close();
+  }
+  await page.locator('header nav a[href="/regions"]:visible').click();
+  await expect(page).toHaveURL('/regions');
+  await expect(page.getByTestId('journey-return')).toHaveCount(0);
+  const region = page.locator('#western-north-america a');
+  await region.click();
+  await expect(page.getByTestId('journey-return')).toHaveAttribute('href', '/regions');
+  await page.getByTestId('journey-return').click();
+  await expect(region).toBeFocused();
+});
+
+test('same-path replacements preserve the map entry and global history', async ({ page }, info) => {
+  await page.goto('/?ma=230');
+  const state = () => page.evaluate(() => ({
+    id: history.state?.evoferaVisitId,
+    next: Boolean(history.state?.__NA),
+  }));
+  await expect.poll(state).toEqual({ id: expect.any(String), next: true });
+  const original = await state();
+  await page.getByTestId('locale-btn-es').click();
+  await expect(page).toHaveURL('/?ma=230&locale=es');
+  await expect.poll(state).toEqual(original);
+  await page.getByTestId('timeline-epoch-150').click();
+  await expect(page).toHaveURL('/?ma=150&locale=es');
+  await expect.poll(state).toEqual({ id: expect.any(String), next: true });
+  expect((await state()).id).not.toEqual(original.id);
+  if (info.project.name === 'mobile-touch') await page.getByTestId('mobile-menu-btn').click();
+  await page.locator('header nav a[href^="/regions"]:visible').click();
+  await expect(page).toHaveURL('/regions?locale=es');
+  await page.goBack();
+  await expect(page).toHaveURL('/?ma=150&locale=es');
+  await page.goBack();
+  await expect(page).toHaveURL('/?ma=230&locale=es');
+  await expect.poll(state).toEqual(original);
+});
+
+test('returns to the exact related card and keeps chapter jumps in one visit', async ({ page }) => {
+  await page.goto('/species');
+  const row = page.locator('#edmontosaurus-annectens');
+  await row.click();
+  const related = page.getByTestId('related-story-tyrannosaurus-rex');
+  await expect(page.getByTestId('ecology-link-tyrannosaurus-rex')).toBeAttached();
+  await related.click();
+  await expect(page).toHaveURL(/species\/tyrannosaurus-rex/);
+  const back = page.getByTestId('journey-return');
+  await back.click();
+  await expect(related).toBeFocused();
+  await page.getByTestId('story-chapter-jump-nav').locator('a[href^="#chapter-"]').last().click();
+  await expect(page).toHaveURL(/#chapter-/);
+  await expect(page.locator(new URL(page.url()).hash)).toBeFocused();
+  await expect(back).toHaveAttribute('href', '/species');
+  await page.goBack();
+  await expect(row).toBeFocused();
+});

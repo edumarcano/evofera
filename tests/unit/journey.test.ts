@@ -1,0 +1,147 @@
+// @vitest-environment jsdom
+import { createElement } from 'react';
+import { cleanup, fireEvent, render, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { JourneyProvider, useJourney } from '@/components/layout/JourneyProvider';
+import { destination, Journey, localizedHref, type VisitSnapshot } from '@/lib/state/journey';
+
+const router = { replace: vi.fn(), push: vi.fn() };
+vi.mock('next/navigation', () => ({
+  useRouter: () => router,
+  usePathname: () => location.pathname,
+  useSearchParams: () => new URLSearchParams(location.search),
+}));
+
+afterEach(cleanup);
+
+const route = (path: string) => destination(new URL(path, 'https://evofera.test'));
+const directory = route('/species');
+const story = route('/species/ankylosaurus-magniventris?fromMa=70');
+const fossil = route('/fossil-record?specimen=amnh-5895');
+const position: VisitSnapshot = {
+  focus: { href: story.href },
+  windowY: 321,
+  containers: [{ depth: 3, top: 456, left: 12 }],
+};
+
+describe('journey visits', () => {
+  it('has a safe default outside the application shell', () => {
+    const { result } = renderHook(useJourney);
+    expect(result.current.homeMa).toBe(70);
+    expect(result.current.parent).toBeUndefined();
+    result.current.returnToParent();
+  });
+
+  it.each(['named', 'cancelled', 'modified', 'global', 'return', 'header'])(
+    'commits a %s link without discarding the browser state envelope', (kind) => {
+      const envelope = { __NA: true, tree: { retained: 1 } };
+      history.replaceState(envelope, '', directory.href);
+      function Probe() {
+        const { parent } = useJourney();
+        return createElement('div', { className: kind === 'header' ? 'site-header' : '' },
+          createElement('a', {
+            href: story.href,
+            'data-journey-global': kind === 'global' ? '' : undefined,
+            'data-journey-return': kind === 'return' ? '' : undefined,
+            onClick: (event: React.MouseEvent) => event.preventDefault(),
+          }, 'Animal'),
+          createElement('output', null, parent?.href));
+      }
+      const view = () => createElement(JourneyProvider, { children: createElement(Probe) });
+      const { getByRole, rerender } = render(view());
+      const link = getByRole('link');
+      if (kind === 'cancelled') link.addEventListener('click', event => event.preventDefault());
+      fireEvent.click(link, { ctrlKey: kind === 'modified' });
+      expect(getByRole('status').textContent).toBe('');
+      const previous = history.state.evoferaVisitId;
+      history.pushState(envelope, '', story.href);
+      rerender(view());
+      expect(getByRole('status').textContent).toBe(kind === 'named' ? directory.href : '');
+      expect(history.state).toEqual({ ...envelope, evoferaVisitId: expect.any(String) });
+      expect(history.state.evoferaVisitId).not.toBe(previous);
+    }
+  );
+
+  it('retains both callers across sibling and language replacements', () => {
+    const journey = new Journey();
+    const list = journey.enter(directory);
+    expect(journey.parent).toBeUndefined();
+    journey.capture(story, position, false);
+    const animal = journey.enter(story);
+    journey.capture(fossil, { ...position, focus: { testId: 'inspect', href: fossil.href } }, false);
+    const record = journey.enter(fossil);
+    const sibling = route('/fossil-record?specimen=amnh-5214&locale=es');
+    expect(journey.replace(sibling).id).toBe(record.id);
+    expect(journey.parent?.id).toBe(animal.id);
+    expect(journey.restore(animal.id, story).snapshot?.focus.testId).toBe('inspect');
+    journey.replace(route(localizedHref(story.href, 'es')));
+    expect(journey.parent?.id).toBe(list.id);
+    expect(journey.restore(list.id, directory).snapshot).toEqual(position);
+    expect(journey.restore(record.id, sibling).destination.locale).toBe('es');
+  });
+
+  it('distinguishes repeated resources reached from different directories', () => {
+    const journey = new Journey();
+    const list = journey.enter(directory);
+    journey.capture(story, position, false);
+    const first = journey.enter(story);
+    const regions = route('/regions');
+    journey.capture(regions, position, true);
+    const secondList = journey.enter(regions);
+    expect(journey.parent).toBeUndefined();
+    journey.capture(story, position, false);
+    const second = journey.enter(story);
+    expect(second.id).not.toBe(first.id);
+    journey.restore(first.id, story);
+    expect(journey.parent?.id).toBe(list.id);
+    journey.restore(second.id, story);
+    expect(journey.parent?.id).toBe(secondList.id);
+  });
+
+  it('discards cancelled and mismatched attempts without overwriting the caller', () => {
+    const journey = new Journey();
+    const list = journey.enter(directory);
+    journey.capture(story, position, false);
+    journey.cancel();
+    expect(journey.enter(story).parentId).toBeUndefined();
+    expect(list.snapshot).toBeUndefined();
+    journey.capture(fossil, position, false);
+    journey.enter(directory);
+    expect(journey.enter(fossil).parentId).toBeUndefined();
+  });
+
+  it('requires both entry identity and canonical destination, even after reload', () => {
+    const journey = new Journey();
+    journey.enter(directory);
+    journey.capture(story, position, false);
+    const visit = journey.enter(story, 'original');
+    expect(journey.restore(visit.id, fossil, 'original').parentId).toBeUndefined();
+    expect(journey.restore(visit.id, story, 'different').parentId).toBeUndefined();
+    expect(new Journey().restore(visit.id, story, 'original').parentId).toBeUndefined();
+    expect(journey.restore(undefined, story).id).not.toBe(visit.id);
+  });
+
+  it('evicts the oldest visit after 50 while retaining only deliberate map ages', () => {
+    const journey = new Journey();
+    expect(journey.homeMa).toBe(70);
+    const map = route('/?ma=230');
+    const first = journey.enter(map);
+    journey.capture(story, position, false);
+    const child = journey.enter(story);
+    for (let i = 0; i < 48; i++) journey.enter(directory);
+    journey.restore(child.id, story);
+    expect(journey.parent?.id).toBe(first.id);
+    journey.enter(fossil);
+    journey.restore(child.id, story);
+    expect(journey.parent).toBeUndefined();
+    expect(journey.homeMa).toBe(230);
+    expect(journey.restore(first.id, map).id).not.toBe(first.id);
+  });
+
+  it('preserves query selection and chapter fragments on localized returns', () => {
+    const href = '/species/example?fromMa=150&fromRegion=sample#chapter-2';
+    expect(localizedHref(href, 'es')).toBe(href.replace('#', '&locale=es#'));
+    expect(localizedHref(localizedHref(href, 'es'), 'en')).toBe(href);
+    expect(route('/?region=sample&ma=150').href).toBe(route('/?ma=150&region=sample').href);
+  });
+});

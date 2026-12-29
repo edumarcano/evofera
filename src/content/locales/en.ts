@@ -11,6 +11,7 @@ export function resolveText(text: LocalizedText, locale: LocaleCode = 'en'): str
 }
 
 export interface UiCopy {
+  returnTo: string;
   brand: {
     name: string;
     subtitle: string;
@@ -257,7 +258,6 @@ export interface UiCopy {
     colocatedNotice: string;
     inspectSpecimenCta: string;
     readSpeciesStoryCta: string;
-    backToStory: string;
     backToRegion: string;
     backToMap: string;
     zoomIn: string;
@@ -357,6 +357,7 @@ export const uiCopyEn: UiCopy = {
     enAria: 'Switch language to English',
     esAria: 'Switch language to Spanish',
   },
+  returnTo: 'Back to {name}',
   nav: SHARED_NAV,
   diets: SHARED_DIETS,
   header: {
@@ -420,7 +421,7 @@ export const uiCopyEn: UiCopy = {
   exhibition: {
     notFound: 'Region not found',
     returnToMap: 'Return to Ancient Earth',
-    backToMapPrefix: 'Back to Ancient Earth',
+    backToMapPrefix: 'Ancient Earth',
     taxaCountLabel: 'Verified Regional Taxa',
     paleoCorridorSuffix: 'Paleogeographic Corridor',
     featuredDinosaursHeading: 'Featured {era} Dinosaurs',
@@ -476,7 +477,7 @@ export const uiCopyEn: UiCopy = {
     evidenceButton: 'Section Evidence & Credits',
     dossierEvidenceButton: 'Dossier Evidence & Credits',
     backToRegion: 'Back to Region',
-    backToMap: 'Back to Ancient Earth',
+    backToMap: 'Ancient Earth',
     notFoundTitle: 'Species not found',
     notFoundBody: 'No species record matches this route in the current curated atlas.',
     returnHome: 'Return to Ancient Earth',
@@ -592,10 +593,9 @@ export const uiCopyEn: UiCopy = {
     colocatedNotice:
       'These records share a map point. Their exact discovery sites may differ.',
     inspectSpecimenCta: 'Inspect specimen',
-    readSpeciesStoryCta: 'Read Species Story',
-    backToStory: 'Back to Species Story',
+    readSpeciesStoryCta: 'Read the story of {name}',
     backToRegion: 'Back to Region',
-    backToMap: 'Back to Ancient Earth',
+    backToMap: 'Ancient Earth',
     zoomIn: 'Zoom in fossil map',
     zoomOut: 'Zoom out fossil map',
     resetView: 'Reset specimen map view',
@@ -699,6 +699,7 @@ export const uiCopyEs: UiCopy = {
     enAria: 'Cambiar idioma a inglés',
     esAria: 'Cambiar idioma a español',
   },
+  returnTo: 'Volver a {name}',
   nav: SHARED_NAV,
   diets: SHARED_DIETS,
   header: {
@@ -763,7 +764,7 @@ export const uiCopyEs: UiCopy = {
   exhibition: {
     notFound: 'Región no encontrada',
     returnToMap: 'Volver a Tierra Antigua',
-    backToMapPrefix: 'Volver a Tierra Antigua',
+    backToMapPrefix: 'Tierra Antigua',
     taxaCountLabel: 'Taxones regionales verificados',
     paleoCorridorSuffix: '· Corredor paleogeográfico',
     featuredDinosaursHeading: 'Dinosaurios destacados · {era}',
@@ -820,7 +821,7 @@ export const uiCopyEs: UiCopy = {
     evidenceButton: 'Evidencia y créditos de la sección',
     dossierEvidenceButton: 'Evidencia y créditos del expediente',
     backToRegion: 'Volver a la región',
-    backToMap: 'Volver a Tierra Antigua',
+    backToMap: 'Tierra Antigua',
     notFoundTitle: 'Especie no encontrada',
     notFoundBody: 'Ningún registro de especie coincide con esta ruta en el atlas actual.',
     returnHome: 'Volver a Tierra Antigua',
@@ -937,10 +938,9 @@ export const uiCopyEs: UiCopy = {
     colocatedNotice:
       'Estas fichas comparten un punto en el mapa. Los lugares exactos de hallazgo pueden variar.',
     inspectSpecimenCta: 'Ver espécimen',
-    readSpeciesStoryCta: 'Leer historia de la especie',
-    backToStory: 'Volver a la historia',
+    readSpeciesStoryCta: 'Leer la historia de {name}',
     backToRegion: 'Volver a la región',
-    backToMap: 'Volver a Tierra Antigua',
+    backToMap: 'Tierra Antigua',
     zoomIn: 'Acercar mapa fósil',
     zoomOut: 'Alejar mapa fósil',
     resetView: 'Restablecer vista de especímenes',

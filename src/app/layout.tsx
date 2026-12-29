@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { JourneyProvider } from '@/components/layout/JourneyProvider';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -33,7 +34,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="min-h-dvh bg-[#08181a] text-[#F5F1E9] antialiased">{children}</body>
+      <body className="min-h-dvh bg-[#08181a] text-[#F5F1E9] antialiased">
+        <JourneyProvider>{children}</JourneyProvider>
+      </body>
     </html>
   );
 }
