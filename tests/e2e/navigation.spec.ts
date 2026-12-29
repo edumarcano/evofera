@@ -228,11 +228,22 @@ for (const locale of ['en', 'es']) {
       const rect = el.getBoundingClientRect();
       return { x: rect.left + 24, y: rect.top + 40 };
     });
-    // Tap the map thumbnail, away from both text links.
+    // Activate the card outside the dedicated Ancient Earth link.
     if (isMobile) await page.touchscreen.tap(point.x, point.y);
     else await page.mouse.click(point.x, point.y);
     await expect(page).toHaveURL('/ecosystems/morrison-basin?fromMa=150&fromRegion=morrison-basin' +
       (locale === 'es' ? '&locale=es' : ''));
+    const navigation = page.locator('[data-context-links]');
+    await expect(navigation.getByTestId('journey-return')).toHaveAttribute('href', '/regions' + query);
+    await expect(navigation.getByTestId('back-to-map-link')).toContainText('150 Ma');
+    await expect(navigation.getByTestId('open-comparison')).toHaveCount(0);
+    await expect(page.getByTestId('open-comparison')).toBeVisible();
+    const header = page.locator('main header');
+    await expect(header).toContainText('155');
+    await expect(header).toContainText('150 Ma');
+    expect(await navigation.evaluate(node => node.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
+      await header.evaluate(node => node.getBoundingClientRect().top)
+    );
   });
 
   test(`directories survive refresh and open the selected animal and reconstruction in ${locale}`, async ({ page }) => {
@@ -243,6 +254,13 @@ for (const locale of ['en', 'es']) {
     await expect(animals).toHaveCount(slugs.length);
     expect(await animals.evaluateAll(links => links.map(link =>
       (link as HTMLAnchorElement).pathname.split('/').pop()))).toEqual(slugs);
+    const list = page.getByRole('button', { name: locale === 'es' ? 'Vista de lista' : 'List view' });
+    await expect(list).toHaveAttribute('aria-pressed', 'false');
+    await list.click();
+    await expect(animals.first()).toContainText('Morrison');
+    await page.reload();
+    await expect(list).toHaveAttribute('aria-pressed', 'true');
+    await expect(animals.first()).toContainText('Morrison');
     const credits = page.locator('main details').first();
     await credits.locator('summary').click();
     await expect(credits.locator('a[href*="phylopic.org"]').first()).toBeVisible();

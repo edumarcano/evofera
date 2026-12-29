@@ -88,7 +88,7 @@ export function NonModalBottomSheet({
       style={earthPicker ? { maxHeight: 'calc(100dvh - var(--header-height) - 208px)' } : undefined}
       className={`fixed inset-x-0 z-20 flex flex-col overflow-hidden rounded-t-2xl shadow-2xl motion-safe:transition-[height] motion-safe:duration-200 motion-safe:ease-out ${
         earthPicker
-          ? `bottom-16 bg-(--evo-paper) text-(--evo-forest) min-[768px]:hidden [@media(min-width:568px)_and_(max-height:480px)]:hidden ${pickerHeightClass(state)}`
+          ? `bottom-16 bg-[#0e3233] text-(--evo-paper) inset-ring inset-ring-[#315451] min-[768px]:hidden [@media(min-width:568px)_and_(max-height:480px)]:hidden ${pickerHeightClass(state)}`
           : `bottom-0 border-t border-[#275653] bg-[#0e2d2e]/97 text-[#F5F1E9] backdrop-blur-md md:hidden ${sheetHeightClass(state)}`
       }`}
       data-testid={testId}

@@ -116,10 +116,16 @@ export function FossilRecordView({ registry = CONTENT_REGISTRY }: { registry?: C
   return (
     <>
       <SiteHeader locale={locale} />
-      <PaperFrame>
-        <div className="flex flex-wrap gap-x-4 empty:hidden [&_a]:text-[#704916] [&_a:hover]:underline">
-          <ReturnLink locale={locale} registry={registry} />
-        </div>
+      <PaperFrame navigation={
+        <ReturnLink
+          locale={locale}
+          registry={registry}
+          map={record && context ? {
+            href: mapHref({ region, locale, registry }),
+            age: context.snapshot.plateModelAgeMa,
+          } : undefined}
+        />
+      }>
         {!record && (
           <p className="text-xs font-semibold text-[#85480e]" aria-live="polite">
             {(specimens.length === 1 ? copy.specimenCount : copy.specimensCount).replace('{count}', String(specimens.length))}
@@ -193,9 +199,6 @@ export function FossilRecordView({ registry = CONTENT_REGISTRY }: { registry?: C
                 <div className="mt-4 flex flex-wrap gap-x-5 border-t border-[#d2cec2] text-sm font-semibold text-[#704916] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:underline">
                   <Link href={specimenStoryHref(record, { region, locale, registry })} data-testid="back-to-story-link">
                     {copy.readSpeciesStoryCta.replace('{name}', species.binomialName)}
-                  </Link>
-                  <Link href={mapHref({ region, locale, registry })} data-testid="back-to-map-link">
-                    {copy.backToMap} ({context.snapshot.plateModelAgeMa} Ma)
                   </Link>
                 </div>
               )}

@@ -32,12 +32,12 @@ export function SpeciesCollectionCard({
   if (variant === 'preview') {
     const name = species.commonLabel ? resolveText(species.commonLabel, locale) : species.binomialName;
     return (
-      <article data-testid={`species-card-${species.slug}`} className="border-t border-[#ccd3c6]">
+      <article data-testid={`species-card-${species.slug}`} className="border-t border-[#355a56]">
         <Link
           href={href}
           aria-label={`${copy.collectionCard.openStoryAria} ${name} (${species.binomialName})`}
           data-testid={`open-story-${species.slug}`}
-          className="group flex min-h-11 items-center gap-3 rounded-sm py-2 [@media(max-height:480px)]:py-1 text-(--evo-ink) hover:bg-[#e8e9dd] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#85480e]"
+          className="group flex min-h-11 items-center gap-3 rounded-sm py-2 [@media(max-height:480px)]:py-1 text-(--evo-paper) hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#efc585]"
         >
           {heroMedia && (
             <img
@@ -50,20 +50,20 @@ export function SpeciesCollectionCard({
             <span className="font-display block text-[22px] leading-[1.1] font-bold wrap-anywhere group-hover:underline">
               {name}
             </span>
-            <span className="mt-0.5 line-clamp-2 [@media(max-height:480px)]:line-clamp-1 text-xs leading-4 text-[#3a5a54]">
+            <span className="mt-0.5 line-clamp-2 [@media(max-height:480px)]:line-clamp-1 text-xs leading-4 text-[#bfd6ce]">
               {resolveText(species.hook, locale)}
             </span>
             {origin && (
               <span
                 data-media-origin={origin.kind}
                 data-needs-review={origin.needsReview || undefined}
-                className="mt-1 block text-[11px] leading-3.5 text-[#76531f]"
+                className="mt-1 block text-[11px] leading-3.5 text-[#efc585]"
               >
                 {origin.label[locale]}
               </span>
             )}
           </span>
-          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#85480e]" />
+          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#efc585]" />
         </Link>
       </article>
     );

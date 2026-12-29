@@ -38,7 +38,7 @@ export function RegionCollectionMobile({
         <div className="mx-auto mb-1 h-1 w-11 rounded-full bg-[#78918a]" aria-hidden="true" />
         <div className="flex items-center gap-1">
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold tracking-widest text-[#76531f] uppercase">
+            <p className="text-[10px] font-semibold tracking-widest text-[#efc585] uppercase">
               {species.length} {copy.speciesCountSuffix}
             </p>
             <h2 className="font-display text-[22px] leading-none font-bold text-balance">{name}</h2>
@@ -48,7 +48,7 @@ export function RegionCollectionMobile({
             onClick={() => onStateChange(nextState[state])}
             aria-label={`${action}. ${copy.switchSheetAriaPrefix} ${copy.sheetStateLabels[state]})`}
             title={action}
-            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full border border-[#a9b9af] px-2 text-xs font-semibold focus-visible:outline-[#85480e]"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full border border-[#78918a] px-2 text-xs font-semibold hover:bg-white/10 focus-visible:outline-[#efc585]"
             data-testid="mobile-sheet-toggle"
           >
             <Icon className="size-4 max-[359px]:hidden" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function RegionCollectionMobile({
             type="button"
             onClick={onClose}
             aria-label={copy.closeDrawerAria}
-            className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-[#85480e]"
+            className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-white/10 focus-visible:outline-[#efc585]"
             data-testid="close-region-collection-mobile"
           >
             <X className="size-5" aria-hidden="true" />

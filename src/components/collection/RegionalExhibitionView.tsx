@@ -17,6 +17,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { PaperFrame } from '@/components/layout/PaperFrame';
+import { RegionScene } from './RegionScene';
 import { SpeciesComparison } from '@/components/collection/SpeciesComparison';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
 
@@ -53,60 +54,65 @@ export function RegionalExhibitionView({ slug, registry = CONTENT_REGISTRY }: {
   const selected = species.find(animal => animal.slug === selectedSlug);
   // A direct gallery entry may omit origin hints that the canonical link includes.
   const returningToGallery = resolved && parent?.href.split('?')[0] === `/ecosystems/${slug}`;
-  const destination = resolved
-    ? {
+  const navigation = (
+    <ReturnLink
+      locale={locale}
+      registry={registry}
+      map={resolved ? undefined : {
+        href: mapHref({ region: slug, locale, registry }),
+        age: snapshot.plateModelAgeMa,
+      }}
+      destinations={resolved && !returningToGallery ? [{
         href: exhibitionHref(slug, locale, registry),
         label: copy.exhibition.viewExhibition,
         testId: 'view-exhibition',
-      }
-    : {
-        href: mapHref({ region: slug, locale, registry }),
-        label: `${copy.exhibition.backToMapPrefix} (${snapshot.plateModelAgeMa} Ma)`,
-        testId: 'back-to-map-link',
-      };
+      }] : []}
+    />
+  );
 
   return (
     <>
       <SiteHeader locale={locale} />
-      <PaperFrame>
-        {!resolved && (
+      <PaperFrame navigation={navigation}>
+        {resolved ? (
+          <SpeciesComparison region={region} pair={resolved} locale={locale} registry={registry} />
+        ) : (
           <>
-            <p className="text-xs font-semibold tracking-wide text-[#85480e]">
-              {copy.regionPreview.fossilWindowLabel} · {resolveText(region.fossilWindowLabel, locale)}
-            </p>
-            <h1 className="font-display mt-2 text-[32px] leading-[1.1] font-semibold tracking-tight sm:text-[42px]">
-              {resolveText(region.name, locale)}
-            </h1>
-            <p className="mt-3 max-w-3xl leading-relaxed">{resolveText(region.ecologicalSummary, locale)}</p>
+            <header className="relative isolate -mx-2 -mt-3 overflow-hidden rounded-xl border border-[#41615b] bg-(--evo-forest) px-4 pb-5 text-(--evo-paper) sm:-mx-4 sm:-mt-4 min-[900px]:p-8">
+              <RegionScene region={region} snapshot={snapshot} variant="exhibition" />
+              <div className="min-h-[110px] max-w-[60%] py-3 min-[900px]:absolute min-[900px]:right-4 min-[900px]:bottom-4 min-[900px]:min-h-0 min-[900px]:max-w-[32%] min-[900px]:py-0">
+                <span className="inline-block rounded-md bg-[#092326]/90 px-2 py-1 text-xs text-[#f2d699]">
+                  {resolveText(copy.nav.explore, locale)} · <span className="whitespace-nowrap">{snapshot.plateModelAgeMa} Ma</span>
+                </span>
+              </div>
+              <div className="min-[900px]:max-w-[56%]">
+                <p className="text-xs font-semibold tracking-wide text-[#efc585]">
+                  {copy.exhibition.fossilWindow} · {resolveText(region.fossilWindowLabel, locale)}
+                </p>
+                <h1 className="font-display mt-2 text-[31px] leading-[1.08] font-semibold tracking-tight sm:text-[42px]">
+                  {resolveText(region.name, locale)}
+                </h1>
+                <p className="mt-3 text-sm leading-relaxed text-[#d8e5df] sm:text-base">{resolveText(region.ecologicalSummary, locale)}</p>
+              </div>
+            </header>
             {searchParams.has('compare') && (
               <p role="status" className="mt-3 text-sm font-medium text-[#85480e]">
                 {copy.exhibition.invalidComparison}
               </p>
             )}
-          </>
-        )}
-        <div className="my-4 flex flex-wrap items-center gap-x-4 gap-y-1">
-          {!resolved && species.length >= 2 && (
-            <Link
-              data-testid="open-comparison"
-              href={comparisonHref(slug, [species[0].slug, species[1].slug], locale, registry)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#113536] px-4 text-sm font-semibold text-white hover:bg-[#275653] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e]"
-            >
-              {copy.exhibition.compare}
-              <ArrowLeftRight className="size-4" aria-hidden="true" />
-            </Link>
-          )}
-          <ReturnLink
-            locale={locale}
-            registry={registry}
-            destinations={returningToGallery ? [] : [destination]}
-            className="text-[#275653]! underline underline-offset-4 hover:text-[#85480e]!"
-          />
-        </div>
-        {resolved ? (
-          <SpeciesComparison region={region} pair={resolved} locale={locale} registry={registry} />
-        ) : (
-          <>
+            <div className="my-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <h2 className="font-display text-[22px] font-semibold sm:text-[28px]">{copy.exhibition.animals}</h2>
+              {species.length >= 2 && (
+                <Link
+                  data-testid="open-comparison"
+                  href={comparisonHref(slug, [species[0].slug, species[1].slug], locale, registry)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-(--evo-forest) px-4 text-sm font-semibold text-white hover:bg-(--evo-moss) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#85480e]"
+                >
+                  {copy.exhibition.compare}
+                  <ArrowLeftRight className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
             <section
               aria-label={copy.exhibition.sectionAriaLabel}
               className="grid gap-x-[22px] gap-y-[18px] sm:grid-cols-2"

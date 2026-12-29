@@ -34,6 +34,7 @@ Evofera is a static Next.js and TypeScript site. OpenLayers and proj4 display an
 | Document | Purpose |
 | :--- | :--- |
 | [docs/evofera/Evofera_Experience_Design_Blueprint_v1.md](docs/evofera/Evofera_Experience_Design_Blueprint_v1.md) | Canonical experience design blueprint and UX principles |
+| [Atlas design guidelines](docs/evofera/atlas-design-guidelines.md) | Screen composition, navigation and visual review |
 | [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–6 status, limitations, and next milestones |
 | [AGENTS.md](AGENTS.md) | Agent instructions, Remora standards routing, and repository commands |
 

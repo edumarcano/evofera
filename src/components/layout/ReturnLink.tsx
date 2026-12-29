@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Map, PanelsTopLeft } from 'lucide-react';
+import { directoryCopy } from '@/content/locales/directories';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import {
   CONTENT_REGISTRY, getRegionBySlug, getSpeciesBySlug, getSpecimenById, getStoryForSpecies,
@@ -56,21 +57,21 @@ function callerLabel(href: string, locale: LocaleCode, registry: ContentRegistry
 type Destination = { href: string; label: string; testId: string };
 
 export function ReturnLink({
-  locale, registry = CONTENT_REGISTRY, destinations = [], className = '',
+  locale, registry = CONTENT_REGISTRY, destinations = [], map,
 }: {
   locale: LocaleCode;
   registry?: ContentRegistry;
   destinations?: Destination[];
-  className?: string;
+  map?: { href: string; age: number };
 }) {
   const { parent, returnToParent } = useJourney();
   const name = parent?.search
     ? getUiCopy(locale).search.returnLabel
     : parent && callerLabel(parent.href, locale, registry);
   const callerHref = parent && name && localizedHref(parent.href, locale);
-  const style = `inline-flex min-h-11 min-w-11 max-w-full items-center gap-1.5 text-xs font-medium transition-colors hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] ${className}`;
+  const style = 'inline-flex min-h-11 min-w-11 max-w-full items-center gap-1.5 text-xs font-medium transition-colors hover:text-[#F5F1E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F] [overflow-wrap:anywhere] hover:underline underline-offset-4';
   return (
-    <>
+    <div data-context-links className="mx-auto flex max-w-[1080px] flex-wrap items-center gap-x-4 empty:hidden">
       {callerHref && name && (
         <Link
           href={callerHref}
@@ -88,10 +89,16 @@ export function ReturnLink({
       )}
       {destinations.map(({ href, label, testId }) => localizedHref(href, locale) !== callerHref && (
         <Link key={testId} href={href} data-testid={testId} className={`${style} text-[#d2e7e4]`}>
-          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <PanelsTopLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{label}</span>
         </Link>
       ))}
-    </>
+      {map && localizedHref(map.href, locale) !== callerHref && (
+        <Link href={map.href} data-testid="back-to-map-link" className={`${style} ml-auto text-[#d2e7e4]`}>
+          <Map className="size-4 shrink-0" aria-hidden="true" />
+          <span>{resolveText(directoryCopy.map, locale)} · {map.age} Ma</span>
+        </Link>
+      )}
+    </div>
   );
 }
