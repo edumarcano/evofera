@@ -9,10 +9,9 @@ import type { LocaleCode, MediaAssetRecord } from '@/lib/schemas/science';
 interface Props {
   asset: MediaAssetRecord;
   locale: LocaleCode;
-  silhouette?: MediaAssetRecord;
 }
 
-export function StoryArtwork({ asset, locale, silhouette }: Props) {
+export function StoryArtwork({ asset, locale }: Props) {
   const [showOriginal, setShowOriginal] = useState(false);
   const source = asset.paleoartSource;
   const original = showOriginal && source;
@@ -36,11 +35,6 @@ export function StoryArtwork({ asset, locale, silhouette }: Props) {
             </span>
           )}
         </div>
-        {silhouette && (
-          <img src={silhouette.src} alt={resolveText(silhouette.alt, locale)}
-            title={resolveText(silhouette.legalRights.attributionText, locale)}
-            className="h-5 max-w-9 sm:max-w-14 brightness-0 invert" />
-        )}
         {source && (
           <button type="button" onClick={() => setShowOriginal(!showOriginal)}
             className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#f5dfb2] underline underline-offset-4 hover:text-white">

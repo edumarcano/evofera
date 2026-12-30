@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "af874344c4ba6029c7dfc5e6f2c79c517ca526b8a04a562dd5e68f07f228f16e",
+  "localizedBundleDigest": "eaceba3635be7ec673e0b7d6c1155c4c8ff450d8071084fecf5a23fb3c7392d7",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -111,7 +111,8 @@
         "en": "The PBDB occurrence bracket is 233.6–227.3 Ma. The documented Ischigualasto Basin regional display window is 231.4–225.9 Ma, overlapping the PBDB bracket across 231.4–227.3 Ma. The 230 Ma snapshot represents that broader interval without establishing the exact age of the fossil. The hero illustration is a provisional model reconstruction. Its visual accuracy and asset-specific CC BY 4.0 provenance await independent verification.",
         "es": "El intervalo de presencia en PBDB es 233.6–227.3 Ma. La ventana regional de visualización documentada para la cuenca de Ischigualasto es 231.4–225.9 Ma y se superpone con el intervalo de PBDB en 231.4–227.3 Ma. La instantánea de 230 Ma representa ese intervalo más amplio, pero no establece la edad exacta del fósil. La ilustración principal es una reconstrucción provisional basada en un modelo. Su precisión visual y la procedencia específica del recurso bajo CC BY 4.0 aún requieren verificación independiente."
       }
-    }
+    },
+    "silhouetteMediaId": "eoraptor-lunensis-silhouette"
   },
   "story": {
     "speciesSlug": "eoraptor-lunensis",
@@ -794,6 +795,47 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
         "previousUrl": "https://spinops.blogspot.com/2015/07/eoraptor-lunensis.html"
+      }
+    },
+    {
+      "id": "eoraptor-lunensis-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/eoraptor-lunensis.svg",
+      "alt": {
+        "en": "Side profile of Eoraptor lunensis.",
+        "es": "Perfil lateral de Eoraptor lunensis."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg#Licensing",
+        "creator": "Slate Weasel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg",
+        "attributionRequired": false,
+        "attributionText": {
+          "en": "Slate Weasel via Wikimedia Commons (Public domain).",
+          "es": "Slate Weasel vía Wikimedia Commons (dominio público)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Animal isolated from the original size chart and recolored.",
+          "es": "Animal extraído del gráfico de tamaños original y recoloreado."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Eoraptor lunensis. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Eoraptor lunensis. La postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Eoraptor lunensis · Slate Weasel",
+            "url": "https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg"
+          }
+        ]
       }
     }
   ],

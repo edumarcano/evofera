@@ -54,12 +54,16 @@ The six [design mockups](docs/evofera/README.md) are separate generated concepts
 
 ## Silhouettes
 
-Four silhouettes come from PhyloPic under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Seven profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on Wikimedia Commons into the public domain. Evofera isolated the dinosaur from that chart, recolors profiles and mirrors right-facing animals for comparison.
 
-- [*Tyrannosaurus rex*](https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5) by Richard Rich
-- [*Triceratops horridus*](https://www.phylopic.org/images/740d02b9-d790-4931-ab2b-b3bc13a88a1b) by Marie Aimée ALLARD
-- [*Edmontosaurus annectens*](https://www.phylopic.org/images/b077bbf7-1d16-4ce2-a54d-05d9aeb37543) by artrociraptor
-- [*Ankylosaurus magniventris*](https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26) by Marie Aimée ALLARD
+- [*Eoraptor lunensis*](https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg) by Slate Weasel · [Public domain](https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg#Licensing)
+- [*Herrerasaurus ischigualastensis*](https://www.phylopic.org/images/3f609fbb-2cae-4e32-aa59-43d2cf6a8446) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [*Tyrannosaurus rex*](https://www.phylopic.org/images/812299bb-c476-4b9a-a918-6119f96ff1e3) by Jack Mayer Wood · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [*Triceratops horridus*](https://www.phylopic.org/images/48f55012-d1a8-4083-a46e-9a3633e81c88) by Ivan Iofrida · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [*Edmontosaurus annectens*](https://www.phylopic.org/images/72be89b9-3f2b-4dc3-b485-e74a5f8b1fbc) by Matt Dempsey · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [*Ankylosaurus magniventris*](https://www.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137) by Itai Fein · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- [*Allosaurus fragilis*](https://www.phylopic.org/images/77061207-c2e3-4c0c-bcba-9e78cde9807d) by Will Toosey · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [*Stegosaurus stenops*](https://www.phylopic.org/images/95778172-ab3b-49a5-8f41-52a8db03a832) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ## Modern maps
 

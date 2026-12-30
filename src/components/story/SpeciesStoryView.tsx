@@ -20,6 +20,7 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
 import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
+import { SpeciesScale } from './SpeciesScale';
 import { BehindIllustration, StoryArtwork } from './StoryArtwork';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
@@ -193,7 +194,7 @@ export function SpeciesStoryView({
               className={`grid items-center bg-[#103232] text-[#fff9ef] ${heroMedia ? 'md:grid-cols-[46%_1fr]' : ''}`}
             >
               {heroMedia && (
-                <StoryArtwork key={heroMedia.id} asset={heroMedia} silhouette={silhouetteMedia} locale={locale} />
+                <StoryArtwork key={heroMedia.id} asset={heroMedia} locale={locale} />
               )}
               <div className="min-w-0 px-4 py-3 md:p-6">
                 <p className="text-xs font-semibold text-[#f6ce91]">
@@ -210,7 +211,7 @@ export function SpeciesStoryView({
 
             {species.quickStats && species.quickStats.length > 0 && (
               <dl
-                className="order-1 grid gap-3 border-y border-[#275653]/18 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-[#275653]/18 lg:order-none lg:px-10"
+                className="grid gap-3 border-y border-[#275653]/18 px-5 py-4 sm:grid-cols-3 sm:divide-x sm:divide-[#275653]/18 lg:px-10"
                 data-testid="story-quick-stats"
               >
                 {species.quickStats.map((stat, idx) => (
@@ -233,6 +234,8 @@ export function SpeciesStoryView({
                 ))}
               </dl>
             )}
+
+            <SpeciesScale key={species.slug} animals={[species]} locale={locale} registry={registry} />
 
             {story && selected && (
               <>
@@ -304,7 +307,6 @@ export function SpeciesStoryView({
                     locale={locale}
                     originRegion={resolvedRegionSlug}
                     registry={registry}
-                    silhouetteMedia={silhouetteMedia}
                     onInspectEvidence={chapter => setDrawerTarget({ kind: 'chapter', chapter })}
                   />
                   <div className="flex items-center justify-between gap-3 px-5 pb-6 sm:px-10">
@@ -376,7 +378,6 @@ export function SpeciesStoryView({
                             key={widget.id}
                             widget={widget}
                             locale={locale}
-                            silhouetteMedia={silhouetteMedia}
                           />
                         ))}
                       </div>

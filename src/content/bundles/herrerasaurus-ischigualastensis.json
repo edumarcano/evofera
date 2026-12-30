@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "8b034f24065eb59220d786907db8f93ff9f6026ac0dba7cd950df16ccaa19a0c",
-  "localizedBundleDigest": "e311c4dbce8c2dbdab8d61a8a39254adc3d77c5d084114a542dcbd12a8060797",
+  "localizedBundleDigest": "d2d4ba7ad43728885a3ea418b01fe4d4a8b990c2146479d44e52d011f92912ef",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -115,7 +115,8 @@
         "en": "The age range represents the broad PBDB occurrence window. The exact duration of the species and its presence at precisely 230 Ma remain unresolved. Sereno and Novas interpreted Herrerasaurus as an early theropod. The exhibit uses its herrerasaurid affiliation without resolving its deeper evolutionary relationships. The hero image is a provisional AI-assisted model reconstruction credited to Evofera Concept Illustration (Reference-Guided), with a declared CC BY 4.0 license. Its appearance and licensing authority have not been independently verified.",
         "es": "El intervalo de edad representa la amplia ventana de presencia registrada en PBDB. La duración exacta de la especie y su presencia precisamente en 230 Ma siguen sin resolverse. Sereno y Novas interpretaron Herrerasaurus como un terópodo temprano. La exhibición utiliza su afiliación con Herrerasauridae sin resolver sus relaciones evolutivas más profundas. La imagen principal es una reconstrucción provisional del modelo, asistida por IA, atribuida a Evofera Concept Illustration (Reference-Guided), con una licencia declarada CC BY 4.0. Su aspecto y la autoridad de la licencia no se han verificado de forma independiente."
       }
-    }
+    },
+    "silhouetteMediaId": "herrerasaurus-ischigualastensis-silhouette"
   },
   "story": {
     "speciesSlug": "herrerasaurus-ischigualastensis",
@@ -769,6 +770,47 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+      }
+    },
+    {
+      "id": "herrerasaurus-ischigualastensis-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/herrerasaurus-ischigualastensis.svg",
+      "alt": {
+        "en": "Side profile of Herrerasaurus ischigualastensis.",
+        "es": "Perfil lateral de Herrerasaurus ischigualastensis."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creator": "Scott Hartman",
+        "sourceUrl": "https://www.phylopic.org/images/3f609fbb-2cae-4e32-aa59-43d2cf6a8446",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Scott Hartman via PhyloPic (CC BY 3.0).",
+          "es": "Scott Hartman vía PhyloPic (CC BY 3.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Recolored for display. Some profiles are mirrored to face left.",
+          "es": "Se cambió el color y se invirtieron algunas siluetas para orientarlas hacia la izquierda."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Herrerasaurus ischigualastensis. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Herrerasaurus ischigualastensis. La postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Herrerasaurus ischigualastensis · Scott Hartman",
+            "url": "https://www.phylopic.org/images/3f609fbb-2cae-4e32-aa59-43d2cf6a8446"
+          }
+        ]
       }
     }
   ],
