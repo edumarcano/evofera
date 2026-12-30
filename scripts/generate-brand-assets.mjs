@@ -8,7 +8,7 @@ const forest = '#113536';
 const paper = '#F5F1E9';
 const brass = master.match(/<svg[^>]+fill="(#[0-9a-f]{6})"/i)?.[1];
 if (!brass) throw new Error('The master needs a hex fill on the root SVG.');
-const iconFile = 'src/app/icon.svg';
+const iconFile = 'public/icon.svg';
 const mode = process.argv[2];
 
 function paths(svg) {
@@ -27,10 +27,59 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 70 70" fill
 
 if (mode === '--write') writeFileSync(iconFile, icon);
 if (read(iconFile) !== icon) throw new Error('Stale favicon. Run npm run brand:generate.');
-if (mode === '--check') process.exit(0);
+
+// Reuse the master's contours. Spread the compass arcs away from the toes
+// and open the bird's silhouette before rasterizing at small sizes.
+function opticalIcon(size) {
+  const contours = symbol.match(/M[^Z]+Z/g);
+  if (contours?.length !== 4) throw new Error('Expected two arcs, a track and a bird.');
+  const [left, right, track, bird] = contours;
+  const offset = size === 16 ? 2 : 1;
+  return icon.replace(symbol, `
+    <path transform="translate(-${offset} 0)" d="${left}"/>
+    <path transform="translate(${offset} 0)" d="${right}"/>
+    <path d="${track}" stroke="${brass}" stroke-width="${size === 16 ? 1.2 : 0}" stroke-linejoin="round"/>
+    <path transform="translate(32 32) scale(${size === 16 ? '.9 1' : '.96 .98'}) translate(-32 -32)"
+      fill="${forest}" stroke="${forest}" stroke-width="${size === 16 ? 1.2 : 0.5}"
+      stroke-linejoin="round" d="${bird}"/>`);
+}
+
+async function renderFavicon(size) {
+  const svg = size < 48 ? opticalIcon(size) : icon;
+  const raster = sharp(Buffer.from(svg), { density: 1200 }).resize(size);
+  if (size >= 48) return raster.png().toBuffer();
+
+  // Tighten partially covered pixels while preserving the palette and alpha.
+  const gain = size === 16 ? 1.95 : 1.5;
+  const { data, info } = await raster.raw().toBuffer({ resolveWithObject: true });
+  const low = Buffer.from(forest.slice(1), 'hex');
+  const high = Buffer.from(brass.slice(1), 'hex');
+  for (let i = 0; i < data.length; i += 4) {
+    for (let c = 0; c < 3; c++) {
+      const mid = (low[c] + high[c]) / 2;
+      const value = mid + (data[i + c] - mid) * gain;
+      data[i + c] = Math.round(Math.max(low[c], Math.min(high[c], value)));
+    }
+  }
+  if (size === 16) {
+    // Snap the two edges of the north toe just above the bird's head.
+    for (const x of [6, 9]) high.copy(data, (4 * size + x) * 4);
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
+
+const favicons = {};
+for (const size of [16, 32, 48, 180]) {
+  const name = `favicon-${size}.png`;
+  favicons[name] = await renderFavicon(size);
+  if (mode !== '--check') writeFileSync('public/' + name, favicons[name]);
+}
+if (mode === '--check' || mode === '--icons') process.exit(0);
 
 const letters = paths(read('src/brand/wordmark.svg'));
 const kit = {
+  ...favicons,
+  'favicon.svg': Buffer.from(icon),
   'brand.md': Buffer.from(read('docs/brand.md')),
   'font-licenses.txt': Buffer.from(read('public/font-licenses.txt')),
 };
@@ -43,7 +92,6 @@ async function exportArt(name, svg, widths) {
   }
 }
 
-await exportArt('favicon', icon, [16, 32, 48, 180]);
 const samples = [];
 for (const [theme, ink, type, background] of [
   ['dark', brass, paper, forest],
