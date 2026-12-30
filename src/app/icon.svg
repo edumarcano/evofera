@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#113536" />
-  <path fill="#D2B27B" fill-rule="evenodd" d="
-    M7 19Q-3 44 18 55L20 48Q9 42 11 29Z
-    M57 19Q67 44 46 55L44 48Q55 42 53 29Z
-    M32 4Q40 12 39 27Q44 19 50 17Q51 28 43 37
-    Q39 41 41 50C43 63 21 63 23 50Q25 41 21 37
-    Q13 28 14 17Q20 19 25 27Q24 12 32 4Z
-    M32 16Q36 18 36 30L46 25L36 37L34 43L37 52
-    L32 49L27 52L30 43L28 37L18 25L28 30Q28 18 32 16Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 70 70" fill="#D2B27B">
+  <!-- Generated from public/first-flight.svg by npm run brand:generate -->
+  <rect x="-3" y="-3" width="70" height="70" rx="17" fill="#113536"/>
+  <path d="M6 17A30 30 0 0 0 18 59L20 53A24 24 0 0 1 9 26Z
+           M58 17A30 30 0 0 1 46 59L44 53A24 24 0 0 0 55 26Z"/>
+  <path fill-rule="evenodd" d="
+    M32 1C38 9 39 17 38 27Q44 17 53 14C54 25 49 32 43 39
+    C38 45 41 48 41 53C41 65 23 65 23 53C23 48 26 45 21 39
+    C15 32 10 25 11 14Q20 17 26 27C25 17 26 9 32 1Z
+    M32 15C36 19 35 23 35 32C40 28 43 28 49 22
+    Q45 33 36 38C36 42 33 42 38 55L32 51L26 55
+    C31 42 28 42 28 38Q19 33 15 22C21 28 24 28 29 32C29 23 28 19 32 15Z"/>
 </svg>
