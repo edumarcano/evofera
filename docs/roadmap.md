@@ -47,7 +47,7 @@ The merged Phase 7 work reconciled the initial caveats, including Sophie's count
 
 1. Test physical iOS Safari and Android Chrome for pinch zoom, sheet scrolling, rotation, search keyboards, safe areas and back gestures. Record device and browser versions. Check focus, announcements and return navigation with assistive technology.
 2. When a hosted preview is available, refresh directory, comparison, section and Spanish fossil links directly. Repeat the local AMNH 5895 map check with OpenFreeMap and Macrostrat and check each layer's failure state.
-3. Follow [#45](https://github.com/edumarcano/evofera/issues/45) for replacement imagery. Start with *Stegosaurus* tail posture and review the *T. rex* silhouette. Check anatomical support, rights and credits independently before replacing any plate.
+3. All eight current species have paired artwork and silhouettes. Follow the [illustration workflow](illustrations.md) for future species and corrections. Track remaining anatomical uncertainties separately from artwork permissions.
 
 ## Proposed Phase 8: Grow by ecosystem
 

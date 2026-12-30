@@ -408,6 +408,7 @@ async function queryPhylopicByName(
           : 'CC BY';
 
     const selfLink = links.self as Record<string, unknown> | undefined;
+    const contributor = links.contributor as Record<string, unknown> | undefined;
     const title =
       asNonEmptyString(selfLink?.title ?? item.specific ?? item.uuid ?? item.title) ??
       `${queryName} silhouette`;
@@ -435,7 +436,8 @@ async function queryPhylopicByName(
       ...(descriptionUrl ? { descriptionUrl } : {}),
       licenseShortName,
       licenseUrl,
-      attribution: asNonEmptyString(item.attribution) ?? 'PhyloPic contributor',
+      attribution: asNonEmptyString(item.attribution) ??
+        asNonEmptyString(contributor?.title) ?? 'PhyloPic contributor',
       taxonomicScope,
       kind: 'silhouette',
       isConceptIllustration: false,

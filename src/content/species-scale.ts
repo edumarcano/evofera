@@ -3,6 +3,8 @@ import type { LocalizedText } from '@/lib/schemas/science';
 // Horizontal projections, rounded to 0.1 m from the reference scale bars.
 // Neither axial body lengths nor standing heights. See docs/illustrations.md.
 interface Profile {
+  // Reviewed SVG bytes with CRLF normalized to LF.
+  svgSha256: string;
   span: number;
   reference: string;
   note: LocalizedText;
@@ -13,6 +15,7 @@ interface Profile {
 
 export const profiles: Readonly<Partial<Record<string, Profile>>> = {
   'eoraptor-lunensis': {
+    svgSha256: 'b45e51b674021eaa701e5ff367339d2c08954ec5115d8cf993de292cc38d83f4',
     span: 1.3, bounds: [16, 1988, 547, 561],
     reference: 'sauropods-and-kin/eoraptor-lunensis',
     note: {
@@ -21,6 +24,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'herrerasaurus-ischigualastensis': {
+    svgSha256: 'a98c2030c7bd8b55b158e32cc79fb97cadefce0f43866d5f452ef05b92985ca6',
     span: 5.6, bounds: [2, 1998, 625, 626],
     reference: 'theropods/herrerasaurus-ischigualastensis',
     note: {
@@ -29,6 +33,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'tyrannosaurus-rex': {
+    svgSha256: '5a29379b4adc289690e62b0c2a0d73f05f89fc7b72192aa1e07599bc4aecbe5a',
     span: 11.7, bounds: [0, 1998, 641, 643],
     reference: 'theropods/tyrannosaurus-rex/sue',
     note: {
@@ -37,6 +42,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'triceratops-horridus': {
+    svgSha256: '3bf2a6fab11e2e940f2e3d96f0ae67243d8b6cdb5c41481037dfb6814dc2c934',
     span: 8, bounds: [2, 1999, 840, 841],
     reference: 'ornithischians/triceratops-horridus',
     note: {
@@ -45,6 +51,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'edmontosaurus-annectens': {
+    svgSha256: '1b7541884a490671f810e1c8eddb6e0fefb0bcc27ec1dc541ccbb88be2d7b28b',
     span: 12.1, bounds: [1, 1998, 665, 666],
     reference: 'ornithischians/edmontosaurus-annectens',
     note: {
@@ -53,6 +60,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'ankylosaurus-magniventris': {
+    svgSha256: '07d1d1e06018ea6d5907b0ff977f432b33e587de7b766fa87bf886b4811232ec',
     span: 6.5, bounds: [0, 1999, 580, 581],
     reference: 'ornithischians/ankylosaurus-magniventris',
     note: {
@@ -61,6 +69,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'allosaurus-fragilis': {
+    svgSha256: 'efc60a2128acc0bf99044cd82f51fb5a84a34f61c14a183df8cafd0684be5f64',
     span: 8.1, bounds: [0, 1999, 643, 645], mirror: true,
     reference: 'theropods/allosaurus-fragilis',
     note: {
@@ -69,6 +78,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'stegosaurus-stenops': {
+    svgSha256: '73b9e15a733299656b0e112948cb315e19a5b1869e87bd0ed7d03a5b6e48584b',
     span: 6, bounds: [6, 1998, 810, 817],
     reference: 'ornithischians/stegosaurus-stenops',
     note: {

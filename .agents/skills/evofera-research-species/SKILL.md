@@ -30,6 +30,9 @@ Confirm Node `>= 24`, `codex --version`, strict JSON schema export, `unpdf`, and
 
 ## Guardrails
 
+- After staging, hand off the bundle and seed dossier to [evofera-prepare-illustrations](../evofera-prepare-illustrations/SKILL.md). Review the exact source files and rights before publishing any candidate. Run `npm run research:artwork -- tmp/pipeline-runs/<runId>/staged/<slug>/bundle.json` to identify missing review work. Leave optional artwork absent when no suitable candidate exists.
+- Keep published local heroes, source credits and silhouettes intact during scientific refreshes. Live integration rejects replacements even with `--allow-update`. Use the separate artwork workflow for intentional changes and regenerate the research revision against the updated bundle.
+
 - Keep `concurrency <= 2` (`DEFAULT_MAX_CONCURRENCY = 2`) and respect budget caps (`--max-calls`, `--max-tokens`, `--max-revisions`). For `blocked_budget_exhausted`, obtain authorization before using `resume --retry-failed` with `--extend-calls` or `--extend-tokens` above recorded usage. For `blocked_rate_limit`, wait for provider availability before retrying.
 - Prefer `--stage-only` first so candidate bundles and evidence land under `tmp/pipeline-runs/<runId>/staged/<slug>/` for review before live promotion. Per-revision artifacts are preserved immutably under `tmp/pipeline-runs/<runId>/artifacts/<slug>/revisions/rev-<n>/`.
 - Use `--strict-no-caveats` when `pass_with_caveats` is unacceptable and only `"pass"` should promote.

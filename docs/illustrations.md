@@ -8,6 +8,18 @@
 
 For a correction or removal request, [open an issue](https://github.com/edumarcano/evofera/issues/new) identifying the image and concern. Pause disputed artwork during review and check any adaptations that used it as a reference.
 
+## Publishing and refreshing artwork
+
+Use [evofera-prepare-illustrations](../.agents/skills/evofera-prepare-illustrations/SKILL.md) after [species research](../.agents/skills/evofera-research-species/SKILL.md). The research CLI discovers candidates. Selection, reference uploads, generation, anatomical review and publication remain supervised. A species can have a story without a suitable illustration, or a silhouette without a defensible size estimate.
+
+1. Review the staged `seed-dossier.json` and run `npm run research:artwork -- tmp/pipeline-runs/<runId>/staged/<slug>/bundle.json`. An unclassified candidate needs review. Reject unsuitable candidates in the draft revision and repeat verification and localization. Do not patch verified run artifacts or recompute a scientific verification digest by hand.
+2. For approved artwork, make a focused repository change to the species bundle and files. Use `summary.heroMediaId` for the scene, `paleoartSource` for its source and `summary.silhouetteMediaId` for the profile. Give the original and adaptation distinct files, licenses and credits. Keep the source record URL in the adaptation’s `legalRights.sourceUrl`. Attribute prior versions and, when used, the Stegosaurus style source. Include bilingual alt text, attribution, evidence, scene captions and change notes. Record the origin in [media-origin.ts](../src/content/media-origin.ts) and update the notices. Check the credit links in both languages.
+3. Put approved vectors in `public/media/silhouettes/<slug>.svg`. Only add a scale entry after the review below. Hash the reviewed SVG as UTF-8 with CRLF converted to LF using SHA-256. The artwork check reports the new hash when an existing calibration no longer matches. Recheck the reference, pose and ground contact before accepting a new hash. Remove unsupported calibrations.
+4. Recompute `localizedBundleDigest` with the full object via [computeLocalizedBundleDigest](../scripts/research/integrate/promoter.ts). Compare specimens, sources and localities with the previous version before renewing any [location review](../src/content/specimen-presentation.ts) tied to that digest. A changed locality needs its own review.
+5. Run `npm run research:artwork` for published bundles, then `npm run typecheck`, `npm run test:unit`, `npm run build` and `npm run test:e2e`. Inspect the map invitation, story, original toggle, grid and list, exhibition, comparisons, source drawer and About on desktop and mobile. Include Spanish, long names, absent art and the smallest animal next to the person.
+
+Live scientific updates preserve the identity of existing local primary artwork, including the original source chain. A blocked refresh can still be staged for inspection. Review intentional replacements in a separate repository change, then restart the scientific refresh from the new version. Offline checks cannot determine whether a license applies, a depiction is accurate or a creator approves of an adaptation.
+
 ## Comparing size
 
 [SpeciesScale](../src/components/story/SpeciesScale.tsx) shows a person 1.7 m tall beside the selected profiles. Both rows use the same grid. Overlay aligns the frontmost points and the ground under the feet. The horizontal span includes projecting horns and reflects the pose of the reference drawing. A curved tail can make that span shorter than the reconstructed body length. Height and soft tissue remain illustrative.
