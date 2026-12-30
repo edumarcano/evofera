@@ -40,6 +40,9 @@ jobs:
       - name: TypeScript typecheck
         run: npm run typecheck
 
+      - name: Check illustration credits and profile calibrations
+        run: npm run research:artwork
+
       - name: Unit tests
         run: npm run test:unit
 

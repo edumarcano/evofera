@@ -454,6 +454,32 @@ function loadExistingBundles(bundlesDir: string): SpeciesBundle[] {
   return bundles.sort((a, b) => a.speciesSlug.localeCompare(b.speciesSlug));
 }
 
+// Scientific refreshes may translate prose, but must not silently remove curated
+// files, reassign them or replace their attribution chain with a search result.
+function protectPublishedArtwork(previous: SpeciesBundle, next: SpeciesBundle): void {
+  for (const role of ['heroMediaId', 'silhouetteMediaId'] as const) {
+    const prior = previous.mediaAssets.find(asset => asset.id === previous.summary[role]);
+    if (!prior?.src.startsWith('/media/')) continue;
+    const replacement = next.mediaAssets.find(asset => asset.id === next.summary[role]);
+    if (!replacement || artworkIdentity(prior) !== artworkIdentity(replacement)) {
+      throw new PromotionValidationError(
+        `Scientific update changes published ${role} for "${previous.speciesSlug}". ` +
+        'Stage the revision and review the artwork separately using docs/illustrations.md.'
+      );
+    }
+  }
+}
+
+function artworkIdentity(asset: MediaAssetRecord): string {
+  const { id, kind, src, legalRights, paleoartSource, isConceptIllustration } = asset;
+  const { attributionText, rightsNotes, ...rights } = legalRights;
+  return canonicalSha256({
+    id, kind, src, isConceptIllustration, rights,
+    attribution: attributionText.en, changes: rightsNotes?.en,
+    original: paleoartSource && { ...paleoartSource, alt: paleoartSource.alt.en },
+  });
+}
+
 function validateLocalMediaAssetFiles(
   mediaAssets: readonly MediaAssetRecord[],
   publicDir: string
@@ -475,7 +501,7 @@ function validateLocalMediaAssetFiles(
         `Media asset "${id}" path "${src}" escapes public directory.`
       );
     }
-    if (!fs.existsSync(resolved)) {
+    if (!fs.statSync(resolved, { throwIfNoEntry: false })?.isFile()) {
       throw new PromotionValidationError(
         `Media asset "${id}" references missing local file "${src}" (expected at "${resolved}").`
       );
@@ -684,13 +710,14 @@ export function promoteVerifiedSpecies(
 
   const executeValidatedWrite = (): PromoteSpeciesResult => {
     const existingBundles = loadExistingBundles(bundlesDir);
-    const alreadyExists = existingBundles.some((b) => b.speciesSlug === slug);
-    if (alreadyExists && !options.allowUpdate) {
+    const previous = existingBundles.find((b) => b.speciesSlug === slug);
+    if (previous && !options.allowUpdate) {
       throw new PromotionValidationError(
         `Bundle "${slug}" already exists in "${bundlesDir}". Pass --allow-update to overwrite.`
       );
     }
 
+    if (previous && options.mode === 'live') protectPublishedArtwork(previous, candidateBundle);
     validateLocalMediaAssetFiles(candidateBundle.mediaAssets, publicDir);
 
     const nextBundles = [

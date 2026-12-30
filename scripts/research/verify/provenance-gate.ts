@@ -645,6 +645,11 @@ export function runProvenanceGate(
         `summary.silhouetteMediaId "${draft.summary.silhouetteMediaId}" was not found in mediaAssets.`
       );
     }
+    const profile = assetById.get(draft.summary.silhouetteMediaId ?? '');
+    if (profile && profile.kind !== 'silhouette') {
+      crossReferenceErrors += 1;
+      blockingIssues.push(`summary.silhouetteMediaId "${profile.id}" must reference a silhouette.`);
+    }
     draft.story.chapters.forEach((chapter, cIdx) => {
       if (chapter.mediaId && !assetById.has(chapter.mediaId)) {
         crossReferenceErrors += 1;
