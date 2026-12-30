@@ -17,7 +17,7 @@ I started Evofera for the fun of exploring questions like these. I'm fascinated 
 
 1. Compare Earth at **230, 150 and 70 million years ago**. Look for the sea that separated western and eastern North America on the youngest map.
 2. Open **Western North America** and follow the story of *Tyrannosaurus rex*. See how its teeth and skull changed as it grew.
-3. Visit the **[Fossil Record](https://evofera.vercel.app/fossil-record)** to find museum specimens on a modern map. Locations are approximate, down to a county or geological formation.
+3. Visit the **[Fossil Record](https://evofera.vercel.app/fossil-record)** to explore museum specimens. Where the evidence supports a location, the modern map shows a reference area such as a county or geological formation.
 
 <p>
   <img src="docs/screenshots/collection.jpg" width="42%" alt="Western North America collection and its paleogeographic context on mobile">
@@ -30,7 +30,7 @@ Each map is a model of a particular time. A species may have lived millions of y
 
 I use AI agents to develop Evofera and help research its content. The [Phase 6 scientific audit](docs/evaluations/phase-6-scientific-audit-report.md) covers the initial species records.
 
-Each of the eight stories pairs an AI-generated habitat scene with the artist’s original paleoart. Compare them to see how the animal changed in the repaint. Colors and settings are imagined, and anatomy may have shifted. The [illustration credits](THIRD_PARTY_NOTICES.md#species-illustrations) also cover the earlier artwork in these screenshots.
+Browse the artists’ original paleoart in Species, comparisons and the fossil collection. Open a story to see the AI-generated habitat scene alongside its source. Compare them to see how the animal changed in the repaint. Colors and settings are imagined, and anatomy may have shifted. The [illustration credits](THIRD_PARTY_NOTICES.md#species-illustrations) also cover the earlier artwork in these screenshots.
 
 ## Building Evofera
 
@@ -42,7 +42,8 @@ Evofera is a static Next.js and TypeScript site. OpenLayers and proj4 display an
 | :--- | :--- |
 | [docs/evofera/Evofera_Experience_Design_Blueprint_v1.md](docs/evofera/Evofera_Experience_Design_Blueprint_v1.md) | Canonical experience design blueprint and UX principles |
 | [Atlas design guidelines](docs/evofera/atlas-design-guidelines.md) | Screen composition, navigation and visual review |
-| [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, Phases 0A–6 status, limitations, and next milestones |
+| [docs/architecture.md](docs/architecture.md) | Technical architecture, scientific provenance rules, phase status, limitations, and next milestones |
+| [Illustration workflow](docs/illustrations.md) | Source artwork, habitat scenes, attribution and size comparisons |
 | [AGENTS.md](AGENTS.md) | Agent instructions, Remora standards routing, and repository commands |
 
 ### Local development
@@ -57,6 +58,7 @@ npm run dev
 To check the project and preview the static export, run the following commands. Install Chromium once for Playwright if needed with `npx playwright install chromium`.
 
 ```powershell
+npm run research:artwork
 npm run typecheck
 npm run test:unit
 npm run build

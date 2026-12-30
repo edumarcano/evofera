@@ -23,7 +23,11 @@ describe('SpeciesComparison', () => {
     render(<SpeciesComparison region={region} pair={[rex, anky]} locale="es" />);
     const first = screen.getByRole('combobox', { name: 'Animal 1' });
     const second = screen.getByRole('combobox', { name: 'Animal 2' });
-    expect(within(first).getAllByRole('option')).toHaveLength(4);
+    const choices = CONTENT_REGISTRY.speciesSummaries.filter(s => s.regionSlugs.includes(region.slug));
+    for (const selector of [first, second]) {
+      expect(within(selector).getAllByRole<HTMLOptionElement>('option').map(o => o.value).sort())
+        .toEqual(choices.map(s => s.slug).sort());
+    }
     expect(within(second).queryByText('Stegosaurus')).toBeNull();
     fireEvent.change(first, { target: { value: anky.slug } });
     fireEvent.change(second, { target: { value: 'triceratops-horridus' } });
@@ -39,7 +43,11 @@ describe('SpeciesComparison', () => {
 
   it('labels both image origins and exposes attribution, license and caveats in Spanish', () => {
     render(<SpeciesComparison region={region} pair={[rex, anky]} locale="es" />);
-    expect(screen.getAllByText('Adaptación generada con IA')).toHaveLength(2);
+    for (const [slug, artist] of [[rex.slug, 'Steveoc 86'], [anky.slug, 'Emily Willoughby']]) {
+      const figure = screen.getByText(artist, { selector: 'figcaption' }).closest('figure')!;
+      expect(figure.textContent).toContain('Paleoarte original');
+      expect(figure.querySelector('img')?.getAttribute('src')).toBe('/media/originals/' + slug + '.webp');
+    }
     expect(screen.getByText(/Paleoarte original de Steveoc 86/)).toBeTruthy();
     expect(screen.getByText('Las ilustraciones no están a escala.')).toBeTruthy();
     expect(screen.getByText(region.caveat.es!)).toBeTruthy();

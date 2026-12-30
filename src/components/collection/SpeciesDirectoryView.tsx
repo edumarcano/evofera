@@ -9,7 +9,8 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { directoryCopy } from '@/content/locales/directories';
 import { speciesDirectoryCopy as copy } from '@/content/locales/species-directory';
 import { getUiCopy, resolveText } from '@/content/locales/en';
-import { directoryFraming } from '@/content/directory-framing';
+import { ReferenceArtwork } from '@/components/ui/ReferenceArtwork';
+import { illustrationCopy } from '@/content/locales/illustrations';
 import { mediaOrigin } from '@/content/media-origin';
 import { CONTENT_REGISTRY, getMediaById, type ContentRegistry } from '@/content/registry';
 import type { LocaleCode, MediaAssetRecord } from '@/lib/schemas/science';
@@ -63,13 +64,6 @@ function useDirectoryLayout() {
   return { layout, select, list };
 }
 
-const framing = {
-  left: 'object-cover object-left',
-  right: 'object-cover object-right',
-  top: 'object-cover object-left-top',
-  center: 'object-cover',
-};
-
 function Artwork({ media, locale, grid }: {
   media?: MediaAssetRecord;
   locale: LocaleCode;
@@ -77,27 +71,8 @@ function Artwork({ media, locale, grid }: {
 }) {
   const [failed, setFailed] = useState(false);
   if (!media || failed) return null;
-  const origin = mediaOrigin(media);
-  const label = origin.kind === 'ai-generated' || origin.kind === 'licensed-paleoart'
-    ? copy[origin.kind] : origin.label;
   return (
-    <span className={`relative shrink-0 bg-[#092326] ${grid
-      ? 'h-[88px] w-full sm:h-[110px] lg:h-[158px]'
-      : 'min-h-[71px] w-[29%] self-stretch lg:min-h-[105px] lg:w-[34%]'}`}>
-      <img
-        src={media.src}
-        alt=""
-        onError={() => setFailed(true)}
-        className={`absolute inset-0 size-full ${framing[directoryFraming[media.id] ?? 'center']}`}
-      />
-      <span
-        data-media-origin={origin.kind}
-        data-needs-review={origin.needsReview || undefined}
-        className="absolute bottom-1 left-1 max-w-[calc(100%-8px)] rounded bg-[#071819]/95 px-1 py-0.5 text-[10px] leading-tight font-medium text-[#f7dfb2]"
-      >
-        {label[locale]}
-      </span>
-    </span>
+    <ReferenceArtwork asset={media} locale={locale} layout={grid ? 'grid' : 'list'} onError={() => setFailed(true)} />
   );
 }
 
@@ -173,20 +148,21 @@ export function SpeciesDirectoryView({ registry = CONTENT_REGISTRY }: { registry
             );
           })}
         </ul>
-        {entries.some(({ media }) => media) && (
+        {entries.some(({ species, media }) => media || species.silhouetteMediaId) && (
           <details className="group mt-2 text-sm leading-relaxed">
             <summary className="flex min-h-11 cursor-pointer items-center justify-between font-semibold">
               {copy.credits[locale]}
               <Plus aria-hidden="true" className="size-4 group-open:rotate-45" />
             </summary>
-            <p className="mb-3">{copy.crop[locale]}</p>
             {entries.flatMap(({ species, media: artwork }) => [artwork, getMediaById(species.silhouetteMediaId, registry)].map(media => {
               if (!media) return null;
               const rights = media.legalRights;
               return (
                 <section key={media.id} data-credit={media.id} className="border-t border-[#365654] pt-3">
-                  <h2 className="font-display text-xl font-semibold">{species.binomialName} · {mediaOrigin(media).label[locale]}</h2>
-                  <p>{rights.creator}</p>
+                  <h2 className="font-display text-xl font-semibold">
+                    {species.binomialName} · {media.paleoartSource ? illustrationCopy[locale].original : mediaOrigin(media).label[locale]}
+                  </h2>
+                  <p>{media.paleoartSource?.artist ?? rights.creator}</p>
                   <ArtworkCredits asset={media} locale={locale} />
                 </section>
               );

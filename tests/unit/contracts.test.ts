@@ -13,6 +13,7 @@ import {
   ageRangesOverlap,
 } from '@/lib/schemas/science';
 import { getReferenceMetricValue, REFERENCE_OBJECTS } from '@/content/reference-objects';
+import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
 import { uiCopyEn, uiCopyEs } from '@/content/locales/en';
 import {
   MediaCandidateSchema,
@@ -54,7 +55,7 @@ describe('Scientific provenance and schema contracts', () => {
   it('validates the live registry and Western North America featured collection cleanly', () => {
     expect(validateContentRegistryStructure(CONTENT_REGISTRY)).toEqual({ ok: true });
     expect(getSnapshotById('maastrichtian-70ma')?.plateModelAgeMa).toBe(70);
-    expect(getRegionsForSnapshot('maastrichtian-70ma')).toHaveLength(1);
+    expect(getRegionsForSnapshot('maastrichtian-70ma').map(r => r.slug)).toContain('western-north-america');
 
     const wnaSpecies = getSpeciesForRegion('western-north-america');
     expect(wnaSpecies.map((s) => s.slug).slice(0, 3)).toEqual([
@@ -62,22 +63,22 @@ describe('Scientific provenance and schema contracts', () => {
       'triceratops-horridus',
       'edmontosaurus-annectens',
     ]);
-    for (const sp of wnaSpecies) {
+    const profileLicenses = {
+      'ankylosaurus-magniventris': 'CC0 1.0 Universal',
+      'edmontosaurus-annectens': 'CC BY 3.0',
+      'triceratops-horridus': 'CC BY 4.0',
+      'tyrannosaurus-rex': 'CC BY 3.0',
+    };
+    for (const [slug, license] of Object.entries(profileLicenses)) {
+      const sp = wnaSpecies.find(animal => animal.slug === slug)!;
       const hero = getMediaById(sp.heroMediaId);
-      expect(hero?.src).toBe(`/media/species/${sp.slug}.webp`);
+      expect(hero?.src).toBe(`/media/species/${slug}.webp`);
       expect(hero?.scientificEvaluation.verificationState).toBe('provisional');
       expect(['inferred', 'model_reconstruction']).toContain(hero?.scientificEvaluation.status);
 
-      expect(sp.silhouetteMediaId).toBeDefined();
-      const silhouette = sp.silhouetteMediaId ? getMediaById(sp.silhouetteMediaId) : undefined;
-      expect(silhouette).toBeDefined();
-      expect(silhouette?.src).toBe(`/media/silhouettes/${sp.slug}.svg`);
-      expect(silhouette?.legalRights.license).toBe({
-        'ankylosaurus-magniventris': 'CC0 1.0 Universal',
-        'edmontosaurus-annectens': 'CC BY 3.0',
-        'triceratops-horridus': 'CC BY 4.0',
-        'tyrannosaurus-rex': 'CC BY 3.0',
-      }[sp.slug]);
+      const silhouette = getMediaById(sp.silhouetteMediaId);
+      expect(silhouette?.src).toBe(`/media/silhouettes/${slug}.svg`);
+      expect(silhouette?.legalRights.license).toBe(license);
       expect(silhouette?.scientificEvaluation.verificationState).toBe('provisional');
     }
 
@@ -88,7 +89,7 @@ describe('Scientific provenance and schema contracts', () => {
     }
   });
 
-  it('validates all 3 curated WNA stories, HTTPS citation links, and explicit Nanotyrannus uncertainty', () => {
+  it('validates the original WNA stories, HTTPS citation links, and explicit Nanotyrannus uncertainty', () => {
     expect(CONTENT_REGISTRY.speciesStories.map((s) => s.speciesSlug)).toEqual(
       expect.arrayContaining([
         'tyrannosaurus-rex',
@@ -123,7 +124,7 @@ describe('Scientific provenance and schema contracts', () => {
     );
     expect(nanotyrannusClaim).toBeDefined();
 
-    // All 8 bundles follow the clean-prose rule: zero decorative em-dashes in summary/story copy
+    // All bundles follow the clean-prose rule: zero decorative em-dashes in summary/story copy
     for (const sp of CONTENT_REGISTRY.speciesSummaries) {
       const st = getStoryForSpecies(sp.slug);
       expect(JSON.stringify(sp)).not.toContain('\u2014');
@@ -148,7 +149,7 @@ describe('Scientific provenance and schema contracts', () => {
     expect(edmontosaurusSerialized).not.toMatch(/rhamphotheca|beak sheath|beak traces/i);
   });
 
-  it('validates all 6 verified WNA specimens, county precision bounds, and story specimen links', () => {
+  it('validates the original WNA specimens, county precision bounds, and story specimen links', () => {
     const wnaSpecimenIds = [
       'usnm-555000',
       'fmnh-pr-2081',
@@ -195,17 +196,20 @@ describe('Scientific provenance and schema contracts', () => {
     expect(dakotaSerialized).not.toMatch(/rhamphotheca|beak/i);
   });
 
-  it('validates multi-epoch 150 Ma and 230 Ma snapshots, regions, 7 species, 7 stories, 11 specimens, and 10 media assets', () => {
+  it('validates published snapshots, regions and registry membership against the bundles', () => {
     expect(CONTENT_REGISTRY.snapshots.map((s) => s.plateModelAgeMa)).toEqual([70, 150, 230]);
-    expect(CONTENT_REGISTRY.regions.map((r) => r.slug)).toEqual([
-      'western-north-america',
-      'morrison-basin',
-      'ischigualasto-basin',
-    ]);
-    expect(CONTENT_REGISTRY.speciesSummaries.length).toBeGreaterThanOrEqual(7);
-    expect(CONTENT_REGISTRY.speciesStories).toHaveLength(CONTENT_REGISTRY.speciesSummaries.length);
-    expect(CONTENT_REGISTRY.specimens.length).toBeGreaterThanOrEqual(11);
-    expect(CONTENT_REGISTRY.mediaAssets.length).toBeGreaterThanOrEqual(10);
+    expect(CONTENT_REGISTRY.regions.map(r => r.slug)).toEqual(expect.arrayContaining([
+      'western-north-america', 'morrison-basin', 'ischigualasto-basin',
+    ]));
+    const slugs = PUBLISHED_SPECIES_BUNDLES.map(b => b.speciesSlug);
+    expect(CONTENT_REGISTRY.speciesSummaries.map(s => s.slug)).toEqual(slugs);
+    expect(CONTENT_REGISTRY.speciesStories.map(s => s.speciesSlug)).toEqual(slugs);
+    expect(CONTENT_REGISTRY.specimens.map(s => s.id)).toEqual(
+      PUBLISHED_SPECIES_BUNDLES.flatMap(b => b.specimens.map(s => s.id))
+    );
+    expect(CONTENT_REGISTRY.mediaAssets.map(a => a.id)).toEqual(
+      PUBLISHED_SPECIES_BUNDLES.flatMap(b => b.mediaAssets.map(a => a.id))
+    );
 
     for (const snap of CONTENT_REGISTRY.snapshots) {
       expect(fs.existsSync(path.join(process.cwd(), 'public', snap.overlaysPath))).toBe(true);
@@ -759,7 +763,7 @@ describe('Phase 7 StoryWidgetSchema and reference objects', () => {
     const metadataKeys = new Set(['evidenceBasis', 'attributionText', 'rightsNotes']);
     const bundlesDir = path.join(process.cwd(), 'src', 'content', 'bundles');
     const bundleFiles = fs.readdirSync(bundlesDir).filter((f) => f.endsWith('.json')).sort();
-    expect(bundleFiles).toHaveLength(8);
+    expect(bundleFiles).toEqual(CONTENT_REGISTRY.speciesSummaries.map(s => s.slug + '.json').sort());
 
     const checkNoPlainMetadataStrings = (node: unknown, pointer: string) => {
       if (Array.isArray(node)) {

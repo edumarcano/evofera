@@ -1,29 +1,25 @@
+import { CONTENT_REGISTRY, getSpeciesBySlug } from '@/content/registry';
+import { PUBLISHED_SPECIES_BUNDLES } from '@/content/bundles';
 import { readSection } from './reader';
 import { expect, type Page } from '@playwright/test';
 import { test } from './fossil-providers';
 
-const exhibitions = [
-  {
-    ma: 70,
-    region: 'western-north-america',
-    animals: ['ankylosaurus-magniventris', 'edmontosaurus-annectens', 'triceratops-horridus', 'tyrannosaurus-rex'],
-  },
-  { ma: 150, region: 'morrison-basin', animals: ['allosaurus-fragilis', 'stegosaurus-stenops'] },
-  { ma: 230, region: 'ischigualasto-basin', animals: ['eoraptor-lunensis', 'herrerasaurus-ischigualastensis'] },
-] as const;
+const exhibitions = CONTENT_REGISTRY.regions.map(({ slug, snapshotId }) => ({
+  region: slug,
+  ma: CONTENT_REGISTRY.snapshots.find(snapshot => snapshot.id === snapshotId)!.plateModelAgeMa,
+  animals: PUBLISHED_SPECIES_BUNDLES.filter(b => b.targetRegionSlug === slug).map(b => b.speciesSlug),
+}));
 
-async function checkStory(page: Page, slug: string, ma: 70 | 150 | 230, region: string, locale: string) {
+async function checkStory(page: Page, slug: string, ma: number, region: string, locale: string) {
   const suffix = locale === 'es' ? '&locale=es' : '';
   const origin = `fromMa=${ma}&fromRegion=${region}`;
   await expect(page.locator('html')).toHaveAttribute('lang', locale);
-  const periods = locale === 'es'
+  const periods: Record<number, string> = locale === 'es'
     ? { 70: 'Cretácico Tardío', 150: 'Jurásico Tardío', 230: 'Triásico Tardío' }
     : { 70: 'Late Cretaceous', 150: 'Late Jurassic', 230: 'Late Triassic' };
   await expect(page.locator('main')).toContainText(periods[ma]);
   await expect(page.getByTestId('back-to-map-link')).toContainText(`${ma} Ma`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(slug.replace('-', ' '), {
-    ignoreCase: true,
-  });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(getSpeciesBySlug(slug)!.binomialName);
   await expect(page.getByTestId('back-to-map-link')).toHaveAttribute(
     'href', `/?ma=${ma}&region=${region}${suffix}`
   );
@@ -250,30 +246,32 @@ for (const locale of ['en', 'es']) {
     await page.goto('/species' + query);
     await page.reload();
     const animals = page.locator('main a[href^="/species/"]');
-    const slugs = exhibitions.flatMap(e => [...e.animals]).sort();
+    const slugs = [...CONTENT_REGISTRY.speciesSummaries]
+      .sort((a, b) => a.binomialName.localeCompare(b.binomialName, 'en')).map(s => s.slug);
+    const allosaurus = page.locator('#allosaurus-fragilis');
     await expect(animals).toHaveCount(slugs.length);
     expect(await animals.evaluateAll(links => links.map(link =>
       (link as HTMLAnchorElement).pathname.split('/').pop()))).toEqual(slugs);
     const list = page.getByRole('button', { name: locale === 'es' ? 'Vista de lista' : 'List view' });
     await expect(list).toHaveAttribute('aria-pressed', 'false');
     await list.click();
-    await expect(animals.first()).toContainText('Morrison');
+    await expect(allosaurus).toContainText('Morrison');
     await page.reload();
     await expect(list).toHaveAttribute('aria-pressed', 'true');
-    await expect(animals.first()).toContainText('Morrison');
+    await expect(allosaurus).toContainText('Morrison');
     const credits = page.locator('main details').first();
     await credits.locator('summary').click();
     await expect(credits.locator('a[href*="phylopic.org"]').first()).toBeVisible();
     await credits.locator('summary').click();
-    await animals.first().click();
+    await allosaurus.click();
     await expect(page).toHaveURL(/\/species\/allosaurus-fragilis\?/);
     await expect(page.getByTestId('story-warm-paper-surface')).toBeVisible();
     await page.reload();
-    await checkStory(page, slugs[0], 150, 'morrison-basin', locale);
+    await checkStory(page, 'allosaurus-fragilis', 150, 'morrison-basin', locale);
     await page.goto('/regions' + query);
     const exhibits = page.locator('main a[href^="/ecosystems/"]');
-    await expect(exhibits).toHaveCount(3);
-    for (const [i, region] of [...exhibitions].reverse().entries()) {
+    await expect(exhibits).toHaveCount(exhibitions.length);
+    for (const [i, region] of [...exhibitions].sort((a, b) => b.ma - a.ma).entries()) {
       await expect(exhibits.nth(i)).toHaveAttribute('href', new RegExp('^/ecosystems/' + region.region));
     }
     await page.locator('main a[href*="ma=150"][href*="region=morrison-basin"]').click();

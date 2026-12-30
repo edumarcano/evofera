@@ -1,8 +1,10 @@
+import { getMediaById, getSpeciesForRegion } from '@/content/registry';
+import { mediaOrigin } from '@/content/media-origin';
 import { expectImagesLoaded } from './images';
 import { expect } from '@playwright/test';
 import { test } from './fossil-providers';
 
-const EXPECTED_SLUGS = ['tyrannosaurus-rex', 'triceratops-horridus', 'edmontosaurus-annectens', 'ankylosaurus-magniventris'];
+const members = getSpeciesForRegion('western-north-america');
 
 test('explores Western North America collection, 3-state mobile sheet, and static exhibition round-trip', async ({
   page,
@@ -33,7 +35,7 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     // A vertical list keeps the exhibition action reachable independently.
     await expect(page.getByTestId('open-exhibition-mobile')).toBeInViewport();
     const rows = sheet.locator('a[href^="/species/"]');
-    await expect(rows).toHaveCount(4);
+    await expect(rows).toHaveCount(members.length);
     await rows.last().scrollIntoViewIfNeeded();
     await expect(rows.last()).toBeInViewport();
     await expect(sheet).toHaveAttribute('data-sheet-state', 'half');
@@ -56,7 +58,7 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     await expect(page.locator('[data-testid="open-exhibition-mobile"]')).toBeInViewport();
 
     const expandedList = page.locator('[data-testid="mobile-species-expanded-list"]');
-    for (const slug of EXPECTED_SLUGS) {
+    for (const { slug } of members) {
       await expect(expandedList.locator(`[data-testid="species-card-${slug}"]`)).toBeVisible();
     }
 
@@ -75,14 +77,20 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     const drawer = page.locator('[data-testid="region-collection-desktop"]');
     await expect(drawer).toBeVisible();
 
-    for (const slug of EXPECTED_SLUGS) {
+    for (const { slug } of members) {
       await expect(drawer.locator(`[data-testid="species-card-${slug}"]`)).toBeVisible();
     }
 
     // The preview offers one destination per animal. Evidence stays in the gallery.
     const rows = drawer.locator('a[href^="/species/"]');
-    await expect(rows).toHaveCount(4);
-    for (const link of await rows.all()) await expect(link).toBeInViewport({ ratio: 1 });
+    await expect(rows).toHaveCount(members.length);
+    // Keep the desktop minimum visible before scrolling to any additional members.
+    const links = await rows.all();
+    for (const link of links.slice(0, 4)) await expect(link).toBeInViewport({ ratio: 1 });
+    for (const link of links.slice(4)) {
+      await link.scrollIntoViewIfNeeded();
+      await expect(link).toBeInViewport({ ratio: 1 });
+    }
 
     // Open Full Regional Exhibition preserving origin context
     await page.click('[data-testid="open-exhibition-desktop"]');
@@ -95,19 +103,27 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
 
   const grid = page.locator('[data-testid="exhibition-species-grid"]');
   await expect(grid).toBeVisible();
-  for (const slug of EXPECTED_SLUGS) {
+  await expect(grid.locator('[data-testid^="species-card-"]')).toHaveCount(members.length);
+  for (const { slug, heroMediaId } of members) {
+    const media = getMediaById(heroMediaId);
     const card = grid.locator(`[data-testid="species-card-${slug}"]`);
     await expect(card).toBeVisible();
-    await expect(card.locator('img').first()).toHaveCSS('object-fit', 'contain');
+    if (media) {
+      await expect(card.locator('img')).toHaveAttribute('src', media.src);
+      await expect(card.locator('img')).toHaveCSS('object-fit', 'contain');
+      await expect(card.getByText(mediaOrigin(media).label.en).first()).toBeVisible();
+    } else {
+      await expect(card.locator('img')).toHaveCount(0);
+    }
     await expect(card.getByRole('link')).toHaveCount(1);
 
     await page.getByTestId('species-evidence-toggle-' + slug).click();
     const drawer = page.getByTestId('evidence-drawer');
-    await expect(drawer).toContainText('CC BY-SA 4.0');
-    await expect(drawer).toContainText('Concept Illustration');
+    await expect(drawer).toBeVisible();
+    if (media) await expect(drawer).toContainText(media.legalRights.license);
+    if (media?.isConceptIllustration) await expect(drawer).toContainText('Concept Illustration');
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('species-evidence-toggle-' + slug)).toBeFocused();
-    await expect(card.getByText('AI-generated adaptation').first()).toBeVisible();
   }
 
   // Verify every rendered <img> on the exhibition page loaded with non-zero naturalWidth
@@ -249,7 +265,7 @@ test('gallery evidence never resizes siblings', async ({ page }) => {
   const heights = () => page.locator('[data-testid^="species-card-"]').evaluateAll(cards =>
     cards.map(card => card.getBoundingClientRect().height));
   const original = await heights();
-  expect(original).toHaveLength(4);
+  expect(original).toHaveLength(members.length);
   await trigger.click();
   await expect(page.getByTestId('evidence-drawer')).toBeVisible();
   expect(await heights()).toEqual(original);

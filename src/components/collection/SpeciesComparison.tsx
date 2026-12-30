@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { comparisonCopy as copy } from '@/content/locales/comparison';
 import { getUiCopy, resolveText } from '@/content/locales/en';
 import { illustrationCopy } from '@/content/locales/illustrations';
-import { mediaOrigin } from '@/content/media-origin';
+import { ReferenceArtwork } from '@/components/ui/ReferenceArtwork';
 import {
   CONTENT_REGISTRY, getMediaById, getSpeciesForRegion, getSpecimensForSpecies,
   getStoryForSpecies, type ContentRegistry,
@@ -74,21 +74,10 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
             {choices.map(choice => <option key={choice.slug} value={choice.slug}>{name(choice)}</option>)}
           </select>
         ))}
-        {hasMedia && columns.map(({ species, media }) => {
-          if (!media) return <div key={species.slug} />;
-          const origin = mediaOrigin(media);
-          return (
-            <figure key={species.slug}>
-              <img className="aspect-video w-full rounded-lg object-contain" src={media.src} alt={resolveText(media.alt, locale)} />
-              <figcaption className="mt-1 text-xs text-[#76531f]" data-media-origin={origin.kind} data-needs-review={origin.needsReview || undefined}>
-                <span>{origin.label[locale]}</span>
-                {media?.paleoartSource && (
-                  <span className="block">{illustrationCopy[locale].original} · {media.paleoartSource.artist}</span>
-                )}
-              </figcaption>
-            </figure>
-          );
-        })}
+        {hasMedia && columns.map(({ species, media }) => media
+          ? <ReferenceArtwork key={species.slug} asset={media} locale={locale} layout="comparison" />
+          : <div key={species.slug} />
+        )}
         {hasMedia && <p className="col-span-2 text-sm text-(--evo-moss)">{copy.scale[locale]}</p>}
         <SpeciesScale animals={pair} locale={locale} registry={registry} />
         <h2 className={heading}>{copy.diet[locale]}</h2>
@@ -149,9 +138,12 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
             return (
               <section key={species.slug} className="mb-4">
                 <h2 className="font-display text-xl font-semibold">{species.binomialName}</h2>
-                <p>{rights.creator}</p>
+                <p>{media.paleoartSource?.artist ?? rights.creator}</p>
                 <ArtworkCredits asset={media} locale={locale} />
-                <h3 className="font-semibold">{ui.story.drawer.mediaScienceHeading}</h3>
+                <h3 className="font-semibold">
+                  {media.paleoartSource && <>{illustrationCopy[locale].sceneLicense} · </>}
+                  {ui.story.drawer.mediaScienceHeading}
+                </h3>
                 <p>
                   {media.isConceptIllustration && <>{ui.provenance.conceptIllustration} · </>}
                   {ui.provenance.evidenceLabels[evaluation.status]} · {ui.provenance.verificationLabels[evaluation.verificationState]}
