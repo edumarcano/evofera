@@ -18,8 +18,9 @@ import { getUiCopy, resolveText } from '@/content/locales/en';
 import { ReturnLink } from '@/components/layout/ReturnLink';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
-import { EvidenceBadge, MediaOriginBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
+import { EvidenceBadge, VerificationBadge } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
+import { BehindIllustration, StoryArtwork } from './StoryArtwork';
 import { StoryChapterRenderer } from '@/components/story/StoryChapterRenderer';
 import { EvidenceDrawer } from '@/components/story/EvidenceDrawer';
 import { StoryWidgetRenderer } from '@/components/story/widgets/StoryWidgetRenderer';
@@ -192,24 +193,7 @@ export function SpeciesStoryView({
               className={`grid items-center bg-[#103232] text-[#fff9ef] ${heroMedia ? 'md:grid-cols-[46%_1fr]' : ''}`}
             >
               {heroMedia && (
-                <figure className="bg-[#061415]">
-                  <img
-                    src={heroMedia.src}
-                    alt={resolveText(heroMedia.alt, locale)}
-                    className="h-[min(46vw,190px)] w-full object-contain md:h-[280px]"
-                  />
-                  <figcaption className="flex items-center justify-between gap-2 px-3 py-1">
-                    <MediaOriginBadge asset={heroMedia} locale={locale} />
-                    {silhouetteMedia && (
-                      <img
-                        src={silhouetteMedia.src}
-                        alt={resolveText(silhouetteMedia.alt, locale)}
-                        title={resolveText(silhouetteMedia.legalRights.attributionText, locale)}
-                        className="h-5 max-w-20 object-contain brightness-0 invert"
-                      />
-                    )}
-                  </figcaption>
-                </figure>
+                <StoryArtwork key={heroMedia.id} asset={heroMedia} silhouette={silhouetteMedia} locale={locale} />
               )}
               <div className="min-w-0 px-4 py-3 md:p-6">
                 <p className="text-xs font-semibold text-[#f6ce91]">
@@ -464,6 +448,7 @@ export function SpeciesStoryView({
                 </button>
               </div>
             </section>
+            {heroMedia && <BehindIllustration asset={heroMedia} locale={locale} />}
           </div>
 
           {/* Guided Next Steps Bridge on Dark Teal Desk */}

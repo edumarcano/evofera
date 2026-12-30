@@ -8,6 +8,6 @@ export const speciesDirectoryCopy = {
     en: 'Some images are cropped for display. Each retains its original license.',
     es: 'Algunas imágenes se muestran recortadas. Cada una conserva su licencia original.',
   },
-  'ai-generated': { en: 'AI-generated', es: 'Imagen de IA' },
+  'ai-generated': { en: 'AI art', es: 'Arte IA' },
   'licensed-paleoart': { en: 'Paleoart', es: 'Paleoarte' },
 } satisfies Record<string, LocalizedText>;

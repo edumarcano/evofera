@@ -111,17 +111,17 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(page).toHaveURL(/\/ecosystems\/western-north-america/);
   await expect(page).toHaveURL(/locale=es/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByTestId('exhibition-species-grid')).toContainText('Ilustración generada con IA');
+  await expect(page.getByTestId('exhibition-species-grid')).toContainText('Adaptación generada con IA');
   await expect(page.locator('[data-testid="open-story-tyrannosaurus-rex"]')).toContainText(
     'Leer historia'
   );
   // Open gallery Evidence & Credits to verify >= 44x44 citation link touch targets
   await page.click('[data-testid="species-evidence-toggle-tyrannosaurus-rex"]');
   const evidencePanel = page.getByTestId('evidence-drawer');
-  await expect(evidencePanel).toContainText('CC BY 4.0');
+  await expect(evidencePanel).toContainText('CC BY-SA 4.0');
   await expect(evidencePanel).toBeVisible();
   await expect(evidencePanel).toContainText('El agregado suministrado de PBDB informa 70 apariciones');
-  await expect(evidencePanel).toContainText('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
+  await expect(evidencePanel).toContainText('Paleoarte original de Steveoc 86');
   await expect(evidencePanel).not.toContainText('[object Object]');
   await assertLayoutAndTargets(page, isMobile);
 
@@ -141,8 +141,8 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(evidenceDrawer).toBeVisible();
   await expect(evidenceDrawer).toContainText('Evidencia y procedencia de medios');
   await expect(evidenceDrawer).toContainText('El agregado suministrado de PBDB informa 70 apariciones');
-  await expect(evidenceDrawer).toContainText('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
-  await expect(evidenceDrawer).toContainText('Almacenado en /media/species/tyrannosaurus-rex.webp como ilustración conceptual provisional');
+  await expect(evidenceDrawer).toContainText('Paleoarte original de Steveoc 86');
+  await expect(evidenceDrawer).toContainText('Evofera usó IA para reinterpretar el animal');
   await expect(evidenceDrawer).toContainText('Richard Rich vía PhyloPic (CC0 1.0 Public Domain Dedication).');
   await expect(evidenceDrawer).not.toContainText('[object Object]');
   await page.click('[data-testid="close-evidence-drawer-btn"]');
@@ -187,7 +187,7 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
     'Modelos Paleodigitales de Elevación PALEOMAP (Mapa 17'
   );
   await expect(page.locator('[data-testid="about-media-section"]')).toContainText(
-    'revisado por FunkMonk (CC BY-SA 3.0)'
+    'FunkMonk revisó la cabeza y la coraza.'
   );
   await expect(page.locator('main')).not.toContainText('[object Object]');
   await assertLayoutAndTargets(page, isMobile);
@@ -202,6 +202,8 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
 
 test('opening a credit link reveals its group and puts the record in view', async ({ page }, info) => {
   const path = info.project.name === 'mobile-touch' ? '/about?locale=es' : '/about';
+  await page.goto(path + '#media-wikimedia-file-ankylosaurus-magniventris-reconstruction-png');
+  await expect(page.locator('#media-ankylosaurus-magniventris-paleoart')).toBeFocused();
   await page.goto(path + '#specimen-amnh-5895');
   await expect(page.locator('#specimen-amnh-5895')).toBeFocused();
   for (const [prefix, count] of [['map-', 3], ['media-', 12], ['specimen-', 14]] as const) {

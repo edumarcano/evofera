@@ -100,14 +100,14 @@ test('explores Western North America collection, 3-state mobile sheet, and stati
     await expect(card).toBeVisible();
     await expect(card.locator('img').first()).toHaveCSS('object-fit', 'contain');
     await expect(card.getByRole('link')).toHaveCount(1);
-    const licensed = slug === 'ankylosaurus-magniventris';
+
     await page.getByTestId('species-evidence-toggle-' + slug).click();
     const drawer = page.getByTestId('evidence-drawer');
-    await expect(drawer).toContainText(licensed ? 'CC BY-SA 3.0' : 'CC BY 4.0');
+    await expect(drawer).toContainText('CC BY-SA 4.0');
     await expect(drawer).toContainText('Concept Illustration');
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('species-evidence-toggle-' + slug)).toBeFocused();
-    await expect(card.getByText(licensed ? 'Licensed paleoart' : 'AI-generated illustration').first()).toBeVisible();
+    await expect(card.getByText('AI-generated adaptation').first()).toBeVisible();
   }
 
   // Verify every rendered <img> on the exhibition page loaded with non-zero naturalWidth

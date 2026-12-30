@@ -443,8 +443,9 @@ describe('Phase 6 Packet 2: Migration preservation', () => {
     expect(heroAfter?.caption?.es).toBeTruthy();
     expect(heroAfter?.legalRights.rightsNotes?.en).toBeTruthy();
     expect(heroAfter?.legalRights.rightsNotes?.es).toBeTruthy();
-    expect(heroAfter?.legalRights.attributionText.en).toContain('Connor Ashbridge');
-    expect(heroAfter?.legalRights.attributionText.es).toContain('Connor Ashbridge');
+    expect(heroAfter?.legalRights.attributionText.en).toContain('Steveoc 86');
+    expect(heroAfter?.legalRights.attributionText.es).toContain('Steveoc 86');
+    expect(heroAfter?.paleoartSource?.artist).toBe('Steveoc 86');
     expect(heroAfter?.scientificEvaluation.notes?.es).toBeTruthy();
   });
 

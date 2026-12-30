@@ -49,6 +49,7 @@ function buildPromotionFixture(options: {
   speciesSlug?: string;
   verdict?: 'pass' | 'pass_with_caveats';
   localMediaSrc?: string;
+  paleoartSource?: MediaAssetRecord['paleoartSource'];
 } = {}): {
   bundle: SpeciesBundle;
   dossier: SeedDossier;
@@ -87,7 +88,8 @@ function buildPromotionFixture(options: {
     ? [
         {
           id: `${speciesSlug}-hero`,
-          kind: 'fossil_photo',
+          kind: options.paleoartSource ? 'paleoart' : 'fossil_photo',
+          ...(options.paleoartSource && { paleoartSource: options.paleoartSource }),
           src: options.localMediaSrc,
           alt: {
             en: 'Daspletosaurus skull specimen',
@@ -599,6 +601,21 @@ describe('Phase 5B Packet 5: Lock-safe Promoter & Shadow Registry Validation', (
     const mediaPath = path.join(publicDir, 'media', 'species', 'missing-daspletosaurus.webp');
     fs.mkdirSync(path.dirname(mediaPath), { recursive: true });
     fs.writeFileSync(mediaPath, 'webp-bytes', 'utf8');
+    const missingSource = buildPromotionFixture({
+      localMediaSrc: '/media/species/missing-daspletosaurus.webp',
+      paleoartSource: {
+        src: '/media/originals/missing-source.webp',
+        alt: { en: 'Original artwork' },
+        title: 'Daspletosaurus',
+        artist: 'Museum Archive',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+    });
+    expect(() => promoteVerifiedSpecies(missingSource, {
+      mode: 'stage_only', stageDir, bundlesDir, evidenceRoot, publicDir,
+    })).toThrow(/missing local file.*missing-source/);
+
     const okMedia = promoteVerifiedSpecies(mediaFixture, {
       mode: 'stage_only',
       stageDir,

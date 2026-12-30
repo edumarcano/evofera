@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "ec32d89dd24e446c0146b914af1643eb030adf7ec71063e67198a464cd8e873f",
-  "localizedBundleDigest": "4e486a40f34df27b15d4dd7e2666e42b9b37a950faa2be34459b91210005e6fa",
+  "localizedBundleDigest": "f49d4743aa8cdc77db3fc242172a02350011f55e8fca6fda8fc359df2435c713",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -1057,37 +1057,37 @@
       "kind": "paleoart",
       "src": "/media/species/edmontosaurus-annectens.webp",
       "alt": {
-        "en": "Living reconstruction of Edmontosaurus annectens walking quadrupedally across a Late Maastrichtian coastal delta plain.",
-        "es": "Reconstrucción de Edmontosaurus annectens en vida, caminando en postura cuadrúpeda por una llanura deltaica costera del Maastrichtiense tardío."
+        "en": "Edmontosaurus in profile with an elongated bill and a ridge along its back by still water at dawn.",
+        "es": "Edmontosaurus de perfil con pico alargado y una cresta a lo largo del dorso junto al agua al amanecer."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration informed by skeletal and skin-impression (\"mummy\") specimens of Edmontosaurus annectens.",
-        "es": "Ilustración conceptual provisional generada por IA, basada en especímenes esqueléticos y ejemplares con impresiones de piel (\"momias\") de Edmontosaurus annectens."
+        "en": "The scene keeps the outline of the bill and the ridge along the back. Dawn light warms the hide and reflects off a quiet stretch of water.",
+        "es": "La escena conserva el perfil del pico y la cresta dorsal. La luz del amanecer da tonos cálidos a la piel y se refleja en las aguas tranquilas."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, Edmontosaurus annectens reconstruction (CC BY 4.0, Wikimedia Commons).",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); referencia de perfil anatómico: Connor Ashbridge, reconstrucción de Edmontosaurus annectens (CC BY 4.0, Wikimedia Commons)."
+          "en": "Original paleoart by Connor Ashbridge · Edmontosaurus annectens.png (CC BY 4.0).",
+          "es": "Paleoarte original de Connor Ashbridge · Edmontosaurus annectens.png (CC BY 4.0)."
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "Stored at /media/species/edmontosaurus-annectens.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.",
-          "es": "Almacenado en /media/species/edmontosaurus-annectens.webp como ilustración conceptual provisional guiada por referencias; sourceUrl cita la referencia anatómica de licencia abierta empleada para las proporciones."
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
         }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration grounded in Edmontosaurus annectens cranial proportions and preserved integument envelopes (tuberculate scales and midline ridge).",
-          "es": "Ilustración conceptual provisional guiada por referencias basada en las proporciones craneales de Edmontosaurus annectens y en las envolturas de tegumento preservadas (escamas tuberculadas y cresta de la línea media)."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
@@ -1101,14 +1101,26 @@
             "year": 2022
           },
           {
-            "label": "Connor Ashbridge (Wikimedia Commons): Edmontosaurus annectens life reconstruction (CC BY 4.0).",
+            "label": "Connor Ashbridge · Edmontosaurus annectens.png",
             "url": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png"
           }
         ],
         "notes": {
-          "en": "Scale distribution follows preserved skin impressions, whereas coloration and soft-tissue shading remain inferred.",
-          "es": "La distribución de las escamas sigue las impresiones de piel preservadas, mientras que la coloración y el sombreado de los tejidos blandos siguen siendo inferidos."
+          "en": "The shape of the crest, scale pattern and coloration are interpretations.",
+          "es": "La forma de la cresta, el patrón de escamas y la coloración son interpretaciones."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/edmontosaurus-annectens.webp",
+        "alt": {
+          "en": "Edmontosaurus in profile with an elongated bill and a ridge along its back.",
+          "es": "Edmontosaurus de perfil con pico alargado y una cresta a lo largo del dorso."
+        },
+        "artist": "Connor Ashbridge",
+        "title": "Edmontosaurus annectens.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
       }
     },
     {

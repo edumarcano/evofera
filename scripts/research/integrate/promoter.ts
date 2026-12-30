@@ -459,20 +459,25 @@ function validateLocalMediaAssetFiles(
   publicDir: string
 ): void {
   for (const asset of mediaAssets) {
-    if (!asset.src.startsWith('/')) {
-      continue;
+    validateFile(asset.id, asset.src);
+    if (asset.paleoartSource) validateFile(asset.id, asset.paleoartSource.src);
+  }
+
+  function validateFile(id: string, src: string) {
+    if (!src.startsWith('/')) {
+      return;
     }
-    const relPath = asset.src.replace(/^\/+/, '');
+    const relPath = src.replace(/^\/+/, '');
     const resolved = path.resolve(publicDir, relPath);
     const relativeToPublic = path.relative(publicDir, resolved);
     if (relativeToPublic.startsWith('..') || path.isAbsolute(relativeToPublic)) {
       throw new PromotionValidationError(
-        `Media asset "${asset.id}" path "${asset.src}" escapes public directory.`
+        `Media asset "${id}" path "${src}" escapes public directory.`
       );
     }
     if (!fs.existsSync(resolved)) {
       throw new PromotionValidationError(
-        `Media asset "${asset.id}" references missing local file "${asset.src}" (expected at "${resolved}").`
+        `Media asset "${id}" references missing local file "${src}" (expected at "${resolved}").`
       );
     }
   }

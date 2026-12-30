@@ -23,7 +23,9 @@ I started Evofera for the fun of exploring questions like these. I'm fascinated 
 
 Each map is a model of a particular time. A species may have lived millions of years before or after the map used to introduce its region. Check the age range on its story and open the evidence notes for sources and uncertainties.
 
-I use AI agents to develop Evofera and help research its content. Seven dinosaur scenes are provisional AI-generated interpretations guided by anatomical references, and *Ankylosaurus magniventris* uses an adapted Wikimedia reconstruction (`CC BY-SA 3.0`). Details such as coloration are speculative. See the [Phase 6 scientific audit report](docs/evaluations/phase-6-scientific-audit-report.md) for current review status and caveats.
+I use AI agents to develop Evofera and help research its content. The [Phase 6 scientific audit](docs/evaluations/phase-6-scientific-audit-report.md) covers the initial species records.
+
+Each of the eight stories pairs an AI-generated habitat scene with the artist’s original paleoart. Compare them to see how the animal changed in the repaint. Colors and settings are imagined, and anatomy may have shifted. The [illustration credits](THIRD_PARTY_NOTICES.md#species-illustrations) also cover the earlier artwork in these screenshots.
 
 ## Building Evofera
 

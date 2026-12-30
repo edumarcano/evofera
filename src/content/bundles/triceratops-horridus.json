@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "b37b3a427b85370fccbae4f69282ef080add34e1cd4f5f23b17d17cf59d3e4cd",
+  "localizedBundleDigest": "c82ce07e0941227e87745d82e21bba24835abfdc7c4de091479929a0a7abaf95",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -1032,37 +1032,37 @@
       "kind": "paleoart",
       "src": "/media/species/triceratops-horridus.webp",
       "alt": {
-        "en": "Living reconstruction of Triceratops horridus foraging along a vegetated river margin in Late Cretaceous western North America.",
-        "es": "Reconstrucción de Triceratops horridus en vida, alimentándose a lo largo de la ribera vegetada de un río en el oeste de Norteamérica durante el Cretácico Superior."
+        "en": "Triceratops with its head lowered and brow horns pointing forward in dappled light.",
+        "es": "Triceratops con la cabeza baja y los cuernos sobre los ojos apuntando hacia delante entre luces y sombras."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration showing the broad solid frill, long brow horns, and modest nasal horn typical of Triceratops horridus.",
-        "es": "Ilustración conceptual provisional generada por IA que muestra la amplia gola maciza, los largos cuernos sobre los ojos y el modesto cuerno nasal característicos de Triceratops horridus."
+        "en": "The scene keeps the low head and the sweep of the horns. Warm light falls across the frill as the animal steps into a clearing.",
+        "es": "La escena conserva la cabeza baja y la curva de los cuernos. Una luz cálida ilumina la gola cuando el animal sale a un claro."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: TotalDino, Triceratops horridus restoration (CC BY 4.0, Wikimedia Commons).",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); referencia de perfil anatómico: TotalDino, restauración de Triceratops horridus (CC BY 4.0, Wikimedia Commons)."
+          "en": "Original paleoart by TotalDino · Triceratops TD.png (CC BY 4.0).",
+          "es": "Paleoarte original de TotalDino · Triceratops TD.png (CC BY 4.0)."
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "Stored at /media/species/triceratops-horridus.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.",
-          "es": "Almacenado en /media/species/triceratops-horridus.webp como ilustración conceptual provisional guiada por referencias; sourceUrl cita la referencia anatómica de licencia abierta empleada para las proporciones."
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
         }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration reflecting lower-to-middle Hell Creek Triceratops horridus cranial proportions (elongated rostrum, smaller nasal horn, solid parietosquamosal frill).",
-          "es": "Ilustración conceptual provisional guiada por referencias que refleja las proporciones craneales de Triceratops horridus del tramo inferior a medio de Hell Creek (rostro alargado, cuerno nasal más pequeño, gola parietoescamosal sólida)."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
@@ -1076,7 +1076,7 @@
             "year": 2006
           },
           {
-            "label": "TotalDino (Wikimedia Commons): Triceratops horridus life restoration (CC BY 4.0).",
+            "label": "TotalDino · Triceratops TD.png",
             "url": "https://commons.wikimedia.org/wiki/File:Triceratops_TD.png"
           }
         ],
@@ -1084,6 +1084,18 @@
           "en": "Skin patterning, coloration, and horn-sheath length beyond the bony horn cores are inferred.",
           "es": "El patrón de la piel, la coloración y la longitud de las vainas córneas más allá de los núcleos óseos de los cuernos son inferidos."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/triceratops-horridus.webp",
+        "alt": {
+          "en": "Triceratops with its head lowered and brow horns pointing forward.",
+          "es": "Triceratops con la cabeza baja y los cuernos sobre los ojos apuntando hacia delante."
+        },
+        "artist": "TotalDino",
+        "title": "Triceratops TD.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
       }
     },
     {

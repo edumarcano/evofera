@@ -1,5 +1,6 @@
 'use client';
 
+import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -65,7 +66,7 @@ function useDirectoryLayout() {
 const framing = {
   left: 'object-cover object-left',
   right: 'object-cover object-right',
-  full: 'object-contain',
+  top: 'object-cover object-left-top',
   center: 'object-cover',
 };
 
@@ -186,12 +187,7 @@ export function SpeciesDirectoryView({ registry = CONTENT_REGISTRY }: { registry
                 <section key={media.id} data-credit={media.id} className="border-t border-[#365654] pt-3">
                   <h2 className="font-display text-xl font-semibold">{species.binomialName} · {mediaOrigin(media).label[locale]}</h2>
                   <p>{rights.creator}</p>
-                  <p>{resolveText(rights.attributionText, locale)}</p>
-                  {rights.rightsNotes && <p>{resolveText(rights.rightsNotes, locale)}</p>}
-                  <div className="flex flex-wrap gap-x-5 text-[#edc88e] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline">
-                    <a href={rights.sourceUrl}>{ui.story.drawer.sourceRecordLabel}</a>
-                    <a href={rights.licenseUrl}>{rights.license}</a>
-                  </div>
+                  <ArtworkCredits asset={media} locale={locale} />
                 </section>
               );
             }))}

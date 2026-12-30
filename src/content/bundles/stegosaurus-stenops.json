@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "ef569e7bd44791b08d1c78b028fa6d22e33b1c533694211c1585ae074ae056bb",
+  "localizedBundleDigest": "079cb4dc0ed172ce3eea062d522ae0f7a1333940422f55646b3227b8921941e9",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -957,45 +957,64 @@
       "kind": "paleoart",
       "src": "/media/species/stegosaurus-stenops.webp",
       "alt": {
-        "en": "Living reconstruction of Stegosaurus stenops walking through Late Jurassic Morrison fern-conifer savanna.",
-        "es": "Reconstrucción de Stegosaurus stenops vivo caminando por una sabana de helechos y coníferas de la Formación Morrison del Jurásico Tardío."
+        "en": "Stegosaurus in profile with alternating plates and paired tail spikes on a riverbank.",
+        "es": "Stegosaurus de perfil con placas alternas y pares de púas en la cola en una ribera."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration of Stegosaurus stenops showing alternating dorsal plates and paired tail spikes.",
-        "es": "Ilustración conceptual provisional generada por IA de Stegosaurus stenops, que muestra placas dorsales alternadas y espinas caudales emparejadas."
+        "en": "The painting follows the staggered plates and the curve of the tail. Their edges catch the afternoon light on an imagined riverbank.",
+        "es": "La pintura sigue la disposición alterna de las placas y la curva de la cola. Sus bordes captan la luz de la tarde en una ribera imaginada."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
-        "sourceUrl": "https://doi.org/10.1371/journal.pone.0138352",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Maidment et al. (2015) NHMUK PV R36730 (\"Sophie\") & USNM PAL 4934.",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: Maidment et al. (2015), NHMUK PV R36730 (\"Sophie\") y USNM PAL 4934."
+          "en": "Original paleoart by Fred Wierum · Stegosaurus stenops Life Reconstruction.png (CC BY-SA 4.0). Wierum revised the head to resemble the specimen known as Sophie.",
+          "es": "Paleoarte original de Fred Wierum · Stegosaurus stenops Life Reconstruction.png (CC BY-SA 4.0). Wierum revisó la cabeza para asemejarla a la del ejemplar conocido como Sophie."
         },
-        "derivativesPermitted": true
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration reflecting alternating diamond-shaped dorsal plates and four caudal osteoderm spikes documented in Stegosaurus stenops.",
-          "es": "Ilustración conceptual provisional guiada por referencias que refleja las placas dorsales alternas en forma de diamante y las cuatro púas caudales de osteodermo documentadas en Stegosaurus stenops."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
             "label": "Maidment, S. C. R., Brassey, C., & Barrett, P. M. (2015). The postcranial skeleton of an exceptionally complete individual of the plated dinosaur Stegosaurus stenops (Dinosauria: Thyreophora) from the Upper Jurassic Morrison Formation of Wyoming, U.S.A. PLOS ONE, 10(10), e0138352.",
             "url": "https://doi.org/10.1371/journal.pone.0138352",
             "year": 2015
+          },
+          {
+            "label": "Fred Wierum · Stegosaurus stenops Life Reconstruction.png",
+            "url": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
           }
         ],
         "notes": {
-          "en": "Disclosure: this concept plate renders the caudal spikes slightly upward-tilted; articulated osteology indicates a flatter, more laterally splayed tail-spike orientation in life. Plate coloration and keratin sheath thickness are inferred.",
-          "es": "Nota: esta lámina conceptual representa las espinas caudales ligeramente inclinadas hacia arriba; la osteología articulada indica que en vida su orientación era más plana y se extendía más lateralmente. La coloración de las placas y el grosor de las vainas de queratina son inferidos."
+          "en": "Plate color, soft tissues and the exact angle of the tail spikes are uncertain.",
+          "es": "El color de las placas, los tejidos blandos y el ángulo exacto de las púas caudales son inciertos."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/stegosaurus-stenops.webp",
+        "alt": {
+          "en": "Stegosaurus in profile with alternating plates and paired tail spikes.",
+          "es": "Stegosaurus de perfil con placas alternas y pares de púas en la cola."
+        },
+        "artist": "Fred Wierum",
+        "title": "Stegosaurus stenops Life Reconstruction.png",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
       }
     }
   ],

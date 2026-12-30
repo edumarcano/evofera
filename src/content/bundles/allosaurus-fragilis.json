@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "c7b9de650445f770935aa456e7c702d654eae386997781f52c46de609c14180c",
+  "localizedBundleDigest": "c5f34ee1a621a94998198debe31dd9813d6f60619cc450122c141ee3327517b7",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -668,45 +668,65 @@
       "kind": "paleoart",
       "src": "/media/species/allosaurus-fragilis.webp",
       "alt": {
-        "en": "Living reconstruction of Allosaurus fragilis moving across a semi-arid Late Jurassic Morrison floodplain savanna.",
-        "es": "Reconstrucción en vida de Allosaurus fragilis desplazándose por una sabana de llanura aluvial semiárida de Morrison durante el Jurásico tardío."
+        "en": "Allosaurus with a banded tail and two small crests above the eyes on sunlit gravel.",
+        "es": "Allosaurus con la cola anillada y dos pequeñas crestas sobre los ojos sobre grava soleada."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration of Allosaurus fragilis in Late Jurassic Morrison Formation lowlands.",
-        "es": "Ilustración conceptual provisional generada por IA de Allosaurus fragilis en las tierras bajas de la Formación Morrison durante el Jurásico tardío."
+        "en": "The scene keeps the striped tail and the turn of the head. Sunlight picks out the gravel bars of an imagined Morrison river channel.",
+        "es": "La escena conserva las franjas de la cola y el giro de la cabeza. El sol ilumina los bancos de grava de un cauce imaginado en Morrison."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
-        "sourceUrl": "https://doi.org/10.7717/peerj.7803",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Chure & Loewen (2020) and USNM PAL 4734 Morrison osteology.",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: Chure & Loewen (2020) y osteología de Morrison de USNM PAL 4734."
+          "en": "Original paleoart by Fred Wierum · Allosaurus Revised.jpg (CC BY-SA 4.0). Wierum revised the nostril, shading, tail and ear.",
+          "es": "Paleoarte original de Fred Wierum · Allosaurus Revised.jpg (CC BY-SA 4.0). Wierum revisó la narina, el sombreado, la cola y el oído."
         },
-        "derivativesPermitted": true
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration grounded in Allosaurus fragilis lacrimal crest morphology, three-fingered forelimb proportions, and Morrison Formation paleoecology.",
-          "es": "Ilustración conceptual provisional guiada por referencias basada en la morfología de las crestas lagrimales de Allosaurus fragilis, las proporciones de las extremidades anteriores tridáctilas y la paleoecología de la Formación Morrison."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
             "label": "Chure, D. J., & Loewen, M. A. (2020). Cranial anatomy of Allosaurus jimmadseni, a new species from the lower part of the Morrison Formation (Upper Jurassic) of Western North America. PeerJ, 8, e7803.",
             "url": "https://doi.org/10.7717/peerj.7803",
             "year": 2020
+          },
+          {
+            "label": "Fred Wierum · Allosaurus Revised.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg"
           }
         ],
         "notes": {
           "en": "Skin texture, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.",
           "es": "La textura de la piel, la coloración y la vegetación atmosférica son inferencias artísticas, no rasgos conservados directamente."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/allosaurus-fragilis.webp",
+        "alt": {
+          "en": "Allosaurus with a banded tail and two small crests above the eyes.",
+          "es": "Allosaurus con la cola anillada y dos pequeñas crestas sobre los ojos."
+        },
+        "artist": "Fred Wierum",
+        "title": "Allosaurus Revised.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
       }
     }
   ],

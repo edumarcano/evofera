@@ -177,14 +177,14 @@ describe('AboutDirectoryView', () => {
     expect(snapshotsSection).not.toContain('[object Object]');
 
     const mediaSection = screen.getByTestId('about-media-section').textContent ?? '';
-    expect(mediaSection).toContain('Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)');
+    expect(mediaSection).toContain('Paleoarte original de Steveoc 86');
     const media = within(screen.getByTestId('about-media-section'));
-    expect(media.getAllByText('Ilustración generada con IA')).toHaveLength(7);
+    expect(media.getAllByText('Adaptación generada con IA')).toHaveLength(8);
     expect(media.getAllByText('Silueta')).toHaveLength(4);
-    const ankylosaurus = media.getByText('Paleoarte con licencia').closest('article')!;
+    const ankylosaurus = media.getByText(/Paleoarte original de Emily Willoughby/).closest('article')!;
     expect(ankylosaurus.textContent).toContain('WebP');
-    expect(ankylosaurus.textContent).not.toContain('generada con IA');
-    expect(mediaSection).toContain('revisado por FunkMonk (CC BY-SA 3.0)');
+    expect(ankylosaurus.textContent).toContain('generada con IA');
+    expect(mediaSection).toContain('FunkMonk revisó la cabeza y la coraza.');
     expect(mediaSection).not.toContain('[object Object]');
   });
 });

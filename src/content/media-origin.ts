@@ -1,7 +1,10 @@
 import type { MediaAssetRecord } from '@/lib/schemas/science';
 
+// The seven subsequent studies used this adaptation as their style reference.
+export const paintedStegosaurus = '/media/species/stegosaurus-stenops.webp';
+
 const labels = {
-  'ai-generated': { en: 'AI-generated illustration', es: 'Ilustración generada con IA' },
+  'ai-generated': { en: 'AI-generated adaptation', es: 'Adaptación generada con IA' },
   'licensed-paleoart': { en: 'Licensed paleoart', es: 'Paleoarte con licencia' },
   silhouette: { en: 'Silhouette', es: 'Silueta' },
   unclassified: { en: 'Image', es: 'Imagen' },
@@ -17,7 +20,7 @@ const reviewed = new Map<string, Exclude<keyof typeof labels, 'unclassified'>>([
   ['stegosaurus-stenops-paleoart', 'ai-generated'],
   ['triceratops-horridus-paleoart', 'ai-generated'],
   ['tyrannosaurus-rex-paleoart', 'ai-generated'],
-  ['wikimedia-file-ankylosaurus-magniventris-reconstruction-png', 'licensed-paleoart'],
+  ['ankylosaurus-magniventris-paleoart', 'ai-generated'],
   ['phylopic-ankylosaurus-magniventris', 'silhouette'],
   ['edmontosaurus-annectens-silhouette', 'silhouette'],
   ['triceratops-horridus-silhouette', 'silhouette'],

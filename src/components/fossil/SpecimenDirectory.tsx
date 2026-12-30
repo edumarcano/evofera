@@ -1,3 +1,4 @@
+import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
@@ -93,16 +94,10 @@ export function SpecimenDirectory({
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">{copy.imageCredits}</summary>
           {groups.map(({ species, media }) => {
             if (!media) return null;
-            const rights = media.legalRights;
             return (
               <section key={species.slug} className="mb-4">
                 <h2 className="font-display text-xl font-semibold">{species.binomialName}</h2>
-                <p>{resolveText(rights.attributionText, locale)}</p>
-                {rights.rightsNotes && <p>{resolveText(rights.rightsNotes, locale)}</p>}
-                <div className="flex flex-wrap gap-x-5 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline">
-                  <a href={rights.sourceUrl}>{ui.story.drawer.sourceRecordLabel}</a>
-                  <a href={rights.licenseUrl}>{rights.license}</a>
-                </div>
+                <ArtworkCredits asset={media} locale={locale} />
               </section>
             );
           })}

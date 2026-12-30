@@ -216,7 +216,7 @@ describe('Scientific provenance and schema contracts', () => {
     expect(JSON.stringify(triassicSnap)).toMatch(/230 Ma and 220 Ma rather than 225 Ma/);
 
     const stegoMedia = getMediaById('stegosaurus-stenops-paleoart');
-    expect(stegoMedia?.scientificEvaluation.notes?.en).toMatch(/upward-tilted/i);
+    expect(stegoMedia?.scientificEvaluation.notes?.en).toMatch(/angle of the tail spikes.*uncertain/i);
 
     const eoraptorStory = getStoryForSpecies('eoraptor-lunensis');
     const uncertainEoraptorClaim = eoraptorStory?.chapters
