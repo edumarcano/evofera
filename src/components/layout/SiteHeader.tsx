@@ -9,6 +9,7 @@ import { mapHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
 import { useJourney } from './JourneyProvider';
 import { SearchDialog } from '@/components/search/SearchDialog';
+import { EvoferaLogo } from '@/components/ui/EvoferaLogo';
 
 const destinations = [
   ['explore', '/'],
@@ -103,9 +104,8 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
           if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) close();
         }}
       >
-        <Link href={homeHref} onClick={close} className="flex min-h-[44px] items-center gap-[8px] px-[4px] lg:justify-self-start">
-          <img src="/first-flight.svg" alt="" width="32" height="32" className="size-7 lg:size-8" />
-          <span className="font-display text-[26px] leading-none tracking-[-0.025em] lg:text-[28px]">{copy.brand.name}</span>
+        <Link href={homeHref} onClick={close} className="flex min-h-[44px] items-center px-[4px] lg:justify-self-start">
+          <EvoferaLogo locale={locale} background="dark" />
         </Link>
         <nav aria-label={copy.header.primaryNavAria} className="hidden gap-[8px] lg:flex">
           {links}

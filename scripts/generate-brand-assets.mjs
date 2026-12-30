@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { zipSync } from 'fflate';
 import sharp from 'sharp';
 
@@ -8,8 +8,12 @@ const forest = '#113536';
 const paper = '#F5F1E9';
 const brass = master.match(/<svg[^>]+fill="(#[0-9a-f]{6})"/i)?.[1];
 if (!brass) throw new Error('The master needs a hex fill on the root SVG.');
-const iconFile = 'public/icon.svg';
 const mode = process.argv[2];
+
+function trackedAsset(file, svg) {
+  if (mode === '--write') writeFileSync(file, svg);
+  else if (read(file) !== svg) throw new Error(`Stale ${file}. Run npm run brand:generate.`);
+}
 
 function paths(svg) {
   const start = svg.indexOf('<path ');
@@ -25,8 +29,8 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 70 70" fill
 </svg>
 `;
 
-if (mode === '--write') writeFileSync(iconFile, icon);
-if (read(iconFile) !== icon) throw new Error('Stale favicon. Run npm run brand:generate.');
+trackedAsset('public/icon.svg', icon);
+trackedAsset('public/first-flight-light.svg', master.replace(brass, forest));
 
 // Reuse the master's contours. Spread the compass arcs away from the toes
 // and open the bird's silhouette before rasterizing at small sizes.
@@ -74,7 +78,8 @@ for (const size of [16, 32, 48, 180]) {
   favicons[name] = await renderFavicon(size);
   if (mode !== '--check') writeFileSync('public/' + name, favicons[name]);
 }
-if (mode === '--check' || mode === '--icons') process.exit(0);
+if (mode === '--icons') process.exit(0);
+if (mode === '--write') mkdirSync('docs/brand', { recursive: true });
 
 const letters = paths(read('src/brand/wordmark.svg'));
 const kit = {
@@ -105,12 +110,15 @@ for (const [theme, ink, type, background] of [
   ${symbol}
   <g fill="${type}" transform="translate(80 4) scale(.056)">${letters}</g>
 </svg>`;
+  if (theme === 'dark' || theme === 'light') trackedAsset(`docs/brand/evofera-${theme}.svg`, lockup);
+  if (mode === '--check') continue;
   await exportArt(theme + '/mark', mark, [512, 1024]);
   await exportArt(theme + '/lockup', lockup, [960, 1920]);
   samples.push(`<section style="background:${background}">${lockup.replace('<svg', '<svg width="300"')}
     ${[16, 24, 32, 64].map(w => mark.replace('<svg', `<svg width="${w}"`)).join('')}</section>`);
 }
 
+if (mode === '--check') process.exit(0);
 kit['proof.html'] = Buffer.from(`<!doctype html><meta charset="utf-8"><title>First Flight</title>
 <style>section{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:24px}</style>
 ${samples.join('\n')}

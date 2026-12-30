@@ -22,10 +22,16 @@ Use the transparent SVG for scaling or the PNG nearest to or above the required 
 - The site uses live Cormorant Garamond SemiBold at −0.025 em tracking. The kit includes outlined lettering for use without installed fonts.
 - Keep the center toe upright. Avoid stretching, adding shadows, filling in the bird or placing transparent artwork over busy imagery.
 
+## Website and README
+
+Use `<EvoferaLogo locale={locale} background="dark" />` from `@/components/ui/EvoferaLogo` on dark surfaces. Choose `background="light"` for paper. Add `variant="mark"` to show only the symbol. Wrap the component in a link when it provides navigation.
+
+The README uses the kit’s outlined logo for each color scheme. Its fallback is the forest version on a light background.
+
 ## Maintenance
 
 Edit the symbol paths in `public/first-flight.svg` on the 64-unit canvas. The separate `src/brand/wordmark.svg` contains only the lettering. Keep both source drawings as paths with inherited color. Update the outlined letters if the site typography changes.
 
 Keep the four closed contours in order (left arc, right arc, footprint, bird). The small-size adjustments in `scripts/generate-brand-assets.mjs` use those contours. Review the favicon row of the proof sheet at actual size after changing the master.
 
-Run `npm run brand:generate` to refresh `public/icon.svg` and the local kit. Commit the SVG changes. CI runs `npm run brand:check` to detect stale geometry. Both development and production builds generate the PNGs. The production build also regenerates the untracked ZIP at `/evofera-brand.zip`.
+Run `npm run brand:generate` to refresh the README logos in `docs/brand/`, the light-background mark, the favicon and the local kit. Commit the SVG changes. CI runs `npm run brand:check` to detect stale artwork. Both development and production builds generate the PNGs. The production build also regenerates the untracked ZIP at `/evofera-brand.zip`.

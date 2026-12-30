@@ -1,4 +1,9 @@
-# Evofera
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/evofera-dark.svg">
+    <img src="docs/brand/evofera-light.svg" width="270" alt="Evofera">
+  </picture>
+</h1>
 
 What would North America have looked like when an inland sea divided it in two? Where would you look for traces of that world today?
 
