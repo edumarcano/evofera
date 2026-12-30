@@ -6,6 +6,7 @@ npm-debug.log*
 # Next.js build & static export output
 .next/
 out/
+/public/favicon-*.png
 *.tsbuildinfo
 
 # Environment & secrets

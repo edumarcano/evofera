@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/EvidenceBadge';
 import { ProvenanceTag } from '@/components/ui/ProvenanceTag';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { EvoferaLogo } from '@/components/ui/EvoferaLogo';
 import { RegionalExhibitionView } from '@/components/collection/RegionalExhibitionView';
 import { SpeciesCollectionCard } from '@/components/collection/SpeciesCollectionCard';
 import { MapSourcesButton, ProvenanceModal } from '@/components/map/ProvenanceModal';
@@ -144,6 +145,15 @@ describe('UI provenance primitives and header', () => {
       name: `${uiCopyEs.header.compactSources} · ${snapshot.plateModelAgeMa} Ma`,
     }));
     expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it('names the standalone mark and avoids repeating the name in the full logo', () => {
+    const { rerender } = render(<EvoferaLogo locale="es" background="light" variant="mark" />);
+    const name = getUiCopy('es').brand.name;
+    expect(screen.getByRole('img', { name }).getAttribute('src')).toBe('/first-flight-light.svg');
+    rerender(<EvoferaLogo locale="es" background="dark" />);
+    expect(screen.getByText(name)).toBeDefined();
+    expect(screen.getByAltText('').getAttribute('src')).toBe('/first-flight.svg');
   });
 
   it('clears selection on Home and restores the menu opener on Escape', () => {
