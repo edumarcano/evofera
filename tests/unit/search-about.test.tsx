@@ -180,7 +180,7 @@ describe('AboutDirectoryView', () => {
     expect(mediaSection).toContain('Paleoarte original de Steveoc 86');
     const media = within(screen.getByTestId('about-media-section'));
     expect(media.getAllByText('Adaptación generada con IA')).toHaveLength(8);
-    expect(media.getAllByText('Silueta')).toHaveLength(4);
+    expect(media.getAllByText('Silueta')).toHaveLength(8);
     const ankylosaurus = media.getByText(/Paleoarte original de Emily Willoughby/).closest('article')!;
     expect(ankylosaurus.textContent).toContain('WebP');
     expect(ankylosaurus.textContent).toContain('generada con IA');

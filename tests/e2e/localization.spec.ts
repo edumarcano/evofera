@@ -206,7 +206,7 @@ test('opening a credit link reveals its group and puts the record in view', asyn
   await expect(page.locator('#media-ankylosaurus-magniventris-paleoart')).toBeFocused();
   await page.goto(path + '#specimen-amnh-5895');
   await expect(page.locator('#specimen-amnh-5895')).toBeFocused();
-  for (const [prefix, count] of [['map-', 3], ['media-', 12], ['specimen-', 14]] as const) {
+  for (const [prefix, count] of [['map-', 3], ['media-', 16], ['specimen-', 14]] as const) {
     const entries = page.locator('main [id^="' + prefix + '"]').filter({ has: page.locator('a[href^="#' + prefix + '"]') });
     await expect(entries).toHaveCount(count);
     const ids = await entries.evaluateAll(nodes => nodes.map(node => node.id));
