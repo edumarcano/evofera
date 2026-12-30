@@ -25,7 +25,7 @@ test('both layouts keep all eight story destinations and artwork credits', () =>
   expect(links[7].textContent).not.toContain('T. rex');
   expect(links[0].textContent).not.toContain('Morrison');
   expect(screen.getByRole('button', { name: 'Grid view' }).getAttribute('aria-pressed')).toBe('true');
-  expect(animals.getAllByText('AI art')).toHaveLength(8);
+  expect(animals.getAllByText('AI adaptation')).toHaveLength(8);
 
   fireEvent.click(screen.getByRole('button', { name: 'List view' }));
   expect(animals.getAllByRole('link')).toEqual(links);
