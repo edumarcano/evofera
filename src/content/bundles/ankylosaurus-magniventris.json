@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "eac4705f1261c01ef92d4706bdba6470d5709fc79ae8ad0b4efe690064bc1875",
+  "localizedBundleDigest": "6e74afb4c3bb10429c294645751ce48f8f92056fdaff61ac821b48c971011d68",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -37,8 +37,8 @@
     "quickStats": [
       {
         "label": {
-          "en": "Estimated length",
-          "es": "Longitud estimada"
+          "en": "Length estimate (Carpenter, 2004)",
+          "es": "Longitud estimada (Carpenter, 2004)"
         },
         "value": {
           "en": "Up to 6.25 m",
@@ -1095,37 +1095,38 @@
       "kind": "silhouette",
       "src": "/media/silhouettes/ankylosaurus-magniventris.svg",
       "alt": {
-        "en": "Silhouette of Ankylosaurus magniventris",
-        "es": "Silueta de Ankylosaurus magniventris"
+        "en": "Side profile of Ankylosaurus magniventris.",
+        "es": "Perfil lateral de Ankylosaurus magniventris."
       },
-      "caption": {
-        "en": "Silhouette of Ankylosaurus magniventris (PhyloPic)",
-        "es": "Silueta de Ankylosaurus magniventris (PhyloPic)"
-      },
+      "aspectHint": "landscape",
       "isConceptIllustration": false,
       "legalRights": {
         "license": "CC0 1.0 Universal",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "creator": "Marie Aimée ALLARD",
-        "sourceUrl": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26",
+        "creator": "Itai Fein",
+        "sourceUrl": "https://www.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137",
         "attributionRequired": false,
         "attributionText": {
-          "en": "Marie Aimée ALLARD (CC0 1.0)",
-          "es": "Marie Aimée ALLARD (CC0 1.0)"
+          "en": "Itai Fein via PhyloPic (CC0 1.0 Universal).",
+          "es": "Itai Fein vía PhyloPic (CC0 1.0 Universal)."
         },
-        "derivativesPermitted": true
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Recolored for display. Some profiles are mirrored to face left.",
+          "es": "Se cambió el color y se invirtieron algunas siluetas para orientarlas hacia la izquierda."
+        }
       },
       "scientificEvaluation": {
-        "status": "model_reconstruction",
-        "verificationState": "verified",
+        "status": "inferred",
+        "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "PhyloPic silhouette.",
-          "es": "Silueta de PhyloPic."
+          "en": "Reconstructed outline of Ankylosaurus magniventris. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Ankylosaurus magniventris. La postura y los tejidos blandos son interpretativos."
         },
         "citations": [
           {
-            "label": "PhyloPic",
-            "url": "https://www.phylopic.org/images/27b3da7c-e651-485a-97cd-b3bf8eebcd26"
+            "label": "Ankylosaurus magniventris · Itai Fein",
+            "url": "https://www.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137"
           }
         ]
       }

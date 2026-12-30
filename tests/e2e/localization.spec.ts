@@ -143,7 +143,7 @@ test('switches EN -> ES from header, syncs <html lang="es">, persists ?locale=es
   await expect(evidenceDrawer).toContainText('El agregado suministrado de PBDB informa 70 apariciones');
   await expect(evidenceDrawer).toContainText('Paleoarte original de Steveoc 86');
   await expect(evidenceDrawer).toContainText('Evofera usó IA para reinterpretar el animal');
-  await expect(evidenceDrawer).toContainText('Richard Rich vía PhyloPic (CC0 1.0 Public Domain Dedication).');
+  await expect(evidenceDrawer).toContainText('Jack Mayer Wood vía PhyloPic (CC BY 3.0).');
   await expect(evidenceDrawer).not.toContainText('[object Object]');
   await page.click('[data-testid="close-evidence-drawer-btn"]');
   await expect(evidenceDrawer).toBeHidden();
@@ -206,7 +206,7 @@ test('opening a credit link reveals its group and puts the record in view', asyn
   await expect(page.locator('#media-ankylosaurus-magniventris-paleoart')).toBeFocused();
   await page.goto(path + '#specimen-amnh-5895');
   await expect(page.locator('#specimen-amnh-5895')).toBeFocused();
-  for (const [prefix, count] of [['map-', 3], ['media-', 12], ['specimen-', 14]] as const) {
+  for (const [prefix, count] of [['map-', 3], ['media-', 16], ['specimen-', 14]] as const) {
     const entries = page.locator('main [id^="' + prefix + '"]').filter({ has: page.locator('a[href^="#' + prefix + '"]') });
     await expect(entries).toHaveCount(count);
     const ids = await entries.evaluateAll(nodes => nodes.map(node => node.id));

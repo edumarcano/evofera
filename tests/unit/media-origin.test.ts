@@ -60,9 +60,9 @@ describe('published illustration origins', () => {
     }
   });
 
-  it('accounts for all four silhouettes and flags no reviewed assets', () => {
+  it('accounts for all eight silhouettes and flags no reviewed assets', () => {
     const silhouettes = assets.filter((asset) => mediaOrigin(asset).kind === 'silhouette');
-    expect(silhouettes).toHaveLength(4);
+    expect(silhouettes).toHaveLength(8);
     expect(silhouettes).toEqual(assets.filter((asset) => asset.kind === 'silhouette'));
     expect(assets.filter((asset) => mediaOrigin(asset).needsReview)).toEqual([]);
   });

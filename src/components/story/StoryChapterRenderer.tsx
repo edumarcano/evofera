@@ -24,7 +24,6 @@ export interface StoryChapterRendererProps {
   locale?: LocaleCode;
   originRegion?: string;
   registry?: ContentRegistry;
-  silhouetteMedia?: MediaAssetRecord;
   onInspectEvidence?: (chapter: StoryChapter) => void;
 }
 
@@ -43,7 +42,6 @@ function ChapterFrame({
   chapterIndex,
   locale,
   media,
-  silhouetteMedia,
   onOpenEvidence,
   secondaryContent,
   children,
@@ -52,7 +50,6 @@ function ChapterFrame({
   chapterIndex?: number;
   locale: LocaleCode;
   media?: MediaAssetRecord;
-  silhouetteMedia?: MediaAssetRecord;
   onOpenEvidence: () => void;
   secondaryContent?: ReactNode;
   children: ReactNode;
@@ -151,7 +148,6 @@ function ChapterFrame({
                 key={widget.id}
                 widget={widget}
                 locale={locale}
-                silhouetteMedia={silhouetteMedia}
               />
             ))}
           </div>
@@ -528,7 +524,6 @@ export function StoryChapterRenderer({
   locale = 'en',
   originRegion,
   registry = CONTENT_REGISTRY,
-  silhouetteMedia,
   onInspectEvidence,
 }: StoryChapterRendererProps) {
   const [localDrawerOpen, setLocalDrawerOpen] = useState(false);
@@ -556,7 +551,6 @@ export function StoryChapterRenderer({
         chapterIndex={chapterIndex}
         locale={locale}
         media={media}
-        silhouetteMedia={silhouetteMedia}
         onOpenEvidence={handleOpenEvidence}
         secondaryContent={fullWidthBelow ? body : undefined}
       >

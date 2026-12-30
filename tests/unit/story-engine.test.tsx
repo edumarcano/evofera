@@ -365,7 +365,7 @@ describe('SpeciesStoryView', () => {
     expect(drawer).toBeTruthy();
     expect(document.activeElement).toBe(screen.getByTestId('close-evidence-drawer-btn'));
     expect(within(drawer).getByTestId('evidence-drawer-silhouette')).toBeTruthy();
-    expect(within(drawer).getByText(/Richard Rich via PhyloPic/)).toBeTruthy();
+    expect(within(drawer).getByText(/Jack Mayer Wood via PhyloPic/)).toBeTruthy();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByTestId('evidence-drawer')).toBeNull();
     expect(document.activeElement).toBe(dossierBtn);

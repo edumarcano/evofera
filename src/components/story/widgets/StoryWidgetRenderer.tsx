@@ -1,7 +1,7 @@
 'use client';
 
 import type { ComponentType } from 'react';
-import type { MediaAssetRecord, StoryWidget } from '@/lib/schemas/science';
+import type { StoryWidget } from '@/lib/schemas/science';
 import type { LocaleCode } from '@/content/locales/en';
 import { ScaleComparisonWidget } from '@/components/story/widgets/ScaleComparisonWidget';
 import { RangeMeterWidget } from '@/components/story/widgets/RangeMeterWidget';
@@ -13,7 +13,6 @@ import { StatCalloutWidget } from '@/components/story/widgets/StatCalloutWidget'
 export interface StoryWidgetRenderProps<T extends StoryWidget = StoryWidget> {
   widget: T;
   locale: LocaleCode;
-  silhouetteMedia?: MediaAssetRecord;
 }
 
 /**
@@ -36,12 +35,10 @@ const WIDGET_REGISTRY: {
 export function StoryWidgetRenderer({
   widget,
   locale = 'en',
-  silhouetteMedia,
 }: {
   widget: StoryWidget;
   locale?: LocaleCode;
-  silhouetteMedia?: MediaAssetRecord;
 }) {
   const Component = WIDGET_REGISTRY[widget.kind] as ComponentType<StoryWidgetRenderProps>;
-  return <Component widget={widget} locale={locale} silhouetteMedia={silhouetteMedia} />;
+  return <Component widget={widget} locale={locale} />;
 }

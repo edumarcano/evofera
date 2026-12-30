@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "6d49a23891cb9302450f7a5e395d0fbd1ab57f67ceb6083eb4aaec25d5282847",
+  "localizedBundleDigest": "a35b63b9eddeaa6e9a92868e742062e0286d7c8ac855ae118dc97ba514d285b3",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -1278,34 +1278,38 @@
       "kind": "silhouette",
       "src": "/media/silhouettes/tyrannosaurus-rex.svg",
       "alt": {
-        "en": "Side-profile silhouette of Tyrannosaurus rex.",
-        "es": "Silueta lateral de Tyrannosaurus rex."
+        "en": "Side profile of Tyrannosaurus rex.",
+        "es": "Perfil lateral de Tyrannosaurus rex."
       },
       "aspectHint": "landscape",
       "isConceptIllustration": false,
       "legalRights": {
-        "license": "CC0 1.0 Universal",
-        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-        "creator": "Richard Rich",
-        "sourceUrl": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5",
-        "attributionRequired": false,
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creator": "Jack Mayer Wood",
+        "sourceUrl": "https://www.phylopic.org/images/812299bb-c476-4b9a-a918-6119f96ff1e3",
+        "attributionRequired": true,
         "attributionText": {
-          "en": "Richard Rich via PhyloPic (CC0 1.0 Public Domain Dedication).",
-          "es": "Richard Rich vía PhyloPic (CC0 1.0 Public Domain Dedication)."
+          "en": "Jack Mayer Wood via PhyloPic (CC BY 3.0).",
+          "es": "Jack Mayer Wood vía PhyloPic (CC BY 3.0)."
         },
-        "derivativesPermitted": true
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Recolored for display. Some profiles are mirrored to face left.",
+          "es": "Se cambió el color y se invirtieron algunas siluetas para orientarlas hacia la izquierda."
+        }
       },
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Verified PhyloPic v2 taxonomic silhouette assigned to Tyrannosaurus rex (build 564).",
-          "es": "Silueta taxonómica verificada de PhyloPic v2 asignada a Tyrannosaurus rex (build 564)."
+          "en": "Reconstructed outline of Tyrannosaurus rex. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Tyrannosaurus rex. La postura y los tejidos blandos son interpretativos."
         },
         "citations": [
           {
-            "label": "PhyloPic: Tyrannosaurus rex silhouette by Richard Rich (CC0 1.0)",
-            "url": "https://www.phylopic.org/images/ccb9b896-20b5-4e0b-8979-001742a884c5"
+            "label": "Tyrannosaurus rex · Jack Mayer Wood",
+            "url": "https://www.phylopic.org/images/812299bb-c476-4b9a-a918-6119f96ff1e3"
           }
         ]
       }

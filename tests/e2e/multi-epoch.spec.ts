@@ -108,7 +108,7 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
   await page.goto('/about', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-testid="about-provenance-directory"]')).toBeVisible();
   await expect(page.locator('[data-testid="about-snapshots-section"]')).toContainText('(3)');
-  await expect(page.locator('[data-testid="about-media-section"]')).toContainText('(12)');
+  await expect(page.locator('[data-testid="about-media-section"]')).toContainText('(16)');
   await expect(page.locator('[data-testid="about-specimens-section"]')).toContainText('(14)');
 
   // Touch target & layout checks on /about

@@ -1,5 +1,6 @@
 'use client';
 
+import { SpeciesScale } from '@/components/story/SpeciesScale';
 import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -89,6 +90,7 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
           );
         })}
         {hasMedia && <p className="col-span-2 text-sm text-(--evo-moss)">{copy.scale[locale]}</p>}
+        <SpeciesScale animals={pair} locale={locale} registry={registry} />
         <h2 className={heading}>{copy.diet[locale]}</h2>
         {pair.map(species => (
           <p key={species.slug}>

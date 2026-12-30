@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "079cb4dc0ed172ce3eea062d522ae0f7a1333940422f55646b3227b8921941e9",
+  "localizedBundleDigest": "2d6fdc561f94ab3de59eab5de1d56cc1450451f21ed20b1e492a1350f35cf177",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -124,7 +124,8 @@
         "en": "The 155–148 Ma interval represents the regional exhibit window. The aggregate PBDB occurrence interval is 154.8–143.1 Ma. Both overlap the 150 Ma snapshot, which does not establish a precisely dated occurrence at 150 Ma. The hero illustration is a provisional AI-generated model reconstruction credited to Evofera Concept Illustration (Reference-Guided). Its CC BY 4.0 declaration comes from the supplied asset metadata. Independent visual and rights verification remains pending. The anatomical publication serves as a scientific reference only.",
         "es": "El intervalo de 155–148 Ma representa la ventana de exhibición regional. El intervalo agregado de ocurrencias de PBDB es 154.8–143.1 Ma. Ambos se superponen con la referencia de 150 Ma, lo que no establece una ocurrencia fechada con precisión en 150 Ma. La ilustración principal es una reconstrucción provisional del modelo generada por IA, acreditada a Evofera Concept Illustration (Reference-Guided). La declaración CC BY 4.0 procede de los metadatos del recurso proporcionados. La verificación visual y de derechos independiente sigue pendiente. La publicación anatómica sirve únicamente como referencia científica."
       }
-    }
+    },
+    "silhouetteMediaId": "stegosaurus-stenops-silhouette"
   },
   "story": {
     "speciesSlug": "stegosaurus-stenops",
@@ -1015,6 +1016,47 @@
         "title": "Stegosaurus stenops Life Reconstruction.png",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "id": "stegosaurus-stenops-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/stegosaurus-stenops.svg",
+      "alt": {
+        "en": "Side profile of Stegosaurus stenops.",
+        "es": "Perfil lateral de Stegosaurus stenops."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creator": "Scott Hartman",
+        "sourceUrl": "https://www.phylopic.org/images/95778172-ab3b-49a5-8f41-52a8db03a832",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Scott Hartman via PhyloPic (CC BY 3.0).",
+          "es": "Scott Hartman vía PhyloPic (CC BY 3.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Recolored for display. Some profiles are mirrored to face left.",
+          "es": "Se cambió el color y se invirtieron algunas siluetas para orientarlas hacia la izquierda."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Stegosaurus stenops. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Stegosaurus stenops. La postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Stegosaurus stenops · Scott Hartman",
+            "url": "https://www.phylopic.org/images/95778172-ab3b-49a5-8f41-52a8db03a832"
+          }
+        ]
       }
     }
   ],

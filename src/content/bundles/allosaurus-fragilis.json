@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "c5f34ee1a621a94998198debe31dd9813d6f60619cc450122c141ee3327517b7",
+  "localizedBundleDigest": "507b482eb6fccf94251f2b2251f0df994337fcc7f8df623a5ff0e5ae2172a1c6",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -116,7 +116,8 @@
         "en": "The 155–148 Ma interval is the regional display window. The independent PBDB extract spans 154.8–143.1 Ma in aggregate. Neither establishes presence at exactly 150 Ma, the age selected for the map. The replacement API endpoint could not be independently retrieved during revision. The hero image is a provisional artistic reconstruction credited to Evofera Concept Illustration (Reference-Guided), with a declared CC BY 4.0 license. Its visual accuracy, creation record and licensing authority remain unverified.",
         "es": "El intervalo de 155–148 Ma corresponde a la ventana temporal de la representación regional. El extracto independiente de PBDB abarca en conjunto 154.8–143.1 Ma. Ninguno de los dos establece presencia exactamente en 150 Ma, la edad seleccionada para el mapa. No se pudo recuperar de forma independiente el endpoint de reemplazo de la API durante la revisión. La imagen principal es una reconstrucción artística provisional acreditada a Evofera Concept Illustration (Reference-Guided), con una licencia CC BY 4.0 declarada. Su precisión visual, registro de creación y autoridad de licencia siguen sin verificarse."
       }
-    }
+    },
+    "silhouetteMediaId": "allosaurus-fragilis-silhouette"
   },
   "story": {
     "speciesSlug": "allosaurus-fragilis",
@@ -727,6 +728,47 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
         "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+      }
+    },
+    {
+      "id": "allosaurus-fragilis-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/allosaurus-fragilis.svg",
+      "alt": {
+        "en": "Side profile of Allosaurus fragilis.",
+        "es": "Perfil lateral de Allosaurus fragilis."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Will Toosey",
+        "sourceUrl": "https://www.phylopic.org/images/77061207-c2e3-4c0c-bcba-9e78cde9807d",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Will Toosey via PhyloPic (CC BY 4.0).",
+          "es": "Will Toosey vía PhyloPic (CC BY 4.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Recolored for display. Some profiles are mirrored to face left.",
+          "es": "Se cambió el color y se invirtieron algunas siluetas para orientarlas hacia la izquierda."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Allosaurus fragilis. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Allosaurus fragilis. La postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Allosaurus fragilis · Will Toosey",
+            "url": "https://www.phylopic.org/images/77061207-c2e3-4c0c-bcba-9e78cde9807d"
+          }
+        ]
       }
     }
   ],

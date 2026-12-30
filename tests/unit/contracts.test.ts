@@ -71,14 +71,14 @@ describe('Scientific provenance and schema contracts', () => {
       expect(sp.silhouetteMediaId).toBeDefined();
       const silhouette = sp.silhouetteMediaId ? getMediaById(sp.silhouetteMediaId) : undefined;
       expect(silhouette).toBeDefined();
-      if (silhouette?.src.startsWith('/media/')) {
-        expect(silhouette.legalRights.license).toBe('CC0 1.0 Universal');
-        expect(['verified', 'provisional']).toContain(
-          silhouette.scientificEvaluation.verificationState
-        );
-      } else {
-        expect(silhouette?.legalRights.license).toContain('CC0');
-      }
+      expect(silhouette?.src).toBe(`/media/silhouettes/${sp.slug}.svg`);
+      expect(silhouette?.legalRights.license).toBe({
+        'ankylosaurus-magniventris': 'CC0 1.0 Universal',
+        'edmontosaurus-annectens': 'CC BY 3.0',
+        'triceratops-horridus': 'CC BY 4.0',
+        'tyrannosaurus-rex': 'CC BY 3.0',
+      }[sp.slug]);
+      expect(silhouette?.scientificEvaluation.verificationState).toBe('provisional');
     }
 
     for (const asset of CONTENT_REGISTRY.mediaAssets) {

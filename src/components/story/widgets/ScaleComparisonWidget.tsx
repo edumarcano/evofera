@@ -2,7 +2,6 @@
 
 import { Bus, Car, Cat, Scale, Truck, User } from 'lucide-react';
 import type {
-  MediaAssetRecord,
   ReferenceObjectKey,
   StoryWidget,
 } from '@/lib/schemas/science';
@@ -44,11 +43,9 @@ function formatNumber(value: number): string {
 export function ScaleComparisonWidget({
   widget,
   locale = 'en',
-  silhouetteMedia,
 }: {
   widget: ScaleComparisonWidgetData;
   locale?: LocaleCode;
-  silhouetteMedia?: MediaAssetRecord;
 }) {
   const copy = getUiCopy(locale);
   const refSpec = REFERENCE_OBJECTS[widget.referenceObjectKey];
@@ -84,18 +81,9 @@ export function ScaleComparisonWidget({
 
       {/* Instant visual equivalence row directly on Warm Paper */}
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-y border-[#275653]/18 py-3">
-        <div className="flex items-center gap-2">
-          {silhouetteMedia && (
-            <img
-              src={silhouetteMedia.src}
-              alt={resolveText(silhouetteMedia.alt, locale)}
-              className="h-7 w-auto opacity-85"
-            />
-          )}
-          <span className="tabular-nums text-sm font-bold text-[#113536]">
-            {subjectRangeLabel}
-          </span>
-        </div>
+        <span className="tabular-nums text-sm font-bold text-[#113536]">
+          {subjectRangeLabel}
+        </span>
 
         <span className="text-base font-semibold text-[#B58C4F]" aria-hidden="true">
           ≈
