@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Compass, Menu, Search, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
 import { mapHref } from '@/lib/state/destinations';
 import { buildExploreUrl, parseExploreState } from '@/lib/state/explore-url';
@@ -104,8 +104,8 @@ export function SiteHeader({ locale, homeMa = 70 }: { locale: LocaleCode; homeMa
         }}
       >
         <Link href={homeHref} onClick={close} className="flex min-h-[44px] items-center gap-[8px] px-[4px] lg:justify-self-start">
-          <Compass className="size-[20px] text-[#d2b27b]" aria-hidden="true" />
-          <span className="font-display text-[min(1.5rem,8vw,32px)] leading-tight">{copy.brand.name}</span>
+          <img src="/first-flight.svg" alt="" width="32" height="32" className="size-7 lg:size-8" />
+          <span className="font-display text-[26px] leading-none tracking-[-0.025em] lg:text-[28px]">{copy.brand.name}</span>
         </Link>
         <nav aria-label={copy.header.primaryNavAria} className="hidden gap-[8px] lg:flex">
           {links}
