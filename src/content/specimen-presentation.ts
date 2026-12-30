@@ -15,9 +15,9 @@ type Location =
   | Withheld
   | { kind: 'unmapped' };
 
-const ankylosaurus = '405674c9e30cfa02ff92dd614312008377525712d7c62e03ae18c5ade655c0df';
-const stegosaurus = 'ef569e7bd44791b08d1c78b028fa6d22e33b1c533694211c1585ae074ae056bb';
-const eoraptor = '2c205642ca7194971dfddadbe16e27d2dfe60cd75417fde333321085257b739d';
+const ankylosaurus = 'eac4705f1261c01ef92d4706bdba6470d5709fc79ae8ad0b4efe690064bc1875';
+const stegosaurus = '079cb4dc0ed172ce3eea062d522ae0f7a1333940422f55646b3227b8921941e9';
+const eoraptor = 'af874344c4ba6029c7dfc5e6f2c79c517ca526b8a04a562dd5e68f07f228f16e';
 
 // References below identify the bundle citations and specimen checks in each
 // species' verification-report.json. Some reports describe an earlier draft.

@@ -1,5 +1,6 @@
 'use client';
 
+import { SourceLinks } from '@/components/ui/ArtworkCredits';
 import { useRef } from 'react';
 import { BookOpen, ExternalLink, ShieldCheck, X } from 'lucide-react';
 import type {
@@ -247,15 +248,7 @@ export function EvidenceDrawer({
                     {resolveText(media.legalRights.rightsNotes, locale)}
                   </p>
                 )}
-                <a
-                  href={media.legalRights.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-[#113536] underline underline-offset-4 hover:text-[#275653] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58C4F]"
-                >
-                  <span>{copy.story.drawer.sourceRecordLabel}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                <SourceLinks asset={media} locale={locale} />
               </div>
 
               {/* Media Scientific Reliability (strictly separated from legal rights) */}

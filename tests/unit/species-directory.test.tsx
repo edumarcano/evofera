@@ -25,8 +25,7 @@ test('both layouts keep all eight story destinations and artwork credits', () =>
   expect(links[7].textContent).not.toContain('T. rex');
   expect(links[0].textContent).not.toContain('Morrison');
   expect(screen.getByRole('button', { name: 'Grid view' }).getAttribute('aria-pressed')).toBe('true');
-  expect(animals.getAllByText('AI-generated')).toHaveLength(7);
-  expect(animals.getByText('Paleoart')).toBeTruthy();
+  expect(animals.getAllByText('AI adaptation')).toHaveLength(8);
 
   fireEvent.click(screen.getByRole('button', { name: 'List view' }));
   expect(animals.getAllByRole('link')).toEqual(links);
@@ -42,7 +41,7 @@ test('both layouts keep all eight story destinations and artwork credits', () =>
       expect(section.querySelector('h2')?.textContent).toContain(animal.binomialName);
       expect(section.textContent).toContain(rights.attributionText.en);
       expect(Array.from(section.querySelectorAll('a')).map(a => a.getAttribute('href')))
-        .toEqual([rights.sourceUrl, rights.licenseUrl]);
+        .toEqual(expect.arrayContaining([rights.sourceUrl, rights.licenseUrl]));
     }
   }
 });

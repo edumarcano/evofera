@@ -1,0 +1,9 @@
+# Preparing a species illustration
+
+1. **Check the source.** Inspect the artwork and its revision history. Record the artist, contributors, source links, license and changes in the [credits](../THIRD_PARTY_NOTICES.md#species-illustrations). Check published artist preferences before uploading a reference to an image model. Respect explicit objections. Rely on clear permissions without unsolicited outreach. Flag uncertain uses for owner review before publication.
+2. **Plan the habitat.** Match the [species bundle](../src/content/bundles) to its formation and [regional account](../src/content/paleomap). Choose a supported landscape feature. Vary the light, weather and composition without implying a precise fossil site or undocumented interaction.
+3. **Paint and compare.** Use one licensed anatomical reference and the [painted Stegosaurus](../public/media/species/stegosaurus-stenops.webp) for brushwork and finish. Paint the animal and landscape together. Compare silhouette, pose, proportions, limbs and diagnostic features with the source. Save the prompt, references and changes. Include the Stegosaurus credit chain whenever that painting guides another work.
+4. **Review independently.** Check the animal and setting separately against scientific evidence. A faithful repaint can inherit errors or introduce new ones. Record uncertainty in `scientificEvaluation` separately from `legalRights`. Escalate unresolved scientific questions to the owner.
+5. **Present both images.** Pair the scene in `public/media/species/` with the source WebP in `public/media/originals/` using the same species slug. Check both languages and mobile crops. Keep AI disclosure, artist credit, changes and license links easy to find on the story page.
+
+For a correction or removal request, [open an issue](https://github.com/edumarcano/evofera/issues/new) identifying the image and concern. Pause disputed artwork during review and check any adaptations that used it as a reference.

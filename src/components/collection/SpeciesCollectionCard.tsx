@@ -6,6 +6,7 @@ import type { MediaAssetRecord, SpeciesCollectionSummary } from '@/lib/schemas/s
 import type { ContentRegistry } from '@/content/registry';
 import { storyHref } from '@/lib/state/destinations';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
+import { illustrationCopy } from '@/content/locales/illustrations';
 import { mediaOrigin } from '@/content/media-origin';
 
 export function SpeciesCollectionCard({
@@ -86,7 +87,10 @@ export function SpeciesCollectionCard({
             data-needs-review={origin.needsReview || undefined}
             className="mt-1 text-xs text-[#76531f]"
           >
-            {origin.label[locale]}
+            <span>{origin.label[locale]}</span>
+            {heroMedia?.paleoartSource && (
+              <span className="block">{illustrationCopy[locale].original} · {heroMedia.paleoartSource.artist}</span>
+            )}
           </figcaption>
         </figure>
       )}

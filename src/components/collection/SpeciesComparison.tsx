@@ -1,9 +1,11 @@
 'use client';
 
+import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { comparisonCopy as copy } from '@/content/locales/comparison';
 import { getUiCopy, resolveText } from '@/content/locales/en';
+import { illustrationCopy } from '@/content/locales/illustrations';
 import { mediaOrigin } from '@/content/media-origin';
 import {
   CONTENT_REGISTRY, getMediaById, getSpeciesForRegion, getSpecimensForSpecies,
@@ -78,7 +80,10 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
             <figure key={species.slug}>
               <img className="aspect-video w-full rounded-lg object-contain" src={media.src} alt={resolveText(media.alt, locale)} />
               <figcaption className="mt-1 text-xs text-[#76531f]" data-media-origin={origin.kind} data-needs-review={origin.needsReview || undefined}>
-                {origin.label[locale]}
+                <span>{origin.label[locale]}</span>
+                {media?.paleoartSource && (
+                  <span className="block">{illustrationCopy[locale].original} · {media.paleoartSource.artist}</span>
+                )}
               </figcaption>
             </figure>
           );
@@ -143,12 +148,7 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
               <section key={species.slug} className="mb-4">
                 <h2 className="font-display text-xl font-semibold">{species.binomialName}</h2>
                 <p>{rights.creator}</p>
-                <p>{resolveText(rights.attributionText, locale)}</p>
-                {rights.rightsNotes && <p>{resolveText(rights.rightsNotes, locale)}</p>}
-                <div className="flex flex-wrap gap-x-5">
-                  <a className={textLink} href={rights.sourceUrl}>{ui.story.drawer.sourceRecordLabel}</a>
-                  <a className={textLink} href={rights.licenseUrl}>{rights.license}</a>
-                </div>
+                <ArtworkCredits asset={media} locale={locale} />
                 <h3 className="font-semibold">{ui.story.drawer.mediaScienceHeading}</h3>
                 <p>
                   {media.isConceptIllustration && <>{ui.provenance.conceptIllustration} · </>}

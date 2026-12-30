@@ -692,7 +692,7 @@ export const uiCopyEn: UiCopy = {
     principles: [
       {
         title: 'Legal vs. Scientific Separation',
-        body: 'Evofera combines open-licensed paleoart with provisional AI-generated scenes guided by anatomical references. Image licenses describe reuse rights, while evidence notes explain scientific reliability and uncertainty.',
+        body: 'Each species story pairs licensed paleoart with a provisional AI-generated adaptation set in an imagined habitat. Image licenses describe reuse rights, while evidence notes explain scientific reliability and uncertainty.',
       },
       {
         title: 'Exact Plate Slices Without Invented Interpolation',
@@ -1049,7 +1049,7 @@ export const uiCopyEs: UiCopy = {
     principles: [
       {
         title: 'Separación entre licencias legales y ciencia',
-        body: 'Evofera combina paleoarte con licencia abierta y escenas provisionales generadas con IA a partir de referencias anatómicas. Las licencias indican cómo se pueden reutilizar las imágenes y las notas de evidencia explican su confiabilidad e incertidumbre científica.',
+        body: 'Cada historia presenta paleoarte con licencia y una adaptación provisional generada con IA en un hábitat imaginado. Las licencias indican cómo se pueden reutilizar las imágenes y las notas de evidencia explican su confiabilidad e incertidumbre científica.',
       },
       {
         title: 'Cortes de placas exactos sin interpolación inventada',

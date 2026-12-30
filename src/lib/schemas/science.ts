@@ -97,6 +97,17 @@ export const MediaAssetRecordSchema = z
     alt: LocalizedTextSchema,
     aspectHint: z.enum(['landscape', 'portrait', 'square']).optional(),
     caption: LocalizedTextSchema.optional(),
+    // The scene's rights apply to the adaptation. Keep the source license intact.
+    paleoartSource: z.object({
+      src: HttpUrlOrRelPathSchema,
+      alt: LocalizedTextSchema,
+      artist: z.string().min(1),
+      title: z.string().min(1),
+      license: z.string().min(1),
+      licenseUrl: z.string().url(),
+      previousUrl: z.string().url().optional(),
+      styleSourceUrl: z.string().url().optional(),
+    }).optional(),
     isConceptIllustration: z.boolean(),
     legalRights: LegalRightsSchema,
     scientificEvaluation: ScientificEvaluationSchema,

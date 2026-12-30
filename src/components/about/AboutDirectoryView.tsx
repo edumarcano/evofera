@@ -1,5 +1,6 @@
 'use client';
 
+import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -73,7 +74,13 @@ export function AboutDirectoryView({ registry = CONTENT_REGISTRY }: { registry?:
   // The static export can hydrate after the browser's first fragment lookup.
   useEffect(() => {
     function reveal() {
-      const record = document.getElementById(window.location.hash.slice(1));
+      // Preserve the original Ankylosaurus credit link after replacing its hero.
+      const id = window.location.hash.slice(1);
+      const record = document.getElementById(
+        id === 'media-wikimedia-file-ankylosaurus-magniventris-reconstruction-png'
+          ? 'media-ankylosaurus-magniventris-paleoart'
+          : id
+      );
       if (!record?.closest('#about')) return;
       const group = record.closest('details');
       if (group) group.open = true;
@@ -164,13 +171,8 @@ export function AboutDirectoryView({ registry = CONTENT_REGISTRY }: { registry?:
                         <img src={asset.src} alt={resolveText(asset.alt, locale)} className="h-24 w-36 object-contain" />
                         <MediaOriginBadge asset={asset} locale={locale} />
                       </div>
-                      <p>{resolveText(asset.legalRights.attributionText, locale)}</p>
-                      {asset.legalRights.rightsNotes && <p>{resolveText(asset.legalRights.rightsNotes, locale)}</p>}
-                      <div className="flex flex-wrap gap-x-4">
-                        <a className={link} href={asset.src}>{copy.file}</a>
-                        <a className={link} href={asset.legalRights.sourceUrl}>{ui.story.drawer.sourceRecordLabel}</a>
-                        <a className={link} href={asset.legalRights.licenseUrl}>{asset.legalRights.license}</a>
-                      </div>
+                      <ArtworkCredits asset={asset} locale={locale} />
+                      <a className={link} href={asset.src}>{copy.file}</a>
                       <Evaluation evaluation={asset.scientificEvaluation} locale={locale} />
                     </Credit>
                   ))}

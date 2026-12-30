@@ -322,9 +322,9 @@ describe('StoryChapterRenderer & EvidenceDrawer', () => {
     expect(within(sciSection).getByText('Verified Record')).toBeTruthy();
     expect(within(sciSection).getByText('Fowler 2017')).toBeTruthy();
 
-    expect(within(drawer).getByText('AI-generated illustration')).toBeTruthy();
+    expect(within(drawer).getByText('AI-generated adaptation')).toBeTruthy();
     const legalSection = within(drawer).getByTestId('evidence-drawer-media-legal');
-    expect(within(legalSection).getByText(/License: CC BY 4.0/)).toBeTruthy();
+    expect(within(legalSection).getByText(/License: CC BY-SA 4.0/)).toBeTruthy();
 
     const mediaSciSection = within(drawer).getByTestId('evidence-drawer-media-science');
     expect(within(mediaSciSection).getByText('Concept Illustration')).toBeTruthy();
@@ -345,7 +345,7 @@ describe('SpeciesStoryView', () => {
     render(<SpeciesStoryView slug="tyrannosaurus-rex" registry={emptyStoriesRegistry} />);
 
     expect(screen.getByTestId('story-warm-paper-surface')).toBeTruthy();
-    expect(within(screen.getByTestId('story-warm-paper-surface')).getByText('AI-generated illustration')).toBeTruthy();
+    expect(within(screen.getByTestId('story-warm-paper-surface')).getByText('AI-generated adaptation')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: 'Tyrannosaurus rex' })).toBeTruthy();
     expect(screen.getByTestId('story-fallback-notice')).toBeTruthy();
 
@@ -525,7 +525,7 @@ describe('SpeciesStoryView', () => {
       />
     );
     expect(screen.queryByText('Occurrences span multiple Lancian formations.')).toBeNull();
-    expect(screen.getByText('AI-generated illustration').closest('figcaption')).toBeTruthy();
+    expect(screen.getByText('AI-generated adaptation').closest('figcaption')).toBeTruthy();
     fireEvent.click(screen.getByTestId('chapter-evidence-btn-ch-narrative'));
     expect(screen.getByText('Occurrences span multiple Lancian formations.')).toBeTruthy();
   });

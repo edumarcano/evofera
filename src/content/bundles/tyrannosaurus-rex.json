@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "8b45a3f7024070c0599cd06c7348d7e00eef8a7de7ce1ee19185adc9731990cc",
+  "localizedBundleDigest": "6d49a23891cb9302450f7a5e395d0fbd1ab57f67ceb6083eb4aaec25d5282847",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -1211,37 +1211,37 @@
       "kind": "paleoart",
       "src": "/media/species/tyrannosaurus-rex.webp",
       "alt": {
-        "en": "Living reconstruction of Tyrannosaurus rex moving through a misty Late Cretaceous coastal floodplain forest in Laramidia.",
-        "es": "Reconstrucción de Tyrannosaurus rex en vida, avanzando por un bosque brumoso de la llanura de inundación costera del Cretácico tardío en Laramidia."
+        "en": "Tyrannosaurus rex with jaws closed and one foot lifted in a forest after rain.",
+        "es": "Tyrannosaurus rex con las mandíbulas cerradas y una pata levantada en un bosque tras la lluvia."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration depicting an adult Tyrannosaurus rex in Late Maastrichtian coastal lowlands.",
-        "es": "Ilustración conceptual provisional generada por IA que representa a un Tyrannosaurus rex adulto en las tierras bajas costeras del Maastrichtiense tardío."
+        "en": "The painting keeps the closed jaws and lifted foot. A rain-soaked forest floor and cool light place the animal in an imagined Hell Creek woodland.",
+        "es": "La pintura conserva las mandíbulas cerradas y la pata levantada. El suelo mojado por la lluvia y la luz fría sitúan al animal en un bosque imaginado de Hell Creek."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus-rex-Profile-steveoc86_(coloured).png",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical profile reference: Connor Ashbridge, TMP 1981.006.0001 reconstruction (CC BY 4.0, Wikimedia Commons).",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); referencia de perfil anatómico: Connor Ashbridge, reconstrucción de TMP 1981.006.0001 (CC BY 4.0, Wikimedia Commons)."
+          "en": "Original paleoart by Steveoc 86 · Tyrannosaurus-rex-Profile-steveoc86 (coloured).png (CC BY-SA 4.0). Crop by Sittaco, white background by Skekzilla.",
+          "es": "Paleoarte original de Steveoc 86 · Tyrannosaurus-rex-Profile-steveoc86 (coloured).png (CC BY-SA 4.0). Recorte de Sittaco y fondo blanco de Skekzilla."
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "Stored at /media/species/tyrannosaurus-rex.webp as a provisional reference-guided concept illustration; sourceUrl cites the open-licensed anatomical reference used for proportions.",
-          "es": "Almacenado en /media/species/tyrannosaurus-rex.webp como ilustración conceptual provisional guiada por referencias; sourceUrl cita la referencia anatómica de licencia abierta empleada para las proporciones."
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
         }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration grounded in mature Tyrannosaurus rex skeletal proportions (TMP 1981.006.0001) and Hell Creek / Scollard floodplain paleoecology.",
-          "es": "Ilustración conceptual provisional guiada por referencias basada en proporciones esqueléticas de Tyrannosaurus rex adulto (TMP 1981.006.0001) y la paleoecología de llanuras aluviales de Hell Creek / Scollard."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
@@ -1250,14 +1250,27 @@
             "year": 2020
           },
           {
-            "label": "Connor Ashbridge (Wikimedia Commons): Life reconstruction of Tyrannosaurus rex specimen TMP 1981.006.0001 (\"Black Beauty\") (CC BY 4.0).",
-            "url": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png"
+            "label": "Steveoc 86 · Tyrannosaurus-rex-Profile-steveoc86 (coloured).png",
+            "url": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus-rex-Profile-steveoc86_(coloured).png"
           }
         ],
         "notes": {
           "en": "Soft-tissue integument, coloration, and atmospheric vegetation are artistic inferences rather than directly preserved traits.",
           "es": "La cubierta de tejidos blandos, la coloración y la vegetación atmosférica son inferencias artísticas, no rasgos conservados directamente."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/tyrannosaurus-rex.webp",
+        "alt": {
+          "en": "Tyrannosaurus rex with jaws closed and one foot lifted.",
+          "es": "Tyrannosaurus rex con las mandíbulas cerradas y una pata levantada."
+        },
+        "artist": "Steveoc 86",
+        "title": "Tyrannosaurus-rex-Profile-steveoc86 (coloured).png",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
+        "previousUrl": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus-rex-Profile-steveoc86.png"
       }
     },
     {

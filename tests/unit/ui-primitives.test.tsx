@@ -227,7 +227,7 @@ describe('UI provenance primitives and header', () => {
     const grid = screen.getByTestId('exhibition-species-grid');
     const card = within(screen.getByTestId('species-card-tyrannosaurus-rex'));
     expect(screen.getByText('Tyrannosaurus rex')).toBeTruthy();
-    expect(card.getByText('AI-generated illustration')).toBeTruthy();
+    expect(card.getByText('AI-generated adaptation')).toBeTruthy();
     expect(card.getAllByRole('link')).toHaveLength(1);
     expect(screen.queryByText(/Key trait:/)).toBeNull();
     expect(screen.queryByText(/Paleoecology:/)).toBeNull();
@@ -244,7 +244,7 @@ describe('UI provenance primitives and header', () => {
     expect(science.textContent).toContain('Paleoecology:');
     expect(science.textContent).toMatch(/Bates.*Falkingham.*2012/);
     expect(screen.getByTestId('evidence-drawer-media-science').textContent).toContain('Concept Illustration');
-    expect(screen.getByTestId('evidence-drawer-media-legal').textContent).toContain('License: CC BY 4.0');
+    expect(screen.getByTestId('evidence-drawer-media-legal').textContent).toContain('License: CC BY-SA 4.0');
     expect(screen.getByTestId('evidence-drawer-silhouette')).toBeTruthy();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -260,7 +260,7 @@ describe('UI provenance primitives and header', () => {
       'El agregado suministrado de PBDB informa 70 apariciones'
     );
     expect(screen.getByTestId('evidence-drawer-media-legal').textContent).toContain(
-      'Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0)'
+      'Paleoarte original de Steveoc 86'
     );
     fireEvent.click(screen.getByTestId('close-evidence-drawer-btn'));
     expect(document.activeElement).toBe(trigger);

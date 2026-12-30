@@ -13,11 +13,26 @@ The [map builder](scripts/paleomap/build_paleomap.py) records the transformation
 
 ## Species illustrations
 
-Evofera uses a mix of provisional AI-generated scenes and open-licensed paleoart.
+Each story pairs an [AI-generated adaptation](public/media/species) with [source paleoart](public/media/originals) converted to WebP and sometimes reduced in size. The paintings follow the source poses and proportions, with new brushwork, surface details, colors, lighting and imagined habitats. Anatomy may have shifted. The artists created the source works. No endorsement or scientific approval is implied.
 
-### Provisional AI-generated scenes
+All seven other paintings also used Evofera’s [painted Stegosaurus](public/media/species/stegosaurus-stenops.webp) after Fred Wierum as a style reference. When sharing an adaptation, credit Evofera and the corresponding artist and contributors below, include the Stegosaurus credit where applicable, link the sources and licenses, and describe any further changes.
 
-The seven WebP scenes listed below in [public/media/species](public/media/species) were generated with Nano Banana using anatomical references. They depict the animals in imagined settings. Details such as color, vegetation and posture are interpretations.
+Evofera offers its copyrightable contributions to the adaptations, if any, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original rights and notices remain in effect. The source licenses below apply to the source artwork. See the [illustration guide](docs/illustrations.md) for review and correction procedures.
+
+| Species | Artist and Commons source | Source license | Revisions and notes |
+| --- | --- | --- | --- |
+| *Stegosaurus stenops* | Fred Wierum, [Stegosaurus stenops Life Reconstruction.png](https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Wierum revised the head based on the specimen “Sophie”. |
+| *Ankylosaurus magniventris* | Emily Willoughby (Ferahgo the Assassin), [Ankylosaurus magniventris reconstruction.png](https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | FunkMonk revised the head and armor. Evofera used the existing 1600 × 724 WebP conversion. |
+| *Triceratops horridus* | TotalDino, [Triceratops TD.png](https://commons.wikimedia.org/wiki/File:Triceratops_TD.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | No additional changes recorded. |
+| *Edmontosaurus annectens* | Connor Ashbridge, [Edmontosaurus annectens.png](https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | No additional changes recorded. |
+| *Tyrannosaurus rex* | Steveoc 86, [Tyrannosaurus-rex-Profile-steveoc86 (coloured).png](https://commons.wikimedia.org/wiki/File:Tyrannosaurus-rex-Profile-steveoc86_(coloured).png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Based on the [original profile](https://commons.wikimedia.org/wiki/File:Tyrannosaurus-rex-Profile-steveoc86.png) (CC BY-SA 4.0). Sittaco cropped the image and Skekzilla added a white background. |
+| *Allosaurus fragilis* | Fred Wierum, [Allosaurus Revised.jpg](https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Wierum revised the nostril, rendering, tail and ear. A later crop was reverted. |
+| *Herrerasaurus ischigualastensis* | Fred Wierum, [Herrerasaurus ischigualastensis Illustration.jpg](https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Monsieur X cropped the image. |
+| *Eoraptor lunensis* | Nobu Tamura, [Eoraptor NT small.jpg](https://commons.wikimedia.org/wiki/File:Eoraptor_NT_small.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | FunkMonk revised the claws and anatomy. The source retains the human scale figure, which the adaptation omits. [Artist’s post](http://spinops.blogspot.dk/2015/07/eoraptor-lunensis.html?q=Eoraptor). |
+
+### Earlier illustrations in screenshots
+
+The [README screenshots](docs/screenshots) show earlier artwork. The previous set included the *Ankylosaurus* WebP credited above and seven provisional scenes generated with Nano Banana using the following anatomical references.
 
 Evofera offers its contributions to these scenes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent it holds rights in them. Credit Evofera and the applicable artists below, link the license and identify any changes. The sources retain their own terms.
 
@@ -31,11 +46,9 @@ Evofera offers its contributions to these scenes under [CC BY 4.0](https://creat
 | *Herrerasaurus ischigualastensis* | [Sereno and Novas, 1992](https://doi.org/10.1126/science.258.5085.1137) |
 | *Eoraptor lunensis* | [Sereno et al., 1993](https://doi.org/10.1038/361064a0) |
 
-The papers are anatomical references. The scene license does not extend to their text or figures. See the [Western North America](src/content/media/wna-media.ts) and [Triassic and Jurassic](src/content/media/multi-epoch-media.ts) records for evidence and limitations.
+The scene license does not extend to the papers’ text or figures.
 
-### Open-licensed paleoart (CC BY-SA 3.0)
-
-- [*Ankylosaurus magniventris*](public/media/species/ankylosaurus-magniventris.webp): Emily Willoughby (original uploader account *Ferahgo the Assassin*), revised by FunkMonk. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png). License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Modification: converted locally from PNG (`1600×724`) to WebP (`quality=86, method=6`) without resizing. Under ShareAlike, this adapted image asset remains licensed under CC BY-SA 3.0; that obligation applies to the image file itself, not the separate Evofera application codebase.
+### Design mockups
 
 The six [design mockups](docs/evofera/README.md) are separate generated concepts for interface design. Their maps, animals and labels are unverified. The scene licenses above do not cover them.
 

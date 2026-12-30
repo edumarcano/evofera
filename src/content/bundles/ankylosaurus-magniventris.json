@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "405674c9e30cfa02ff92dd614312008377525712d7c62e03ae18c5ade655c0df",
+  "localizedBundleDigest": "eac4705f1261c01ef92d4706bdba6470d5709fc79ae8ad0b4efe690064bc1875",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -77,7 +77,7 @@
       "en": "Ankylosaurus was a plant eater in western North America. Its distinctive teeth suggest that its diet may have differed from that of earlier armored relatives.",
       "es": "Ankylosaurus era un herbívoro del oeste de América del Norte. Sus dientes distintivos sugieren que su dieta pudo haber sido distinta de la de sus parientes acorazados más antiguos."
     },
-    "heroMediaId": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+    "heroMediaId": "ankylosaurus-magniventris-paleoart",
     "silhouetteMediaId": "phylopic-ankylosaurus-magniventris",
     "scientificEvaluation": {
       "status": "inferred",
@@ -1031,44 +1031,44 @@
   ],
   "mediaAssets": [
     {
-      "id": "wikimedia-file-ankylosaurus-magniventris-reconstruction-png",
+      "id": "ankylosaurus-magniventris-paleoart",
       "kind": "paleoart",
       "src": "/media/species/ankylosaurus-magniventris.webp",
       "alt": {
-        "en": "Life reconstruction of Ankylosaurus magniventris showing its low horned skull, cervical armor half-rings, broad armored torso, and tail club",
-        "es": "Reconstrucción en vida de Ankylosaurus magniventris que muestra su cráneo bajo con cuernos, medias bandas de armadura cervical, torso ancho acorazado y maza caudal"
+        "en": "Ankylosaurus walking with its armored back and tail club in profile in a forest clearing.",
+        "es": "Ankylosaurus de perfil con el dorso acorazado y la maza de la cola en un claro del bosque."
       },
       "caption": {
-        "en": "Ankylosaurus magniventris life reconstruction by Emily Willoughby (original uploader account Ferahgo the Assassin), revised by FunkMonk, via Wikimedia Commons (CC BY-SA 3.0). Converted locally to WebP without resizing; ShareAlike applies to this image asset.",
-        "es": "Reconstrucción en vida de Ankylosaurus magniventris por Emily Willoughby (cuenta original Ferahgo the Assassin), revisada por FunkMonk, vía Wikimedia Commons (CC BY-SA 3.0). Convertida localmente a WebP sin redimensionar; CompartirIgual se aplica a esta imagen."
+        "en": "The scene follows the placement of the armor and the raised tail club. Light filters through trees onto the animal as it crosses a wooded floodplain.",
+        "es": "La escena sigue la disposición de la coraza y la posición elevada de la maza caudal. La luz se filtra entre los árboles mientras el animal cruza una llanura aluvial boscosa."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "creator": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Emily Willoughby (original uploader account Ferahgo the Assassin); revised by FunkMonk (CC BY-SA 3.0)",
-          "es": "Emily Willoughby (cuenta original de carga Ferahgo the Assassin); revisado por FunkMonk (CC BY-SA 3.0)"
+          "en": "Original paleoart by Emily Willoughby · Ankylosaurus magniventris reconstruction.png (CC BY-SA 3.0). Uploaded as Ferahgo the Assassin. FunkMonk revised the head and armor.",
+          "es": "Paleoarte original de Emily Willoughby · Ankylosaurus magniventris reconstruction.png (CC BY-SA 3.0). Publicada con el nombre Ferahgo the Assassin. FunkMonk revisó la cabeza y la coraza."
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "Converted locally from Wikimedia Commons PNG (1600×724) to WebP (quality=86, method=6) without resizing. Under CC BY-SA 3.0, this adapted image asset must be credited and shared under the same license; ShareAlike applies to the image file itself, not the separate Evofera application codebase.",
-          "es": "Convertido localmente desde PNG de Wikimedia Commons (1600×724) a WebP (quality=86, method=6) sin redimensionar. Bajo CC BY-SA 3.0, este recurso de imagen adaptado debe acreditarse y compartirse bajo la misma licencia; ShareAlike se aplica al archivo de imagen en sí, no al código fuente independiente de la aplicación Evofera."
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
         }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Wikimedia Commons life reconstruction / paleoart (CC BY-SA 3.0) showing horned skull, cervical half-rings, broad osteoderm rows, and tail club.",
-          "es": "Reconstrucción en vida / paleoarte de Wikimedia Commons (CC BY-SA 3.0) que muestra el cráneo con cuernos, semianillos cervicales, hileras anchas de osteodermos y maza caudal."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
-            "label": "Wikimedia Commons",
+            "label": "Emily Willoughby · Ankylosaurus magniventris reconstruction.png",
             "url": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png"
           }
         ],
@@ -1076,6 +1076,18 @@
           "en": "Coloration, soft tissues, and exact placement of unassociated body osteoderms are artistic interpretations.",
           "es": "La coloración, los tejidos blandos y la disposición exacta de los osteodermos corporales no asociados son interpretaciones artísticas."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/ankylosaurus-magniventris.webp",
+        "alt": {
+          "en": "Ankylosaurus walking with its armored back and tail club in profile.",
+          "es": "Ankylosaurus de perfil con el dorso acorazado y la maza de la cola."
+        },
+        "artist": "Emily Willoughby",
+        "title": "Ankylosaurus magniventris reconstruction.png",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
       }
     },
     {

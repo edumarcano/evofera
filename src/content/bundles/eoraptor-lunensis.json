@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "2c205642ca7194971dfddadbe16e27d2dfe60cd75417fde333321085257b739d",
+  "localizedBundleDigest": "af874344c4ba6029c7dfc5e6f2c79c517ca526b8a04a562dd5e68f07f228f16e",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -734,45 +734,66 @@
       "kind": "paleoart",
       "src": "/media/species/eoraptor-lunensis.webp",
       "alt": {
-        "en": "Living reconstruction of Eoraptor lunensis foraging beside Late Triassic horsetails and ferns in the Ischigualasto Rift Valley.",
-        "es": "Reconstrucción de Eoraptor lunensis en vida, mientras busca alimento junto a colas de caballo y helechos del Triásico tardío en el valle del Rift de Ischigualasto."
+        "en": "Eoraptor with a reddish snout and a long straight tail under ferns by a stream.",
+        "es": "Eoraptor de hocico rojizo y cola larga y recta bajo helechos junto a un arroyo."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration of the small (~1 m) early saurischian Eoraptor lunensis.",
-        "es": "Ilustración conceptual provisional generada por IA del pequeño (~1 m) saurisquio temprano Eoraptor lunensis."
+        "en": "The scene keeps the red muzzle and long tail. The human figure gives the original a sense of scale. In the painting, ferns arch over the animal at the water’s edge.",
+        "es": "La escena conserva el hocico rojo y la cola larga. La figura humana da una referencia de tamaño en el original. En la pintura, los helechos se arquean sobre el animal junto al agua."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
-        "sourceUrl": "https://doi.org/10.1038/361064a0",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eoraptor_NT_small.jpg",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno et al. (1993) & Martínez et al. (2011) PVSJ 512.",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: Sereno et al. (1993) y Martínez et al. (2011), PVSJ 512."
+          "en": "Original paleoart by Nobu Tamura · Eoraptor NT small.jpg (CC BY-SA 4.0). FunkMonk revised the claws and anatomy. The scene omits the scale figure.",
+          "es": "Paleoarte original de Nobu Tamura · Eoraptor NT small.jpg (CC BY-SA 4.0). FunkMonk revisó las garras y la anatomía. La escena omite la figura de escala."
         },
-        "derivativesPermitted": true
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration reflecting the ~1 m cursorial body plan and heterodont skull of PVSJ 512.",
-          "es": "Ilustración conceptual provisional guiada por referencias que refleja el plan corporal cursorial de ~1 m y el cráneo heterodonto de PVSJ 512."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
             "label": "Sereno, P. C., Forster, C. A., Rogers, R. R., & Monetta, A. M. (1993). Primitive dinosaur skeleton from Argentina and the early evolution of Dinosauria. Nature, 361, 64–66.",
             "url": "https://doi.org/10.1038/361064a0",
             "year": 1993
+          },
+          {
+            "label": "Nobu Tamura · Eoraptor NT small.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Eoraptor_NT_small.jpg"
           }
         ],
         "notes": {
           "en": "Coloration and integument are inferred; phylogenetic position near basal Theropoda vs. basal Sauropodomorpha remains actively studied.",
           "es": "La coloración y la cubierta corporal son inferidas; la posición filogenética, cerca de Theropoda basal o de Sauropodomorpha basal, sigue siendo objeto de estudio activo."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/eoraptor-lunensis.webp",
+        "alt": {
+          "en": "Eoraptor with a reddish snout and a long straight tail beside a blue human silhouette for scale.",
+          "es": "Eoraptor de hocico rojizo y cola larga y recta junto a una silueta humana azul como referencia de tamaño."
+        },
+        "artist": "Nobu Tamura",
+        "title": "Eoraptor NT small.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
+        "previousUrl": "https://spinops.blogspot.com/2015/07/eoraptor-lunensis.html"
       }
     }
   ],

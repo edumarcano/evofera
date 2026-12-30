@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "8b034f24065eb59220d786907db8f93ff9f6026ac0dba7cd950df16ccaa19a0c",
-  "localizedBundleDigest": "e1351f4ac8e22f72f063cca12540d4d6a0b6aada32a0b2d4c631c2ec9875d4f1",
+  "localizedBundleDigest": "e311c4dbce8c2dbdab8d61a8a39254adc3d77c5d084114a542dcbd12a8060797",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -710,45 +710,65 @@
       "kind": "paleoart",
       "src": "/media/species/herrerasaurus-ischigualastensis.webp",
       "alt": {
-        "en": "Living reconstruction of Herrerasaurus ischigualastensis crossing a Late Triassic volcanic ash floodplain in southwestern Gondwana.",
-        "es": "Reconstrucción de Herrerasaurus ischigualastensis en vida, cruzando una llanura aluvial de ceniza volcánica del Triásico tardío en el suroeste de Gondwana."
+        "en": "Herrerasaurus looking back mid-stride, with one foot raised beneath storm clouds.",
+        "es": "Herrerasaurus mirando hacia atrás en plena zancada, con una pata levantada bajo nubes de tormenta."
       },
       "aspectHint": "landscape",
       "caption": {
-        "en": "Provisional AI-generated concept illustration of Herrerasaurus ischigualastensis in the Carnian Ischigualasto Rift Valley.",
-        "es": "Ilustración conceptual provisional, generada con IA, de Herrerasaurus ischigualastensis en el valle de rift Ischigualasto durante el Carniense."
+        "en": "The scene preserves the glance over the shoulder and the spotted flanks. A storm approaches across an imagined Ischigualasto floodplain.",
+        "es": "La escena conserva la mirada hacia atrás y las manchas de los costados. Se acerca una tormenta sobre una llanura aluvial imaginada en Ischigualasto."
       },
       "isConceptIllustration": true,
       "legalRights": {
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": "Evofera Concept Illustration (Reference-Guided)",
-        "sourceUrl": "https://doi.org/10.1126/science.258.5085.1137",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg",
         "attributionRequired": true,
         "attributionText": {
-          "en": "Evofera reference-guided concept illustration (CC BY 4.0); anatomical basis: Sereno & Novas (1992) PVSJ 407 cranial & postcranial descriptions.",
-          "es": "Ilustración conceptual de Evofera guiada por referencias (CC BY 4.0); base anatómica: descripciones craneales y postcraneales de PVSJ 407 de Sereno & Novas (1992)."
+          "en": "Original paleoart by Fred Wierum · Herrerasaurus ischigualastensis Illustration.jpg (CC BY-SA 4.0). Cropping by Monsieur X.",
+          "es": "Paleoarte original de Fred Wierum · Herrerasaurus ischigualastensis Illustration.jpg (CC BY-SA 4.0). Recorte de Monsieur X."
         },
-        "derivativesPermitted": true
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI to repaint the animal, change colors and lighting, and add a habitat. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA para reinterpretar el animal, cambiar los colores y la luz y añadir un entorno. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
       },
       "scientificEvaluation": {
         "status": "model_reconstruction",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Provisional reference-guided concept illustration grounded in PVSJ 407 skeletal proportions, intramandibular jaw joint, and grasping manual claws.",
-          "es": "Ilustración conceptual provisional guiada por referencias basada en las proporciones esqueléticas de PVSJ 407, la articulación mandibular intramandibular y las garras prensiles de la mano."
+          "en": "The pose and proportions follow the source artwork. The setting draws on the regional fossil record. The reconstruction has not been independently verified.",
+          "es": "La postura y las proporciones siguen la obra original. El entorno se inspira en el registro fósil regional. La reconstrucción no se ha verificado de forma independiente."
         },
         "citations": [
           {
             "label": "Sereno, P. C., & Novas, F. E. (1992). The complete skull and skeleton of an early dinosaur. Science, 258(5085), 1137–1140.",
             "url": "https://doi.org/10.1126/science.258.5085.1137",
             "year": 1992
+          },
+          {
+            "label": "Fred Wierum · Herrerasaurus ischigualastensis Illustration.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg"
           }
         ],
         "notes": {
           "en": "Integumentary texture, coloration, and exact posture are inferred rather than preserved in Ischigualasto fossils.",
           "es": "La textura del tegumento, la coloración y la postura exacta son inferidas, pues no se conservan en los fósiles de Ischigualasto."
         }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/herrerasaurus-ischigualastensis.webp",
+        "alt": {
+          "en": "Herrerasaurus looking back mid-stride, with one foot raised.",
+          "es": "Herrerasaurus mirando hacia atrás en plena zancada, con una pata levantada."
+        },
+        "artist": "Fred Wierum",
+        "title": "Herrerasaurus ischigualastensis Illustration.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
       }
     }
   ],

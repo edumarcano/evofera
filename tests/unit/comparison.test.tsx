@@ -39,14 +39,14 @@ describe('SpeciesComparison', () => {
 
   it('labels both image origins and exposes attribution, license and caveats in Spanish', () => {
     render(<SpeciesComparison region={region} pair={[rex, anky]} locale="es" />);
-    expect(screen.getByText('Ilustración generada con IA')).toBeTruthy();
-    expect(screen.getByText('Paleoarte con licencia')).toBeTruthy();
+    expect(screen.getAllByText('Adaptación generada con IA')).toHaveLength(2);
+    expect(screen.getByText(/Paleoarte original de Steveoc 86/)).toBeTruthy();
     expect(screen.getByText('Las ilustraciones no están a escala.')).toBeTruthy();
     expect(screen.getByText(region.caveat.es!)).toBeTruthy();
     fireEvent.click(screen.getByText('Créditos de las imágenes'));
-    expect(screen.getByText(/Emily Willoughby \(cuenta original/)).toBeTruthy();
-    expect(screen.getByText(/Convertido localmente/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'CC BY-SA 3.0' }).getAttribute('href'))
+    expect(screen.getByText(/Paleoarte original de Emily Willoughby/)).toBeTruthy();
+    expect(screen.getAllByText(/El original se presenta en WebP/)).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Original · CC BY-SA 3.0' }).getAttribute('href'))
       .toBe('https://creativecommons.org/licenses/by-sa/3.0/');
   });
 
