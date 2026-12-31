@@ -16,7 +16,7 @@ type Location =
   | { kind: 'unmapped' };
 
 const ankylosaurus = '6e74afb4c3bb10429c294645751ce48f8f92056fdaff61ac821b48c971011d68';
-const diplodocus = '09a34e12a7a51a67faeb533d060e8b5cae8e9b29653ba7e16de88fd783657712';
+const diplodocus = 'a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504';
 const stegosaurus = '2d6fdc561f94ab3de59eab5de1d56cc1450451f21ed20b1e492a1350f35cf177';
 const eoraptor = 'eaceba3635be7ec673e0b7d6c1155c4c8ff450d8071084fecf5a23fb3c7392d7';
 

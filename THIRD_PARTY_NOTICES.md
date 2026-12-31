@@ -67,7 +67,7 @@ Eight profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on
 - [*Ankylosaurus magniventris*](https://www.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137) by Itai Fein · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - [*Allosaurus fragilis*](https://www.phylopic.org/images/77061207-c2e3-4c0c-bcba-9e78cde9807d) by Will Toosey · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [*Stegosaurus stenops*](https://www.phylopic.org/images/95778172-ab3b-49a5-8f41-52a8db03a832) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- [*Diplodocus carnegii*](https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (uncalibrated pending a matching skeletal posture reference)
+- [*Diplodocus carnegii*](https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ## Modern maps
 

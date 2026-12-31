@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "0d6ba179534e233664387e55e3362c88ba7e0e622d43e879b7d7fdc43e4f9f88",
-  "localizedBundleDigest": "09a34e12a7a51a67faeb533d060e8b5cae8e9b29653ba7e16de88fd783657712",
+  "localizedBundleDigest": "a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -121,8 +121,8 @@
         }
       ],
       "notes": {
-        "en": "The 154.8–143.1 Ma interval is a broad Paleobiology Database assignment. It does not establish continuous occupation or a precise age for either skeleton. The 150 Ma snapshot represents the regional setting. The hero artwork is omitted pending correction of its attribution to Fred Wierum under CC BY-SA 4.0 and separate artwork review. Its dorsal spines are hypothetical. The retained silhouette and composite skeletal diagram are reconstructions awaiting visual review.",
-        "es": "El intervalo de 154.8–143.1 Ma es una asignación amplia de la Paleobiology Database. No demuestra una ocupación continua ni una edad precisa para ninguno de los esqueletos. La instantánea de 150 Ma representa el contexto regional. Se omite la ilustración principal mientras se corrige su atribución a Fred Wierum bajo CC BY-SA 4.0 y se revisa la obra por separado. Sus espinas dorsales son hipotéticas. La silueta conservada y el diagrama esquelético compuesto son reconstrucciones pendientes de revisión visual."
+        "en": "The 154.8–143.1 Ma interval is a broad Paleobiology Database assignment. It does not establish continuous occupation or a precise age for either skeleton. The 150 Ma snapshot represents the regional setting. The dorsal spines in the illustration are hypothetical.",
+        "es": "El intervalo de 154.8–143.1 Ma es una asignación amplia de la Paleobiology Database. No demuestra una ocupación continua ni una edad precisa para ninguno de los esqueletos. La instantánea de 150 Ma representa el contexto regional. Las espinas dorsales de la ilustración son hipotéticas."
       }
     },
     "heroMediaId": "diplodocus-carnegii-paleoart"
@@ -810,8 +810,8 @@
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "XML prolog and metadata stripped; recolored for display. Uncalibrated for the size-comparison diagram because its horizontal neck posture differs from Hartman’s newer raised-neck skeletal reference.",
-          "es": "Se eliminaron la cabecera XML y los metadatos; se cambió el color para su visualización. Sin calibrar en el diagrama de tamaño porque su postura horizontal del cuello difiere de la referencia esquelética más reciente de Hartman."
+          "en": "XML prolog and metadata stripped; recolored for display.",
+          "es": "Se eliminaron la cabecera XML y los metadatos; se cambió el color para su visualización."
         }
       },
       "scientificEvaluation": {
@@ -825,6 +825,11 @@
           {
             "label": "Diplodocus carnegii · Scott Hartman",
             "url": "https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b"
+          },
+          {
+            "label": "Taylor et al., 2025 (fig. 13)",
+            "url": "https://doi.org/10.2992/007.091.0104",
+            "year": 2025
           }
         ]
       }
