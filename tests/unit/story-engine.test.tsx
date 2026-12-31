@@ -366,9 +366,24 @@ describe('SpeciesStoryView', () => {
     expect(document.activeElement).toBe(screen.getByTestId('close-evidence-drawer-btn'));
     expect(within(drawer).getByTestId('evidence-drawer-silhouette')).toBeTruthy();
     expect(within(drawer).getByText(/Jack Mayer Wood via PhyloPic/)).toBeTruthy();
+    const etymology = within(drawer).getByTestId('evidence-drawer-etymology');
+    expect(within(etymology).getByText(/Osborn, 1905/)).toBeTruthy();
+    expect(within(etymology).getByText(/tih-RAN-oh-SAWR-us reks/)).toBeTruthy();
+    expect(screen.getByTestId('story-name-details').textContent).toContain('tih-RAN-oh-SAWR-us reks');
+    expect(screen.getByTestId('story-name-details').textContent).toContain('Tyrant lizard king');
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByTestId('evidence-drawer')).toBeNull();
     expect(document.activeElement).toBe(dossierBtn);
+  });
+
+  it('renders Spanish phonetic respelling and etymology on the story page without altering the binomial heading', () => {
+    topic = '&locale=es';
+    render(<SpeciesStoryView slug="tyrannosaurus-rex" />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Tyrannosaurus rex' })).toBeTruthy();
+    const nameLine = screen.getByTestId('story-name-details').textContent ?? '';
+    expect(nameLine).toContain('ti-ra-no-SAU-rus reks');
+    expect(nameLine).toContain('Rey lagarto tirano');
+    expect(nameLine).not.toMatch(/tiranosaurio/i);
   });
 
   it('renders full populated story chapters when provided', () => {

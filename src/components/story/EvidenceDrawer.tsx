@@ -27,7 +27,10 @@ export interface EvidenceDrawerProps {
   title: string;
   subtitle?: string;
   claims?: StoryClaimItem[];
-  summary?: Pick<SpeciesCollectionSummary, 'distinguishingFeature' | 'ecologicalSummary'>;
+  summary?: Pick<
+    SpeciesCollectionSummary,
+    'distinguishingFeature' | 'ecologicalSummary' | 'nameDetails'
+  >;
   scientificEvaluation?: ScientificEvaluation;
   media?: MediaAssetRecord;
   silhouetteMedia?: MediaAssetRecord;
@@ -118,6 +121,42 @@ export function EvidenceDrawer({
                 <strong>{copy.collectionCard.paleoecologyLabel}</strong>
                 {resolveText(summary.ecologicalSummary, locale)}
               </p>
+            </div>
+          )}
+
+          {summary?.nameDetails && (
+            <div
+              className="mt-3 space-y-2 rounded-xl border border-[#275653]/25 bg-white/75 p-4 text-xs"
+              data-testid="evidence-drawer-etymology"
+            >
+              <p className="font-semibold text-[#113536]">
+                {copy.story.drawer.nameEtymologyHeading}
+              </p>
+              <dl className="space-y-1 text-[#182E2C]">
+                <div>
+                  <dt className="inline font-semibold text-[#113536]">
+                    {copy.story.pronunciationLabel}:{' '}
+                  </dt>
+                  <dd className="inline">{resolveText(summary.nameDetails.pronunciation, locale)}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-semibold text-[#113536]">
+                    {copy.story.nameMeaningLabel}:{' '}
+                  </dt>
+                  <dd className="inline">{resolveText(summary.nameDetails.meaning, locale)}</dd>
+                </div>
+              </dl>
+              {summary.nameDetails.etymologyNote && (
+                <p className="leading-relaxed text-[#275653]">
+                  {resolveText(summary.nameDetails.etymologyNote, locale)}
+                </p>
+              )}
+              <CitationList
+                citations={summary.nameDetails.citations}
+                variant="paper"
+                heading={copy.story.drawer.citationsHeading}
+                locale={locale}
+              />
             </div>
           )}
 

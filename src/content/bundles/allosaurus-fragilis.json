@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "c4403486f2982acd44b7625da9c64f38c48d23ceac731f7890ff4d03b537c43c",
-  "localizedBundleDigest": "507b482eb6fccf94251f2b2251f0df994337fcc7f8df623a5ff0e5ae2172a1c6",
+  "localizedBundleDigest": "60afe1e09e29ff3ceb630c7045a112806529ea710cb49b2aa3f275827d45ecad",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -12,7 +12,28 @@
     "binomialName": "Allosaurus fragilis",
     "commonLabel": {
       "en": "Allosaurus",
-      "es": "Allosaurus"
+      "es": "alosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "AL-oh-SAWR-us frah-JIL-is",
+        "es": "a-lo-SAU-rus fra-JI-lis"
+      },
+      "meaning": {
+        "en": "Different lizard, fragile",
+        "es": "Lagarto diferente, frágil"
+      },
+      "etymologyNote": {
+        "en": "Allosaurus combines Greek allos (\"other\" or \"different\") and sauros (\"lizard\"), referencing vertebrae distinct from previously known dinosaurs. The epithet fragilis is Latin for \"fragile,\" referring to the lightly built, hollowed vertebrae.",
+        "es": "Allosaurus combina el griego allos (\"otro\" o \"diferente\") y sauros (\"lagarto\"), por sus vértebras distintas a las de otros dinosaurios conocidos entonces. El epíteto fragilis significa \"frágil\" en latín, en referencia a sus vértebras ligeras y ahuecadas."
+      },
+      "citations": [
+        {
+          "label": "Marsh, 1877",
+          "url": "https://doi.org/10.2475/ajs.s3-14.84.514",
+          "year": 1877
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Theropoda · Allosauridae",

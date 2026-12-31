@@ -30,6 +30,9 @@ describe('atlas search index', () => {
     expect(matches.map(item => item.id)).toContain('ankylosaurus-magniventris');
     expect(matches).toEqual(searchAtlasContent('Herbívoro').species);
     expect(searchAtlasContent('Anquilosaurio').species[0].title).toBe('Ankylosaurus magniventris');
+    expect(searchAtlasContent('tiranosaurio').species[0].title).toBe('Tyrannosaurus rex');
+    expect(searchAtlasContent('estegosaurio').species[0].title).toBe('Stegosaurus stenops');
+    expect(searchAtlasContent('paquicefalosaurio').species[0].title).toBe('Pachycephalosaurus wyomingensis');
   });
 
   it('keeps the catalog number and nickname intact alongside the Spanish label', () => {

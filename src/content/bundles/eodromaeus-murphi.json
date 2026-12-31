@@ -4,15 +4,36 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "de76e97ce1a91aa530f950892f4a34f4ba5ca3aab1f1db36d4898d452aeca7a5",
-  "localizedBundleDigest": "ea4c7dfd28e51f8488a9c5ab77d9a6536971fee15cac2c9c8a83101b32bd5d87",
+  "localizedBundleDigest": "992f46340d917c66abcc2e97cc2cd6843dab26342606a56503baf43e9939b0a5",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
     "slug": "eodromaeus-murphi",
     "binomialName": "Eodromaeus murphi",
     "commonLabel": {
-      "en": "Dawn runner",
-      "es": "Corredor del alba"
+      "en": "Eodromaeus",
+      "es": "Eodromaeus"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "EE-oh-droh-MEE-us MUR-fye",
+        "es": "e-o-dro-ME-us MUR-fi"
+      },
+      "meaning": {
+        "en": "Dawn runner, Murphy’s",
+        "es": "Corredor del alba, de Murphy"
+      },
+      "etymologyNote": {
+        "en": "Eodromaeus combines Greek eos (\"dawn\") and dromeus (\"runner\"), highlighting its early Late Triassic age and slender build. The epithet murphi honors Earthwatch volunteer Jim Murphy, who helped discover the fossil site in Argentina.",
+        "es": "Eodromaeus combina el griego eos (\"alba\") y dromeus (\"corredor\"), por su antigüedad en el Triásico tardío y su complexión ligera. El epíteto murphi honra al voluntario de Earthwatch Jim Murphy, quien ayudó a descubrir el yacimiento en Argentina."
+      },
+      "citations": [
+        {
+          "label": "Martinez et al., 2011",
+          "url": "https://doi.org/10.1126/science.1198467",
+          "year": 2011
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Early saurischian dinosaur",

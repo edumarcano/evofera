@@ -311,10 +311,18 @@ const StrictStoryChapterSchema = z.object({
     .nullable(),
 });
 
+const StrictSpeciesNameDetailsSchema = z.object({
+  pronunciation: StrictLocalizedTextSchema,
+  meaning: StrictLocalizedTextSchema,
+  etymologyNote: StrictLocalizedTextSchema.nullable(),
+  citations: z.array(StrictResearchCitationSchema).min(1),
+});
+
 const StrictSpeciesSummarySchema = z.object({
   slug: z.string(),
   binomialName: z.string(),
   commonLabel: StrictLocalizedTextSchema.nullable(),
+  nameDetails: StrictSpeciesNameDetailsSchema.nullable(),
   cladeLabel: StrictLocalizedTextSchema,
   dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore', 'unknown']),
   ageRangeMa: z.tuple([z.number(), z.number()]),
@@ -877,6 +885,26 @@ export function mapStrictDraftToResearchDraft(
       binomialName: validatedStrict.summary.binomialName.trim(),
       ...(validatedStrict.summary.commonLabel
         ? { commonLabel: mapLocalizedText(validatedStrict.summary.commonLabel) }
+        : {}),
+      ...(validatedStrict.summary.nameDetails
+        ? {
+            nameDetails: {
+              pronunciation: mapLocalizedText(
+                validatedStrict.summary.nameDetails.pronunciation
+              ),
+              meaning: mapLocalizedText(validatedStrict.summary.nameDetails.meaning),
+              ...(validatedStrict.summary.nameDetails.etymologyNote
+                ? {
+                    etymologyNote: mapLocalizedText(
+                      validatedStrict.summary.nameDetails.etymologyNote
+                    ),
+                  }
+                : {}),
+              citations: validatedStrict.summary.nameDetails.citations.map((cit) =>
+                mapCitationRef(cit)
+              ),
+            },
+          }
         : {}),
       cladeLabel: mapLocalizedText(validatedStrict.summary.cladeLabel),
       dietCategory: validatedStrict.summary.dietCategory,

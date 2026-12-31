@@ -1634,6 +1634,7 @@ function collectDraftCitations(draft: ResearchDraft): {
 
   for (const c of draft.citations) inspectCitation(c);
   for (const c of draft.summary.scientificEvaluation.citations) inspectCitation(c);
+  for (const c of draft.summary.nameDetails?.citations ?? []) inspectCitation(c);
   for (const ch of draft.story.chapters) {
     for (const cl of ch.claims) {
       for (const c of cl.citations) inspectCitation(c);

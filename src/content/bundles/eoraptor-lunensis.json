@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "7f4a930d011b2e31a9f61cfc8bb4dee9b940a9c262a3087ec325b31016d3ff25",
-  "localizedBundleDigest": "eaceba3635be7ec673e0b7d6c1155c4c8ff450d8071084fecf5a23fb3c7392d7",
+  "localizedBundleDigest": "ae1bfe9726936d7cdc47ca78eaa7bc6f0e77e42cc48d3557604fc52f7f736556",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -13,6 +13,27 @@
     "commonLabel": {
       "en": "Eoraptor",
       "es": "Eoraptor"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "EE-oh-RAP-tor loo-NEN-sis",
+        "es": "e-o-RAP-tor lu-NEN-sis"
+      },
+      "meaning": {
+        "en": "Dawn plunderer, of the moon",
+        "es": "Saqueador del alba, de la luna"
+      },
+      "etymologyNote": {
+        "en": "Eoraptor combines Greek eos (\"dawn\") and Latin raptor (\"plunderer\" or \"thief\"), marking an early dinosaur from the dawn of the Mesozoic radiation. The epithet lunensis comes from Latin luna (\"moon\") and -ensis (\"from\"), referencing the Valle de la Luna (\"Valley of the Moon\") in Ischigualasto, Argentina.",
+        "es": "Eoraptor combina el griego eos (\"alba\") y el latín raptor (\"saqueador\" o \"ladrón\"), por ser un dinosaurio muy temprano. El epíteto lunensis deriva del latín luna (\"luna\") y -ensis (\"procedente de\"), en referencia al Valle de la Luna en Ischigualasto, Argentina."
+      },
+      "citations": [
+        {
+          "label": "Sereno et al., 1993",
+          "url": "https://doi.org/10.1038/361064a0",
+          "year": 1993
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Saurischia · Early saurischian",

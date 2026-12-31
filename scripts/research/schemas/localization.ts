@@ -144,10 +144,17 @@ export const StrictMediaAssetLocalizationSchema = z.object({
   scientificEvaluationNotes: z.string().nullable(),
 });
 
+export const StrictNameDetailsLocalizationSchema = z.object({
+  pronunciation: z.string(),
+  meaning: z.string(),
+  etymologyNote: z.string().nullable(),
+});
+
 export const StrictSpanishLocalizationSchema = z.object({
   speciesSlug: z.string(),
   summary: z.object({
     commonLabel: z.string().nullable(),
+    nameDetails: StrictNameDetailsLocalizationSchema.nullable(),
     cladeLabel: z.string(),
     hook: z.string(),
     wowFact: z.string().nullable(),

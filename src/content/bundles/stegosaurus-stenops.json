@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "d3a7e3005f55a4e0776a3a774f6bb5d38d0fec11696933d8311a6bda63aed260",
-  "localizedBundleDigest": "2d6fdc561f94ab3de59eab5de1d56cc1450451f21ed20b1e492a1350f35cf177",
+  "localizedBundleDigest": "8d4ea604483ec041f1f3c4731b3859fe0026dd8f183c5047067f13591b8e98c5",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -12,7 +12,28 @@
     "binomialName": "Stegosaurus stenops",
     "commonLabel": {
       "en": "Stegosaurus",
-      "es": "Stegosaurus"
+      "es": "estegosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "steg-oh-SAWR-us STEN-ops",
+        "es": "es-te-go-SAU-rus es-TE-nops"
+      },
+      "meaning": {
+        "en": "Roofed lizard, narrow-faced",
+        "es": "Lagarto techado, de rostro estrecho"
+      },
+      "etymologyNote": {
+        "en": "Stegosaurus combines Greek stegos (\"roof\" or \"cover\") and sauros (\"lizard\"), reflecting Marsh’s early idea that the back plates lay flat like shingles. The epithet stenops comes from Greek stenos (\"narrow\") and ops (\"face\"), describing its slim skull.",
+        "es": "Stegosaurus combina el griego stegos (\"techo\" o \"cubierta\") y sauros (\"lagarto\"), por la idea inicial de Marsh de que las placas descansaban planas como tejas. El epíteto stenops deriva de stenos (\"estrecho\") y ops (\"rostro\"), por su cráneo alargado."
+      },
+      "citations": [
+        {
+          "label": "Marsh, 1887",
+          "url": "https://doi.org/10.2475/ajs.s3-34.203.413",
+          "year": 1887
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Ornithischia · Stegosauridae",

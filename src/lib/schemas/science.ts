@@ -363,10 +363,19 @@ export const StoryWidgetSchema = z.discriminatedUnion('kind', [
 ]);
 export type StoryWidget = z.infer<typeof StoryWidgetSchema>;
 
+export const SpeciesNameDetailsSchema = z.object({
+  pronunciation: LocalizedTextSchema,
+  meaning: LocalizedTextSchema,
+  etymologyNote: LocalizedTextSchema.optional(),
+  citations: z.array(CitationRefSchema).min(1),
+});
+export type SpeciesNameDetails = z.infer<typeof SpeciesNameDetailsSchema>;
+
 export const SpeciesCollectionSummarySchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   binomialName: z.string().min(1),
   commonLabel: LocalizedTextSchema.optional(),
+  nameDetails: SpeciesNameDetailsSchema.optional(),
   cladeLabel: LocalizedTextSchema,
   dietCategory: z.enum(['carnivore', 'herbivore', 'omnivore', 'unknown']),
   ageRangeMa: AgeRangeMaSchema,

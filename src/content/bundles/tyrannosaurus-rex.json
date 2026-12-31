@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "5be1cb9c1b75595bd547d23f3edb3da424ff4a1a5e677903230390d1163a5a81",
-  "localizedBundleDigest": "a35b63b9eddeaa6e9a92868e742062e0286d7c8ac855ae118dc97ba514d285b3",
+  "localizedBundleDigest": "8211c10886c16b743580b40416af1f6d8d583922cc408437f3dc0658a057cd65",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -12,7 +12,28 @@
     "binomialName": "Tyrannosaurus rex",
     "commonLabel": {
       "en": "T. rex",
-      "es": "T. rex"
+      "es": "tiranosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "tih-RAN-oh-SAWR-us reks",
+        "es": "ti-ra-no-SAU-rus reks"
+      },
+      "meaning": {
+        "en": "Tyrant lizard king",
+        "es": "Rey lagarto tirano"
+      },
+      "etymologyNote": {
+        "en": "Tyrannosaurus combines Greek tyrannos (\"tyrant\") and sauros (\"lizard\"), coined by Henry Fairfield Osborn in 1905. The epithet rex is Latin for \"king.\"",
+        "es": "Tyrannosaurus combina el griego tyrannos (\"tirano\") y sauros (\"lagarto\"), nombre acuñado por Henry Fairfield Osborn en 1905. El epíteto rex significa \"rey\" en latín."
+      },
+      "citations": [
+        {
+          "label": "Osborn, 1905",
+          "url": "https://hdl.handle.net/2246/1464",
+          "year": 1905
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Theropoda · Tyrannosauridae",

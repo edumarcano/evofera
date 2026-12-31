@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "939c5b9f3b1e18e5cd3d3d2010d141acc4a46e0c4215059746757dceea9005e6",
-  "localizedBundleDigest": "6e74afb4c3bb10429c294645751ce48f8f92056fdaff61ac821b48c971011d68",
+  "localizedBundleDigest": "7a6afcb7b8f53efeb70a71cb817fff1252908562da036c1301c7e1e72d1a7a9f",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -12,7 +12,28 @@
     "binomialName": "Ankylosaurus magniventris",
     "commonLabel": {
       "en": "Ankylosaurus",
-      "es": "Anquilosaurio"
+      "es": "anquilosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "ang-KY-loh-SAWR-us mag-nih-VEN-tris",
+        "es": "an-ki-lo-SAU-rus mag-ni-VEN-tris"
+      },
+      "meaning": {
+        "en": "Fused lizard, great belly",
+        "es": "Lagarto fusionado, vientre grande"
+      },
+      "etymologyNote": {
+        "en": "Ankylosaurus derives from Greek ankylos (\"curved,\" \"crooked,\" or \"fused\") and sauros (\"lizard\"), reflecting its heavily fused skull and skeletal elements. The epithet magniventris comes from Latin magnus (\"large\") and venter (\"belly\"), describing its broad ribcage and torso.",
+        "es": "Ankylosaurus deriva del griego ankylos (\"curvo\", \"torcido\" o \"fusionado\") y sauros (\"lagarto\"), por los elementos fuertemente fusionados de su cráneo y esqueleto. El epíteto magniventris proviene del latín magnus (\"grande\") y venter (\"vientre\"), por su amplio torso."
+      },
+      "citations": [
+        {
+          "label": "Brown, 1908",
+          "url": "https://hdl.handle.net/2246/1435",
+          "year": 1908
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Ankylosauridae",

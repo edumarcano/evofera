@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "8b034f24065eb59220d786907db8f93ff9f6026ac0dba7cd950df16ccaa19a0c",
-  "localizedBundleDigest": "d2d4ba7ad43728885a3ea418b01fe4d4a8b990c2146479d44e52d011f92912ef",
+  "localizedBundleDigest": "21e9874569baa1123b66809e73e9c35edfaef2b10c683c5a82d6e5d5cd0f705f",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -13,6 +13,27 @@
     "commonLabel": {
       "en": "Herrerasaurus",
       "es": "Herrerasaurus"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "heh-RAIR-ah-SAWR-us ish-chee-gwa-las-TEN-sis",
+        "es": "e-rre-ra-SAU-rus is-chi-gua-las-TEN-sis"
+      },
+      "meaning": {
+        "en": "Herrera’s lizard, from Ischigualasto",
+        "es": "Lagarto de Herrera, de Ischigualasto"
+      },
+      "etymologyNote": {
+        "en": "Herrerasaurus honors Victorio Herrera, the local rancher who discovered the first remains, combined with Greek sauros (\"lizard\"). The epithet ischigualastensis names the Ischigualasto Formation in San Juan Province, Argentina, where the fossils were found.",
+        "es": "Herrerasaurus honra a Victorio Herrera, el lugareño que encontró los primeros restos, unido al griego sauros (\"lagarto\"). El epíteto ischigualastensis nombra la Formación Ischigualasto en San Juan, Argentina, donde se hallaron los fósiles."
+      },
+      "citations": [
+        {
+          "label": "Reig, 1963",
+          "url": "https://www.ameghiniana.org.ar/index.php/ameghiniana/article/view/1121",
+          "year": 1963
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Saurischia · Herrerasauridae",
