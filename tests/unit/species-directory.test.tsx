@@ -38,6 +38,7 @@ test('both layouts keep all story destinations and artwork credits', () => {
     expect(links.map(link => link.getAttribute('href')?.split('?')[0])).toEqual(ordered.map(s => '/species/' + s.slug));
     expect(rex.textContent).not.toContain('T. rex');
     for (const [i, animal] of ordered.entries()) {
+      expect(links[i].textContent).toContain(animal.binomialName + animal.ageRangeMa.join('–') + ' Ma');
       const media = getMediaById(animal.heroMediaId);
       const source = media?.paleoartSource;
       expect(links[i].querySelector('img')?.getAttribute('src')).toBe(source?.src ?? media?.src);
@@ -69,7 +70,7 @@ test('remembers layout between visits and locales without adding a query paramet
   render(<SpeciesDirectoryView />);
   expect(screen.getByRole('button', { name: 'Vista de lista' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('button', { name: 'Paleoarte original' }).getAttribute('aria-pressed')).toBe('true');
-  expect(screen.getByRole('link', { name: /Anquilosaurio/ }).getAttribute('href')).toBe(
+  expect(screen.getByRole('link', { name: /Ankylosaurus magniventris/ }).getAttribute('href')).toBe(
     '/species/ankylosaurus-magniventris?fromMa=70&fromRegion=western-north-america&locale=es'
   );
 });

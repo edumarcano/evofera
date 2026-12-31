@@ -1,7 +1,7 @@
 import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
+import { getUiCopy, type LocaleCode } from '@/content/locales/en';
 import { ReferenceArtwork } from '@/components/ui/ReferenceArtwork';
 import { getMediaById, type ContentRegistry } from '@/content/registry';
 import { specimenPresentation } from '@/content/specimen-presentation';
@@ -40,8 +40,8 @@ export function SpecimenDirectory({
             >
               {media && <ReferenceArtwork asset={media} locale={locale} layout="fossils" />}
               <div className={media ? 'min-w-0' : 'col-span-2'}>
-                <h2 className="font-display mb-2 text-[22px] leading-tight font-semibold sm:text-2xl">
-                  {species.commonLabel ? resolveText(species.commonLabel, locale) : species.binomialName}
+                <h2 className="font-display mb-2 wrap-anywhere text-[22px] leading-tight font-semibold sm:text-2xl">
+                  {species.binomialName}
                 </h2>
                 <ul>
                   {records.map(record => {

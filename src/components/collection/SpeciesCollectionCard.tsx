@@ -31,12 +31,11 @@ export function SpeciesCollectionCard({
   const origin = heroMedia && mediaOrigin(heroMedia);
 
   if (variant === 'preview') {
-    const name = species.commonLabel ? resolveText(species.commonLabel, locale) : species.binomialName;
     return (
       <article data-testid={`species-card-${species.slug}`} className="border-t border-[#355a56]">
         <Link
           href={href}
-          aria-label={`${copy.collectionCard.openStoryAria} ${name} (${species.binomialName})`}
+          aria-label={`${copy.collectionCard.openStoryAria} ${species.binomialName}`}
           data-testid={`open-story-${species.slug}`}
           className="group flex min-h-11 items-center gap-3 rounded-sm py-2 [@media(max-height:480px)]:py-1 text-(--evo-paper) hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#efc585]"
         >
@@ -49,7 +48,7 @@ export function SpeciesCollectionCard({
           )}
           <span className="min-w-0 flex-1">
             <span className="font-display block text-[22px] leading-[1.1] font-bold wrap-anywhere group-hover:underline">
-              {name}
+              {species.binomialName}
             </span>
             <span className="mt-0.5 line-clamp-2 [@media(max-height:480px)]:line-clamp-1 text-xs leading-4 text-[#bfd6ce]">
               {resolveText(species.hook, locale)}

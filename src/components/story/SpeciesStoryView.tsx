@@ -337,7 +337,6 @@ export function SpeciesStoryView({
               <h2 className="font-display text-2xl font-semibold">{copy.story.overviewHeading}</h2>
               <p className="mt-2 text-sm font-semibold text-[#275653]">
                 {resolveText(species.cladeLabel, locale)}
-                {species.commonLabel && <> · {resolveText(species.commonLabel, locale)}</>}
               </p>
               <div className="mt-2 space-y-1 text-sm text-[#275653]">
                 <p>

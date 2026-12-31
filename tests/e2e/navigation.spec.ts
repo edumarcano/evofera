@@ -110,6 +110,14 @@ for (const [query, age, selected] of [
     await expect(page.getByTestId(`timeline-epoch-${age}`)).toHaveAttribute('aria-pressed', 'true');
     const layout = info.project.name === 'mobile-touch' ? 'mobile' : 'desktop';
     await expect(page.getByTestId(`region-collection-${layout}`)).toBeVisible({ visible: selected });
+    if (selected) {
+      const params = new URL(page.url()).searchParams;
+      const region = params.get('region') ?? params.get('fromRegion');
+      const drawer = page.getByTestId(`region-collection-${layout}`);
+      for (const slug of exhibitions.find(item => item.region === region)!.animals) {
+        await expect(drawer.getByTestId(`open-story-${slug}`)).toContainText(getSpeciesBySlug(slug)!.binomialName);
+      }
+    }
   });
 }
 
