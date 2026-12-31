@@ -349,6 +349,7 @@ export function buildStrictDraftForPrompt(prompt: string): StrictSynthesisDraft 
         .map((p, i) => (i === 0 ? `${p[0].toUpperCase()}${p.slice(1)}` : p))
         .join(' '),
       commonLabel: null,
+      nameDetails: null,
       cladeLabel: { en: 'Theropoda', es: null },
       dietCategory: 'carnivore',
       ageRangeMa: ageRange,
@@ -519,6 +520,11 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
     speciesSlug: string;
     summary: {
       commonLabel: string | null;
+      nameDetails: {
+        pronunciation: string;
+        meaning: string;
+        etymologyNote: string | null;
+      } | null;
       cladeLabel: string;
       hook: string;
       wowFact: string | null;
@@ -715,6 +721,15 @@ export function buildStrictLocalizationForPrompt(prompt: string): StrictSpanishL
     summary: {
       commonLabel: payload.summary.commonLabel
         ? translateKeepUnits(payload.summary.commonLabel)
+        : null,
+      nameDetails: payload.summary.nameDetails
+        ? {
+            pronunciation: translateKeepUnits(payload.summary.nameDetails.pronunciation),
+            meaning: translateKeepUnits(payload.summary.nameDetails.meaning),
+            etymologyNote: payload.summary.nameDetails.etymologyNote
+              ? translateKeepUnits(payload.summary.nameDetails.etymologyNote)
+              : null,
+          }
         : null,
       cladeLabel: translateKeepUnits(payload.summary.cladeLabel),
       hook: translateKeepUnits(payload.summary.hook),

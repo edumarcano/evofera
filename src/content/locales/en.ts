@@ -157,10 +157,13 @@ export interface UiCopy {
     fallbackNoticeTitle: string;
     fallbackNoticeBody: string;
     noAdditionalNotes: string;
+    pronunciationLabel: string;
+    nameMeaningLabel: string;
     drawer: {
       title: string;
       subtitle: string;
       scientificSectionTitle: string;
+      nameEtymologyHeading: string;
       mediaSectionTitle: string;
       claimsHeading: string;
       evidenceBasisLabel: string;
@@ -503,10 +506,13 @@ export const uiCopyEn: UiCopy = {
     fallbackNoticeBody:
       'Detailed sections for this taxon are being authored and verified in the next release. Curated scientific summary, fossil context, and media provenance remain inspectable below.',
     noAdditionalNotes: 'No additional notes recorded.',
+    pronunciationLabel: 'Pronunciation',
+    nameMeaningLabel: 'Literal meaning',
     drawer: {
       title: 'Evidence & Media Provenance',
       subtitle: 'Scientific claims and legal media rights are documented independently.',
       scientificSectionTitle: 'Scientific Evaluation & Citations',
+      nameEtymologyHeading: 'Name & Etymology',
       mediaSectionTitle: 'Media Legal Rights & Provenance',
       claimsHeading: 'Section Claims',
       evidenceBasisLabel: 'Evidence Basis',
@@ -859,11 +865,14 @@ export const uiCopyEs: UiCopy = {
     fallbackNoticeBody:
       'Las secciones detalladas de este taxón están siendo redactadas y verificadas para la próxima entrega. El resumen científico, el contexto fósil y la procedencia de medios siguen disponibles abajo.',
     noAdditionalNotes: 'No hay notas adicionales registradas.',
+    pronunciationLabel: 'Pronunciación',
+    nameMeaningLabel: 'Significado literal',
     drawer: {
       title: 'Evidencia y procedencia de medios',
       subtitle:
         'Las afirmaciones científicas y los derechos legales de los medios se documentan por separado.',
       scientificSectionTitle: 'Evaluación científica y citas',
+      nameEtymologyHeading: 'Nombre y etimología',
       mediaSectionTitle: 'Derechos legales y procedencia de medios',
       claimsHeading: 'Afirmaciones de la sección',
       evidenceBasisLabel: 'Base de evidencia',

@@ -4,15 +4,36 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "80e3331abdd5cbc434376cdd2b4d94f1fd9a56abf9d35426cee6945d05803547",
-  "localizedBundleDigest": "5150a5c9a91b5d44f27a2d8e55c39cc2afcdc021d7fda5701160ae55f652f26f",
+  "localizedBundleDigest": "50a235426fa3fe4db45212ef6a87225b8e22096d6120c9b2a910ddeadc04e2d3",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
     "slug": "ceratosaurus-nasicornis",
     "binomialName": "Ceratosaurus nasicornis",
     "commonLabel": {
-      "en": "Horned lizard",
-      "es": "Lagarto cornudo"
+      "en": "Ceratosaurus",
+      "es": "ceratosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "seh-RAH-toh-SAWR-us naz-ih-KOR-nis",
+        "es": "se-ra-to-SAU-rus na-si-KOR-nis"
+      },
+      "meaning": {
+        "en": "Horned lizard, nose-horned",
+        "es": "Lagarto cornudo, con cuerno en la nariz"
+      },
+      "etymologyNote": {
+        "en": "Ceratosaurus combines Greek keras (\"horn\") and sauros (\"lizard\"). The epithet nasicornis comes from Latin nasus (\"nose\") and cornu (\"horn\"), referring to the prominent horn core on its nasal bones.",
+        "es": "Ceratosaurus combina el griego keras (\"cuerno\") y sauros (\"lagarto\"). El epíteto nasicornis proviene del latín nasus (\"nariz\") y cornu (\"cuerno\"), en alusión al prominente núcleo óseo del cuerno nasal."
+      },
+      "citations": [
+        {
+          "label": "Marsh, 1884",
+          "url": "https://doi.org/10.2475/ajs.s3-27.160.329",
+          "year": 1884
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Ceratosaurian theropod",

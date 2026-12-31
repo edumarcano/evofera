@@ -4,15 +4,36 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "0d6ba179534e233664387e55e3362c88ba7e0e622d43e879b7d7fdc43e4f9f88",
-  "localizedBundleDigest": "a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504",
+  "localizedBundleDigest": "8c5df8250778d2a01527382b9e463757ac40d67f68748b82e7debab49ffe7820",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
     "slug": "diplodocus-carnegii",
     "binomialName": "Diplodocus carnegii",
     "commonLabel": {
-      "en": "Carnegie's Diplodocus",
-      "es": "Diplodocus de Carnegie"
+      "en": "Diplodocus",
+      "es": "diplodoco"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "dih-PLOD-uh-kus kar-NEG-ee-eye",
+        "es": "di-PLO-do-kus kar-NE-gui-i"
+      },
+      "meaning": {
+        "en": "Double-beam, Carnegie’s",
+        "es": "Doble viga, de Carnegie"
+      },
+      "etymologyNote": {
+        "en": "Diplodocus comes from Greek diplos (\"double\") and dokos (\"beam\"), referring to the paired, double-beamed chevron bones beneath its tail. The epithet carnegii honors Andrew Carnegie, who funded the expedition that recovered the type specimen.",
+        "es": "Diplodocus proviene del griego diplos (\"doble\") y dokos (\"viga\"), en referencia a los cheurones de doble viga bajo la cola. El epíteto carnegii honra a Andrew Carnegie, quien financió la expedición que halló el espécimen tipo."
+      },
+      "citations": [
+        {
+          "label": "Hatcher, 1901",
+          "url": "https://doi.org/10.5962/bhl.title.46734",
+          "year": 1901
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Diplodocid sauropod",

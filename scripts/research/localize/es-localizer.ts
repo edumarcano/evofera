@@ -624,6 +624,21 @@ function assertStrictPayloadInvariance(
   };
 
   checkOptionalMatch('summary.commonLabel', en.summary.commonLabel, es.summary.commonLabel);
+  if (en.summary.nameDetails) {
+    if (!es.summary.nameDetails) {
+      violations.push('Missing "summary.nameDetails" localization.');
+    } else {
+      requireNonEmpty('summary.nameDetails.pronunciation', es.summary.nameDetails.pronunciation);
+      requireNonEmpty('summary.nameDetails.meaning', es.summary.nameDetails.meaning);
+      checkOptionalMatch(
+        'summary.nameDetails.etymologyNote',
+        en.summary.nameDetails.etymologyNote,
+        es.summary.nameDetails.etymologyNote
+      );
+    }
+  } else if (es.summary.nameDetails !== null) {
+    violations.push('Expected null for "summary.nameDetails" because English field is absent.');
+  }
   requireNonEmpty('summary.cladeLabel', es.summary.cladeLabel);
   requireNonEmpty('summary.hook', es.summary.hook);
   checkOptionalMatch('summary.wowFact', en.summary.wowFact, es.summary.wowFact);
@@ -948,6 +963,20 @@ export function assertLocalizationStructuralInvariance(
     en.summary.commonLabel,
     es.summary.commonLabel
   );
+  if (en.summary.nameDetails && es.summary.nameDetails) {
+    checkLocalizedPairInvariance(
+      violations,
+      'summary.nameDetails.meaning',
+      en.summary.nameDetails.meaning,
+      es.summary.nameDetails.meaning
+    );
+    checkLocalizedPairInvariance(
+      violations,
+      'summary.nameDetails.etymologyNote',
+      en.summary.nameDetails.etymologyNote,
+      es.summary.nameDetails.etymologyNote
+    );
+  }
   checkLocalizedPairInvariance(
     violations,
     'summary.cladeLabel',
@@ -1635,6 +1664,18 @@ function collectParityPairsFromStrict(
   };
 
   push('summary.commonLabel', en.summary.commonLabel, es.summary.commonLabel);
+  if (en.summary.nameDetails && es.summary.nameDetails) {
+    push(
+      'summary.nameDetails.meaning',
+      en.summary.nameDetails.meaning,
+      es.summary.nameDetails.meaning
+    );
+    push(
+      'summary.nameDetails.etymologyNote',
+      en.summary.nameDetails.etymologyNote,
+      es.summary.nameDetails.etymologyNote
+    );
+  }
   push('summary.cladeLabel', en.summary.cladeLabel, es.summary.cladeLabel);
   push('summary.hook', en.summary.hook, es.summary.hook);
   push('summary.wowFact', en.summary.wowFact, es.summary.wowFact);
@@ -1933,6 +1974,18 @@ function collectParityPairsFromLocalized(
   };
 
   push('summary.commonLabel', en.summary.commonLabel, es.summary.commonLabel);
+  if (en.summary.nameDetails && es.summary.nameDetails) {
+    push(
+      'summary.nameDetails.meaning',
+      en.summary.nameDetails.meaning,
+      es.summary.nameDetails.meaning
+    );
+    push(
+      'summary.nameDetails.etymologyNote',
+      en.summary.nameDetails.etymologyNote,
+      es.summary.nameDetails.etymologyNote
+    );
+  }
   push('summary.cladeLabel', en.summary.cladeLabel, es.summary.cladeLabel);
   push('summary.hook', en.summary.hook, es.summary.hook);
   for (
@@ -2631,6 +2684,13 @@ export function buildSpanishLocalizationPrompt(
     speciesSlug: draft.speciesSlug,
     summary: {
       commonLabel: draft.summary.commonLabel?.en ?? null,
+      nameDetails: draft.summary.nameDetails
+        ? {
+            pronunciation: draft.summary.nameDetails.pronunciation.en,
+            meaning: draft.summary.nameDetails.meaning.en,
+            etymologyNote: draft.summary.nameDetails.etymologyNote?.en ?? null,
+          }
+        : null,
       cladeLabel: draft.summary.cladeLabel.en,
       hook: draft.summary.hook.en,
       wowFact: draft.summary.wowFact?.en ?? null,
@@ -2738,7 +2798,8 @@ export function buildSpanishLocalizationPrompt(
     '2. Preserve uncertainty and hedging parity: `uncertain`, `inferred`, or hedged claims in English MUST keep Spanish hedging markers (e.g., `incierto`, `posiblemente`, `podría`, `se estima`, `hipótesis`, `sugiere`, `aproximadamente`) and NEVER shift into absolutist phrasing (`definitivamente`, `sin duda`, `confirmado`, `es un hecho`, `indiscutiblemente`).',
     '3. Preserve exact array order and lengths for `summary.quickStats`, `story.heroWidgets`, `story.chapters`, `claims`, `widgets`, `specimens`, `mediaAssets`, and kind-specific sub-arrays. Set unused chapter-kind and widget-kind payload fields to `null`. Keep `wowFact`, `quickStats`, `shortTitle`, and widget labels/analogies concise and natural in Spanish. Preserve blank-line paragraph breaks (`\\n\\n`) in multi-paragraph `summary` text.',
     '4. Clean museum prose: NEVER introduce decorative em-dashes (`—`) in Spanish copy or citation labels (use periods, commas, or colons), avoid AI-slop filler, and keep the dinosaur itself as the subject of `wowFact` rather than leading with lab or modeling methods (e.g., avoid "en una simulación" or "las tomografías revelan" when natural hedging like "probablemente" or "podría" works).',
-    '5. Output ONLY valid JSON conforming strictly to StrictSpanishLocalizationSchema.',
+    '5. When `summary.nameDetails` is non-null, adapt `pronunciation` to Spanish-reader phonetics of the scientific binomial itself (stressed syllable in CAPS, e.g., `ti-ra-no-SAU-rus reks`, NOT an adapted common name like `tiranosaurio`), translate `meaning` and `etymologyNote` faithfully, and set `nameDetails` to `null` when English is `null`.',
+    '6. Output ONLY valid JSON conforming strictly to StrictSpanishLocalizationSchema.',
     '',
     JSON.stringify(sourcePayload, null, 2),
   ].join('\n');
@@ -2941,6 +3002,29 @@ export function applySpanishLocalizationToBundleContent(
     translations.summary.commonLabel,
     'summary.commonLabel'
   );
+  if (summary.nameDetails) {
+    if (!translations.summary.nameDetails) {
+      throw new Error('Missing Spanish translations for "summary.nameDetails".');
+    }
+    summary.nameDetails = {
+      ...summary.nameDetails,
+      pronunciation: withEs(
+        summary.nameDetails.pronunciation,
+        translations.summary.nameDetails.pronunciation,
+        'summary.nameDetails.pronunciation'
+      ),
+      meaning: withEs(
+        summary.nameDetails.meaning,
+        translations.summary.nameDetails.meaning,
+        'summary.nameDetails.meaning'
+      ),
+      etymologyNote: withOptionalEs(
+        summary.nameDetails.etymologyNote,
+        translations.summary.nameDetails.etymologyNote,
+        'summary.nameDetails.etymologyNote'
+      ),
+    };
+  }
   summary.cladeLabel = withEs(
     summary.cladeLabel,
     translations.summary.cladeLabel,

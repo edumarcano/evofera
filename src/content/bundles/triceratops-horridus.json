@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "69fbcc92a8f7cbba0e311564bd488fbce0a5724e1febabfb4f9df64eaf365f7f",
-  "localizedBundleDigest": "62777bf5d0f7b346949c966cf74951a1e2e330247baf6e445c233edb9a86ddbc",
+  "localizedBundleDigest": "a756cd877276f618fb4265f6548f1e3a0720f39db5c506f3391b88465990db3e",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -12,7 +12,28 @@
     "binomialName": "Triceratops horridus",
     "commonLabel": {
       "en": "Triceratops",
-      "es": "Triceratops"
+      "es": "triceratops"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "try-SER-uh-tops HOR-ih-dus",
+        "es": "tri-se-RA-tops o-RRI-dus"
+      },
+      "meaning": {
+        "en": "Three-horned face, rough",
+        "es": "Rostro de tres cuernos, áspero"
+      },
+      "etymologyNote": {
+        "en": "Triceratops derives from Greek tri- (\"three\"), keras (\"horn\"), and ops (\"face\"). The epithet horridus is Latin for \"rough,\" \"bristly,\" or \"rugged,\" describing the bold texture and form of the skull and horns.",
+        "es": "Triceratops deriva del griego tri- (\"tres\"), keras (\"cuerno\") y ops (\"rostro\"). El epíteto horridus significa \"áspero\", \"rugoso\" o \"erizado\" en latín, por el aspecto robusto del cráneo y los cuernos."
+      },
+      "citations": [
+        {
+          "label": "Marsh, 1889",
+          "url": "https://doi.org/10.2475/ajs.s3-38.224.173",
+          "year": 1889
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Ornithischia · Ceratopsidae",

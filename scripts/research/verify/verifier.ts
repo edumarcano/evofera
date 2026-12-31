@@ -326,6 +326,12 @@ function extractClaimMetadataByPath(
     textEn: `${draft.summary.hook.en} ${draft.summary.distinguishingFeature.en} [dietCategory: ${draft.summary.dietCategory}] ${draft.summary.ecologicalSummary.en}`.trim(),
     ...collectRefs(draft.summary.scientificEvaluation.citations),
   });
+  if (draft.summary.nameDetails) {
+    map.set('summary.nameDetails', {
+      textEn: `${draft.summary.nameDetails.meaning.en} ${draft.summary.nameDetails.etymologyNote?.en ?? ''}`.trim(),
+      ...collectRefs(draft.summary.nameDetails.citations),
+    });
+  }
 
   const recordWidgetMeta = (
     pathKey: string,

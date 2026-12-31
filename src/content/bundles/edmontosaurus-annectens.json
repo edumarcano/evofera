@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "ec32d89dd24e446c0146b914af1643eb030adf7ec71063e67198a464cd8e873f",
-  "localizedBundleDigest": "f4fde9ec420550f0b55a922109b46baa82c8b47bb1e9692b6d5aedf84c4660a1",
+  "localizedBundleDigest": "ae1626849fba95454e036ae8acb324df603ee70a6b7ad6456906707c60041d76",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -12,7 +12,28 @@
     "binomialName": "Edmontosaurus annectens",
     "commonLabel": {
       "en": "Edmontosaurus",
-      "es": "Edmontosaurus"
+      "es": "edmontosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "ed-MON-toh-SAWR-us uh-NEK-tenz",
+        "es": "ed-mon-to-SAU-rus a-NEK-tens"
+      },
+      "meaning": {
+        "en": "Edmonton lizard, connecting",
+        "es": "Lagarto de Edmonton, conector"
+      },
+      "etymologyNote": {
+        "en": "Edmontosaurus refers to the Edmonton Formation in Alberta, Canada (where the type species E. regalis was named by Lambe in 1917), paired with Greek sauros (\"lizard\"). Marsh named the species annectens in 1892 (originally Claosaurus annectens) from the Latin participle meaning \"connecting\" or \"linking,\" viewing it as transitional between known duck-billed forms.",
+        "es": "Edmontosaurus alude a la Formación Edmonton en Alberta, Canadá (donde Lambe describió la especie tipo E. regalis en 1917), junto al griego sauros (\"lagarto\"). Marsh nombró la especie annectens en 1892 (originalmente Claosaurus annectens) del participio latino que significa \"que conecta\" o \"intermedio\"."
+      },
+      "citations": [
+        {
+          "label": "Marsh, 1892",
+          "url": "https://doi.org/10.2475/ajs.s3-44.260.171",
+          "year": 1892
+        }
+      ]
     },
     "cladeLabel": {
       "en": "Ornithischia · Hadrosauridae",

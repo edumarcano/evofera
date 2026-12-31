@@ -198,6 +198,14 @@ function collectAllCitations(draft: ResearchDraft): RawCitationRef[] {
       year: cit.year,
     });
   });
+  (draft.summary.nameDetails?.citations ?? []).forEach((cit, idx) => {
+    refs.push({
+      location: `summary.nameDetails.citations[${idx}]`,
+      label: cit.label,
+      url: cit.url,
+      year: cit.year,
+    });
+  });
 
   const pushWidgetCitations = (
     widgets: typeof draft.story.heroWidgets,

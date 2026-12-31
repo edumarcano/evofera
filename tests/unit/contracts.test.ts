@@ -87,6 +87,16 @@ describe('Scientific provenance and schema contracts', () => {
         expect(fs.existsSync(path.join(process.cwd(), 'public', asset.src))).toBe(true);
       }
     }
+
+    for (const sp of CONTENT_REGISTRY.speciesSummaries) {
+      expect(sp.nameDetails?.pronunciation.en).toBeTruthy();
+      expect(sp.nameDetails?.pronunciation.es).toBeTruthy();
+      expect(sp.nameDetails?.meaning.en).toBeTruthy();
+      expect(sp.nameDetails?.meaning.es).toBeTruthy();
+      expect(sp.nameDetails?.etymologyNote?.en).toBeTruthy();
+      expect(sp.nameDetails?.etymologyNote?.es).toBeTruthy();
+      expect(sp.nameDetails?.citations[0]?.url).toMatch(/^https:\/\//);
+    }
   });
 
   it('validates the original WNA stories, HTTPS citation links, and explicit Nanotyrannus uncertainty', () => {

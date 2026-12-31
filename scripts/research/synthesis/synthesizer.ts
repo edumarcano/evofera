@@ -267,6 +267,14 @@ export function mapDraftWithAttribution(
     citations: draft.citations.map(normalizeOne),
     summary: {
       ...draft.summary,
+      ...(draft.summary.nameDetails
+        ? {
+            nameDetails: {
+              ...draft.summary.nameDetails,
+              citations: draft.summary.nameDetails.citations.map(normalizeOne),
+            },
+          }
+        : {}),
       scientificEvaluation: {
         ...draft.summary.scientificEvaluation,
         citations: draft.summary.scientificEvaluation.citations.map(normalizeOne),

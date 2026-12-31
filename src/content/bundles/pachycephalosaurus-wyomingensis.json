@@ -4,12 +4,37 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "8f13b502f92c14e4ae12090263a4dd99cb686d29982b602cb438793b42e0d2a1",
-  "localizedBundleDigest": "56dd73dda80d61f92c03c5be68b87fda86a3613f6ffc2bc87608352e8377d684",
+  "localizedBundleDigest": "c026f7ebaa9970598c03b1dc55c8143d47dcce722979d0131ee0976d3de4144d",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
     "slug": "pachycephalosaurus-wyomingensis",
     "binomialName": "Pachycephalosaurus wyomingensis",
+    "commonLabel": {
+      "en": "Pachycephalosaurus",
+      "es": "paquicefalosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "pak-ih-SEF-uh-loh-SAWR-us wy-oh-ming-EN-sis",
+        "es": "pa-ki-se-fa-lo-SAU-rus uai-o-min-GUEN-sis"
+      },
+      "meaning": {
+        "en": "Thick-headed lizard, from Wyoming",
+        "es": "Lagarto de cabeza gruesa, de Wyoming"
+      },
+      "etymologyNote": {
+        "en": "Pachycephalosaurus comes from Greek pachys (\"thick\"), kephale (\"head\"), and sauros (\"lizard\"), named for its massive bony skull dome (Brown and Schlaikjer, 1943). The epithet wyomingensis marks Wyoming, where Gilmore originally named the species in 1931.",
+        "es": "Pachycephalosaurus proviene del griego pachys (\"grueso\"), kephale (\"cabeza\") y sauros (\"lagarto\"), por su gruesa cúpula craneal (Brown y Schlaikjer, 1943). El epíteto wyomingensis alude a Wyoming, donde Gilmore describió originalmente la especie en 1931."
+      },
+      "citations": [
+        {
+          "label": "Brown and Schlaikjer, 1943",
+          "url": "https://hdl.handle.net/2246/1330",
+          "year": 1943
+        }
+      ]
+    },
     "cladeLabel": {
       "en": "Pachycephalosaurid",
       "es": "Paquicefalosáurido"

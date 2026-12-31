@@ -15,12 +15,12 @@ type Location =
   | Withheld
   | { kind: 'unmapped' };
 
-const ankylosaurus = '6e74afb4c3bb10429c294645751ce48f8f92056fdaff61ac821b48c971011d68';
-const ceratosaurus = '5150a5c9a91b5d44f27a2d8e55c39cc2afcdc021d7fda5701160ae55f652f26f';
-const diplodocus = 'a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504';
-const eodromaeus = 'ea4c7dfd28e51f8488a9c5ab77d9a6536971fee15cac2c9c8a83101b32bd5d87';
-const stegosaurus = '2d6fdc561f94ab3de59eab5de1d56cc1450451f21ed20b1e492a1350f35cf177';
-const eoraptor = 'eaceba3635be7ec673e0b7d6c1155c4c8ff450d8071084fecf5a23fb3c7392d7';
+const ankylosaurus = '7a6afcb7b8f53efeb70a71cb817fff1252908562da036c1301c7e1e72d1a7a9f';
+const ceratosaurus = '50a235426fa3fe4db45212ef6a87225b8e22096d6120c9b2a910ddeadc04e2d3';
+const diplodocus = '8c5df8250778d2a01527382b9e463757ac40d67f68748b82e7debab49ffe7820';
+const eodromaeus = '992f46340d917c66abcc2e97cc2cd6843dab26342606a56503baf43e9939b0a5';
+const stegosaurus = '8d4ea604483ec041f1f3c4731b3859fe0026dd8f183c5047067f13591b8e98c5';
+const eoraptor = 'ae1bfe9726936d7cdc47ca78eaa7bc6f0e77e42cc48d3557604fc52f7f736556';
 
 // References below identify the bundle citations and specimen checks in each
 // species' verification-report.json. Some reports describe an earlier draft.

@@ -203,6 +203,22 @@ export function SpeciesStoryView({
                 <h1 className="font-display my-2 text-[30px] leading-tight font-semibold italic [overflow-wrap:anywhere] lg:text-[44px]">
                   {species.binomialName}
                 </h1>
+                {species.nameDetails && (
+                  <p
+                    className="mb-2.5 flex flex-col gap-0.5 text-xs leading-relaxed text-[#bdd4cf] sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2 sm:text-sm"
+                    data-testid="story-name-details"
+                  >
+                    <span className="font-medium tracking-[0.01em] text-[#d8e8dd]">
+                      <span className="sr-only">{copy.story.pronunciationLabel}: </span>
+                      {resolveText(species.nameDetails.pronunciation, locale)}
+                    </span>
+                    <span aria-hidden="true" className="hidden text-[#f6ce91]/70 sm:inline">·</span>
+                    <span className="italic">
+                      <span className="sr-only">{copy.story.nameMeaningLabel}: </span>
+                      “{resolveText(species.nameDetails.meaning, locale)}”
+                    </span>
+                  </p>
+                )}
                 <p className="text-sm leading-snug text-[#d8e8dd] sm:text-base" data-testid="story-wow-fact">
                   {resolveText(species.wowFact ?? species.hook, locale)}
                 </p>

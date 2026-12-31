@@ -229,6 +229,7 @@ describe('Phase 5B Packet 2A: Config Defaults & Strict Schemas', () => {
         slug: 'albertosaurus-sarcophagus',
         binomialName: 'Albertosaurus sarcophagus',
         commonLabel: null,
+        nameDetails: null,
         cladeLabel: { en: 'Tyrannosauridae', es: null },
         dietCategory: 'carnivore',
         ageRangeMa: [71.5, 68.5],

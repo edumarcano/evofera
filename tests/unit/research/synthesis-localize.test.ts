@@ -169,6 +169,7 @@ function makeStrictDraft(
       slug: 'alioramus-altai',
       binomialName: 'Alioramus altai',
       commonLabel: { en: 'Alioramus altai', es: null },
+      nameDetails: null,
       cladeLabel: { en: 'Theropoda: Tyrannosauridae', es: null },
       dietCategory: 'carnivore',
       ageRangeMa: [72.1, 66.0],
@@ -623,6 +624,7 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
         slug: 'tyrannosaurus-rex',
         binomialName: 'Tyrannosaurus rex',
         commonLabel: { en: 'Tyrannosaurus rex', es: null },
+        nameDetails: null,
         cladeLabel: { en: 'Theropoda: Tyrannosauridae', es: null },
         dietCategory: 'carnivore',
         ageRangeMa: [68.0, 66.0],
@@ -803,6 +805,7 @@ describe('Phase 5B Packet 3B: Spanish Localization & Deterministic Parity Gates'
       speciesSlug: 'tyrannosaurus-rex',
       summary: {
         commonLabel: 'Tyrannosaurus rex',
+        nameDetails: null,
         cladeLabel: 'Theropoda: Tyrannosauridae',
         hook: 'Un terópodo superdepredador de Laramidia entre 68 y 66 Ma que alcanzaba ~12 m de longitud.',
         wowFact: null,

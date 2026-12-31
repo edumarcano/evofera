@@ -22,7 +22,7 @@ Use the [shared tokens](../../src/app/globals.css) for the abyss surround, fores
 
 Use Cormorant Garamond for exhibit titles and animal names, and Plus Jakarta Sans for prose, controls and metadata. Make room for long binomials and Spanish labels. Wrap names, align dates across a grid row and allow the row to grow. Preserve readable text at larger sizes even when fewer animals fit on screen.
 
-Use the complete scientific name for each species across directories, maps, comparisons and navigation. Keep common names and translations searchable. In Species, put the age under the name and add the region in list view. Keep artist credits with the artwork. Short scale labels may use the genus when unambiguous.
+Use the complete scientific name for each species across directories, maps, comparisons and navigation. Keep common names and translations searchable (`commonLabel`, e.g., Spanish *tiranosaurio*, *estegosaurio*, *anquilosaurio* alongside English *T. rex* and genus names). In Species, put the age under the name and add the region in list view. Keep artist credits with the artwork. Short scale labels may use the genus when unambiguous. Show full-binomial pronunciation (tuned to each language's phonetics of the scientific name) and literal meaning (`nameDetails`) subtly beneath the title on species story pages only, with the genus and epithet breakdown and primary citation inside the evidence drawer.
 
 ## Navigation and continuity
 

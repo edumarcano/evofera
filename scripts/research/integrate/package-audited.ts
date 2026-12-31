@@ -71,6 +71,19 @@ function collectMissingSpanishPaths(
   const missing: string[] = [];
 
   checkLocalizedEs(summary.commonLabel, 'summary.commonLabel', missing);
+  if (summary.nameDetails) {
+    checkLocalizedEs(
+      summary.nameDetails.pronunciation,
+      'summary.nameDetails.pronunciation',
+      missing
+    );
+    checkLocalizedEs(summary.nameDetails.meaning, 'summary.nameDetails.meaning', missing);
+    checkLocalizedEs(
+      summary.nameDetails.etymologyNote,
+      'summary.nameDetails.etymologyNote',
+      missing
+    );
+  }
   checkLocalizedEs(summary.cladeLabel, 'summary.cladeLabel', missing);
   checkLocalizedEs(summary.hook, 'summary.hook', missing);
   checkLocalizedEs(
