@@ -2,7 +2,7 @@
 
 Follow established project requirements and verified repository facts. Keep implemented behavior, approved decisions, provisional proposals, and unresolved questions distinct. Never present an unverified claim, mockup asset, or unexecuted command as verified.
 
-Before making changes, read `.remora/standards/engineering.md`, `.remora/standards/documentation.md`, `.remora/standards/testing.md`, and the applicable installed profiles under `.remora/profiles/` (`typescript.md`, `python.md`, `web.md`). Use only workflows present in `.agents/skills/` or supported by the active host environment.
+Before making changes, read `.remora/standards/engineering.md`, `.remora/standards/documentation.md`, `.remora/standards/testing.md`, and the applicable installed profiles under `.remora/profiles/` (`typescript.md`, `python.md`, `web.md`). Before drafting, creating, or updating a pull request description, read `.agents/skills/remora-prepare-pr/SKILL.md`. Use only workflows present in `.agents/skills/` or supported by the active host environment.
 
 ## Canonical Document Ownership
 
