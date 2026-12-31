@@ -1504,6 +1504,18 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
       hardViolations: [],
       hedgeSuspects: [],
     });
+
+    // Wave 1 regressions: English adverbs/verbs after genus names and negated "confirmada"
+    const enWave1 = structuredClone(baseDraft);
+    enWave1.summary.ecologicalSummary = {
+      en: 'Ceratosaurus relative anatomy, how Ceratosaurus grow, Dracorex closely allied, Eodromaeus likely agile, Eodromaeus resemble kin, Eoraptor identifies features. No single measurement is treated as confirmed.',
+    };
+    const esWave1 = structuredClone(baseDraft);
+    esWave1.summary.ecologicalSummary = {
+      en: enWave1.summary.ecologicalSummary.en,
+      es: 'La anatomía relativa de Ceratosaurus, cómo crecía Ceratosaurus, Dracorex emparentado de cerca, Eodromaeus quizá ágil, Eodromaeus se parece a sus parientes, Eoraptor identifica rasgos. Ninguna medida se trata como confirmada.',
+    };
+    expect(findLocalizationSemanticParityIssues(enWave1, esWave1).hardViolations).toEqual([]);
   });
 });
 

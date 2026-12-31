@@ -2290,6 +2290,7 @@ const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
   'large', 'small', 'broad', 'narrow', 'long', 'short', 'low', 'high', 'heavy', 'light',
   'thick', 'thin', 'flat', 'wide', 'deep', 'distinct', 'similar', 'different', 'complete',
   'incomplete', 'fragmentary', 'partial', 'older', 'younger', 'earlier', 'later',
+  'relative', 'relatives', 'grow', 'grows', 'resemble', 'resembles', 'identify', 'identifies',
   'humerus', 'humeri', 'femur', 'femora', 'tibia', 'fibula', 'radius', 'ulna', 'scapula',
 ]);
 
@@ -2441,7 +2442,10 @@ export function findLocalizationSemanticParityIssues(
       const candidate = matched.trim();
       const parts = candidate.split(/\s+/);
       const secondWord = parts[1]?.toLowerCase() ?? '';
-      if (NON_EPITHET_ENGLISH_WORDS.has(secondWord) || /(?:ed|ing)$/.test(secondWord)) {
+      if (
+        NON_EPITHET_ENGLISH_WORDS.has(secondWord) ||
+        /(?:ed|ing|ly|ive)$/.test(secondWord)
+      ) {
         continue;
       }
       expectedBinomials.add(candidate);
@@ -2462,7 +2466,17 @@ export function findLocalizationSemanticParityIssues(
 
     if (isHedgedEvidenceLevel || enHasHedge) {
       const absolutistMatch = pair.es.match(ES_ABSOLUTIST_CERTAINTY_REGEX);
-      if (absolutistMatch) {
+      const isNegatedConfirmed =
+        absolutistMatch !== null &&
+        absolutistMatch.index !== undefined &&
+        /^confirmad[oa]$/i.test(absolutistMatch[0]) &&
+        /\b(?:no|ning[uú]n[oa]?|sin|ni|nunca|tampoco)\b/i.test(
+          pair.es
+            .slice(Math.max(0, absolutistMatch.index - 80), absolutistMatch.index)
+            .split(/[.!?;]/)
+            .pop() ?? ''
+        );
+      if (absolutistMatch && !isNegatedConfirmed) {
         hardViolations.push(
           `${pair.path}: certainty escalation detected in Spanish ("${absolutistMatch[0]}") for ${pair.evidenceLevel ?? 'hedged'} English content.`
         );
