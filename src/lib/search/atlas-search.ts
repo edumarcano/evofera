@@ -77,7 +77,7 @@ export function searchAtlasContent(
       const normalized = normalize(name);
       best = Math.min(best, rank(normalized, query), rank(normalized.replaceAll(' ', ''), compactQuery));
     }
-    for (const text of descriptions) best = Math.min(best, rank(normalize(text), query));
+    for (const text of descriptions) best = Math.min(best, 3 + rank(normalize(text), query));
     return best;
   }
 
@@ -185,7 +185,7 @@ export function searchAtlasContent(
 
   const groups = { epochs, regions, species, specimens };
   const keys = Object.keys(groups) as Group[];
-  keys.sort((a, b) => (groups[a][0]?.score ?? 3) - (groups[b][0]?.score ?? 3));
+  keys.sort((a, b) => (groups[a][0]?.score ?? 6) - (groups[b][0]?.score ?? 6));
   const results = { totalCount: 0 } as GroupedSearchResults;
   for (const key of keys) {
     results[key] = groups[key].map(hit => hit.item);

@@ -1296,6 +1296,7 @@ async function executeWorkflowStage(
     const provenanceReport = runProvenanceGate(draft, {
       mediaAssets,
       mediaCandidates: dossier?.mediaCandidates,
+      dossierSources: dossier?.sources,
       evidence,
     });
     atomicWriteJsonFile(provenancePath, provenanceReport);
@@ -1376,6 +1377,7 @@ async function executeWorkflowStage(
 
   if (ctx.stage === 'verify') {
     const draft = ResearchDraftSchema.parse(requireJsonArtifact(draftPath, 'draft.json'));
+    const dossier = readJsonIfExists<SeedDossier>(seedDossierPath);
     const mediaAssets = z
       .array(MediaAssetRecordSchema)
       .parse(requireJsonArtifact(mediaPath, 'media-assets.json'));
@@ -1405,6 +1407,10 @@ async function executeWorkflowStage(
         runner: wf.runner,
         modelOverrides: wf.modelOverrides,
         evidence: existingEvidence,
+        provenanceOptions: {
+          mediaCandidates: dossier?.mediaCandidates,
+          dossierSources: dossier?.sources,
+        },
         revisionCount: ctx.revisionCount,
         checkpoint: readJsonIfExists<VerifyRoundCheckpoint>(checkpointPath) ?? undefined,
         onCheckpoint: (checkpoint) => atomicWriteJsonFile(checkpointPath, checkpoint),

@@ -14,6 +14,7 @@ const labels = {
 // Concept status describes scientific uncertainty, independent of how the art was made.
 const reviewed = new Map<string, Exclude<keyof typeof labels, 'unclassified'>>([
   ['allosaurus-fragilis-paleoart', 'ai-generated'],
+  ['diplodocus-carnegii-paleoart', 'ai-generated'],
   ['edmontosaurus-annectens-paleoart', 'ai-generated'],
   ['eoraptor-lunensis-paleoart', 'ai-generated'],
   ['herrerasaurus-ischigualastensis-paleoart', 'ai-generated'],
@@ -24,6 +25,7 @@ const reviewed = new Map<string, Exclude<keyof typeof labels, 'unclassified'>>([
   ['eoraptor-lunensis-silhouette', 'silhouette'],
   ['herrerasaurus-ischigualastensis-silhouette', 'silhouette'],
   ['allosaurus-fragilis-silhouette', 'silhouette'],
+  ['diplodocus-carnegii-silhouette', 'silhouette'],
   ['stegosaurus-stenops-silhouette', 'silhouette'],
   ['phylopic-ankylosaurus-magniventris', 'silhouette'],
   ['edmontosaurus-annectens-silhouette', 'silhouette'],

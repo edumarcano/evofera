@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "diplodocus-carnegii",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2026-12-31T08:20:02.485Z",
+  "draftSha256": "d74eedaf397b8f447d17db5f9e15af761e4f2b76aba4db14d39ee96bc5b98fd8",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A long neck, low shoulders and an enormous tail gave this Jurassic plant-eater a remarkable silhouette. Its exceptionally long neck extended from shoulders well below the hips, while a long, tapering tail stretched behind it. [dietCategory: herbivore] A large herbivore of the Morrison Basin, Diplodocus carnegii probably gathered vegetation across a broad feeding area. Its precise plant preferences remain uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.2992/0097-4463-77.2.243",
+        "https://doi.org/10.5194/fr-5-271-2002",
+        "https://doi.org/10.7717/peerj.12810",
+        "https://doi.org/10.1038/s41559-025-02794-5",
+        "https://doi.org/10.21805/bzn.v73i1.a22",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.2992/0097-4463-77.2.243",
+        "10.5194/fr-5-271-2002",
+        "10.7717/peerj.12810",
+        "10.1038/s41559-025-02794-5",
+        "10.21805/bzn.v73i1.a22"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243",
+        "doi-10-5194-fr-5-271-2002",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1038-s41559-025-02794-5",
+        "doi-10-21805-bzn-v73i1-a22",
+        "paleobiology-database-18803",
+        "paleobiology-database-18806"
+      ],
+      "sourceSha256s": [
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab",
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "7f3d30ca9d15d8b82daf32b8f4d99adab0aefbdb9ec33b30bcf0fd3f71b3cd9c",
+        "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+        "f2de6a345944d34f45143c301f7691fcc46b5c899acea1e3d355f95a7f458f70",
+        "a09c57fb7558482bc7c955f2f88836c1b432db455adcf91373db5ded1af82ba3"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Christian reported that Diplodocus forelimbs were approximately two-thirds the length of the hindlimbs, a proportion also found in the comparative sauropod Dicraeosaurus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.5194/fr-5-271-2002"
+      ],
+      "citedDois": [
+        "10.5194/fr-5-271-2002"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "sourceSha256s": [
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "A model using measurements from a cast of the Diplodocus carnegii holotype favored relatively horizontal neck postures and a broad feeding area at low to intermediate levels.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.5194/fr-5-271-2002"
+      ],
+      "citedDois": [
+        "10.5194/fr-5-271-2002"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "sourceSha256s": [
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "The model assumes predominantly static or slowly changing loads and similar safety factors along the neck. Taylor documented uncertainties about the completeness of the CM 84 neck and distortion of adjacent cervical vertebrae. These limitations leave the precise habitual posture and full range of motion unresolved.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.5194/fr-5-271-2002",
+        "https://doi.org/10.7717/peerj.12810"
+      ],
+      "citedDois": [
+        "10.5194/fr-5-271-2002",
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002",
+        "doi-10-7717-peerj-12810",
+        "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-"
+      ],
+      "sourceSha256s": [
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].widgets[0]",
+      "claimTextEn": "How can scientists test a neck model on an animal they can watch? The researcher also calculated neck stresses in giraffes and camels, then compared the results with the postures these living mammals actually use.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.5194/fr-5-271-2002"
+      ],
+      "citedDois": [
+        "10.5194/fr-5-271-2002"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "sourceSha256s": [
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[0].measurements[0]",
+      "claimTextEn": "Relative limb length: Forelimbs approximately 67% of hindlimb length (Comparison of skeletal limb proportions reported for Diplodocus.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.5194/fr-5-271-2002",
+        "https://doi.org/10.7717/peerj.12810"
+      ],
+      "citedDois": [
+        "10.5194/fr-5-271-2002",
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "sourceSha256s": [
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[0].measurements[1]",
+      "claimTextEn": "Habitual neck orientation: Relatively horizontal in the model (Comparison of estimated compressive stresses between successive vertebrae under alternative neck postures. The accompanying skeletal diagram combines material from multiple specimens.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.5194/fr-5-271-2002",
+        "https://doi.org/10.7717/peerj.12810"
+      ],
+      "citedDois": [
+        "10.5194/fr-5-271-2002",
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002",
+        "wikimedia-file-diplodocus-carnegii-skeletal-svg"
+      ],
+      "sourceSha256s": [
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Sauropods were megaherbivores. The Morrison Formation preserves a diverse sauropod fauna including Diplodocus, Apatosaurus, Camarasaurus and Brachiosaurus.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41559-025-02794-5",
+        "https://doi.org/10.1098/rsos.210377"
+      ],
+      "citedDois": [
+        "10.1038/s41559-025-02794-5",
+        "10.1098/rsos.210377"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5",
+        "doi-10-1098-rsos-210377"
+      ],
+      "sourceSha256s": [
+        "7f3d30ca9d15d8b82daf32b8f4d99adab0aefbdb9ec33b30bcf0fd3f71b3cd9c",
+        "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Three-dimensional dental microwear analysis found variable wear signatures in Morrison flagellicaudatans, the broader sauropod group containing Diplodocus. The authors interpreted this variation as consistent with relatively unselective foraging.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41559-025-02794-5"
+      ],
+      "citedDois": [
+        "10.1038/s41559-025-02794-5"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5",
+        "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod"
+      ],
+      "sourceSha256s": [
+        "7f3d30ca9d15d8b82daf32b8f4d99adab0aefbdb9ec33b30bcf0fd3f71b3cd9c",
+        "82ffc69a34e00cc17bd6964476808682037a35d2b2b68172468d66b8176c621c"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "The group-level microwear results cannot establish which plant species Diplodocus carnegii consumed or whether the Sheep Creek individuals followed a particular seasonal feeding strategy.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41559-025-02794-5"
+      ],
+      "citedDois": [
+        "10.1038/s41559-025-02794-5"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5",
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "sourceSha256s": [
+        "7f3d30ca9d15d8b82daf32b8f4d99adab0aefbdb9ec33b30bcf0fd3f71b3cd9c",
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[1].widgets[0]",
+      "claimTextEn": "Where did wear collect on these narrow teeth? In the broader group called flagellicaudatans, researchers found a single worn surface at the tip of each pencil-shaped tooth, exposing the softer dentine beneath the enamel.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41559-025-02794-5"
+      ],
+      "citedDois": [
+        "10.1038/s41559-025-02794-5"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5"
+      ],
+      "sourceSha256s": [
+        "7f3d30ca9d15d8b82daf32b8f4d99adab0aefbdb9ec33b30bcf0fd3f71b3cd9c"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "CM 84 and CM 94 came from the upper 10 metres of the Talking Rock facies within the Brushy Basin Member of the Morrison Formation at Sheep Creek.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.2992/0097-4463-77.2.243"
+      ],
+      "citedDois": [
+        "10.2992/0097-4463-77.2.243"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "sourceSha256s": [
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Laterally extensive carbonate beds alternating with calcareous mudstone support interpretation of a lake with fluctuating sediment input and periods of drying. The fossil-bearing mudstone was interpreted as an ephemeral freshwater lake deposit.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.2992/0097-4463-77.2.243"
+      ],
+      "citedDois": [
+        "10.2992/0097-4463-77.2.243"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "sourceSha256s": [
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "A 0.3-metre limestone bed capped by dolomite directly overlies the quarry strata. Brezinski and Kollar suggested that its proximity to the fossil horizon may indicate burial during a period of decreased rainfall.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.2992/0097-4463-77.2.243"
+      ],
+      "citedDois": [
+        "10.2992/0097-4463-77.2.243"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "sourceSha256s": [
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "CM 84 is the holotype of Diplodocus carnegii. It preserves a largely articulated series including neck, trunk, sacral and anterior tail vertebrae, together with ribs and parts of the appendicular skeleton.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.21805/bzn.v73i1.a22",
+        "https://doi.org/10.2992/0097-4463-77.2.243",
+        "https://doi.org/10.7717/peerj.12810"
+      ],
+      "citedDois": [
+        "10.21805/bzn.v73i1.a22",
+        "10.2992/0097-4463-77.2.243",
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1098-rsos-210377"
+      ],
+      "sourceSha256s": [
+        "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "CM 94 is a second partial skeleton and the paratype of the species. Material from CM 94 and additional specimens contributed to the composite Carnegie mount.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.21805/bzn.v73i1.a22",
+        "https://doi.org/10.2992/0097-4463-77.2.243"
+      ],
+      "citedDois": [
+        "10.21805/bzn.v73i1.a22",
+        "10.2992/0097-4463-77.2.243"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "sourceSha256s": [
+        "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "Andrew Carnegie donated casts of the reconstructed skeleton to museums in Europe and Latin America, including the Museo de La Plata in Argentina.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.2992/007.082.0301"
+      ],
+      "citedDois": [
+        "10.2992/007.082.0301"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-2992-007-082-0301",
+        "counter-oa-historia-de-diplodocus-carnegii-del-mncn-primer-esque"
+      ],
+      "sourceSha256s": [
+        "056e3a9fd90077c1f5257fa28430e2c9ae1a64a88260c1ad16d550ba93f97555",
+        "92a093be410ae3eb8d932e13d0f7a5985d388fd585e2a7f5541aa580a4119ec3"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "Following the backbone of CM 84: neck=partial, trunk_back=recovered, tail=partial",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.21805/bzn.v73i1.a22",
+        "https://doi.org/10.2992/0097-4463-77.2.243",
+        "https://doi.org/10.7717/peerj.12810",
+        "https://doi.org/10.2992/007.082.0301"
+      ],
+      "citedDois": [
+        "10.21805/bzn.v73i1.a22",
+        "10.2992/0097-4463-77.2.243",
+        "10.7717/peerj.12810",
+        "10.2992/007.082.0301"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1098-rsos-210377"
+      ],
+      "sourceSha256s": [
+        "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[3].widgets[1]",
+      "claimTextEn": "When did a copy reach an Argentine museum gallery? The Museo de La Plata mounted its Diplodocus cast in 1912. It was one of nine replicas donated by Andrew Carnegie.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.2992/007.082.0301"
+      ],
+      "citedDois": [
+        "10.2992/007.082.0301"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-2992-007-082-0301"
+      ],
+      "sourceSha256s": [
+        "056e3a9fd90077c1f5257fa28430e2c9ae1a64a88260c1ad16d550ba93f97555"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "CM 84 (Morrison): A largely articulated partial skeleton with cervical, dorsal, sacral and anterior tail vertebrae, ribs and parts of the appendicular skeleton.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.21805/bzn.v73i1.a22",
+        "https://doi.org/10.2992/0097-4463-77.2.243",
+        "https://doi.org/10.5194/fr-5-271-2002",
+        "https://doi.org/10.7717/peerj.12810",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.21805/bzn.v73i1.a22",
+        "10.2992/0097-4463-77.2.243",
+        "10.5194/fr-5-271-2002",
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "paleobiology-database-18803",
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243",
+        "doi-10-7717-peerj-12810",
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "sourceSha256s": [
+        "f2de6a345944d34f45143c301f7691fcc46b5c899acea1e3d355f95a7f458f70",
+        "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "CM 94 (Morrison): A second partial skeleton of Diplodocus carnegii from the Sheep Creek quarry deposits.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.2992/0097-4463-77.2.243",
+        "https://doi.org/10.21805/bzn.v73i1.a22",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.2992/0097-4463-77.2.243",
+        "10.21805/bzn.v73i1.a22"
+      ],
+      "inspectedSourceIds": [
+        "paleobiology-database-18806",
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "sourceSha256s": [
+        "a09c57fb7558482bc7c955f2f88836c1b432db455adcf91373db5ded1af82ba3",
+        "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+        "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "phylopic-diplodocus-carnegii: Diplodocus carnegii",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/72f60e5d-9337-4252-a536-8c37f1739541",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-diplodocus-carnegii"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "wikimedia-file-diplodocus-carnegii-skeletal-svg: File:Diplodocus carnegii Skeletal.svg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii_Skeletal.svg",
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-diplodocus-carnegii-skeletal-svg"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

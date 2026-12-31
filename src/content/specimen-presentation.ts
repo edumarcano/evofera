@@ -16,12 +16,25 @@ type Location =
   | { kind: 'unmapped' };
 
 const ankylosaurus = '6e74afb4c3bb10429c294645751ce48f8f92056fdaff61ac821b48c971011d68';
+const diplodocus = 'a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504';
 const stegosaurus = '2d6fdc561f94ab3de59eab5de1d56cc1450451f21ed20b1e492a1350f35cf177';
 const eoraptor = 'eaceba3635be7ec673e0b7d6c1155c4c8ff450d8071084fecf5a23fb3c7392d7';
 
 // References below identify the bundle citations and specimen checks in each
 // species' verification-report.json. Some reports describe an earlier draft.
 const reviews: Partial<Record<string, { decision: Decision; title: Required<LocalizedText> }>> = {
+  // Brezinski & Kollar (2008) place Sheep Creek in Albany County, Wyoming.
+  // PBDB collection 57897 (18803–18805) rounds to [-105.916, 42.152].
+  'cm-84': {
+    decision: { kind: 'reference', precision: 'county', digest: diplodocus },
+    title: { en: 'Holotype neck and back skeleton', es: 'Esqueleto holotipo del cuello y la espalda' },
+  },
+  // Paratype material sharing PBDB collection 57897 rounded coordinates.
+  // Individual quarry positions are unresolved.
+  'cm-94': {
+    decision: { kind: 'reference', precision: 'county', digest: diplodocus },
+    title: { en: 'Paratype skeleton (composite mount)', es: 'Esqueleto paratipo (montaje compuesto)' },
+  },
   // Chure & Loewen (2020) describe the nasals. The Morrison placeholder
   // has neither a verified collection locality nor a documented point source.
   'usnm-4734': {
@@ -163,6 +176,7 @@ const formations: Partial<Record<string, Required<LocalizedText>>> = {
     en: 'Morrison Formation (regional context only)',
     es: 'Formación Morrison (solo como contexto regional)',
   },
+  'Morrison': { en: 'Morrison Formation', es: 'Formación Morrison' },
   'Morrison Formation': { en: 'Morrison Formation', es: 'Formación Morrison' },
   'Hell Creek Formation': { en: 'Hell Creek Formation', es: 'Formación Hell Creek' },
   'Lance Formation': { en: 'Lance Formation', es: 'Formación Lance' },

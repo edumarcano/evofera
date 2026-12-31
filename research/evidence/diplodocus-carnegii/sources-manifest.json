@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "diplodocus-carnegii",
+  "generatedAt": "2026-12-31T08:12:37.312Z",
+  "sources": [
+    {
+      "id": "doi-10-5194-fr-5-271-2002",
+      "title": "Neck posture and overall body design in sauropods",
+      "url": "https://doi.org/10.5194/fr-5-271-2002",
+      "doi": "10.5194/fr-5-271-2002",
+      "year": 2002,
+      "authors": [
+        "Christian"
+      ],
+      "citationLabel": "Christian, 2002",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "contentSha256": "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18",
+      "extractedCharCount": 47269,
+      "cacheRelativePath": "primary/c001e707d58efc0cb0e131cd13c8472f.json",
+      "retrievedAt": "2026-12-31T08:12:37.277Z"
+    },
+    {
+      "id": "doi-10-2992-0097-4463-77-2-243",
+      "title": "Geology Of the Carnegie Museum Dinosaur Quarry Site Of Diplodocus carnegii, Sheep Creek, Wyoming",
+      "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+      "doi": "10.2992/0097-4463-77.2.243",
+      "year": 2008,
+      "authors": [
+        "Brezinski",
+        "Kollar"
+      ],
+      "citationLabel": "Brezinski and Kollar, 2008",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "c975695076b87d3a2bb9f0509d4316113de7733383afec5d48b0615db9145bab",
+      "extractedCharCount": 1856,
+      "cacheRelativePath": "openalex/abfc587d7558ec27f0c0d8f4cb075b6e.json",
+      "retrievedAt": "2026-12-31T08:12:37.266Z"
+    },
+    {
+      "id": "doi-10-2992-007-082-0301",
+      "title": "The History of the Cast Skeleton of<i>Diplodocus carnegii</i>Hatcher, 1901, at the Museo De La Plata, Argentina",
+      "url": "https://doi.org/10.2992/007.082.0301",
+      "doi": "10.2992/007.082.0301",
+      "year": 2014,
+      "authors": [
+        "Otero",
+        "Gasparini"
+      ],
+      "citationLabel": "Otero and Gasparini, 2014",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "056e3a9fd90077c1f5257fa28430e2c9ae1a64a88260c1ad16d550ba93f97555",
+      "extractedCharCount": 716,
+      "cacheRelativePath": "primary/c563bb7706371e2474bece47d4312a73.json",
+      "retrievedAt": "2026-12-31T08:12:37.277Z"
+    },
+    {
+      "id": "doi-10-21805-bzn-v73i1-a22",
+      "title": "Case 3700<i>Diplodocus</i>Marsh, 1878 (Dinosauria, Sauropoda): proposed designation of<i>D. carnegii</i>Hatcher, 1901 as the type species",
+      "url": "https://www.biodiversitylibrary.org/part/378468",
+      "doi": "10.21805/bzn.v73i1.a22",
+      "year": 2016,
+      "authors": [
+        "Tschopp",
+        "Mateus"
+      ],
+      "citationLabel": "Tschopp and Mateus, 2016",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "97ee6da24bce4df74c301a2e8e21a37292ec6b8cfe0b6224613a8f14b2e7bb9d",
+      "extractedCharCount": 1274,
+      "cacheRelativePath": "openalex/9db0d5f15b8e8a5420b304a06bcae73a.json",
+      "retrievedAt": "2026-12-31T08:12:37.267Z"
+    },
+    {
+      "id": "doi-10-1098-rsos-210377",
+      "title": "Anatomy and systematics of the diplodocoid<i>Amphicoelias altus</i>supports high sauropod dinosaur diversity in the Upper Jurassic Morrison Formation of the USA",
+      "url": "https://doi.org/10.1098/rsos.210377",
+      "doi": "10.1098/rsos.210377",
+      "year": 2021,
+      "authors": [
+        "Mannion",
+        "Tschopp",
+        "Whitlock"
+      ],
+      "citationLabel": "Mannion et al., 2021",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/2488b999f0a61571128ad9718273ae0c.json",
+      "retrievedAt": "2026-12-31T08:12:37.289Z"
+    },
+    {
+      "id": "doi-10-7717-peerj-12810",
+      "title": "Almost all known sauropod necks are incomplete and distorted",
+      "url": "https://doi.org/10.7717/peerj.12810",
+      "doi": "10.7717/peerj.12810",
+      "year": 2022,
+      "authors": [
+        "Taylor"
+      ],
+      "citationLabel": "Taylor, 2022",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+      "extractedCharCount": 71338,
+      "cacheRelativePath": "europepmc/fd5848b25d0ac90e9a36e1cf03fee5cc.json",
+      "retrievedAt": "2026-12-31T08:12:37.297Z"
+    },
+    {
+      "id": "doi-10-1038-s41559-025-02794-5",
+      "title": "Dental microwear texture analysis reveals behavioural, ecological and habitat signals in Late Jurassic sauropod dinosaur faunas",
+      "url": "https://doi.org/10.1038/s41559-025-02794-5",
+      "doi": "10.1038/s41559-025-02794-5",
+      "year": 2025,
+      "authors": [
+        "Winkler",
+        "Tschopp",
+        "Saleiro",
+        "Wiesinger",
+        "Kaiser"
+      ],
+      "citationLabel": "Winkler et al., 2025",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "7f3d30ca9d15d8b82daf32b8f4d99adab0aefbdb9ec33b30bcf0fd3f71b3cd9c",
+      "extractedCharCount": 37773,
+      "cacheRelativePath": "europepmc/5f178be8656c45203270707e134e6440.json",
+      "retrievedAt": "2026-12-31T08:12:37.300Z"
+    },
+    {
+      "id": "paleobiology-database-18803",
+      "title": "Paleobiology Database, 18803",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "f2de6a345944d34f45143c301f7691fcc46b5c899acea1e3d355f95a7f458f70",
+      "extractedCharCount": 466,
+      "cacheRelativePath": "primary/4f749da10bbee46675ddac1a08ff8d19.json",
+      "retrievedAt": "2026-12-31T08:12:37.265Z"
+    },
+    {
+      "id": "paleobiology-database-18806",
+      "title": "Paleobiology Database, 18806",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "a09c57fb7558482bc7c955f2f88836c1b432db455adcf91373db5ded1af82ba3",
+      "extractedCharCount": 466,
+      "cacheRelativePath": "primary/25df47cfe47109d11b0f5f4bdd9b00ba.json",
+      "retrievedAt": "2026-12-31T08:12:37.265Z"
+    },
+    {
+      "id": "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod",
+      "title": "The skull and neck of a new flagellicaudatan sauropod from the Morrison Formation and its implication for the evolution and ontogeny of diplodocid dinosaurs",
+      "url": "https://doi.org/10.1080/14772019.2012.746589",
+      "doi": "10.1080/14772019.2012.746589",
+      "year": 2012,
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "82ffc69a34e00cc17bd6964476808682037a35d2b2b68172468d66b8176c621c",
+      "extractedCharCount": 2000,
+      "cacheRelativePath": "openalex/040bf4e6ea47b9f402502a297308914f.json",
+      "retrievedAt": "2026-12-31T08:12:37.272Z"
+    },
+    {
+      "id": "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo",
+      "title": "A new multi-faceted framework for deciphering diplodocid ontogeny",
+      "url": "https://doi.org/10.26879/674",
+      "doi": "10.26879/674",
+      "year": 2017,
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "29ccaa0739788be97c309af3c7bbea1591874d788b07ed25c8e36b11e69210e5",
+      "extractedCharCount": 1999,
+      "cacheRelativePath": "openalex/040bf4e6ea47b9f402502a297308914f.json",
+      "retrievedAt": "2026-12-31T08:12:37.272Z"
+    },
+    {
+      "id": "counter-oa-historia-de-diplodocus-carnegii-del-mncn-primer-esque",
+      "title": "Historia de Diplodocus carnegii del MNCN: primer esqueleto de dinosaurio montado en la Península Ibérica",
+      "url": "https://doi.org/10.7203/sjp.24.2.20352",
+      "doi": "10.7203/sjp.24.2.20352",
+      "year": 2021,
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "92a093be410ae3eb8d932e13d0f7a5985d388fd585e2a7f5541aa580a4119ec3",
+      "extractedCharCount": 836,
+      "cacheRelativePath": "openalex/040bf4e6ea47b9f402502a297308914f.json",
+      "retrievedAt": "2026-12-31T08:12:37.272Z"
+    },
+    {
+      "id": "counter-epmc-tail-of-defence-an-almost-complete-tail-skeleton-of",
+      "title": "Tail of defence: an almost complete tail skeleton of &lt;i&gt;Plateosaurus&lt;/i&gt; (Sauropodomorpha, Late Triassic) reveals possible defence strategies.",
+      "url": "https://europepmc.org/article/PMC/PMC12092109",
+      "doi": "10.1098/rsos.250325",
+      "year": 2025,
+      "authors": [
+        "Filek",
+        "Kranner",
+        "Pabst",
+        "Göhlich"
+      ],
+      "citationLabel": "Filek et al., 2025",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "c64d0bdc961b64bef44144bed1dad31106bc70267232ac522c2e4022fa8c8e44",
+      "extractedCharCount": 33333,
+      "cacheRelativePath": "europepmc/247b8b6fd519292ec0296b8fff88460b.json",
+      "retrievedAt": "2026-12-31T08:12:37.304Z"
+    },
+    {
+      "id": "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-",
+      "title": "Almost all known sauropod necks are incomplete and distorted.",
+      "url": "https://europepmc.org/article/PMC/PMC8793732",
+      "doi": "10.7717/peerj.12810",
+      "year": 2022,
+      "authors": [
+        "Taylor"
+      ],
+      "citationLabel": "Taylor, 2022",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+      "extractedCharCount": 71338,
+      "cacheRelativePath": "europepmc/fd5848b25d0ac90e9a36e1cf03fee5cc.json",
+      "retrievedAt": "2026-12-31T08:12:37.312Z"
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "diplodocus-carnegii",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "0d6ba179534e233664387e55e3362c88ba7e0e622d43e879b7d7fdc43e4f9f88",
+  "localizedBundleDigest": "a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "diplodocus-carnegii",
+    "binomialName": "Diplodocus carnegii",
+    "commonLabel": {
+      "en": "Carnegie's Diplodocus",
+      "es": "Diplodocus de Carnegie"
+    },
+    "cladeLabel": {
+      "en": "Diplodocid sauropod",
+      "es": "Saurópodo diplodócido"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      154.8,
+      143.1
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "A long neck, low shoulders and an enormous tail gave this Jurassic plant-eater a remarkable silhouette.",
+      "es": "Un cuello largo, hombros bajos y una cola enorme daban a este herbívoro jurásico una silueta extraordinaria."
+    },
+    "wowFact": {
+      "en": "Diplodocus carnegii may have swept its long neck across a wide patch of vegetation without taking a single step.",
+      "es": "Diplodocus carnegii quizá podía barrer con su largo cuello una amplia zona de vegetación sin dar un solo paso."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Forelimb length",
+          "es": "Longitud de las patas delanteras"
+        },
+        "value": {
+          "en": "About two-thirds of hindlimb length",
+          "es": "Aproximadamente dos tercios de la longitud de las traseras"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Feeding height",
+          "es": "Altura de alimentación"
+        },
+        "value": {
+          "en": "Probably low to intermediate",
+          "es": "Probablemente baja a intermedia"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Geological age",
+          "es": "Edad geológica"
+        },
+        "value": {
+          "en": "Late Jurassic",
+          "es": "Jurásico tardío"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "Its exceptionally long neck extended from shoulders well below the hips, while a long, tapering tail stretched behind it.",
+      "es": "Su cuello excepcionalmente largo se extendía desde unos hombros muy por debajo de las caderas, mientras que una cola larga y afilada se prolongaba hacia atrás."
+    },
+    "ecologicalSummary": {
+      "en": "A large herbivore of the Morrison Basin, Diplodocus carnegii probably gathered vegetation across a broad feeding area. Its precise plant preferences remain uncertain.",
+      "es": "Un gran herbívoro de la cuenca de Morrison, Diplodocus carnegii probablemente recolectaba vegetación en una amplia zona de alimentación. Sus preferencias vegetales precisas siguen siendo inciertas."
+    },
+    "silhouetteMediaId": "diplodocus-carnegii-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "Two partial skeletons from Sheep Creek document the species and its geological setting. A biomechanical study of Diplodocus carnegii supports a broad feeding reach, although distortion of its neck vertebrae limits posture reconstruction. Research on sauropod herbivory and dental wear provides comparative evidence for its diet.",
+        "es": "Dos esqueletos parciales de Sheep Creek documentan la especie y su contexto geológico. Un estudio biomecánico de Diplodocus carnegii respalda un amplio alcance de alimentación, aunque la deformación de sus vértebras cervicales limita la reconstrucción de su postura. La investigación sobre la herbivoría de los saurópodos y el desgaste dental aporta evidencia comparativa sobre su dieta."
+      },
+      "citations": [
+        {
+          "label": "Brezinski and Kollar, 2008",
+          "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+          "year": 2008
+        },
+        {
+          "label": "Christian, 2002",
+          "url": "https://doi.org/10.5194/fr-5-271-2002",
+          "year": 2002
+        },
+        {
+          "label": "Taylor, 2022",
+          "url": "https://doi.org/10.7717/peerj.12810",
+          "year": 2022
+        },
+        {
+          "label": "Winkler et al., 2025",
+          "url": "https://doi.org/10.1038/s41559-025-02794-5",
+          "year": 2025
+        },
+        {
+          "label": "Tschopp and Mateus, 2016",
+          "url": "https://doi.org/10.21805/bzn.v73i1.a22",
+          "year": 2016
+        },
+        {
+          "label": "Paleobiology Database, 18803",
+          "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr"
+        },
+        {
+          "label": "Paleobiology Database, 18806",
+          "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr"
+        }
+      ],
+      "notes": {
+        "en": "The 154.8–143.1 Ma interval is a broad Paleobiology Database assignment. It does not establish continuous occupation or a precise age for either skeleton. The 150 Ma snapshot represents the regional setting. The dorsal spines in the illustration are hypothetical.",
+        "es": "El intervalo de 154.8–143.1 Ma es una asignación amplia de la Paleobiology Database. No demuestra una ocupación continua ni una edad precisa para ninguno de los esqueletos. La instantánea de 150 Ma representa el contexto regional. Las espinas dorsales de la ilustración son hipotéticas."
+      }
+    },
+    "heroMediaId": "diplodocus-carnegii-paleoart"
+  },
+  "story": {
+    "speciesSlug": "diplodocus-carnegii",
+    "subtitle": {
+      "en": "How a giant could feed across a wide stretch of ground",
+      "es": "Cómo un gigante podía alimentarse en una amplia extensión de terreno"
+    },
+    "overview": {
+      "en": "In the Late Jurassic, Diplodocus carnegii lived among the many large plant-eating dinosaurs of western North America. Its long neck and uneven limb proportions offer clues to how it gathered food. Two skeletons from Wyoming also reveal how much of this familiar dinosaur paleontologists can reconstruct from the fossils themselves.",
+      "es": "Durante el Jurásico tardío, Diplodocus carnegii vivía entre los numerosos dinosaurios herbívoros de gran tamaño del oeste de Norteamérica. Su cuello largo y las proporciones desiguales de sus extremidades ofrecen pistas sobre cómo recolectaba alimento. Dos esqueletos de Wyoming también revelan cuánto pueden reconstruir los paleontólogos de este conocido dinosaurio a partir de los propios fósiles."
+    },
+    "chapters": [
+      {
+        "id": "feeding-reach",
+        "title": {
+          "en": "How far could it reach from one spot?",
+          "es": "¿Hasta dónde podía llegar desde un mismo lugar?"
+        },
+        "shortTitle": {
+          "en": "Feeding reach",
+          "es": "Alcance al alimentarse"
+        },
+        "summary": {
+          "en": "Diplodocus carnegii could probably reach plants well ahead of its front feet. With its shoulders lower than its hips, the neck began relatively close to the ground. A turn of the neck could have carried the head across a broad patch of vegetation while the body stayed in place.\n\nCalculations of pressure between the neck vertebrae favor a relatively horizontal feeding posture. Some of the fossil bones have been distorted, however, making it difficult to work out exactly how the joints fitted together in life.",
+          "es": "Diplodocus carnegii probablemente podía alcanzar plantas bastante más allá de sus patas delanteras. Como los hombros estaban más bajos que las caderas, el cuello comenzaba relativamente cerca del suelo. Al girar el cuello, la cabeza podría haber recorrido una amplia zona de vegetación mientras el cuerpo permanecía en su sitio.\n\nLos cálculos de la presión entre las vértebras cervicales favorecen una postura de alimentación relativamente horizontal. Sin embargo, algunos huesos fósiles están deformados, lo que dificulta determinar exactamente cómo encajaban las articulaciones en vida."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Christian reported that Diplodocus forelimbs were approximately two-thirds the length of the hindlimbs, a proportion also found in the comparative sauropod Dicraeosaurus.",
+              "es": "Christian informó que las patas delanteras de Diplodocus medían aproximadamente dos tercios de la longitud de las traseras, una proporción que también se encuentra en el saurópodo comparativo Dicraeosaurus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Christian, 2002",
+                "url": "https://doi.org/10.5194/fr-5-271-2002",
+                "year": 2002
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A model using measurements from a cast of the Diplodocus carnegii holotype favored relatively horizontal neck postures and a broad feeding area at low to intermediate levels.",
+              "es": "Un modelo basado en mediciones de una réplica del holotipo de Diplodocus carnegii favoreció posturas cervicales relativamente horizontales y una amplia zona de alimentación a alturas bajas e intermedias."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Christian, 2002",
+                "url": "https://doi.org/10.5194/fr-5-271-2002",
+                "year": 2002
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The model assumes predominantly static or slowly changing loads and similar safety factors along the neck. Taylor documented uncertainties about the completeness of the CM 84 neck and distortion of adjacent cervical vertebrae. These limitations leave the precise habitual posture and full range of motion unresolved.",
+              "es": "El modelo supone cargas predominantemente estáticas o de cambio lento y factores de seguridad similares a lo largo del cuello. Taylor documentó incertidumbres sobre la integridad del cuello de CM 84 y la deformación de vértebras cervicales adyacentes. Estas limitaciones dejan sin resolver la postura habitual precisa y el rango completo de movimiento."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Christian, 2002",
+                "url": "https://doi.org/10.5194/fr-5-271-2002",
+                "year": 2002
+              },
+              {
+                "label": "Taylor, 2022",
+                "url": "https://doi.org/10.7717/peerj.12810",
+                "year": 2022
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "neck-model-living-comparisons",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "How can scientists test a neck model on an animal they can watch?",
+              "es": "¿Cómo pueden los científicos poner a prueba un modelo del cuello en un animal que pueden observar?"
+            },
+            "reveal": {
+              "en": "The researcher also calculated neck stresses in giraffes and camels, then compared the results with the postures these living mammals actually use.",
+              "es": "El investigador también calculó las tensiones en los cuellos de jirafas y camellos, y luego comparó los resultados con las posturas que estos mamíferos actuales adoptan realmente."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Christian, 2002",
+                "url": "https://doi.org/10.5194/fr-5-271-2002",
+                "year": 2002
+              }
+            ]
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Relative limb length",
+              "es": "Longitud relativa de las extremidades"
+            },
+            "value": {
+              "en": "Forelimbs approximately 67% of hindlimb length",
+              "es": "Las patas delanteras medían aproximadamente el 67% de la longitud de las traseras"
+            },
+            "method": {
+              "en": "Comparison of skeletal limb proportions reported for Diplodocus.",
+              "es": "Comparación de las proporciones esqueléticas de las extremidades informadas para Diplodocus."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Habitual neck orientation",
+              "es": "Orientación habitual del cuello"
+            },
+            "value": {
+              "en": "Relatively horizontal in the model",
+              "es": "Relativamente horizontal en el modelo"
+            },
+            "method": {
+              "en": "Comparison of estimated compressive stresses between successive vertebrae under alternative neck postures. The accompanying skeletal diagram combines material from multiple specimens.",
+              "es": "Comparación de las tensiones compresivas estimadas entre vértebras sucesivas con distintas posturas cervicales. El diagrama esquelético que acompaña al estudio combina material de varios especímenes."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "plants-and-tooth-wear",
+        "title": {
+          "en": "What was on the menu?",
+          "es": "¿Qué había en el menú?"
+        },
+        "shortTitle": {
+          "en": "Diet",
+          "es": "Dieta"
+        },
+        "summary": {
+          "en": "Diplodocus carnegii shared the Morrison landscape with several other enormous plant-eaters. Its long reach could have brought many kinds of vegetation within easy grasp. Working out which plants it actually chose requires a different kind of evidence.\n\nTiny marks left on teeth as animals fed can preserve clues to their diets. A study of the wider group that includes Diplodocus found considerable variation in tooth wear among Morrison animals. That pattern suggests a relatively broad diet for the group, although the favorite foods of this particular species remain unknown.",
+          "es": "Diplodocus carnegii compartía el paisaje de Morrison con varios otros herbívoros enormes. Su largo alcance podría haber puesto muchos tipos de vegetación a su alcance. Averiguar qué plantas elegía realmente requiere otro tipo de evidencia.\n\nLas pequeñas marcas que dejan los animales en los dientes al alimentarse pueden conservar pistas sobre su dieta. Un estudio del grupo más amplio que incluye a Diplodocus encontró una variación considerable en el desgaste dental de los animales de Morrison. Ese patrón sugiere una dieta relativamente amplia para el grupo, aunque se desconocen los alimentos preferidos de esta especie en particular."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Sauropods were megaherbivores. The Morrison Formation preserves a diverse sauropod fauna including Diplodocus, Apatosaurus, Camarasaurus and Brachiosaurus.",
+              "es": "Los saurópodos eran megaherbívoros. La Formación Morrison conserva una fauna diversa de saurópodos, entre ellos Diplodocus, Apatosaurus, Camarasaurus y Brachiosaurus."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Winkler et al., 2025",
+                "url": "https://doi.org/10.1038/s41559-025-02794-5",
+                "year": 2025
+              },
+              {
+                "label": "Mannion et al., 2021",
+                "url": "https://doi.org/10.1098/rsos.210377",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Three-dimensional dental microwear analysis found variable wear signatures in Morrison flagellicaudatans, the broader sauropod group containing Diplodocus. The authors interpreted this variation as consistent with relatively unselective foraging.",
+              "es": "Un análisis tridimensional del mic desgaste dental halló señales de desgaste variables en los flagellicaudatanos de Morrison, el grupo más amplio de saurópodos que incluye a Diplodocus. Los autores interpretaron esta variación como compatible con una alimentación relativamente poco selectiva."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Winkler et al., 2025",
+                "url": "https://doi.org/10.1038/s41559-025-02794-5",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The group-level microwear results cannot establish which plant species Diplodocus carnegii consumed or whether the Sheep Creek individuals followed a particular seasonal feeding strategy.",
+              "es": "Los resultados del mic desgaste a nivel de grupo no permiten establecer qué especies vegetales consumía Diplodocus carnegii ni si los individuos de Sheep Creek seguían una estrategia de alimentación estacional particular."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Winkler et al., 2025",
+                "url": "https://doi.org/10.1038/s41559-025-02794-5",
+                "year": 2025
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "pencil-teeth-wear",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Where did wear collect on these narrow teeth?",
+              "es": "¿Dónde se acumulaba el desgaste en estos dientes estrechos?"
+            },
+            "reveal": {
+              "en": "In the broader group called flagellicaudatans, researchers found a single worn surface at the tip of each pencil-shaped tooth, exposing the softer dentine beneath the enamel.",
+              "es": "En el grupo más amplio llamado flagellicaudatanos, los investigadores encontraron una sola superficie desgastada en la punta de cada diente con forma de lápiz, que dejaba expuesta la dentina más blanda bajo el esmalte."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Winkler et al., 2025",
+                "url": "https://doi.org/10.1038/s41559-025-02794-5",
+                "year": 2025
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Apatosaurus, Camarasaurus and Brachiosaurus are comparative examples from the wider Morrison Formation. Their regional occurrence does not demonstrate that they fed alongside the two Sheep Creek individuals.",
+          "es": "Apatosaurus, Camarasaurus y Brachiosaurus son ejemplos comparativos de la Formación Morrison en sentido amplio. Su presencia regional no demuestra que se alimentaran junto a los dos individuos de Sheep Creek."
+        },
+        "linkedSpeciesSlugs": []
+      },
+      {
+        "id": "sheep-creek-lake",
+        "title": {
+          "en": "A lake that sometimes dried away",
+          "es": "Un lago que a veces se secaba"
+        },
+        "shortTitle": {
+          "en": "Ancient lake",
+          "es": "Lago antiguo"
+        },
+        "summary": {
+          "en": "Diplodocus carnegii lived in a landscape where freshwater lakes could shrink as rainfall declined. At Sheep Creek in Wyoming, two partial skeletons lay buried in mud that accumulated in one of these temporary lakes.\n\nThe surrounding rocks record repeated changes in the water. Mud settled when sediment clouded the lake. During drier intervals, the water cleared and limestone formed. A layer of limestone lies directly above the fossil-bearing mudstone, suggesting that burial may have occurred as rainfall decreased.",
+          "es": "Diplodocus carnegii vivía en un paisaje donde los lagos de agua dulce podían menguar al disminuir las precipitaciones. En Sheep Creek, Wyoming, dos esqueletos parciales quedaron sepultados en el barro acumulado en uno de estos lagos temporales.\n\nLas rocas circundantes registran cambios repetidos en el agua. El barro se depositaba cuando los sedimentos enturbiaban el lago. Durante los intervalos más secos, el agua se aclaraba y se formaba piedra caliza. Una capa de piedra caliza se encuentra justo encima de la lutita fosilífera, lo que sugiere que el enterramiento pudo ocurrir cuando disminuían las precipitaciones."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CM 84 and CM 94 came from the upper 10 metres of the Talking Rock facies within the Brushy Basin Member of the Morrison Formation at Sheep Creek.",
+              "es": "CM 84 y CM 94 proceden de los 10 metros superiores de la facies Talking Rock, dentro del Miembro Brushy Basin de la Formación Morrison en Sheep Creek."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Brezinski and Kollar, 2008",
+                "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+                "year": 2008
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Laterally extensive carbonate beds alternating with calcareous mudstone support interpretation of a lake with fluctuating sediment input and periods of drying. The fossil-bearing mudstone was interpreted as an ephemeral freshwater lake deposit.",
+              "es": "Los estratos carbonatados de gran extensión lateral, alternados con lutita calcárea, respaldan la interpretación de un lago con fluctuaciones en el aporte de sedimentos y períodos de desecación. La lutita fosilífera se interpretó como un depósito de un lago efímero de agua dulce."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Brezinski and Kollar, 2008",
+                "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+                "year": 2008
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A 0.3-metre limestone bed capped by dolomite directly overlies the quarry strata. Brezinski and Kollar suggested that its proximity to the fossil horizon may indicate burial during a period of decreased rainfall.",
+              "es": "Un estrato de piedra caliza de 0.3 metros, rematado por dolomía, se encuentra directamente sobre los estratos de la cantera. Brezinski y Kollar sugirieron que su proximidad al nivel fosilífero podría indicar que el enterramiento ocurrió durante un período de menos precipitaciones."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Brezinski and Kollar, 2008",
+                "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+                "year": 2008
+              }
+            ]
+          }
+        ],
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "Fossil-bearing mudstone, widespread limestone beds, small dissolution features on some carbonate surfaces and a 30-centimetre limestone layer capped by dolomite immediately above the quarry deposits.",
+          "es": "Lutita fosilífera, estratos de piedra caliza extendidos, pequeñas estructuras de disolución en algunas superficies carbonatadas y una capa de piedra caliza de 30 centímetros, rematada por dolomía, justo encima de los depósitos de la cantera."
+        },
+        "inferredElements": {
+          "en": "A temporary freshwater lake with changing water clarity and sediment supply. Some carbonate surfaces may have been exposed to air during dry intervals.",
+          "es": "Un lago temporal de agua dulce con cambios en la claridad del agua y el aporte de sedimentos. Algunas superficies carbonatadas podrían haber quedado expuestas al aire durante intervalos secos."
+        },
+        "uncertainQuestions": {
+          "en": "Had rainfall already begun to decline when the fossil-bearing mud accumulated? The overlying limestone suggests that possibility.",
+          "es": "¿Habían empezado a disminuir las precipitaciones cuando se acumuló el barro fosilífero? La piedra caliza suprayacente sugiere esa posibilidad."
+        }
+      },
+      {
+        "id": "two-skeletons-one-mount",
+        "title": {
+          "en": "How two giants helped build a famous skeleton",
+          "es": "Cómo dos gigantes ayudaron a formar un esqueleto famoso"
+        },
+        "shortTitle": {
+          "en": "Fossil giants",
+          "es": "Gigantes fósiles"
+        },
+        "summary": {
+          "en": "A long chain of vertebrae supported the neck, back and tail of Diplodocus carnegii. In one remarkable Wyoming skeleton, many of those bones survived in their original sequence. That arrangement gave paleontologists a rare opportunity to see how the animal's backbone fitted together.\n\nThis individual, catalogued as CM 84, became the reference specimen for the species. A second skeleton, CM 94, helped fill gaps in the Carnegie Museum display. Additional fossils contributed to the reconstruction, and casts carried its distinctive outline to museums around the world.",
+          "es": "Una larga serie de vértebras sostenía el cuello, el dorso y la cola de Diplodocus carnegii. En un notable esqueleto de Wyoming, muchos de esos huesos sobrevivieron en su secuencia original. Esa disposición brindó a los paleontólogos una oportunidad excepcional para observar cómo encajaba la columna vertebral del animal.\n\nEste individuo, catalogado como CM 84, se convirtió en el espécimen de referencia de la especie. Un segundo esqueleto, CM 94, ayudó a completar los vacíos del montaje del Carnegie Museum. Otros fósiles contribuyeron a la reconstrucción, y las réplicas llevaron su silueta distintiva a museos de todo el mundo."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CM 84 is the holotype of Diplodocus carnegii. It preserves a largely articulated series including neck, trunk, sacral and anterior tail vertebrae, together with ribs and parts of the appendicular skeleton.",
+              "es": "CM 84 es el holotipo de Diplodocus carnegii. Conserva una serie en gran parte articulada que incluye vértebras cervicales, del tronco, sacras y de la parte anterior de la cola, además de costillas y partes del esqueleto apendicular."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Tschopp and Mateus, 2016",
+                "url": "https://doi.org/10.21805/bzn.v73i1.a22",
+                "year": 2016
+              },
+              {
+                "label": "Brezinski and Kollar, 2008",
+                "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+                "year": 2008
+              },
+              {
+                "label": "Taylor, 2022",
+                "url": "https://doi.org/10.7717/peerj.12810",
+                "year": 2022
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "CM 94 is a second partial skeleton and the paratype of the species. Material from CM 94 and additional specimens contributed to the composite Carnegie mount.",
+              "es": "CM 94 es un segundo esqueleto parcial y el paratipo de la especie. Material de CM 94 y de otros especímenes contribuyó al montaje compuesto del Carnegie Museum."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Tschopp and Mateus, 2016",
+                "url": "https://doi.org/10.21805/bzn.v73i1.a22",
+                "year": 2016
+              },
+              {
+                "label": "Brezinski and Kollar, 2008",
+                "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+                "year": 2008
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Andrew Carnegie donated casts of the reconstructed skeleton to museums in Europe and Latin America, including the Museo de La Plata in Argentina.",
+              "es": "Andrew Carnegie donó réplicas del esqueleto reconstruido a museos de Europa y Latinoamérica, incluido el Museo de La Plata, en Argentina."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Otero and Gasparini, 2014",
+                "url": "https://doi.org/10.2992/007.082.0301",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "cm-84-preserved-backbone",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "Following the backbone of CM 84",
+              "es": "Recorrer la columna vertebral de CM 84"
+            },
+            "specimenLabel": {
+              "en": "CM 84, the holotype",
+              "es": "CM 84, el holotipo"
+            },
+            "zones": [
+              {
+                "zone": "neck",
+                "status": "partial",
+                "note": {
+                  "en": "A substantial series of neck vertebrae survives, with damage and distortion affecting some bones.",
+                  "es": "Se conserva una serie considerable de vértebras cervicales, aunque algunos huesos presentan daños y deformación."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "Back vertebrae, sacral vertebrae and ribs are documented.",
+                  "es": "Hay vértebras dorsales y sacras, así como costillas, documentadas."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "Vertebrae from the front of the tail are preserved.",
+                  "es": "Se conservan vértebras de la parte anterior de la cola."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "These entries describe observed skeletal regions of CM 84 documented by Tschopp and Mateus (2016) and Taylor (2022). The museum mount combines material from several individuals.",
+              "es": "Estas entradas describen regiones esqueléticas observadas de CM 84 y documentadas por Tschopp and Mateus (2016) y Taylor (2022). El montaje del museo combina material de varios individuos."
+            }
+          },
+          {
+            "id": "la-plata-replica",
+            "kind": "reveal_card",
+            "mode": "fun_fact",
+            "prompt": {
+              "en": "When did a copy reach an Argentine museum gallery?",
+              "es": "¿Cuándo llegó una réplica a una sala de museo argentina?"
+            },
+            "reveal": {
+              "en": "The Museo de La Plata mounted its Diplodocus cast in 1912. It was one of nine replicas donated by Andrew Carnegie.",
+              "es": "El Museo de La Plata montó su réplica de Diplodocus en 1912. Fue una de las nueve réplicas donadas por Andrew Carnegie."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Otero and Gasparini, 2014",
+                "url": "https://doi.org/10.2992/007.082.0301",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "Sheep Creek yielded two partial skeletons. The holotype preserves much of the backbone in connected sequence, along with ribs and elements of the limb skeleton.",
+          "es": "Sheep Creek proporcionó dos esqueletos parciales. El holotipo conserva gran parte de la columna vertebral en una secuencia conectada, además de costillas y elementos del esqueleto de las extremidades."
+        },
+        "reconstructedSummary": {
+          "en": "The Carnegie mount combines CM 84 with bones from CM 94 and other specimens. Its casts reproduce that composite arrangement. The living animal's precise posture and soft tissues require further interpretation.",
+          "es": "El montaje del Carnegie Museum combina CM 84 con huesos de CM 94 y otros especímenes. Sus réplicas reproducen esa composición. La postura precisa y los tejidos blandos del animal en vida requieren más interpretación."
+        },
+        "specimenIds": [
+          "cm-84",
+          "cm-94"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "cm-84",
+      "catalogNumber": "CM 84",
+      "speciesSlug": "diplodocus-carnegii",
+      "repository": "Carnegie Museum of Natural History, Pittsburgh, Pennsylvania, USA",
+      "localityLabel": {
+        "en": "Bone Quarry Draw, Sheep Creek, Albany County, Wyoming, USA",
+        "es": "Bone Quarry Draw, Sheep Creek, condado de Albany, Wyoming, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "preservedMaterial": {
+        "en": "A largely articulated partial skeleton with cervical, dorsal, sacral and anterior tail vertebrae, ribs and parts of the appendicular skeleton.",
+        "es": "Un esqueleto parcial en gran parte articulado, con vértebras cervicales, dorsales, sacras y de la parte anterior de la cola, costillas y partes del esqueleto apendicular."
+      },
+      "reconstructedNote": {
+        "en": "The Carnegie display supplements this individual with material from CM 94 and other specimens. Some neck vertebrae are distorted, and the completeness of the original neck series remains uncertain.",
+        "es": "La exhibición del Carnegie Museum complementa este individuo con material de CM 94 y otros especímenes. Algunas vértebras cervicales están deformadas, y la integridad de la serie cervical original sigue siendo incierta."
+      },
+      "revealsNote": {
+        "en": "The holotype anchors the species name and preserves much of the vertebral sequence used to investigate body proportions and neck mechanics.",
+        "es": "El holotipo sirve de referencia para el nombre de la especie y conserva gran parte de la secuencia vertebral utilizada para investigar las proporciones corporales y la mecánica del cuello."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Published descriptions identify CM 84 as the holotype and document its preserved skeletal regions. The quarry study places it in the Brushy Basin Member at Sheep Creek. Taylor assessed the preservation of its neck vertebrae.",
+          "es": "Las descripciones publicadas identifican CM 84 como holotipo y documentan las regiones esqueléticas conservadas. El estudio de la cantera lo ubica en el Miembro Brushy Basin de Sheep Creek. Taylor evaluó la preservación de sus vértebras cervicales."
+        },
+        "citations": [
+          {
+            "label": "Tschopp and Mateus, 2016",
+            "url": "https://doi.org/10.21805/bzn.v73i1.a22",
+            "year": 2016
+          },
+          {
+            "label": "Brezinski and Kollar, 2008",
+            "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+            "year": 2008
+          },
+          {
+            "label": "Christian, 2002",
+            "url": "https://doi.org/10.5194/fr-5-271-2002",
+            "year": 2002
+          },
+          {
+            "label": "Taylor, 2022",
+            "url": "https://doi.org/10.7717/peerj.12810",
+            "year": 2022
+          },
+          {
+            "label": "Paleobiology Database, 18803",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "The three database entries for C.M. No. 84 are consolidated under one catalog number. The age range is a broad database assignment rather than a precise date for the skeleton.",
+          "es": "Las tres entradas de la base de datos para C.M. No. 84 se consolidan bajo un mismo número de catálogo. El intervalo de edad es una asignación amplia de la base de datos, no una fecha precisa para el esqueleto."
+        }
+      }
+    },
+    {
+      "id": "cm-94",
+      "catalogNumber": "CM 94",
+      "speciesSlug": "diplodocus-carnegii",
+      "repository": "Carnegie Museum of Natural History, Pittsburgh, Pennsylvania, USA",
+      "localityLabel": {
+        "en": "Bone Quarry Draw, Sheep Creek, Albany County, Wyoming, USA",
+        "es": "Bone Quarry Draw, Sheep Creek, condado de Albany, Wyoming, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "preservedMaterial": {
+        "en": "A second partial skeleton of Diplodocus carnegii from the Sheep Creek quarry deposits.",
+        "es": "Un segundo esqueleto parcial de Diplodocus carnegii procedente de los depósitos de la cantera de Sheep Creek."
+      },
+      "reconstructedNote": {
+        "en": "Some material from this individual supplemented the holotype in the Carnegie reconstruction. The composite display cannot serve as a complete inventory of CM 94.",
+        "es": "Parte del material de este individuo complementó el holotipo en la reconstrucción del Carnegie Museum. La exhibición compuesta no puede considerarse un inventario completo de CM 94."
+      },
+      "revealsNote": {
+        "en": "This paratype provides a second individual for anatomical comparison and documents the species in the same fossil-bearing succession as CM 84.",
+        "es": "Este paratipo aporta un segundo individuo para la comparación anatómica y documenta la especie en la misma sucesión fosilífera que CM 84."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The quarry study documents a second partial skeleton, and the published nomenclatural account identifies CM 94 as the paratype and a contributor to the Carnegie mount.",
+          "es": "El estudio de la cantera documenta un segundo esqueleto parcial, y el informe nomenclatural publicado identifica CM 94 como paratipo y como contribuyente al montaje del Carnegie Museum."
+        },
+        "citations": [
+          {
+            "label": "Brezinski and Kollar, 2008",
+            "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+            "year": 2008
+          },
+          {
+            "label": "Tschopp and Mateus, 2016",
+            "url": "https://doi.org/10.21805/bzn.v73i1.a22",
+            "year": 2016
+          },
+          {
+            "label": "Paleobiology Database, 18806",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "Three database entries are consolidated as one catalogued individual. The age interval follows the broad stratigraphic assignment for the shared collection.",
+          "es": "Tres entradas de la base de datos se consolidan como un solo individuo catalogado. El intervalo de edad sigue la asignación estratigráfica amplia de la colección compartida."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "diplodocus-carnegii-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/diplodocus-carnegii.webp",
+      "alt": {
+        "en": "Diplodocus carnegii walking left across a sunlit braided floodplain terrace with low ferns, horsetails, cycads, and distant flat-topped sandstone bluffs.",
+        "es": "Diplodocus carnegii caminando hacia la izquierda sobre una terraza aluvial soleada con canales trenzados, helechos bajos, equisetos, cícadas y mesetas de arenisca al fondo."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "The scene keeps the walking stride, pale flank stripes, low midline spines, and curled tail tip. Braided pools and sandstone bluffs evoke an imagined Morrison floodplain.",
+        "es": "La escena conserva la zancada, las franjas pálidas del costado, las espinas bajas del lomo y la punta curva de la cola. Los cauces trenzados y las mesetas evocan una llanura imaginada de Morrison."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Original paleoart by Fred Wierum · Diplodocus carnegii.jpg (CC BY-SA 4.0).",
+          "es": "Paleoarte original de Fred Wierum · Diplodocus carnegii.jpg (CC BY-SA 4.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI (Nano Banana) to repaint the animal and place it in a fresh Morrison Basin floodplain setting. The source is shown in WebP (resized to 1600 px wide). CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA (Nano Banana) para reinterpretar el animal y situarlo en una llanura aluvial original de la Cuenca de Morrison. El original se presenta en WebP (redimensionado a 1600 px de ancho). CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The pose, stripes, and dermal spines follow Fred Wierum’s reconstruction. The setting reflects the semi-arid seasonal floodplain and shallow ephemeral lake deposits documented for the Morrison Formation. The adaptation has not been independently peer-reviewed.",
+          "es": "La postura, las franjas y las espinas dérmicas siguen la reconstrucción de Fred Wierum. El entorno refleja la llanura estacional semiárida y los depósitos de lago efímero documentados en la Formación Morrison. La adaptación no se ha revisado por pares de forma independiente."
+        },
+        "citations": [
+          {
+            "label": "Brezinski and Kollar, 2008",
+            "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+            "year": 2008
+          },
+          {
+            "label": "Fred Wierum · Diplodocus carnegii.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg"
+          }
+        ],
+        "notes": {
+          "en": "Coloration, flank striping, and the continuous row of dorsal and caudal dermal spines are artistic reconstructions rather than features preserved on CM 84. The painted belly reads slightly fuller than in the source drawing.",
+          "es": "La coloración, las franjas del costado y la hilera continua de espinas dérmicas dorsales y caudales son reconstrucciones artísticas, no rasgos conservados en CM 84. El vientre pintado se ve ligeramente más lleno que en el dibujo original."
+        }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/diplodocus-carnegii.webp",
+        "alt": {
+          "en": "Diplodocus carnegii facing left with a long sweeping neck, pale flank stripes, low dorsal spines, and a curled tail tip.",
+          "es": "Diplodocus carnegii de perfil hacia la izquierda con el cuello largo, franjas pálidas en el costado, espinas dorsales bajas y la punta de la cola curvada."
+        },
+        "artist": "Fred Wierum",
+        "title": "Diplodocus carnegii.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+      }
+    },
+    {
+      "id": "diplodocus-carnegii-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/diplodocus-carnegii.svg",
+      "alt": {
+        "en": "Side profile of Diplodocus carnegii.",
+        "es": "Perfil lateral de Diplodocus carnegii."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creator": "Scott Hartman",
+        "sourceUrl": "https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Scott Hartman via PhyloPic (CC BY 3.0).",
+          "es": "Scott Hartman vía PhyloPic (CC BY 3.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "XML prolog and metadata stripped; recolored for display.",
+          "es": "Se eliminaron la cabecera XML y los metadatos; se cambió el color para su visualización."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Diplodocus carnegii. Posture, neck angle, and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Diplodocus carnegii. La postura, el ángulo del cuello y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Diplodocus carnegii · Scott Hartman",
+            "url": "https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b"
+          },
+          {
+            "label": "Taylor et al., 2025 (fig. 13)",
+            "url": "https://doi.org/10.2992/007.091.0104",
+            "year": 2025
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/diplodocus-carnegii"
+}

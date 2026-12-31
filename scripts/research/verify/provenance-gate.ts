@@ -21,6 +21,13 @@ export interface ProvenanceGateOptions {
     | ReadonlyMap<string, 'species' | 'genus'>
     | Readonly<Record<string, 'species' | 'genus'>>;
   evidence?: VerificationEvidenceBundle;
+  dossierSources?: ReadonlyArray<{
+    url: string;
+    doi?: string | null;
+    provider?: string;
+    retrievedContentLevel?: string;
+    extractedCharCount?: number;
+  }>;
   groundedSourceUrls?: readonly string[];
   resolvedDois?: readonly string[] | ReadonlySet<string>;
   unresolvedDois?: readonly string[] | ReadonlySet<string>;
@@ -60,6 +67,30 @@ function isValidPersistentHttpsUrl(rawUrl: string): boolean {
 function isDoiOrgUrl(rawUrl: string): boolean {
   return /^https?:\/\/(?:dx\.)?doi\.org\//i.test(rawUrl.trim());
 }
+
+function isAccessBlockedStatus(status: number | null | undefined): boolean {
+  return status === 401 || status === 402 || status === 403 || status === 451;
+}
+
+function schemeAgnosticUrlKey(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    let hostname = parsed.hostname.toLowerCase();
+    if (hostname === 'dx.doi.org') {
+      hostname = 'doi.org';
+    }
+    const port = parsed.port ? `:${parsed.port}` : '';
+    const pathname =
+      parsed.pathname.length > 1 && parsed.pathname.endsWith('/')
+        ? parsed.pathname.slice(0, -1)
+        : parsed.pathname;
+    return `${hostname}${port}${pathname}${parsed.search}`;
+  } catch {
+    return rawUrl.trim().replace(/^https?:\/\//i, '');
+  }
+}
+
+const AUTHORITATIVE_DOSSIER_PROVIDERS = new Set(['openalex', 'crossref', 'europepmc']);
 
 function isTransientAccessFailure(
   status: number | null | undefined,
@@ -241,8 +272,19 @@ export function runProvenanceGate(
   );
   const primaryCheckByUrl = new Map<
     string,
-    { resolved: boolean; status: number | null; errorReason?: string }
+    { resolved: boolean; status: number | null; errorReason?: string; finalUrl?: string | null }
   >();
+  const backedDossierUrlKeys = new Set<string>();
+  for (const src of options.dossierSources ?? []) {
+    const provider = src.provider?.toLowerCase();
+    const hasContent =
+      src.retrievedContentLevel === 'abstract' ||
+      src.retrievedContentLevel === 'full_text' ||
+      (src.extractedCharCount ?? 0) > 0;
+    if (provider && AUTHORITATIVE_DOSSIER_PROVIDERS.has(provider) && hasContent && src.url) {
+      backedDossierUrlKeys.add(schemeAgnosticUrlKey(src.url));
+    }
+  }
   const lookupCitation = citationLookup(options.evidence);
 
   if (options.evidence) {
@@ -258,12 +300,14 @@ export function runProvenanceGate(
         resolved: check.resolved,
         status: check.status,
         errorReason: check.errorReason,
+        finalUrl: check.finalUrl,
       });
       if (check.finalUrl) {
         primaryCheckByUrl.set(normalizeUrlForMatch(check.finalUrl), {
           resolved: check.resolved,
           status: check.status,
           errorReason: check.errorReason,
+          finalUrl: check.finalUrl,
         });
       }
     }
@@ -329,12 +373,36 @@ export function runProvenanceGate(
         } else {
           const primaryCheck = primaryCheckByUrl.get(normalizeUrlForMatch(rawUrl));
           if (primaryCheck && !primaryCheck.resolved) {
-            citationOk = false;
-            if (isTransientAccessFailure(primaryCheck.status, primaryCheck.errorReason)) {
-              isTransientFailure = true;
-              failureReason = `[transient_access_failure] Temporary source-access failure (not fabricated provenance) for citation URL "${rawUrl}" at ${cit.location} (${primaryCheck.errorReason ?? `HTTP ${primaryCheck.status ?? 'unknown'}`}).`;
+            if (isAccessBlockedStatus(primaryCheck.status)) {
+              const doiVerified = Boolean(
+                extractedDoi && resolvedDoiSet.has(extractedDoi.toLowerCase())
+              );
+              const dossierBacked =
+                !extractedDoi &&
+                (backedDossierUrlKeys.has(schemeAgnosticUrlKey(rawUrl)) ||
+                  (primaryCheck.finalUrl
+                    ? backedDossierUrlKeys.has(schemeAgnosticUrlKey(primaryCheck.finalUrl))
+                    : false));
+              if (doiVerified) {
+                notes.push(
+                  `[access_blocked_doi_resolved] Landing URL "${rawUrl}" at ${cit.location} returned HTTP ${primaryCheck.status}; citation kept because DOI "${extractedDoi}" resolved independently.`
+                );
+              } else if (dossierBacked) {
+                notes.push(
+                  `[access_blocked_dossier_backed] Citation URL "${rawUrl}" at ${cit.location} returned HTTP ${primaryCheck.status}; citation kept because it matches an ingested authoritative dossier source with excerpt content.`
+                );
+              } else {
+                citationOk = false;
+                failureReason = `Citation URL "${rawUrl}" at ${cit.location} failed primary fetch verification (${primaryCheck.errorReason ?? 'unreachable'}).`;
+              }
             } else {
-              failureReason = `Citation URL "${rawUrl}" at ${cit.location} failed primary fetch verification (${primaryCheck.errorReason ?? 'unreachable'}).`;
+              citationOk = false;
+              if (isTransientAccessFailure(primaryCheck.status, primaryCheck.errorReason)) {
+                isTransientFailure = true;
+                failureReason = `[transient_access_failure] Temporary source-access failure (not fabricated provenance) for citation URL "${rawUrl}" at ${cit.location} (${primaryCheck.errorReason ?? `HTTP ${primaryCheck.status ?? 'unknown'}`}).`;
+              } else {
+                failureReason = `Citation URL "${rawUrl}" at ${cit.location} failed primary fetch verification (${primaryCheck.errorReason ?? 'unreachable'}).`;
+              }
             }
           }
         }

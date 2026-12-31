@@ -15,13 +15,14 @@ The [map builder](scripts/paleomap/build_paleomap.py) records the transformation
 
 Each story pairs an [AI-generated adaptation](public/media/species) with [source paleoart](public/media/originals) converted to WebP and sometimes reduced in size. The paintings follow the source poses and proportions, with new brushwork, surface details, colors, lighting and imagined habitats. Anatomy may have shifted. The artists created the source works. No endorsement or scientific approval is implied.
 
-All seven other paintings also used Evofera’s [painted Stegosaurus](public/media/species/stegosaurus-stenops.webp) after Fred Wierum as a style reference. When sharing an adaptation, credit Evofera and the corresponding artist and contributors below, include the Stegosaurus credit where applicable, link the sources and licenses, and describe any further changes.
+All eight other paintings also used Evofera’s [painted Stegosaurus](public/media/species/stegosaurus-stenops.webp) after Fred Wierum as a style reference. When sharing an adaptation, credit Evofera and the corresponding artist and contributors below, include the Stegosaurus credit where applicable, link the sources and licenses, and describe any further changes.
 
 Evofera offers its copyrightable contributions to the adaptations, if any, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Original rights and notices remain in effect. The source licenses below apply to the source artwork. See the [illustration guide](docs/illustrations.md) for review and correction procedures.
 
 | Species | Artist and Commons source | Source license | Revisions and notes |
 | --- | --- | --- | --- |
 | *Stegosaurus stenops* | Fred Wierum, [Stegosaurus stenops Life Reconstruction.png](https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Wierum revised the head based on the specimen “Sophie”. |
+| *Diplodocus carnegii* | Fred Wierum, [Diplodocus carnegii.jpg](https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Wierum added tail spikes, lighting and shading. A later crop by Monsieur X was reverted by PaleoGeekSquared. |
 | *Ankylosaurus magniventris* | Emily Willoughby (Ferahgo the Assassin), [Ankylosaurus magniventris reconstruction.png](https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | FunkMonk revised the head and armor. Evofera used the existing 1600 × 724 WebP conversion. |
 | *Triceratops horridus* | TotalDino, [Triceratops TD.png](https://commons.wikimedia.org/wiki/File:Triceratops_TD.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | No additional changes recorded. |
 | *Edmontosaurus annectens* | Connor Ashbridge, [Edmontosaurus annectens.png](https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | No additional changes recorded. |
@@ -56,7 +57,7 @@ The six [design mockups](docs/evofera/README.md) are separate generated concepts
 
 ## Silhouettes
 
-Seven profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on Wikimedia Commons into the public domain. Evofera isolated the dinosaur from that chart, recolors profiles and mirrors right-facing animals for comparison.
+Eight profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on Wikimedia Commons into the public domain. Evofera isolated the dinosaur from that chart, recolors profiles and mirrors right-facing animals for comparison.
 
 - [*Eoraptor lunensis*](https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg) by Slate Weasel · [Public domain](https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg#Licensing)
 - [*Herrerasaurus ischigualastensis*](https://www.phylopic.org/images/3f609fbb-2cae-4e32-aa59-43d2cf6a8446) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
@@ -66,6 +67,7 @@ Seven profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on
 - [*Ankylosaurus magniventris*](https://www.phylopic.org/images/8a8a2525-e97d-4505-8085-7958f8d36137) by Itai Fein · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - [*Allosaurus fragilis*](https://www.phylopic.org/images/77061207-c2e3-4c0c-bcba-9e78cde9807d) by Will Toosey · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [*Stegosaurus stenops*](https://www.phylopic.org/images/95778172-ab3b-49a5-8f41-52a8db03a832) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [*Diplodocus carnegii*](https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
 ## Modern maps
 

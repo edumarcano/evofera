@@ -273,6 +273,25 @@ test('gallery evidence never resizes siblings', async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+test('Diplodocus keeps its calibrated span and readable ruler in both views', async ({ page }) => {
+  await page.goto('/species/diplodocus-carnegii');
+  const story = page.getByRole('region', { name: 'How big was Diplodocus?' });
+  await expect(story.getByRole('button', { name: /Person/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(story).toContainText('24.9 m');
+  await story.getByText('Scale & credits').click();
+  await expect(story.getByRole('link', { name: /Taylor et al/ })).toHaveAttribute('href', /#attachment_23576$/);
+
+  if (test.info().project.name === 'mobile-touch') await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/ecosystems/morrison-basin?locale=es&compare=diplodocus-carnegii,stegosaurus-stenops');
+  const pair = page.getByRole('region', { name: 'A la misma escala' });
+  await expect(pair).toContainText('24,9 m');
+  await pair.getByRole('button', { name: 'Superponer' }).click();
+  await expect(pair.locator('image')).toHaveCount(2);
+  await page.evaluate(() => document.fonts.ready);
+  const tick = pair.getByText('24', { exact: true });
+  expect(await tick.evaluate(el => el.clientHeight <= parseFloat(getComputedStyle(el).lineHeight))).toBe(true);
+});
+
 test('invalid comparison links recover to the dated gallery', async ({ page }) => {
   const path = '/ecosystems/morrison-basin?locale=es&compare=';
   for (const value of [

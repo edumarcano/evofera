@@ -114,7 +114,7 @@ export function SpeciesScale({ animals, locale, registry }: Props) {
         </svg>
         <div className="relative mt-1 h-5 text-xs tabular-nums text-[#405b54]">
           {ticks.filter(tick => tick % step === 0).map(tick => (
-            <span key={tick} className="absolute -translate-x-1/2" style={{ left: `${100 * (margin + tick) / width}%` }}>{tick}</span>
+            <span key={tick} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${100 * (margin + tick) / width}%` }}>{tick}</span>
           ))}
         </div>
       </div>
@@ -126,7 +126,7 @@ export function SpeciesScale({ animals, locale, registry }: Props) {
           {rows.map(({ asset, name, profile }) => (
             <div className="my-3 border-t border-[#275653]/20 pt-3 text-sm" key={asset.id}>
               <p><i>{name}</i> · {resolveText(profile.note, locale)}</p>
-              <a className="inline-flex min-h-11 items-center underline" href={`https://www.skeletaldrawing.com/${profile.reference}/`}>{copy.reference} · Scott Hartman</a>
+              <a className="inline-flex min-h-11 items-center underline" href={profile.reference.url}>{copy.reference} · {profile.reference.credit}</a>
               <ArtworkCredits asset={asset} locale={locale} />
             </div>
           ))}
