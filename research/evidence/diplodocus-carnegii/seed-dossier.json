@@ -1,0 +1,798 @@
+{
+  "speciesSlug": "diplodocus-carnegii",
+  "binomialName": "Diplodocus carnegii",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=4/4).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 4,
+    "paleoCoordTotalCount": 4,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 4,
+    "reasons": [
+      "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=4/4)."
+    ]
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "150350",
+      "collectionNo": "13352",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "paleoLonLat": [
+        -53.14,
+        38.09
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=150350&show=coords,loc,strat,ages,ref",
+      "notes": "J. B. Hatcher. 1901. Some new and little known fossil vertebrates. Annals of Carnegie Museum 1(1):128-144"
+    },
+    {
+      "id": "405147",
+      "collectionNo": "38872",
+      "localityName": "Sandoval, New Mexico, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.77,
+        35.563
+      ],
+      "paleoLonLat": [
+        -59.96,
+        31.84
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=405147&show=coords,loc,strat,ages,ref",
+      "notes": "A. P. Hunt and S. G. Lucas. 1993. Jurassic vertebrates of New Mexico. New Mexico Museum of Natural History and Science Bulletin 2:71-75"
+    },
+    {
+      "id": "557969",
+      "collectionNo": "57897",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "paleoLonLat": [
+        -53.14,
+        38.09
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=557969&show=coords,loc,strat,ages,ref",
+      "notes": "J. B. Hatcher. 1901. Diplodocus Marsh; its osteology, taxonomy, and probate habits, with a restoration of the skeleton. Memoirs of the Carnegie Museum 1:1-63"
+    },
+    {
+      "id": "1633468",
+      "collectionNo": "231553",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.946,
+        41.908
+      ],
+      "paleoLonLat": [
+        -53.22,
+        37.85
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1633468&show=coords,loc,strat,ages,ref",
+      "notes": "C. E. Turner and F. Peterson. 1999. Biostratigraphy of dinosaurs in the Upper Jurassic Morrison Formation of the Western Interior, U.S.A.  In D. D. Gillette (ed.), Vertebrate Paleontology in Utah, Utah Geological Survey Miscellaneous Publication 99-1:77-114"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "18803",
+      "catalogNumber": "C.M. No. 84",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "scapula"
+    },
+    {
+      "specimenId": "18804",
+      "catalogNumber": "C.M. No. 84",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18804&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18804&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "coracoid"
+    },
+    {
+      "specimenId": "18805",
+      "catalogNumber": "C.M. No. 84",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18805&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18805&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "18806",
+      "catalogNumber": "CM 94",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "18807",
+      "catalogNumber": "CM 94",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18807&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18807&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia"
+    },
+    {
+      "specimenId": "18808",
+      "catalogNumber": "CM 94",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.916,
+        42.152
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18808&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18808&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula"
+    }
+  ],
+  "sources": [
+    {
+      "id": "the-history-of-the-cast-skeleton-of-diplodocus-carnegii-hatcher-",
+      "title": "The History of the Cast Skeleton of Diplodocus carnegii Hatcher, 1901, at the Museo De La Plata, Argentina",
+      "url": "https://doi.org/10.2992/007.082.0301",
+      "doi": "10.2992/007.082.0301",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "c971a304ffcf67814858a1c505c3c585187ff48e1dda227ee20ac7ebfef64b09",
+      "extractedCharCount": 716,
+      "excerpt": "Diplodocus carnegii Hatcher, 1901, is a sauropod dinosaur that was originally recovered in the late 19th century in the Upper Jurassic of North America. The large amount of bones recovered permitted the reconstruction of the original skeleton at the Carnegie Museum in Pittsburgh, Pennsylvania, United States of America. A series of casts of the specimen were made and donated by Andrew Carnegie to different countries in Europe and Latin America. The cast of D. carnegii mounted in 1912 at the Museo de La Plata was one of the nine replicas donated by Carnegie. The history of the discovery, the trip to Argentina by Carnegie Museum personnel, and the mounting of the cast skeleton are related in this contribution."
+    },
+    {
+      "id": "geology-of-the-carnegie-museum-dinosaur-quarry-site-of-diplodocu",
+      "title": "Geology Of the Carnegie Museum Dinosaur Quarry Site Of Diplodocus carnegii, Sheep Creek, Wyoming",
+      "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+      "doi": "10.2992/0097-4463-77.2.243",
+      "year": 2008,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1856,
+      "excerpt": "The holotype of Diplodocus carnegii Hatcher, 1901, consists of a partial skeleton (CM 84) that was recovered, along with a second partial skeleton of the same species (CM 94), from the upper 10 m of the Talking Rock facies of the Brushy Basin Member of the Morrison Formation exposed along Bone Quarry Draw, a tributary of Sheep Creek in Albany County, Wyoming. A composite measured section of the stratigraphic interval exposed adjacent to the quarry indicates that the Brushy Basin Member in this area is a stacked succession of lithofacies consisting of hackly, greenish gray, calcareous mudstone and greenish brown, dense, fine-grained limestone. The more erosion resistant limestone layers can be traced over many hundreds of meters. Thus, these strata do not appear to represent a highly localized deposit such as a stream channel, oxbow lake, or backwater pond. The Sheep Creek succession is interpreted as representing a clastic-dominated lake where high turbidity and sediment influx produced deposition of calcareous mudstone. During drier periods the lake's turbidity decreased and limestone and dolomite precipitation replaced mud deposition. Microkarsting at the top of some limestone/dolomite layers suggests subaerial deposition may have prevailed during these dry episodes. The quarry of D. carnegii was excavated within the top strata of one of the numerous intervals of hackly, greenish gray, calcareous mudstone that represent an ephemeral freshwater lake. The quarry strata are directly overlain by 0.3 m of dolomite-capped limestone that was deposited shortly after interment..."
+    },
+    {
+      "id": "the-colossal-stranger-a-cultural-history-of-diplodocus-carnegii",
+      "title": "The Colossal Stranger: A Cultural History of Diplodocus carnegii",
+      "url": "https://research.rug.nl/en/publications/8e18eaa8-5929-4d40-a3a4-439afbb20392",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 1999,
+      "excerpt": "Museums present their cultural treasures as tangible proof of historical events; robust sources of scientific knowledge and transparent cultural images for the public to identify with. Natural history museums show their fossil relics as incomplete but uncomplicated witnesses of life’s past. But the way in which “the” dinosaur was established as a cultural point of reference in continental Europe is surprisingly recent and rather turbulent. It largely came about as a consequence of a series of donations made by the Scottish-American tycoon Andrew Carnegie to European potentates. Between 1905 and 1913, seven plaster copies of his 27-meter-long Diplodocus carnegii were mounted in as many natural history museums on the European mainland; an eighth in Argentina, but all in the image of the original fossil skeleton in Pittsburgh, Carnegie’s base of operations. By that time, Carnegie had already asserted himself as a philanthropist with the ambition of establishing a world-wide system of legal arbitration to prevent international conflict. As a self-made man, he was convinced that personal relations between him and kings, emperors and presidents were the most effective way of getting the result he longed for. The impressive scientific, evocative donations were to expedite the wealthy industrialist’s working relationship with foreign heads of state. The first Diplodocus donation came about after a chance visit by King Edward VII. But soon Carnegie’s museum director, William Holland, convinced him to distribute more plaster dinosaurs as part of an elaborate diplomatic scheme expl..."
+    },
+    {
+      "id": "neck-posture-and-overall-body-design-in-sauropods",
+      "title": "Neck posture and overall body design in sauropods",
+      "url": "https://doi.org/10.5194/fr-5-271-2002",
+      "doi": "10.5194/fr-5-271-2002",
+      "year": 2002,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "0f66b261c26ae52123fb01dbce218c649a6c0c843ce0475cb2c90d940a244f18",
+      "extractedCharCount": 47269,
+      "excerpt": "[chars 167–664] Abstract\nThe stress on the intervertebral discs in the necks of Brachiosaurus brancai, Diplodocus carnegii, and Dicraeosaurus hanse-\nmanni are calculated for various hypothetical neck postures. Assuming similar safety factors along the neck and a predomi-\nnance of static or quasistatic forces, neck postures in which the stress is not more or less constant along the neck are rejected.\nThe necks of two large and long-necked recent mammals, Giraffa camelopardalis and Camelus sp., are examined in\n...\n[chars 1136–1571] in Diplodocus carnegii.\nTherefore, Brachiosaurus brancai appears to have been an extremely specialised high browser, whereas in Diplodocus carnegii\nand in Dicraeosaurus hansemanni the Iong neck permitted a large feeding volume. The contrast in neck posture is reflected in\nthe overall body design, especially in tail and limb length.\nKey words: dinosaurs, sauropods, neck posture, biomechanics, functional morphology, feeding, ecology.\n...\n[chars 4277–4723] longer compared to the\nneck in Dicraeosaurus. In most sauropods, the\nforelimbs are shorter than the hindlimbs,\nwhereas in Diplodocus and Dicraeosaurus, fore-\nlimb length is about 2/3 of hindlimb length. By\ncontrast, in Brachiosaurus the forelimbs are\nlonger than the hindlimbs. It seems reasonable\nto assume that these differences in the overall\nbody design among sauropods reflect ecological\ndifferences, especially in the feeding strategy.\nNeck\n...\n[chars 11477–11919] if\nthe necessary data on segment masses, lever\narms and surface areas are biased by high sys-\ntematic errors (Christian & Preuschoft..."
+    },
+    {
+      "id": "comment-case-3700-a-statement-against-the-proposed-designation-o",
+      "title": "Comment (Case 3700) — A statement against the proposed designation of Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda)",
+      "url": "https://www.biodiversitylibrary.org/part/378422",
+      "doi": "10.21805/bzn.v73i2.a14",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of zoological nomenclature, 2017): Comment (Case 3700) — A statement against the proposed designation of Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda)."
+    },
+    {
+      "id": "comment-case-3700-opposition-against-the-proposed-designation-of",
+      "title": "Comment (Case 3700) — Opposition against the proposed designation of Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda)",
+      "url": "https://doi.org/10.21805/bzn.v74.a014",
+      "doi": "10.21805/bzn.v74.a014",
+      "year": 2017,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of Zoological Nomenclature, 2017): Comment (Case 3700) — Opposition against the proposed designation of Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda)."
+    },
+    {
+      "id": "comment-case-3700-support-for-designating-diplodocus-carnegii-ha",
+      "title": "Comment (Case 3700) — Support for designating Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda)",
+      "url": "https://doi.org/10.21805/bzn.v73i2.a13",
+      "doi": "10.21805/bzn.v73i2.a13",
+      "year": 2017,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of Zoological Nomenclature, 2017): Comment (Case 3700) — Support for designating Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda)."
+    },
+    {
+      "id": "comment-case-3700-on-the-proposed-designation-of-diplodocus-carn",
+      "title": "Comment (Case 3700) — On the proposed designation of Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda): application should be rejected based on new data",
+      "url": "https://doi.org/10.21805/bzn.v73i2.a15",
+      "doi": "10.21805/bzn.v73i2.a15",
+      "year": 2017,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of Zoological Nomenclature, 2017): Comment (Case 3700) — On the proposed designation of Diplodocus carnegii Hatcher, 1901 as the type species of Diplodocus Marsh, 1878 (Dinosauria, Sauropoda): application should be rejected based on new data."
+    },
+    {
+      "id": "walking-around-the-mounted-skeleton-of-diplodocus-carnegii",
+      "title": "Walking around the mounted skeleton of Diplodocus carnegii",
+      "url": "https://doi.org/10.59350/paf2j-70987",
+      "doi": "10.59350/paf2j-70987",
+      "year": 2019,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 437,
+      "excerpt": "This is what it's like. The lack of narration is deliberate. We have other videos, which we'll post at other times, with lots of yap. This one is just for reference, in case later on we need to know what the ischia look like in posterior view, or how the scapulocoracoid is curved, or whatever. The Apatosaurus louisae walk-around video will be up in the near future. And a similar thing for both skeletons from the second floor balcony."
+    },
+    {
+      "id": "historia-de-diplodocus-carnegii-del-mncn-primer-esqueleto-de-din",
+      "title": "Historia de Diplodocus carnegii del MNCN: primer esqueleto de dinosaurio montado en la Península Ibérica",
+      "url": "https://doi.org/10.7203/sjp.24.2.20352",
+      "doi": "10.7203/sjp.24.2.20352",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "229c7a1796133d7067f3b5fcb9d13c611cf44a094c7ed76685c2419836f02a6c",
+      "extractedCharCount": 62708,
+      "excerpt": "[chars 987–1486] ABSTRACT\nThe arrival of a replica of the famous skeleton of Diplodocus donated by Andrew Carnegie to the Museo Nacio-\nnal de Ciencias Naturales (Madrid) took place almost a century ago. It constitutes the first and unique skeleton\nof dinosaur assembled until the eighties of the past century in the Iberian Peninsula. This fact, the circumstances\nthat surrounded their accomplishment, transports and installation, as well as the social and political repercussion\nthat it had at the time, is detailed\n...\n[chars 452–898] Universidad Autónoma\nde Madrid. C/ Darwin, 2. 28049 Cantoblanco, Madrid, España.\n3 Museo Nacional de Ciencias Naturales-CSIC. C/ José Gutiérrez Abascal, 2.\n28006 Madrid, España. E. mail: mcnsc2b@mncn.csic.es\nPérez García, A. & Sánchez Chillón, B. 2009. Historia de Diplodocus carnegii del MNCN: primer esqueleto de\ndinosaurio montado en la Península Ibérica. [History of Diplodocus carnegii of the MNCN: first assembled di-\nnosaur skeleton in the\n...\n[chars 2709–3158] y la sociedad.\nPalabras clave: Paleontología, Diplodocus, prensa española, repercusión política y social, Museo Nacional\nde Ciencias Naturales (MNCN).\nINTRODUCCIÓN Y OBJETIVOS\nEl esqueleto de Diplodocus carnegii Hatcher, 1901 de\nla Colección de Paleontología de Vertebrados del Museo\nNacional de Ciencias Naturales (Madrid), cuyo número de\ncatálogo es MNCN 63731, es una réplica del esqueleto co-\nnocido como “Dippy” perteneciente al Carnegie Museum\n...\n[chars 31509–31959] el segundo por la izquierda a un jovencísimo José Royo y Gómez,\nen el centro, con la bata, Eduardo Hernández-Pacheco..."
+    },
+    {
+      "id": "diplodocus-carnegii-cervicals-from-hatcher-1901",
+      "title": "Diplodocus carnegii cervicals, from Hatcher (1901)",
+      "url": "https://doi.org/10.59350/prgyk-vzg71",
+      "doi": "10.59350/prgyk-vzg71",
+      "year": 2013,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 330,
+      "excerpt": "Here are cervical vertebrae 2-15 of Diplodocus carnegii in right lateral view, from Hatcher (1901: plate 3). Click to embiggen, and then just gaze in wonder for a while. Wouldn't that look smashing, printed, framed, and hanging on the wall? I wonder if I will ever stop finding new interesting things to think about in this image."
+    },
+    {
+      "id": "my-comment-in-support-of-the-diplodocus-carnegii-iczn-petition",
+      "title": "My comment in support of the Diplodocus carnegii ICZN petition",
+      "url": "https://doi.org/10.59350/6pyvx-92v72",
+      "doi": "10.59350/6pyvx-92v72",
+      "year": 2016,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 430,
+      "excerpt": "If you keep an eye on the wacky world of zoological nomenclature, you'll know that earlier this year Emanuel Tschopp and Octávio Mateus published a petition to the International Commission on Zoological Nomemclature, asking them to establish Diplodocus carnegii , represented by the ubiquitous and nearly complete skeleton CM 84, as the type species of Diplodocus . That is because Marsh's (1878) type species, YPM 1920, is a pair"
+    },
+    {
+      "id": "case-3700-diplodocus-marsh-1878-dinosauria-sauropoda-proposed-de",
+      "title": "Case 3700 Diplodocus Marsh, 1878 (Dinosauria, Sauropoda): proposed designation of D. carnegii Hatcher, 1901 as the type species",
+      "url": "https://doi.org/10.21805/bzn.v73i1.a22",
+      "doi": "10.21805/bzn.v73i1.a22",
+      "year": 2016,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of Zoological Nomenclature, 2016): Case 3700 Diplodocus Marsh, 1878 (Dinosauria, Sauropoda): proposed designation of D. carnegii Hatcher, 1901 as the type species."
+    },
+    {
+      "id": "diplodocus-carnegii",
+      "title": "DIPLODOCUS CARNEGII",
+      "url": "https://doi.org/10.2307/j.ctv1tgx04n.5",
+      "doi": "10.2307/j.ctv1tgx04n.5",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (University of Pittsburgh Press eBooks, 2021): DIPLODOCUS CARNEGII."
+    },
+    {
+      "id": "el-largo-viaje-al-plata-del-diplodocus-carnegii",
+      "title": "El largo viaje al Plata del Diplodocus carnegii",
+      "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=5605382",
+      "year": 1999,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 269,
+      "excerpt": "En 1912 el millonario Andrew Carnegie donó al Museo de Ciencia Naturales de la Plata un ejemplar de una reproducción en serie del dinosaurio Diplodocus carnegii, que daba testimonio de la estrecha colaboración entre la investigación científica y ola iniciativa privada."
+    },
+    {
+      "id": "il-centenario-del-diplodocus-carnegii-bologna-1909-2009",
+      "title": "Il centenario del Diplodocus carnegii Bologna, 1909-2009",
+      "url": "http://hdl.handle.net/11585/85718",
+      "year": 2009,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1581,
+      "excerpt": "Alle 13 in punto del 12 maggio 1905, il magnate e filantropo americano Andrew Carnegie omaggiava la Corona Britannica, gli amministratori e gli scienziati del British Museum di Londra con il calco di un dinosauro che portava il suo nome, Diplodocus carnegiei. Il magnifico scheletro, lungo 26 metri e alto quasi cinque all’altezza del bacino, era stato preparato assemblando repliche perfette delle ossa rinvenute sei anni prima nella pianure del Wyoming, poco lontano dal tracciato della linea ferroviaria transcontinentale della Union Pacific. Nel 1898, nel cuore di un periodo passato alla storia per la “Guerra delle ossa” tra Othniel Marsh e Edward Cope e la scoperta di migliaia di ossa di dinosauri nell’ovest americano, la notizia del ritrovamento di un animale di dimensioni colossali aveva spinto Carnegie ad allestire una spedizione per collezionarne i resti fossili. Negli anni a seguire, il colosso del Wyoming sarebbe divenuto uno dei dinosauri più famosi di sempre e l’icona di prestigiose istituzioni di tutto il mondo. Dopo Londra, calchi gemelli realizzati da esperte mani italiane con iuta, gesso e colorante a base di pece, vennero donate dallo stesso Carnegie ai musei di storia naturale di Berlino (1908), Parigi (1908), Bologna (1909), Vienna (1909), La Plata (1911), Mosca (1913) e Madrid (1913/14). Dopo la morte del filantropo, la fondazione che porta il suo nome ne fece dono anche ai musei di Mexico City (1930), Monaco di Baviera (1934), e Vernal (1957). Ancora oggi lo scheletro originale è il fiore all’occhiello del Carnegie Museum di Pittsbourgh."
+    },
+    {
+      "id": "la-historia-del-esqueleto-de-diplodocus-carnegii-del-museo-nacio",
+      "title": "La historia del esqueleto de Diplodocus carnegii del Museo Nacional de Ciencias Naturales",
+      "url": "https://enredadera.csic.es/index.php/enredadera/article/view/543",
+      "doi": "10.20350/digitalcsic/9719",
+      "year": 2010,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 196,
+      "excerpt": "Hace casi un siglo tuvo lugar la llegada a Madrid de una de las famosas réplicas del esqueleto de Diplodocuscedida por el filántropo Andrew Carnegie al Museo Nacional de Ciencias Naturales (MNCN)."
+    },
+    {
+      "id": "comment-case-3700-support-for-diplodocus-carnegii-hatcher-1901-b",
+      "title": "Comment (Case 3700) — Support for Diplodocus carnegii Hatcher, 1901 being designated as the type species of Diplodocus Marsh, 1878",
+      "url": "https://www.biodiversitylibrary.org/part/378407",
+      "doi": "10.21805/bzn.v73i2.a16",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of zoological nomenclature, 2017): Comment (Case 3700) — Support for Diplodocus carnegii Hatcher, 1901 being designated as the type species of Diplodocus Marsh, 1878."
+    },
+    {
+      "id": "comment-case-3700-support-for-the-proposed-designation-of-diplod",
+      "title": "Comment (Case 3700) — Support for the proposed designation of Diplodocus carnegii Hatcher, 1901, as type species of Diplodocus Marsh, 1878",
+      "url": "https://www.biodiversitylibrary.org/part/378418",
+      "doi": "10.21805/bzn.v73i2.a12",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (The Bulletin of zoological nomenclature, 2017): Comment (Case 3700) — Support for the proposed designation of Diplodocus carnegii Hatcher, 1901, as type species of Diplodocus Marsh, 1878."
+    },
+    {
+      "id": "visite-au-diplodocus",
+      "title": "VISITE AU DIPLODOCUS:",
+      "url": "https://doi.org/10.2307/j.ctvh4zh5n.12",
+      "doi": "10.2307/j.ctvh4zh5n.12",
+      "year": 2019,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (American Dinosaur Abroad, 2019): VISITE AU DIPLODOCUS:."
+    },
+    {
+      "id": "getting-diplodocus-ready-for-the-stage",
+      "title": "GETTING DIPLODOCUS READY FOR THE STAGE:",
+      "url": "https://doi.org/10.2307/j.ctvh4zh5n.10",
+      "doi": "10.2307/j.ctvh4zh5n.10",
+      "year": 2019,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (American Dinosaur Abroad, 2019): GETTING DIPLODOCUS READY FOR THE STAGE:."
+    },
+    {
+      "id": "anatomy-and-systematics-of-the-diplodocoid-amphicoelias-altus-su",
+      "title": "Anatomy and systematics of the diplodocoid Amphicoelias altus supports high sauropod dinosaur diversity in the Upper Jurassic Morrison Formation of the USA.",
+      "url": "https://europepmc.org/article/PMC/PMC8206699",
+      "doi": "10.1098/rsos.210377",
+      "year": 2021,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 3–498] Introduction The Upper Jurassic Morrison Formation of the western USA has yielded a high diversity of sauropods, including some of the most iconic dinosaurs, such as Brachiosaurus , Brontosaurus and Diplodocus [ 1 – 3 ]. Apatosaurus and Camarasaurus were also abundant components of this fauna, whereas a number of other sauropod taxa are known from far fewer remains [ 4 ]. Some of these have only been recognized this century, namely Galeamopus [ 5 ], Kaatedocus [ 6 ], Smitanosaurus [ 7 ] and\n...\n[chars 85728–86178] altus , Barosaurus lentus and Haplocanthosaurus priscus , known from adult remains, represent growth stages in Diplodocus ontogeny. The second expectation of the ontogimorph hypothesis is that immature sauropod individuals might be affected by stemward slippage when included in phylogenetic analyses. This seems unlikely to be the case for subadult specimens, given that they should possess a character suite that is extremely close to that of adult\n...\n[chars 100354–100797] phylogenetic analysis and taxonomic revision of Diplodocidae (Dinosauria, Sauropoda). PeerJ 3, e857. ( 10.7717/peerj.857) 6. Tschopp E, Mateus O. 2013. The skull and neck of a new flagellicaudatan sauropod from the Morrison Formation and its implication for the evolution and ontogeny of diplodocid dinosaurs. J. Syst. Paleontol. 11, 853-888. ( 10.1080/14772019.2012.746589) 7. Whitlock JA, Wilson Mantilla JA. 2020. The Late Jurassic sauropod\n...\n[chars 115651–116091] 88. Lacovara KJ, et al. 2014. A gigantic, exceptionally complete titanosaurian sauropod dinosaur from Southern Patag..."
+    },
+    {
+      "id": "a-new-sauropod-dinosaur-hindlimb-from-the-lower-cretaceous-wesse",
+      "title": "A new sauropod dinosaur hindlimb from the Lower Cretaceous Wessex Formation, Isle of Wight, UK.",
+      "url": "https://europepmc.org/article/PMC/PMC11522884",
+      "doi": "10.1098/rsos.240642",
+      "year": 2024,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 65727,
+      "excerpt": "[chars 4–498] Introduction Since the first discoveries in the mid-nineteenth century, the formations of the Lower Cretaceous Wealden Supergroup of southern England have yielded numerous sauropod dinosaur remains [ 1 – 10 ]. However, most of these specimens are fragmentary and do not overlap anatomically, leading to taxonomic and nomenclatural confusion [ 10 ]. During the past two decades, several authors have re-described and/or reviewed elements of these Early Cretaceous sauropod faunas, resulting in a\n...\n[chars 676–1123] of rebbachisaurid diplodocoids, early-branching somphospondylans and putative brachiosaurids, some of the earliest known titanosaurian remains, and more enigmatic specimens such as the tooth of Oplosaurus that might represent a late-surviving non-neosauropod eusauropod lineage [ 10 , 13 , 16 , 19 – 22 ]. Despite this progress, which has been facilitated by an improved understanding of sauropod phylogeny, the fragmentary nature of the available\n...\n[chars 3156–3605] lower Barremian, Lower Cretaceous. This specimen was collected by Alan Parfitt and donated to the NHMUK in 2002. Additional information in the accession notes indicates that the specimen was found in the ‘Sudmore Point sandstone member’, an informal division of the Wessex Formation, that outcrops between Brook Chine and Chilton Chine on the southwest coast of the Isle of Wight (see [ 26 , pp. 87–90 and fig. 23]). This sandstone occurs just above\n...\n[chars 48604–49050] It is clear from our phylogenetic results that the identification of NHMUK PV R16500 must remain tentative at this stage, a..."
+    },
+    {
+      "id": "lt-i-gt-bicharracosaurus-dionidei-lt-i-gt-gen-et-sp-nov-a-new-ma",
+      "title": "&lt;i&gt;Bicharracosaurus dionidei,&lt;/i&gt; gen. et sp. nov., a new macronarian (Dinosauria, Sauropoda) from the Late Jurassic Cañadón Calcáreo Formation of Argentina and the problematic early evolution of macronarians.",
+      "url": "https://europepmc.org/article/PMC/PMC13092234",
+      "doi": "10.7717/peerj.20945",
+      "year": 2026,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–493] Introduction Sauropoda is one of the main dinosaur lineages that represents one of the most important groups of herbivorous vertebrates during the Mesozoic. Sauropods first appeared in the latest Triassic and survived until the end of the Cretaceous ( Upchurch, Barrett & Dodson, 2004 ). The group was taxonomically diverse and included the largest terrestrial animals that ever lived ( Bonaparte & Coria, 1993 ; Sander & Clauss, 2008 ; Sander et al., 2011 ; Carballido et al., 2017b ). Within\n...\n[chars 9007–9452] in inferring the life history and ontogenetic stage of the specimens ( e.g. , Waskow & Sander, 2014 ; Waskow & Mateus, 2017 ; Windholz et al., 2023 ). To infer the ontogenetic stages of the here studied specimen, histological samples were obtained from two dorsal ribs (MPEF-PV 1730/29 and /35). Both elements were sectioned in their proximal areas at the Paleohistological Laboratory of the MPEF. Identification of the first dorsal vertebra The\n...\n[chars 21379–21828] Dionide 3 locality, approximately 24 km north of Cerro Cóndor and east of the Chubut River, Chubut Province, Argentina. Higher parts of the Cañadón Calcáreo Formation, Oxfordian-Kimmeridgian, Late Jurassic ( Cúneo et al., 2013 ). Referred specimens: MPEF-PV 1324, posterior dorsal vertebral centra ( Rauhut, Carballido & Pol, 2015 ). Diagnosis: The new genus and species can be diagnosed by three unique autapomorphies (denoted with an asterisk) and\n...\n[chars 25653–26098] et al., 2021 ), they suggest that the type specimen of Bicharracosaurus reached skeletal maturity, in concordance with the..."
+    },
+    {
+      "id": "dental-microwear-texture-analysis-reveals-behavioural-ecological",
+      "title": "Dental microwear texture analysis reveals behavioural, ecological and habitat signals in Late Jurassic sauropod dinosaur faunas.",
+      "url": "https://europepmc.org/article/PMC/PMC12420387",
+      "doi": "10.1038/s41559-025-02794-5",
+      "year": 2025,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 37773,
+      "excerpt": "[chars 0–499] Main Late Jurassic ecosystems across the planet were dominated by sauropod dinosaurs in terms of size and body mass contribution 1 . The three best-known and represented Late Jurassic faunas are from the USA, Tanzania and Portugal. These sauropod faunas had very similar taxonomic compositions, with brachiosaurid macronarians and diplodocoids occurring in all three. The North American and Portuguese faunas furthermore shared the presence of camarasaurid macronarians, whereas turiasaurs and early\n...\n[chars 2933–3374] for foraging on specific plant taxa. Furthermore, we propose that large-bodied herbivores in such habitats affected by seasonality either adopted a generalist feeding strategy, using diverse dietary resources in the same place year-round, or depended upon seasonal migration if they had a narrower dietary niche. Strong niche partitioning between major sauropod groups has been suggested on the basis of their distinct skull shapes and tooth\n...\n[chars 3389–3831] and the posture of the neck and forelimbs 7 , 18 , 27 – 40 . However, morphology can provide only general information about possible feeding adaptations and is not direct evidence whether a certain dietary resource was actually exploited. A promising avenue to assess niche partitioning in sauropods and other archosaurs is the study of dental microwear as a dietary proxy 35 , 41 – 46 . We here use three-dimensional dental microwear texture\n...\n[chars 18905–19354] a CC BY-SA 3.0 license; Diplodocus carnegii (Flagellicaudata), created by S. Hartman under a CC BY 3.0 license; Giraffatitan branc..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-diplodocus-carnegii-jpg",
+      "title": "File:Diplodocus carnegii.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Diplodocus_carnegii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Fred Wierum; revised by PaleoGeekSquared, Monsieur X",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg"
+    },
+    {
+      "id": "wikimedia-file-diplodocus-carnegii-skeletal-svg",
+      "title": "File:Diplodocus carnegii Skeletal.svg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Diplodocus_carnegii_Skeletal.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Slate Weasel",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "skeletal_diagram",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii_Skeletal.svg"
+    },
+    {
+      "id": "wikimedia-file-diplodocus-carnegii-from-knipe-h-r-1912-evolution",
+      "title": "File:Diplodocus carnegii, from Knipe, H.R., 1912. Evolution in the Past. Herbert & Daniel, London.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Diplodocus_carnegii%2C_from_Knipe%2C_H.R.%2C_1912._Evolution_in_the_Past._Herbert_%26_Daniel%2C_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Alice B. Woodward; revised by Robot 0123456789",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii,_from_Knipe,_H.R.,_1912._Evolution_in_the_Past._Herbert_%26_Daniel,_London.jpg"
+    },
+    {
+      "id": "wikimedia-file-diplodocus-carnegii-skeletal-from-abel-o-1912-gru",
+      "title": "File:Diplodocus carnegii skeletal, from Abel, O. (1912). Grundzüge der Palaeobiologie der Wirbeltiere.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Diplodocus_carnegii_skeletal%2C_from_Abel%2C_O._%281912%29._Grundz%C3%BCge_der_Palaeobiologie_der_Wirbeltiere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Othenio Abel; revised by Robot 0123456789",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii_skeletal,_from_Abel,_O._(1912)._Grundz%C3%BCge_der_Palaeobiologie_der_Wirbeltiere.jpg"
+    },
+    {
+      "id": "wikimedia-file-diplodocus-skeleton-from-die-rekonstruktion-des-d",
+      "title": "File:Diplodocus skeleton, from Die Rekonstruktion des Diplodocus (Abel 1910).png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Diplodocus_skeleton%2C_from_Die_Rekonstruktion_des_Diplodocus_%28Abel_1910%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Othenio Abel; revised by Robot 0123456789",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Diplodocus_skeleton,_from_Die_Rekonstruktion_des_Diplodocus_(Abel_1910).png"
+    },
+    {
+      "id": "phylopic-diplodocus-carnegii",
+      "title": "Diplodocus carnegii",
+      "url": "https://images.phylopic.org/images/72f60e5d-9337-4252-a536-8c37f1739541/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/72f60e5d-9337-4252-a536-8c37f1739541"
+    },
+    {
+      "id": "phylopic-diplodocus-carnegii-2",
+      "title": "Diplodocus carnegii",
+      "url": "https://images.phylopic.org/images/aae9fef6-0845-4842-8537-1dc418f27c94/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/aae9fef6-0845-4842-8537-1dc418f27c94"
+    },
+    {
+      "id": "phylopic-diplodocus-carnegii-3",
+      "title": "Diplodocus carnegii",
+      "url": "https://images.phylopic.org/images/e3c44862-20f0-407c-9776-bcbbadf87229/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/e3c44862-20f0-407c-9776-bcbbadf87229"
+    },
+    {
+      "id": "phylopic-diplodocus-carnegii-4",
+      "title": "Diplodocus carnegii",
+      "url": "https://images.phylopic.org/images/ae6de50f-1533-498a-9581-033d9b970707/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/ae6de50f-1533-498a-9581-033d9b970707"
+    },
+    {
+      "id": "phylopic-diplodocus-carnegii-5",
+      "title": "Diplodocus carnegii",
+      "url": "https://images.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Scott Hartman",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 5
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T07:36:25.740Z"
+}

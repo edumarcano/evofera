@@ -2006,4 +2006,151 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
     expect(prompt).toContain('[68, 66]');
     expect(prompt).toContain('plateModelAgeMa=70');
   });
+
+  it('allows HTTP 403 landing URLs only when backed by a resolved DOI or ingested authoritative dossier source', () => {
+    const baseGrounded = [
+      'https://doi.org/10.1038/trex-1905',
+      'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+    ];
+    const baseEvidence = (
+      primaryUrl: string,
+      finalUrl: string,
+      doiChecks: Array<{
+        doi: string;
+        validFormat: boolean;
+        crossrefFound: boolean;
+        openalexFound: boolean;
+        title: string | null;
+        year: number | null;
+        journal: string | null;
+        resolvedUrl: string | null;
+        oaStatus: 'open' | 'closed' | 'unknown';
+        accessStatus: 'open_access' | 'abstract_only' | 'metadata_only' | 'paywalled' | 'unresolvable';
+        retrievedContentLevel: 'full_text' | 'abstract' | 'metadata_only';
+        pdfExtractionStatus: 'not_applicable' | 'extracted_full_text' | 'partially_extracted' | 'fetch_blocked_or_paywalled';
+        contentSha256: string | null;
+        extractedCharCount: number;
+        excerpt: string;
+        sourceId: string;
+      }> = []
+    ) => ({
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      cacheDir: '/tmp/verify',
+      retrievedAt: new Date().toISOString(),
+      counterEvidenceQuery: 'q',
+      pbdb: null,
+      doiChecks,
+      primaryUrlChecks: [
+        {
+          url: primaryUrl,
+          finalUrl,
+          resolved: false,
+          status: 403,
+          oaStatus: 'closed' as const,
+          accessStatus: 'paywalled' as const,
+          retrievedContentLevel: 'metadata_only' as const,
+          pdfExtractionStatus: 'fetch_blocked_or_paywalled' as const,
+          contentSha256: null,
+          extractedCharCount: 0,
+          excerpt: 'HTTP 403 Forbidden',
+          sourceId: 'blocked-src',
+          errorReason: 'HTTP 403 Forbidden',
+        },
+      ],
+      counterEvidence: [],
+      groundedSourceUrls: baseGrounded,
+      sourcesManifest: {
+        schemaVersion: 1 as const,
+        speciesSlug: 'tyrannosaurus-rex',
+        generatedAt: new Date().toISOString(),
+        sources: [],
+      },
+      sourcesManifestDigest: '0'.repeat(64),
+      evidenceBlocks: [],
+      notes: [],
+    });
+
+    // 1. Resolved DOI overrides 403 on landing page URL
+    const draftDoi = buildSampleDraft();
+    draftDoi.citations = [
+      {
+        label: 'Test Author, 2024',
+        url: 'https://europepmc.org/article/PMC/PMC123456',
+        doi: '10.1000/test-doi',
+        year: 2024,
+      },
+    ];
+    const doiResult = runProvenanceGate(draftDoi, {
+      groundedSourceUrls: baseGrounded,
+      evidence: baseEvidence(
+        'https://europepmc.org/article/PMC/PMC123456',
+        'https://europepmc.org/article/PMC/PMC123456',
+        [
+          {
+            doi: '10.1000/test-doi',
+            validFormat: true,
+            crossrefFound: true,
+            openalexFound: false,
+            title: 'Test paper',
+            year: 2024,
+            journal: 'Test J',
+            resolvedUrl: 'https://doi.org/10.1000/test-doi',
+            oaStatus: 'open',
+            accessStatus: 'open_access',
+            retrievedContentLevel: 'full_text',
+            pdfExtractionStatus: 'not_applicable',
+            contentSha256: null,
+            extractedCharCount: 1000,
+            excerpt: 'text',
+            sourceId: 'doi-src',
+          },
+        ]
+      ),
+    });
+    expect(doiResult.passed).toBe(true);
+    expect(doiResult.notes?.some((n) => n.includes('[access_blocked_doi_resolved]'))).toBe(true);
+
+    // 2. DOI-less https:// handle backed by ingested OpenAlex abstract source (http://) passes
+    const draftDossier = buildSampleDraft();
+    draftDossier.citations = [
+      {
+        label: 'Fanti, 2009',
+        url: 'https://hdl.handle.net/11585/85718',
+        year: 2009,
+      },
+    ];
+    const dossierResult = runProvenanceGate(draftDossier, {
+      groundedSourceUrls: baseGrounded,
+      evidence: baseEvidence(
+        'https://hdl.handle.net/11585/85718',
+        'https://cris.unibo.it/handle/11585/85718'
+      ),
+      dossierSources: [
+        {
+          url: 'http://hdl.handle.net/11585/85718',
+          provider: 'openalex',
+          retrievedContentLevel: 'abstract',
+          extractedCharCount: 1581,
+        },
+      ],
+    });
+    expect(dossierResult.passed).toBe(true);
+    expect(dossierResult.notes?.some((n) => n.includes('[access_blocked_dossier_backed]'))).toBe(
+      true
+    );
+
+    // 3. Unbacked 403 URL with neither resolved DOI nor dossier backing still hard-fails
+    const unbackedResult = runProvenanceGate(draftDossier, {
+      groundedSourceUrls: baseGrounded,
+      evidence: baseEvidence(
+        'https://hdl.handle.net/11585/85718',
+        'https://cris.unibo.it/handle/11585/85718'
+      ),
+      dossierSources: [],
+    });
+    expect(unbackedResult.passed).toBe(false);
+    expect(unbackedResult.ungroundedCitations).toBe(1);
+  });
 });

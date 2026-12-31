@@ -50,6 +50,7 @@ import {
 
 export interface BuildVerificationPromptOptions {
   mediaAssets?: readonly MediaAssetRecord[];
+  provenanceOptions?: Omit<ProvenanceGateOptions, 'mediaAssets' | 'evidence'>;
   allowFollowUp?: boolean;
   maxFollowUpRequests?: number;
   followUpOutcomes?: readonly FollowUpItemOutcome[];
@@ -212,6 +213,7 @@ export function buildVerificationPrompt(
     DEFAULT_MAX_FOLLOW_UP_REQUESTS
   );
   const provenancePrecheck = runProvenanceGate(draft, {
+    ...options.provenanceOptions,
     mediaAssets,
     evidence,
   });
@@ -656,6 +658,7 @@ export async function verifySpeciesDraft(
 
     const initialPrompt = buildVerificationPrompt(draft, evidence, {
       mediaAssets,
+      provenanceOptions: options.provenanceOptions,
       allowFollowUp: remainingFollowUpRounds >= 1,
       maxFollowUpRequests,
     });
@@ -799,6 +802,7 @@ export async function verifySpeciesDraft(
 
     const finalPrompt = buildVerificationPrompt(draft, evidence, {
       mediaAssets,
+      provenanceOptions: options.provenanceOptions,
       allowFollowUp: false,
       maxFollowUpRequests,
       followUpOutcomes,

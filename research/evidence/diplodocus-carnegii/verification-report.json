@@ -1,0 +1,444 @@
+{
+  "speciesSlug": "diplodocus-carnegii",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "doi-10-5194-fr-5-271-2002",
+      "url": "https://doi.org/10.5194/fr-5-271-2002",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "[Christian 2002](https://fr.copernicus.org/articles/5/271/2002/fr-5-271-2002.pdf) independently inspected for limb proportions, comparative testing and modeled posture."
+    },
+    {
+      "sourceId": "doi-10-2992-0097-4463-77-2-243",
+      "url": "https://doi.org/10.2992/0097-4463-77.2.243",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract establishes the locality, stratigraphy and lake interpretation. The [complete USGS abstract](https://pubs.usgs.gov/publication/70030411) also explicitly describes the decreased-rainfall hypothesis omitted from the supplied excerpt."
+    },
+    {
+      "sourceId": "doi-10-2992-007-082-0301",
+      "url": "https://doi.org/10.2992/007.082.0301",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract explicitly documents Carnegie's donations, the nine replicas and the 1912 La Plata mounting."
+    },
+    {
+      "sourceId": "doi-10-21805-bzn-v73i1-a22",
+      "url": "https://www.biodiversitylibrary.org/part/378468",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "An independently retrieved [author-hosted full text](https://docentes.fct.unl.pt/omateus/files/tschopp_mateus_2016_-_case_3700_-_diplodocus_type.pdf) establishes both type specimens, their anatomical inventories and contributions to the composite mount."
+    },
+    {
+      "sourceId": "doi-10-1098-rsos-210377",
+      "url": "https://doi.org/10.1098/rsos.210377",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied full-text extracts covering Morrison sauropod diversity and CM 84 dorsal anatomy."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-12810",
+      "url": "https://doi.org/10.7717/peerj.12810",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied full-text extracts addressing CM 84 cervical completeness, damage and distortion."
+    },
+    {
+      "sourceId": "doi-10-1038-s41559-025-02794-5",
+      "url": "https://doi.org/10.1038/s41559-025-02794-5",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied extracts supplemented by independently retrieved [article passages](https://www.nature.com/articles/s41559-025-02794-5) concerning apical wear, variable microwear and inferred dietary breadth."
+    },
+    {
+      "sourceId": "paleobiology-database-18803",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18803&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied primary record confirms collection 57897, Morrison Formation, Wyoming, age assignment and modern coordinates."
+    },
+    {
+      "sourceId": "paleobiology-database-18806",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18806&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied primary record confirms the same collection, formation, age assignment and coordinates for CM 94."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Independent supplied compilation identifies six element records belonging to two catalogued individuals."
+    },
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, specimen leads, coordinate values and source access information."
+    },
+    {
+      "sourceId": "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod",
+      "url": "https://doi.org/10.1080/14772019.2012.746589",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Supports the broader phylogenetic placement of Diplodocus. No material contradiction identified."
+    },
+    {
+      "sourceId": "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo",
+      "url": "https://doi.org/10.26879/674",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Documents ontogenetic variation in diplodocids. The draft makes no unsupported maturity determination."
+    },
+    {
+      "sourceId": "counter-oa-historia-de-diplodocus-carnegii-del-mncn-primer-esque",
+      "url": "https://doi.org/10.7203/sjp.24.2.20352",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Corroborates Carnegie's distribution of replicas to European museums."
+    },
+    {
+      "sourceId": "counter-epmc-tail-of-defence-an-almost-complete-tail-skeleton-of",
+      "url": "https://europepmc.org/article/PMC/PMC12092109",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied extracts use a Diplodocus cast for comparative tail analysis. They do not contradict the draft."
+    },
+    {
+      "sourceId": "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-",
+      "url": "https://europepmc.org/article/PMC/PMC8793732",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate retrieval of Taylor 2022. Counted once when weighing evidence."
+    },
+    {
+      "sourceId": "phylopic-diplodocus-carnegii",
+      "url": "https://www.phylopic.org/images/72f60e5d-9337-4252-a536-8c37f1739541/diplodocus-carnegii",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The [PhyloPic record](https://www.phylopic.org/images/72f60e5d-9337-4252-a536-8c37f1739541/diplodocus-carnegii) confirms the exact UUID, species, Jagged Fang Designs and CC0 1.0."
+    },
+    {
+      "sourceId": "wikimedia-file-diplodocus-carnegii-skeletal-svg",
+      "url": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii_Skeletal.svg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The [Commons file record](https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii_Skeletal.svg) confirms Slate Weasel, CC BY 4.0 and extensive comparative reconstruction."
+    }
+  ],
+  "inspectedSourceIds": [
+    "doi-10-5194-fr-5-271-2002",
+    "doi-10-2992-0097-4463-77-2-243",
+    "doi-10-2992-007-082-0301",
+    "doi-10-21805-bzn-v73i1-a22",
+    "doi-10-1098-rsos-210377",
+    "doi-10-7717-peerj-12810",
+    "doi-10-1038-s41559-025-02794-5",
+    "paleobiology-database-18803",
+    "paleobiology-database-18806",
+    "pbdb-independent",
+    "verify-retrieval-summary",
+    "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod",
+    "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo",
+    "counter-oa-historia-de-diplodocus-carnegii-del-mncn-primer-esque",
+    "counter-epmc-tail-of-defence-an-almost-complete-tail-skeleton-of",
+    "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-",
+    "phylopic-diplodocus-carnegii",
+    "wikimedia-file-diplodocus-carnegii-skeletal-svg"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243",
+        "doi-10-5194-fr-5-271-2002",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1038-s41559-025-02794-5",
+        "doi-10-21805-bzn-v73i1-a22",
+        "paleobiology-database-18803",
+        "paleobiology-database-18806"
+      ],
+      "notes": "The synthesis appropriately separates fossil observations, feeding models and comparative dietary evidence. The PBDB interval overlaps the regional window from 154.8 to 148 Ma. Exact presence at 150 Ma remains unconfirmed. The omitted hero artwork was outside the submitted media inventory."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "notes": "Christian explicitly reports the approximate two-thirds ratio for both genera. This is a comparative skeletal proportion."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "notes": "The methods identify holotype-cast measurements. The results favor approximately horizontal postures and the discussion supports broad low-to-medium feeding reach."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002",
+        "doi-10-7717-peerj-12810",
+        "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-"
+      ],
+      "notes": "The stated loading assumptions are explicit. Taylor documents uncertainty about cervical completeness and deformation of adjacent vertebrae, supporting caution about habitual posture and mobility."
+    },
+    {
+      "claimPath": "story.chapters[0].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "notes": "Christian used giraffes and camels to test the stress method against living-animal postures. The widget describes a documented research procedure."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "notes": "Approximately 67% correctly converts the reported two-thirds proportion. Preserve its approximate and genus-level scope."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-5194-fr-5-271-2002",
+        "wikimedia-file-diplodocus-carnegii-skeletal-svg"
+      ],
+      "notes": "The stress comparison supports the stated modeled orientation. The diagram's source confirms that the reconstruction combines several specimens and comparative taxa."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5",
+        "doi-10-1098-rsos-210377"
+      ],
+      "notes": "The studies support sauropod megaherbivory and document all four named genera in the Morrison Formation. The regional qualification is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5",
+        "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod"
+      ],
+      "notes": "Winkler and colleagues interpret variable flagellicaudatan microwear together with rapid tooth replacement as evidence consistent with broad dietary niches. The draft correctly attributes this inference to the group."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5",
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "notes": "The comparative analysis addresses group-level dietary signals and alternative seasonal strategies. It cannot resolve individual plant choices or seasonal behavior for CM 84 and CM 94."
+    },
+    {
+      "claimPath": "story.chapters[1].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41559-025-02794-5"
+      ],
+      "notes": "The article describes slender flagellicaudatan teeth with a single apical facet exposing dentine. Qualifying this as the typical pattern in worn teeth would avoid implying that every tooth had already developed wear."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "notes": "The accessible abstract explicitly places both skeletons in the upper 10 metres of the Talking Rock facies of the Brushy Basin Member at Sheep Creek."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "notes": "The abstract describes extensive carbonate beds, mudstone alternations, fluctuating sediment supply and evidence of drying. It expressly interprets the quarry deposit as an ephemeral freshwater lake."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "notes": "The supplied excerpt confirms the overlying 0.3-metre bed. The independently retrieved [complete USGS abstract](https://pubs.usgs.gov/publication/70030411) explicitly proposes decreased rainfall during burial. The conditional wording is justified."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1098-rsos-210377"
+      ],
+      "notes": "The full nomenclatural account documents CM 84 as holotype and describes the vertebral series, ribs and appendicular material. The wording accommodates Taylor's preservation concerns."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "notes": "The independently inspected full text explicitly identifies CM 94 as paratype and records its contribution alongside other specimens to the Carnegie mount."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-2992-007-082-0301",
+        "counter-oa-historia-de-diplodocus-carnegii-del-mncn-primer-esque"
+      ],
+      "notes": "The historical abstract directly supports the geographic distribution and Argentine donation. The Madrid account independently corroborates European distribution."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1098-rsos-210377"
+      ],
+      "notes": "The documented inventory supports all three anatomical zones. Partial neck status reasonably reflects preservation uncertainty. The current level is derived from the widget's explicit description of observed regions because it lacks a separate evidenceLevel field."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-2992-007-082-0301"
+      ],
+      "notes": "The accessible abstract explicitly records the 1912 mounting and identifies the La Plata cast as one of nine donated replicas."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "paleobiology-database-18803",
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243",
+        "doi-10-7717-peerj-12810",
+        "doi-10-5194-fr-5-271-2002"
+      ],
+      "notes": "CM 84 is the documented holotype. Records 18803–18805 represent elements of one individual. Collection 57897 coordinates [-105.916199,42.152302] round correctly to [-105.916,42.152]. The quarry study confirms Bone Quarry Draw, Albany County, Wyoming, and the Morrison succession. County precision and pbdb_verified provenance are justified. The age is a broad database assignment."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "paleobiology-database-18806",
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "doi-10-21805-bzn-v73i1-a22",
+        "doi-10-2992-0097-4463-77-2-243"
+      ],
+      "notes": "CM 94 is the documented second skeleton and paratype. Records 18806–18808 consolidate appropriately. Collection 57897 supplies the same modern coordinates, correctly rounded to [-105.916,42.152]. The locality, Morrison Formation, regional overlap and conservative county precision are supported. The shared point does not resolve individual positions within the quarry."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-diplodocus-carnegii"
+      ],
+      "notes": "The exact PhyloPic UUID resolves to a Diplodocus carnegii silhouette by Jagged Fang Designs under CC0 1.0. Derivatives are permitted and attribution is optional. The reconstruction classification is appropriate. Anatomical visual review remains pending."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-diplodocus-carnegii-skeletal-svg"
+      ],
+      "notes": "Commons confirms Slate Weasel and CC BY 4.0. Attribution and derivatives settings are correct. The source documents reconstructed anatomy borrowed from multiple individuals and other taxa, including Galeamopus and Apatosaurus. Retain the reconstruction classification and disclose this comparative basis in the caption."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the 150 Ma snapshot as regional context. Preserve the distinction between the broad PBDB assignment and the actual ages of the skeletons.",
+    "Archive the complete USGS abstract and the author-hosted Tschopp and Mateus paper alongside the verification evidence so subsequent checks can reproduce the rainfall and specimen findings.",
+    "Describe the skeletal illustration as a comparative reconstruction incorporating other taxa. Display the creator, source link, CC BY 4.0 license link and any modifications with the asset.",
+    "Replace the generic media captions with informative descriptions and complete the pending visual review before publication.",
+    "Qualify the dental widget as describing typical worn flagellicaudatan teeth.",
+    "Keep the omitted hero artwork excluded until its separate attribution and scientific review are complete."
+  ]
+}
