@@ -38,7 +38,16 @@ Do not reserve an empty row on primary destinations. Keep global navigation usab
 
 Use the region’s own reconstruction and projected marker. Label the reconstruction separately from the fossil interval. For example, Western North America uses a 70 Ma map and a roughly 68–66 Ma fossil window. A regional marker represents an area, never an inferred specimen locality.
 
-Check each crop in both Species layouts. Keep heads and distinguishing anatomy visible, use the full image where needed and review [framing by asset](../../src/content/directory-framing.ts) when replacing art. Preserve the story link if the image fails. Show the reviewed [media origin](../../src/content/media-origin.ts) beside the artwork, including an explicit AI label where applicable. Keep attribution, source, licence and alterations accessible. Scientific confidence is assessed separately from licensing and origin.
+Use the scene to introduce a place and the original artwork to study the animal.
+
+| Surface | Image and credit |
+| :--- | :--- |
+| Ancient Earth picker, regional exhibition and story opening | Lead with the habitat scene and label AI adaptations explicitly. Keep the story switch between the scene and its source. |
+| Species grid and list | Default to Habitat and Grid. Keep the artwork switch separate from the layout buttons and remember both choices. Label AI adaptations and [frame each scene](../../src/content/directory-framing.ts) to keep the animal recognizable. Show the full drawing with its artist in Original paleoart. |
+| Comparisons and fossil directory | Show the full original on Warm Paper with the artist’s name outside the drawing. The drawings have independent scales. Use calibrated silhouettes for size. |
+| About, evidence and credit details | Identify the work being credited. Keep source, prior contributions, changes and licenses accessible. Assess scientific confidence separately. |
+
+If a paired original is absent, use the available illustration with its [reviewed origin](../../src/content/media-origin.ts). Preserve the story link when an image is missing or fails to load.
 
 ## Review a change
 
@@ -47,6 +56,6 @@ Check each crop in both Species layouts. Keep heads and distinguishing anatomy v
 | Phone and desktop | Review at 360 × 740, 390 × 844, tablet and wide desktop sizes. Check landscape, English, Spanish and enlarged text. Look for obscured names, clipped markers, unintended horizontal scrolling and controls hidden behind the header. |
 | Touch and keyboard | Provide 44 × 44 CSS px targets, clear focus and keyboard alternatives for gestures. Check reduced motion and focus on return. Make the full card and any secondary link independently operable. |
 | Real journeys | Try Regions → exhibition → comparison → story, Species → list → story → fossil and Search → result → Back. Open a fresh deep link and repeat with storage unavailable. |
-| New content | Review the longest name, missing artwork, a narrow crop and a short collection. Keep evidence and credits reachable. Check map dates and associations against the registry. |
+| New content | Review the longest name, missing artwork, a wide profile and a short collection. Keep evidence and credits reachable. Check map dates and associations against the registry. |
 
 Use the exported application for visual review. Record which devices were emulated and which were physically checked. Concept images are inspiration only.

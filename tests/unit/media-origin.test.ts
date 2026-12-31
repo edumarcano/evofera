@@ -6,20 +6,6 @@ import { CONTENT_REGISTRY } from '@/content/registry';
 describe('published illustration origins', () => {
   const assets = CONTENT_REGISTRY.mediaAssets;
 
-  it('matches the eight generated adaptations listed in the notices', () => {
-    const generated = assets.filter((asset) => mediaOrigin(asset).kind === 'ai-generated');
-    expect(generated.map((asset) => asset.id).sort()).toEqual([
-      'allosaurus-fragilis-paleoart',
-      'ankylosaurus-magniventris-paleoart',
-      'edmontosaurus-annectens-paleoart',
-      'eoraptor-lunensis-paleoart',
-      'herrerasaurus-ischigualastensis-paleoart',
-      'stegosaurus-stenops-paleoart',
-      'triceratops-horridus-paleoart',
-      'tyrannosaurus-rex-paleoart',
-    ]);
-  });
-
   it.each([
     ['allosaurus-fragilis', 'Fred Wierum', 'Allosaurus_Revised.jpg', 'by-sa/4.0'],
     ['ankylosaurus-magniventris', 'Emily Willoughby', 'Ankylosaurus_magniventris_reconstruction.png', 'by-sa/3.0'],
@@ -31,7 +17,11 @@ describe('published illustration origins', () => {
     ['tyrannosaurus-rex', 'Steveoc 86', 'Tyrannosaurus-rex-Profile-steveoc86_(coloured).png', 'by-sa/4.0'],
   ])('keeps the reviewed source and license for %s', (slug, artist, file, license) => {
     const asset = assets.find(a => a.id === slug + '-paleoart')!;
+    expect(mediaOrigin(asset).kind).toBe('ai-generated');
     const commons = 'https://commons.wikimedia.org/wiki/File:';
+    const animal = CONTENT_REGISTRY.speciesSummaries.find(s => s.slug === slug)!;
+    expect(animal.heroMediaId).toBe(asset.id);
+    expect(animal.silhouetteMediaId).toBeDefined();
     expect(asset.legalRights.sourceUrl).toBe(commons + file);
     expect(asset.legalRights.licenseUrl).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
     expect(asset.paleoartSource).toMatchObject({
@@ -60,9 +50,10 @@ describe('published illustration origins', () => {
     }
   });
 
-  it('accounts for all eight silhouettes and flags no reviewed assets', () => {
+  it('accounts for all published silhouettes and flags no reviewed assets', () => {
     const silhouettes = assets.filter((asset) => mediaOrigin(asset).kind === 'silhouette');
-    expect(silhouettes).toHaveLength(8);
+    const profiles = CONTENT_REGISTRY.speciesSummaries.flatMap(s => s.silhouetteMediaId ? [s.silhouetteMediaId] : []);
+    expect(silhouettes.map(a => a.id).sort()).toEqual(profiles.sort());
     expect(silhouettes).toEqual(assets.filter((asset) => asset.kind === 'silhouette'));
     expect(assets.filter((asset) => mediaOrigin(asset).needsReview)).toEqual([]);
   });

@@ -1,6 +1,9 @@
+import { getSpeciesForRegion } from '@/content/registry';
 import { expect, test } from '@playwright/test';
 import { test as fossilTest } from './fossil-providers';
 import { readSection } from './reader';
+
+const westernAnimals = getSpeciesForRegion('western-north-america');
 
 test('renders Equal Earth paleomap, syncs URL state, and satisfies desktop/mobile interactions', async ({
   page,
@@ -80,7 +83,7 @@ test.describe('Ancient Earth visits', () => {
 
   for (const locale of ['en', 'es']) {
     for (const method of ['named', 'history']) {
-      fossilTest(`restores the fourth animal and the panned camera by ${method} in ${locale}`, async ({ page }) => {
+      fossilTest(`restores Ankylosaurus and the panned camera by ${method} in ${locale}`, async ({ page }) => {
         const suffix = locale === 'es' ? '&locale=es' : '';
         await page.goto('/?ma=70' + suffix);
         const canvas = page.getByTestId('paleomap-canvas');
@@ -90,7 +93,7 @@ test.describe('Ancient Earth visits', () => {
         await marker.press('Enter');
         const picker = page.locator('[data-earth-picker]:visible');
         const rows = picker.locator('a[href^="/species/"]');
-        await expect(rows).toHaveCount(4);
+        await expect(rows).toHaveCount(westernAnimals.length);
         // Opening the picker moves focus after the map frames the region.
         // Pressing Tab while that happens can skip the first animal.
         await expect(rows.first()).toBeFocused();
@@ -101,12 +104,12 @@ test.describe('Ancient Earth visits', () => {
         const start = await position();
         await canvas.press('ArrowRight');
         await expect.poll(position).not.toEqual(start);
-        const last = rows.last();
-        await last.scrollIntoViewIfNeeded();
-        await expect(last).toBeInViewport();
-        const href = await last.getAttribute('href');
+        const animal = picker.getByTestId('open-story-ankylosaurus-magniventris');
+        await animal.scrollIntoViewIfNeeded();
+        await expect(animal).toBeInViewport();
+        const href = await animal.getAttribute('href');
         const before = await position();
-        await last.click();
+        await animal.click();
         await expect(page).toHaveURL(href!);
         const back = page.getByTestId('journey-return');
         await expect(back).toBeVisible();
@@ -126,8 +129,8 @@ test.describe('Ancient Earth visits', () => {
         await expect(specimen).toBeInViewport();
         await leave();
         await expect(canvas).toHaveAttribute('data-map-ready', 'true');
-        await expect(last).toBeFocused();
-        await expect(last).toBeInViewport();
+        await expect(animal).toBeFocused();
+        await expect(animal).toBeInViewport();
         await expect.poll(position).toEqual(before);
         await page.getByTestId('timeline-epoch-150').click();
         await expect(page).toHaveURL('/?ma=150' + suffix);
@@ -146,7 +149,7 @@ test('missing raster tiles leave region and directory navigation available', asy
   await page.goto('/?ma=70&locale=es');
   await expect.poll(() => failed).toBeGreaterThan(0);
   await page.getByTestId('explore-laramidia-pill').click();
-  await expect(page.locator('[data-earth-picker]:visible a[href^="/species/"]')).toHaveCount(4);
+  await expect(page.locator('[data-earth-picker]:visible a[href^="/species/"]')).toHaveCount(westernAnimals.length);
   await page.getByTestId('timeline-epoch-150').click();
   await expect(page).toHaveURL('/?ma=150&locale=es');
   if (await page.getByTestId('mobile-menu-btn').isVisible()) await page.getByTestId('mobile-menu-btn').click();
@@ -160,7 +163,7 @@ test('keeps the last row reachable after a layout change and leaves room for map
   await page.goto('/?ma=70&region=western-north-america&locale=es');
   const last = page.locator('[data-picker-list] a').last();
   await last.click();
-  await expect(page).toHaveURL(/species\/ankylosaurus/);
+  await expect(page).toHaveURL(url => url.pathname === '/species/' + westernAnimals.at(-1)!.slug);
   await page.setViewportSize({ width: 360, height: 640 });
   await page.getByTestId('journey-return').click();
   await expect(last).toBeFocused();

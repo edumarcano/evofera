@@ -30,9 +30,11 @@ Evofera offers its copyrightable contributions to the adaptations, if any, under
 | *Herrerasaurus ischigualastensis* | Fred Wierum, [Herrerasaurus ischigualastensis Illustration.jpg](https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Monsieur X cropped the image. |
 | *Eoraptor lunensis* | Nobu Tamura, [Eoraptor NT small.jpg](https://commons.wikimedia.org/wiki/File:Eoraptor_NT_small.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | FunkMonk revised the claws and anatomy. The source retains the human scale figure, which the adaptation omits. [Artist’s post](http://spinops.blogspot.dk/2015/07/eoraptor-lunensis.html?q=Eoraptor). |
 
-### Earlier illustrations in screenshots
+The [README screenshots](docs/screenshots) show the habitat adaptations above and the original *Tyrannosaurus rex* by Steveoc 86. The map also uses the [Ancient Earth datasets](#ancient-earth) and the [*Tyrannosaurus rex* silhouette](#silhouettes) by Jack Mayer Wood.
 
-The [README screenshots](docs/screenshots) show earlier artwork. The previous set included the *Ankylosaurus* WebP credited above and seven provisional scenes generated with Nano Banana using the following anatomical references.
+### Earlier illustrations
+
+The previous artwork set included the *Ankylosaurus* WebP credited above and seven provisional scenes generated with Nano Banana using the following anatomical references.
 
 Evofera offers its contributions to these scenes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent it holds rights in them. Credit Evofera and the applicable artists below, link the license and identify any changes. The sources retain their own terms.
 

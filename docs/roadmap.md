@@ -1,6 +1,6 @@
 # Evofera roadmap and agent handoff
 
-**28 December 2026.** [Phase 6 closed in PR #33](https://github.com/edumarcano/evofera/pull/33). Phase 7 is in progress. The [navigation and presentation stack #48](https://github.com/edumarcano/evofera/stack/48) is open through `6d3c6e4` (PRs #46, #47 and #49 through #55). Review the complete journey on desktop and phones before deciding whether to expand the catalog.
+**Phase 7 closeout.** The redesigned atlas, paired illustrations, human-scale profiles and artwork workflow are on `main`. The next proposed milestone is [a supervised species expansion trial](#proposed-phase-8-grow-by-ecosystem).
 
 [Architecture](architecture.md) records approved scope. The remaining priorities and later phases below are proposals. This handoff grants no approval to run live workers, publish content, merge changes or start a new phase.
 
@@ -23,15 +23,15 @@ Evofera grew out of a lifelong fascination with dinosaurs and evolution. The per
 - **Design for touch independently.** A phone visitor deserves the same sense of discovery and a reliable return path. Preserve the selected time, region, and language across views.
 - **Judge images on two independent grounds.** Check permission and attribution separately from anatomy and scientific confidence. Prefer well-supported, usable artwork, and disclose reconstruction and speculation including coloration. Reserve simple SVGs for diagrams and UI elements; detailed reconstructions need references and review regardless of production method.
 
-## Baseline at handoff
+## Phase 7 baseline
 
 Three snapshots (230, 150, and 70 Ma) connect the Ischigualasto Basin, Morrison Basin, and Western North America to eight bilingual species stories and fourteen specimens. The seven original species were audited and *Ankylosaurus magniventris* was published. [Issue #13](https://github.com/edumarcano/evofera/issues/13) is closed; [Issue #34](https://github.com/edumarcano/evofera/issues/34) closed with the metadata localization in PR #40.
 
 All eight species use unified JSON bundles on a single publication path so future corrections and new additions share the same workflow. Revisions must preserve local media, credits, translations, specimen IDs, locality precision, region order, and ecological links without reviving a second legacy path.
 
-All eight bundles received `pass_with_caveats` with zero blocking issues. Automated checks expose inconsistencies, but they do not establish professional peer review, confirm inaccessible sources, or certify the anatomy of an unseen illustration.
+At the Phase 6 audit, all eight bundles received `pass_with_caveats` with zero blocking issues. Automated checks expose inconsistencies, but they do not establish professional peer review, confirm inaccessible sources, or certify the anatomy of an unseen illustration.
 
-## Phase 7 follow-up proposals
+## Follow-up checks
 
 ### Visitor walkthrough
 
@@ -41,7 +41,7 @@ Use *Tyrannosaurus rex*, the original benchmark favorite. Start at 70 Ma, open W
 - Ask what stands out after five minutes and what invites the next click.
 - Keep real visitor feedback separate from agent observations. Deliver a short ranked list with reproduction steps, screenshots where useful, and a suggested fix per confirmed issue.
 
-### Remaining checks and imagery
+### Devices, deployment and imagery
 
 The merged Phase 7 work reconciled the initial caveats, including Sophie's county centroid and nickname citation, and extended the museum-folio layout and animal-first revisions to all eight stories. Preserve the original audit reports when checking new findings against the published bundles.
 
@@ -65,7 +65,7 @@ Expand existing collections first so connected species give visitors reasons to 
 
 These are research leads only. Confirm binomials, locality, formation, age overlap, and ecological links independently; some require additional sourced snapshots or regions. Never force a taxon onto the nearest available map.
 
-Run a small staged batch before scaling. Measure first-pass quality, revisions, unsupported claims, time, quota use, and editorial effort per publishable species. Include a sparse-evidence case, confirm curated fields stay preserved on updates, and check whether navigation, imagery, and fossil coverage stay coherent as the catalog grows.
+Stage one species through research, verification, localization and [artwork review](illustrations.md) before trying a small batch. Check story sections, comparison, specimen links, source credits and size references in both languages. Measure first-pass quality, revisions, unsupported claims, time, quota use, and editorial effort per publishable species. Include a sparse-evidence case, confirm curated fields stay preserved on updates, and check whether navigation, imagery, and fossil coverage stay coherent as the catalog grows.
 
 ## Proposed Phase 9: Make evolution explorable
 
@@ -83,10 +83,10 @@ Later options include recurring literature checks, stale citation and missing me
 
 Evofera is already [deployed](https://evofera.vercel.app/). Assess what exists before scheduling new work.
 
-- Review branding, favicon, optional custom domain, search indexing, and language-aware sharing previews.
+- Check the [First Flight identity](brand.md) at small sizes across browsers. Consider a custom domain, search indexing and language-aware sharing previews.
 - Check load time, cross-browser behavior, accessibility, attribution, methodology, and a correction channel.
 - Add privacy-conscious analytics only if they answer a concrete product question.
-- Start physical-device tests and visitor feedback in Phase 7; scientific maintenance can run alongside expansion.
+- Continue device checks and visitor feedback as the atlas grows. Scientific maintenance can run alongside expansion.
 
 **Longer-term options.** A 3D globe, scientifically grounded 3D animals, animated continental transitions, virtual exhibits, self-hosted map tiles, additional languages, and broader prehistoric life remain optional. Keep dinosaurs and the 2D experience central for now, and avoid implying continuous geological precision between discrete reconstructions.
 

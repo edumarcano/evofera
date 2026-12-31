@@ -222,7 +222,7 @@ const ALL_NINE_CHAPTERS: StoryChapter[] = [
 ];
 
 describe('Registry helpers for species stories and specimens', () => {
-  it('resolves species summaries, curated stories, and 6 verified WNA specimens', () => {
+  it('resolves species summaries, curated stories, and the original T. rex specimens', () => {
     expect(getSpeciesBySlug('tyrannosaurus-rex')?.binomialName).toBe('Tyrannosaurus rex');
     expect(getSpeciesBySlug('nonexistent-species')).toBeUndefined();
     expect(getStoryForSpecies('tyrannosaurus-rex')?.chapters.length).toBeGreaterThanOrEqual(4);

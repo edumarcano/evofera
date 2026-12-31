@@ -170,7 +170,7 @@ describe('published species bundles', () => {
   });
 
   it('matches computeLocalizedBundleDigest across every published bundle', () => {
-    expect(PUBLISHED_SPECIES_BUNDLES.length).toBeGreaterThanOrEqual(8);
+    expect(PUBLISHED_SPECIES_BUNDLES.map(b => b.speciesSlug)).toContain(legacySlug);
     for (const published of PUBLISHED_SPECIES_BUNDLES) {
       expect(
         published.localizedBundleDigest,

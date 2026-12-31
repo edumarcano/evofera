@@ -1,3 +1,5 @@
+import { CONTENT_REGISTRY } from '@/content/registry';
+import { locationFor } from '@/content/specimen-presentation';
 import { expectImagesLoaded } from './images';
 import { readSection } from './reader';
 import { expect } from '@playwright/test';
@@ -156,15 +158,16 @@ test('the collection has no default selection and every record opens directly', 
   const locale = info.project.name === 'mobile-touch' ? 'es' : 'en';
   await page.goto('/fossil-record?specimen=unknown&locale=' + locale);
   const links = page.locator('[data-testid^="specimen-dir-"]');
-  await expect(links).toHaveCount(14);
+  await expect(links).toHaveCount(CONTENT_REGISTRY.specimens.length);
   await expect(page.getByTestId('specimen-detail-sheet')).toHaveCount(0);
   const ids = await links.evaluateAll(items => items.map(item => item.getAttribute('data-testid')!.slice(13)));
-  const areas = ['amnh-5895', 'amnh-5214', 'pvsj-512', 'usnm-4934', 'nhmuk-pv-r36730'];
-  for (const id of ids) {
+  expect(ids.sort()).toEqual(CONTENT_REGISTRY.specimens.map(record => record.id).sort());
+  for (const record of CONTENT_REGISTRY.specimens) {
+    const { id } = record;
     await page.goto('/fossil-record?specimen=' + id + '&locale=' + locale);
     await expect(page.getByTestId('specimen-chooser')).toHaveValue(id);
     await expect(page.getByTestId('specimen-tabpanel-found')).toBeInViewport();
-    if (areas.includes(id)) await expect(page.getByTestId('fossil-map-canvas')).toBeVisible();
+    if (locationFor(record).kind === 'reference') await expect(page.getByTestId('fossil-map-canvas')).toBeVisible();
     else await expect(page.getByTestId('fossil-map-canvas')).toHaveCount(0);
     await page.getByTestId('specimen-tab-sources').click();
     await expect(page.getByTestId('specimen-tabpanel-sources')).toBeVisible();

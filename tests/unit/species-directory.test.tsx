@@ -16,21 +16,35 @@ afterEach(() => {
   query = '';
 });
 
-test('both layouts keep all eight story destinations and artwork credits', () => {
+test('both layouts keep all story destinations and artwork credits', () => {
   render(<SpeciesDirectoryView />);
   const animals = within(screen.getByRole('list'));
   const links = animals.getAllByRole('link');
-  expect(links).toHaveLength(8);
-  expect(links[0].getAttribute('href')).toBe('/species/allosaurus-fragilis?fromMa=150&fromRegion=morrison-basin');
-  expect(links[7].textContent).not.toContain('T. rex');
-  expect(links[0].textContent).not.toContain('Morrison');
+  const ordered = [...CONTENT_REGISTRY.speciesSummaries].sort((a, b) => a.binomialName.localeCompare(b.binomialName, 'en'));
+  const allosaurus = animals.getByRole('link', { name: /Allosaurus fragilis/ });
+  const rex = animals.getByRole('link', { name: /Tyrannosaurus rex/ });
+  expect(allosaurus.getAttribute('href')).toBe('/species/allosaurus-fragilis?fromMa=150&fromRegion=morrison-basin');
+  expect(allosaurus.textContent).not.toContain('Morrison');
   expect(screen.getByRole('button', { name: 'Grid view' }).getAttribute('aria-pressed')).toBe('true');
-  expect(animals.getAllByText('AI adaptation')).toHaveLength(8);
 
-  fireEvent.click(screen.getByRole('button', { name: 'List view' }));
-  expect(animals.getAllByRole('link')).toEqual(links);
-  expect(links[0].textContent).toContain('Morrison');
-  expect(links[7].textContent).not.toContain('T. rex');
+  expect(screen.getByRole('button', { name: 'Habitat' }).getAttribute('aria-pressed')).toBe('true');
+  for (const layout of ['Grid view', 'List view']) {
+    fireEvent.click(screen.getByRole('button', { name: layout }));
+    fireEvent.click(screen.getByRole('button', { name: 'Habitat' }));
+    expect(allosaurus.querySelector('img')?.getAttribute('src')).toBe('/media/species/allosaurus-fragilis.webp');
+    expect(allosaurus.textContent).toContain('AI adaptation');
+    fireEvent.click(screen.getByRole('button', { name: 'Original paleoart' }));
+    expect(animals.getAllByRole('link')).toEqual(links);
+    expect(links.map(link => link.getAttribute('href')?.split('?')[0])).toEqual(ordered.map(s => '/species/' + s.slug));
+    expect(rex.textContent).not.toContain('T. rex');
+    for (const [i, animal] of ordered.entries()) {
+      const media = getMediaById(animal.heroMediaId);
+      const source = media?.paleoartSource;
+      expect(links[i].querySelector('img')?.getAttribute('src')).toBe(source?.src ?? media?.src);
+      if (source) expect(links[i].textContent).toContain(source.artist);
+    }
+  }
+  expect(allosaurus.textContent).toContain('Morrison');
   const credits = screen.getByText('Artwork credits').closest('details')!;
   fireEvent.click(credits.querySelector('summary')!);
   for (const animal of CONTENT_REGISTRY.speciesSummaries) {
@@ -49,10 +63,12 @@ test('both layouts keep all eight story destinations and artwork credits', () =>
 test('remembers layout between visits and locales without adding a query parameter', () => {
   const first = render(<SpeciesDirectoryView />);
   fireEvent.click(screen.getByRole('button', { name: 'List view' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Original paleoart' }));
   first.unmount();
   query = 'locale=es';
   render(<SpeciesDirectoryView />);
   expect(screen.getByRole('button', { name: 'Vista de lista' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('button', { name: 'Paleoarte original' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('link', { name: /Anquilosaurio/ }).getAttribute('href')).toBe(
     '/species/ankylosaurus-magniventris?fromMa=70&fromRegion=western-north-america&locale=es'
   );

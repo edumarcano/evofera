@@ -1,3 +1,4 @@
+import { CONTENT_REGISTRY } from '@/content/registry';
 import { expectImagesLoaded } from './images';
 import { expect, type Page } from '@playwright/test';
 import { test } from './fossil-providers';
@@ -206,10 +207,15 @@ test('opening a credit link reveals its group and puts the record in view', asyn
   await expect(page.locator('#media-ankylosaurus-magniventris-paleoart')).toBeFocused();
   await page.goto(path + '#specimen-amnh-5895');
   await expect(page.locator('#specimen-amnh-5895')).toBeFocused();
-  for (const [prefix, count] of [['map-', 3], ['media-', 16], ['specimen-', 14]] as const) {
+  for (const [prefix, records] of [
+    ['map-', CONTENT_REGISTRY.snapshots],
+    ['media-', CONTENT_REGISTRY.mediaAssets],
+    ['specimen-', CONTENT_REGISTRY.specimens],
+  ] as const) {
     const entries = page.locator('main [id^="' + prefix + '"]').filter({ has: page.locator('a[href^="#' + prefix + '"]') });
-    await expect(entries).toHaveCount(count);
+    await expect(entries).toHaveCount(records.length);
     const ids = await entries.evaluateAll(nodes => nodes.map(node => node.id));
+    expect([...ids].sort()).toEqual(records.map(record => prefix + record.id).sort());
     for (const id of ids) {
       await page.evaluate(value => { location.hash = value; }, id);
       const entry = page.locator('[id="' + id + '"]');

@@ -7,14 +7,19 @@ const region = 'western-north-america';
 const pair = ['triceratops-horridus', 'ankylosaurus-magniventris'] as const;
 
 describe('regional comparison links', () => {
-  it('round-trips all 16 ordered pairs in both languages with canonical origin hints', () => {
+  it('round-trips all ordered regional pairs in both languages with canonical origin hints', () => {
     const pairs = CONTENT_REGISTRY.regions.flatMap(({ slug }) => {
       const members = getSpeciesForRegion(slug);
       return members.flatMap(left => members
         .filter(right => right.slug !== left.slug)
         .map(right => ({ slug, left, right })));
     });
-    expect(pairs).toHaveLength(16);
+    const expected = CONTENT_REGISTRY.regions.reduce((total, { slug }) => {
+      const n = CONTENT_REGISTRY.speciesSummaries.filter(s => s.regionSlugs.includes(slug)).length;
+      return total + n * (n - 1);
+    }, 0);
+    expect(expected).toBeGreaterThan(0);
+    expect(pairs).toHaveLength(expected);
     for (const { slug, left, right } of pairs) {
       for (const locale of ['en', 'es'] as const) {
         const slugs = [left.slug, right.slug] as const;

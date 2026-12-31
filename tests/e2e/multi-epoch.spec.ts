@@ -1,3 +1,4 @@
+import { CONTENT_REGISTRY } from '@/content/registry';
 import { expectImagesLoaded } from './images';
 import { readSection } from './reader';
 import { expect } from '@playwright/test';
@@ -107,9 +108,9 @@ test('switches epochs (70 -> 150 -> 230 Ma), navigates search results, and verif
   // 5. Visit /about provenance directory
   await page.goto('/about', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-testid="about-provenance-directory"]')).toBeVisible();
-  await expect(page.locator('[data-testid="about-snapshots-section"]')).toContainText('(3)');
-  await expect(page.locator('[data-testid="about-media-section"]')).toContainText('(16)');
-  await expect(page.locator('[data-testid="about-specimens-section"]')).toContainText('(14)');
+  await expect(page.locator('[data-testid="about-snapshots-section"]')).toContainText(`(${CONTENT_REGISTRY.snapshots.length})`);
+  await expect(page.locator('[data-testid="about-media-section"]')).toContainText(`(${CONTENT_REGISTRY.mediaAssets.length})`);
+  await expect(page.locator('[data-testid="about-specimens-section"]')).toContainText(`(${CONTENT_REGISTRY.specimens.length})`);
 
   // Touch target & layout checks on /about
   const smallTargets = await page

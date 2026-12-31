@@ -2,7 +2,7 @@ import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { getUiCopy, resolveText, type LocaleCode } from '@/content/locales/en';
-import { mediaOrigin } from '@/content/media-origin';
+import { ReferenceArtwork } from '@/components/ui/ReferenceArtwork';
 import { getMediaById, type ContentRegistry } from '@/content/registry';
 import { specimenPresentation } from '@/content/specimen-presentation';
 import type { FossilSpecimenRecord } from '@/lib/schemas/science';
@@ -33,28 +33,12 @@ export function SpecimenDirectory({
     <section aria-label={copy.directoryAriaLabel} data-testid="specimen-directory">
       <div className="mt-5 grid gap-x-6 gap-y-5 min-[880px]:grid-cols-2">
         {groups.map(({ species, media, records }) => {
-          const origin = media && mediaOrigin(media);
           return (
             <article
               key={species.slug}
               className="grid grid-cols-[34%_1fr] items-start gap-3 border-t border-[#d2cec2] pt-4 sm:gap-4 lg:grid-cols-[40%_1fr]"
             >
-              {media && origin && (
-                <figure>
-                  <img
-                    className="aspect-[1.28] w-full rounded-lg bg-[#ebe6db] object-contain"
-                    src={media.src}
-                    alt={resolveText(media.alt, locale)}
-                  />
-                  <figcaption
-                    className="mt-1 text-[11px] leading-snug text-[#76531f]"
-                    data-media-origin={origin.kind}
-                    data-needs-review={origin.needsReview || undefined}
-                  >
-                    {origin.label[locale]}
-                  </figcaption>
-                </figure>
-              )}
+              {media && <ReferenceArtwork asset={media} locale={locale} layout="fossils" />}
               <div className={media ? 'min-w-0' : 'col-span-2'}>
                 <h2 className="font-display mb-2 text-[22px] leading-tight font-semibold sm:text-2xl">
                   {species.commonLabel ? resolveText(species.commonLabel, locale) : species.binomialName}

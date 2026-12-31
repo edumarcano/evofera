@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mediaOrigin } from '@/content/media-origin';
 import { CONTENT_REGISTRY } from '@/content/registry';
 import { searchAtlasContent } from '@/lib/search/atlas-search';
 import { TimelineBar } from '@/components/map/TimelineBar';
@@ -179,8 +180,10 @@ describe('AboutDirectoryView', () => {
     const mediaSection = screen.getByTestId('about-media-section').textContent ?? '';
     expect(mediaSection).toContain('Paleoarte original de Steveoc 86');
     const media = within(screen.getByTestId('about-media-section'));
-    expect(media.getAllByText('Adaptación generada con IA')).toHaveLength(8);
-    expect(media.getAllByText('Silueta')).toHaveLength(8);
+    for (const asset of CONTENT_REGISTRY.mediaAssets) {
+      const credit = document.getElementById('media-' + asset.id)!;
+      expect(within(credit).getByText(mediaOrigin(asset).label.es)).toBeTruthy();
+    }
     const ankylosaurus = media.getByText(/Paleoarte original de Emily Willoughby/).closest('article')!;
     expect(ankylosaurus.textContent).toContain('WebP');
     expect(ankylosaurus.textContent).toContain('generada con IA');

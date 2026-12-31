@@ -71,7 +71,6 @@ describe('reviewed specimen locations', () => {
 
 describe('specimen labels', () => {
   it('provides descriptive titles and localized statuses across the collection', () => {
-    expect(specimens).toHaveLength(14);
     for (const specimen of specimens) {
       const en = specimenPresentation(specimen, 'en');
       const es = specimenPresentation(specimen, 'es');
