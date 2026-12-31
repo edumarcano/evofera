@@ -65,7 +65,7 @@ Mockups under [docs/evofera/assets/](evofera/assets/) are visual inspiration onl
 
 [Visit state](../src/lib/state/journey.ts) keeps the caller separate from shared links. History holds a visit ID. In-memory snapshots restore focus, scroll, search, map framing, sheet position, fossil tab and geology selection on return. A fresh link works without the caller. Closing the regional picker restores the previous framing. World resets the map view.
 
-The Species directory remembers only the layout choice (`grid` or `list`) in local storage under `evofera.species.view`. Unavailable storage leaves switching usable. Unknown preferences default to the grid. This preference is independent of language, the shared URL and the caller.
+The Species directory stores layout (`evofera.species.view`, grid or list) and artwork (`evofera.species.artwork`, habitat or original) independently. Missing or unknown values default to grid and habitat respectively. Both controls work without storage and leave language, shared URLs and return navigation intact.
 
 ### Phase 5B Scientific Research, Verification, and Integration Pipeline (Implemented)
 
@@ -111,7 +111,7 @@ Evofera is built for agent-assisted development and maintenance while keeping th
 ## 5. Known Limitations
 
 - **Map coverage.** A missing or outdated locality review withholds the point until a new review supports it. A mapped area gives geographic context without identifying an exact dig site.
-- **Species illustrations.** The Species directory, comparisons and fossil collection use the credited original artwork. Ancient Earth, exhibitions and story openings use labeled AI habitat scenes. Stories switch between the scene and its source. See the [illustration workflow](illustrations.md) and [credits](../THIRD_PARTY_NOTICES.md#species-illustrations).
+- **Species illustrations.** The Species directory opens with habitat scenes and offers credited original paleoart in both layouts. Comparisons and the fossil collection use the originals. Ancient Earth, exhibitions and story openings use labeled AI habitat scenes. Stories switch between the scene and its source. See the [illustration workflow](illustrations.md) and [credits](../THIRD_PARTY_NOTICES.md#species-illustrations).
 - **Silhouettes and artwork review.** Each current species has a credited lateral profile. The story and same-region comparison use [reviewed horizontal spans](../src/content/species-scale.ts) and a 1.7 m person. New profiles can remain unscaled. Research stages candidates for [supervised selection](../.agents/skills/evofera-prepare-illustrations/SKILL.md). Live research updates protect published local artwork, and CI checks the source pairing, bilingual disclosures and SVG calibration hashes.
 - **Temporal offsets across slices:** Each PALEOMAP slice (`70 Ma`, `150 Ma`, `230 Ma`) pairs a fixed plate frame with its fossil window (`68–66 Ma` Western North America, `155–148 Ma` Morrison Basin, and `231.4–225.9 Ma` Ischigualasto Basin mapped to the `230 Ma` Carnian frame rather than a non-existent `225 Ma` slice).
 - **Coastline model basis:** `PaleoCoastlines_v7` depicts Kocsis & Scotese (2021) maximum transgressive surfaces; `build_paleomap.py` prioritizes coastline polygons over raw PaleoDEM elevation at sea-level transitions so flooded interior seaways render as water.

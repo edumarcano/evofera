@@ -30,7 +30,7 @@ Each map is a model of a particular time. A species may have lived millions of y
 
 I use AI agents to develop Evofera and help research its content. The [Phase 6 scientific audit](docs/evaluations/phase-6-scientific-audit-report.md) covers the initial species records.
 
-Browse the artists’ original paleoart in Species, comparisons and the fossil collection. Open a story to see the AI-generated habitat scene alongside its source. Compare them to see how the animal changed in the repaint. Colors and settings are imagined, and anatomy may have shifted. The [illustration credits](THIRD_PARTY_NOTICES.md#species-illustrations) also cover the earlier artwork in these screenshots.
+Switch between habitat scenes and original paleoart in Species. Comparisons and the fossil collection show the artists’ drawings. Open a story to see the AI-generated habitat scene alongside its source. Compare them to see how the animal changed in the repaint. Colors and settings are imagined, and anatomy may have shifted. The [illustration credits](THIRD_PARTY_NOTICES.md#species-illustrations) also cover the earlier artwork in these screenshots.
 
 ## Building Evofera
 

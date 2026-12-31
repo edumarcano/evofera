@@ -43,7 +43,8 @@ Use the scene to introduce a place and the original artwork to study the animal.
 | Surface | Image and credit |
 | :--- | :--- |
 | Ancient Earth picker, regional exhibition and story opening | Lead with the habitat scene and label AI adaptations explicitly. Keep the story switch between the scene and its source. |
-| Species grid and list, comparisons and fossil directory | Show the full original on Warm Paper with the artist’s name outside the drawing. The drawings have independent scales. Use calibrated silhouettes for size. |
+| Species grid and list | Default to Habitat and Grid. Keep the artwork switch separate from the layout buttons and remember both choices. Label AI adaptations and [frame each scene](../../src/content/directory-framing.ts) to keep the animal recognizable. Show the full drawing with its artist in Original paleoart. |
+| Comparisons and fossil directory | Show the full original on Warm Paper with the artist’s name outside the drawing. The drawings have independent scales. Use calibrated silhouettes for size. |
 | About, evidence and credit details | Identify the work being credited. Keep source, prior contributions, changes and licenses accessible. Assess scientific confidence separately. |
 
 If a paired original is absent, use the available illustration with its [reviewed origin](../../src/content/media-origin.ts). Preserve the story link when an image is missing or fails to load.
