@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "ceratosaurus-nasicornis",
+  "generatedAt": "2026-12-31T15:56:53.275Z",
+  "sources": [
+    {
+      "id": "doi-10-5479-si-00963801-35-1648-351",
+      "title": "On certain genera and species of carnivorous dinosaurs, with special reference to Ceratosaurus nasicornis Marsh",
+      "url": "https://doi.org/10.5281/zenodo.13664528",
+      "doi": "10.5479/si.00963801.35-1648.351",
+      "year": 1908,
+      "authors": [
+        "Hay"
+      ],
+      "citationLabel": "Hay, 1908",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "34af8dff046b47df6f8760b31d9aa81e3b55ae1c5f8b3189721d2703b3fa3343",
+      "extractedCharCount": 42527,
+      "cacheRelativePath": "primary/e13e194e43bc2551884d31889783fc0c.json",
+      "retrievedAt": "2026-12-31T15:56:53.061Z"
+    },
+    {
+      "id": "doi-10-1144-gsl-jgs-1910-066-01-04-07",
+      "title": "On a Skull of\n <i>Megalosaurus</i>\n from the Great Oolite of Minchinhampton (Gloucestershire)",
+      "url": "https://archive.org/download/crossref-pre-1923-scholarly-works/10.1144%252Fgsl.jgs.1910.066.01-04.01.zip/10.1144%252Fgsl.jgs.1910.066.01-04.07.pdf",
+      "doi": "10.1144/gsl.jgs.1910.066.01-04.07",
+      "year": 1910,
+      "authors": [
+        "Woodward"
+      ],
+      "citationLabel": "Woodward, 1910",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "contentSha256": "1304b1b83b099df1570410727184c5db18c4e211feff7c0976ace17e11d7198b",
+      "extractedCharCount": 14231,
+      "cacheRelativePath": "primary/08ae38c2d544a719f2de09927ba14955.json",
+      "retrievedAt": "2026-12-31T15:56:53.062Z"
+    },
+    {
+      "id": "doi-10-1080-02724634-2015-1054497",
+      "title": "New information on the forearm and manus of<i>Ceratosaurus nasicornis</i>Marsh, 1884 (Dinosauria, Theropoda), with implications for theropod forelimb evolution",
+      "url": "https://doi.org/10.1080/02724634.2015.1054497",
+      "doi": "10.1080/02724634.2015.1054497",
+      "year": 2016,
+      "authors": [
+        "Carrano",
+        "Choiniere"
+      ],
+      "citationLabel": "Carrano and Choiniere, 2016",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737",
+      "extractedCharCount": 1741,
+      "cacheRelativePath": "openalex/717d57315a9cc1309c5893a90c25130d.json",
+      "retrievedAt": "2026-12-31T15:56:53.049Z"
+    },
+    {
+      "id": "doi-10-66737-ier-zub-79",
+      "title": "Análisis de la ecología de los terópodos del Jurásico superior Ceratosaurus y Allosaurus mediante el análisis de elementos finitos: parte II. Cráneo y alimentación",
+      "url": "https://doi.org/10.66737/ier.zub.79",
+      "doi": "10.66737/ier.zub.79",
+      "year": 2024,
+      "authors": [
+        "Maggia",
+        "Marcé Nogué",
+        "Ortega",
+        "Malafaia"
+      ],
+      "citationLabel": "Maggia et al., 2024",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "aac3dfc1cdca33b12f916accecab40d11a5f2c3fd3dd159f7ce05e6d1f471818",
+      "extractedCharCount": 672,
+      "cacheRelativePath": "openalex/2ff44c5566d01b4b9942611a7e34d513.json",
+      "retrievedAt": "2026-12-31T15:56:53.049Z"
+    },
+    {
+      "id": "doi-10-1111-joa-14186",
+      "title": "Osteohistology of the unusually fast‐growing theropod dinosaur <i>Ceratosaurus</i>",
+      "url": "https://doi.org/10.1111/joa.14186",
+      "doi": "10.1111/joa.14186",
+      "year": 2025,
+      "authors": [
+        "Sombathy",
+        "O'Connor",
+        "D'Emic"
+      ],
+      "citationLabel": "Sombathy et al., 2025",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc",
+      "extractedCharCount": 93725,
+      "cacheRelativePath": "europepmc/9ba179fc84548abeb0b4bab7b8f10659.json",
+      "retrievedAt": "2026-12-31T15:56:53.072Z"
+    },
+    {
+      "id": "doi-10-1038-s41598-025-32686-4",
+      "title": "Southern hemisphere ceratosaurs evolved feeding mechanics paralleling those of Northern hemisphere tyrannosaurids",
+      "url": "https://doi.org/10.1038/s41598-025-32686-4",
+      "doi": "10.1038/s41598-025-32686-4",
+      "year": 2026,
+      "authors": [
+        "Rowe",
+        "Cerroni",
+        "Rayfield"
+      ],
+      "citationLabel": "Rowe et al., 2026",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "095d16562c9f5cefdca956ffe9e988fe67f91af9a301d77ffa057a617d6e7642",
+      "extractedCharCount": 40798,
+      "cacheRelativePath": "europepmc/0c074960cdaea618854536300e8487af.json",
+      "retrievedAt": "2026-12-31T15:56:53.076Z"
+    },
+    {
+      "id": "paleobiology-database-78829",
+      "title": "Paleobiology Database, 78829",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "6ae9d08423d935ef7763d485d7668839801f63e149ae540eb7aab62f51045b01",
+      "extractedCharCount": 468,
+      "cacheRelativePath": "primary/3fb1bd867f9be8b8e364a12d4c3ddd97.json",
+      "retrievedAt": "2026-12-31T15:56:53.045Z"
+    },
+    {
+      "id": "paleobiology-database-19023",
+      "title": "Paleobiology Database, 19023",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=19023&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "bb444734dc2de5e684510d9f50e406d81840498e44c423e62ccd234272a725fb",
+      "extractedCharCount": 470,
+      "cacheRelativePath": "primary/2a05ddb30273e1491e48c14ec8c5cd3d.json",
+      "retrievedAt": "2026-12-31T15:56:53.274Z"
+    },
+    {
+      "id": "paleobiology-database-142608",
+      "title": "Paleobiology Database, 142608",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=142608&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "4d339b96d647e38e4a5b24184fda067d2d9d7c40f52c328467dd9258dc7f95f5",
+      "extractedCharCount": 456,
+      "cacheRelativePath": "primary/1c0e2c97a6c53c955168e33c6182379b.json",
+      "retrievedAt": "2026-12-31T15:56:53.275Z"
+    },
+    {
+      "id": "counter-epmc-osteohistology-of-the-unusually-fast-growing-therop",
+      "title": "Osteohistology of the unusually fast-growing theropod dinosaur Ceratosaurus.",
+      "url": "https://europepmc.org/article/PMC/PMC12397097",
+      "doi": "10.1111/joa.14186",
+      "year": 2025,
+      "authors": [
+        "Sombathy",
+        "O'Connor",
+        "D'Emic"
+      ],
+      "citationLabel": "Sombathy et al., 2025",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc",
+      "extractedCharCount": 93725,
+      "cacheRelativePath": "europepmc/9ba179fc84548abeb0b4bab7b8f10659.json",
+      "retrievedAt": "2026-12-31T15:56:53.086Z"
+    },
+    {
+      "id": "counter-epmc-southern-hemisphere-ceratosaurs-evolved-feeding-mec",
+      "title": "Southern hemisphere ceratosaurs evolved feeding mechanics paralleling those of Northern hemisphere tyrannosaurids.",
+      "url": "https://europepmc.org/article/PMC/PMC12824262",
+      "doi": "10.1038/s41598-025-32686-4",
+      "year": 2026,
+      "authors": [
+        "Rowe",
+        "Cerroni",
+        "Rayfield"
+      ],
+      "citationLabel": "Rowe et al., 2026",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "095d16562c9f5cefdca956ffe9e988fe67f91af9a301d77ffa057a617d6e7642",
+      "extractedCharCount": 40798,
+      "cacheRelativePath": "europepmc/0c074960cdaea618854536300e8487af.json",
+      "retrievedAt": "2026-12-31T15:56:53.091Z"
+    }
+  ]
+}

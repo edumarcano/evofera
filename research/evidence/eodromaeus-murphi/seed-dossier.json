@@ -1,0 +1,453 @@
+{
+  "speciesSlug": "eodromaeus-murphi",
+  "binomialName": "Eodromaeus murphi",
+  "targetSnapshotId": "late-triassic-230ma",
+  "targetRegionSlug": "ischigualasto-basin",
+  "ageRangeMa": [
+    237,
+    227.3
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      237,
+      227.3
+    ],
+    "primaryWindowMa": [
+      237,
+      227.3
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "insufficient_evidence",
+    "matchedCountries": [
+      "AR"
+    ],
+    "matchedFormations": [
+      "Ischigualasto"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Sparse PBDB record (1 occurrence); minimum 2 required to assess regional fit.",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 1,
+    "paleoCoordTotalCount": 1,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 1,
+    "reasons": [
+      "Sparse PBDB record (1 occurrence); minimum 2 required to assess regional fit."
+    ]
+  },
+  "formations": [
+    "Ischigualasto"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "908663",
+      "collectionNo": "102380",
+      "localityName": "San Juan, AR, Ischigualasto",
+      "country": "AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "paleoLonLat": [
+        -35.2,
+        -46.28
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=908663&show=coords,loc,strat,ages,ref",
+      "notes": "R. N. Martinez, P. C. Sereno, O. A. Alcober, C. E. Colombi, P. R. Renne, I. P. Montañez, and B. S. Currie. 2011. A basal dinosaur from the dawn of the dinosaur era in southwestern Pangaea. Science 331(6014):206-210"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "56324",
+      "catalogNumber": "PVSJ 560",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "skull, holotype"
+    },
+    {
+      "specimenId": "56325",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus"
+    },
+    {
+      "specimenId": "56326",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56326&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56326&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius"
+    },
+    {
+      "specimenId": "56327",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56327&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56327&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "56328",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56328&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=56328&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia"
+    },
+    {
+      "specimenId": "78434",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78434&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78434&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "scapula"
+    },
+    {
+      "specimenId": "78435",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78435&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78435&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "coracoid"
+    },
+    {
+      "specimenId": "78436",
+      "catalogNumber": "PVSJ 562",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78436&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78436&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna"
+    },
+    {
+      "specimenId": "78437",
+      "catalogNumber": "PVSJ 560",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78437&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78437&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "78438",
+      "catalogNumber": "PVSJ 560",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78438&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78438&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, holotype"
+    },
+    {
+      "specimenId": "78439",
+      "catalogNumber": "PVSJ 560",
+      "repository": null,
+      "locality": "San Juan, AR",
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78439&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78439&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula, holotype"
+    }
+  ],
+  "sources": [
+    {
+      "id": "osteology-of-eoraptor-lunensis-dinosauria-sauropodomorpha",
+      "title": "Osteology of Eoraptor lunensis(Dinosauria, Sauropodomorpha)",
+      "url": "https://doi.org/10.1080/02724634.2013.820113",
+      "doi": "10.1080/02724634.2013.820113",
+      "year": 2012,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1544,
+      "excerpt": "We describe the basal sauropodomorph Eoraptor lunensis, based on the nearly complete holotypic skeleton and referred specimens, all of which were discovered in the Cancha de Bochas Member of the Ischigualasto Formation in northwestern Argentina. The lightly built skull has a slightly enlarged external naris and a spacious antorbital fossa with a prominent, everted dorsal margin and internal wall lacking any pneumatic extensions into surrounding bones. The tall quadrate is lapped along its anterior margin by the long, slender ventral process of the squamosal, and the lower jaw has a mid-mandibular joint between a tongue-shaped splenial process and a trough in the angular. All but the posterior-most maxillary and dentary crowns have a basal constriction, and the marginal denticles are larger and oriented more vertically than in typical theropod serrations. Rows of rudimentary palatal teeth are present on the pterygoid. Vertebral centra are hollow, although not demonstrably pneumatized, and all long bones have hollow shafts. The radius and ulna are more robust, the manus proportionately shorter, and the manual unguals less recurved than in the contemporaneous basal theropod Eodromaeus murphi. An outstanding feature of the manus of Eoraptor is the twisted shaft of the first phalanx of the pollex, which deflects medially the tip of the ungual as in basal sauropodomorphs. The long bones of the hind limb have more robust shafts than those of Eodromaeus, although in both genera the tibia remains slightly longer than the femur."
+    },
+    {
+      "id": "large-neotheropods-from-the-upper-triassic-of-north-america-and-",
+      "title": "Large neotheropods from the Upper Triassic of North America and the early evolution of large theropod body sizes",
+      "url": "https://doi.org/10.1017/jpa.2019.13",
+      "doi": "10.1017/jpa.2019.13",
+      "year": 2019,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "d6b12fd59a00f03b5683376f988a0f46935c42e7b83b1de691e3a613154d32bd",
+      "extractedCharCount": 112265,
+      "excerpt": "[chars 227–725] Abstract.—Large body sizes among nonavian theropod dinosaurs is a major feature in the evolution of this clade, with\ntheropods reaching greater sizes than any other terrestrial carnivores. However, the early evolution of large body sizes\namong theropods is obscured by an incomplete fossil record, with the largest Triassic theropods represented by only a\nfew individuals of uncertain ontogenetic stage. Here I describe two neotheropod specimens from the Upper Triassic\nBull Canyon Formation of New\n...\n[chars 91128–91573] sity in the latest Cretaceous (Campanian-Maastrichtian) of western North\nAmerica: Palaeodiversity and Palaeoenvironments, v. 93, p. 65–75.\nCampione, N., Evans, D.C., Brown, C.M., Carrano, M.T., 2014, Body mass esti-\nmation in non-avian bipeds using a theoretical conversion to quadruped sty-\nlopodial proportions: Methods in Ecology and Evolution, v. 5, p. 913–923.\nCarpenter, K., 1997, A giant coelopysoid (Ceratosauria) theropod from the\nUpper\n...\n[chars 95861–96302] Griffin, C.T., and Nesbitt, S.J., in press, Does the maximum body size of ther-\nopods increase across the Triassic–Jurassic boundary? Integrating ontogeny,\nphylogeny, and body size: The Anatomical Record.\nHammer, W.R., and Hickerson, W.J., 1994, A crested theropod dinosaur from\nAntarctica: Science, v. 264, p. 828–830.\nHoltz, T.R. J., 1994, The phylogenetic position of the Tyrannosauridae:\nImplications for theropod systematics: Journal of\n...\n[chars 105081–105522] L.J., 2012, phytools: An R package for phylogenetic comparative biol-\nogy (and other things): Methods in Ecology and Evo..."
+    },
+    {
+      "id": "a-new-dinosaur-with-theropod-affinities-from-the-late-triassic-s",
+      "title": "A new dinosaur with theropod affinities from the Late Triassic Santa Maria Formation, south Brazil",
+      "url": "https://research.birmingham.ac.uk/en/publications/2e137cb3-64aa-4fee-9a58-16a8e67a0a18",
+      "doi": "10.1080/02724634.2018.1531878",
+      "year": 2018,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "3c7ed541bad11ec4d3a3e8fd7f02e787712e9c3adcd95907c6f0f9aaa3ed8cb7",
+      "extractedCharCount": 113186,
+      "excerpt": "[chars 0–498] University of Birmingham\nA new dinosaur with theropod affinities from the\nLate Triassic Santa Maria Formation, South Brazil\nMarsola, Julio; Bittencourt, Jonathas; Butler, Richard; Da Rosa, Atila; Sayao, Juliana; Langer,\nMax\nDOI:\n10.1080/02724634.2018.1531878\nLicense:\nNone: All rights reserved\nDocument Version\nPeer reviewed version\nCitation for published version (Harvard):\nMarsola, J, Bittencourt, J, Butler, R, Da Rosa, A, Sayao, J & Langer, M 2019, 'A new dinosaur with theropod\naffinities from\n...\n[chars 51752–52199] whereas A. kongwe would be less advanced in its\nontogeny, although already with signs of decreases in the rate of bone deposition. This\ndiffers from the condition presented N. waldsangae, indicating that this latter specimen\nwas still growing rapidly at the time of its death, despite the presence of LAGs. This\n\n27\nevidence confirms that the high growth rates observed in Jurassic and Cretaceous\ndinosaurs (Curry, 1999; Horner et al., 2000, 2001;\n...\n[chars 86402–86850] microscopic revolution.\nTrends in Ecology & Evolution 20:677–684.\nErickson, G. M., and T. A. Tumanova. 2000. Growth curve of Psittacosaurus\nmongoliensis Osborn (Ceratopsia: Psittacosauridae) inferred from long bone\nhistology. Zoological Journal of the Linnean Society 130:551–566\nEzcurra, M. D. 2010. A new early dinosaur (Saurischia: Sauropodomorpha) from the\nLate Triassic of Argentina: a reassessment of dinosaur origin and phylogeny.\nJournal of\n...\n[chars 89553–90002] Triassic\nof the Paraná Basin, Rio Grande do Sul, Brazil, based on structural, stratigraphic\nand paleontological dat..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-eodromaeus-murphi-jpg",
+      "title": "File:Eodromaeus murphi.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Eodromaeus_murphi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Kabacchi; revised by Sittaco, File Upload Bot (Magnus Manske)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi.jpg"
+    },
+    {
+      "id": "wikimedia-file-eodromaeus-size-01-png",
+      "title": "File:Eodromaeus SIZE 01.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Eodromaeus_SIZE_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Conty",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Eodromaeus_SIZE_01.png"
+    },
+    {
+      "id": "wikimedia-file-eodromaeus-silhouette-01-png",
+      "title": "File:Eodromaeus silhouette 01.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Eodromaeus_silhouette_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Conty",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png"
+    },
+    {
+      "id": "wikimedia-file-eodromaeus-murphi-2-jpg",
+      "title": "File:Eodromaeus murphi (2).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Eodromaeus_murphi_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Ezequielvera; revised by FunkMonk",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi_(2).jpg"
+    },
+    {
+      "id": "wikimedia-file-eodromaeus-silhouette-png",
+      "title": "File:Eodromaeus Silhouette.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Eodromaeus_Silhouette.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Maurissauro; revised by Sittaco",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Eodromaeus_Silhouette.png"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 8
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    },
+    {
+      "provider": "phylopic",
+      "status": "empty",
+      "resultCount": 0
+    }
+  ],
+  "generatedAt": "2026-12-31T15:52:47.337Z"
+}

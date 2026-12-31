@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "eodromaeus-murphi",
+  "targetSnapshotId": "late-triassic-230ma",
+  "generatedAt": "2026-12-31T16:07:00.402Z",
+  "draftSha256": "90c7187cffceda2bf5fea40a7fcc9223de7b44ca52edd2d2aa7ee24431969796",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "This small, long-tailed meat eater had slender legs, grasping hands and sharply curved claws. Compared with its contemporary Eoraptor, Eodromaeus had proportionately longer hands, more strongly curved claws and slimmer limb bones. [dietCategory: carnivore] Eodromaeus was a small, two-legged dinosaur of the Late Triassic Ischigualasto Basin. Its teeth and hand anatomy indicate a carnivorous diet, although its prey and hunting techniques remain unknown.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://doi.org/10.1126/sciadv.abq5201",
+        "https://doi.org/10.1080/02724634.2013.820113",
+        "https://doi.org/10.1017/jpa.2019.13",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=908663&show=coords,loc,strat,ages,ref"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1126/sciadv.abq5201",
+        "10.1080/02724634.2013.820113",
+        "10.1017/jpa.2019.13"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467",
+        "martinez-2011-full-article",
+        "martinez-et-al-2011",
+        "doi-10-1126-sciadv-abq5201",
+        "doi-10-1080-02724634-2013-820113",
+        "paleobiology-database-2026",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+        "34801c8a33373e216edc10e62951880e81692eb0ce3442e56f472cc4ea2ac6ec",
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f",
+        "bcb9f3c25e1caf527fd4a48bc3b424eca67d4db6cd2ae4d57ef701cf9fafa77b"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.heroWidgets[0]",
+      "claimTextEn": "From snout to tail: 1.77–1.77 m (The reconstructed skeleton spans roughly the height of a standing adult human.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The reconstructed skeleton has a caudal series approximately 100 cm long, a cervical series approximately 24 cm long and a dorsal series approximately 35 cm long.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "PVSJ 562 preserves a 160 mm femur and a 165 mm tibia. Comparative anatomy indicates more slender hindlimb shafts in Eodromaeus than in Eoraptor.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "A balancing role for the tail is a functional inference from the reconstructed bipedal body plan. The available measurements do not establish maximum running speed.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "martinez-et-al-2011"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[0].measurements[0]",
+      "claimTextEn": "Thighbone: 160 mm (Femur measured in PVSJ 562.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[0].measurements[1]",
+      "claimTextEn": "Shinbone: 165 mm (Tibia measured in the same specimen, PVSJ 562.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[0].measurements[2]",
+      "claimTextEn": "Tail: Approximately 100 cm (Length of the tail vertebrae in the published skeletal reconstruction.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Eodromaeus has elongated penultimate finger bones and more strongly recurved manual claws than Eoraptor.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2013.820113",
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2013.820113",
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "sourceSha256s": [
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "The original description interprets Eodromaeus as a carnivore. Its recurved hand claws are consistent with grasping prey, although specific prey, capture techniques and dietary proportions remain unverified.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://doi.org/10.1126/sciadv.abq5201"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1126/sciadv.abq5201"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "doi-10-1126-sciadv-abq5201"
+      ],
+      "sourceSha256s": [
+        "34801c8a33373e216edc10e62951880e81692eb0ce3442e56f472cc4ea2ac6ec"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "Dietary classification models using dental morphology and biomechanical performance consistently classified Eodromaeus as carnivorous.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/sciadv.abq5201"
+      ],
+      "citedDois": [
+        "10.1126/sciadv.abq5201"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-abq5201"
+      ],
+      "sourceSha256s": [
+        "34801c8a33373e216edc10e62951880e81692eb0ce3442e56f472cc4ea2ac6ec"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[1].claims[3]",
+      "claimTextEn": "PVSJ 560 preserves rudimentary teeth on the palatal ramus of the pterygoid. Comparable palatal dentition is documented separately in Eoraptor lunensis.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "sourceSha256s": [
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[1].widgets[0]",
+      "claimTextEn": "Where did the lower tooth row begin? In Eodromaeus, the first lower tooth sat right at the front of the jaw. In Eoraptor, the tooth row began farther back.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The anatomical description of Eoraptor identifies Eodromaeus as a contemporary and directly compares their forelimb and hindlimb proportions.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "sourceSha256s": [
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The inward deflection of the thumb claw described in Eoraptor is comparative evidence for differences in hand anatomy. It does not establish a particular feeding behavior in Eodromaeus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2013.820113"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2013.820113"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113",
+        "martinez-2011-full-article"
+      ],
+      "sourceSha256s": [
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "The original description placed Eodromaeus near the base of Theropoda. Its precise evolutionary position depends on the anatomical characters and taxa included in phylogenetic analyses.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://doi.org/10.1080/02724634.2018.1531878",
+        "https://doi.org/10.1017/jpa.2019.13"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1080/02724634.2018.1531878",
+        "10.1017/jpa.2019.13"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467",
+        "martinez-2011-full-article",
+        "doi-10-1017-jpa-2019-13",
+        "doi-10-1080-02724634-2018-1531878"
+      ],
+      "sourceSha256s": [
+        "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+        "d6b12fd59a00f03b5683376f988a0f46935c42e7b83b1de691e3a613154d32bd",
+        "527a050cdac9723ad0b0516b5fee76b7eedaedcbbd453b060621eb627f2eaa44"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[2].items[0]",
+      "claimTextEn": "Eodromaeus murphi: Longer hands relative to the arm — Slender forearm bones accompany strongly curved finger claws.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2013.820113",
+        "https://doi.org/10.1126/science.1198467",
+        "https://doi.org/10.1080/02724634.2018.1531878",
+        "https://doi.org/10.1017/jpa.2019.13"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2013.820113",
+        "10.1126/science.1198467",
+        "10.1080/02724634.2018.1531878",
+        "10.1017/jpa.2019.13"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113",
+        "martinez-2011-full-article"
+      ],
+      "sourceSha256s": [
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[2].items[1]",
+      "claimTextEn": "Eoraptor lunensis: Shorter hands relative to the arm — More robust forearm bones accompany less curved claws and an inward-turning thumb claw.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2013.820113",
+        "https://doi.org/10.1126/science.1198467",
+        "https://doi.org/10.1080/02724634.2018.1531878",
+        "https://doi.org/10.1017/jpa.2019.13"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2013.820113",
+        "10.1126/science.1198467",
+        "10.1080/02724634.2018.1531878",
+        "10.1017/jpa.2019.13"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "sourceSha256s": [
+        "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "The holotype, PVSJ 560, is a nearly complete articulated skeleton with a flattened, disarticulated skull and gaps in the tail, limbs and shoulder girdle.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article",
+        "paleobiology-database-2026-2"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+        "17375a9418baf0027519788441ec47e141b2782dec637fe4734da1cfbafe4774"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "PVSJ 562 preserves the rear of the skull connected to much of the neck, both shoulder girdles and portions of the trunk, tail and limbs. It was found a few metres from the holotype.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "paleobiology-database-2026-3"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+        "48ac96f3e1daf3932d489f1a0518a373c575366c37d3214c702ea6c0e34e3ec7"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "The published skeletal silhouette in figure 2A incorporates PVSJ 534, 560 and 562. The skull reconstruction combines casts of PVSJ 560 and 561 with information about the quadrate and braincase from PVSJ 562.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "martinez-et-al-2011"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "What survived in the first skeleton?: skull=partial, jaw_teeth=partial, neck=recovered, trunk_back=recovered, tail=partial, forelimbs=partial, hindlimbs=partial, armor_integument=unknown",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "PVSJ 560 (Ischigualasto): Nearly complete articulated skeleton with a flattened, disarticulated skull, much of the vertebral column, portions of the hands and substantial hindlimb material. Several tail vertebrae, both shoulder girdles and parts of the limbs are missing.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467"
+      ],
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "martinez-et-al-2011",
+        "paleobiology-database-2026",
+        "paleobiology-database-2026-2",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+        "bcb9f3c25e1caf527fd4a48bc3b424eca67d4db6cd2ae4d57ef701cf9fafa77b",
+        "17375a9418baf0027519788441ec47e141b2782dec637fe4734da1cfbafe4774"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "PVSJ 562 (Ischigualasto): Partial skeleton preserving the back of the skull attached to a series of neck vertebrae, several trunk and tail vertebrae, both shoulder girdles, part of the left arm, pelvic elements, leg bones and portions of the feet.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1126/science.1198467",
+        "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+        "https://doi.org/10.1017/jpa.2019.13",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1126/science.1198467",
+        "10.1017/jpa.2019.13"
+      ],
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article",
+        "doi-10-1017-jpa-2019-13",
+        "paleobiology-database-2026",
+        "paleobiology-database-2026-3",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+        "d6b12fd59a00f03b5683376f988a0f46935c42e7b83b1de691e3a613154d32bd",
+        "bcb9f3c25e1caf527fd4a48bc3b424eca67d4db6cd2ae4d57ef701cf9fafa77b",
+        "48ac96f3e1daf3932d489f1a0518a373c575366c37d3214c702ea6c0e34e3ec7"
+      ]
+    },
+    {
+      "claimId": "claim-25",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-eodromaeus-murphi-2-jpg: File:Eodromaeus murphi (2).jpg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi_(2).jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-eodromaeus-murphi-2-jpg"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-26",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "wikimedia-file-eodromaeus-silhouette-01-png: File:Eodromaeus silhouette 01.png",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png",
+        "https://creativecommons.org/licenses/by/3.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-eodromaeus-silhouette-01-png"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

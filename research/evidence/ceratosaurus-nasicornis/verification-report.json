@@ -1,0 +1,388 @@
+{
+  "speciesSlug": "ceratosaurus-nasicornis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, specimen leads, provenance checks and source excerpts."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied independent taxon and occurrence summary."
+    },
+    {
+      "sourceId": "doi-10-5479-si-00963801-35-1648-351",
+      "url": "https://doi.org/10.5479/si.00963801.35-1648.351",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied extracts from Hay's description of the type skull, jaws and dentition."
+    },
+    {
+      "sourceId": "doi-10-1144-gsl-jgs-1910-066-01-04-07",
+      "url": "https://doi.org/10.1144/gsl.jgs.1910.066.01-04.07",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The partially extracted historical paper explicitly compares the Colorado Ceratosaurus nasal horn core."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-2015-1054497",
+      "url": "https://doi.org/10.1080/02724634.2015.1054497",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract directly documents the relevant forelimb anatomy, comparative taxa and inference of retained grasping."
+    },
+    {
+      "sourceId": "doi-10-66737-ier-zub-79",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/9850426.pdf#page=2",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independently retrieved the complete article beyond the supplied abstract. Its introduction, methods and results establish the dental comparison, Henderson critique, hornless model and preliminary feeding analysis."
+    },
+    {
+      "sourceId": "doi-10-1111-joa-14186",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12397097/pdf/#page=17",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independently inspected the published full-text PDF, including specimen tables, histological descriptions, mass estimates and growth-model limitations."
+    },
+    {
+      "sourceId": "doi-10-1038-s41598-025-32686-4",
+      "url": "https://doi.org/10.1038/s41598-025-32686-4",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied discussion excerpt directly supports limited nasal horn reinforcement during feeding."
+    },
+    {
+      "sourceId": "paleobiology-database-78829",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied specimen response confirms the Colorado Morrison occurrence, age bounds and geographic coordinates."
+    },
+    {
+      "sourceId": "paleobiology-database-19023",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=19023&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied response identifies C. nasicornis and supplies the broad occurrence bounds used in the summary."
+    },
+    {
+      "sourceId": "paleobiology-database-142608",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=142608&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The individual response identifies Ceratosaurus at genus level. Its inclusion in the species retrieval requires qualification."
+    },
+    {
+      "sourceId": "counter-epmc-osteohistology-of-the-unusually-fast-growing-therop",
+      "url": "https://europepmc.org/article/PMC/PMC12397097",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied excerpts. This duplicates the Sombathy study and provides no independent replication."
+    },
+    {
+      "sourceId": "counter-epmc-southern-hemisphere-ceratosaurs-evolved-feeding-mec",
+      "url": "https://europepmc.org/article/PMC/PMC12824262",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied excerpts. This duplicates the Rowe study."
+    },
+    {
+      "sourceId": "smithsonian-holotype-description",
+      "url": "https://repository.si.edu/server/api/core/bitstreams/952664c3-63f7-42f2-a9b7-014c6a4da047/content#page=95",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The retrieved Smithsonian bulletin passage identifies USNM 4735, its Garden Park locality, vertebrae and ribs."
+    },
+    {
+      "sourceId": "wikimedia-file-ceratosaurus-nasicornis-walking-jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_nasicornis_walking.jpg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The Commons file page confirms the creator, subject and CC BY-SA 4.0 license."
+    },
+    {
+      "sourceId": "phylopic-ceratosaurus-nasicornis",
+      "url": "https://www.phylopic.org/images/021a9423-2c69-4c4b-b888-de540a11a928/ceratosaurus-nasicornis",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The canonical PhyloPic page confirms the supplied image UUID, species, creator and CC0 1.0 dedication."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-5479-si-00963801-35-1648-351",
+    "doi-10-1144-gsl-jgs-1910-066-01-04-07",
+    "doi-10-1080-02724634-2015-1054497",
+    "doi-10-66737-ier-zub-79",
+    "doi-10-1111-joa-14186",
+    "doi-10-1038-s41598-025-32686-4",
+    "paleobiology-database-78829",
+    "paleobiology-database-19023",
+    "paleobiology-database-142608",
+    "counter-epmc-osteohistology-of-the-unusually-fast-growing-therop",
+    "counter-epmc-southern-hemisphere-ceratosaurs-evolved-feeding-mec",
+    "smithsonian-holotype-description",
+    "wikimedia-file-ceratosaurus-nasicornis-walking-jpg",
+    "phylopic-ceratosaurus-nasicornis"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "doi-10-5479-si-00963801-35-1648-351",
+        "doi-10-1080-02724634-2015-1054497",
+        "doi-10-66737-ier-zub-79",
+        "doi-10-1111-joa-14186",
+        "paleobiology-database-78829",
+        "paleobiology-database-19023",
+        "paleobiology-database-142608"
+      ],
+      "notes": "The synthesis is supported, including the unresolved dietary specialization and individual growth estimates. Both featured specimens overlap the 155–148 Ma window. The 154.8–143.1 Ma span represents aggregated database bounds. Qualify the UMNH assignment because record 142608 itself reports only Ceratosaurus, although the species-level retrieval includes it."
+    },
+    {
+      "claimPath": "story.heroWidgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "notes": "The study reports 1,120 kg with bounds of 840–1,401 kg for BYU 881-12893 and identifies it as having reached asymptotic mass. The measurement discrepancy is appropriately disclosed. The compact-car comparison is illustrative."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1144-gsl-jgs-1910-066-01-04-07",
+        "doi-10-5479-si-00963801-35-1648-351",
+        "doi-10-1038-s41598-025-32686-4"
+      ],
+      "notes": "Woodward explicitly identifies the Colorado C. nasicornis nasal horn core. Hay documents the type skull, and Rowe independently discusses its nasal ornamentation."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79"
+      ],
+      "notes": "The full introduction describes larger Ceratosaurus teeth relative to Allosaurus and identifies dietary specialization as an untested hypothesis."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79",
+        "doi-10-1038-s41598-025-32686-4"
+      ],
+      "notes": "Maggia explicitly modeled horn removal. Rowe reports little nasal reinforcement. Maggia observed some localized nasal stress differences, so the draft appropriately avoids claiming complete mechanical irrelevance. Display behavior remains outside the simulations' scope."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79",
+        "paleobiology-database-78829"
+      ],
+      "notes": "The full article documents regional Morrison co-occurrence and identifies both genera as carnivores. The observed designation is justified for fossil co-occurrence. Diet remains a biological inference, as separately labeled in the summary."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79"
+      ],
+      "notes": "The full article explicitly reports the mounting criticism of Henderson's study and the preliminary two-dimensional mechanical comparison, including greater overall stress in Ceratosaurus."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "notes": "The accessible abstract explicitly describes short first phalanges, the three metacarpal comparisons and the absence of derived abelisaurid forearm characters."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "notes": "The abstract explicitly infers retained but reduced grasping. The draft appropriately avoids assigning a measured grip strength or specific feeding behavior."
+    },
+    {
+      "claimPath": "story.chapters[2].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "notes": "The shortened proximal phalanges and comparatively conservative metacarpal morphology are described in the abstract."
+    },
+    {
+      "claimPath": "story.chapters[2].items[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "notes": "Dilophosaurus is explicitly used for comparison of both the metacarpals and forearm bones."
+    },
+    {
+      "claimPath": "story.chapters[2].items[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "notes": "The authors explicitly interpret the extreme hand reduction in Limusaurus as evolutionarily derived."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "notes": "Tables 1 and 2 and section 3.1.2 establish the catalog number, study assignment, Agate Basin locality and sampling of the right femur and rib."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "notes": "The text reports a minimum gain of 790 kg, rounded from the 793 kg maximum annual increment in Table 3. The terminal estimate and interval are confirmed. The published circumference values warrant the existing reproducibility caveat."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "notes": "All three fitted models produced implausible early growth estimates. The authors explicitly identify missing juvenile evidence as limiting reconstruction of the timing of acceleration."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186",
+        "paleobiology-database-19023"
+      ],
+      "notes": "The authors report a minimum annual gain of 410 kg for MWC 1 and assign it to C. magnicornis. The genus-level comparison appropriately acknowledges the taxonomic difference."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-78829",
+        "doi-10-5479-si-00963801-35-1648-351",
+        "doi-10-1080-02724634-2015-1054497",
+        "doi-10-1111-joa-14186",
+        "smithsonian-holotype-description"
+      ],
+      "notes": "USNM 4735 is supported by the Smithsonian description, PBDB entries 78829–78833 and Sombathy Table 2. PBDB coordinates [-105.224701, 38.539501] correctly round to [-105.225, 38.54]. County precision is conservative. The Colorado Morrison interval overlaps the regional window from 152.21 to 148 Ma. The conflicting prose identifier USNM 4743 is appropriately disclosed."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186",
+        "verify-retrieval-summary",
+        "paleobiology-database-142608"
+      ],
+      "notes": "Section 3.1.2 establishes the Utah Agate Basin Quarry, Morrison Brushy Basin context, approximate 152–151 Ma age and missing distal femur. Tables 1–3 support the identification, sampling and mass reconstruction. The 282 mm minimum circumference, 382 mm tabulation and 275 mm terminal growth-mark circumference require careful distinction. Leaving coordinates unavailable is correct. The entire age interval overlaps the regional window."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-ceratosaurus-nasicornis-walking-jpg"
+      ],
+      "notes": "Commons confirms Oleg Kuznetsov and 3D Epix Inc. attribution and CC BY-SA 4.0 licensing. Derivatives are permitted subject to attribution, change disclosure and applicable ShareAlike requirements. The reconstruction designation is appropriate."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-ceratosaurus-nasicornis"
+      ],
+      "notes": "The exact PhyloPic UUID resolves to a C. nasicornis silhouette by Marie Aimée ALLARD under CC0 1.0. Attribution is optional. Its scientific classification as a reconstruction is appropriate."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Clarify that UMNH 5278 appears in the species-level PBDB retrieval while individual record 142608 identifies only the genus. Preserve the growth study's explicit C. dentisulcatus assignment.",
+    "Keep the 154.8–143.1 Ma interval visibly labeled as aggregated database bounds. Neither those bounds nor snapshot compatibility establishes presence at exactly 150 Ma.",
+    "Label the summary mass statistic as an estimate for one Utah adult to prevent readers from interpreting it as a species-wide adult mass range.",
+    "Distinguish the terminal growth-mark circumference in Table 3 from minimum external shaft circumference. Retain the unresolved 282 versus 382 mm discrepancy and the individual-specific model qualification.",
+    "Preserve CC BY-SA attribution and ShareAlike obligations for the hero artwork. Complete anatomical artwork review before treating either reconstruction as scientifically approved.",
+    "Retain the accessible full-text Maggia article and Smithsonian holotype description in the provenance cache. They substantiate details absent from the original excerpts."
+  ]
+}

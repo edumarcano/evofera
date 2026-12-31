@@ -1,0 +1,833 @@
+{
+  "speciesSlug": "pachycephalosaurus-wyomingensis",
+  "binomialName": "Pachycephalosaurus wyomingensis",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "ageRangeMa": [
+    72.2,
+    66
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      83.6,
+      66
+    ],
+    "primaryWindowMa": [
+      72.2,
+      66
+    ],
+    "outlierCount": 1
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US",
+      "CA"
+    ],
+    "matchedFormations": [
+      "Hell Creek",
+      "Lance",
+      "Denver",
+      "Ferris",
+      "Scollard"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [72.2, 66] Ma overlaps target region [68, 66] Ma (countries=US,CA; formations=Hell Creek,Lance,Denver,Ferris,Scollard; paleocoords=26/26).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 26,
+    "paleoCoordTotalCount": 26,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 26,
+    "reasons": [
+      "Primary window [72.2, 66] Ma overlaps target region [68, 66] Ma (countries=US,CA; formations=Hell Creek,Lance,Denver,Ferris,Scollard; paleocoords=26/26)."
+    ]
+  },
+  "formations": [
+    "Hell Creek",
+    "Lance",
+    "Denver",
+    "Dinosaur Park",
+    "Ferris",
+    "Scollard"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "147092",
+      "collectionNo": "12977",
+      "localityName": "McCone, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.228,
+        47.696
+      ],
+      "paleoLonLat": [
+        -78.68,
+        54.59
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=147092&show=coords,loc,strat,ages,ref",
+      "notes": "E. B. Giffin, D. L. Gabriel, and R. E. Johnson. 1988. A new pachycephalosaurid skull (Ornithischia) from the Cretaceous Hell Creek Formation of Montana. Journal of Vertebrate Paleontology 7(4):398-407"
+    },
+    {
+      "id": "478789",
+      "collectionNo": "47626",
+      "localityName": "McCone, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.198,
+        47.877
+      ],
+      "paleoLonLat": [
+        -78.56,
+        54.75
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=478789&show=coords,loc,strat,ages,ref",
+      "notes": "P. M. Galton and H.-D. Sues. 1983. New data on pachycephalosaurid dinosaurs (Reptilia: Ornithischia) from North America. Canadian Journal of Earth Sciences 20(3):462-472"
+    },
+    {
+      "id": "478795",
+      "collectionNo": "47627",
+      "localityName": "Carter, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.953,
+        45.755
+      ],
+      "paleoLonLat": [
+        -78.24,
+        52.48
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=478795&show=coords,loc,strat,ages,ref",
+      "notes": "B. Brown and E. M. Schlaikjer. 1943. A study of the troödont dinosaurs with the description of a new genus and four new species. Bulletin of the American Museum of Natural History 82(5):115-150"
+    },
+    {
+      "id": "478796",
+      "collectionNo": "47628",
+      "localityName": "Corson, South Dakota, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -101.481,
+        45.668
+      ],
+      "paleoLonLat": [
+        -75.19,
+        51.68
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=478796&show=coords,loc,strat,ages,ref",
+      "notes": "B. Brown and E. M. Schlaikjer. 1943. A study of the troödont dinosaurs with the description of a new genus and four new species. Bulletin of the American Museum of Natural History 82(5):115-150"
+    },
+    {
+      "id": "487158",
+      "collectionNo": "48843",
+      "localityName": "Slope, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.898,
+        46.348
+      ],
+      "paleoLonLat": [
+        -76.8,
+        52.83
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=487158&show=coords,loc,strat,ages,ref",
+      "notes": "M. B. Goodwin and R. E. Johnson. 1995. A new skull of the pachycephalosaur Stygimoloch casts doubt on head butting behavior. Journal of Vertebrate Paleontology 15(3, suppl.):32A"
+    },
+    {
+      "id": "487159",
+      "collectionNo": "48844",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.367,
+        47.667
+      ],
+      "paleoLonLat": [
+        -78.85,
+        54.59
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=487159&show=coords,loc,strat,ages,ref",
+      "notes": "M. B. Goodwin, E. A. Buccholtz, and R. E. Johnson. 1998. Cranial anatomy and diagnosis of Stygimoloch spinifer (Ornithischia: Pachycephalosauria) with comments on cranial display structures in agonistic behavior. Journal of Vertebrate Paleontology 18(2):363-375"
+    },
+    {
+      "id": "487160",
+      "collectionNo": "48845",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.917,
+        47.533
+      ],
+      "paleoLonLat": [
+        -79.53,
+        54.57
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=487160&show=coords,loc,strat,ages,ref",
+      "notes": "M. B. Goodwin, E. A. Buccholtz, and R. E. Johnson. 1998. Cranial anatomy and diagnosis of Stygimoloch spinifer (Ornithischia: Pachycephalosauria) with comments on cranial display structures in agonistic behavior. Journal of Vertebrate Paleontology 18(2):363-375"
+    },
+    {
+      "id": "487161",
+      "collectionNo": "48846",
+      "localityName": "Carter, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.833,
+        45.85
+      ],
+      "paleoLonLat": [
+        -78.07,
+        52.54
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=487161&show=coords,loc,strat,ages,ref",
+      "notes": "M. B. Goodwin, E. A. Buccholtz, and R. E. Johnson. 1998. Cranial anatomy and diagnosis of Stygimoloch spinifer (Ornithischia: Pachycephalosauria) with comments on cranial display structures in agonistic behavior. Journal of Vertebrate Paleontology 18(2):363-375"
+    },
+    {
+      "id": "487165",
+      "collectionNo": "48848",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.456,
+        47.964
+      ],
+      "paleoLonLat": [
+        -78.8,
+        54.89
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=487165&show=coords,loc,strat,ages,ref",
+      "notes": "M. B. Goodwin, E. A. Buccholtz, and R. E. Johnson. 1998. Cranial anatomy and diagnosis of Stygimoloch spinifer (Ornithischia: Pachycephalosauria) with comments on cranial display structures in agonistic behavior. Journal of Vertebrate Paleontology 18(2):363-375"
+    },
+    {
+      "id": "488102",
+      "collectionNo": "14550",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.383,
+        47.6
+      ],
+      "paleoLonLat": [
+        -79.59,
+        54.53
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=488102&show=coords,loc,strat,ages,ref",
+      "notes": "M. T. Carrano. 2005. Fossil Vertebrate Collections, University of California Museum of Paleontology. Berkeley."
+    },
+    {
+      "id": "488356",
+      "collectionNo": "14585",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.637,
+        43.116
+      ],
+      "paleoLonLat": [
+        -79.76,
+        49.88
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=488356&show=coords,loc,strat,ages,ref",
+      "notes": "M. T. Carrano. 2005. Fossil Vertebrate Collections, University of California Museum of Paleontology. Berkeley."
+    },
+    {
+      "id": "491032",
+      "collectionNo": "49539",
+      "localityName": "Arapahoe, Colorado, US, Denver",
+      "country": "US",
+      "formation": "Denver",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.037,
+        39.837
+      ],
+      "paleoLonLat": [
+        -81.5,
+        46.8
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=491032&show=coords,loc,strat,ages,ref",
+      "notes": "A. F. J. Wroblewski. 2024. Southernmost record of the pachycephalosaurine  Stygimoloch spinifer and palaeobiogeography of latest Cretaceous North American dinosaurs. Lethaia 57(4):1–10"
+    },
+    {
+      "id": "514312",
+      "collectionNo": "52106",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.622,
+        43.152
+      ],
+      "paleoLonLat": [
+        -79.73,
+        49.91
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=514312&show=coords,loc,strat,ages,ref",
+      "notes": "C. W. Gilmore. 1931. A new species of troödont dinosaur from the Lance Formation of Wyoming. Proceedings of the United States National Museum 79(9):1-6"
+    },
+    {
+      "id": "519910",
+      "collectionNo": "52904",
+      "localityName": "Garfield, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.3,
+        47.667
+      ],
+      "paleoLonLat": [
+        -79.46,
+        54.57
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=519910&show=coords,loc,strat,ages,ref",
+      "notes": "M. B. Goodwin. 1989. New occurrences of pachycephalosaurid dinosaurs from the Hell Creek Formation, Garfield County, Montana. Journal of Vertebrate Paleontology 9(3, suppl.):23A"
+    },
+    {
+      "id": "565875",
+      "collectionNo": "59222",
+      "localityName": "Alberta, CA, Dinosaur Park",
+      "country": "CA",
+      "formation": "Dinosaur Park",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.576,
+        50.741
+      ],
+      "paleoLonLat": [
+        -75.87,
+        59.06
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=565875&show=coords,loc,strat,ages,ref",
+      "notes": "R. M. Sullivan. 2003. Revision of the dinosaur Stegoceras Lambe (Ornithischia, Pachycephalosauridae). Journal of Vertebrate Paleontology 23(1):181-207"
+    },
+    {
+      "id": "606138",
+      "collectionNo": "47628",
+      "localityName": "Corson, South Dakota, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -101.481,
+        45.668
+      ],
+      "paleoLonLat": [
+        -75.19,
+        51.68
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=606138&show=coords,loc,strat,ages,ref",
+      "notes": "B. Brown and E. M. Schlaikjer. 1943. A study of the troödont dinosaurs with the description of a new genus and four new species. Bulletin of the American Museum of Natural History 82(5):115-150"
+    },
+    {
+      "id": "606140",
+      "collectionNo": "64644",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.412,
+        43.442
+      ],
+      "paleoLonLat": [
+        -79.37,
+        50.15
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=606140&show=coords,loc,strat,ages,ref",
+      "notes": "B. Brown and E. M. Schlaikjer. 1943. A study of the troödont dinosaurs with the description of a new genus and four new species. Bulletin of the American Museum of Natural History 82(5):115-150"
+    },
+    {
+      "id": "627206",
+      "collectionNo": "58813",
+      "localityName": "South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -102.091,
+        45.096
+      ],
+      "paleoLonLat": [
+        -75.45,
+        51.26
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=627206&show=coords,loc,strat,ages,ref",
+      "notes": "R. T. Bakker, R. M. Sullivan, V. Porter, P. Larson, and S. J. Saulsbury. 2006. Dracorex hogwartsia, n. gen., n. sp., a spiked, flat-headed pachycephalosaurid dinosaur from the Upper Cretaceous Hell Creek Formation of South Dakota.  In S. G. Lucas and R. M. Sullivan (eds.), Late Cretaceous Vertebrates from the Western Interior. New Mexico Museum of Natural History and Science Bulletin 35:331-345"
+    },
+    {
+      "id": "700662",
+      "collectionNo": "14544",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -107,
+        41.8
+      ],
+      "paleoLonLat": [
+        -82.89,
+        49.08
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=700662&show=coords,loc,strat,ages,ref",
+      "notes": "J. A. Lillegraven and J. J. Eberle. 1999. Vertebrate faunal changes through Lancian and Puercan time in southern Wyoming. Journal of Paleontology 73(4):691-710"
+    },
+    {
+      "id": "700843",
+      "collectionNo": "14542",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.882,
+        41.935
+      ],
+      "paleoLonLat": [
+        -82.7,
+        49.18
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=700843&show=coords,loc,strat,ages,ref",
+      "notes": "A. F. J. Wroblewski. 2024. Southernmost record of the pachycephalosaurine  Stygimoloch spinifer and palaeobiogeography of latest Cretaceous North American dinosaurs. Lethaia 57(4):1–10"
+    },
+    {
+      "id": "702710",
+      "collectionNo": "75432",
+      "localityName": "Carbon, Wyoming, US, Ferris",
+      "country": "US",
+      "formation": "Ferris",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.876,
+        41.94
+      ],
+      "paleoLonLat": [
+        -82.69,
+        49.19
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=702710&show=coords,loc,strat,ages,ref",
+      "notes": "A. F. J. Wroblewski. 2024. Southernmost record of the pachycephalosaurine  Stygimoloch spinifer and palaeobiogeography of latest Cretaceous North American dinosaurs. Lethaia 57(4):1–10"
+    },
+    {
+      "id": "828772",
+      "collectionNo": "91359",
+      "localityName": "Carter, Montana, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.917,
+        45.104
+      ],
+      "paleoLonLat": [
+        -79.18,
+        51.84
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=828772&show=coords,loc,strat,ages,ref",
+      "notes": "J. Leidy. 1872. Remarks on some extinct vertebrates. Proceedings of the Academy of Natural Sciences of Philadelphia 24(1):38-40"
+    },
+    {
+      "id": "1226498",
+      "collectionNo": "161171",
+      "localityName": "Carter, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.932,
+        45.77
+      ],
+      "paleoLonLat": [
+        -78.89,
+        52.48
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1226498&show=coords,loc,strat,ages,ref",
+      "notes": "E. B. Giffin. 1989. Notes on pachycephalosaurs (Ornithischia). Journal of Paleontology 63(4):525-529"
+    },
+    {
+      "id": "1267045",
+      "collectionNo": "168404",
+      "localityName": "Alberta, CA, Scollard",
+      "country": "CA",
+      "formation": "Scollard",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -112.935,
+        51.953
+      ],
+      "paleoLonLat": [
+        -84.59,
+        59.96
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1267045&show=coords,loc,strat,ages,ref",
+      "notes": "A. F. J. Wroblewski. 2024. Southernmost record of the pachycephalosaurine  Stygimoloch spinifer and palaeobiogeography of latest Cretaceous North American dinosaurs. Lethaia 57(4):1–10"
+    },
+    {
+      "id": "1340988",
+      "collectionNo": "152397",
+      "localityName": "Garfield County, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -107.35,
+        47.053
+      ],
+      "paleoLonLat": [
+        -80.94,
+        54.2
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1340988&show=coords,loc,strat,ages,ref",
+      "notes": "A. F. J. Wroblewski. 2024. Southernmost record of the pachycephalosaurine  Stygimoloch spinifer and palaeobiogeography of latest Cretaceous North American dinosaurs. Lethaia 57(4):1–10"
+    },
+    {
+      "id": "1588498",
+      "collectionNo": "224484",
+      "localityName": "Butte, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.189,
+        45
+      ],
+      "paleoLonLat": [
+        -77.35,
+        51.39
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1588498&show=coords,loc,strat,ages,ref",
+      "notes": "W. W. Stein. 2021. The paleontology, geology and taphonomy of the Tooth Draw Deposit; Hell Creek Formation (Maastrictian), Butte County, South Dakota. The Journal of Paleontological Sciences JPS.C.21:0001:1-108"
+    }
+  ],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "cranial-pathologies-in-a-specimen-of-pachycephalosaurus",
+      "title": "Cranial Pathologies in a Specimen of Pachycephalosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0036227",
+      "doi": "10.1371/journal.pone.0036227",
+      "year": 2012,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 18697,
+      "excerpt": "[chars 0–498] Introduction Pachycephalosaurs (Ornithischia: Marginocephalia) [1] , [2] are a group of bipedal ornithischian dinosaurs characterized by their distinctive, greatly thickened cranial dome composed of the fusion and expansion of the frontals and parietals [3] . These domes are typically surrounded with ornamental spikes that vary in size among taxa. Frontoparietal domes have been hypothesized to have served as courtship weapons for agonistic competition, much like the observed behavior in modern\n...\n[chars 1129–1570] from the San Carlos and Aguja Formations [11] , such claims have been alternatively speculated as taphonomic artifacts [12] or as a result of non-traumatic bone resorption [13] . This study describes a large frontoparietal dome of Pachycephalosaurus wyomingensis collected from the Upper Cretaceous Hell Creek Formation (Latest Maastrichtian) of Carter County, Montana in 2001. During preparation, the specimen was found to exhibit two large\n...\n[chars 2027–2475] described in Pachycephalosaurus , this specimen merits a brief description. Materials and Methods Locality The specimen was collected in Carter County, Montana, USA, approximately 60–70 meters above the base of the Hell Creek Formation (Latest Maastrichtian), which averages 150 meters in thickness in southeastern Montana [14] . Exact coordinates of the collection site are on file at the Burpee Museum of Natural History (BMR). The frontoparietal\n...\n[chars 4502–4943] the specimen is referable to Pachycephalosaurus [16] . Previous studies have called the validity of Stygimoloch and Dracorex in..."
+    },
+    {
+      "id": "the-early-expression-of-squamosal-horns-and-parietal-ornamentati",
+      "title": "The early expression of squamosal horns and parietal ornamentation confirmed by new end-stage juvenile Pachycephalosaurus fossils from the Upper Cretaceous Hell Creek Formation, Montana",
+      "url": "https://doi.org/10.1080/02724634.2016.1078343",
+      "doi": "10.1080/02724634.2016.1078343",
+      "year": 2016,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1919,
+      "excerpt": "New end-stage juvenile specimens of Pachycephalosaurus from the Upper Cretaceous Hell Creek Formation, Montana, confirm the earliest expression of squamosal nodes, parietal ornamentation, and jugal morphology in the smallest and presumably youngest individuals yet known. High-resolution computed tomography of the slightly thickened, undomed parietal reveals a dense cortex, a highly cancellous interior of irregularly shaped erosion cavities, and bony trabeculae indicative of primary, fast growing bone. The parietal, with its highly ornamented septum morphology and patent sutures, is nearly identical to the holotype of ‘Dracorex hogwartsia,’ and combined with these new internal histological details, supports the alternative interpretation that ‘D. hogwartsia’ is a juvenile Pachycephalosaurus wyomingensis. The squamosal nodes grow into an array of horns and secondary nodes exemplified by the pachycephalosaurin ‘Stygimoloch spinifer’ considered in this study to be a subadult P. wyomingensis. Unlike the squamosal ornamentation, the hypertrophied midline row of parietal nodes is transient as the frontoparietal dome expands later in ontogeny. We propose the term ‘ontogimorph’ as a substitute for ‘semaphoront’ to describe these taxon-specific morphological variants that grow allometrically and express extreme cranial morphology along a postnatal growth continuum ontogenetically. These juvenile-, sub-adult-, and adult-specific features in the skull of Pachycephalosaurus may have allowed the visual identification of ontogimorphs and signal their changing sociobiological status. Ci..."
+    },
+    {
+      "id": "southernmost-record-of-the-pachycephalosaurine-stygimoloch-spini",
+      "title": "Southernmost record of the pachycephalosaurine Stygimoloch spinifer and palaeobiogeography of latest Cretaceous North American dinosaurs",
+      "url": "https://doi.org/10.18261/let.57.4.7",
+      "doi": "10.18261/let.57.4.7",
+      "year": 2024,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 1260,
+      "excerpt": "Specimens of the pachycephalosaurine Stygimoloch spinifer from the Upper Maastrichtian Ferris Formation in south-central Wyoming’s Hanna Basin represent the southernmost record of this uncommon marginocephalian. UW 26525 is a partial, but diagnostic left squamosal that extends the geographic range of S. spinifer 100 km to the south from the Lance Formation in eastern Wyoming. It was collected from deposits that accumulated approximately 320 k.y. before the K/Pg boundary bolstering the hypothesis that S. spinifer is taxonomically distinct from Pachycephalosaurus wyomingensis and only occurred during the final 500 k.y. of the Maastrichtian. Two pachycephalosaurine teeth are also referrable to S. spinifer and were preserved approximately 370 and 457 k.y. prior to the K/Pg boundary. These specimens emphasize the value of isolated, fragmentary, but taxonomically identifiable remains from areas and horizons in which fossils are rare or unreported. Furthermore, they support the hypothesis that latest Cretaceous dinosaurian communities were generally cosmopolitan in the North American Western Interior, but the low abundance of S. spinifer in fossil collections suggests that the identification of clear palaeobiogeographic trends remains a challenge."
+    },
+    {
+      "id": "extreme-cranial-ontogeny-in-the-upper-cretaceous-dinosaur-pachyc",
+      "title": "Extreme Cranial Ontogeny in the Upper Cretaceous Dinosaur Pachycephalosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0007626",
+      "doi": "10.1371/journal.pone.0007626",
+      "year": 2009,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "905eebc7deac08a6b8c025b51073a03ddde0e22e08bef27e0f1f2d777ebc88f4",
+      "extractedCharCount": 44524,
+      "excerpt": "[chars 0–495] Extreme Cranial Ontogeny in the Upper Cretaceous\nDinosaur\nPachycephalosaurus\nJohn R. Horner1*, Mark B. Goodwin2\n1 Museum of the Rockies, Montana State University, Bozeman, Montana, United States of America, 2 Museum of Paleontology, University of California, Berkeley, California,\nUnited States of America\nAbstractBackground: Extended neoteny and late stage allometric growth increase morphological disparity between growth stages in\nat least some dinosaurs. Coupled with relatively low dinosaur\n...\n[chars 1578–2021] a subadult stage of development. These dinosaurs\nemployed metaplasia to rapidly grow and change the size and shape of their horns, cranial ornaments and frontoparietal\ndomes, resulting in extreme cranial alterations during late stages of growth. We propose that Dracorex hogwartsia,\nStygimoloch spinifer and Pachycephalosaurus wyomingensis are the same taxon and represent an ontogenetic series united\nby shared morphology and increasing skull\n...\n[chars 2055–2502] Dracorex hogwartsia (juvenile) and Stygimoloch spinifer (subadult) are reinterpreted as younger\ngrowth stages of Pachycephalosaurus wyomingensis (adult). This synonymy reduces the number of pachycephalosaurid taxa\nfrom the Upper Cretaceous of North America and demonstrates the importance of cranial ontogeny in evaluating dinosaur\ndiversity and taxonomy. These growth stages reflect a continuum rather than specific developmental steps defined by\n...\n[chars 8777–9227] of ontogeny. Forward horn orientation and\nexpression of the largest epiparietals and episquamosals occur in\ncrania that are about..."
+    },
+    {
+      "id": "the-first-pachycephalosaurid-from-the-late-cretaceous-two-medici",
+      "title": "The first pachycephalosaurid from the Late Cretaceous Two Medicine Formation: effects of the Western Interior Seaway on North American pachycephalosaurid evolution",
+      "url": "https://doi.org/10.1093/zoolinnean/zlaf087",
+      "doi": "10.1093/zoolinnean/zlaf087",
+      "year": 2025,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1517,
+      "excerpt": "During the latest Cretaceous, western North America experienced several regressive and transgressive cycles of the Western Interior Seaway (WIS). Closely related, time-successive taxa of tyrannosaurids, ceratopsids, hadrosaurids, and pachycephalosaurids have been proposed to have evolved via anagenesis driven by habitat area fluctuations related to sea level change. Previous examinations into these anagenetic hypotheses have resulted in equivocal results. However, evolution related to this WIS hypothesis has yet to be tested for Pachycephalosauria. Originally, it was hypothesized that an undescribed taxon from the Two Medicine Formation constituted an anagenetic intermediate between the Campanian Stegoceras validum and the Maastrichtian Pachycephalosaurus wyomingensis. Here we describe this Two Medicine Formation pachycephalosaurid and test the proposed anagenetic lineage. This taxon is the first pachycephalosaurid from the Two Medicine Formation, and the massive frontoparietal dome indicates that it was the third largest North American pachycephalosaurid. Phylogenetic analyses recover this new taxon distant from both Stegoceras and Pachycephalosaurus; thus, refuting the hypothesis that this taxon constitutes any part of an ancestor–descent series between Stegoceras and Pachycephalosaurus. However, the new taxon not only increases understanding of pachycephalosaurid morphology and diversity, but shows that this clade contained relatively large body-sized taxa as early as the Middle Campanian."
+    },
+    {
+      "id": "notes-on-pachycephalosaurs-ornithischia",
+      "title": "Notes on pachycephalosaurs (Ornithischia)",
+      "url": "https://doi.org/10.1017/s0022336000019739",
+      "doi": "10.1017/s0022336000019739",
+      "year": 1989,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 507,
+      "excerpt": "Previously undescribed specimens of Pachycephalosaurus wyomingensis allow partial description of the anterior braincase and a preliminary examination of change of dome shape with age. The two morphs of dome shape recognized in adults are also present in juvenile specimens with dome lengths half that of mature adults. A new specimen of Stegoceras edmontonense in the same geographic and stratigraphic provenance as P. wyomingensis establishes that the two pachycephalosaur genera could exist sympatrically."
+    },
+    {
+      "id": "the-phylogenetic-nomenclature-of-ornithischian-dinosaurs",
+      "title": "The phylogenetic nomenclature of ornithischian dinosaurs",
+      "url": "https://doi.org/10.7717/peerj.12362",
+      "doi": "10.7717/peerj.12362",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–499] Introduction The ornithischian, or ‘bird-hipped’, dinosaurs were a species-rich clade of Mesozoic archosaurs that first appeared in the Triassic ( e.g ., Langer & Ferigolo, 2013 ; Cabreira et al., 2016 ; Pacheco et al., 2019 ; Desojo et al., 2020 ; Müller & Garcia, 2020 ) or the earliest Jurassic ( Agnolín & Rozadilla, 2018 ; Baron, 2019 ) and died out during the Cretaceous/Paleogene extinction event ( e.g ., Brusatte et al., 2015 ). Throughout their >134 million-year-long evolutionary history,\n...\n[chars 26554–27004] ~ Pachycephalosaurus wyomingensis ( Gilmore, 1931 ) & Triceratops horridus Marsh, 1889 ) Figure 4 of Madzia, Boyd & Mazuch (2018) Orodrominae Brown et al., 2013 maximum-clade max ∇ ∈ Hypsilophodontidae ∨ Thescelosauridae ( Orodromeus makelai Horner & Weishampel, 1988 ~ Hypsilophodon foxii Huxley, 1869 & Thescelosaurus neglectus Gilmore, 1913 ) Figure 4 of Madzia, Boyd & Mazuch (2018) Pachycephalosauria Maryańska & Osmólska, 1974 maximum-clade max\n...\n[chars 56026–56473] Marsh, 1889 . This is a minimum-clade definition. Abbreviated definition: min ∇ ( Iguanodon bernissartensis Boulenger in Beneden, 1881 & Pachycephalosaurus wyomingensis ( Gilmore, 1931 ) & Triceratops horridus Marsh, 1889 ). Reference phylogeny. Figure 4 of Madzia, Boyd & Mazuch (2018) is treated here as the primary reference phylogeny. Additional reference phylogenies include Figure 16 of Han et al. (2018) , Figure 25 of Herne et al. (2019) ,\n...\n[chars 57380–57829] 2018 ; Herne et al., 2019 ; Yang et al., 2020 ). We apply a minimum-clade definition as well and use Iguanodon b..."
+    },
+    {
+      "id": "anatomy-and-cranial-functional-morphology-of-the-small-bodied-di",
+      "title": "Anatomy and cranial functional morphology of the small-bodied dinosaur Fruitadens haagarorum from the Upper Jurassic of the USA.",
+      "url": "https://europepmc.org/article/PMC/PMC3324477",
+      "doi": "10.1371/journal.pone.0031556",
+      "year": 2012,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–499] Introduction Ornithischian dinosaurs were one of the most important groups of Mesozoic archosaurs, dominating the herbivorous macrofauna of the northern hemisphere during the Cretaceous [1] – [3] . The earliest ornithischians date from the Late Triassic of Argentina and South Africa [4] – [9] , but they remained minor components of most terrestrial ecosystems during the first 70 million years of their evolution before radiating extensively during the Late Jurassic and Early Cretaceous [1] – [3]\n...\n[chars 2478–2924] [5] , [8] , [12] , [13] . Specimens previously assigned to Heterodontosauridae from the Late Triassic of Switzerland [43] , the Early Jurassic of China [44] , and the Early Cretaceous of Spain [45] have been recently removed from the clade [46] – [48] . Recent work has demonstrated the importance of heterodontosaurids for an understanding of ornithischian dinosaur evolution, particularly global patterns of ornithischian phylogeny, origination\n...\n[chars 25654–26096] Haaga, Paul Haaga III, and Catalina Haaga, to honour their support of the Natural History Museum of Los Angeles County (LACM, Los Angeles, USA), where the specimens of Fruitadens haagarorum are held. Holotype LACM 115747, associated jaws, vertebrae and limb bones of a near full-grown individual (Butler et al. [61] : figs 2B, E, I, 3A–C; cf. Fabrosaurus of Callison & Rasmussen [94] : 153). Includes maxillae (both incomplete), partial right\n...\n[chars 70664–71114] this additional tooth in Fruitadens is only preserved in the smaller dentary (LACM 128258) and the first alveolus is empty..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-pachycephalosaurus-reconstruction-jpg",
+      "title": "File:Pachycephalosaurus Reconstruction.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Pachycephalosaurus_Reconstruction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Fred Wierum; revised by PaleoGeekSquared, Monsieur X",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_Reconstruction.jpg"
+    },
+    {
+      "id": "wikimedia-file-pachycephalosaurus-wyomingensis-rom-jpg",
+      "title": "File:Pachycephalosaurus wyomingensis ROM.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Pachycephalosaurus_wyomingensis_ROM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "IJReid; revised by FunkMonk",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_ROM.jpg"
+    },
+    {
+      "id": "wikimedia-file-pachycephalosaurus-wyomingensis-size-chart-png",
+      "title": "File:Pachycephalosaurus wyomingensis size chart.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Pachycephalosaurus_wyomingensis_size_chart.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Megaraptor-The-Allo",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png"
+    },
+    {
+      "id": "wikimedia-file-pachycephalosaurus-wyomingensis-a74001820250204-j",
+      "title": "File:Pachycephalosaurus wyomingensis A74001820250204.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Pachycephalosaurus_wyomingensis_A74001820250204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Rjcastillo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_A74001820250204.jpg"
+    },
+    {
+      "id": "wikimedia-file-pachycephalosaurus-wyomingensis-png",
+      "title": "File:Pachycephalosaurus wyomingensis.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Pachycephalosaurus_wyomingensis.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Connor Ashbridge; revised by Ddinodan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis.png"
+    },
+    {
+      "id": "phylopic-pachycephalosaurus-wyomingensis",
+      "title": "Pachycephalosaurus wyomingensis",
+      "url": "https://images.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Emily Willoughby",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 1
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T15:43:14.451Z"
+}

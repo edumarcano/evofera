@@ -1,0 +1,442 @@
+{
+  "speciesSlug": "eodromaeus-murphi",
+  "targetSnapshotId": "late-triassic-230ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "doi-10-1126-science-1198467",
+      "url": "https://doi.org/10.1126/science.1198467",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract establishes the original phylogenetic interpretation. The complete article was independently located and inspected through the author-hosted copy listed separately."
+    },
+    {
+      "sourceId": "martinez-2011-full-article",
+      "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus.pdf?mtime=1591808122",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independently retrieved author-hosted article. Checked dental anatomy, manual proportions, skeletal reconstruction, carnivory, repository and locality."
+    },
+    {
+      "sourceId": "martinez-et-al-2011",
+      "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the complete supplementary inventory, reconstruction measurements, Table S1 and maturity assessment."
+    },
+    {
+      "sourceId": "doi-10-1126-sciadv-abq5201",
+      "url": "https://doi.org/10.1126/sciadv.abq5201",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied excerpts document dental stress. The independently retrieved [published discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC9757754/) explicitly confirms consistent carnivore classification."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-2013-820113",
+      "url": "https://doi.org/10.1080/02724634.2013.820113",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly documents the relevant forelimb, hindlimb, thumb and palatal comparisons. No inaccessible passages are needed for those comparisons."
+    },
+    {
+      "sourceId": "doi-10-1017-jpa-2019-13",
+      "url": "https://doi.org/10.1017/jpa.2019.13",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied full-text excerpts concerning fibular anatomy and an unresolved phylogenetic result involving Eodromaeus."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-2018-1531878",
+      "url": "https://doi.org/10.1080/02724634.2018.1531878",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied excerpts establish alternative phylogenetic matrices but omit the specific Eodromaeus results. Griffin independently supports the qualified phylogenetic statement."
+    },
+    {
+      "sourceId": "paleobiology-database-2026",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=908663&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Occurrence 908663 confirms collection 102380, Ischigualasto Formation, San Juan, Argentina, and the broad Carnian interval."
+    },
+    {
+      "sourceId": "paleobiology-database-2026-2",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Specimen record 56324 matches the shared collection coordinates and stratigraphy. The supplied specimen index identifies PVSJ 560."
+    },
+    {
+      "sourceId": "paleobiology-database-2026-3",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Specimen record 56325 matches the shared collection coordinates and stratigraphy. The supplied specimen index identifies PVSJ 562."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Independent supplied PBDB index corroborates the occurrence count, formation, age interval and repeated catalog numbers."
+    },
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Inspected the supplied source manifest, specimen mappings, coordinate data and provenance precheck."
+    },
+    {
+      "sourceId": "wikimedia-file-eodromaeus-murphi-2-jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi_(2).jpg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Commons confirms Ezequielvera as creator, FunkMonk's anatomical revision and CC BY-SA 4.0 licensing."
+    },
+    {
+      "sourceId": "wikimedia-file-eodromaeus-silhouette-01-png",
+      "url": "https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Commons confirms Conty as creator and CC BY 3.0 Unported licensing."
+    }
+  ],
+  "inspectedSourceIds": [
+    "doi-10-1126-science-1198467",
+    "martinez-2011-full-article",
+    "martinez-et-al-2011",
+    "doi-10-1126-sciadv-abq5201",
+    "doi-10-1080-02724634-2013-820113",
+    "doi-10-1017-jpa-2019-13",
+    "doi-10-1080-02724634-2018-1531878",
+    "paleobiology-database-2026",
+    "paleobiology-database-2026-2",
+    "paleobiology-database-2026-3",
+    "pbdb-independent",
+    "verify-retrieval-summary",
+    "wikimedia-file-eodromaeus-murphi-2-jpg",
+    "wikimedia-file-eodromaeus-silhouette-01-png"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467",
+        "martinez-2011-full-article",
+        "martinez-et-al-2011",
+        "doi-10-1126-sciadv-abq5201",
+        "doi-10-1080-02724634-2013-820113",
+        "paleobiology-database-2026",
+        "pbdb-independent"
+      ],
+      "notes": "The original description and dental models support inferred carnivory. Supplementary measurements confirm the reconstructed 177 cm skeleton, approximately 12 cm skull and observed 141–160 mm femoral range. The PBDB interval overlaps the regional window from 231.4 to 227.3 Ma. Exact presence at 230 Ma remains unestablished."
+    },
+    {
+      "claimPath": "story.heroWidgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article"
+      ],
+      "notes": "Supplementary section 2 explicitly reports approximately 177 cm total skeletal length. Equal minimum and maximum values appropriately encode the single reconstruction."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "notes": "Supplementary section 2 gives approximately 100 cm caudal, 24 cm cervical and 35 cm dorsal lengths."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "notes": "Table S1 confirms the 160 mm femur and 165 mm tibia in PVSJ 562. The accessible Sereno abstract explicitly supports the relative shaft slenderness."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "martinez-et-al-2011"
+      ],
+      "notes": "The reconstructed bipedal posture and long tail provide a reasonable anatomical basis for the qualified balance inference. The cited measurements establish no maximum running speed."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "notes": "Table S1 records an unparenthesized 160 mm femoral length for PVSJ 562."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "notes": "Table S1 records an unparenthesized 165 mm tibial length for PVSJ 562."
+    },
+    {
+      "claimPath": "story.chapters[0].measurements[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011"
+      ],
+      "notes": "The approximately 100 cm caudal series comes from the skeletal reconstruction. Missing tail elements justify the reconstruction label."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "notes": "The full original article describes elongated penultimate phalanges on digits I–III. Sereno's accessible abstract independently confirms greater claw curvature relative to Eoraptor."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "doi-10-1126-sciadv-abq5201"
+      ],
+      "notes": "The original article includes Eodromaeus among terrestrial carnivores. Hand anatomy permits a qualified grasping interpretation. The cited evidence leaves actual prey and capture behavior unresolved."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1126-sciadv-abq5201"
+      ],
+      "notes": "The [published discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC9757754/) explicitly identifies Eodromaeus as consistently classified as carnivorous across the dietary analyses."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "notes": "The original article specifically identifies PVSJ 560 and its pterygoid teeth. The Eoraptor abstract independently documents comparable palatal dentition."
+    },
+    {
+      "claimPath": "story.chapters[1].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article"
+      ],
+      "notes": "The full original description explicitly contrasts the anterior placement of the first dentary tooth in Eodromaeus with the inset tooth row in Eoraptor."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "notes": "The accessible abstract explicitly identifies contemporaneity and compares both forelimb and hindlimb proportions."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113",
+        "martinez-2011-full-article"
+      ],
+      "notes": "The twisted first thumb phalanx and inward-directed claw in Eoraptor are documented anatomical comparisons. The behavioral limitation is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1126-science-1198467",
+        "martinez-2011-full-article",
+        "doi-10-1017-jpa-2019-13",
+        "doi-10-1080-02724634-2018-1531878"
+      ],
+      "notes": "The original basal theropod placement is documented. Griffin reports an analysis with an unresolved grouping involving Eodromaeus, supporting the caution about precise placement. The supplied Marsola excerpts alone would be insufficient."
+    },
+    {
+      "claimPath": "story.chapters[2].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113",
+        "martinez-2011-full-article"
+      ],
+      "notes": "The accessible comparative description supports relatively longer hands, slender forearm bones and more recurved manual claws."
+    },
+    {
+      "claimPath": "story.chapters[2].items[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2013-820113"
+      ],
+      "notes": "The accessible abstract supports all four Eoraptor characteristics, including the medial deflection of the thumb claw."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article",
+        "paleobiology-database-2026-2"
+      ],
+      "notes": "Supplementary section 1a directly documents the holotype's articulation, flattened skull and missing axial and appendicular elements."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "paleobiology-database-2026-3"
+      ],
+      "notes": "The supplementary referred-material inventory confirms the posterior skull, articulated cervical series, both scapulocoracoids, other skeletal remains and discovery a few metres from PVSJ 560."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "martinez-et-al-2011"
+      ],
+      "notes": "Figure 2A's caption explicitly includes PVSJ 534, 560 and 562. Supplementary section 2 confirms the separate cranial reconstruction using PVSJ 560, 561 and 562."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article"
+      ],
+      "notes": "The inventory and original palatal description support the preservation zones. Integument is appropriately unknown. The widget omits an explicit evidenceLevel, so observed is recorded here from its underlying fossil inventory to satisfy the report schema."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-2011-full-article",
+        "martinez-et-al-2011",
+        "paleobiology-database-2026",
+        "paleobiology-database-2026-2",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "PVSJ 560 is the holotype. The published inventory, repository and 141 mm femur are supported. PBDB 56324 and occurrence 908663 share collection 102380, Ischigualasto Formation, San Juan, and coordinates [-67.936386, -30.067778], correctly rounded to [-67.936, -30.068]. The provenance appropriately limits precision to a shared collection location."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "martinez-et-al-2011",
+        "martinez-2011-full-article",
+        "doi-10-1017-jpa-2019-13",
+        "paleobiology-database-2026",
+        "paleobiology-database-2026-3",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "PVSJ 562 matches the referred inventory and measurements. PBDB 56325 is an element-level record for the same catalogued skeleton. Its formation, age and rounded coordinates match collection 102380. Griffin supports the separate comparative fibular observation. The specimen's size alone does not establish relative age."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-eodromaeus-murphi-2-jpg"
+      ],
+      "notes": "The [Commons file history and license](https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi_(2).jpg) confirm the original artist, subsequent revision and permitted CC BY-SA 4.0 license. Attribution and share-alike obligations apply. Scientific artwork accuracy remains subject to visual review."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-eodromaeus-silhouette-01-png"
+      ],
+      "notes": "The [Commons file description](https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png) confirms the silhouette's subject, Conty's authorship and permitted CC BY 3.0 license. The reconstruction evidence level is appropriate. Its proportions have not been independently validated."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Add an explicit observed evidence level and direct inventory citations to the holotype completeness widget. Keep integument marked unknown.",
+    "Replace filename-only alternative text and captions with descriptive, accessible text identifying both images as reconstructions. Complete the anatomical artwork review before publication.",
+    "Preserve full creator credits, license links and revision information. Apply CC BY-SA 4.0 requirements to adaptations of the hero artwork.",
+    "Retain the distinction between the broad PBDB Carnian interval and the documented regional overlap of 231.4–227.3 Ma. Avoid implying continuous occupation or confirmed presence at exactly 230 Ma.",
+    "Keep both specimen locations at formation-level precision. The shared PBDB point cannot resolve individual excavation positions.",
+    "Retain the independently accessible full article alongside the DOI in the verification evidence archive so the dental and figure-caption claims remain reproducible."
+  ]
+}

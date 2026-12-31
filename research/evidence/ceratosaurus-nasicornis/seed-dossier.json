@@ -1,0 +1,712 @@
+{
+  "speciesSlug": "ceratosaurus-nasicornis",
+  "binomialName": "Ceratosaurus nasicornis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=5/6).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [
+      "PT"
+    ],
+    "paleoCoordMatchCount": 5,
+    "paleoCoordTotalCount": 6,
+    "paleoCoordMatchRatio": 0.8333,
+    "occurrenceCount": 6,
+    "reasons": [
+      "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=5/6)."
+    ]
+  },
+  "formations": [
+    "Morrison",
+    "Praia da Amoreira-Porto Novo"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "408081",
+      "collectionNo": "28366",
+      "localityName": "Fremont, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "paleoLonLat": [
+        -53.63,
+        34.62
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=408081&show=coords,loc,strat,ages,ref",
+      "notes": "C. W. Gilmore. 1914. Osteology of the armored Dinosauria in the United States National Museum, with special reference to the genus Stegosaurus. United States National Museum Bulletin 89:1-136"
+    },
+    {
+      "id": "409326",
+      "collectionNo": "11611",
+      "localityName": "Mesa, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.996,
+        39.238
+      ],
+      "paleoLonLat": [
+        -61.34,
+        35.75
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=409326&show=coords,loc,strat,ages,ref",
+      "notes": "J. R. Foster, R. K. Hunt-Foster, M. A. Gorman, K.C. Trujillo, C. A. Suarez, J. B. McHugh, J. E. Peterson, J. P. Warnock, and H. E. Schoenstein. 2018. Paleontology, taphonomy, and sedimentology of the Mygatt-Moore Quarry, a large dinosaur bonebed in the Morrison Formation, western Colorado—implications for Upper Jurassic dinosaur preservation modes. Geology of the Intermountain West 5:23-93"
+    },
+    {
+      "id": "491741",
+      "collectionNo": "49652",
+      "localityName": "Mesa, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.769,
+        39.147
+      ],
+      "paleoLonLat": [
+        -61.15,
+        35.63
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=491741&show=coords,loc,strat,ages,ref",
+      "notes": "J. H. Madsen Jr. and S. P. Welles. 2000. Ceratosaurus (Dinosauria, Theropoda): a revised osteology. Utah Geological Survey, Miscellaneous Publications 00-2:1-80"
+    },
+    {
+      "id": "602264",
+      "collectionNo": "64053",
+      "localityName": "Emery, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        149.2
+      ],
+      "coordinatesLonLat": [
+        -110.899,
+        38.864
+      ],
+      "paleoLonLat": [
+        -61.86,
+        34.94
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=602264&show=coords,loc,strat,ages,ref",
+      "notes": "D. R. Richmond and K. L. Stadtman. 1996. Sedimentology of a Ceratosaurus site in the San Rafael Swell, Emery County, Utah. Brigham Young University Geology Studies 41:117-124"
+    },
+    {
+      "id": "1205118",
+      "collectionNo": "156123",
+      "localityName": "Lisboa, Centro, PT, Praia da Amoreira-Porto Novo",
+      "country": "PT",
+      "formation": "Praia da Amoreira-Porto Novo",
+      "ageRangeMa": [
+        152.21,
+        149.2
+      ],
+      "coordinatesLonLat": [
+        -9.342,
+        39.202
+      ],
+      "paleoLonLat": [
+        0.52,
+        33.98
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1205118&show=coords,loc,strat,ages,ref",
+      "notes": "E. Malafaia, F. Ortega, F. Escaso, and B. Silva. 2015. New evidence of Ceratosaurus (Dinosauria: Theropoda) from the Late Jurassic of the Lusitanian Basin, Portugal. Historical Biology 27(7):938-946"
+    },
+    {
+      "id": "1237631",
+      "collectionNo": "46439",
+      "localityName": "Emery, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "paleoLonLat": [
+        -63.34,
+        36.34
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1237631&show=coords,loc,strat,ages,ref",
+      "notes": "J. H. Madsen Jr. and S. P. Welles. 2000. Ceratosaurus (Dinosauria, Theropoda): a revised osteology. Utah Geological Survey, Miscellaneous Publications 00-2:1-80"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "19023",
+      "catalogNumber": "MWC 1",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.769,
+        39.147
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=19023&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=19023&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, left, holotype"
+    },
+    {
+      "specimenId": "19024",
+      "catalogNumber": "MWC 1",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.769,
+        39.147
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=19024&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=19024&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, right, holotype"
+    },
+    {
+      "specimenId": "19025",
+      "catalogNumber": "MWC 1",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.769,
+        39.147
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=19025&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=19025&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, right, holotype"
+    },
+    {
+      "specimenId": "78829",
+      "catalogNumber": "USNM 4735",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "skull, holotype"
+    },
+    {
+      "specimenId": "78830",
+      "catalogNumber": "USNM 4735",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78830&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78830&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius, holotype"
+    },
+    {
+      "specimenId": "78831",
+      "catalogNumber": "USNM 4735",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78831&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78831&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna, holotype"
+    },
+    {
+      "specimenId": "78832",
+      "catalogNumber": "USNM 4735",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78832&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78832&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, holotype"
+    },
+    {
+      "specimenId": "78833",
+      "catalogNumber": "USNM 4735",
+      "repository": null,
+      "locality": "Colorado, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78833&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=78833&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, holotype"
+    },
+    {
+      "specimenId": "142608",
+      "catalogNumber": "UMNH 5278",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142608&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142608&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus"
+    },
+    {
+      "specimenId": "142609",
+      "catalogNumber": "UMNH 5278",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142609&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142609&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "142610",
+      "catalogNumber": "UMNH 5278",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142610&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142610&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia"
+    },
+    {
+      "specimenId": "142611",
+      "catalogNumber": "UMNH 5278",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142611&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=142611&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula"
+    }
+  ],
+  "sources": [
+    {
+      "id": "new-information-on-the-forearm-and-manus-of-ceratosaurus-nasicor",
+      "title": "New information on the forearm and manus of Ceratosaurus nasicornis Marsh, 1884 (Dinosauria, Theropoda), with implications for theropod forelimb evolution",
+      "url": "https://doi.org/10.1080/02724634.2015.1054497",
+      "doi": "10.1080/02724634.2015.1054497",
+      "year": 2016,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1741,
+      "excerpt": "Here we describe the forearm and manus of the ceratosaurian theropod dinosaur Ceratosaurus nasicornis Marsh, 1884, from the Upper Jurassic Morrison Formation of the western U.S.A. Recently removed from exhibition and reprepared, the holotype offers important new information on the morphology of this taxon that bears on the evolution of the forelimb in nonavian theropod dinosaurs more generally. The ulna and radius show particular similarities to those of Dilophosaurus and Eoabelisaurus but lack features that characterize derived abelisaurids. In the manus, Ceratosaurus bears short first phalanges, like more derived taxa in the clade, but retains metacarpals that are much more similar to those of Dilophosaurus, Berberosaurus, and Eoabelisaurus. Taken together, and incorporated with existing phylogenetic data on other ceratosaurs, these data are consistent with the placement of Ceratosaurus as close to Abelisauroidea but basal to Eoabelisaurus. More importantly, they strongly imply that the extremely reduced manus of Limusaurus is a derived condition that does not reflect the primitive state for Ceratosauria and therefore that Averostra is not the most likely placement for a shift in manus digit identity during theropod evolution. Finally, digit reduction began in ceratosaurs that still possessed most phalanges and unguals, and we infer that grasping would have been retained as a primary, if reduced, function in these forms. Citation for this article: Carrano, M. T., and J. Choiniere. 2016. New information on the forearm and manus of Ceratosaurus nasicornis Marsh, 1884 (Di..."
+    },
+    {
+      "id": "skull-and-tooth-morphology-as-indicators-of-niche-partitioning-i",
+      "title": "SKULL AND TOOTH MORPHOLOGY AS INDICATORS OF NICHE PARTITIONING IN SYMPATRIC MORRISON FORMATION THEROPODS",
+      "url": "http://www.arca.museus.ul.pt/ArcaSite/obj/gaia/MNHNL-0000784-MG-DOC-web.PDF",
+      "year": 1998,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "420859c97bd2d5108ab26cbf5a741f8b512f29178ac6a1846c965c0eb988db67",
+      "extractedCharCount": 32211,
+      "excerpt": "[chars 495–988] ABSTRACT: The Upper Jurassic Morrison Formation of the western United States has pro-\nduced a diverse assemblage of large, carnivorous dinosaurs. Analysis of the skulls and\nteeth assigned to two of the best preserved of these sympatric Morrison Formation genera,\nAllosaurus MARSH and Ceratosaurus MARSH, reveals three distinct forms. These three skull\nand tooth morphologies are interpreted as evidence of feeding and behavioural niche par-\ntioning among the top Morrison carnivores. One form,\n...\n[chars 5405–5853] and dental morphology, as it relates to niche par-\ntitioning and feeding strategy, for three, well known,\nsympatric theropods - Ceratosaurus and two forms\nof Allosaurus. For the purposes of this paper, one\nform of Allosaurus, based on the MADSEN (1976) re-\nconstruction, wil l be referred to as Allosaurus. The\nother Allosaurus, the one illustrated by GILMORE\n(1920), will be refered to as \"Antrodemus\".\nCARNIVORE ECOLOGY\nIt is a common observation\n...\n[chars 11030–11480] in all but two cases. Only in\nrelative maxillary tooth size and surangularform are\nAllosaurus and \"Antrodemus\" similar. These find-\nings suggest that the two 'morphs' of Allosaurus,\neach had very different feeding strategies and, pos-\nsibly, different behavioural patterns as well. There\nappears to be convergence between Allosaurus fra-\ngilis MARSH and Ceratosaurus nasicornis MARSH to-\nwards having a low, narrow skull, long teeth, and a\nwide gape.\n...\n[chars 12382–12828] niche partitioning among the three genera. Both\nCeratosaurus and Allosaurus, with their more verti-\ncal teeth, have t..."
+    },
+    {
+      "id": "50-years-of-garden-park-fossil-area-national-natural-landmark-sc",
+      "title": "50 YEARS OF GARDEN PARK FOSSIL AREA NATIONAL NATURAL LANDMARK: SCRATCHING THE SURFACE OF COLORADO’S HIDDEN PALEONTOLOGICAL GEM",
+      "url": "https://doi.org/10.1130/abs/2022am-379443",
+      "doi": "10.1130/abs/2022am-379443",
+      "year": 2022,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1997,
+      "excerpt": "Garden Park Fossil Area, located just north of Cañon City, Colorado, is a historic and paleontologically significant area that goes largely unnoticed by the public. The area is home to some of the earliest dinosaur excavation sites in the western United States of which were a part of the infamous “Bone Wars.” This region is also the location of where two of the most complete and significant Stegosaurus stenops skeletons, the first and most complete Ceratosaurus nasicornis, as well as the holotype Haplocanthosaurus delfsi were discovered. With the upcoming 50th anniversary of the designation of Garden Park as a National Natural Landmark by the National Park Service; the Bureau of Land Management and Royal Gorge Regional Museum and History Center are partnering to create a publicly available educational video series. This includes filming at historic fossil sites within Garden Park, highlighting the exceptional fossil discoveries that are now in museums across the United States. The videos will also comprise of interviews with persons and professionals who have first-hand experiences of the excavations and events throughout the area’s history. These videos will showcase the history and scientific contributions of not just Garden Park but also the surrounding Royal Gorge region. Other fossil sites within the region will also be featured in the video series due to their scientific significance including Indian Springs Trace Fossil National Natural Landmark and the Skyline Drive dinosaur trackway. In addition to creating an educational video series, the project includes migra..."
+    },
+    {
+      "id": "an-lisis-de-la-ecolog-a-de-los-ter-podos-del-jur-sico-superior-c",
+      "title": "Análisis de la ecología de los terópodos del Jurásico superior Ceratosaurus y Allosaurus mediante el análisis de elementos finitos. Parte I: fémur y locomoción",
+      "url": "https://doi.org/10.66737/ier.zub.77",
+      "doi": "10.66737/ier.zub.77",
+      "year": 2024,
+      "provider": "crossref",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "1e9bdce1a6469149e5e0c95c305d3c4434375a783fd6ef5d02912770d87fb148",
+      "extractedCharCount": 11514,
+      "excerpt": "[chars 396–892] ABSTRACT\nLocomotion is a key aspect of animal ecology, and has been studied\nthrough a wide variety of methods. Finite Element Analysis (FEA) has been\nused to study posture in non-avian theropods but has never been used to\nstudy differences in their locomotion. This study aims to explore the poten-\ntial of FEA in this problematic through the application on a Ceratosaurus\nand an Allosaurus femur, both from Late Jurassic deposits of Portugal. The\nfemurs show clear differences, with Ceratosaurus\n...\n[chars 1131–1580] the potential of\nsuch methodology on studies related to the locomotion in theropods.\nKeywords: Theropoda, Locomotion, FEA, Femur, Late Jurassic.\n1. INTRODUCTION\nA wide diversity of medium to large size theropods has been identified\nin the Upper Jurassic of Portugal, with at least five clearly identified genera:\nCeratosaurus, Torvosaurus, Lourinhanosaurus, Allosaurus and Lusovenator\n(Malafaia et al., 2020 and references therein). Such a diversity\n...\n[chars 2253–2702] the possible existence of niche partitioning in these faunae. Locomotion is a\nvery important aspect of animal life and an indicator of their ecology. It has\nbeen studied in the fossil record with different tools such as 3D geometric\nmorphometrics (Pintore et al., 2022) or by analyzing the trabecular architec-\nture of the femoral head (Gônet et al., 2023). Finite Element Analysis (FEA)\nis a very common tool to study biomechanics and has been used\n...\n[chars 3602–4048] Allard (not to scale).\n2. OBJECTIVES\nBy using FEA on solid models (3D), the objective of this study was to\ndetermine i..."
+    },
+    {
+      "id": "on-certain-genera-and-species-of-carnivorous-dinosaurs-with-spec",
+      "title": "On certain genera and species of carnivorous dinosaurs, with special reference to Ceratosaurus nasicornis Marsh",
+      "url": "https://doi.org/10.5281/zenodo.13664528",
+      "doi": "10.5479/si.00963801.35-1648.351",
+      "year": 1908,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "34af8dff046b47df6f8760b31d9aa81e3b55ae1c5f8b3189721d2703b3fa3343",
+      "extractedCharCount": 42527,
+      "excerpt": "[chars 0–500] ON CERTAIN GENERA AND SPECIES OF CARNIVOROUS\nDINOSAURS, WITH SPECIAL REFERENCE TO CERA-\nTOSAURUS NASICORNIS MARSH.\nBy Ottver P. Hay,\nOf Washington, District of Columbia.\nThrough the liberality of the officers of the United States National\nMuseum the writer has been enabled to prepare the following\nD>\npaper, which is based mainly on specimens in the. possession of the\nMuseum. Nearly all these specimens were originally collected by\nProf. O. C. Marsh while acting as Vertebrate Paleontologist of the\n...\n[chars 2705–3150] species. Three views of a single tooth\nare given, but there is no description and no statement as to the origin\nof the specimen.\nInasmuch as no teeth or parts of the skull were, so far as Marsh in-\nforms us, present with the type of L. /wcaris, and only teeth or parts\nof the lower jaw appear to have been represented in the types of the\nother species, one is at a loss to understand on what grounds the\nsecond and third species were referred to\n...\n[chars 23177–23627] may\npossibly be allowable to employ Detnodon horridus for one tooth,\nAublysodon mirandus for the other. The teeth represented by\nLeidy’s figures 41-45 are excluded, inasmuch as Leidy expressed a\ndoubt respecting their relation to the other teeth. This expression of\ndoubt renders nugatory Marsh’s restriction of the name mirandus to\nthese teeth.’\n5. OBSERVATIONS ON THE SKULL OF CERATOSAURUS NASICORNIS\nMARSH.\nThe skull which forms a part of the type\n...\n[chars 24526–24968] VOL. XXXV.\ngraphs of both sides of it and to figure and describe as accurately as\npossible the lower jaw and the pa..."
+    },
+    {
+      "id": "an-lisis-de-la-ecolog-a-de-los-ter-podos-del-jur-sico-su-2",
+      "title": "Análisis de la ecología de los terópodos del Jurásico superior Ceratosaurus y Allosaurus mediante el análisis de elementos finitos: parte II. Cráneo y alimentación",
+      "url": "https://doi.org/10.66737/ier.zub.79",
+      "doi": "10.66737/ier.zub.79",
+      "year": 2024,
+      "provider": "crossref",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "e7dcce7ac1f8ce68687a7e6a1f6204b079703e4f22e07f384608b05d0ab086a8",
+      "extractedCharCount": 10842,
+      "excerpt": "[chars 378–878] ABSTRACT\nCeratosaurus and Allosaurus are Late Jurassic sympatric theropods\nfrom Portugal and the USA. The presence of similar size carnivorous dino-\nsaurs in the same ecosystem raises questions about resources partitioning.\nFeeding partitioning have been previously hypothesized but never system-\natically tested. Using Finite Element Analysis (FEA) we compared the me-\nchanical capabilities of Ceratosaurus and Allosaurus skulls projected in 2D.\nBoth theropods present very similar results. However,\n...\n[chars 908–1356] overall stress patterns. More studies are required to test these pre-\nliminary results and to have a better understanding of the feeding strategies\nof these theropods.\nKeywords: Theropoda, Feeding, FEA, Skull, Late Jurassic.\n1. INTRODUCTION\nThe Late Jurassic ecosystems of the Lusitanian Basin (Portugal) and the\nMorrison Formation (USA) are characterized by a wide diversity of taxa in\nhigh trophic levels with the theropod dinosaurs Ceratosaurus,\n...\n[chars 2703–3145] skull and tooth morphology (Henderson,\n1998). However, Henderson’s study has been later refuted as an improperly\nmounted specimen was used and the cranial morphology of Allosaurus and\nCeratosaurus differs little compared to that of coexisting mammalian carni-\nvores of very similar body size (Farlow and Planka, 2002). The significantly\nlarger teeth of Ceratosaurus have been interpreted as indicative of a more\nspecialized diet than those of\n...\n[chars 4732–5181] and the thickness of the plane\nmodels. The nasal horn of Ceratosaurus increases the surface of the skull in\nlateral view an..."
+    },
+    {
+      "id": "osteohistology-of-the-unusually-fast-growing-theropod-dinosaur-c",
+      "title": "Osteohistology of the unusually fast-growing theropod dinosaur Ceratosaurus.",
+      "url": "https://europepmc.org/article/PMC/PMC12397097",
+      "doi": "10.1111/joa.14186",
+      "year": 2025,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 93725,
+      "excerpt": "[chars 3–503] INTRODUCTION Across Tetrapoda, the development of skeletal and dental tissues is usually cyclical, with alternating periods of deposition and cessation (Castanet, 2006 ; Castanet et al., 1993 ; Castanet & Baez, 1991 ; de Buffrénil et al., 2021 ; Klevezal, 1996 ; Padian, 2012 ; Pengelley et al., 1978 ; Reid, 1984 , 1990 ; Teaford et al., 2000 ). In the skeleton, these cycles are typically annual, with bone tissue being deposited throughout the year and slowing or ceasing deposition altogether for\n...\n[chars 30151–30599] specimen had reached a body mass of 1120 [840–1401] kg at the time of death, 160% larger than the holotype specimen (USNM 4743) of Ceratosaurus nasicornis , and 10% smaller than the largest specimen in the sample, MWC 1 (Table 3 ). The histological section consists of two pieces that combine to make up ~17% of the total bone cross section (65 mm out of 382 mm of the perimeter) (Figure 3a ). The larger of the two pieces contains portions of both\n...\n[chars 42303–42752] ). Sectioning had been conducted on the femur prior to this study (Reid, 1996 ), but the section has since been lost; thus, we sectioned a dorsal rib and isolated osteoderm from the specimen. Based on the midshaft circumference of the left femur we estimate that this specimen had reached a body mass of 1132 [849–1415] kg at the time of death, 161% heavier than the holotype specimen (USNM 4743) of Ceratosaurus nasicornis , and 9% smaller than the\n...\n[chars 59852–60302] can be a cause of this type of variation (de Margerie et al., 2002 ), increased circumferential canals have bee..."
+    },
+    {
+      "id": "ii-restorations-of-anchisaurus-ceratosaurus-and-claosaurus",
+      "title": "II.—Restorations of Anchisaurus, Ceratosaurus , and Claosaurus",
+      "url": "https://doi.org/10.1017/s0016756800170244",
+      "doi": "10.1017/s0016756800170244",
+      "year": 1893,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 493,
+      "excerpt": "A number of restorations of dinosaurian reptiles have been recently made by the writer, based upon American specimens which he has personally investigated. Reduced figures of three of these restorations have already appeared in this Magazine; namely, Brontosaurus and Stegosaurus from the Jurassic, and Triceratops from, the Cretaceous. Three others of interest are given in the present Number; Anchisaurus from the Triassic, Ceratosaurus from the Jurassic, and Claosaurus from the Cretaceous."
+    },
+    {
+      "id": "spectrascore-vr-networkable-virtual-reality-software-tools-for-r",
+      "title": "SpectraScore VR: Networkable virtual reality software tools for real-time composition and performance",
+      "url": "https://sandbox.zenodo.org/record/204719/files/nime2016_paper00022.pdf",
+      "year": 2016,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 910,
+      "excerpt": "FIGURE 9. Key apomorphic characters of Austrocheirus isasii. Metacarpal III of Dilophosaurus wetherilli (A), Ceratosaurus nasicornis (B), and Austrocheirus isasii (C). Distal tibia of Dilophosaurus wehterilli (D), Velocisaurus uniqus (E), Austrocheirus isasii (F), and Majungasaurus (G). Character 104 (1): poor development of the metacarpal III flexor fossa, Character 106 (1): metacarpal III with dorsal margin of the distal articular condyles protruded directly above the collateral ligament pits. Character 107 (1): asymmetric distal condyles of metacarpal III. Character 115 (1): tibia with the scar of the ascending process of the astragalus bearing a vertical ridge. Character 116 (1) distal end of the tibia with a vertical astragalar facet. Not to scale. (A based on UCMP 37302; B based on USNM 4735; C and F based on MPM-PV 10003; D based on UCMP 77270; E based on MUCPv 41; G based on Carrano 2007)."
+    },
+    {
+      "id": "on-a-skull-of-megalosaurus-from-the-great-oolite-of-minchinhampt",
+      "title": "On a Skull of Megalosaurus from the Great Oolite of Minchinhampton (Gloucestershire)",
+      "url": "https://archive.org/download/crossref-pre-1923-scholarly-works/10.1144%252Fgsl.jgs.1910.066.01-04.01.zip/10.1144%252Fgsl.jgs.1910.066.01-04.07.pdf",
+      "doi": "10.1144/gsl.jgs.1910.066.01-04.07",
+      "year": 1910,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "1304b1b83b099df1570410727184c5db18c4e211feff7c0976ace17e11d7198b",
+      "extractedCharCount": 14231,
+      "excerpt": "[chars 0–500] Vol. 66.] M E G A L O S A U R U S B R A D L E Y I , 111\n5. On a S~:w.i, of MEa,~LO~,~URVS fi'om the G a~Av OoT,I~ o f\nMINCHINHA~fPTON (GLOUCESSERSHIRE). By AR~HVa SmTI~\nWOODWARD, LL.D., F.R.S., Sec.G.S. (Read January 26th,\n1910.) [PL/kTE XIII.]\nALTtfOUGtt the carnivorous Dinosaur Meqalosa,rus was first dis-\ncovered in the Stonesficld Slate nearly 80 years ago, and is n o w\nrepresented by numerous fossils from the Bathonian and l a t e r\nMesozoic formations of England, its skull has hitherto been\n...\n[chars 676–1122] Jurassic and Cretaceous\nformations of North America. 2 At last, however,' Mr. F. Lewis\nBradley, F.G.S., has been able to submit to the Society the g r e a t e r\npart of a skull obtained some time ago from the Great Oolite in an\nexcavation for a reservoir at Minehinhampton (Gloucestershire);\nand he has prepared the specimen with so much skill and success\nthat it is beautifully exposed for study from the left side (P1. X I I I ,\nfig. 1). I t is\n...\n[chars 2701–3150] especially O. C. Marsh, ' The Order Theropoda' Am. Journ. Sei.\nser. 3, vol. xxvii (1884) p. 330 & pls. viii-ix ; ~[. F. Osborn, ' The Skull of Creo-\nsaurus' Bull. Am. Mus. ,Nat. Hist. vol. xix (1903) p. 697, with text-figs., and\n' Tffrannosaurus, Upper Cretaceous Carnivorous Dinosaur' ibid. vol. xxii (1906)\np. 281 & pl. xxxix ; O. P. t]:ay, ' On certain Genera & Species of Oarnivoroua\nDinosaurs, with special reference to Ceratosaurus nasicornis,\n...\n[chars 5626–6059] of extreme interest, as bearing a laterally-compressed bony\nexcrescence (h.), of which only an anterior basal fragment r..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-ceratosaurus-nasicornis-db-jpg",
+      "title": "File:Ceratosaurus nasicornis DB.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Ceratosaurus_nasicornis_DB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "DiBgd at English Wikipedia; revised by FunkMonk, Skekzilla, Haplochromis",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_nasicornis_DB.jpg"
+    },
+    {
+      "id": "wikimedia-file-ceratosaurus-nt-jpg",
+      "title": "File:Ceratosaurus NT.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ceratosaurus_NT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "NobuTamura email:nobu.tamura@yahoo.com; revised by Levi bernardo, IJReid",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_NT.jpg"
+    },
+    {
+      "id": "wikimedia-file-ceratosaurus-nasicornis-walking-jpg",
+      "title": "File:Ceratosaurus nasicornis walking.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Ceratosaurus_nasicornis_walking.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Oleg Kuznetsov - 3depix - http://3depix.com/ 3D Epix Inc.",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_nasicornis_walking.jpg"
+    },
+    {
+      "id": "wikimedia-file-ceratosaurus-nasicornis-png",
+      "title": "File:Ceratosaurus nasicornis.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Ceratosaurus_nasicornis.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "PaleoNooby",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_nasicornis.png"
+    },
+    {
+      "id": "wikimedia-file-life-reconstruction-of-ceratosaurus-nasicornis-pn",
+      "title": "File:Life reconstruction of Ceratosaurus nasicornis.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Life_reconstruction_of_Ceratosaurus_nasicornis.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Connor Ashbridge; revised by Ddinodan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png"
+    },
+    {
+      "id": "phylopic-ceratosaurus-nasicornis",
+      "title": "Ceratosaurus nasicornis",
+      "url": "https://images.phylopic.org/images/021a9423-2c69-4c4b-b888-de540a11a928/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Marie Aimée ALLARD",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/021a9423-2c69-4c4b-b888-de540a11a928"
+    },
+    {
+      "id": "phylopic-ceratosaurus-nasicornis-2",
+      "title": "Ceratosaurus nasicornis",
+      "url": "https://images.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Tasman Dixon",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 2
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T15:43:49.395Z"
+}

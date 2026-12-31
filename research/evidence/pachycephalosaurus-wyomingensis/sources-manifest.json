@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "pachycephalosaurus-wyomingensis",
+  "generatedAt": "2026-12-31T15:49:31.610Z",
+  "sources": [
+    {
+      "id": "doi-10-1371-journal-pone-0007626",
+      "title": "Extreme Cranial Ontogeny in the Upper Cretaceous Dinosaur Pachycephalosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0007626",
+      "doi": "10.1371/journal.pone.0007626",
+      "year": 2009,
+      "authors": [
+        "Horner",
+        "Goodwin"
+      ],
+      "citationLabel": "Horner and Goodwin, 2009",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259",
+      "extractedCharCount": 33688,
+      "cacheRelativePath": "europepmc/cfd16e3b8c193cf298191fad98fe4f51.json",
+      "retrievedAt": "2026-12-31T15:49:31.599Z"
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0036227",
+      "title": "Cranial Pathologies in a Specimen of Pachycephalosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0036227",
+      "doi": "10.1371/journal.pone.0036227",
+      "year": 2012,
+      "authors": [
+        "Peterson",
+        "Vittore"
+      ],
+      "citationLabel": "Peterson and Vittore, 2012",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb",
+      "extractedCharCount": 18697,
+      "cacheRelativePath": "europepmc/312a49a5072253b8387fc240a8e2774f.json",
+      "retrievedAt": "2026-12-31T15:49:31.601Z"
+    },
+    {
+      "id": "doi-10-1080-02724634-2016-1078343",
+      "title": "The early expression of squamosal horns and parietal ornamentation confirmed by new end-stage juvenile\n <i>Pachycephalosaurus</i>\n fossils from the Upper Cretaceous Hell Creek Formation, Montana",
+      "url": "https://doi.org/10.1080/02724634.2016.1078343",
+      "doi": "10.1080/02724634.2016.1078343",
+      "year": 2016,
+      "authors": [
+        "Goodwin",
+        "Evans"
+      ],
+      "citationLabel": "Goodwin and Evans, 2016",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c",
+      "extractedCharCount": 1919,
+      "cacheRelativePath": "openalex/fc98f59a6d0ddad5f4f857fcf2035b63.json",
+      "retrievedAt": "2026-12-31T15:49:31.593Z"
+    },
+    {
+      "id": "doi-10-18261-let-57-4-7",
+      "title": "Southernmost record of the pachycephalosaurine\n <i>Stygimoloch spinifer</i>\n and palaeobiogeography of latest Cretaceous North American dinosaurs",
+      "url": "https://doi.org/10.18261/let.57.4.7",
+      "doi": "10.18261/let.57.4.7",
+      "year": 2024,
+      "authors": [
+        "Wroblewski"
+      ],
+      "citationLabel": "Wroblewski, 2024",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "contentSha256": "e09fc8d71becd9b3ecfe1aaf4d7d418aaecda97e5d48737327eab15aaf0a974a",
+      "extractedCharCount": 1260,
+      "cacheRelativePath": "primary/e2c87363bcba7cd08af334b3b5388eaf.json",
+      "retrievedAt": "2026-12-31T15:49:31.601Z"
+    },
+    {
+      "id": "counter-oa-extreme-cranial-ontogeny-in-the-upper-cretaceous-dino",
+      "title": "Extreme Cranial Ontogeny in the Upper Cretaceous Dinosaur Pachycephalosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0007626",
+      "doi": "10.1371/journal.pone.0007626",
+      "year": 2009,
+      "authors": [
+        "Horner",
+        "Goodwin"
+      ],
+      "citationLabel": "Horner and Goodwin, 2009",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259",
+      "extractedCharCount": 33688,
+      "cacheRelativePath": "europepmc/cfd16e3b8c193cf298191fad98fe4f51.json",
+      "retrievedAt": "2026-12-31T15:49:31.606Z"
+    },
+    {
+      "id": "counter-oa-notes-on-pachycephalosaurs-ornithischia",
+      "title": "Notes on pachycephalosaurs (Ornithischia)",
+      "url": "https://doi.org/10.1017/s0022336000019739",
+      "doi": "10.1017/s0022336000019739",
+      "year": 1989,
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "b66f6677e31fc9dd1531ed3cde5a35b3e529ab417b8994dd49eb239f833baec9",
+      "extractedCharCount": 507,
+      "cacheRelativePath": "openalex/407aeecb91b6dcfea47c74ac7751a85a.json",
+      "retrievedAt": "2026-12-31T15:49:31.606Z"
+    },
+    {
+      "id": "counter-epmc-cranial-pathologies-in-a-specimen-of-pachycephalosa",
+      "title": "Cranial pathologies in a specimen of Pachycephalosaurus.",
+      "url": "https://europepmc.org/article/PMC/PMC3340332",
+      "doi": "10.1371/journal.pone.0036227",
+      "year": 2012,
+      "authors": [
+        "Peterson",
+        "Vittore"
+      ],
+      "citationLabel": "Peterson and Vittore, 2012",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb",
+      "extractedCharCount": 18697,
+      "cacheRelativePath": "europepmc/312a49a5072253b8387fc240a8e2774f.json",
+      "retrievedAt": "2026-12-31T15:49:31.609Z"
+    }
+  ]
+}

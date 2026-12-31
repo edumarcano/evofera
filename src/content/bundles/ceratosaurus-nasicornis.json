@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "ceratosaurus-nasicornis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "80e3331abdd5cbc434376cdd2b4d94f1fd9a56abf9d35426cee6945d05803547",
+  "localizedBundleDigest": "555a0c111732a61f93267b266416dc2290ad0d674b903e686fc983540871254f",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "ceratosaurus-nasicornis",
+    "binomialName": "Ceratosaurus nasicornis",
+    "commonLabel": {
+      "en": "Horned lizard",
+      "es": "Lagarto cornudo"
+    },
+    "cladeLabel": {
+      "en": "Ceratosaurian theropod",
+      "es": "Terópodo ceratosaurio"
+    },
+    "dietCategory": "carnivore",
+    "ageRangeMa": [
+      154.8,
+      143.1
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "A horn above the nose and exceptionally long teeth gave this Jurassic predator one of the Morrison Basin’s most distinctive faces.",
+      "es": "Un cuerno sobre la nariz y unos dientes excepcionalmente largos daban a este depredador jurásico uno de los perfiles más distintivos de la cuenca de Morrison."
+    },
+    "wowFact": {
+      "en": "One Ceratosaurus may have gained at least 790 kilograms in a single year.",
+      "es": "Un Ceratosaurus pudo haber ganado al menos 790 kg en un solo año."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Estimated adult mass",
+          "es": "Masa adulta estimada"
+        },
+        "value": {
+          "en": "840–1,401 kg",
+          "es": "840–1,401 kg"
+        },
+        "analogy": {
+          "en": "One Utah individual may have weighed about as much as a compact car.",
+          "es": "Un ejemplar de Utah pudo haber pesado aproximadamente lo mismo que un automóvil compacto."
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Diet",
+          "es": "Dieta"
+        },
+        "value": {
+          "en": "Meat",
+          "es": "Carne"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Distinctive feature",
+          "es": "Rasgo distintivo"
+        },
+        "value": {
+          "en": "Bony nasal horn",
+          "es": "Cuerno nasal óseo"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "A prominent bony horn rose along the middle of its snout, above jaws lined with unusually long teeth.",
+      "es": "Un prominente cuerno óseo se alzaba en el centro del hocico, sobre unas mandíbulas provistas de dientes inusualmente largos."
+    },
+    "ecologicalSummary": {
+      "en": "Ceratosaurus was a large meat-eater in the Morrison Formation alongside Allosaurus. Differences in their teeth have prompted suggestions that they exploited different foods, although their preferred prey remain uncertain.",
+      "es": "Ceratosaurus era un gran carnívoro de la Formación Morrison, donde vivía junto a Allosaurus. Las diferencias entre sus dientes han llevado a sugerir que aprovechaban alimentos distintos, aunque sus presas preferidas siguen siendo inciertas."
+    },
+    "heroMediaId": "ceratosaurus-nasicornis-paleoart",
+    "silhouetteMediaId": "ceratosaurus-nasicornis-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "The Colorado holotype establishes the skull and forelimb anatomy. A Utah specimen assigned to C. nasicornis provides published reconstructions of body mass and rapid growth. Comparative skull research explicitly identifies Ceratosaurus as carnivorous while leaving dietary specialization unresolved.",
+        "es": "El holotipo de Colorado documenta la anatomía del cráneo y de las extremidades anteriores. Un ejemplar de Utah asignado a C. nasicornis proporciona reconstrucciones publicadas de la masa corporal y de un crecimiento rápido. Un estudio comparativo del cráneo identifica explícitamente a Ceratosaurus como carnívoro, pero deja sin resolver su especialización alimentaria."
+      },
+      "citations": [
+        {
+          "label": "Hay, 1908",
+          "url": "https://doi.org/10.5479/si.00963801.35-1648.351",
+          "year": 1908
+        },
+        {
+          "label": "Carrano and Choiniere, 2016",
+          "url": "https://doi.org/10.1080/02724634.2015.1054497",
+          "year": 2016
+        },
+        {
+          "label": "Maggia et al., 2024",
+          "url": "https://doi.org/10.66737/ier.zub.79",
+          "year": 2024
+        },
+        {
+          "label": "Sombathy et al., 2025",
+          "url": "https://doi.org/10.1111/joa.14186",
+          "year": 2025
+        },
+        {
+          "label": "Paleobiology Database, 78829",
+          "url": "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr"
+        },
+        {
+          "label": "Paleobiology Database, 19023",
+          "url": "https://paleobiodb.org/data1.2/specs/single.json?id=19023&show=coords,loc,strat,ages,ref,attr"
+        },
+        {
+          "label": "Paleobiology Database, 142608",
+          "url": "https://paleobiodb.org/data1.2/specs/single.json?id=142608&show=coords,loc,strat,ages,ref,attr"
+        }
+      ],
+      "notes": {
+        "en": "The 154.8–143.1 Ma interval aggregates broad PBDB occurrence bounds. Both featured specimen intervals overlap the Morrison regional window of 155–148 Ma. The snapshot represents that broader interval, without establishing occupation at precisely 150 Ma. PBDB groups MWC 1 and UMNH VP 5278 under C. nasicornis, whereas Sombathy et al. assign them to other species. The specimen list follows the study’s assignments. PBDB and Table 2 support USNM 4735 as the holotype despite references to USNM 4743 in the study’s prose. The mass interval and exceptional annual gain concern BYU 881-12893 alone. Its published femoral circumference values conflict, as detailed in the specimen notes. Both selected images remain reconstruction candidates awaiting scientific artwork review. The hero artwork carries CC BY-SA 4.0 and the silhouette carries CC0 1.0.",
+        "es": "El intervalo de 154.8–143.1 Ma reúne límites amplios de presencia del PBDB. Los intervalos de ambos ejemplares destacados se superponen con la ventana regional de Morrison, de 155–148 Ma. Esta síntesis representa ese intervalo más amplio, sin establecer que el animal viviera exactamente hace 150 Ma. El PBDB agrupa MWC 1 y UMNH VP 5278 bajo C. nasicornis, mientras que Sombathy et al. los asignan a otras especies. La lista de ejemplares sigue las asignaciones del estudio. El PBDB y la Tabla 2 respaldan que USNM 4735 es el holotipo, pese a las referencias a USNM 4743 en el texto del estudio. El intervalo de masa y el excepcional aumento anual se refieren únicamente a BYU 881-12893. Los valores publicados de la circunferencia del fémur son contradictorios, como se detalla en las notas del ejemplar. Ambas imágenes seleccionadas siguen siendo candidatas a reconstrucción, pendientes de revisión de ilustración científica. La ilustración principal tiene licencia CC BY-SA 4.0 y la silueta, CC0 1.0."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "ceratosaurus-nasicornis",
+    "subtitle": {
+      "en": "A horned predator with an extraordinary growth spurt",
+      "es": "Un depredador cornudo con un estirón extraordinario"
+    },
+    "overview": {
+      "en": "Ceratosaurus nasicornis lived in western North America during the Late Jurassic. Its unmistakable snout and long teeth invite questions about how it fed alongside other large predators. Its small hands retained features associated with grasping, and growth marks inside one individual’s bones suggest that it gained hundreds of kilograms in a single year.",
+      "es": "Ceratosaurus nasicornis vivió en el oeste de Norteamérica durante el Jurásico tardío. Su inconfundible hocico y sus largos dientes plantean preguntas sobre cómo se alimentaba junto a otros grandes depredadores. Sus manos pequeñas conservaban rasgos asociados con la prensión, y las marcas de crecimiento dentro de los huesos de un individuo sugieren que ganó cientos de kilogramos en un solo año."
+    },
+    "heroWidgets": [
+      {
+        "id": "utah-adult-mass",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How heavy was the Utah adult?",
+          "es": "¿Cuánto pesaba el adulto de Utah?"
+        },
+        "metric": "mass_kg",
+        "subjectMin": 840,
+        "subjectMax": 1401,
+        "unit": "kg",
+        "referenceObjectKey": "compact_car",
+        "analogyText": {
+          "en": "The central estimate of 1,120 kg puts this individual in the weight range of a compact car.",
+          "es": "La estimación central de 1,120 kg sitúa a este individuo en el rango de peso de un automóvil compacto."
+        },
+        "evidenceLevel": "model_reconstruction",
+        "note": {
+          "en": "The published interval describes uncertainty around the mass of BYU 881-12893. Conflicting thighbone measurements in the study leave the exact calculation unresolved.",
+          "es": "El intervalo publicado expresa la incertidumbre sobre la masa de BYU 881-12893. Las mediciones contradictorias del fémur dejan sin resolver el cálculo exacto."
+        },
+        "citations": [
+          {
+            "label": "Sombathy et al., 2025",
+            "url": "https://doi.org/10.1111/joa.14186",
+            "year": 2025
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "horn-and-teeth",
+        "title": {
+          "en": "What did the horn do during a bite?",
+          "es": "¿Qué función tenía el cuerno al morder?"
+        },
+        "shortTitle": {
+          "en": "Horned snout",
+          "es": "Hocico cornudo"
+        },
+        "summary": {
+          "en": "When Ceratosaurus opened its jaws, unusually long teeth came into view beneath a prominent horn on its nose. The teeth were part of its feeding equipment. Did the horn also help the skull withstand the forces of a bite?\n\nThe Colorado skull preserves the bony core of that horn. Researchers have compared computer models of the skull with and without it. Recent simulations suggest that the nasal horn offered little reinforcement during feeding. Whether it helped the living animal communicate remains an open question.",
+          "es": "Cuando Ceratosaurus abría las mandíbulas, sus dientes inusualmente largos quedaban a la vista bajo un prominente cuerno nasal. Los dientes formaban parte de su aparato alimentario. ¿Ayudaba también el cuerno a que el cráneo resistiera las fuerzas de una mordida?\n\nEl cráneo de Colorado conserva el núcleo óseo de ese cuerno. Los investigadores han comparado modelos computacionales del cráneo con cuerno y sin él. Simulaciones recientes sugieren que el cuerno nasal aportaba poco refuerzo durante la alimentación. Sigue sin saberse si ayudaba al animal vivo a comunicarse."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Ceratosaurus nasicornis possessed a nasal horn core, documented in descriptions and comparisons of its Colorado skull.",
+              "es": "Ceratosaurus nasicornis tenía un núcleo óseo de cuerno nasal, documentado en descripciones y comparaciones de su cráneo de Colorado."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Woodward, 1910",
+                "url": "https://doi.org/10.1144/gsl.jgs.1910.066.01-04.07",
+                "year": 1910
+              },
+              {
+                "label": "Hay, 1908",
+                "url": "https://doi.org/10.5479/si.00963801.35-1648.351",
+                "year": 1908
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Comparative studies identify the unusually large teeth of Ceratosaurus relative to those of Allosaurus. Their precise relationship to prey choice remains unresolved.",
+              "es": "Los estudios comparativos identifican los dientes de Ceratosaurus como inusualmente grandes en relación con los de Allosaurus. Su relación precisa con la elección de presas sigue sin resolverse."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maggia et al., 2024",
+                "url": "https://doi.org/10.66737/ier.zub.79",
+                "year": 2024
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A two-dimensional skull analysis included a hornless model to test the mechanical influence of the nasal horn. A later comparative analysis found little evidence that the nasal horn reinforced the skull against feeding stresses. These simulations cannot establish a social or display function.",
+              "es": "Un análisis bidimensional del cráneo incluyó un modelo sin cuerno para evaluar la influencia mecánica del cuerno nasal. Un análisis comparativo posterior encontró pocos indicios de que el cuerno nasal reforzara el cráneo frente a las tensiones de la alimentación. Estas simulaciones no pueden establecer una función social o de exhibición."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maggia et al., 2024",
+                "url": "https://doi.org/10.66737/ier.zub.79",
+                "year": 2024
+              },
+              {
+                "label": "Rowe et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-025-32686-4",
+                "year": 2026
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Nasal horn and elongated tooth crowns",
+          "es": "Cuerno nasal y coronas dentales alargadas"
+        },
+        "evolutionaryContext": {
+          "en": "The horn distinguishes the skull profile of Ceratosaurus among the large Morrison predators examined in comparative feeding studies. Its evolutionary advantage remains uncertain, while the elongated teeth formed part of its feeding apparatus.",
+          "es": "El cuerno distingue el perfil craneal de Ceratosaurus entre los grandes depredadores de Morrison examinados en estudios comparativos sobre la alimentación. Su ventaja evolutiva sigue siendo incierta, mientras que los dientes alargados formaban parte de su aparato alimentario."
+        }
+      },
+      {
+        "id": "sharing-the-morrison",
+        "title": {
+          "en": "How did two large predators share the Morrison?",
+          "es": "¿Cómo compartían Morrison dos grandes depredadores?"
+        },
+        "shortTitle": {
+          "en": "Shared habitat",
+          "es": "Hábitat compartido"
+        },
+        "summary": {
+          "en": "Ceratosaurus and Allosaurus lived in the same region and both ate meat. With two large carnivores sharing the landscapes recorded by the Morrison Formation, scientists have long wondered whether each concentrated on different kinds of prey.\n\nThe longer teeth of Ceratosaurus offer a clue, but the skulls complicate the picture. A recent comparison found broadly similar mechanical responses during simulated feeding, with greater overall stress in Ceratosaurus. The predators could still have differed in how they handled food. Their skulls alone cannot reveal how often their diets overlapped.",
+          "es": "Ceratosaurus y Allosaurus vivían en la misma región y ambos comían carne. La presencia de dos grandes carnívoros en los paisajes registrados por la Formación Morrison lleva mucho tiempo planteando la pregunta de si cada uno se concentraba en distintos tipos de presas.\n\nLos dientes más largos de Ceratosaurus ofrecen una pista, pero los cráneos complican el panorama. Una comparación reciente encontró respuestas mecánicas bastante similares durante la alimentación simulada, aunque el modelo de Ceratosaurus presentó mayores tensiones generales. Aun así, los depredadores podrían haber diferido en cómo procesaban el alimento. Sus cráneos por sí solos no permiten saber cuánto se solapaban sus dietas."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Ceratosaurus and Allosaurus are documented as sympatric carnivorous theropods in the Morrison Formation. Regional co-occurrence does not establish direct encounters.",
+              "es": "Ceratosaurus y Allosaurus están documentados como terópodos carnívoros simpátricos de la Formación Morrison. La coexistencia regional no demuestra que se encontraran directamente."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maggia et al., 2024",
+                "url": "https://doi.org/10.66737/ier.zub.79",
+                "year": 2024
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Maggia and colleagues report that Henderson’s 1998 proposal of distinct feeding niches relied partly on an improperly mounted specimen. Their preliminary two-dimensional finite element comparison recovered broadly similar mechanical performance, with greater overall stress in the Ceratosaurus model.",
+              "es": "Maggia y sus colegas señalan que la propuesta de Henderson de 1998 sobre nichos alimentarios distintos se basaba en parte en un ejemplar montado incorrectamente. Su comparación preliminar bidimensional mediante elementos finitos obtuvo un rendimiento mecánico bastante similar, con mayores tensiones generales en el modelo de Ceratosaurus."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Maggia et al., 2024",
+                "url": "https://doi.org/10.66737/ier.zub.79",
+                "year": 2024
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Allosaurus fragilis provides a Morrison comparison for Ceratosaurus nasicornis. The feeding analysis compares the two genera, and their shared regional fossil record leaves individual hunting strategies and prey preferences unresolved.",
+          "es": "Allosaurus fragilis sirve de referencia de Morrison para Ceratosaurus nasicornis. El análisis de la alimentación compara ambos géneros, y su registro fósil regional compartido deja sin resolver las estrategias de caza y preferencias de presas de cada individuo."
+        },
+        "linkedSpeciesSlugs": [
+          "allosaurus-fragilis"
+        ]
+      },
+      {
+        "id": "grasping-hands",
+        "title": {
+          "en": "What could those short fingers still do?",
+          "es": "¿Qué podían hacer aún esos dedos cortos?"
+        },
+        "shortTitle": {
+          "en": "Small hands",
+          "es": "Manos pequeñas"
+        },
+        "summary": {
+          "en": "Ceratosaurus may still have been able to grasp objects with its small hands. Its fingers were already shortening, but several parts of the hand retained the proportions seen in theropods with less reduced forelimbs.\n\nA fresh examination of the original Colorado skeleton revealed this combination. The bones nearest the base of the fingers were short, while the bones forming the palm looked more like those of early theropods such as Dilophosaurus. Together they help trace how grasping ability diminished in the evolutionary history of ceratosaurs.",
+          "es": "Ceratosaurus quizá todavía podía agarrar objetos con sus manos pequeñas. Sus dedos ya se estaban acortando, pero varias partes de la mano conservaban proporciones observadas en terópodos con extremidades anteriores menos reducidas.\n\nUn nuevo examen del esqueleto original de Colorado reveló esta combinación. Los huesos más cercanos a la base de los dedos eran cortos, mientras que los huesos que formaban la palma se parecían más a los de terópodos tempranos como Dilophosaurus. En conjunto, ayudan a rastrear cómo disminuyó la capacidad de prensión a lo largo de la historia evolutiva de los ceratosaurios."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The holotype has short first finger bones and metacarpals resembling those of Dilophosaurus, Berberosaurus and Eoabelisaurus. Its forearm lacks several specializations of more derived abelisaurids.",
+              "es": "El holotipo tiene huesos cortos en el primer dedo y metacarpianos parecidos a los de Dilophosaurus, Berberosaurus y Eoabelisaurus. A su antebrazo le faltan varias especializaciones de los abelisáuridos más derivados."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carrano and Choiniere, 2016",
+                "url": "https://doi.org/10.1080/02724634.2015.1054497",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Comparative anatomy suggests that early stages of finger reduction retained some grasping function. The strength of the grip and its role during feeding remain unknown.",
+              "es": "La anatomía comparada sugiere que las primeras etapas de reducción de los dedos conservaron cierta capacidad de prensión. Se desconocen la fuerza del agarre y su función durante la alimentación."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carrano and Choiniere, 2016",
+                "url": "https://doi.org/10.1080/02724634.2015.1054497",
+                "year": 2016
+              }
+            ]
+          }
+        ],
+        "kind": "comparison",
+        "items": [
+          {
+            "label": {
+              "en": "Ceratosaurus nasicornis",
+              "es": "Ceratosaurus nasicornis"
+            },
+            "metric": {
+              "en": "Short finger bases",
+              "es": "Bases cortas de los dedos"
+            },
+            "detail": {
+              "en": "The first bones of the fingers were shortened while the palm retained a more ancestral form.",
+              "es": "Los primeros huesos de los dedos se acortaron, mientras que la palma conservó una forma más ancestral."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Dilophosaurus",
+              "es": "Dilophosaurus"
+            },
+            "metric": {
+              "en": "Similar palm bones",
+              "es": "Huesos de la palma similares"
+            },
+            "detail": {
+              "en": "This earlier theropod provides an anatomical comparison for the metacarpals and forearm of Ceratosaurus.",
+              "es": "Este terópodo más antiguo ofrece una comparación anatómica para los metacarpianos y el antebrazo de Ceratosaurus."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Limusaurus",
+              "es": "Limusaurus"
+            },
+            "metric": {
+              "en": "Greater hand reduction",
+              "es": "Mayor reducción de la mano"
+            },
+            "detail": {
+              "en": "Its extremely reduced hand appears to represent a specialization within the wider ceratosaur lineage.",
+              "es": "Su mano extremadamente reducida parece representar una especialización dentro del linaje más amplio de los ceratosaurios."
+            },
+            "evidenceLevel": "inferred"
+          }
+        ]
+      },
+      {
+        "id": "rapid-growth",
+        "title": {
+          "en": "A year of astonishing growth",
+          "es": "Un año de crecimiento asombroso"
+        },
+        "shortTitle": {
+          "en": "Growth spurt",
+          "es": "Estirón"
+        },
+        "summary": {
+          "en": "One young Ceratosaurus in Utah may have gained at least 790 kilograms during a single year. Researchers estimate that it eventually weighed a little over a tonne. Much of that transformation appears to have happened remarkably quickly.\n\nGrowth marks inside its thighbone record successive pauses in bone formation. Their spacing helps researchers reconstruct how quickly the animal grew. Conflicting measurements in the published study leave some uncertainty about the mass calculation, and the shortage of juvenile fossils makes the timing of the growth spurt difficult to establish.",
+          "es": "Un Ceratosaurus joven de Utah pudo haber ganado al menos 790 kg en un solo año. Los investigadores estiman que llegó a pesar algo más de una tonelada. Gran parte de esa transformación parece haber ocurrido con una rapidez extraordinaria.\n\nLas marcas de crecimiento dentro del fémur registran pausas sucesivas en la formación ósea. La distancia entre ellas ayuda a los investigadores a reconstruir la velocidad de crecimiento del animal. Las mediciones contradictorias del estudio publicado dejan cierta incertidumbre sobre el cálculo de la masa, y la escasez de fósiles juveniles dificulta establecer cuándo ocurrió el estirón."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Sombathy and colleagues assigned BYU 881-12893 from Agate Basin Quarry to C. nasicornis and examined sections of its right femur and a rib.",
+              "es": "Sombathy y sus colegas asignaron BYU 881-12893, procedente de Agate Basin Quarry, a C. nasicornis y examinaron secciones de su fémur derecho y una costilla."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sombathy et al., 2025",
+                "url": "https://doi.org/10.1111/joa.14186",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The study estimated a minimum annual mass increase of 790 kg for BYU 881-12893 and a terminal mass of 1,120 kg, with a reported interval of 840–1,401 kg. These published reconstructions apply to one individual. The conflicting femoral circumference values prevent independent confirmation of the exact calculation.",
+              "es": "El estudio estimó un aumento mínimo anual de masa de 790 kg para BYU 881-12893 y una masa final de 1,120 kg, con un intervalo publicado de 840–1,401 kg. Estas reconstrucciones publicadas se aplican a un solo individuo. Los valores contradictorios de la circunferencia femoral impiden confirmar de forma independiente el cálculo exacto."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sombathy et al., 2025",
+                "url": "https://doi.org/10.1111/joa.14186",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The fitted growth curves produced biologically implausible predictions for early development. The authors identified missing juvenile information as a major limitation on reconstructing the first part of the growth trajectory.",
+              "es": "Las curvas de crecimiento ajustadas produjeron predicciones biológicamente poco plausibles para el desarrollo temprano. Los autores señalaron que la falta de información sobre juveniles limita considerablemente la reconstrucción de la primera parte de la trayectoria de crecimiento."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sombathy et al., 2025",
+                "url": "https://doi.org/10.1111/joa.14186",
+                "year": 2025
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "growth-comparison",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Did every Ceratosaurus grow at the same pace?",
+              "es": "¿Todos los Ceratosaurus crecían al mismo ritmo?"
+            },
+            "reveal": {
+              "en": "A second individual, MWC 1, had an estimated annual gain of at least 410 kg. The researchers listed it as Ceratosaurus magnicornis, making it a comparison within the genus. More fossils are needed to explain the difference.",
+              "es": "Un segundo individuo, MWC 1, tuvo un aumento anual estimado de al menos 410 kg. Los investigadores lo identificaron como Ceratosaurus magnicornis, por lo que sirve de comparación dentro del género. Se necesitan más fósiles para explicar la diferencia."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "citations": [
+              {
+                "label": "Sombathy et al., 2025",
+                "url": "https://doi.org/10.1111/joa.14186",
+                "year": 2025
+              }
+            ]
+          }
+        ],
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "The Utah thighbone preserves microscopic growth marks and a dense network of channels that once carried blood vessels. Researchers also sampled a rib.",
+          "es": "El fémur de Utah conserva marcas microscópicas de crecimiento y una densa red de canales que antes transportaban vasos sanguíneos. Los investigadores también tomaron muestras de una costilla."
+        },
+        "inferredElements": {
+          "en": "Researchers used femoral measurements and growth marks to reconstruct changes in body mass, identifying an exceptionally rapid interval of development.",
+          "es": "Los investigadores utilizaron mediciones femorales y marcas de crecimiento para reconstruir los cambios en la masa corporal e identificar un intervalo de desarrollo excepcionalmente rápido."
+        },
+        "uncertainQuestions": {
+          "en": "How fast did hatchlings grow? At what age did growth accelerate? Additional juvenile skeletons could help answer both questions. Reconciling the published thighbone measurements would also clarify the mass reconstruction.",
+          "es": "¿A qué ritmo crecían las crías recién nacidas? ¿A qué edad se aceleraba el crecimiento? Esqueletos juveniles adicionales podrían ayudar a responder ambas preguntas. Conciliar las mediciones publicadas del fémur también aclararía la reconstrucción de la masa."
+        }
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "usnm-4735",
+      "catalogNumber": "USNM 4735",
+      "speciesSlug": "ceratosaurus-nasicornis",
+      "repository": "Smithsonian National Museum of Natural History",
+      "localityLabel": {
+        "en": "Garden Park, Fremont County, Colorado, USA",
+        "es": "Garden Park, Fremont County, Colorado, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -105.225,
+        38.54
+      ],
+      "preservedMaterial": {
+        "en": "The name-bearing skeleton includes a skull with jaws and teeth, vertebrae, ribs, limb bones and parts of the hands.",
+        "es": "El esqueleto que da nombre a la especie incluye un cráneo con mandíbulas y dientes, vértebras, costillas, huesos de las extremidades y partes de las manos."
+      },
+      "reconstructedNote": {
+        "en": "The preserved skull and forelimbs constrain skeletal reconstructions. Soft tissues, horn covering, coloration and grasping performance remain interpretive.",
+        "es": "El cráneo y las extremidades anteriores conservados restringen las reconstrucciones esqueléticas. Los tejidos blandos, la cubierta del cuerno, la coloración y la capacidad de prensión siguen siendo interpretativos."
+      },
+      "revealsNote": {
+        "en": "The original skeleton provides direct evidence of the distinctive skull and the combination of shortened fingers and relatively ancestral palm bones.",
+        "es": "El esqueleto original aporta evidencia directa del cráneo distintivo y de la combinación de dedos acortados con huesos de la palma relativamente ancestrales."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "PBDB records 78829 through 78833 share the same museum catalog number and locality. They represent one catalogued skeleton. Historical skull descriptions and the modern forelimb study document complementary parts of the holotype. Table 2 of Sombathy et al. also identifies USNM 4735 from Garden Park as C. nasicornis.",
+          "es": "Los registros 78829 a 78833 del PBDB comparten el mismo número de catálogo de museo y la misma localidad. Representan un solo esqueleto catalogado. Las descripciones históricas del cráneo y el estudio moderno de las extremidades anteriores documentan partes complementarias del holotipo. La Tabla 2 de Sombathy et al. también identifica USNM 4735 de Garden Park como C. nasicornis."
+        },
+        "citations": [
+          {
+            "label": "Paleobiology Database, 78829",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr"
+          },
+          {
+            "label": "Hay, 1908",
+            "url": "https://doi.org/10.5479/si.00963801.35-1648.351",
+            "year": 1908
+          },
+          {
+            "label": "Carrano and Choiniere, 2016",
+            "url": "https://doi.org/10.1080/02724634.2015.1054497",
+            "year": 2016
+          },
+          {
+            "label": "Sombathy et al., 2025",
+            "url": "https://doi.org/10.1111/joa.14186",
+            "year": 2025
+          }
+        ],
+        "notes": {
+          "en": "The growth study refers to USNM 4743 in several passages of its descriptive text. Its Table 2 agrees with the PBDB catalog records on USNM 4735, which is retained as the holotype identifier.",
+          "es": "El estudio de crecimiento se refiere a USNM 4743 en varios pasajes del texto descriptivo. Su Tabla 2 coincide con los registros de catálogo del PBDB en cuanto a USNM 4735, que se conserva como identificador del holotipo."
+        }
+      }
+    },
+    {
+      "id": "byu-881-12893",
+      "catalogNumber": "BYU 881-12893",
+      "speciesSlug": "ceratosaurus-nasicornis",
+      "repository": "Brigham Young University Museum of Paleontology",
+      "localityLabel": {
+        "en": "Agate Basin Quarry, Utah, USA",
+        "es": "Agate Basin Quarry, Utah, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152,
+        151
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Multiple skull and skeletal elements, including an incomplete right thighbone and a rib examined microscopically. The lower half of the thighbone was missing.",
+        "es": "Varios elementos del cráneo y del esqueleto, incluido un fémur derecho incompleto y una costilla examinada al microscopio. Faltaba la mitad inferior del fémur."
+      },
+      "reconstructedNote": {
+        "en": "Femoral measurements and growth marks informed the published reconstructions of body mass and annual growth. Researchers estimated a mass of 1,120 kg at death and a gain of at least 790 kg during one year. The precise measurement underlying the mass calculation remains unresolved.",
+        "es": "Las mediciones femorales y las marcas de crecimiento sustentaron las reconstrucciones publicadas de la masa corporal y el crecimiento anual. Los investigadores estimaron una masa de 1,120 kg al morir y una ganancia de al menos 790 kg durante un año. La medición precisa que sustenta el cálculo de masa sigue sin resolverse."
+      },
+      "revealsNote": {
+        "en": "Growth marks preserved in this individual’s thighbone provide evidence for an unusually rapid period of growth. Its estimated mass at death was a little over one tonne.",
+        "es": "Las marcas de crecimiento conservadas en el fémur de este individuo aportan evidencia de un período de crecimiento inusualmente rápido. Su masa estimada al morir era algo superior a una tonelada."
+      },
+      "scientificEvaluation": {
+        "status": "uncertain",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The 2025 histological study documents the specimen’s identity, assignment to C. nasicornis, Utah locality, geological age, incomplete right femur and sampled rib. The preserved anatomy and growth marks are observed. The mass and annual growth estimates are model reconstructions whose exact measurement basis remains uncertain.",
+          "es": "El estudio histológico de 2025 documenta la identidad del ejemplar, su asignación a C. nasicornis, la localidad de Utah, la edad geológica, el fémur derecho incompleto y la costilla muestreada. La anatomía conservada y las marcas de crecimiento son observaciones. Las estimaciones de masa y crecimiento anual son reconstrucciones basadas en modelos, cuyo fundamento métrico exacto sigue siendo incierto."
+        },
+        "citations": [
+          {
+            "label": "Sombathy et al., 2025",
+            "url": "https://doi.org/10.1111/joa.14186",
+            "year": 2025
+          }
+        ],
+        "notes": {
+          "en": "Section 3.1.2 reports a minimum femoral shaft circumference of 282 mm. Table 2 lists 382 mm, and Table 3 gives a terminal circumference of 275 mm alongside the reconstructed mass of 1,120 kg. Independent verification did not reconcile these values. No single circumference is treated as the confirmed measurement underlying the estimate. The published mass interval of 840–1,401 kg and minimum annual gain of 790 kg are retained as model outputs for this individual. Limited juvenile evidence also constrains reconstruction of its earliest growth stages.",
+          "es": "La sección 3.1.2 informa una circunferencia mínima de 282 mm en la diáfisis femoral. La Tabla 2 indica 382 mm, y la Tabla 3 da una circunferencia final de 275 mm junto a la masa reconstruida de 1,120 kg. La verificación independiente no logró conciliar estos valores. No se considera confirmado ningún valor de circunferencia como la medición que sustenta la estimación. El intervalo de masa publicado de 840–1,401 kg y la ganancia anual mínima de 790 kg se conservan como resultados del modelo para este individuo. La escasa evidencia juvenil también limita la reconstrucción de sus primeras etapas de crecimiento."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "ceratosaurus-nasicornis-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/ceratosaurus-nasicornis.webp",
+      "alt": {
+        "en": "Ceratosaurus nasicornis walking left across wet mud beside a misty conifer wetland pool with horsetails and a fallen log.",
+        "es": "Ceratosaurus nasicornis caminando hacia la izquierda sobre barro húmedo junto a una charca brumosa de coníferas con equisetos y un tronco caído."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "The scene preserves the rounded nasal horn, speckled flank, pale legs, and banded tail in a cool misty Morrison wetland at dawn.",
+        "es": "La escena conserva el cuerno nasal redondeado, el flanco moteado, las patas pálidas y la cola con bandas en un humedal brumoso de Morrison al amanecer."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Original paleoart by Connor Ashbridge · Life reconstruction of Ceratosaurus nasicornis.png (CC BY 4.0).",
+          "es": "Paleoarte original de Connor Ashbridge · Life reconstruction of Ceratosaurus nasicornis.png (CC BY 4.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI (Codex) to repaint the animal and place it in a misty Morrison wetland habitat. The source is shown in WebP (resized to 1600 px wide). CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA (Codex) para reinterpretar el animal y situarlo en un humedal brumoso de Morrison. El original se presenta en WebP (redimensionado a 1600 px de ancho). CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The pose, horns, osteoderms, and coloration follow Connor Ashbridge’s reconstruction. The wetland setting reflects Morrison floodplain habitats. The adaptation has not been independently peer-reviewed.",
+          "es": "La postura, los cuernos, los osteodermos y la coloración siguen la reconstrucción de Connor Ashbridge. El entorno húmedo refleja hábitats de las llanuras aluviales de Morrison. La adaptación no se ha revisado por pares de forma independiente."
+        },
+        "citations": [
+          {
+            "label": "Connor Ashbridge · Life reconstruction of Ceratosaurus nasicornis.png",
+            "url": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png"
+          }
+        ],
+        "notes": {
+          "en": "Coloration, speckling, osteoderm spacing, and dawn vegetation are artistic reconstructions. On the painted near hand, the fourth digit is slightly less distinct than in the source drawing.",
+          "es": "La coloración, el moteado, la disposición de los osteodermos y la vegetación son reconstrucciones artísticas. En la mano cercana pintada, el cuarto dedo es algo menos nítido que en el dibujo original."
+        }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/ceratosaurus-nasicornis.webp",
+        "alt": {
+          "en": "Ceratosaurus nasicornis facing left with a prominent rounded nasal horn, brow horns, four-fingered hands, and a banded tail.",
+          "es": "Ceratosaurus nasicornis de perfil hacia la izquierda con cuerno nasal redondeado prominente, cuernos supraorbitales, manos de cuatro dedos y cola con bandas."
+        },
+        "artist": "Connor Ashbridge",
+        "title": "Life reconstruction of Ceratosaurus nasicornis.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+      }
+    },
+    {
+      "id": "ceratosaurus-nasicornis-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/ceratosaurus-nasicornis.svg",
+      "alt": {
+        "en": "Side profile of Ceratosaurus nasicornis.",
+        "es": "Perfil lateral de Ceratosaurus nasicornis."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Tasman Dixon",
+        "sourceUrl": "https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82",
+        "attributionRequired": false,
+        "attributionText": {
+          "en": "Tasman Dixon via PhyloPic (CC0 1.0).",
+          "es": "Tasman Dixon vía PhyloPic (CC0 1.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "XML prolog and metadata stripped; recolored for display. Uncalibrated for the size-comparison diagram pending a matching skeletal reference.",
+          "es": "Se eliminaron la cabecera XML y los metadatos; se cambió el color para su visualización. Sin calibrar en el diagrama de tamaño a la espera de una referencia esquelética coincidente."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Ceratosaurus nasicornis. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Ceratosaurus nasicornis. La postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Ceratosaurus nasicornis · Tasman Dixon",
+            "url": "https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82"
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/ceratosaurus-nasicornis"
+}

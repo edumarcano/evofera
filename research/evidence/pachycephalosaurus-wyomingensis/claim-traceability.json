@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "pachycephalosaurus-wyomingensis",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2026-12-31T15:51:14.954Z",
+  "draftSha256": "2382f005e3206b584e00455a372cb8b7c8f4db843b6a383dbd8554466a9c852c",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A two-legged dinosaur whose remarkable crown of bone changed as it grew. A massive rounded dome formed from fused skull bones, bordered by smaller bony knobs and horns. [dietCategory: unknown] Pachycephalosaurus lived in western North America near the end of the Cretaceous. Its elaborate head may have helped individuals recognize stages of maturity or compete with rivals. Its diet remains unresolved in the available evidence.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0007626",
+        "https://doi.org/10.1371/journal.pone.0036227",
+        "https://doi.org/10.1080/02724634.2016.1078343",
+        "https://doi.org/10.18261/let.57.4.7"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0007626",
+        "10.1371/journal.pone.0036227",
+        "10.1080/02724634.2016.1078343",
+        "10.18261/let.57.4.7"
+      ],
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1371-journal-pone-0036227",
+        "doi-10-1080-02724634-2016-1078343",
+        "doi-10-18261-let-57-4-7",
+        "counter-oa-notes-on-pachycephalosaurs-ornithischia"
+      ],
+      "sourceSha256s": [
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259",
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb",
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c",
+        "e09fc8d71becd9b3ecfe1aaf4d7d418aaecda97e5d48737327eab15aaf0a974a",
+        "b66f6677e31fc9dd1531ed3cde5a35b3e529ab417b8994dd49eb239f833baec9"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Juvenile material attributed to Pachycephalosaurus from the Hell Creek Formation includes an undomed parietal with open sutures, pronounced ornamentation and internal structures indicative of rapidly growing primary bone.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2016.1078343"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2016.1078343"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "sourceSha256s": [
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "Comparisons of skulls and their bone tissues support substantial remodeling of the dome and peripheral ornaments during growth. The precise sequence depends partly on the taxonomic assignment of smaller specimens.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0007626",
+        "https://doi.org/10.1080/02724634.2016.1078343"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0007626",
+        "10.1080/02724634.2016.1078343"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1080-02724634-2016-1078343",
+        "doi-10-18261-let-57-4-7",
+        "counter-oa-notes-on-pachycephalosaurs-ornithischia"
+      ],
+      "sourceSha256s": [
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259",
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c",
+        "e09fc8d71becd9b3ecfe1aaf4d7d418aaecda97e5d48737327eab15aaf0a974a",
+        "b66f6677e31fc9dd1531ed3cde5a35b3e529ab417b8994dd49eb239f833baec9"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].widgets[0]",
+      "claimTextEn": "Could one dinosaur tell another’s age at a glance? Researchers have proposed that the changing arrangement of horns and bumps could have advertised maturity or social status to other Pachycephalosaurus individuals.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2016.1078343"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2016.1078343"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "sourceSha256s": [
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].stages[0]",
+      "claimTextEn": "Early ornamentation (Small juvenile skull elements): Bony ornaments appear on a skull roof that has barely begun to thicken. The interior preserves evidence of active bone formation.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2016.1078343",
+        "https://doi.org/10.1371/journal.pone.0007626"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2016.1078343",
+        "10.1371/journal.pone.0007626"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "sourceSha256s": [
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[0].stages[1]",
+      "claimTextEn": "Expanding dome (Intermediate skull size in the proposed series): One growth hypothesis places the prominently horned, partially domed Stygimoloch here. Its identification as a subadult Pachycephalosaurus remains disputed.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2016.1078343",
+        "https://doi.org/10.1371/journal.pone.0007626"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2016.1078343",
+        "10.1371/journal.pone.0007626"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1080-02724634-2016-1078343",
+        "doi-10-18261-let-57-4-7"
+      ],
+      "sourceSha256s": [
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259",
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c",
+        "e09fc8d71becd9b3ecfe1aaf4d7d418aaecda97e5d48737327eab15aaf0a974a"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[0].stages[2]",
+      "claimTextEn": "Mature crown (Up to 60 cm skull length in the published series): Large skulls possess an expanded, rounded dome and relatively blunt ornaments along the rear margin.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2016.1078343",
+        "https://doi.org/10.1371/journal.pone.0007626"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2016.1078343",
+        "10.1371/journal.pone.0007626"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "sourceSha256s": [
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259",
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "BMR P2001.4.5 preserves two depressions approximately 5 cm across, reaching a maximum depth of 1.6 cm, on the upper frontal region of the dome.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0036227"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0036227"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "sourceSha256s": [
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "The CT appearance and surface morphology favor a pathological process involving trauma, infection and bone remodeling. Direct microscopic sampling was unavailable.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0036227"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0036227"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "sourceSha256s": [
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "The lesions are consistent with physical conflict, but the specimen alone cannot establish deliberate head-to-head combat, impact speed or the frequency of such behavior.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0036227"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0036227"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227",
+        "doi-10-1371-journal-pone-0007626"
+      ],
+      "sourceSha256s": [
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb",
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[1].widgets[0]",
+      "claimTextEn": "Measuring the Montana dome: Dome length 31–31 cm; Dome height 13.2–13.2 cm; Width of each large depression 5–5 cm; Deepest point of the depressions 1.6–1.6 cm",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0036227"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0036227"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "sourceSha256s": [
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Horner and Goodwin proposed that Dracorex hogwartsia and Stygimoloch spinifer represented juvenile and subadult stages of Pachycephalosaurus wyomingensis respectively.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0007626"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0007626"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "counter-oa-extreme-cranial-ontogeny-in-the-upper-cretaceous-dino"
+      ],
+      "sourceSha256s": [
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Additional juvenile material from the Hell Creek Formation supports the proposed juvenile identity of Dracorex through similarities in parietal ornamentation, open sutures and evidence of rapid growth.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2016.1078343"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2016.1078343"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "sourceSha256s": [
+        "9c25d0245e81829b84955b2b05b68510f095f7c22be484238d4e8e64739afa5c"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Wroblewski assigned the partial left squamosal UW 26525 from the Ferris Formation to Stygimoloch spinifer. Its estimated age of approximately 320,000 years before the Cretaceous–Paleogene boundary supports a proposed restricted temporal range for a distinct Stygimoloch. The specimen provides comparative evidence and cannot be assigned confidently to Pachycephalosaurus.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.18261/let.57.4.7"
+      ],
+      "citedDois": [
+        "10.18261/let.57.4.7"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-18261-let-57-4-7",
+        "doi-10-1371-journal-pone-0007626"
+      ],
+      "sourceSha256s": [
+        "e09fc8d71becd9b3ecfe1aaf4d7d418aaecda97e5d48737327eab15aaf0a974a",
+        "0f3ab51dda771c95f8685da226b415e0b915844db3108da22763ae15a6e45259"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "BMR P2001.4.5 (Hell Creek): An isolated frontoparietal dome measuring 31 cm long, 13.2 cm high and 62 cm in circumference, with two large depressions and smaller pits on its upper surface.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0036227"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0036227"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227",
+        "counter-epmc-cranial-pathologies-in-a-specimen-of-pachycephalosa",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "f4217538f80d78e12bc5af1c2ca636d94cc944b8c87e13825004fada119313fb"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-pachycephalosaurus-reconstruction-jpg: File:Pachycephalosaurus Reconstruction.jpg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_Reconstruction.jpg",
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-pachycephalosaurus-reconstruction-jpg"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-pachycephalosaurus-wyomingensis: Pachycephalosaurus wyomingensis",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-pachycephalosaurus-wyomingensis"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

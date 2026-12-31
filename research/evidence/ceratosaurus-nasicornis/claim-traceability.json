@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "ceratosaurus-nasicornis",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2026-12-31T15:59:13.245Z",
+  "draftSha256": "51b71d40df4a86bda6a82dc63410a0f872bc3ac6ef3edf4c6384e0cb4e640f56",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A horn above the nose and exceptionally long teeth gave this Jurassic predator one of the Morrison Basin’s most distinctive faces. A prominent bony horn rose along the middle of its snout, above jaws lined with unusually long teeth. [dietCategory: carnivore] Ceratosaurus was a large meat-eater in the Morrison Formation alongside Allosaurus. Differences in their teeth have prompted suggestions that they exploited different foods, although their preferred prey remain uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.5479/si.00963801.35-1648.351",
+        "https://doi.org/10.1080/02724634.2015.1054497",
+        "https://doi.org/10.66737/ier.zub.79",
+        "https://doi.org/10.1111/joa.14186",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=19023&show=coords,loc,strat,ages,ref,attr",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=142608&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.5479/si.00963801.35-1648.351",
+        "10.1080/02724634.2015.1054497",
+        "10.66737/ier.zub.79",
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "doi-10-5479-si-00963801-35-1648-351",
+        "doi-10-1080-02724634-2015-1054497",
+        "doi-10-66737-ier-zub-79",
+        "doi-10-1111-joa-14186",
+        "paleobiology-database-78829",
+        "paleobiology-database-19023",
+        "paleobiology-database-142608"
+      ],
+      "sourceSha256s": [
+        "34af8dff046b47df6f8760b31d9aa81e3b55ae1c5f8b3189721d2703b3fa3343",
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737",
+        "aac3dfc1cdca33b12f916accecab40d11a5f2c3fd3dd159f7ce05e6d1f471818",
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc",
+        "6ae9d08423d935ef7763d485d7668839801f63e149ae540eb7aab62f51045b01",
+        "bb444734dc2de5e684510d9f50e406d81840498e44c423e62ccd234272a725fb",
+        "4d339b96d647e38e4a5b24184fda067d2d9d7c40f52c328467dd9258dc7f95f5"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.heroWidgets[0]",
+      "claimTextEn": "How heavy was the Utah adult?: 840–1401 kg (The central estimate of 1,120 kg puts this individual in the weight range of a compact car.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "sourceSha256s": [
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Ceratosaurus nasicornis possessed a nasal horn core, documented in descriptions and comparisons of its Colorado skull.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1144/gsl.jgs.1910.066.01-04.07",
+        "https://doi.org/10.5479/si.00963801.35-1648.351"
+      ],
+      "citedDois": [
+        "10.1144/gsl.jgs.1910.066.01-04.07",
+        "10.5479/si.00963801.35-1648.351"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1144-gsl-jgs-1910-066-01-04-07",
+        "doi-10-5479-si-00963801-35-1648-351",
+        "doi-10-1038-s41598-025-32686-4"
+      ],
+      "sourceSha256s": [
+        "1304b1b83b099df1570410727184c5db18c4e211feff7c0976ace17e11d7198b",
+        "34af8dff046b47df6f8760b31d9aa81e3b55ae1c5f8b3189721d2703b3fa3343",
+        "095d16562c9f5cefdca956ffe9e988fe67f91af9a301d77ffa057a617d6e7642"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "Comparative studies identify the unusually large teeth of Ceratosaurus relative to those of Allosaurus. Their precise relationship to prey choice remains unresolved.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.66737/ier.zub.79"
+      ],
+      "citedDois": [
+        "10.66737/ier.zub.79"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79"
+      ],
+      "sourceSha256s": [
+        "aac3dfc1cdca33b12f916accecab40d11a5f2c3fd3dd159f7ce05e6d1f471818"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "A two-dimensional skull analysis included a hornless model to test the mechanical influence of the nasal horn. A later comparative analysis found little evidence that the nasal horn reinforced the skull against feeding stresses. These simulations cannot establish a social or display function.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.66737/ier.zub.79",
+        "https://doi.org/10.1038/s41598-025-32686-4"
+      ],
+      "citedDois": [
+        "10.66737/ier.zub.79",
+        "10.1038/s41598-025-32686-4"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79",
+        "doi-10-1038-s41598-025-32686-4"
+      ],
+      "sourceSha256s": [
+        "aac3dfc1cdca33b12f916accecab40d11a5f2c3fd3dd159f7ce05e6d1f471818",
+        "095d16562c9f5cefdca956ffe9e988fe67f91af9a301d77ffa057a617d6e7642"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Ceratosaurus and Allosaurus are documented as sympatric carnivorous theropods in the Morrison Formation. Regional co-occurrence does not establish direct encounters.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.66737/ier.zub.79"
+      ],
+      "citedDois": [
+        "10.66737/ier.zub.79"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79",
+        "paleobiology-database-78829"
+      ],
+      "sourceSha256s": [
+        "aac3dfc1cdca33b12f916accecab40d11a5f2c3fd3dd159f7ce05e6d1f471818",
+        "6ae9d08423d935ef7763d485d7668839801f63e149ae540eb7aab62f51045b01"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Maggia and colleagues report that Henderson’s 1998 proposal of distinct feeding niches relied partly on an improperly mounted specimen. Their preliminary two-dimensional finite element comparison recovered broadly similar mechanical performance, with greater overall stress in the Ceratosaurus model.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.66737/ier.zub.79"
+      ],
+      "citedDois": [
+        "10.66737/ier.zub.79"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-66737-ier-zub-79"
+      ],
+      "sourceSha256s": [
+        "aac3dfc1cdca33b12f916accecab40d11a5f2c3fd3dd159f7ce05e6d1f471818"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The holotype has short first finger bones and metacarpals resembling those of Dilophosaurus, Berberosaurus and Eoabelisaurus. Its forearm lacks several specializations of more derived abelisaurids.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2015.1054497"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2015.1054497"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "sourceSha256s": [
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Comparative anatomy suggests that early stages of finger reduction retained some grasping function. The strength of the grip and its role during feeding remain unknown.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2015.1054497"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2015.1054497"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "sourceSha256s": [
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].items[0]",
+      "claimTextEn": "Ceratosaurus nasicornis: Short finger bases — The first bones of the fingers were shortened while the palm retained a more ancestral form.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2015.1054497"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2015.1054497"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "sourceSha256s": [
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].items[1]",
+      "claimTextEn": "Dilophosaurus: Similar palm bones — This earlier theropod provides an anatomical comparison for the metacarpals and forearm of Ceratosaurus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2015.1054497"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2015.1054497"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "sourceSha256s": [
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].items[2]",
+      "claimTextEn": "Limusaurus: Greater hand reduction — Its extremely reduced hand appears to represent a specialization within the wider ceratosaur lineage.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1080/02724634.2015.1054497"
+      ],
+      "citedDois": [
+        "10.1080/02724634.2015.1054497"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2015-1054497"
+      ],
+      "sourceSha256s": [
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "Sombathy and colleagues assigned BYU 881-12893 from Agate Basin Quarry to C. nasicornis and examined sections of its right femur and a rib.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "sourceSha256s": [
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "The study estimated a minimum annual mass increase of 790 kg for BYU 881-12893 and a terminal mass of 1,120 kg, with a reported interval of 840–1,401 kg. These published reconstructions apply to one individual. The conflicting femoral circumference values prevent independent confirmation of the exact calculation.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "sourceSha256s": [
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "The fitted growth curves produced biologically implausible predictions for early development. The authors identified missing juvenile information as a major limitation on reconstructing the first part of the growth trajectory.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186"
+      ],
+      "sourceSha256s": [
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "Did every Ceratosaurus grow at the same pace? A second individual, MWC 1, had an estimated annual gain of at least 410 kg. The researchers listed it as Ceratosaurus magnicornis, making it a comparison within the genus. More fossils are needed to explain the difference.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186",
+        "paleobiology-database-19023"
+      ],
+      "sourceSha256s": [
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc",
+        "bb444734dc2de5e684510d9f50e406d81840498e44c423e62ccd234272a725fb"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "USNM 4735 (Morrison): The name-bearing skeleton includes a skull with jaws and teeth, vertebrae, ribs, limb bones and parts of the hands.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://paleobiodb.org/data1.2/specs/single.json?id=78829&show=coords,loc,strat,ages,ref,attr",
+        "https://doi.org/10.5479/si.00963801.35-1648.351",
+        "https://doi.org/10.1080/02724634.2015.1054497",
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.5479/si.00963801.35-1648.351",
+        "10.1080/02724634.2015.1054497",
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "paleobiology-database-78829",
+        "doi-10-5479-si-00963801-35-1648-351",
+        "doi-10-1080-02724634-2015-1054497",
+        "doi-10-1111-joa-14186",
+        "smithsonian-holotype-description"
+      ],
+      "sourceSha256s": [
+        "6ae9d08423d935ef7763d485d7668839801f63e149ae540eb7aab62f51045b01",
+        "34af8dff046b47df6f8760b31d9aa81e3b55ae1c5f8b3189721d2703b3fa3343",
+        "39953670e7e68ad20bcd24d04427f41c0f941176596845662d79a05aefc11737",
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "BYU 881-12893 (Morrison): Multiple skull and skeletal elements, including an incomplete right thighbone and a rib examined microscopically. The lower half of the thighbone was missing.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1111/joa.14186"
+      ],
+      "citedDois": [
+        "10.1111/joa.14186"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-joa-14186",
+        "verify-retrieval-summary",
+        "paleobiology-database-142608"
+      ],
+      "sourceSha256s": [
+        "2207147f3988e93c0d110a7f2c8df83a1bd7aadc306e9a313675da3f03e8e5fc",
+        "4d339b96d647e38e4a5b24184fda067d2d9d7c40f52c328467dd9258dc7f95f5"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-ceratosaurus-nasicornis-walking-jpg: File:Ceratosaurus nasicornis walking.jpg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Ceratosaurus_nasicornis_walking.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-ceratosaurus-nasicornis-walking-jpg"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-ceratosaurus-nasicornis: Ceratosaurus nasicornis",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/021a9423-2c69-4c4b-b888-de540a11a928",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-ceratosaurus-nasicornis"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

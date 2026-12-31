@@ -16,13 +16,42 @@ type Location =
   | { kind: 'unmapped' };
 
 const ankylosaurus = '6e74afb4c3bb10429c294645751ce48f8f92056fdaff61ac821b48c971011d68';
+const ceratosaurus = '555a0c111732a61f93267b266416dc2290ad0d674b903e686fc983540871254f';
 const diplodocus = 'a03d64b97d6d66aa112553a0c6bd53753123be652e01a246cc0f6a77219cd504';
+const eodromaeus = 'aefd2e36117347f387edd32848c8c8a85222bde6b577e7a54ed8060d1953bb94';
 const stegosaurus = '2d6fdc561f94ab3de59eab5de1d56cc1450451f21ed20b1e492a1350f35cf177';
 const eoraptor = 'eaceba3635be7ec673e0b7d6c1155c4c8ff450d8071084fecf5a23fb3c7392d7';
 
 // References below identify the bundle citations and specimen checks in each
 // species' verification-report.json. Some reports describe an earlier draft.
 const reviews: Partial<Record<string, { decision: Decision; title: Required<LocalizedText> }>> = {
+  // Smithsonian, Sombathy Table 2, and PBDB 78829–78833 support Garden Park,
+  // Fremont County. Coordinates [-105.224701, 38.539501] round cleanly.
+  'usnm-4735': {
+    decision: { kind: 'reference', precision: 'county', digest: ceratosaurus },
+    title: { en: 'Holotype skeleton and horned skull', es: 'Esqueleto holotipo y cráneo con cuerno' },
+  },
+  // No public coordinates supplied for BYU 881-12893.
+  'byu-881-12893': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Large referred skeleton', es: 'Gran esqueleto referido' },
+  },
+  // Exact Carter County coordinates are held by the Burpee Museum.
+  'bmr-p2001-4-5': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Isolated skull dome', es: 'Cúpula craneal aislada' },
+  },
+  // PBDB collection 102380 (56324, occ 908663) supports Ischigualasto Formation
+  // reference area only; rounded point [-67.936, -30.068].
+  'pvsj-560': {
+    decision: { kind: 'reference', precision: 'formation', digest: eodromaeus },
+    title: { en: 'Holotype skeleton', es: 'Esqueleto holotipo' },
+  },
+  // Referred skeleton sharing PBDB collection 102380 rounded coordinates.
+  'pvsj-562': {
+    decision: { kind: 'reference', precision: 'formation', digest: eodromaeus },
+    title: { en: 'Referred partial skeleton', es: 'Esqueleto parcial referido' },
+  },
   // Brezinski & Kollar (2008) place Sheep Creek in Albany County, Wyoming.
   // PBDB collection 57897 (18803–18805) rounds to [-105.916, 42.152].
   'cm-84': {
@@ -178,8 +207,10 @@ const formations: Partial<Record<string, Required<LocalizedText>>> = {
   },
   'Morrison': { en: 'Morrison Formation', es: 'Formación Morrison' },
   'Morrison Formation': { en: 'Morrison Formation', es: 'Formación Morrison' },
+  'Hell Creek': { en: 'Hell Creek Formation', es: 'Formación Hell Creek' },
   'Hell Creek Formation': { en: 'Hell Creek Formation', es: 'Formación Hell Creek' },
   'Lance Formation': { en: 'Lance Formation', es: 'Formación Lance' },
+  'Ischigualasto': { en: 'Ischigualasto Formation', es: 'Formación Ischigualasto' },
   'Ischigualasto Formation': { en: 'Ischigualasto Formation', es: 'Formación Ischigualasto' },
 };
 
