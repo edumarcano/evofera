@@ -1489,6 +1489,21 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
     expect(() =>
       assertLocalizationSemanticParity(enWithSecondary, esMissingSecondary)
     ).toThrow(/taxonomic binomial "Triceratops horridus"/);
+
+    // Accented Spanish hedge endings (e.g. quizá, estimación) match Unicode boundaries with zero false-positive suspects
+    const enAccented = structuredClone(baseDraft);
+    enAccented.summary.ecologicalSummary = {
+      en: 'Ankylosaurus may have browsed low plants. This estimate remains provisional.',
+    };
+    const esAccented = structuredClone(baseDraft);
+    esAccented.summary.ecologicalSummary = {
+      en: enAccented.summary.ecologicalSummary.en,
+      es: 'Ankylosaurus quizá consumía plantas bajas. Esta estimación sigue abierta.',
+    };
+    expect(findLocalizationSemanticParityIssues(enAccented, esAccented)).toEqual({
+      hardViolations: [],
+      hedgeSuspects: [],
+    });
   });
 });
 
@@ -1512,6 +1527,11 @@ describe('Phase 7 Packet 4: StoryWidget, wowFact, quickStats, and two-tier edito
     expect(prompt).toContain('Two-tier museum-folio voice');
     expect(prompt).toContain('scale_comparison');
     expect(prompt).toContain('completeness_matrix');
+
+    const linkedPrompt = buildSynthesisPrompt(dossier, {
+      availableRegionSpecies: ['allosaurus-fragilis', 'stegosaurus-stenops'],
+    });
+    expect(linkedPrompt).toContain('allosaurus-fragilis, stegosaurus-stenops');
 
     const strictDraft = makeStrictDraft();
     strictDraft.summary.wowFact = {
