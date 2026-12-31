@@ -1489,6 +1489,33 @@ describe('Phase 5B Packet 5C synthesis/revision prompt methodology', () => {
     expect(() =>
       assertLocalizationSemanticParity(enWithSecondary, esMissingSecondary)
     ).toThrow(/taxonomic binomial "Triceratops horridus"/);
+
+    // Accented Spanish hedge endings (e.g. quizá, estimación) match Unicode boundaries with zero false-positive suspects
+    const enAccented = structuredClone(baseDraft);
+    enAccented.summary.ecologicalSummary = {
+      en: 'Ankylosaurus may have browsed low plants. This estimate remains provisional.',
+    };
+    const esAccented = structuredClone(baseDraft);
+    esAccented.summary.ecologicalSummary = {
+      en: enAccented.summary.ecologicalSummary.en,
+      es: 'Ankylosaurus quizá consumía plantas bajas. Esta estimación sigue abierta.',
+    };
+    expect(findLocalizationSemanticParityIssues(enAccented, esAccented)).toEqual({
+      hardViolations: [],
+      hedgeSuspects: [],
+    });
+
+    // Wave 1 regressions: English adverbs/verbs after genus names and negated "confirmada"
+    const enWave1 = structuredClone(baseDraft);
+    enWave1.summary.ecologicalSummary = {
+      en: 'Ceratosaurus relative anatomy, how Ceratosaurus grow, Dracorex closely allied, Eodromaeus likely agile, Eodromaeus resemble kin, Eoraptor identifies features. No single measurement is treated as confirmed.',
+    };
+    const esWave1 = structuredClone(baseDraft);
+    esWave1.summary.ecologicalSummary = {
+      en: enWave1.summary.ecologicalSummary.en,
+      es: 'La anatomía relativa de Ceratosaurus, cómo crecía Ceratosaurus, Dracorex emparentado de cerca, Eodromaeus quizá ágil, Eodromaeus se parece a sus parientes, Eoraptor identifica rasgos. Ninguna medida se trata como confirmada.',
+    };
+    expect(findLocalizationSemanticParityIssues(enWave1, esWave1).hardViolations).toEqual([]);
   });
 });
 
@@ -1512,6 +1539,11 @@ describe('Phase 7 Packet 4: StoryWidget, wowFact, quickStats, and two-tier edito
     expect(prompt).toContain('Two-tier museum-folio voice');
     expect(prompt).toContain('scale_comparison');
     expect(prompt).toContain('completeness_matrix');
+
+    const linkedPrompt = buildSynthesisPrompt(dossier, {
+      availableRegionSpecies: ['allosaurus-fragilis', 'stegosaurus-stenops'],
+    });
+    expect(linkedPrompt).toContain('allosaurus-fragilis, stegosaurus-stenops');
 
     const strictDraft = makeStrictDraft();
     strictDraft.summary.wowFact = {

@@ -250,9 +250,15 @@ export async function searchWikimediaCommons(
     binomialName
   )}&srnamespace=6&srlimit=${limit}&format=json`;
 
+  const wikimediaOptions: HttpCacheOptions = {
+    ...options,
+    maxRetries: options.maxRetries ?? 4,
+    baseDelayMs: options.baseDelayMs ?? 1_000,
+  };
+
   const searchRes = await fetchWithCacheAndRetry<{
     query?: { search?: Array<{ title?: string }> };
-  }>('wikimedia', searchUrl, 'json', options);
+  }>('wikimedia', searchUrl, 'json', wikimediaOptions);
 
   const titles = (searchRes.body.query?.search ?? [])
     .map((entry) => asNonEmptyString(entry.title))
@@ -283,7 +289,7 @@ export async function searchWikimediaCommons(
         }
       >;
     };
-  }>('wikimedia', infoUrl, 'json', options);
+  }>('wikimedia', infoUrl, 'json', wikimediaOptions);
 
   const pages = Object.values(infoRes.body.query?.pages ?? {});
   const candidates: MediaCandidate[] = [];

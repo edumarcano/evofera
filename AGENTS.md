@@ -50,7 +50,7 @@ Repository commands (`out/` is the static export output):
 
 | Check | Command | Notes |
 | :--- | :--- | :--- |
-| TypeScript check | `npm run typecheck` | Runs `next typegen && tsc --noEmit`. On memory-constrained Windows hosts: `node --max-old-space-size=512 ./node_modules/typescript/bin/tsc --noEmit` |
+| TypeScript check | `npm run typecheck` | Runs `next typegen && tsc --noEmit`. On memory-constrained Windows hosts: `node --max-old-space-size=1024 ./node_modules/typescript/bin/tsc --noEmit` |
 | Unit tests | `npm run test:unit` | Runs Vitest suites covering contracts/schemas, UI primitives, story engine, fossil record, and search/about |
 | Static production build | `npm run build` | Uses `output: 'export'`; on memory-constrained Windows hosts set `NODE_OPTIONS="--max-old-space-size=512"` and `RAYON_NUM_THREADS="1"` |
 | Browser E2E tests | `npm run test:e2e` | Runs Playwright across `desktop-chrome` (`1440x900`) and `mobile-touch` (`390x844`, `360x740`, `768x1024`) against `out/` (`scripts/serve-out.mjs`) |

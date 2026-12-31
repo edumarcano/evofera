@@ -1209,13 +1209,19 @@ async function executeWorkflowStage(
       const dossier = SeedDossierSchema.parse(
         requireJsonArtifact(seedDossierPath, 'seed-dossier.json')
       );
+      const availableRegionSpecies = (
+        getRegionBySlug(ctx.targetRegionSlug ?? dossier.targetRegionSlug, wf.registry)?.featuredSpeciesSlugs ?? []
+      ).filter((slug) => slug !== ctx.speciesSlug);
       const synthRes = await synthesizeSpecies(dossier, {
         runner: wf.runner,
         runId: `${ctx.runId}-${ctx.speciesSlug}-synthesize`,
         modelOverrides: wf.modelOverrides,
         modelConfigOptions: wf.modelConfigOptions,
         maxRetries: 0,
-        promptOptions: { workflow: ctx.workflow },
+        promptOptions: {
+          workflow: ctx.workflow,
+          ...(availableRegionSpecies.length > 0 ? { availableRegionSpecies } : {}),
+        },
         onCallTelemetry: (t) => {
           stageTelemetry = t;
         },

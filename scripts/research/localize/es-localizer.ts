@@ -2290,6 +2290,7 @@ const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
   'large', 'small', 'broad', 'narrow', 'long', 'short', 'low', 'high', 'heavy', 'light',
   'thick', 'thin', 'flat', 'wide', 'deep', 'distinct', 'similar', 'different', 'complete',
   'incomplete', 'fragmentary', 'partial', 'older', 'younger', 'earlier', 'later',
+  'relative', 'relatives', 'grow', 'grows', 'resemble', 'resembles', 'identify', 'identifies',
   'humerus', 'humeri', 'femur', 'femora', 'tibia', 'fibula', 'radius', 'ulna', 'scapula',
 ]);
 
@@ -2300,7 +2301,7 @@ const EN_HEDGE_REGEX =
   /\b(uncertain|uncertainty|unclear|unknown|unresolved|may|might|could|possibly|possible|perhaps|probably|probable|estimated|estimate|estimates|estimating|approximate|approximately|roughly|circa|hypothesized|hypothesize|hypothesis|hypotheses|suggested|suggests|suggest|inferred|infer|infers|debated|contested|controversial|tentative|tentatively|speculative|likely|unlikely|appears?\s+to|seems?\s+to|proposed|plausible)\b|~(?=\d)/i;
 
 const ES_HEDGE_REGEX =
-  /\b(inciert[oa]s?|incertidumbre|poco\s+clar[oa]|desconocid[oa]s?|se\s+desconoce(?:n)?|sin\s+resolver|no\s+resuelt[oa]s?|por\s+resolver|sin\s+aclarar|sin\s+determinar|indeterminad[oa]s?|no\s+concluyentes?|(?:sigue|siguen|permanece|permanecen)\s+abiert[oa]s?|puede|pueden|podr[ií]a|podr[ií]an|posible|posiblemente|tal\s+vez|quiz[aá]s?|probable|probablemente|estima|estiman|estimad[oa]s?|estimaci[oó]n|aproximad[oa]s?|aproximadamente|alrededor\s+de|unos|hip[oó]tesis|hipotetizad[oa]s?|hipot[eé]tic[oa]s?|sugiere|sugieren|sugerid[oa]s?|infiere|inferid[oa]s?|inferencia|debatid[oa]s?|debate|cuestionad[oa]s?|controvertid[oa]s?|controversial|contestad[oa]s?|disputad[oa]s?|tentativ[oa]s?|tentativamente|especulativ[oa]s?|plausible|parece|parecen|aparentemente|propuest[oa]s?|se\s+propone|reconstruye|reconstruid[oa]s?|modelad[oa]s?|presunt[oa]s?|cerca\s+de)\b|~(?=\d)/i;
+  /(?<![\p{L}\p{N}_])(?:inciert[oa]s?|incertidumbre|poco\s+clar[oa]|desconocid[oa]s?|se\s+desconoce(?:n)?|sin\s+resolver|no\s+resuelt[oa]s?|por\s+resolver|sin\s+aclarar|sin\s+determinar|indeterminad[oa]s?|no\s+concluyentes?|(?:sigue|siguen|permanece|permanecen)\s+abiert[oa]s?|puede|pueden|podr[ií]a|podr[ií]an|posible|posiblemente|tal\s+vez|quiz[aá]s?|probable|probablemente|estima|estiman|estimad[oa]s?|estimaci[oó]n|aproximad[oa]s?|aproximadamente|alrededor\s+de|unos|hip[oó]tesis|hipotetizad[oa]s?|hipot[eé]tic[oa]s?|sugiere|sugieren|sugerid[oa]s?|infiere|inferid[oa]s?|inferencia|debatid[oa]s?|debate|cuestionad[oa]s?|controvertid[oa]s?|controversial|contestad[oa]s?|disputad[oa]s?|tentativ[oa]s?|tentativamente|especulativ[oa]s?|plausible|parece|parecen|aparentemente|propuest[oa]s?|se\s+propone|reconstruye|reconstruid[oa]s?|modelad[oa]s?|presunt[oa]s?|cerca\s+de)(?![\p{L}\p{N}_])|~(?=\d)/iu;
 
 const ES_ABSOLUTIST_CERTAINTY_REGEX =
   /\b(definitivamente|indudablemente|sin\s+(?:lugar\s+a\s+)?dudas?|indiscutiblemente|incuestionablemente|irrefutablemente|inequ[ií]vocamente|con\s+(?:total|absoluta)\s+certeza|es\s+un\s+hecho|hecho\s+(?:comprobado|demostrado)|demostrad[oa]\s+(?:con\s+certeza|definitivamente)|confirmad[oa]|se\s+ha\s+confirmado|est[aá]\s+confirmado|sin\s+ninguna\s+duda|absolutamente\s+segur[oa])\b/i;
@@ -2441,7 +2442,10 @@ export function findLocalizationSemanticParityIssues(
       const candidate = matched.trim();
       const parts = candidate.split(/\s+/);
       const secondWord = parts[1]?.toLowerCase() ?? '';
-      if (NON_EPITHET_ENGLISH_WORDS.has(secondWord) || /(?:ed|ing)$/.test(secondWord)) {
+      if (
+        NON_EPITHET_ENGLISH_WORDS.has(secondWord) ||
+        /(?:ed|ing|ly|ive)$/.test(secondWord)
+      ) {
         continue;
       }
       expectedBinomials.add(candidate);
@@ -2462,7 +2466,17 @@ export function findLocalizationSemanticParityIssues(
 
     if (isHedgedEvidenceLevel || enHasHedge) {
       const absolutistMatch = pair.es.match(ES_ABSOLUTIST_CERTAINTY_REGEX);
-      if (absolutistMatch) {
+      const isNegatedConfirmed =
+        absolutistMatch !== null &&
+        absolutistMatch.index !== undefined &&
+        /^confirmad[oa]$/i.test(absolutistMatch[0]) &&
+        /\b(?:no|ning[uú]n[oa]?|sin|ni|nunca|tampoco)\b/i.test(
+          pair.es
+            .slice(Math.max(0, absolutistMatch.index - 80), absolutistMatch.index)
+            .split(/[.!?;]/)
+            .pop() ?? ''
+        );
+      if (absolutistMatch && !isNegatedConfirmed) {
         hardViolations.push(
           `${pair.path}: certainty escalation detected in Spanish ("${absolutistMatch[0]}") for ${pair.evidenceLevel ?? 'hedged'} English content.`
         );

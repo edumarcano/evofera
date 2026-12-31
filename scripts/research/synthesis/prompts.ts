@@ -11,6 +11,7 @@ export interface SynthesisPromptOptions {
   workflow?: WorkflowKind;
   maxSources?: number;
   extraGuidance?: string;
+  availableRegionSpecies?: readonly string[];
 }
 
 export type ProvenanceIssueInput =
@@ -158,6 +159,13 @@ export function buildSynthesisPrompt(
     '',
     MUSEUM_SYNTHESIS_RULES,
   ];
+
+  if (options.availableRegionSpecies && options.availableRegionSpecies.length > 0) {
+    sections.push(
+      '',
+      `PUBLISHED SAME-REGION SPECIES SLUGS (for optional \`ecology\` \`linkedSpeciesSlugs\` only when sources genuinely support a regional link — never invent interactions): ${options.availableRegionSpecies.join(', ')}`
+    );
+  }
 
   if (options.extraGuidance && options.extraGuidance.trim().length > 0) {
     sections.push('', `ADDITIONAL GUIDANCE:\n${options.extraGuidance.trim()}`);
