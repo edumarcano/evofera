@@ -60,7 +60,7 @@ The six [design mockups](docs/evofera/README.md) are separate generated concepts
 
 ## Silhouettes
 
-Ten profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on Wikimedia Commons into the public domain, and Conty released the Eodromaeus silhouette on Wikimedia Commons under CC BY 3.0. Evofera isolated Eoraptor from its chart, converts Conty’s white background to transparency, recolors profiles and mirrors right-facing animals for comparison.
+Nine profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram and Megaraptor-The-Allo released the Pachycephalosaurus chart on Wikimedia Commons into the public domain / CC0, and Conty released the Eodromaeus silhouette on Wikimedia Commons under CC BY 3.0. Evofera isolated Eoraptor and Pachycephalosaurus from their charts, converts Conty’s white background to transparency, recolors profiles and mirrors right-facing animals for comparison.
 
 - [*Eoraptor lunensis*](https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg) by Slate Weasel · [Public domain](https://commons.wikimedia.org/wiki/File:Eoraptor_Scale.svg#Licensing)
 - [*Herrerasaurus ischigualastensis*](https://www.phylopic.org/images/3f609fbb-2cae-4e32-aa59-43d2cf6a8446) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
@@ -71,9 +71,9 @@ Ten profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram on W
 - [*Allosaurus fragilis*](https://www.phylopic.org/images/77061207-c2e3-4c0c-bcba-9e78cde9807d) by Will Toosey · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [*Stegosaurus stenops*](https://www.phylopic.org/images/95778172-ab3b-49a5-8f41-52a8db03a832) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [*Diplodocus carnegii*](https://www.phylopic.org/images/3cb1d5bf-7db5-4db2-82a6-4c39f6a4441b) by Scott Hartman · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
-- [*Ceratosaurus nasicornis*](https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82) by Tasman Dixon · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) (uncalibrated pending a matching skeletal reference)
-- [*Pachycephalosaurus wyomingensis*](https://www.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9) by Emily Willoughby · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (uncalibrated pending a matching skeletal reference)
-- [*Eodromaeus murphi*](https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png) by Conty · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (uncalibrated pending a matching skeletal reference)
+- [*Ceratosaurus nasicornis*](https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82) by Tasman Dixon · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- [*Pachycephalosaurus wyomingensis*](https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png) by Megaraptor-The-Allo · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- [*Eodromaeus murphi*](https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png) by Conty · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (mirrored to face left)
 
 ## Modern maps
 

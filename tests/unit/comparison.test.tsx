@@ -108,4 +108,32 @@ describe('SpeciesComparison', () => {
     expect(screen.queryByRole('img')).toBeNull();
     expect(screen.getAllByRole('link')).toHaveLength(2);
   });
+
+  it('renders calibrated Ceratosaurus, Pachycephalosaurus, and mirrored WebP Eodromaeus profiles', () => {
+    const cerato = getSpeciesBySlug('ceratosaurus-nasicornis')!;
+    const pachy = getSpeciesBySlug('pachycephalosaurus-wyomingensis')!;
+    const eodromaeus = getSpeciesBySlug('eodromaeus-murphi')!;
+    const eoraptor = getSpeciesBySlug('eoraptor-lunensis')!;
+
+    const morrison = render(<SpeciesComparison region={getRegionBySlug('morrison-basin')!} pair={[cerato, allo]} locale="en" />);
+    expect(morrison.getByText(/≈ 5\.5 m/)).toBeTruthy();
+    expect(morrison.getByText(/≈ 8\.1 m/)).toBeTruthy();
+    expect(morrison.getByRole('link', { name: 'Skeletal reference · randomdinos' })).toBeTruthy();
+    morrison.unmount();
+
+    const triassic = render(<SpeciesComparison region={getRegionBySlug('ischigualasto-basin')!} pair={[eodromaeus, eoraptor]} locale="es" />);
+    expect(triassic.getByText(/≈ 1,6 m/)).toBeTruthy();
+    expect(triassic.getByText(/≈ 1,3 m/)).toBeTruthy();
+    const img = triassic.container.querySelector('image[href="/media/silhouettes/eodromaeus-murphi.webp"]')!;
+    expect(img).toBeTruthy();
+    expect(img.parentElement?.getAttribute('transform')).toContain('scale(-1 1)');
+    expect(triassic.getByRole('link', { name: 'Referencia del esqueleto · Maurissauro' })).toBeTruthy();
+    triassic.unmount();
+
+    const wna = render(<SpeciesComparison region={region} pair={[pachy, rex]} locale="en" />);
+    expect(wna.getByText(/≈ 4\.6 m/)).toBeTruthy();
+    expect(wna.getByText(/≈ 11\.7 m/)).toBeTruthy();
+    expect(wna.container.querySelector('image[href="/media/silhouettes/pachycephalosaurus-wyomingensis.webp"]')).toBeTruthy();
+    expect(wna.getByRole('link', { name: 'Skeletal reference · Megaraptor-The-Allo' })).toBeTruthy();
+  });
 });

@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-triassic-230ma",
   "targetRegionSlug": "ischigualasto-basin",
   "verifiedSourceDigest": "de76e97ce1a91aa530f950892f4a34f4ba5ca3aab1f1db36d4898d452aeca7a5",
-  "localizedBundleDigest": "aefd2e36117347f387edd32848c8c8a85222bde6b577e7a54ed8060d1953bb94",
+  "localizedBundleDigest": "ea4c7dfd28e51f8488a9c5ab77d9a6536971fee15cac2c9c8a83101b32bd5d87",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -123,8 +123,8 @@
         }
       ],
       "notes": {
-        "en": "Carnivory is an anatomical and model-based inference. The available evidence does not establish particular prey, capture techniques or dietary proportions. The PBDB interval of 237–227.3 Ma represents one Carnian occurrence and overlaps the regional window from 231.4 to 227.3 Ma. It establishes neither continuous occupation nor presence at exactly 230 Ma. Both selected images are reconstructions awaiting artwork review. Their descriptive captions and alternative text require a separate media metadata update.",
-        "es": "El carnivorismo es una inferencia anatómica y basada en modelos. La evidencia disponible no permite establecer presas concretas, técnicas de captura ni proporciones de la dieta. El intervalo de 237–227.3 Ma de PBDB representa un registro carniano y se superpone con el intervalo regional de 231.4 a 227.3 Ma. No demuestra una ocupación continua ni presencia exactamente a los 230 Ma. Ambas imágenes seleccionadas son reconstrucciones pendientes de revisión artística. Sus pies de imagen descriptivos y textos alternativos requieren una actualización independiente de los metadatos de medios."
+        "en": "Carnivory is an anatomical and model-based inference. The available evidence does not establish particular prey, capture techniques or dietary proportions. The PBDB interval of 237–227.3 Ma represents one Carnian occurrence and overlaps the regional window from 231.4 to 227.3 Ma. It establishes neither continuous occupation nor presence at exactly 230 Ma. The habitat adaptation carries CC BY-SA 4.0 over Ezequielvera’s CC BY-SA 4.0 original paleoart (with anatomical fixes by FunkMonk); the silhouette by Conty carries CC BY 3.0.",
+        "es": "El carnivorismo es una inferencia anatómica y basada en modelos. La evidencia disponible no permite establecer presas concretas, técnicas de captura ni proporciones de la dieta. El intervalo de 237–227.3 Ma de PBDB representa un registro carniano y se superpone con el intervalo regional de 231.4 a 227.3 Ma. No demuestra una ocupación continua ni presencia exactamente a los 230 Ma. La adaptación de hábitat tiene licencia CC BY-SA 4.0 sobre el paleoarte original de Ezequielvera (CC BY-SA 4.0, con correcciones anatómicas de FunkMonk); la silueta de Conty tiene licencia CC BY 3.0."
       }
     }
   },
@@ -918,8 +918,8 @@
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "White background converted to transparency and exported as lossless WebP. Uncalibrated for the size-comparison diagram pending a matching skeletal reference.",
-          "es": "Fondo blanco convertido en transparente y exportado como WebP sin pérdida. Sin calibrar en el diagrama de tamaño a la espera de una referencia esquelética coincidente."
+          "en": "White background converted to transparency and exported as lossless WebP; recolored and mirrored to face left for comparison.",
+          "es": "Fondo blanco convertido en transparente y exportado como WebP sin pérdida; se cambió el color y se reflejó para mirar a la izquierda en las comparaciones."
         }
       },
       "scientificEvaluation": {
@@ -933,6 +933,16 @@
           {
             "label": "Conty · Eodromaeus silhouette 01.png",
             "url": "https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png"
+          },
+          {
+            "label": "Maurissauro (Eodromaeus murphi skeletal)",
+            "url": "https://www.deviantart.com/maurissauro/art/Eodromaeus-murphi-840797450",
+            "year": 2020
+          },
+          {
+            "label": "Martínez et al., 2011 (SOM)",
+            "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+            "year": 2011
           }
         ]
       }

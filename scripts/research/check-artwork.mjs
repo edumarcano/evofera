@@ -76,13 +76,17 @@ function check(raw) {
     problems.push('Incorrect silhouette role or disclosure');
   }
   if (profile) {
-    if (silhouette?.src !== `/media/silhouettes/${slug}.svg`) {
+    const allowed = [`/media/silhouettes/${slug}.svg`, `/media/silhouettes/${slug}.webp`];
+    if (!silhouette || !allowed.includes(silhouette.src)) {
       problems.push('Calibration has no matching local silhouette');
     } else {
-      const svg = file(silhouette.src);
-      if (svg) {
-        const hash = createHash('sha256').update(fs.readFileSync(svg, 'utf8').replaceAll('\r\n', '\n')).digest('hex');
-        if (hash !== profile.svgSha256) problems.push(`Review changed SVG and recalibrate before using ${hash}`);
+      const local = file(silhouette.src);
+      if (local) {
+        const content = silhouette.src.endsWith('.svg')
+          ? fs.readFileSync(local, 'utf8').replaceAll('\r\n', '\n')
+          : fs.readFileSync(local);
+        const hash = createHash('sha256').update(content).digest('hex');
+        if (hash !== profile.sha256) problems.push(`Review changed silhouette and recalibrate before using ${hash}`);
       }
     }
     const [left, right, ground, height] = profile.bounds;

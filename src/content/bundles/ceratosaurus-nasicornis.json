@@ -4,7 +4,7 @@
   "targetSnapshotId": "late-jurassic-150ma",
   "targetRegionSlug": "morrison-basin",
   "verifiedSourceDigest": "80e3331abdd5cbc434376cdd2b4d94f1fd9a56abf9d35426cee6945d05803547",
-  "localizedBundleDigest": "555a0c111732a61f93267b266416dc2290ad0d674b903e686fc983540871254f",
+  "localizedBundleDigest": "5150a5c9a91b5d44f27a2d8e55c39cc2afcdc021d7fda5701160ae55f652f26f",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -125,8 +125,8 @@
         }
       ],
       "notes": {
-        "en": "The 154.8–143.1 Ma interval aggregates broad PBDB occurrence bounds. Both featured specimen intervals overlap the Morrison regional window of 155–148 Ma. The snapshot represents that broader interval, without establishing occupation at precisely 150 Ma. PBDB groups MWC 1 and UMNH VP 5278 under C. nasicornis, whereas Sombathy et al. assign them to other species. The specimen list follows the study’s assignments. PBDB and Table 2 support USNM 4735 as the holotype despite references to USNM 4743 in the study’s prose. The mass interval and exceptional annual gain concern BYU 881-12893 alone. Its published femoral circumference values conflict, as detailed in the specimen notes. Both selected images remain reconstruction candidates awaiting scientific artwork review. The hero artwork carries CC BY-SA 4.0 and the silhouette carries CC0 1.0.",
-        "es": "El intervalo de 154.8–143.1 Ma reúne límites amplios de presencia del PBDB. Los intervalos de ambos ejemplares destacados se superponen con la ventana regional de Morrison, de 155–148 Ma. Esta síntesis representa ese intervalo más amplio, sin establecer que el animal viviera exactamente hace 150 Ma. El PBDB agrupa MWC 1 y UMNH VP 5278 bajo C. nasicornis, mientras que Sombathy et al. los asignan a otras especies. La lista de ejemplares sigue las asignaciones del estudio. El PBDB y la Tabla 2 respaldan que USNM 4735 es el holotipo, pese a las referencias a USNM 4743 en el texto del estudio. El intervalo de masa y el excepcional aumento anual se refieren únicamente a BYU 881-12893. Los valores publicados de la circunferencia del fémur son contradictorios, como se detalla en las notas del ejemplar. Ambas imágenes seleccionadas siguen siendo candidatas a reconstrucción, pendientes de revisión de ilustración científica. La ilustración principal tiene licencia CC BY-SA 4.0 y la silueta, CC0 1.0."
+        "en": "The 154.8–143.1 Ma interval aggregates broad PBDB occurrence bounds. Both featured specimen intervals overlap the Morrison regional window of 155–148 Ma. The snapshot represents that broader interval, without establishing occupation at precisely 150 Ma. PBDB groups MWC 1 and UMNH VP 5278 under C. nasicornis, whereas Sombathy et al. assign them to other species. The specimen list follows the study’s assignments. PBDB and Table 2 support USNM 4735 as the holotype despite references to USNM 4743 in the study’s prose. The mass interval and exceptional annual gain concern BYU 881-12893 alone. Its published femoral circumference values conflict, as detailed in the specimen notes. The habitat adaptation carries CC BY-SA 4.0 over Connor Ashbridge’s CC BY 4.0 original paleoart; the silhouette by Tasman Dixon carries CC0 1.0.",
+        "es": "El intervalo de 154.8–143.1 Ma reúne límites amplios de presencia del PBDB. Los intervalos de ambos ejemplares destacados se superponen con la ventana regional de Morrison, de 155–148 Ma. Esta síntesis representa ese intervalo más amplio, sin establecer que el animal viviera exactamente hace 150 Ma. El PBDB agrupa MWC 1 y UMNH VP 5278 bajo C. nasicornis, mientras que Sombathy et al. los asignan a otras especies. La lista de ejemplares sigue las asignaciones del estudio. El PBDB y la Tabla 2 respaldan que USNM 4735 es el holotipo, pese a las referencias a USNM 4743 en el texto del estudio. El intervalo de masa y el excepcional aumento anual se refieren únicamente a BYU 881-12893. Los valores publicados de la circunferencia del fémur son contradictorios, como se detalla en las notas del ejemplar. La adaptación de hábitat tiene licencia CC BY-SA 4.0 sobre el paleoarte original de Connor Ashbridge (CC BY 4.0); la silueta de Tasman Dixon tiene licencia CC0 1.0."
       }
     }
   },
@@ -701,8 +701,8 @@
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "XML prolog and metadata stripped; recolored for display. Uncalibrated for the size-comparison diagram pending a matching skeletal reference.",
-          "es": "Se eliminaron la cabecera XML y los metadatos; se cambió el color para su visualización. Sin calibrar en el diagrama de tamaño a la espera de una referencia esquelética coincidente."
+          "en": "XML prolog and metadata stripped; recolored for display.",
+          "es": "Se eliminaron la cabecera XML y los metadatos; se cambió el color para su visualización."
         }
       },
       "scientificEvaluation": {
@@ -716,6 +716,16 @@
           {
             "label": "Ceratosaurus nasicornis · Tasman Dixon",
             "url": "https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82"
+          },
+          {
+            "label": "randomdinos (UMNH 5278 skeletal)",
+            "url": "https://www.deviantart.com/randomdinos/art/Ceratosaurus-nasicornis-skeletal-reconstruction.-879213641",
+            "year": 2021
+          },
+          {
+            "label": "Sombathy et al., 2025",
+            "url": "https://doi.org/10.1111/joa.14186",
+            "year": 2025
           }
         ]
       }

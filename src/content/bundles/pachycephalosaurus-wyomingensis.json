@@ -4,7 +4,7 @@
   "targetSnapshotId": "maastrichtian-70ma",
   "targetRegionSlug": "western-north-america",
   "verifiedSourceDigest": "8f13b502f92c14e4ae12090263a4dd99cb686d29982b602cb438793b42e0d2a1",
-  "localizedBundleDigest": "3ba7f5d0913d0bdd11bd03abcd39cd7ed9f1dd33d28b8b6456d1a992ffe91b79",
+  "localizedBundleDigest": "56dd73dda80d61f92c03c5be68b87fda86a3613f6ffc2bc87608352e8377d684",
   "verificationVerdict": "pass_with_caveats",
   "locale": "en+es",
   "summary": {
@@ -109,8 +109,8 @@
         }
       ],
       "notes": {
-        "en": "The numerical range follows the primary Maastrichtian occurrence window. The older Dinosaur Park occurrence is excluded pending confirmation. The 70 Ma map represents the regional 68–66 Ma interval under Evofera’s snapshot policy and does not establish presence at exactly 70 Ma. No accessible dossier source explicitly establishes the species’ trophic guild. The replacement hero reconstruction by Fred Wierum (CC BY 4.0) awaits separate artwork review. The retained PhyloPic silhouette is a reconstruction licensed under CC BY-SA 3.0, with ShareAlike obligations for adaptations.",
-        "es": "El intervalo numérico sigue la ventana de presencia del Maastrichtiense primario. Se excluye la presencia más antigua en Dinosaur Park a la espera de confirmación. El mapa de 70 Ma representa el intervalo regional de 68–66 Ma según la política de instantáneas de Evofera y no establece presencia exactamente en 70 Ma. Ninguna fuente accesible del dossier establece explícitamente el gremio trófico de la especie. La reconstrucción principal de reemplazo de Fred Wierum (CC BY 4.0) está pendiente de una revisión artística independiente. La silueta de PhyloPic que se conserva es una reconstrucción con licencia CC BY-SA 3.0, con obligaciones de compartir igual las adaptaciones."
+        "en": "The numerical range follows the primary Maastrichtian occurrence window. The older Dinosaur Park occurrence is excluded pending confirmation. The 70 Ma map represents the regional 68–66 Ma interval under Evofera’s snapshot policy and does not establish presence at exactly 70 Ma. No accessible dossier source explicitly establishes the species’ trophic guild. The habitat adaptation carries CC BY-SA 4.0 over Connor Ashbridge’s CC BY 4.0 original paleoart; the horizontal-tail silhouette by Megaraptor-The-Allo carries CC0 1.0.",
+        "es": "El intervalo numérico sigue la ventana de presencia del Maastrichtiense primario. Se excluye la presencia más antigua en Dinosaur Park a la espera de confirmación. El mapa de 70 Ma representa el intervalo regional de 68–66 Ma según la política de instantáneas de Evofera y no establece presencia exactamente en 70 Ma. Ninguna fuente accesible del dossier establece explícitamente el gremio trófico de la especie. La adaptación de hábitat tiene licencia CC BY-SA 4.0 sobre el paleoarte original de Connor Ashbridge (CC BY 4.0); la silueta de cola horizontal de Megaraptor-The-Allo tiene licencia CC0 1.0."
       }
     }
   },
@@ -589,40 +589,50 @@
     {
       "id": "pachycephalosaurus-wyomingensis-silhouette",
       "kind": "silhouette",
-      "src": "/media/silhouettes/pachycephalosaurus-wyomingensis.svg",
+      "src": "/media/silhouettes/pachycephalosaurus-wyomingensis.webp",
       "alt": {
-        "en": "Side profile of Pachycephalosaurus wyomingensis.",
-        "es": "Perfil lateral de Pachycephalosaurus wyomingensis."
+        "en": "Side profile of Pachycephalosaurus wyomingensis with a horizontal tail.",
+        "es": "Perfil lateral de Pachycephalosaurus wyomingensis con la cola horizontal."
       },
       "aspectHint": "landscape",
       "isConceptIllustration": false,
       "legalRights": {
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-        "creator": "Emily Willoughby",
-        "sourceUrl": "https://www.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9",
-        "attributionRequired": true,
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Megaraptor-The-Allo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png",
+        "attributionRequired": false,
         "attributionText": {
-          "en": "Emily Willoughby via PhyloPic (CC BY-SA 3.0).",
-          "es": "Emily Willoughby vía PhyloPic (CC BY-SA 3.0)."
+          "en": "Megaraptor-The-Allo via Wikimedia Commons (CC0 1.0).",
+          "es": "Megaraptor-The-Allo vía Wikimedia Commons (CC0 1.0)."
         },
         "derivativesPermitted": true,
         "rightsNotes": {
-          "en": "XML prolog, metadata, and one stray speck path removed; recolored for display. Uncalibrated for the size-comparison diagram pending a matching skeletal reference.",
-          "es": "Se eliminaron la cabecera XML, los metadatos y una mota aislada; se cambió el color para su visualización. Sin calibrar en el diagrama de tamaño a la espera de una referencia esquelética coincidente."
+          "en": "Isolated from the size chart as lossless transparent WebP (human figure, gridlines, and ground bar removed); recolored for display.",
+          "es": "Aislada del gráfico de tamaño como WebP transparente sin pérdida (sin figura humana, cuadrícula ni suelo); se cambió el color para su visualización."
         }
       },
       "scientificEvaluation": {
         "status": "inferred",
         "verificationState": "provisional",
         "evidenceBasis": {
-          "en": "Reconstructed outline of Pachycephalosaurus wyomingensis. Posture and soft tissue are interpretive.",
-          "es": "Perfil reconstruido de Pachycephalosaurus wyomingensis. La postura y los tejidos blandos son interpretativos."
+          "en": "Reconstructed outline of Pachycephalosaurus wyomingensis. Complete postcranial skeletons are unknown, so body proportions and soft tissue remain interpretive.",
+          "es": "Perfil reconstruido de Pachycephalosaurus wyomingensis. No se conocen esqueletos poscraneales completos, por lo que las proporciones corporales y los tejidos blandos siguen siendo interpretativos."
         },
         "citations": [
           {
-            "label": "Pachycephalosaurus wyomingensis · Emily Willoughby",
-            "url": "https://www.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9"
+            "label": "Megaraptor-The-Allo (size chart)",
+            "url": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png",
+            "year": 2021
+          },
+          {
+            "label": "Matt Martyniuk (AMNH 1696 scale chart)",
+            "url": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_scale.png"
+          },
+          {
+            "label": "GetAwayTrike (Lancian helmets)",
+            "url": "https://www.deviantart.com/getawaytrike/art/Lancian-helmets-707083381",
+            "year": 2017
           }
         ]
       }
