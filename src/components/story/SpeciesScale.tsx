@@ -29,7 +29,7 @@ export function SpeciesScale({ animals, locale, registry }: Props) {
   const rows = animals.flatMap(animal => {
     const profile = profiles[animal.slug];
     const asset = getMediaById(animal.silhouetteMediaId, registry);
-    if (!profile || asset?.kind !== 'silhouette' || asset.src !== `/media/silhouettes/${animal.slug}.svg`) return [];
+    if (!profile || asset?.kind !== 'silhouette' || (asset.src !== `/media/silhouettes/${animal.slug}.svg` && asset.src !== `/media/silhouettes/${animal.slug}.webp`)) return [];
     const [left, right, ground, canvasHeight] = profile.bounds;
     const unit = profile.span / (right - left + 1);
     return [{

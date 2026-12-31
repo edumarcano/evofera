@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "pachycephalosaurus-wyomingensis",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "verifiedSourceDigest": "8f13b502f92c14e4ae12090263a4dd99cb686d29982b602cb438793b42e0d2a1",
+  "localizedBundleDigest": "56dd73dda80d61f92c03c5be68b87fda86a3613f6ffc2bc87608352e8377d684",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "pachycephalosaurus-wyomingensis",
+    "binomialName": "Pachycephalosaurus wyomingensis",
+    "cladeLabel": {
+      "en": "Pachycephalosaurid",
+      "es": "Paquicefalosáurido"
+    },
+    "dietCategory": "unknown",
+    "ageRangeMa": [
+      72.2,
+      66
+    ],
+    "regionSlugs": [
+      "western-north-america"
+    ],
+    "hook": {
+      "en": "A two-legged dinosaur whose remarkable crown of bone changed as it grew.",
+      "es": "Un dinosaurio bípedo cuya notable corona ósea cambiaba a medida que crecía."
+    },
+    "wowFact": {
+      "en": "Pachycephalosaurus may have grown a towering skull dome while some of its sharpest horns shrank into rounded knobs.",
+      "es": "Pachycephalosaurus pudo desarrollar una cúpula craneal imponente mientras algunos de sus cuernos más puntiagudos se reducían a protuberancias redondeadas."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Skull length",
+          "es": "Longitud del cráneo"
+        },
+        "value": {
+          "en": "60 cm in AMNH 1696",
+          "es": "60 cm en AMNH 1696"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Typical adult dome length",
+          "es": "Longitud típica de la cúpula adulta"
+        },
+        "value": {
+          "en": "26–36 cm",
+          "es": "26–36 cm"
+        },
+        "analogy": {
+          "en": "About the length of a classroom ruler",
+          "es": "Aproximadamente como una regla escolar"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Locomotion",
+          "es": "Locomoción"
+        },
+        "value": {
+          "en": "Two-legged",
+          "es": "Bípeda"
+        },
+        "evidenceLevel": "inferred"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "A massive rounded dome formed from fused skull bones, bordered by smaller bony knobs and horns.",
+      "es": "Una gran cúpula redondeada formada por huesos craneales fusionados, bordeada por protuberancias óseas y cuernos más pequeños."
+    },
+    "ecologicalSummary": {
+      "en": "Pachycephalosaurus lived in western North America near the end of the Cretaceous. Its elaborate head may have helped individuals recognize stages of maturity or compete with rivals. Its diet remains unresolved in the available evidence.",
+      "es": "Pachycephalosaurus vivió en el oeste de América del Norte hacia el final del Cretácico. Su elaborada cabeza pudo ayudar a los individuos a reconocer las etapas de madurez o competir con rivales. Su dieta sigue sin poder determinarse con las pruebas disponibles."
+    },
+    "heroMediaId": "pachycephalosaurus-wyomingensis-paleoart",
+    "silhouetteMediaId": "pachycephalosaurus-wyomingensis-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "Published skull measurements, bone microstructure and CT examinations document an unusually thick dome and substantial changes during growth. Peterson and Vittore report a typical adult dome-length range of 26–36 cm. The functions of the dome and the identities of some proposed juvenile forms remain open questions.",
+        "es": "Las mediciones craneales publicadas, la microestructura ósea y los exámenes por tomografía computarizada documentan una cúpula inusualmente gruesa y cambios sustanciales durante el crecimiento. Peterson y Vittore informan un intervalo típico de longitud de la cúpula adulta de 26–36 cm. Las funciones de la cúpula y la identidad de algunas formas juveniles propuestas siguen siendo cuestiones abiertas."
+      },
+      "citations": [
+        {
+          "label": "Horner and Goodwin, 2009",
+          "url": "https://doi.org/10.1371/journal.pone.0007626",
+          "year": 2009
+        },
+        {
+          "label": "Peterson and Vittore, 2012",
+          "url": "https://doi.org/10.1371/journal.pone.0036227",
+          "year": 2012
+        },
+        {
+          "label": "Goodwin and Evans, 2016",
+          "url": "https://doi.org/10.1080/02724634.2016.1078343",
+          "year": 2016
+        },
+        {
+          "label": "Wroblewski, 2024",
+          "url": "https://doi.org/10.18261/let.57.4.7",
+          "year": 2024
+        }
+      ],
+      "notes": {
+        "en": "The numerical range follows the primary Maastrichtian occurrence window. The older Dinosaur Park occurrence is excluded pending confirmation. The 70 Ma map represents the regional 68–66 Ma interval under Evofera’s snapshot policy and does not establish presence at exactly 70 Ma. No accessible dossier source explicitly establishes the species’ trophic guild. The habitat adaptation carries CC BY-SA 4.0 over Connor Ashbridge’s CC BY 4.0 original paleoart; the horizontal-tail silhouette by Megaraptor-The-Allo carries CC0 1.0.",
+        "es": "El intervalo numérico sigue la ventana de presencia del Maastrichtiense primario. Se excluye la presencia más antigua en Dinosaur Park a la espera de confirmación. El mapa de 70 Ma representa el intervalo regional de 68–66 Ma según la política de instantáneas de Evofera y no establece presencia exactamente en 70 Ma. Ninguna fuente accesible del dossier establece explícitamente el gremio trófico de la especie. La adaptación de hábitat tiene licencia CC BY-SA 4.0 sobre el paleoarte original de Connor Ashbridge (CC BY 4.0); la silueta de cola horizontal de Megaraptor-The-Allo tiene licencia CC0 1.0."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "pachycephalosaurus-wyomingensis",
+    "subtitle": {
+      "en": "Growing a dome, changing a crown",
+      "es": "Crecer una cúpula, cambiar una corona"
+    },
+    "overview": {
+      "en": "Pachycephalosaurus carried one of the most distinctive heads of the Late Cretaceous. Its skull could grow thicker, reshape its ornaments and even repair damaged bone. Those changes offer clues about how these dinosaurs matured and what may have happened when they encountered one another.",
+      "es": "Pachycephalosaurus tenía una de las cabezas más distintivas del Cretácico Superior. Su cráneo podía engrosarse, modificar sus adornos e incluso reparar hueso dañado. Estos cambios ofrecen indicios sobre cómo maduraban estos dinosaurios y qué pudo ocurrir cuando se encontraban."
+    },
+    "chapters": [
+      {
+        "id": "a-changing-crown",
+        "title": {
+          "en": "How a crown became a dome",
+          "es": "Cómo una corona se convirtió en cúpula"
+        },
+        "shortTitle": {
+          "en": "Growing up",
+          "es": "Crecer"
+        },
+        "summary": {
+          "en": "A young Pachycephalosaurus may already have sported conspicuous bumps along the back of its head before its famous dome rose above its eyes. As the animal grew, different parts of the skull changed at different rates.\n\nSmall fossils from Montana preserve a nearly flat skull roof with an elaborate row of ornaments. Inside, a delicate network of bone records rapid growth. In the proposed growth sequence, the central row of bumps disappeared as the dome expanded, while some horns around the edge became shorter and blunter.",
+          "es": "Un Pachycephalosaurus joven quizá ya lucía protuberancias llamativas en la parte posterior de la cabeza antes de que su famosa cúpula se elevara sobre los ojos. A medida que el animal crecía, distintas partes del cráneo cambiaban a ritmos diferentes.\n\nFósiles pequeños de Montana conservan un techo craneal casi plano, con una elaborada hilera de adornos. En su interior, una delicada red ósea registra un crecimiento rápido. Según la secuencia de crecimiento propuesta, la hilera central de protuberancias desaparecía a medida que se expandía la cúpula, mientras algunos cuernos del borde se volvían más cortos y romos."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Juvenile material attributed to Pachycephalosaurus from the Hell Creek Formation includes an undomed parietal with open sutures, pronounced ornamentation and internal structures indicative of rapidly growing primary bone.",
+              "es": "El material juvenil atribuido a Pachycephalosaurus de la Formación Hell Creek incluye un parietal sin cúpula y con suturas abiertas, ornamentación pronunciada y estructuras internas indicativas de hueso primario en crecimiento rápido."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Goodwin and Evans, 2016",
+                "url": "https://doi.org/10.1080/02724634.2016.1078343",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Comparisons of skulls and their bone tissues support substantial remodeling of the dome and peripheral ornaments during growth. The precise sequence depends partly on the taxonomic assignment of smaller specimens.",
+              "es": "Las comparaciones entre cráneos y sus tejidos óseos respaldan una remodelación sustancial de la cúpula y los adornos periféricos durante el crecimiento. La secuencia precisa depende en parte de la asignación taxonómica de los ejemplares más pequeños."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Horner and Goodwin, 2009",
+                "url": "https://doi.org/10.1371/journal.pone.0007626",
+                "year": 2009
+              },
+              {
+                "label": "Goodwin and Evans, 2016",
+                "url": "https://doi.org/10.1080/02724634.2016.1078343",
+                "year": 2016
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "signals-of-maturity",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Could one dinosaur tell another’s age at a glance?",
+              "es": "¿Podría un dinosaurio reconocer de un vistazo la edad de otro?"
+            },
+            "reveal": {
+              "en": "Researchers have proposed that the changing arrangement of horns and bumps could have advertised maturity or social status to other Pachycephalosaurus individuals.",
+              "es": "Se ha propuesto que la disposición cambiante de los cuernos y las protuberancias podría haber comunicado la madurez o el estatus social a otros individuos de Pachycephalosaurus."
+            },
+            "evidenceLevel": "uncertain",
+            "citations": [
+              {
+                "label": "Goodwin and Evans, 2016",
+                "url": "https://doi.org/10.1080/02724634.2016.1078343",
+                "year": 2016
+              }
+            ]
+          }
+        ],
+        "kind": "ontogeny",
+        "stages": [
+          {
+            "stageName": {
+              "en": "Early ornamentation",
+              "es": "Ornamentación temprana"
+            },
+            "estimatedSize": {
+              "en": "Small juvenile skull elements",
+              "es": "Elementos craneales de un juvenil pequeño"
+            },
+            "notes": {
+              "en": "Bony ornaments appear on a skull roof that has barely begun to thicken. The interior preserves evidence of active bone formation.",
+              "es": "Los adornos óseos aparecen en un techo craneal que apenas ha empezado a engrosarse. El interior conserva indicios de formación ósea activa."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "stageName": {
+              "en": "Expanding dome",
+              "es": "Cúpula en expansión"
+            },
+            "estimatedSize": {
+              "en": "Intermediate skull size in the proposed series",
+              "es": "Tamaño craneal intermedio en la serie propuesta"
+            },
+            "notes": {
+              "en": "One growth hypothesis places the prominently horned, partially domed Stygimoloch here. Its identification as a subadult Pachycephalosaurus remains disputed.",
+              "es": "Una hipótesis de crecimiento sitúa aquí a Stygimoloch, con cuernos prominentes y una cúpula parcial. Su identificación como Pachycephalosaurus subadulto sigue siendo objeto de debate."
+            },
+            "evidenceLevel": "uncertain"
+          },
+          {
+            "stageName": {
+              "en": "Mature crown",
+              "es": "Corona madura"
+            },
+            "estimatedSize": {
+              "en": "Up to 60 cm skull length in the published series",
+              "es": "Hasta 60 cm de longitud craneal en la serie publicada"
+            },
+            "notes": {
+              "en": "Large skulls possess an expanded, rounded dome and relatively blunt ornaments along the rear margin.",
+              "es": "Los cráneos grandes presentan una cúpula expandida y redondeada, además de adornos relativamente romos a lo largo del margen posterior."
+            },
+            "evidenceLevel": "inferred"
+          }
+        ]
+      },
+      {
+        "id": "a-dome-under-pressure",
+        "title": {
+          "en": "Did rivals put their heads to the test?",
+          "es": "¿Ponían a prueba la cabeza al enfrentarse con rivales?"
+        },
+        "shortTitle": {
+          "en": "Head impacts",
+          "es": "Impactos"
+        },
+        "summary": {
+          "en": "Pachycephalosaurus may have used its thick crown in physical contests. One adult-sized individual from Montana seems to have survived damage to the top of its head long enough for the bone to begin healing.\n\nTwo broad hollows interrupt the curve of its dome. Scans reveal rounded edges and changes in the bone beneath them, consistent with an injury followed by infection. A heavy blow could explain the damage. Whether it came from a rival’s head, another kind of collision or an accident remains uncertain.",
+          "es": "Pachycephalosaurus pudo haber usado su gruesa corona en enfrentamientos físicos. Un individuo de Montana, de tamaño adulto, parece haber sobrevivido a una lesión en la parte superior de la cabeza durante el tiempo suficiente para que el hueso empezara a sanar.\n\nDos depresiones amplias interrumpen la curva de su cúpula. Las exploraciones muestran bordes redondeados y cambios en el hueso subyacente, compatibles con una lesión seguida de infección. Un golpe fuerte podría explicar el daño. Sigue siendo incierto si se debió al choque con la cabeza de un rival, a otro tipo de colisión o a un accidente."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "BMR P2001.4.5 preserves two depressions approximately 5 cm across, reaching a maximum depth of 1.6 cm, on the upper frontal region of the dome.",
+              "es": "BMR P2001.4.5 conserva dos depresiones de aproximadamente 5 cm de ancho, con una profundidad máxima de 1.6 cm, en la región frontal superior de la cúpula."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Peterson and Vittore, 2012",
+                "url": "https://doi.org/10.1371/journal.pone.0036227",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The CT appearance and surface morphology favor a pathological process involving trauma, infection and bone remodeling. Direct microscopic sampling was unavailable.",
+              "es": "La apariencia en la tomografía computarizada y la morfología de la superficie favorecen un proceso patológico que involucró traumatismo, infección y remodelación ósea. No se pudo realizar un muestreo microscópico directo."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Peterson and Vittore, 2012",
+                "url": "https://doi.org/10.1371/journal.pone.0036227",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The lesions are consistent with physical conflict, but the specimen alone cannot establish deliberate head-to-head combat, impact speed or the frequency of such behavior.",
+              "es": "Las lesiones son compatibles con un conflicto físico, pero el ejemplar por sí solo no permite establecer que hubiera combates deliberados cabeza contra cabeza, la velocidad del impacto ni la frecuencia de tal conducta."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Peterson and Vittore, 2012",
+                "url": "https://doi.org/10.1371/journal.pone.0036227",
+                "year": 2012
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "montana-dome-measurements",
+            "kind": "range_meter",
+            "title": {
+              "en": "Measuring the Montana dome",
+              "es": "Medidas de la cúpula de Montana"
+            },
+            "unit": {
+              "en": "cm",
+              "es": "cm"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "Dome length",
+                  "es": "Longitud de la cúpula"
+                },
+                "min": 31,
+                "max": 31,
+                "sourceNote": {
+                  "en": "Front to back on BMR P2001.4.5",
+                  "es": "De adelante hacia atrás en BMR P2001.4.5"
+                },
+                "evidenceLevel": "observed",
+                "highlight": false
+              },
+              {
+                "label": {
+                  "en": "Dome height",
+                  "es": "Altura de la cúpula"
+                },
+                "min": 13.2,
+                "max": 13.2,
+                "sourceNote": {
+                  "en": "Overall height of the preserved dome",
+                  "es": "Altura total de la cúpula conservada"
+                },
+                "evidenceLevel": "observed",
+                "highlight": false
+              },
+              {
+                "label": {
+                  "en": "Width of each large depression",
+                  "es": "Ancho de cada depresión grande"
+                },
+                "min": 5,
+                "max": 5,
+                "sourceNote": {
+                  "en": "Approximate diameter",
+                  "es": "Diámetro aproximado"
+                },
+                "evidenceLevel": "observed",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Deepest point of the depressions",
+                  "es": "Punto más profundo de las depresiones"
+                },
+                "min": 1.6,
+                "max": 1.6,
+                "sourceNote": {
+                  "en": "Maximum reported depth",
+                  "es": "Profundidad máxima informada"
+                },
+                "evidenceLevel": "observed",
+                "highlight": true
+              }
+            ],
+            "note": {
+              "en": "Peterson and Vittore measured this isolated dome in their 2012 study. Overall dome height includes its curvature and cannot be treated as bone thickness.",
+              "es": "Peterson y Vittore midieron esta cúpula aislada en su estudio de 2012. La altura total incluye su curvatura y no debe interpretarse como el grosor del hueso."
+            }
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "An isolated dome from the latest Maastrichtian Hell Creek Formation preserves the fused frontal and parietal bones, surface pits and two large depressions. No other skeletal remains were recovered with it.",
+          "es": "Una cúpula aislada de la Formación Hell Creek, del Maastrichtiense más tardío, conserva los huesos frontales y parietales fusionados, fositas superficiales y dos depresiones grandes. No se recuperaron otros restos esqueléticos junto a ella."
+        },
+        "reconstructedSummary": {
+          "en": "The bone changes suggest an injury sustained during life. The circumstances of the injury and the animal’s posture during any impact must be inferred.",
+          "es": "Los cambios en el hueso sugieren una lesión sufrida en vida. Las circunstancias de la lesión y la postura del animal durante cualquier impacto deben inferirse."
+        },
+        "specimenIds": [
+          "bmr-p2001-4-5"
+        ]
+      },
+      {
+        "id": "how-many-kinds",
+        "title": {
+          "en": "Three names for one growing dinosaur?",
+          "es": "¿Tres nombres para un dinosaurio en crecimiento?"
+        },
+        "shortTitle": {
+          "en": "Identity",
+          "es": "Identidad"
+        },
+        "summary": {
+          "en": "A dinosaur that changed its appearance dramatically with age could easily leave behind fossils mistaken for several different species. Two particularly striking skull forms received names of their own, Dracorex and Stygimoloch.\n\nThe flat-headed Dracorex closely resembles young Pachycephalosaurus material from Montana. The long-horned Stygimoloch presents a harder puzzle. A fossil from very late Cretaceous rocks in Wyoming strengthens the case that Stygimoloch was a separate species. Sorting out these identities requires knowing both how mature each animal was and when it lived.",
+          "es": "Un dinosaurio cuyo aspecto cambiaba mucho con la edad podría dejar fósiles que se confundieran fácilmente con varias especies distintas. Dos formas craneales especialmente llamativas recibieron nombres propios: Dracorex y Stygimoloch.\n\nDracorex, de cabeza plana, se parece mucho al material juvenil de Pachycephalosaurus de Montana. Stygimoloch, con cuernos largos, plantea un enigma más difícil. Un fósil de rocas muy tardías del Cretácico en Wyoming refuerza la hipótesis de que Stygimoloch era una especie separada. Resolver estas identidades requiere saber tanto cuán maduro era cada animal como cuándo vivió."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Horner and Goodwin proposed that Dracorex hogwartsia and Stygimoloch spinifer represented juvenile and subadult stages of Pachycephalosaurus wyomingensis respectively.",
+              "es": "Horner y Goodwin propusieron que Dracorex hogwartsia y Stygimoloch spinifer representaban, respectivamente, etapas juveniles y subadultas de Pachycephalosaurus wyomingensis."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Horner and Goodwin, 2009",
+                "url": "https://doi.org/10.1371/journal.pone.0007626",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Additional juvenile material from the Hell Creek Formation supports the proposed juvenile identity of Dracorex through similarities in parietal ornamentation, open sutures and evidence of rapid growth.",
+              "es": "Material juvenil adicional de la Formación Hell Creek respalda la identidad juvenil propuesta para Dracorex por las similitudes en la ornamentación del parietal, las suturas abiertas y los indicios de crecimiento rápido."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Goodwin and Evans, 2016",
+                "url": "https://doi.org/10.1080/02724634.2016.1078343",
+                "year": 2016
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Wroblewski assigned the partial left squamosal UW 26525 from the Ferris Formation to Stygimoloch spinifer. Its estimated age of approximately 320,000 years before the Cretaceous–Paleogene boundary supports a proposed restricted temporal range for a distinct Stygimoloch. The specimen provides comparative evidence and cannot be assigned confidently to Pachycephalosaurus.",
+              "es": "Wroblewski asignó el escamoso izquierdo parcial UW 26525 de la Formación Ferris a Stygimoloch spinifer. Su edad estimada de aproximadamente 320,000 años antes del límite Cretácico–Paleógeno respalda la propuesta de un intervalo temporal restringido para un Stygimoloch distinto. El ejemplar aporta pruebas comparativas y no puede asignarse con seguridad a Pachycephalosaurus."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Wroblewski, 2024",
+                "url": "https://doi.org/10.18261/let.57.4.7",
+                "year": 2024
+              }
+            ]
+          }
+        ],
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "Skulls preserve different combinations of dome development, horn shape and bone texture. Their positions in rock layers provide an independent record of when the animals lived.",
+          "es": "Los cráneos conservan distintas combinaciones de desarrollo de la cúpula, forma de los cuernos y textura ósea. Su posición en los estratos rocosos proporciona un registro independiente de cuándo vivieron los animales."
+        },
+        "inferredElements": {
+          "en": "The juvenile interpretation of Dracorex has additional support from small Hell Creek fossils. The proposed inclusion of Stygimoloch in the same growth series faces a challenge from its apparent concentration in younger deposits.",
+          "es": "La interpretación juvenil de Dracorex cuenta con respaldo adicional de fósiles pequeños de Hell Creek. La propuesta de incluir Stygimoloch en la misma serie de crecimiento se enfrenta a un problema: parece concentrarse en depósitos más jóvenes."
+        },
+        "uncertainQuestions": {
+          "en": "Do long-horned Stygimoloch fossils represent a passing stage of growth or a distinct species living very close to the end of the Cretaceous?",
+          "es": "¿Los fósiles de Stygimoloch con cuernos largos representan una etapa transitoria del crecimiento o una especie distinta que vivió muy cerca del final del Cretácico?"
+        }
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "bmr-p2001-4-5",
+      "catalogNumber": "BMR P2001.4.5",
+      "speciesSlug": "pachycephalosaurus-wyomingensis",
+      "repository": "Burpee Museum of Natural History",
+      "localityLabel": {
+        "en": "Carter County, Montana, United States",
+        "es": "Condado de Carter, Montana, Estados Unidos"
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "An isolated frontoparietal dome measuring 31 cm long, 13.2 cm high and 62 cm in circumference, with two large depressions and smaller pits on its upper surface.",
+        "es": "Una cúpula frontoparietal aislada de 31 cm de largo, 13.2 cm de alto y 62 cm de circunferencia, con dos depresiones grandes y fositas más pequeñas en su superficie superior."
+      },
+      "reconstructedNote": {
+        "en": "The rest of the skull and skeleton were absent. CT imaging provided internal views of the damaged areas without cutting into the fossil.",
+        "es": "No se encontraron el resto del cráneo ni el esqueleto. La tomografía computarizada permitió observar internamente las zonas dañadas sin cortar el fósil."
+      },
+      "revealsNote": {
+        "en": "Rounded lesion margins and altered bone beneath the depressions suggest that this individual survived an injury and began to heal.",
+        "es": "Los bordes redondeados de las lesiones y las alteraciones del hueso bajo las depresiones sugieren que este individuo sobrevivió a una lesión y empezó a sanar."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Peterson and Vittore described and scanned the original dome. Its size, surface texture and near-complete fusion support assignment to a mature Pachycephalosaurus wyomingensis.",
+          "es": "Peterson y Vittore describieron y escanearon la cúpula original. Su tamaño, textura superficial y fusión casi completa respaldan su asignación a un Pachycephalosaurus wyomingensis maduro."
+        },
+        "citations": [
+          {
+            "label": "Peterson and Vittore, 2012",
+            "url": "https://doi.org/10.1371/journal.pone.0036227",
+            "year": 2012
+          }
+        ],
+        "notes": {
+          "en": "The specimen dates to the latest Maastrichtian. Collectors recovered it in 2001 approximately 60–70 m above the base of the Hell Creek Formation. The numerical range of 72.2–66 Ma represents the broader taxon occurrence window because the publication supplies no independently calibrated numerical age for this individual.",
+          "es": "El ejemplar data del Maastrichtiense más tardío. Los recolectores lo hallaron en 2001, aproximadamente 60–70 m por encima de la base de la Formación Hell Creek. El intervalo numérico de 72.2–66 Ma representa la ventana más amplia de presencia del taxón, ya que la publicación no proporciona una edad numérica calibrada de manera independiente para este individuo."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "pachycephalosaurus-wyomingensis-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/pachycephalosaurus-wyomingensis.webp",
+      "alt": {
+        "en": "Pachycephalosaurus wyomingensis standing left beside a dark forest creek pool beneath mossy cypress and dawn redwood trunks.",
+        "es": "Pachycephalosaurus wyomingensis de perfil hacia la izquierda junto a una charca oscura de bosque bajo troncos musgosos de cipreses y metasecuoyas."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "The scene preserves the bony dome, knobby rear rim, flank spots, mid-back bristles, and banded tail in an imagined Hell Creek woodland.",
+        "es": "La escena conserva la cúpula ósea, los nodos posteriores, las manchas del costado, las cerdas dorsales y la cola con bandas en un bosque imaginado de Hell Creek."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis.png",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Original paleoart by Connor Ashbridge · Pachycephalosaurus wyomingensis.png (CC BY 4.0).",
+          "es": "Paleoarte original de Connor Ashbridge · Pachycephalosaurus wyomingensis.png (CC BY 4.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI (Codex) to repaint the animal and place it in a shaded Hell Creek coastal woodland. The source is shown in WebP (resized to 1600 px wide). CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA (Codex) para reinterpretar el animal y situarlo en un bosque costero sombrío de Hell Creek. El original se presenta en WebP (redimensionado a 1600 px de ancho). CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The pose, skull dome, ornament, and coloration follow Connor Ashbridge’s reconstruction. The humid conifer-broadleaf clearing draws on Hell Creek Formation floras. The adaptation has not been independently peer-reviewed.",
+          "es": "La postura, la cúpula craneal, la ornamentación y la coloración siguen la reconstrucción de Connor Ashbridge. El claro húmedo de coníferas y frondosas se inspira en la flora de la Formación Hell Creek. La adaptación no se ha revisado por pares de forma independiente."
+        },
+        "citations": [
+          {
+            "label": "Connor Ashbridge · Pachycephalosaurus wyomingensis.png",
+            "url": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis.png"
+          }
+        ],
+        "notes": {
+          "en": "Integumentary bristles, spots, and banding are artistic inferences rather than traits preserved directly on BMR P2001.4.5. The painted rear skull nodes and bristles read slightly heavier than in the source drawing.",
+          "es": "Las cerdas, manchas y bandas son inferencias artísticas, no rasgos conservados directamente en BMR P2001.4.5. Los nodos posteriores del cráneo y las cerdas pintadas se ven ligeramente más marcados que en el dibujo original."
+        }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/pachycephalosaurus-wyomingensis.webp",
+        "alt": {
+          "en": "Pachycephalosaurus wyomingensis facing left with a rounded bony dome, knobby skull rim, pale flank spots, and a banded tail.",
+          "es": "Pachycephalosaurus wyomingensis de perfil hacia la izquierda con cúpula ósea redondeada, reborde craneal nodoso, manchas pálidas y cola con bandas."
+        },
+        "artist": "Connor Ashbridge",
+        "title": "Pachycephalosaurus wyomingensis.png",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+      }
+    },
+    {
+      "id": "pachycephalosaurus-wyomingensis-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/pachycephalosaurus-wyomingensis.webp",
+      "alt": {
+        "en": "Side profile of Pachycephalosaurus wyomingensis with a horizontal tail.",
+        "es": "Perfil lateral de Pachycephalosaurus wyomingensis con la cola horizontal."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Megaraptor-The-Allo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png",
+        "attributionRequired": false,
+        "attributionText": {
+          "en": "Megaraptor-The-Allo via Wikimedia Commons (CC0 1.0).",
+          "es": "Megaraptor-The-Allo vía Wikimedia Commons (CC0 1.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Isolated from the size chart as lossless transparent WebP (human figure, gridlines, and ground bar removed); recolored for display.",
+          "es": "Aislada del gráfico de tamaño como WebP transparente sin pérdida (sin figura humana, cuadrícula ni suelo); se cambió el color para su visualización."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Pachycephalosaurus wyomingensis. Complete postcranial skeletons are unknown, so body proportions and soft tissue remain interpretive.",
+          "es": "Perfil reconstruido de Pachycephalosaurus wyomingensis. No se conocen esqueletos poscraneales completos, por lo que las proporciones corporales y los tejidos blandos siguen siendo interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Megaraptor-The-Allo (size chart)",
+            "url": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png",
+            "year": 2021
+          },
+          {
+            "label": "Matt Martyniuk (AMNH 1696 scale chart)",
+            "url": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_scale.png"
+          },
+          {
+            "label": "GetAwayTrike (Lancian helmets)",
+            "url": "https://www.deviantart.com/getawaytrike/art/Lancian-helmets-707083381",
+            "year": 2017
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/pachycephalosaurus-wyomingensis"
+}

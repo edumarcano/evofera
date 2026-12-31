@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "eodromaeus-murphi",
+  "generatedAt": "2026-12-31T16:04:37.110Z",
+  "sources": [
+    {
+      "id": "doi-10-1126-science-1198467",
+      "title": "A Basal Dinosaur from the Dawn of the Dinosaur Era in Southwestern Pangaea",
+      "url": "http://hdl.handle.net/11336/69202",
+      "doi": "10.1126/science.1198467",
+      "year": 2011,
+      "authors": [
+        "Martinez",
+        "Sereno",
+        "Alcober",
+        "Colombi",
+        "Renne",
+        "Montañez",
+        "Currie"
+      ],
+      "citationLabel": "Martinez et al., 2011",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "0a1403c8ab3f238cc3705b002e531e103737e500b71aa151ca189b9b5db40e91",
+      "extractedCharCount": 777,
+      "cacheRelativePath": "openalex/c659e88ff62d255634ea2ca56bd14231.json",
+      "retrievedAt": "2026-12-31T16:04:20.613Z"
+    },
+    {
+      "id": "doi-10-1126-sciadv-abq5201",
+      "title": "Dental form and function in the early feeding diversification of dinosaurs",
+      "url": "https://doi.org/10.1126/sciadv.abq5201",
+      "doi": "10.1126/sciadv.abq5201",
+      "year": 2022,
+      "authors": [
+        "Ballell",
+        "Benton",
+        "Rayfield"
+      ],
+      "citationLabel": "Ballell et al., 2022",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "34801c8a33373e216edc10e62951880e81692eb0ce3442e56f472cc4ea2ac6ec",
+      "extractedCharCount": 48808,
+      "cacheRelativePath": "europepmc/b69140b87e73b95788802b56993d1f13.json",
+      "retrievedAt": "2026-12-31T16:04:37.110Z"
+    },
+    {
+      "id": "doi-10-1080-02724634-2013-820113",
+      "title": "Osteology of<i>Eoraptor lunensis</i>(Dinosauria, Sauropodomorpha)",
+      "url": "https://doi.org/10.1080/02724634.2013.820113",
+      "doi": "10.1080/02724634.2013.820113",
+      "year": 2012,
+      "authors": [
+        "Sereno",
+        "Martínez",
+        "Alcober"
+      ],
+      "citationLabel": "Sereno et al., 2012",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "a263f982325749343f37c1ed6d1c544774b520e5fcf9db859523a1416cc1c49f",
+      "extractedCharCount": 1544,
+      "cacheRelativePath": "openalex/ec245f43ed31747a0af944704270eeed.json",
+      "retrievedAt": "2026-12-31T16:04:20.614Z"
+    },
+    {
+      "id": "doi-10-1017-jpa-2019-13",
+      "title": "Large neotheropods from the Upper Triassic of North America and the early evolution of large theropod body sizes",
+      "url": "https://doi.org/10.1017/jpa.2019.13",
+      "doi": "10.1017/jpa.2019.13",
+      "year": 2019,
+      "authors": [
+        "Griffin"
+      ],
+      "citationLabel": "Griffin, 2019",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "d6b12fd59a00f03b5683376f988a0f46935c42e7b83b1de691e3a613154d32bd",
+      "extractedCharCount": 112265,
+      "cacheRelativePath": "primary/50e5cb9f894cc7b406aafc3c5aa99a96.json",
+      "retrievedAt": "2026-12-31T16:04:20.628Z"
+    },
+    {
+      "id": "doi-10-1080-02724634-2018-1531878",
+      "title": "A new dinosaur with theropod affinities from the Late Triassic Santa Maria Formation, south Brazil",
+      "url": "https://research.birmingham.ac.uk/en/publications/2e137cb3-64aa-4fee-9a58-16a8e67a0a18",
+      "doi": "10.1080/02724634.2018.1531878",
+      "year": 2018,
+      "authors": [
+        "Marsola",
+        "Bittencourt",
+        "Butler",
+        "Da Rosa",
+        "Sayão",
+        "Langer"
+      ],
+      "citationLabel": "Marsola et al., 2018",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "527a050cdac9723ad0b0516b5fee76b7eedaedcbbd453b060621eb627f2eaa44",
+      "extractedCharCount": 113186,
+      "cacheRelativePath": "primary/f2d8c8987c3b42282cd61e35b7167e9c.json",
+      "retrievedAt": "2026-12-31T16:04:20.642Z"
+    },
+    {
+      "id": "martinez-et-al-2011",
+      "title": "Martinez et al., 2011",
+      "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "766dfa4645c39059427e4fab17f08d3f33ef4ef3dc913c204803e8b78c70564e",
+      "extractedCharCount": 70128,
+      "cacheRelativePath": "primary/bdce3db807b5abb92763b9be944c67f3.json",
+      "retrievedAt": "2026-12-31T16:04:21.187Z"
+    },
+    {
+      "id": "paleobiology-database-2026",
+      "title": "Paleobiology Database, 2026",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=908663&show=coords,loc,strat,ages,ref",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "bcb9f3c25e1caf527fd4a48bc3b424eca67d4db6cd2ae4d57ef701cf9fafa77b",
+      "extractedCharCount": 537,
+      "cacheRelativePath": "primary/daebc461358005d20f363d774dec9ce2.json",
+      "retrievedAt": "2026-12-31T16:04:20.613Z"
+    },
+    {
+      "id": "paleobiology-database-2026-2",
+      "title": "Paleobiology Database, 2026",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "17375a9418baf0027519788441ec47e141b2782dec637fe4734da1cfbafe4774",
+      "extractedCharCount": 522,
+      "cacheRelativePath": "primary/38fa659405203a42b1de61a7cb716486.json",
+      "retrievedAt": "2026-12-31T16:04:20.613Z"
+    },
+    {
+      "id": "paleobiology-database-2026-3",
+      "title": "Paleobiology Database, 2026",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "48ac96f3e1daf3932d489f1a0518a373c575366c37d3214c702ea6c0e34e3ec7",
+      "extractedCharCount": 522,
+      "cacheRelativePath": "primary/85f9f0e92a718e2082f0ba531448e1a7.json",
+      "retrievedAt": "2026-12-31T16:04:20.613Z"
+    }
+  ]
+}

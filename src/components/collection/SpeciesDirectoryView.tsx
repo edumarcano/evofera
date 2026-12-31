@@ -167,8 +167,6 @@ export function SpeciesDirectoryView({ registry = CONTENT_REGISTRY }: { registry
         <ul ref={list} className={grid ? 'grid grid-cols-2 gap-2 md:grid-cols-4 lg:gap-3.5' : 'grid gap-2 lg:grid-cols-2 lg:gap-[18px]'}>
           {entries.map(({ species, media }) => {
             const context = !grid && resolveSpeciesContext(species.slug, undefined, registry);
-            const abbreviation = species.binomialName.replace(/^(.).+? /, (word, initial) => initial + '. ');
-            const alias = species.commonLabel && resolveText(species.commonLabel, locale);
             return (
               <li key={species.slug} className="min-w-0">
                 <Link
@@ -179,11 +177,10 @@ export function SpeciesDirectoryView({ registry = CONTENT_REGISTRY }: { registry
                 >
                   <Artwork key={artwork} mode={artwork} media={media} locale={locale} grid={grid} />
                   <span className={grid ? 'flex flex-1 flex-col gap-1 px-2 py-[7px] lg:p-3' : 'min-w-0 flex-1 py-[3px]'}>
-                    <span className={`font-display block leading-[1.08] font-semibold lg:text-2xl ${grid ? 'text-[18px] italic' : 'text-[18px] sm:text-[19px]'}`}>
+                    <span className={`font-display block wrap-anywhere leading-[1.08] font-semibold lg:text-2xl ${grid ? 'text-[18px] italic' : 'text-[18px] sm:text-[19px]'}`}>
                       {species.binomialName}
                     </span>
                     <span className={`block text-[11px] leading-[1.4] lg:text-sm ${grid ? 'mt-auto text-[#edc88e]' : 'mt-1 text-[#b9dbd7]'}`}>
-                      {alias && alias !== abbreviation && !species.binomialName.startsWith(alias) && <>{alias} · </>}
                       <span className="inline-block">{species.ageRangeMa.join('–')} Ma</span>
                       {context && <> · {resolveText(context.region.name, locale)}</>}
                     </span>

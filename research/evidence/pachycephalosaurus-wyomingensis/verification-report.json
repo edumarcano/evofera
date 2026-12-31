@@ -1,0 +1,309 @@
+{
+  "speciesSlug": "pachycephalosaurus-wyomingensis",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, occurrence statistics, DOI checks and provenance precheck."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "The supplied PBDB extract reports 26 occurrences and a primary window of 72.2–66 Ma. No individual specimen coordinates are supplied."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0007626",
+      "url": "https://doi.org/10.1371/journal.pone.0007626",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied excerpts and the publisher's full text, including cranial measurements, histology and proposed growth stages."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0036227",
+      "url": "https://doi.org/10.1371/journal.pone.0036227",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independently inspected the publisher's full text to verify measurements, locality, sampling restrictions, CT findings and pathological interpretations omitted from the supplied excerpts."
+    },
+    {
+      "sourceId": "doi-10-1080-02724634-2016-1078343",
+      "url": "https://doi.org/10.1080/02724634.2016.1078343",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract explicitly documents juvenile anatomy, CT findings, proposed taxonomic interpretations and possible social signaling. Full text was unavailable in the dossier."
+    },
+    {
+      "sourceId": "doi-10-18261-let-57-4-7",
+      "url": "https://doi.org/10.18261/let.57.4.7",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract explicitly identifies UW 26525, its formation, estimated age and implications for Stygimoloch taxonomy."
+    },
+    {
+      "sourceId": "counter-oa-extreme-cranial-ontogeny-in-the-upper-cretaceous-dino",
+      "url": "https://doi.org/10.1371/journal.pone.0007626",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate of Horner and Goodwin (2009). It provides no independent corroboration."
+    },
+    {
+      "sourceId": "counter-oa-notes-on-pachycephalosaurs-ornithischia",
+      "url": "https://doi.org/10.1017/s0022336000019739",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract reports variation in dome morphology across juvenile and adult specimens, relevant to uncertainty in growth sequences."
+    },
+    {
+      "sourceId": "counter-epmc-cranial-pathologies-in-a-specimen-of-pachycephalosa",
+      "url": "https://europepmc.org/article/PMC/PMC3340332",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate of Peterson and Vittore (2012). The supplied excerpts corroborate the locality and specimen identification."
+    },
+    {
+      "sourceId": "wikimedia-file-pachycephalosaurus-reconstruction-jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_Reconstruction.jpg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the Commons description, author field, CC BY 4.0 declaration and revision history. The current version restores Fred Wierum's 2016 illustration."
+    },
+    {
+      "sourceId": "phylopic-pachycephalosaurus-wyomingensis",
+      "url": "https://www.phylopic.org/images/6105ff49-0bd0-477c-8bef-41b0c39fdca9",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the PhyloPic record. It identifies Emily Willoughby, Pachycephalosaurus wyomingensis, the vector download and CC BY-SA 3.0 Unported terms."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1371-journal-pone-0007626",
+    "doi-10-1371-journal-pone-0036227",
+    "doi-10-1080-02724634-2016-1078343",
+    "doi-10-18261-let-57-4-7",
+    "counter-oa-extreme-cranial-ontogeny-in-the-upper-cretaceous-dino",
+    "counter-oa-notes-on-pachycephalosaurs-ornithischia",
+    "counter-epmc-cranial-pathologies-in-a-specimen-of-pachycephalosa",
+    "wikimedia-file-pachycephalosaurus-reconstruction-jpg",
+    "phylopic-pachycephalosaurus-wyomingensis"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1371-journal-pone-0036227",
+        "doi-10-1080-02724634-2016-1078343",
+        "doi-10-18261-let-57-4-7",
+        "counter-oa-notes-on-pachycephalosaurs-ornithischia"
+      ],
+      "notes": "AMNH 1696 measures 600 mm in skull length. Peterson and Vittore explicitly report adult dome lengths of 260–360 mm. Cranial remodeling and disputed juvenile assignments are documented. The PBDB primary window overlaps 68–66 Ma, supporting snapshot eligibility without establishing occurrence at exactly 70 Ma. Retaining unknown diet is appropriate for the inspected dossier."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "notes": "The accessible abstract explicitly describes the undomed, ornamented parietal, open sutures and internal architecture associated with rapidly forming primary bone."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1080-02724634-2016-1078343",
+        "doi-10-18261-let-57-4-7",
+        "counter-oa-notes-on-pachycephalosaurs-ornithischia"
+      ],
+      "notes": "Histology and comparative morphology support remodeling. Variation in dome morphology and competing taxonomic interpretations justify caution about the precise sequence."
+    },
+    {
+      "claimPath": "story.chapters[0].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "notes": "The abstract explicitly proposes visual recognition of developmental stages and changing social status. The widget correctly presents this as a behavioral hypothesis."
+    },
+    {
+      "claimPath": "story.chapters[0].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "notes": "Small juvenile elements preserve ornamentation, limited parietal thickening and evidence of active bone formation. Their position in a developmental sequence is inferred."
+    },
+    {
+      "claimPath": "story.chapters[0].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1080-02724634-2016-1078343",
+        "doi-10-18261-let-57-4-7"
+      ],
+      "notes": "The proposed subadult Stygimoloch stage is documented. The Ferris Formation evidence supports a competing distinct-species interpretation, which the draft acknowledges."
+    },
+    {
+      "claimPath": "story.chapters[0].stages[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "notes": "The published series includes the 60 cm AMNH 1696 skull and documents dome expansion and reduction of peripheral horn prominence. The developmental interpretation remains appropriately inferred."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "notes": "The full description confirms two dorsal frontal depressions approximately 5 cm in diameter with a maximum depth of 1.6 cm."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "notes": "The authors favor traumatic injury followed by infection and describe CT features consistent with healing and remodeling. Coring and thin sectioning were prohibited."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227",
+        "doi-10-1371-journal-pone-0007626"
+      ],
+      "notes": "The pathology permits a physical-conflict hypothesis. Neither the specific impact mechanism nor behavioral frequency or speed can be established from this specimen."
+    },
+    {
+      "claimPath": "story.chapters[1].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227"
+      ],
+      "notes": "All four entries match the published measurements. Dome length is 31 cm, height is 13.2 cm, depression diameter is approximately 5 cm and maximum depth is 1.6 cm. The distinction between overall height and bone thickness is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0007626",
+        "counter-oa-extreme-cranial-ontogeny-in-the-upper-cretaceous-dino"
+      ],
+      "notes": "Horner and Goodwin explicitly propose juvenile Dracorex and subadult Stygimoloch within the Pachycephalosaurus growth series. The draft accurately attributes the hypothesis."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1080-02724634-2016-1078343"
+      ],
+      "notes": "The accessible abstract directly connects juvenile parietal morphology, open sutures and internal growth evidence to the proposed juvenile identity of Dracorex."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-18261-let-57-4-7",
+        "doi-10-1371-journal-pone-0007626"
+      ],
+      "notes": "The 2024 abstract identifies UW 26525 as a partial left squamosal assigned to Stygimoloch spinifer from the Ferris Formation, approximately 320,000 years before the boundary. Its use as comparative evidence preserves the documented taxonomic disagreement."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0036227",
+        "counter-epmc-cranial-pathologies-in-a-specimen-of-pachycephalosa",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "The publication confirms BMR P2001.4.5, its isolated dome, dimensions of 31 cm by 13.2 cm, circumference of 62 cm, Carter County locality, 2001 collection and position 60–70 m above the Hell Creek base. Exact coordinates are held by the museum. Unmapped precision and unavailable coordinate provenance are appropriate. The 72.2–66 Ma range is explicitly identified as a taxon-level proxy. The specimen itself is latest Maastrichtian and compatible with the regional window. Maturity and healing remain interpretations."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-pachycephalosaurus-reconstruction-jpg"
+      ],
+      "notes": "Commons confirms eligible CC BY 4.0 paleoart by Fred Wierum. Correct the revision credit because Monsieur X's crop was reverted by PaleoGeekSquared. The current file restores Wierum's version. The reconstruction classification is appropriate."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-pachycephalosaurus-wyomingensis"
+      ],
+      "notes": "PhyloPic confirms Emily Willoughby's silhouette and eligible CC BY-SA 3.0 Unported license. Preserve attribution, license link, change notices and ShareAlike obligations for adaptations. The silhouette is appropriately classified as a reconstruction."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Credit Fred Wierum as the creator of the current Commons illustration. Remove the misleading revision credit for the reverted crop or describe the revision history separately.",
+    "Include the full CC BY-SA 3.0 Unported designation in the visible PhyloPic attribution and preserve the license link and applicable ShareAlike terms.",
+    "Keep the specimen unmapped unless a specimen-specific coordinate source becomes available. Preserve its latest Maastrichtian designation separately from the broader taxon-level numerical age proxy.",
+    "Maintain the distinction between the nominal 70 Ma plate model and the documented 68–66 Ma regional fossil window.",
+    "Retain the disputed status of Stygimoloch and avoid presenting a single invariant cranial growth sequence."
+  ]
+}

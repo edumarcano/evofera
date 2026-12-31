@@ -22,6 +22,8 @@ Use the [shared tokens](../../src/app/globals.css) for the abyss surround, fores
 
 Use Cormorant Garamond for exhibit titles and animal names, and Plus Jakarta Sans for prose, controls and metadata. Make room for long binomials and Spanish labels. Wrap names, align dates across a grid row and allow the row to grow. Preserve readable text at larger sizes even when fewer animals fit on screen.
 
+Use the complete scientific name for each species across directories, maps, comparisons and navigation. Keep common names and translations searchable. In Species, put the age under the name and add the region in list view. Keep artist credits with the artwork. Short scale labels may use the genus when unambiguous.
+
 ## Navigation and continuity
 
 Keep global destinations in the site header. Use one non-sticky row on the teal surround directly beneath it for contextual navigation. [ReturnLink](../../src/components/layout/ReturnLink.tsx) derives the return from the actual visit.

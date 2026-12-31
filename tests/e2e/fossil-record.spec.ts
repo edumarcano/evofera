@@ -159,6 +159,11 @@ test('the collection has no default selection and every record opens directly', 
   await page.goto('/fossil-record?specimen=unknown&locale=' + locale);
   const links = page.locator('[data-testid^="specimen-dir-"]');
   await expect(links).toHaveCount(CONTENT_REGISTRY.specimens.length);
+  for (const animal of CONTENT_REGISTRY.speciesSummaries) {
+    if (!CONTENT_REGISTRY.specimens.some(record => record.speciesSlug === animal.slug)) continue;
+    const groups = page.getByTestId('specimen-directory').getByRole('article');
+    await expect(groups.getByRole('heading', { name: animal.binomialName, exact: true })).toBeVisible();
+  }
   await expect(page.getByTestId('specimen-detail-sheet')).toHaveCount(0);
   const ids = await links.evaluateAll(items => items.map(item => item.getAttribute('data-testid')!.slice(13)));
   expect(ids.sort()).toEqual(CONTENT_REGISTRY.specimens.map(record => record.id).sort());

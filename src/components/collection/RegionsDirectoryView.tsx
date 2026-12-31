@@ -55,7 +55,7 @@ export function RegionsDirectoryView({ registry = CONTENT_REGISTRY }: { registry
                     </Link>
                   </h2>
                   <p className="max-w-[222px] text-xs leading-relaxed text-[#d1e1dc] min-[900px]:max-w-full min-[900px]:text-sm">
-                    {animals.map((animal) => animal.commonLabel ? resolveText(animal.commonLabel, locale) : animal.binomialName).join(' · ')}
+                    {animals.map((animal) => animal.binomialName).join(' · ')}
                   </p>
                 </div>
                 <Link

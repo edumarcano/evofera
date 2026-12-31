@@ -38,7 +38,7 @@ function callerLabel(href: string, locale: LocaleCode, registry: ContentRegistry
     const region = getRegionBySlug(path.slice('/ecosystems/'.length), registry);
     if (region) {
       const pair = resolveComparison(region.slug, state.compare, registry);
-      if (pair) return pair.map(s => s.commonLabel ? resolveText(s.commonLabel, locale) : s.binomialName).join(' ↔ ');
+      if (pair) return pair.map(s => s.binomialName).join(' ↔ ');
       return resolveText(region.name, locale);
     }
   }

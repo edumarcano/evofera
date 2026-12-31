@@ -2,6 +2,7 @@
 
 import { SpeciesScale } from '@/components/story/SpeciesScale';
 import { ArtworkCredits } from '@/components/ui/ArtworkCredits';
+import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { comparisonCopy as copy } from '@/content/locales/comparison';
@@ -40,8 +41,6 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
   const ui = getUiCopy(locale);
   const context = { region: region.slug, locale, registry };
   const choices = getSpeciesForRegion(region.slug, registry);
-  const name = (species: SpeciesCollectionSummary) =>
-    species.commonLabel ? resolveText(species.commonLabel, locale) : species.binomialName;
   const columns = pair.map(species => ({
     species,
     media: getMediaById(species.heroMediaId, registry),
@@ -62,17 +61,21 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
       <h1 className="font-display mt-2 text-[32px] leading-[1.1] font-semibold tracking-tight sm:text-[42px]">
         {copy.title[locale]}
       </h1>
-      <div className="my-4 grid grid-cols-2 gap-3 text-sm leading-relaxed sm:gap-x-[22px] sm:gap-y-[18px] sm:text-base">
+      <div className="my-4 grid grid-cols-2 gap-2 text-sm leading-relaxed sm:gap-x-[22px] sm:gap-y-[18px] sm:text-base">
         {pair.map((species, index) => (
-          <select
-            key={index}
-            aria-label={copy.animal[locale].replace('{number}', String(index + 1))}
-            value={species.slug}
-            onChange={event => changeAnimal(index, event.currentTarget.value)}
-            className="min-h-11 w-full min-w-0 rounded-lg border border-[#98a79e] bg-white/60 px-1 font-semibold sm:px-3"
-          >
-            {choices.map(choice => <option key={choice.slug} value={choice.slug}>{name(choice)}</option>)}
-          </select>
+          <div key={index} className="relative flex min-h-11 items-center justify-between gap-0.5 rounded-lg border border-[#98a79e] bg-white/60 px-1 py-1 font-semibold focus-within:outline-2 focus-within:outline-[#85480e] sm:gap-1 sm:px-3">
+            {/* Native select labels cannot wrap long scientific names on phones. */}
+            <span aria-hidden="true" className="text-xs leading-tight wrap-anywhere min-[420px]:text-sm sm:text-base">{species.binomialName}</span>
+            <ChevronDown aria-hidden="true" className="size-3.5 shrink-0 sm:size-4" />
+            <select
+              aria-label={copy.animal[locale].replace('{number}', String(index + 1))}
+              value={species.slug}
+              onChange={event => changeAnimal(index, event.currentTarget.value)}
+              className="absolute inset-0 size-full cursor-pointer opacity-0"
+            >
+              {choices.map(choice => <option key={choice.slug} value={choice.slug}>{choice.binomialName}</option>)}
+            </select>
+          </div>
         ))}
         {hasMedia && columns.map(({ species, media }) => media
           ? <ReferenceArtwork key={species.slug} asset={media} locale={locale} layout="comparison" />
@@ -83,14 +86,14 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
         <h2 className={heading}>{copy.diet[locale]}</h2>
         {pair.map(species => (
           <p key={species.slug}>
-            <span className="sr-only">{name(species)} · </span>
+            <span className="sr-only">{species.binomialName} · </span>
             {resolveText(ui.diets[species.dietCategory], locale)}
           </p>
         ))}
         <h2 className={heading}>{copy.feature[locale]}</h2>
         {pair.map(species => (
           <p key={species.slug}>
-            <span className="sr-only">{name(species)} · </span>
+            <span className="sr-only">{species.binomialName} · </span>
             {resolveText(species.distinguishingFeature, locale)}
           </p>
         ))}
@@ -99,7 +102,7 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
             <h2 className={heading}>{copy.examples[locale]}</h2>
             {columns.map(({ species, specimen }) => (
               <div key={species.slug}>
-                <span className="sr-only">{name(species)} · </span>
+                <span className="sr-only">{species.binomialName} · </span>
                 {specimen ? (
                   <>
                     <Link
@@ -121,10 +124,10 @@ export function SpeciesComparison({ region, pair, locale, registry = CONTENT_REG
             key={species.slug}
             href={storyHref(species.slug, context)}
             data-testid={`compare-story-${species.slug}`}
-            aria-label={`${ui.collectionCard.openStoryAria} ${name(species)}`}
-            className="flex min-h-11 items-center justify-center rounded-lg bg-(--evo-forest) px-1 py-2 text-center font-semibold text-white hover:bg-(--evo-moss)"
+            aria-label={`${ui.collectionCard.openStoryAria} ${species.binomialName}`}
+            className="flex min-h-11 wrap-anywhere items-center justify-center rounded-lg bg-(--evo-forest) px-1 py-2 text-center font-semibold text-white hover:bg-(--evo-moss)"
           >
-            {name(species)} →
+            {species.binomialName} →
           </Link>
         ))}
       </div>

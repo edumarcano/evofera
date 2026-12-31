@@ -1,0 +1,952 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "eodromaeus-murphi",
+  "targetSnapshotId": "late-triassic-230ma",
+  "targetRegionSlug": "ischigualasto-basin",
+  "verifiedSourceDigest": "de76e97ce1a91aa530f950892f4a34f4ba5ca3aab1f1db36d4898d452aeca7a5",
+  "localizedBundleDigest": "ea4c7dfd28e51f8488a9c5ab77d9a6536971fee15cac2c9c8a83101b32bd5d87",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "eodromaeus-murphi",
+    "binomialName": "Eodromaeus murphi",
+    "commonLabel": {
+      "en": "Dawn runner",
+      "es": "Corredor del alba"
+    },
+    "cladeLabel": {
+      "en": "Early saurischian dinosaur",
+      "es": "Dinosaurio saurisquio temprano"
+    },
+    "dietCategory": "carnivore",
+    "ageRangeMa": [
+      237,
+      227.3
+    ],
+    "regionSlugs": [
+      "ischigualasto-basin"
+    ],
+    "hook": {
+      "en": "This small, long-tailed meat eater had slender legs, grasping hands and sharply curved claws.",
+      "es": "Este pequeño carnívoro de cola larga tenía patas delgadas, manos prensiles y garras muy curvadas."
+    },
+    "wowFact": {
+      "en": "Eodromaeus carried a row of tiny teeth on the roof of its mouth.",
+      "es": "Eodromaeus tenía una hilera de dientes diminutos en el paladar."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Skeletal length",
+          "es": "Longitud del esqueleto"
+        },
+        "value": {
+          "en": "About 1.77 m",
+          "es": "Aproximadamente 1.77 m"
+        },
+        "analogy": {
+          "en": "About as long as a tall adult human is high.",
+          "es": "Más o menos lo que mide de alto una persona adulta alta."
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Skull length",
+          "es": "Longitud del cráneo"
+        },
+        "value": {
+          "en": "About 12 cm",
+          "es": "Aproximadamente 12 cm"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Thighbone length",
+          "es": "Longitud del fémur"
+        },
+        "value": {
+          "en": "14.1–16 cm",
+          "es": "14.1–16 cm"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "Compared with its contemporary Eoraptor, Eodromaeus had proportionately longer hands, more strongly curved claws and slimmer limb bones.",
+      "es": "En comparación con su contemporáneo Eoraptor, Eodromaeus tenía manos proporcionalmente más largas, garras más curvadas y huesos de las extremidades más delgados."
+    },
+    "ecologicalSummary": {
+      "en": "Eodromaeus was a small, two-legged dinosaur of the Late Triassic Ischigualasto Basin. Its teeth and hand anatomy indicate a carnivorous diet, although its prey and hunting techniques remain unknown.",
+      "es": "Eodromaeus era un pequeño dinosaurio bípedo de la cuenca de Ischigualasto, del Triásico tardío. Sus dientes y la anatomía de sus manos indican una dieta carnívora, aunque se desconocen sus presas y técnicas de caza."
+    },
+    "heroMediaId": "eodromaeus-murphi-paleoart",
+    "silhouetteMediaId": "eodromaeus-murphi-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "The original description identifies Eodromaeus as carnivorous. Independent models based on tooth shape and mechanical performance also classify it as a carnivore. The published skeletal reconstruction and supplementary measurements document its proportions, while comparative anatomy establishes differences from Eoraptor. Paleobiology Database records document its occurrence in San Juan, Argentina.",
+        "es": "La descripción original identifica a Eodromaeus como carnívoro. Modelos independientes basados en la forma de los dientes y su rendimiento mecánico también lo clasifican como carnívoro. La reconstrucción esquelética publicada y las mediciones complementarias documentan sus proporciones, mientras que la anatomía comparada establece diferencias con Eoraptor. Los registros de Paleobiology Database documentan su presencia en San Juan, Argentina."
+      },
+      "citations": [
+        {
+          "label": "Martinez et al., 2011",
+          "url": "https://doi.org/10.1126/science.1198467",
+          "year": 2011
+        },
+        {
+          "label": "Martinez et al., 2011",
+          "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+          "year": 2011
+        },
+        {
+          "label": "Ballell et al., 2022",
+          "url": "https://doi.org/10.1126/sciadv.abq5201",
+          "year": 2022
+        },
+        {
+          "label": "Sereno et al., 2012",
+          "url": "https://doi.org/10.1080/02724634.2013.820113",
+          "year": 2012
+        },
+        {
+          "label": "Griffin, 2019",
+          "url": "https://doi.org/10.1017/jpa.2019.13",
+          "year": 2019
+        },
+        {
+          "label": "Paleobiology Database, 2026",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=908663&show=coords,loc,strat,ages,ref",
+          "year": 2026
+        }
+      ],
+      "notes": {
+        "en": "Carnivory is an anatomical and model-based inference. The available evidence does not establish particular prey, capture techniques or dietary proportions. The PBDB interval of 237–227.3 Ma represents one Carnian occurrence and overlaps the regional window from 231.4 to 227.3 Ma. It establishes neither continuous occupation nor presence at exactly 230 Ma. The habitat adaptation carries CC BY-SA 4.0 over Ezequielvera’s CC BY-SA 4.0 original paleoart (with anatomical fixes by FunkMonk); the silhouette by Conty carries CC BY 3.0.",
+        "es": "El carnivorismo es una inferencia anatómica y basada en modelos. La evidencia disponible no permite establecer presas concretas, técnicas de captura ni proporciones de la dieta. El intervalo de 237–227.3 Ma de PBDB representa un registro carniano y se superpone con el intervalo regional de 231.4 a 227.3 Ma. No demuestra una ocupación continua ni presencia exactamente a los 230 Ma. La adaptación de hábitat tiene licencia CC BY-SA 4.0 sobre el paleoarte original de Ezequielvera (CC BY-SA 4.0, con correcciones anatómicas de FunkMonk); la silueta de Conty tiene licencia CC BY 3.0."
+      }
+    }
+  },
+  "story": {
+    "speciesSlug": "eodromaeus-murphi",
+    "subtitle": {
+      "en": "Long legs, grasping hands and the early evolution of dinosaur carnivores",
+      "es": "Patas largas, manos prensiles y la evolución temprana de los dinosaurios carnívoros"
+    },
+    "overview": {
+      "en": "Eodromaeus walked on two slender hind legs through what is now northwestern Argentina during the Late Triassic. Its long tail accounted for more than half of its reconstructed length. Its curved claws and blade-like teeth offer clues to life as a small carnivore. A contemporary dinosaur, Eoraptor, provides a close comparison that reveals how differently early dinosaurs could build their hands and limbs.",
+      "es": "Eodromaeus caminaba sobre dos patas traseras delgadas en lo que hoy es el noroeste de Argentina durante el Triásico tardío. Su larga cola representaba más de la mitad de su longitud reconstruida. Sus garras curvadas y dientes afilados como cuchillas ofrecen pistas sobre su vida como pequeño carnívoro. Otro dinosaurio contemporáneo, Eoraptor, permite una comparación cercana y muestra cuán distintas podían ser las manos y extremidades de los primeros dinosaurios."
+    },
+    "heroWidgets": [
+      {
+        "id": "eodromaeus-length-comparison",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "From snout to tail",
+          "es": "Del hocico a la cola"
+        },
+        "metric": "length_m",
+        "subjectMin": 1.77,
+        "subjectMax": 1.77,
+        "unit": "m",
+        "referenceObjectKey": "adult_human",
+        "analogyText": {
+          "en": "The reconstructed skeleton spans roughly the height of a standing adult human.",
+          "es": "El esqueleto reconstruido mide aproximadamente lo mismo que la altura de una persona adulta de pie."
+        },
+        "evidenceLevel": "model_reconstruction",
+        "note": {
+          "en": "This estimate comes from a composite skeletal reconstruction. It represents a single reconstructed length, with no established population range.",
+          "es": "Esta estimación procede de una reconstrucción esquelética compuesta. Representa una única longitud reconstruida, sin un intervalo poblacional establecido."
+        },
+        "citations": [
+          {
+            "label": "Martinez et al., 2011",
+            "url": "https://doi.org/10.1126/science.1198467",
+            "year": 2011
+          },
+          {
+            "label": "Martinez et al., 2011",
+            "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+            "year": 2011
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "moving-on-two-legs",
+        "title": {
+          "en": "A long tail behind two slender legs",
+          "es": "Una cola larga detrás de dos patas delgadas"
+        },
+        "shortTitle": {
+          "en": "Movement",
+          "es": "Movimiento"
+        },
+        "summary": {
+          "en": "Eodromaeus walked on its hind legs, leaving its hands free. A long tail extended behind the hips and likely helped balance the front of the body. In the published reconstruction, the tail alone stretches about a metre, considerably farther than the neck and trunk combined.\n\nIts shinbone was slightly longer than its thighbone. Both bones were relatively slender compared with those of Eoraptor, another small dinosaur from the same formation. Those proportions help researchers reconstruct the animal's stance, although its running speed remains unknown.",
+          "es": "Eodromaeus caminaba sobre las patas traseras y mantenía las manos libres. Una larga cola se extendía detrás de las caderas y probablemente ayudaba a equilibrar la parte delantera del cuerpo. En la reconstrucción publicada, la cola mide aproximadamente un metro, bastante más que el cuello y el tronco juntos.\n\nLa tibia era un poco más larga que el fémur. Ambos huesos eran relativamente delgados en comparación con los de Eoraptor, otro dinosaurio pequeño de la misma formación. Estas proporciones ayudan a los investigadores a reconstruir la postura del animal, aunque se desconoce su velocidad al correr."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The reconstructed skeleton has a caudal series approximately 100 cm long, a cervical series approximately 24 cm long and a dorsal series approximately 35 cm long.",
+              "es": "El esqueleto reconstruido tiene una serie caudal de aproximadamente 100 cm de longitud, una serie cervical de aproximadamente 24 cm y una serie dorsal de aproximadamente 35 cm."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              },
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+                "year": 2011
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "PVSJ 562 preserves a 160 mm femur and a 165 mm tibia. Comparative anatomy indicates more slender hindlimb shafts in Eodromaeus than in Eoraptor.",
+              "es": "PVSJ 562 conserva un fémur de 160 mm y una tibia de 165 mm. La anatomía comparada indica que los huesos de las extremidades posteriores de Eodromaeus eran más delgados que los de Eoraptor."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+                "year": 2011
+              },
+              {
+                "label": "Sereno et al., 2012",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A balancing role for the tail is a functional inference from the reconstructed bipedal body plan. The available measurements do not establish maximum running speed.",
+              "es": "La función de equilibrio de la cola es una inferencia funcional basada en el plan corporal bípedo reconstruido. Las mediciones disponibles no permiten establecer la velocidad máxima al correr."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              }
+            ]
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Thighbone",
+              "es": "Fémur"
+            },
+            "value": {
+              "en": "160 mm",
+              "es": "160 mm"
+            },
+            "method": {
+              "en": "Femur measured in PVSJ 562.",
+              "es": "Fémur medido en PVSJ 562."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Shinbone",
+              "es": "Tibia"
+            },
+            "value": {
+              "en": "165 mm",
+              "es": "165 mm"
+            },
+            "method": {
+              "en": "Tibia measured in the same specimen, PVSJ 562.",
+              "es": "Tibia medida en el mismo espécimen, PVSJ 562."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Tail",
+              "es": "Cola"
+            },
+            "value": {
+              "en": "Approximately 100 cm",
+              "es": "Aproximadamente 100 cm"
+            },
+            "method": {
+              "en": "Length of the tail vertebrae in the published skeletal reconstruction.",
+              "es": "Longitud de las vértebras de la cola en la reconstrucción esquelética publicada."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "hands-and-teeth",
+        "title": {
+          "en": "Curved claws and a mouthful of clues",
+          "es": "Garras curvadas y pistas en la boca"
+        },
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Alimentación"
+        },
+        "summary": {
+          "en": "Eodromaeus likely ate other animals. Its long fingers and sharply curved claws may have helped it grip prey, while its blade-like teeth could cut flesh. Researchers compared the shape and mechanical performance of its teeth with those of living reptiles. Both approaches point to carnivory.\n\nInside its mouth was another, much smaller set of teeth. A row of tiny crowns crossed a bone in the palate. Eoraptor also retained these unusual teeth, and their precise contribution to feeding remains unclear.",
+          "es": "Eodromaeus probablemente se alimentaba de otros animales. Sus dedos largos y garras muy curvadas podrían haberle ayudado a sujetar presas, mientras que sus dientes afilados como cuchillas podían cortar carne. Los investigadores compararon la forma y el rendimiento mecánico de sus dientes con los de reptiles actuales. Ambos métodos apuntan al carnivorismo.\n\nDentro de la boca tenía otro conjunto de dientes, mucho más pequeño. Una hilera de coronas diminutas atravesaba un hueso del paladar. Eoraptor también conservaba estos dientes inusuales, y su contribución precisa a la alimentación sigue sin estar clara."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Eodromaeus has elongated penultimate finger bones and more strongly recurved manual claws than Eoraptor.",
+              "es": "Eodromaeus tiene falanges penúltimas alargadas y garras de las manos más recurvadas que las de Eoraptor."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno et al., 2012",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              },
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The original description interprets Eodromaeus as a carnivore. Its recurved hand claws are consistent with grasping prey, although specific prey, capture techniques and dietary proportions remain unverified.",
+              "es": "La descripción original interpreta a Eodromaeus como carnívoro. Sus garras recurvadas son compatibles con sujetar presas, aunque no se han verificado presas concretas, técnicas de captura ni proporciones de la dieta."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              },
+              {
+                "label": "Ballell et al., 2022",
+                "url": "https://doi.org/10.1126/sciadv.abq5201",
+                "year": 2022
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Dietary classification models using dental morphology and biomechanical performance consistently classified Eodromaeus as carnivorous.",
+              "es": "Los modelos de clasificación de la dieta que emplean la morfología dental y el rendimiento biomecánico clasificaron de forma consistente a Eodromaeus como carnívoro."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Ballell et al., 2022",
+                "url": "https://doi.org/10.1126/sciadv.abq5201",
+                "year": 2022
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "PVSJ 560 preserves rudimentary teeth on the palatal ramus of the pterygoid. Comparable palatal dentition is documented separately in Eoraptor lunensis.",
+              "es": "PVSJ 560 conserva dientes rudimentarios en la rama palatina del pterigoides. La dentición palatina comparable está documentada por separado en Eoraptor lunensis."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              },
+              {
+                "label": "Sereno et al., 2012",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "first-lower-tooth",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Where did the lower tooth row begin?",
+              "es": "¿Dónde comenzaba la hilera de dientes inferiores?"
+            },
+            "reveal": {
+              "en": "In Eodromaeus, the first lower tooth sat right at the front of the jaw. In Eoraptor, the tooth row began farther back.",
+              "es": "En Eodromaeus, el primer diente inferior estaba justo en la parte delantera de la mandíbula. En Eoraptor, la hilera comenzaba más atrás."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Elongated fingers with strongly curved claws",
+          "es": "Dedos alargados con garras muy curvadas"
+        },
+        "evolutionaryContext": {
+          "en": "The finger proportions of Eodromaeus resemble those of early theropods. Its contemporary Eoraptor had relatively shorter hands and less curved claws, illustrating how different forelimb configurations had already appeared among early dinosaurs.",
+          "es": "Las proporciones de los dedos de Eodromaeus se parecen a las de los terópodos tempranos. Su contemporáneo Eoraptor tenía manos relativamente más cortas y garras menos curvadas, lo que ilustra que entre los primeros dinosaurios ya habían aparecido configuraciones distintas de las extremidades anteriores."
+        }
+      },
+      {
+        "id": "two-early-dinosaurs",
+        "title": {
+          "en": "Two ways to build a small dinosaur",
+          "es": "Dos maneras de construir un dinosaurio pequeño"
+        },
+        "shortTitle": {
+          "en": "Eoraptor",
+          "es": "Eoraptor"
+        },
+        "summary": {
+          "en": "Eodromaeus and Eoraptor shared a strikingly similar outline. Both carried their bodies on two legs, and in each animal the shinbone slightly exceeded the thighbone in length. Their fossils come from the same Late Triassic formation in Argentina.\n\nThe differences stand out in the arms and hands. Eodromaeus had slimmer forearms and proportionately longer hands. Eoraptor had a distinctive twist in its thumb that turned the claw inward. These differences help paleontologists trace the early diversification of dinosaur limbs.",
+          "es": "Eodromaeus y Eoraptor compartían una silueta sorprendentemente similar. Ambos sostenían el cuerpo sobre dos patas y, en cada animal, la tibia era un poco más larga que el fémur. Sus fósiles proceden de la misma formación del Triásico tardío en Argentina.\n\nLas diferencias se notan en los brazos y las manos. Eodromaeus tenía antebrazos más delgados y manos proporcionalmente más largas. Eoraptor tenía una torsión distintiva en el pulgar que orientaba la garra hacia dentro. Estas diferencias ayudan a los paleontólogos a rastrear la diversificación temprana de las extremidades de los dinosaurios."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The anatomical description of Eoraptor identifies Eodromaeus as a contemporary and directly compares their forelimb and hindlimb proportions.",
+              "es": "La descripción anatómica de Eoraptor identifica a Eodromaeus como contemporáneo y compara directamente las proporciones de sus extremidades anteriores y posteriores."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno et al., 2012",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The inward deflection of the thumb claw described in Eoraptor is comparative evidence for differences in hand anatomy. It does not establish a particular feeding behavior in Eodromaeus.",
+              "es": "La desviación hacia dentro de la garra del pulgar descrita en Eoraptor aporta evidencia comparativa de diferencias en la anatomía de las manos. No permite establecer un comportamiento alimentario concreto en Eodromaeus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Sereno et al., 2012",
+                "url": "https://doi.org/10.1080/02724634.2013.820113",
+                "year": 2012
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The original description placed Eodromaeus near the base of Theropoda. Its precise evolutionary position depends on the anatomical characters and taxa included in phylogenetic analyses.",
+              "es": "La descripción original situó a Eodromaeus cerca de la base de Theropoda. Su posición evolutiva precisa depende de los caracteres anatómicos y taxones incluidos en los análisis filogenéticos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              },
+              {
+                "label": "Marsola et al., 2018",
+                "url": "https://doi.org/10.1080/02724634.2018.1531878",
+                "year": 2018
+              },
+              {
+                "label": "Griffin, 2019",
+                "url": "https://doi.org/10.1017/jpa.2019.13",
+                "year": 2019
+              }
+            ]
+          }
+        ],
+        "kind": "comparison",
+        "items": [
+          {
+            "label": {
+              "en": "Eodromaeus murphi",
+              "es": "Eodromaeus murphi"
+            },
+            "metric": {
+              "en": "Longer hands relative to the arm",
+              "es": "Manos más largas en relación con el brazo"
+            },
+            "detail": {
+              "en": "Slender forearm bones accompany strongly curved finger claws.",
+              "es": "Los huesos del antebrazo son delgados y las garras de los dedos están muy curvadas."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Eoraptor lunensis",
+              "es": "Eoraptor lunensis"
+            },
+            "metric": {
+              "en": "Shorter hands relative to the arm",
+              "es": "Manos más cortas en relación con el brazo"
+            },
+            "detail": {
+              "en": "More robust forearm bones accompany less curved claws and an inward-turning thumb claw.",
+              "es": "Los huesos del antebrazo son más robustos, las garras menos curvadas y la garra del pulgar apunta hacia dentro."
+            },
+            "evidenceLevel": "observed"
+          }
+        ]
+      },
+      {
+        "id": "reconstructing-eodromaeus",
+        "title": {
+          "en": "How much of the animal survives?",
+          "es": "¿Cuánto del animal se conserva?"
+        },
+        "shortTitle": {
+          "en": "Skeletons",
+          "es": "Esqueletos"
+        },
+        "summary": {
+          "en": "Eodromaeus carried a small head on a slender neck, with a long succession of vertebrae extending behind its hips. Much of that arrangement survives in one skeleton from San Juan Province. Many of its bones remained connected through burial, even as its skull flattened and came apart.\n\nA second skeleton found just metres away supplied details of the shoulders and neck. Additional specimens helped researchers restore the skull and hind limbs. Each discovery contributed a different piece to the familiar outline of this small carnivore.",
+          "es": "Eodromaeus tenía una cabeza pequeña sobre un cuello delgado, y una larga serie de vértebras que se extendía detrás de las caderas. Gran parte de esa disposición se conserva en un esqueleto de la provincia de San Juan. Muchos de sus huesos permanecieron conectados durante el enterramiento, aunque el cráneo se aplanó y se desarticuló.\n\nUn segundo esqueleto, hallado a pocos metros, aportó detalles de los hombros y el cuello. Otros especímenes ayudaron a reconstruir el cráneo y las patas traseras. Cada hallazgo sumó una pieza distinta a la silueta conocida de este pequeño carnívoro."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The holotype, PVSJ 560, is a nearly complete articulated skeleton with a flattened, disarticulated skull and gaps in the tail, limbs and shoulder girdle.",
+              "es": "El holotipo, PVSJ 560, es un esqueleto articulado casi completo, con el cráneo aplanado y desarticulado y faltantes en la cola, las extremidades y la cintura escapular."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              },
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+                "year": 2011
+              },
+              {
+                "label": "Paleobiology Database, 2026",
+                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "PVSJ 562 preserves the rear of the skull connected to much of the neck, both shoulder girdles and portions of the trunk, tail and limbs. It was found a few metres from the holotype.",
+              "es": "PVSJ 562 conserva la parte posterior del cráneo conectada con gran parte del cuello, ambas cinturas escapulares y porciones del tronco, la cola y las extremidades. Se halló a pocos metros del holotipo."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+                "year": 2011
+              },
+              {
+                "label": "Paleobiology Database, 2026",
+                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The published skeletal silhouette in figure 2A incorporates PVSJ 534, 560 and 562. The skull reconstruction combines casts of PVSJ 560 and 561 with information about the quadrate and braincase from PVSJ 562.",
+              "es": "La silueta esquelética publicada en la figura 2A incorpora PVSJ 534, 560 y 562. La reconstrucción del cráneo combina moldes de PVSJ 560 y 561 con información sobre el cuadrado y la caja craneana de PVSJ 562."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://doi.org/10.1126/science.1198467",
+                "year": 2011
+              },
+              {
+                "label": "Martinez et al., 2011",
+                "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+                "year": 2011
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "holotype-preservation",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What survived in the first skeleton?",
+              "es": "¿Qué se conservó en el primer esqueleto?"
+            },
+            "specimenLabel": {
+              "en": "PVSJ 560, holotype",
+              "es": "PVSJ 560, holotipo"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "partial",
+                "note": {
+                  "en": "Flattened and separated skull bones preserve portions of the braincase and upper jaws.",
+                  "es": "Los huesos del cráneo, aplanados y separados, conservan partes de la caja craneana y las mandíbulas superiores."
+                }
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "partial",
+                "note": {
+                  "en": "Portions of both lower jaws and tiny palatal teeth survive.",
+                  "es": "Se conservan partes de ambas mandíbulas inferiores y dientes palatinos diminutos."
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "recovered",
+                "note": {
+                  "en": "The neck vertebrae remained connected. Some neck ribs are missing.",
+                  "es": "Las vértebras del cuello permanecieron conectadas. Faltan algunas costillas cervicales."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "The trunk vertebrae remain connected.",
+                  "es": "Las vértebras del tronco permanecen conectadas."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "Several vertebrae near the base and tip are absent or incomplete.",
+                  "es": "Faltan algunas vértebras cerca de la base y la punta de la cola, o están incompletas."
+                }
+              },
+              {
+                "zone": "forelimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Both shoulder girdles and much of the right arm are missing.",
+                  "es": "Faltan ambas cinturas escapulares y gran parte del brazo derecho."
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "partial",
+                "note": {
+                  "en": "The major leg bones survive, with gaps around the ankles and feet.",
+                  "es": "Se conservan los huesos principales de las patas, con faltantes alrededor de los tobillos y los pies."
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "unknown",
+                "note": {
+                  "en": "The description provides no direct evidence of the body covering.",
+                  "es": "La descripción no aporta evidencia directa sobre la cobertura corporal."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "This inventory covers the holotype alone. Other specimens supplied additional anatomical details for the published reconstruction.",
+              "es": "Este inventario abarca únicamente el holotipo. Otros especímenes aportaron detalles anatómicos adicionales para la reconstrucción publicada."
+            }
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "The two catalogued skeletons represented here are the nearly complete holotype PVSJ 560 and the substantial partial skeleton PVSJ 562. The original description also documents additional material, including hindlimb bones from PVSJ 534 and cranial bones from PVSJ 561.",
+          "es": "Los dos esqueletos catalogados representados aquí son el holotipo casi completo PVSJ 560 y el esqueleto parcial considerable PVSJ 562. La descripción original también documenta material adicional, incluidos huesos de las extremidades posteriores de PVSJ 534 y huesos craneales de PVSJ 561."
+        },
+        "reconstructedSummary": {
+          "en": "The published skeletal silhouette draws on PVSJ 534, 560 and 562. The skull reconstruction incorporates PVSJ 560, 561 and 562. Restoring displaced bones and missing parts of the tail and extremities requires interpretation. Skin and coloration remain uncertain.",
+          "es": "La silueta esquelética publicada se basa en PVSJ 534, 560 y 562. La reconstrucción del cráneo incorpora PVSJ 560, 561 y 562. La recolocación de huesos desplazados y de partes faltantes de la cola y las extremidades requiere interpretación. La piel y la coloración siguen siendo inciertas."
+        },
+        "specimenIds": [
+          "pvsj-560",
+          "pvsj-562"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "pvsj-560",
+      "catalogNumber": "PVSJ 560",
+      "speciesSlug": "eodromaeus-murphi",
+      "repository": "Instituto y Museo de Ciencias Naturales, Universidad Nacional de San Juan",
+      "localityLabel": {
+        "en": "Ischigualasto, San Juan Province, Argentina",
+        "es": "Ischigualasto, provincia de San Juan, Argentina"
+      },
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "localityPrecision": "formation",
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "preservedMaterial": {
+        "en": "Nearly complete articulated skeleton with a flattened, disarticulated skull, much of the vertebral column, portions of the hands and substantial hindlimb material. Several tail vertebrae, both shoulder girdles and parts of the limbs are missing.",
+        "es": "Esqueleto articulado casi completo con el cráneo aplanado y desarticulado, gran parte de la columna vertebral, partes de las manos y abundante material de las extremidades posteriores. Faltan varias vértebras de la cola, ambas cinturas escapulares y partes de las extremidades."
+      },
+      "reconstructedNote": {
+        "en": "Researchers restored the skull using additional evidence from PVSJ 561 and 562. PVSJ 562 and 534 contributed further anatomical details to the published skeletal silhouette.",
+        "es": "Los investigadores reconstruyeron el cráneo con evidencia adicional de PVSJ 561 y 562. PVSJ 562 y 534 aportaron otros detalles anatómicos a la silueta esquelética publicada."
+      },
+      "revealsNote": {
+        "en": "The name-bearing skeleton preserves the arrangement of much of the backbone, the small teeth on the palate and the proportions of a lightly built early dinosaur.",
+        "es": "El esqueleto que da nombre a la especie conserva la disposición de gran parte de la columna vertebral, los pequeños dientes del paladar y las proporciones de un dinosaurio temprano de constitución ligera."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The original species description and supplementary anatomical inventory identify PVSJ 560 as the holotype and document the preserved skeleton. The supplementary measurements record a femoral length of 141 mm.",
+          "es": "La descripción original de la especie y el inventario anatómico complementario identifican PVSJ 560 como el holotipo y documentan el esqueleto conservado. Las mediciones complementarias registran una longitud femoral de 141 mm."
+        },
+        "citations": [
+          {
+            "label": "Martinez et al., 2011",
+            "url": "https://doi.org/10.1126/science.1198467",
+            "year": 2011
+          },
+          {
+            "label": "Martinez et al., 2011",
+            "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+            "year": 2011
+          },
+          {
+            "label": "Paleobiology Database, 2026",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56324&show=coords,loc,strat,ages,ref,attr",
+            "year": 2026
+          }
+        ],
+        "notes": {
+          "en": "Repeated PBDB entries for PVSJ 560 represent the same catalogued skeleton. The database supplies the shared collection location and broad Carnian age interval.",
+          "es": "Las entradas repetidas de PBDB para PVSJ 560 corresponden al mismo esqueleto catalogado. La base de datos proporciona la ubicación de recolección compartida y un intervalo amplio de edad carniana."
+        }
+      }
+    },
+    {
+      "id": "pvsj-562",
+      "catalogNumber": "PVSJ 562",
+      "speciesSlug": "eodromaeus-murphi",
+      "repository": "Instituto y Museo de Ciencias Naturales, Universidad Nacional de San Juan",
+      "localityLabel": {
+        "en": "Ischigualasto, San Juan Province, Argentina",
+        "es": "Ischigualasto, provincia de San Juan, Argentina"
+      },
+      "formation": "Ischigualasto",
+      "ageRangeMa": [
+        237,
+        227.3
+      ],
+      "localityPrecision": "formation",
+      "coordinatesLonLat": [
+        -67.936,
+        -30.068
+      ],
+      "preservedMaterial": {
+        "en": "Partial skeleton preserving the back of the skull attached to a series of neck vertebrae, several trunk and tail vertebrae, both shoulder girdles, part of the left arm, pelvic elements, leg bones and portions of the feet.",
+        "es": "Esqueleto parcial que conserva la parte posterior del cráneo unida a una serie de vértebras del cuello, varias vértebras del tronco y la cola, ambas cinturas escapulares, parte del brazo izquierdo, elementos de la pelvis, huesos de las patas y partes de los pies."
+      },
+      "reconstructedNote": {
+        "en": "The incomplete skull, hands, feet and vertebral column limit an independent whole-body reconstruction. Its preserved bones complement the missing regions of PVSJ 560.",
+        "es": "El cráneo, las manos, los pies y la columna vertebral incompletos limitan una reconstrucción independiente de todo el cuerpo. Sus huesos conservados complementan las regiones faltantes de PVSJ 560."
+      },
+      "revealsNote": {
+        "en": "This individual preserves shoulder anatomy absent from the holotype and provides a direct comparison between a 160 mm thighbone and a 165 mm shinbone.",
+        "es": "Este individuo conserva la anatomía de los hombros, ausente en el holotipo, y permite comparar directamente un fémur de 160 mm con una tibia de 165 mm."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The supplementary inventory and measurement table document the referred skeleton and its limb dimensions. Griffin independently describes lower-leg anatomy in Eodromaeus in comparisons with other early dinosaurs.",
+          "es": "El inventario complementario y la tabla de mediciones documentan el esqueleto referido y las dimensiones de sus extremidades. Griffin describe de forma independiente la anatomía de la parte inferior de las patas de Eodromaeus en comparaciones con otros dinosaurios tempranos."
+        },
+        "citations": [
+          {
+            "label": "Martinez et al., 2011",
+            "url": "https://doi.org/10.1126/science.1198467",
+            "year": 2011
+          },
+          {
+            "label": "Martinez et al., 2011",
+            "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+            "year": 2011
+          },
+          {
+            "label": "Griffin, 2019",
+            "url": "https://doi.org/10.1017/jpa.2019.13",
+            "year": 2019
+          },
+          {
+            "label": "Paleobiology Database, 2026",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=56325&show=coords,loc,strat,ages,ref,attr",
+            "year": 2026
+          }
+        ],
+        "notes": {
+          "en": "Multiple PBDB records refer to this catalog number. Its larger dimensions relative to the holotype do not independently establish an age difference.",
+          "es": "Varios registros de PBDB corresponden a este número de catálogo. Sus dimensiones mayores en relación con el holotipo no demuestran por sí solas una diferencia de edad."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "eodromaeus-murphi-paleoart",
+      "kind": "paleoart",
+      "src": "/media/species/eodromaeus-murphi.webp",
+      "alt": {
+        "en": "Eodromaeus murphi running right across a sunlit pale sandy Late Triassic wash bordered by low volcanic-tuff banks and small seed-ferns.",
+        "es": "Eodromaeus murphi corriendo hacia la derecha sobre un cauce arenoso soleado del Triásico Tardío con bancos bajos de toba volcánica y pequeños helechos con semilla."
+      },
+      "aspectHint": "landscape",
+      "caption": {
+        "en": "The scene preserves the running stride, open toothed jaws, long grasping hands, and mottled russet hide in a dry Ischigualasto sandy wash.",
+        "es": "La escena conserva la carrera, las mandíbulas abiertas con dientes, las manos largas y el pelaje moteado pardo rojizo en un cauce seco de Ischigualasto."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Evofera",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi_(2).jpg",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Original paleoart by Ezequielvera · Eodromaeus murphi (2).jpg (CC BY-SA 4.0). Anatomical fixes by FunkMonk.",
+          "es": "Paleoarte original de Ezequielvera · Eodromaeus murphi (2).jpg (CC BY-SA 4.0). Correcciones anatómicas de FunkMonk."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "Evofera used AI (Codex) to repaint the animal and place it in a sunlit Ischigualasto dry-season wash. The source is shown in WebP. CC BY-SA 4.0 covers Evofera’s copyrightable contributions, if any.",
+          "es": "Evofera usó IA (Codex) para reinterpretar el animal y situarlo en un cauce seco y soleado de Ischigualasto. El original se presenta en WebP. CC BY-SA 4.0 cubre las aportaciones de Evofera que puedan estar protegidas por derechos de autor."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The pose and proportions follow Ezequielvera’s drawing as revised by FunkMonk. The dry alluvial wash and seed-fern vegetation draw on the Carnian Ischigualasto Formation. The adaptation has not been independently peer-reviewed.",
+          "es": "La postura y las proporciones siguen el dibujo de Ezequielvera revisado por FunkMonk. El cauce aluvial seco y los helechos con semilla se inspiran en la Formación Ischigualasto del Carniense. La adaptación no se ha revisado por pares de forma independiente."
+        },
+        "citations": [
+          {
+            "label": "Ezequielvera · Eodromaeus murphi (2).jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:Eodromaeus_murphi_(2).jpg"
+          }
+        ],
+        "notes": {
+          "en": "Skin texture, speckling, and coloration are artistic inferences. Because the small animal fills most of the frame, its ~1.2 m total size is clearer alongside the species profile than from the landscape alone.",
+          "es": "La textura de la piel, el moteado y la coloración son inferencias artísticas. Como el animal ocupa gran parte del encuadre, su tamaño aproximado de 1,2 m se aprecia mejor en la ficha que solo por el paisaje."
+        }
+      },
+      "paleoartSource": {
+        "src": "/media/originals/eodromaeus-murphi.webp",
+        "alt": {
+          "en": "Eodromaeus murphi running right with open toothed jaws, long grasping hands, and a raised right foot kicking pebbles.",
+          "es": "Eodromaeus murphi corriendo hacia la derecha con mandíbulas abiertas, manos largas y pata derecha levantada levantando piedrecillas."
+        },
+        "artist": "Ezequielvera",
+        "title": "Eodromaeus murphi (2).jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "styleSourceUrl": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+      }
+    },
+    {
+      "id": "eodromaeus-murphi-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/eodromaeus-murphi.webp",
+      "alt": {
+        "en": "Running side profile of Eodromaeus murphi.",
+        "es": "Perfil lateral corriendo de Eodromaeus murphi."
+      },
+      "aspectHint": "landscape",
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creator": "Conty",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png",
+        "attributionRequired": true,
+        "attributionText": {
+          "en": "Conty via Wikimedia Commons (CC BY 3.0).",
+          "es": "Conty vía Wikimedia Commons (CC BY 3.0)."
+        },
+        "derivativesPermitted": true,
+        "rightsNotes": {
+          "en": "White background converted to transparency and exported as lossless WebP; recolored and mirrored to face left for comparison.",
+          "es": "Fondo blanco convertido en transparente y exportado como WebP sin pérdida; se cambió el color y se reflejó para mirar a la izquierda en las comparaciones."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Reconstructed outline of Eodromaeus murphi. Posture and soft tissue are interpretive.",
+          "es": "Perfil reconstruido de Eodromaeus murphi. La postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Conty · Eodromaeus silhouette 01.png",
+            "url": "https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png"
+          },
+          {
+            "label": "Maurissauro (Eodromaeus murphi skeletal)",
+            "url": "https://www.deviantart.com/maurissauro/art/Eodromaeus-murphi-840797450",
+            "year": 2020
+          },
+          {
+            "label": "Martínez et al., 2011 (SOM)",
+            "url": "https://d3qi0qp55mx5f5.cloudfront.net/paulsereno/i/docs/11-SCI-Eodromaeus-SOM.pdf?mtime=1591808107",
+            "year": 2011
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/eodromaeus-murphi"
+}

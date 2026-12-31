@@ -3,8 +3,8 @@ import type { LocalizedText } from '@/lib/schemas/science';
 // Horizontal projections, rounded to 0.1 m from the reference scale bars.
 // Neither axial body lengths nor standing heights. See docs/illustrations.md.
 interface Profile {
-  // Reviewed SVG bytes with CRLF normalized to LF.
-  svgSha256: string;
+  // Reviewed SVG bytes (CRLF normalized to LF) or raw WebP bytes.
+  sha256: string;
   span: number;
   reference: { url: string; credit: string };
   note: LocalizedText;
@@ -18,8 +18,44 @@ function hartman(path: string) {
 }
 
 export const profiles: Readonly<Partial<Record<string, Profile>>> = {
+  'ceratosaurus-nasicornis': {
+    sha256: '1308682a1bf431ee72d5358e2cf899b4a4ae541bfc21ba0b28e0b70845268348',
+    span: 5.5, bounds: [0, 1999, 727, 728],
+    reference: {
+      url: 'https://www.deviantart.com/randomdinos/art/Ceratosaurus-nasicornis-skeletal-reconstruction.-879213641',
+      credit: 'randomdinos',
+    },
+    note: {
+      en: 'Scaled to the holotype USNM 4735 (613 mm femur, Sombathy et al., 2025) from randomdinos’s reconstruction of UMNH 5278 (760 mm femur). The silhouette has a slightly taller torso and downward-curved tail tip.',
+      es: 'Escalado al holotipo USNM 4735 (fémur de 613 mm, Sombathy et al., 2025) a partir de la reconstrucción de randomdinos de UMNH 5278 (fémur de 760 mm). La silueta tiene un torso algo más alto y la punta de la cola curvada hacia abajo.',
+    },
+  },
+  'pachycephalosaurus-wyomingensis': {
+    sha256: '5f5a3b4cead518c51985d5eade130bf57ea44b53f7a282d7743e073ad2282ec0',
+    span: 4.6, bounds: [7, 1992, 631, 639],
+    reference: {
+      url: 'https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png',
+      credit: 'Megaraptor-The-Allo',
+    },
+    note: {
+      en: 'Estimated from the 1 m gridlines in Megaraptor-The-Allo’s chart (cross-checked against Matt Martyniuk’s ~5 m AMNH 1696 scale chart). Complete postcranial skeletons are unknown, so total body length remains interpretive.',
+      es: 'Estimado a partir de la cuadrícula de 1 m del gráfico de Megaraptor-The-Allo (contrastado con el gráfico de ~5 m de AMNH 1696 de Matt Martyniuk). No se conocen esqueletos poscraneales completos, por lo que la longitud total sigue siendo interpretativa.',
+    },
+  },
+  'eodromaeus-murphi': {
+    sha256: '6369b132b6a38dee85096ff7dafae1e2ba2e564b80a8d146c572f9b51e2240ff',
+    span: 1.6, bounds: [27, 1959, 810, 828], mirror: true,
+    reference: {
+      url: 'https://www.deviantart.com/maurissauro/art/Eodromaeus-murphi-840797450',
+      credit: 'Maurissauro',
+    },
+    note: {
+      en: 'Estimated from the 20 cm scale bar in Maurissauro’s skeletal reconstruction (cross-checked with Martínez et al., 2011: 12 cm skull, 16 cm femur in PVSJ 562). Curved neck and tail shorten the horizontal span relative to the 1.77 m axial length.',
+      es: 'Estimado con la barra de escala de 20 cm de la reconstrucción esquelética de Maurissauro (contrastado con Martínez et al., 2011: cráneo de 12 cm, fémur de 16 cm en PVSJ 562). El cuello y la cola curvados reducen la distancia horizontal frente a la longitud axial de 1,77 m.',
+    },
+  },
   'diplodocus-carnegii': {
-    svgSha256: '1efeea9f3cb381fea8c9ba85db6b4dcadef94025100b20bbae82d8d6c96bbc66',
+    sha256: '1efeea9f3cb381fea8c9ba85db6b4dcadef94025100b20bbae82d8d6c96bbc66',
     span: 24.9, bounds: [4, 1995, 388, 390],
     reference: {
       url: 'https://svpow.com/papers-by-sv-powsketeers/taylor-et-al-2025-on-the-composition-on-the-carnegie-diplodocus/#attachment_23576',
@@ -31,7 +67,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'eoraptor-lunensis': {
-    svgSha256: 'b45e51b674021eaa701e5ff367339d2c08954ec5115d8cf993de292cc38d83f4',
+    sha256: 'b45e51b674021eaa701e5ff367339d2c08954ec5115d8cf993de292cc38d83f4',
     span: 1.3, bounds: [16, 1988, 547, 561],
     reference: hartman('sauropods-and-kin/eoraptor-lunensis'),
     note: {
@@ -40,7 +76,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'herrerasaurus-ischigualastensis': {
-    svgSha256: 'a98c2030c7bd8b55b158e32cc79fb97cadefce0f43866d5f452ef05b92985ca6',
+    sha256: 'a98c2030c7bd8b55b158e32cc79fb97cadefce0f43866d5f452ef05b92985ca6',
     span: 5.6, bounds: [2, 1998, 625, 626],
     reference: hartman('theropods/herrerasaurus-ischigualastensis'),
     note: {
@@ -49,7 +85,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'tyrannosaurus-rex': {
-    svgSha256: '5a29379b4adc289690e62b0c2a0d73f05f89fc7b72192aa1e07599bc4aecbe5a',
+    sha256: '5a29379b4adc289690e62b0c2a0d73f05f89fc7b72192aa1e07599bc4aecbe5a',
     span: 11.7, bounds: [0, 1998, 641, 643],
     reference: hartman('theropods/tyrannosaurus-rex/sue'),
     note: {
@@ -58,7 +94,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'triceratops-horridus': {
-    svgSha256: '3bf2a6fab11e2e940f2e3d96f0ae67243d8b6cdb5c41481037dfb6814dc2c934',
+    sha256: '3bf2a6fab11e2e940f2e3d96f0ae67243d8b6cdb5c41481037dfb6814dc2c934',
     span: 8, bounds: [2, 1999, 840, 841],
     reference: hartman('ornithischians/triceratops-horridus'),
     note: {
@@ -67,7 +103,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'edmontosaurus-annectens': {
-    svgSha256: '1b7541884a490671f810e1c8eddb6e0fefb0bcc27ec1dc541ccbb88be2d7b28b',
+    sha256: '1b7541884a490671f810e1c8eddb6e0fefb0bcc27ec1dc541ccbb88be2d7b28b',
     span: 12.1, bounds: [1, 1998, 665, 666],
     reference: hartman('ornithischians/edmontosaurus-annectens'),
     note: {
@@ -76,7 +112,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'ankylosaurus-magniventris': {
-    svgSha256: '07d1d1e06018ea6d5907b0ff977f432b33e587de7b766fa87bf886b4811232ec',
+    sha256: '07d1d1e06018ea6d5907b0ff977f432b33e587de7b766fa87bf886b4811232ec',
     span: 6.5, bounds: [0, 1999, 580, 581],
     reference: hartman('ornithischians/ankylosaurus-magniventris'),
     note: {
@@ -85,7 +121,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'allosaurus-fragilis': {
-    svgSha256: 'efc60a2128acc0bf99044cd82f51fb5a84a34f61c14a183df8cafd0684be5f64',
+    sha256: 'efc60a2128acc0bf99044cd82f51fb5a84a34f61c14a183df8cafd0684be5f64',
     span: 8.1, bounds: [0, 1999, 643, 645], mirror: true,
     reference: hartman('theropods/allosaurus-fragilis'),
     note: {
@@ -94,7 +130,7 @@ export const profiles: Readonly<Partial<Record<string, Profile>>> = {
     },
   },
   'stegosaurus-stenops': {
-    svgSha256: '73b9e15a733299656b0e112948cb315e19a5b1869e87bd0ed7d03a5b6e48584b',
+    sha256: '73b9e15a733299656b0e112948cb315e19a5b1869e87bd0ed7d03a5b6e48584b',
     span: 6, bounds: [6, 1998, 810, 817],
     reference: hartman('ornithischians/stegosaurus-stenops'),
     note: {
