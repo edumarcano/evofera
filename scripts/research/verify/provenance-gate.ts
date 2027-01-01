@@ -72,6 +72,16 @@ function isAccessBlockedStatus(status: number | null | undefined): boolean {
   return status === 401 || status === 402 || status === 403 || status === 451;
 }
 
+const DISALLOWED_MIRROR_HOST_RE = /(?:^|\.)(?:researchgate\.net|academia\.edu)$/i;
+
+function isDisallowedMirrorUrl(rawUrl: string): boolean {
+  try {
+    return DISALLOWED_MIRROR_HOST_RE.test(new URL(rawUrl.trim()).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 function schemeAgnosticUrlKey(rawUrl: string): string {
   try {
     const parsed = new URL(rawUrl.trim());
@@ -378,6 +388,9 @@ export function runProvenanceGate(
         if (!isValidPersistentHttpsUrl(rawUrl)) {
           citationOk = false;
           failureReason = `Citation URL "${rawUrl}" at ${cit.location} must be a persistent https:// URL.`;
+        } else if (isDisallowedMirrorUrl(rawUrl) && !(extractedDoi && resolvedDoiSet.has(extractedDoi.toLowerCase()))) {
+          citationOk = false;
+          failureReason = `Citation URL "${rawUrl}" at ${cit.location} uses a bot-gated mirror host (researchgate.net / academia.edu). Replace it with a persistent https://doi.org/<doi>, Europe PMC, PMC, repository, publisher, or PBDB URL.`;
         } else {
           const primaryCheck = primaryCheckByUrl.get(normalizeUrlForMatch(rawUrl));
           if (primaryCheck && !primaryCheck.resolved) {

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "torvosaurus-tanneri",
+  "generatedAt": "2027-01-01T01:33:44.593Z",
+  "sources": [
+    {
+      "id": "doi-10-1371-journal-pone-0088905",
+      "title": "Torvosaurus gurneyi n. sp., the Largest Terrestrial Predator from Europe, and a Proposed Terminology of the Maxilla Anatomy in Nonavian Theropods",
+      "url": "https://doi.org/10.1371/journal.pone.0088905",
+      "doi": "10.1371/journal.pone.0088905",
+      "year": 2014,
+      "authors": [
+        "Hendrickx",
+        "Mateus"
+      ],
+      "citationLabel": "Hendrickx and Mateus, 2014",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+      "extractedCharCount": 119407,
+      "cacheRelativePath": "europepmc/3d7f3f227b3ac751e06f8cd9d6f3d842.json",
+      "retrievedAt": "2027-01-01T01:33:44.584Z"
+    },
+    {
+      "id": "doi-10-1080-08912963-2013-853056",
+      "title": "A new specimen of<i>Torvosaurus tanneri</i>originally collected by Elmer Riggs",
+      "url": "https://doi.org/10.1080/08912963.2013.853056",
+      "doi": "10.1080/08912963.2013.853056",
+      "year": 2013,
+      "authors": [
+        "Hanson",
+        "Makovicky"
+      ],
+      "citationLabel": "Hanson and Makovicky, 2013",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "ac42d5cf7a8afccae4ddd5df89325c831c28e58bea5f8811a7d52df2bba3a473",
+      "extractedCharCount": 861,
+      "cacheRelativePath": "openalex/c9c39756627944e389f63ac7f71429a8.json",
+      "retrievedAt": "2027-01-01T01:33:44.565Z"
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0233115",
+      "title": "High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem",
+      "url": "https://doi.org/10.1371/journal.pone.0233115",
+      "doi": "10.1371/journal.pone.0233115",
+      "year": 2020,
+      "authors": [
+        "Drumheller",
+        "McHugh",
+        "Kane",
+        "Riedel",
+        "D’Amore"
+      ],
+      "citationLabel": "Drumheller et al., 2020",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939",
+      "extractedCharCount": 39747,
+      "cacheRelativePath": "europepmc/f205c07f8c89cd717def29b1fe8ed41b.json",
+      "retrievedAt": "2027-01-01T01:33:44.588Z"
+    },
+    {
+      "id": "mateus-et-al-2006",
+      "title": "Mateus et al., 2006",
+      "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "d37ed53c16e085a08d539db1bf24244311c7cdee5d3fa826bebbed4b58b259c0",
+      "extractedCharCount": 27695,
+      "cacheRelativePath": "primary/15ae44cfe2b9c3a75cb6ce985a7bfc9b.json",
+      "retrievedAt": "2027-01-01T01:33:44.562Z"
+    },
+    {
+      "id": "mateus-2006",
+      "title": "Mateus, 2006",
+      "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_-_2006_-_late_jurassic_dinosaurs_from_the_morrison_formation_usa_the_lourinha_and_alcobaca_formations_portugal_and_the_tendaguru_beds_tanzania_a_comparison.pdf",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "cb23dc88827abd546a851837fe3342b5f5ada224e32d9fbfcc266703fcdc399f",
+      "extractedCharCount": 49593,
+      "cacheRelativePath": "primary/47d9de5b4a1edaad6c3f685dd0bd080e.json",
+      "retrievedAt": "2027-01-01T01:33:44.563Z"
+    },
+    {
+      "id": "paleobiology-database-specimen-79452",
+      "title": "Paleobiology Database, specimen 79452",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "2c8ed825d6e5bcc8aca7423a9107acb0396be1ee8cfd231b476f0264c8f7e3a2",
+      "extractedCharCount": 339,
+      "cacheRelativePath": "primary/88d6a88b00e7e5d330c69b45021efa15.json",
+      "retrievedAt": "2027-01-01T01:33:44.563Z"
+    },
+    {
+      "id": "paleobiology-database-occurrence-491435",
+      "title": "Paleobiology Database, occurrence 491435",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=491435&show=coords,loc,strat,ages,ref",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "92bfc63efe42f2cf4e0770ad67a61d366fbcaad56caabdabd7b1b44428cb62c6",
+      "extractedCharCount": 532,
+      "cacheRelativePath": "primary/12e771fe17f32ed36e973ce3a3e4e914.json",
+      "retrievedAt": "2027-01-01T01:33:44.563Z"
+    },
+    {
+      "id": "counter-oa-abelisauridae-dinosauria-theropoda-from-the-late-jura",
+      "title": "Abelisauridae (Dinosauria: Theropoda) from the Late Jurassic of Portugal and dentition-based phylogeny as a contribution for the identification of isolated theropod teeth",
+      "url": "https://doi.org/10.11646/zootaxa.3759.1.1",
+      "doi": "10.11646/zootaxa.3759.1.1",
+      "year": 2014,
+      "authors": [
+        "Hendrickx",
+        "Mateus"
+      ],
+      "citationLabel": "Hendrickx and Mateus, 2014",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5c4a2cc6ca7a3a185bf43f20b61ab2ef375d3dd69c9945a1b5192132a8cd5612",
+      "extractedCharCount": 2000,
+      "cacheRelativePath": "openalex/e5d135f450ccce7b8218b39519390ccb.json",
+      "retrievedAt": "2027-01-01T01:33:44.567Z"
+    },
+    {
+      "id": "counter-epmc-high-frequencies-of-theropod-bite-marks-provide-evi",
+      "title": "High frequencies of theropod bite marks provide evidence for feeding, scavenging, and possible cannibalism in a stressed Late Jurassic ecosystem.",
+      "url": "https://europepmc.org/article/PMC/PMC7252595",
+      "doi": "10.1371/journal.pone.0233115",
+      "year": 2020,
+      "authors": [
+        "Drumheller",
+        "McHugh",
+        "Kane",
+        "Riedel",
+        "D'Amore"
+      ],
+      "citationLabel": "Drumheller et al., 2020",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939",
+      "extractedCharCount": 39747,
+      "cacheRelativePath": "europepmc/f205c07f8c89cd717def29b1fe8ed41b.json",
+      "retrievedAt": "2027-01-01T01:33:44.593Z"
+    }
+  ]
+}

@@ -21,10 +21,77 @@ const diplodocus = '8c5df8250778d2a01527382b9e463757ac40d67f68748b82e7debab49ffe
 const eodromaeus = '992f46340d917c66abcc2e97cc2cd6843dab26342606a56503baf43e9939b0a5';
 const stegosaurus = '8d4ea604483ec041f1f3c4731b3859fe0026dd8f183c5047067f13591b8e98c5';
 const eoraptor = 'ae1bfe9726936d7cdc47ca78eaa7bc6f0e77e42cc48d3557604fc52f7f736556';
+const dryosaurus = 'db8bdbe295d825710d443eff9f500cbb35483637b4fcc1823edc8935fa162361';
+const thescelosaurus = '4e7db4cd677ed34e557d570d862c2e719efa27faadf35549763c7b0f621c8b25';
 
 // References below identify the bundle citations and specimen checks in each
 // species' verification-report.json. Some reports describe an earlier draft.
 const reviews: Partial<Record<string, { decision: Decision; title: Required<LocalizedText> }>> = {
+  // Carpenter & Galton (2018) and PBDB 18916 support Quarry 5, Como Bluff
+  // (Carbon County border, Wyoming); rounded point [-106.079, 41.879].
+  'ypm-1876': {
+    decision: { kind: 'reference', precision: 'county', digest: dryosaurus },
+    title: { en: 'Holotype partial skeleton', es: 'Esqueleto parcial holotipo' },
+  },
+  // No public coordinates supplied for ACM 12370.
+  'acm-12370': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred partial skeleton', es: 'Esqueleto parcial referido' },
+  },
+  // Boyd (2014) and PBDB 18697 support Doegie Creek, Niobrara County, Wyoming;
+  // rounded point [-104.571, 43.272].
+  'usnm-7757': {
+    decision: { kind: 'reference', precision: 'county', digest: thescelosaurus },
+    title: { en: 'Holotype postcranial skeleton', es: 'Esqueleto poscraneal holotipo' },
+  },
+  'usnm-7758': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred partial skeleton', es: 'Esqueleto parcial referido' },
+  },
+  'ncsm-15728': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Skull and skeleton (“Willo”)', es: 'Cráneo y esqueleto («Willo»)' },
+  },
+  'cm-78000': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Holotype partial skeleton', es: 'Esqueleto parcial holotipo' },
+  },
+  'cm-78001': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Paratype partial skeleton', es: 'Esqueleto parcial paratipo' },
+  },
+  'mrf-319': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred partial skeleton', es: 'Esqueleto parcial referido' },
+  },
+  'fmnh-pr-2296': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred limb bones', es: 'Huesos referidos de las extremidades' },
+  },
+  'cm-3018': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Holotype skeleton', es: 'Esqueleto holotipo' },
+  },
+  'cm-11162': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred skull', es: 'Cráneo referido' },
+  },
+  'cm-11338': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Juvenile skeleton', es: 'Esqueleto juvenil' },
+  },
+  'byuvp-2002': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Holotype forelimb elements', es: 'Elementos holotipo de las extremidades anteriores' },
+  },
+  'byuvp-9122': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred upper jaw', es: 'Maxilar superior referido' },
+  },
+  'fmnh-pr-3060': {
+    decision: { kind: 'unmapped' },
+    title: { en: 'Referred partial specimen', es: 'Espécimen parcial referido' },
+  },
   // Smithsonian, Sombathy Table 2, and PBDB 78829–78833 support Garden Park,
   // Fremont County. Coordinates [-105.224701, 38.539501] round cleanly.
   'usnm-4735': {

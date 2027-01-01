@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "apatosaurus-louisae",
+  "generatedAt": "2027-01-01T01:23:06.134Z",
+  "sources": [
+    {
+      "id": "doi-10-7717-peerj-857",
+      "title": "A specimen-level phylogenetic analysis and taxonomic revision of Diplodocidae (Dinosauria, Sauropoda)",
+      "url": "https://doi.org/10.7717/peerj.857",
+      "doi": "10.7717/peerj.857",
+      "year": 2015,
+      "authors": [
+        "Tschopp",
+        "Mateus",
+        "Benson"
+      ],
+      "citationLabel": "Tschopp et al., 2015",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/c8fd278d73e746438480f6dc772c68e0.json",
+      "retrievedAt": "2027-01-01T01:23:06.084Z"
+    },
+    {
+      "id": "doi-10-5962-p-234849",
+      "title": "Osteology of Apatosaurus with special reference to specimens in the Carnegie Museum",
+      "url": "https://doi.org/10.5962/p.234849",
+      "doi": "10.5962/p.234849",
+      "year": 1936,
+      "authors": [
+        "Gilmore"
+      ],
+      "citationLabel": "Gilmore, 1936",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "d0391f3de9a749c1d4d4b336b60a6a64b90f0de1a051bd4d0cd5553a634c38b4",
+      "extractedCharCount": 83,
+      "cacheRelativePath": "openalex/5d8ef0a4461a3bc0b4e575b397c4bddb.json",
+      "retrievedAt": "2027-01-01T01:23:06.039Z"
+    },
+    {
+      "id": "doi-10-1371-journal-pone-0078213",
+      "title": "Caudal Pneumaticity and Pneumatic Hiatuses in the Sauropod Dinosaurs Giraffatitan and Apatosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0078213",
+      "doi": "10.1371/journal.pone.0078213",
+      "year": 2013,
+      "authors": [
+        "Wedel",
+        "Taylor"
+      ],
+      "citationLabel": "Wedel and Taylor, 2013",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "8963a4032142d3279598a9494610cfe8a74328cf826319b95134646575eab4ee",
+      "extractedCharCount": 61667,
+      "cacheRelativePath": "europepmc/bb539021c99210fdf40da7f7ad7c58a0.json",
+      "retrievedAt": "2027-01-01T01:23:06.092Z"
+    },
+    {
+      "id": "doi-10-5962-p-228587",
+      "title": "Skull and relationships of the Upper Jurassic sauropod Apatosaurus (Reptilia, Saurischia)",
+      "url": "https://doi.org/10.5962/p.228587",
+      "doi": "10.5962/p.228587",
+      "year": 1978,
+      "authors": [
+        "Berman",
+        "McIntosh"
+      ],
+      "citationLabel": "Berman and McIntosh, 1978",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "contentSha256": "a2c760fe9b006b7364c9ac4b31662e04ab5b4c439dbdad59f25602155bf17205",
+      "extractedCharCount": 218,
+      "cacheRelativePath": "primary/a2cd06c1a2f98cec5c914538b106b958.json",
+      "retrievedAt": "2027-01-01T01:23:06.093Z"
+    },
+    {
+      "id": "doi-10-1017-s2475262200009436",
+      "title": "The Recapitation of<i>Apatosaurus</i>",
+      "url": "https://doi.org/10.1017/s2475262200009436",
+      "doi": "10.1017/s2475262200009436",
+      "year": 1994,
+      "authors": [
+        "Berman",
+        "McIntosh"
+      ],
+      "citationLabel": "Berman and McIntosh, 1994",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053",
+      "extractedCharCount": 731,
+      "cacheRelativePath": "openalex/aa856c7ac271668417aaf6d1d9b360fa.json",
+      "retrievedAt": "2027-01-01T01:23:06.043Z"
+    },
+    {
+      "id": "doi-10-59350-f02yv-ztk59",
+      "title": "What a cervical vertebra of an 800m sauropod would look like",
+      "url": "https://doi.org/10.59350/f02yv-ztk59",
+      "doi": "10.59350/f02yv-ztk59",
+      "year": 2021,
+      "authors": [
+        "Taylor"
+      ],
+      "citationLabel": "Taylor, 2021",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9",
+      "extractedCharCount": 222,
+      "cacheRelativePath": "openalex/bb89e9d51d3b50c2a1983cfd4070950c.json",
+      "retrievedAt": "2027-01-01T01:23:06.043Z"
+    },
+    {
+      "id": "doi-10-7717-peerj-12810",
+      "title": "Almost all known sauropod necks are incomplete and distorted",
+      "url": "https://doi.org/10.7717/peerj.12810",
+      "doi": "10.7717/peerj.12810",
+      "year": 2022,
+      "authors": [
+        "Taylor"
+      ],
+      "citationLabel": "Taylor, 2022",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+      "extractedCharCount": 71338,
+      "cacheRelativePath": "europepmc/fd5848b25d0ac90e9a36e1cf03fee5cc.json",
+      "retrievedAt": "2027-01-01T01:23:06.099Z"
+    },
+    {
+      "id": "doi-10-1098-rsos-210377",
+      "title": "Anatomy and systematics of the diplodocoid<i>Amphicoelias altus</i>supports high sauropod dinosaur diversity in the Upper Jurassic Morrison Formation of the USA",
+      "url": "https://doi.org/10.1098/rsos.210377",
+      "doi": "10.1098/rsos.210377",
+      "year": 2021,
+      "authors": [
+        "Mannion",
+        "Tschopp",
+        "Whitlock"
+      ],
+      "citationLabel": "Mannion et al., 2021",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/2488b999f0a61571128ad9718273ae0c.json",
+      "retrievedAt": "2027-01-01T01:23:06.112Z"
+    },
+    {
+      "id": "doi-10-7717-peerj-20945",
+      "title": "<i>Bicharracosaurus dionidei,</i>\n gen. et sp. nov., a new macronarian (Dinosauria, Sauropoda) from the Late Jurassic Cañadón Calcáreo Formation of Argentina and the problematic early evolution of macronarians",
+      "url": "https://doi.org/10.7717/peerj.20945",
+      "doi": "10.7717/peerj.20945",
+      "year": 2026,
+      "authors": [
+        "Reutter",
+        "Carballido",
+        "Windholz",
+        "Pol",
+        "Rauhut"
+      ],
+      "citationLabel": "Reutter et al., 2026",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "c461b9719983d3f5d9de6a1fede96ac6fc5ac2c92ec2517e57f49ec5baa6d75b",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/4e8d60fbdc27041c580ec43c49f1e234.json",
+      "retrievedAt": "2027-01-01T01:23:06.127Z"
+    },
+    {
+      "id": "wedel-and-sanders-2002",
+      "title": "Wedel and Sanders, 2002",
+      "url": "https://sauroposeidon.wordpress.com/wp-content/uploads/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "contentSha256": "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+      "extractedCharCount": 25678,
+      "cacheRelativePath": "primary/d973063b5b0bb0ce9ead461dbcfa48cd.json",
+      "retrievedAt": "2027-01-01T01:23:06.032Z"
+    },
+    {
+      "id": "paleobiology-database-150311",
+      "title": "Paleobiology Database, 150311",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=150311&show=coords,loc,strat,ages,ref",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "e1759312e0419158cfcf5e9df98fdbfa956b1f2a0b248fbf025fff7884fa45f3",
+      "extractedCharCount": 453,
+      "cacheRelativePath": "primary/cee13e399f09cff36af7e3d3a799b0b5.json",
+      "retrievedAt": "2027-01-01T01:23:06.032Z"
+    },
+    {
+      "id": "paleobiology-database-474524",
+      "title": "Paleobiology Database, 474524",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=474524&show=coords,loc,strat,ages,ref",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "2210122948b54728e9f25499f65dd003b831063757c589e3ae4da862e98b28d1",
+      "extractedCharCount": 418,
+      "cacheRelativePath": "primary/6a4f138d113fc478ce0ec35664a56685.json",
+      "retrievedAt": "2027-01-01T01:23:06.032Z"
+    },
+    {
+      "id": "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod",
+      "title": "The skull and neck of a new flagellicaudatan sauropod from the Morrison Formation and its implication for the evolution and ontogeny of diplodocid dinosaurs",
+      "url": "https://doi.org/10.1080/14772019.2012.746589",
+      "doi": "10.1080/14772019.2012.746589",
+      "year": 2012,
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "82ffc69a34e00cc17bd6964476808682037a35d2b2b68172468d66b8176c621c",
+      "extractedCharCount": 2000,
+      "cacheRelativePath": "openalex/6e35b314fef4b10a7c8c8a9cf812640b.json",
+      "retrievedAt": "2027-01-01T01:23:06.050Z"
+    },
+    {
+      "id": "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo",
+      "title": "A new multi-faceted framework for deciphering diplodocid ontogeny",
+      "url": "https://doi.org/10.26879/674",
+      "doi": "10.26879/674",
+      "year": 2017,
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "29ccaa0739788be97c309af3c7bbea1591874d788b07ed25c8e36b11e69210e5",
+      "extractedCharCount": 1999,
+      "cacheRelativePath": "openalex/6e35b314fef4b10a7c8c8a9cf812640b.json",
+      "retrievedAt": "2027-01-01T01:23:06.050Z"
+    },
+    {
+      "id": "counter-oa-the-evolution-of-manus-shape-in-sauropod-dinosaurs-im",
+      "title": "The evolution of manus shape in sauropod dinosaurs: implications for functional morphology, forelimb orientation, and phylogeny",
+      "url": "https://doi.org/10.1671/a1108",
+      "doi": "10.1671/a1108",
+      "year": 2003,
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "558fa94be50592b37f34ca35dd6ec640de58f7dbd40f89c4eb0dd874c346a579",
+      "extractedCharCount": 1763,
+      "cacheRelativePath": "openalex/6e35b314fef4b10a7c8c8a9cf812640b.json",
+      "retrievedAt": "2027-01-01T01:23:06.050Z"
+    },
+    {
+      "id": "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-",
+      "title": "Almost all known sauropod necks are incomplete and distorted.",
+      "url": "https://europepmc.org/article/PMC/PMC8793732",
+      "doi": "10.7717/peerj.12810",
+      "year": 2022,
+      "authors": [
+        "Taylor"
+      ],
+      "citationLabel": "Taylor, 2022",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+      "extractedCharCount": 71338,
+      "cacheRelativePath": "europepmc/fd5848b25d0ac90e9a36e1cf03fee5cc.json",
+      "retrievedAt": "2027-01-01T01:23:06.134Z"
+    }
+  ]
+}

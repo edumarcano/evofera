@@ -1,0 +1,382 @@
+{
+  "speciesSlug": "torvosaurus-tanneri",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied retrieval manifest, specimen leads, age statistics and provenance checks inspected."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied independent PBDB summary confirms seven US Morrison occurrences and the broad numerical interval."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0088905",
+      "url": "https://doi.org/10.1371/journal.pone.0088905",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied excerpts and independently retrieved the [published systematic account and anatomical comparison](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0088905), including the specimen inventory, diagnosis and tooth-count discussion."
+    },
+    {
+      "sourceId": "doi-10-1080-08912963-2013-853056",
+      "url": "https://doi.org/10.1080/08912963.2013.853056",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The available abstract explicitly establishes the collector, year, locality, museum, limb sidedness and previously unknown phalanges. The detailed inventory is independently available in the 2014 open-access account."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0233115",
+      "url": "https://doi.org/10.1371/journal.pone.0233115",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied full-text extracts covering denticle spacing, body-size estimates, alternative trace makers and the absence of identified Torvosaurus skeletal remains."
+    },
+    {
+      "sourceId": "mateus-et-al-2006",
+      "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied extracted text supports the historical Portuguese assignment and carnivorous interpretation."
+    },
+    {
+      "sourceId": "mateus-2006",
+      "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_-_2006_-_late_jurassic_dinosaurs_from_the_morrison_formation_usa_the_lourinha_and_alcobaca_formations_portugal_and_the_tendaguru_beds_tanzania_a_comparison.pdf",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied extracted text explicitly lists the three relevant theropod genera in the Morrison comparison."
+    },
+    {
+      "sourceId": "paleobiology-database-specimen-79452",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied record and specimen leads associate BYUVP 2002 with the left humerus. Specimen coordinates and individual numerical ages are absent."
+    },
+    {
+      "sourceId": "paleobiology-database-occurrence-491435",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=491435&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Wyoming Morrison occurrence with a broad 154.8–143.1 Ma interval. Its coordinates have no demonstrated association with the three catalogued specimens."
+    },
+    {
+      "sourceId": "counter-oa-abelisauridae-dinosauria-theropoda-from-the-late-jura",
+      "url": "https://doi.org/10.11646/zootaxa.3759.1.1",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract documents dental convergence and limitations of isolated-tooth identification. Its historical Portuguese attribution warrants caution but does not invalidate the comparative maxillary diagnosis."
+    },
+    {
+      "sourceId": "counter-epmc-high-frequencies-of-theropod-bite-marks-provide-evi",
+      "url": "https://europepmc.org/article/PMC/PMC7252595",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate retrieval of Drumheller et al. 2020. Identical content hash, so it provides no independent replication."
+    },
+    {
+      "sourceId": "wikimedia-file-torvosaurus-tanneri-reconstruction-png",
+      "url": "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction.png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "[Commons file page](https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction.png) confirms species, Fred Wierum authorship, CC BY-SA 4.0 and revision history."
+    },
+    {
+      "sourceId": "phylopic-torvosaurus-tanneri",
+      "url": "https://www.phylopic.org/images/13d6de32-507a-4d96-ba11-897f71cecad1",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The [indexed PhyloPic record](https://www.phylopic.org/images/13d6de32-507a-4d96-ba11-897f71cecad1/torvosaurus-tanneri) confirms the same UUID, species-level identification, Jagged Fang Designs and CC0 1.0."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1371-journal-pone-0088905",
+    "doi-10-1080-08912963-2013-853056",
+    "doi-10-1371-journal-pone-0233115",
+    "mateus-et-al-2006",
+    "mateus-2006",
+    "paleobiology-database-specimen-79452",
+    "paleobiology-database-occurrence-491435",
+    "counter-oa-abelisauridae-dinosauria-theropoda-from-the-late-jura",
+    "counter-epmc-high-frequencies-of-theropod-bite-marks-provide-evi",
+    "wikimedia-file-torvosaurus-tanneri-reconstruction-png",
+    "phylopic-torvosaurus-tanneri"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1080-08912963-2013-853056",
+        "doi-10-1371-journal-pone-0233115",
+        "mateus-et-al-2006",
+        "pbdb-independent",
+        "paleobiology-database-occurrence-491435"
+      ],
+      "notes": "Anatomy, carnivory and cautiously interpreted feeding traces are supported. The PBDB interval overlaps the regional window from 154.8 to 148 Ma. It establishes neither continuous survival nor confirmed presence at exactly 150 Ma."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "notes": "The direct maxillary comparison reports elongated crowns and eight or fewer denticles per 5 mm. Drumheller et al. summarize an average of eight for both species. The latter is a secondary report of earlier measurements."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "mateus-et-al-2006",
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "notes": "Serrated crown anatomy, carnivorous classification and feeding-trace research support the qualitative cutting interpretation. No numerical bite-force or performance estimate is asserted."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "notes": "The 2014 comparison explicitly estimates eleven or twelve alveoli from the incomplete American maxilla. Earlier estimates differed, making the attribution appropriate."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "mateus-et-al-2006",
+        "doi-10-1371-journal-pone-0088905",
+        "counter-oa-abelisauridae-dinosauria-theropoda-from-the-late-jura"
+      ],
+      "notes": "The historical Portuguese attribution and subsequent designation of ML 1100 as holotype material of T. gurneyi are documented. The isolated-tooth study does not overturn this specimen-specific reassignment."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "notes": "The diagnosis and comparative descriptions directly document the shorter interdental wall, broad V-shaped margins and prominent anterior medial-shelf ridge."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "notes": "The authors estimate eleven or twelve positions in the American jaw and a maximum of ten in the Portuguese jaw. They explicitly caution that tooth counts vary between individuals, through growth and even between sides."
+    },
+    {
+      "claimPath": "story.chapters[1].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "notes": "The estimated count and observed American jaw characters agree with the published comparison."
+    },
+    {
+      "claimPath": "story.chapters[1].items[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "notes": "The Portuguese maximum count, straighter interdental margin and absence of the pronounced American ridge are supported."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "mateus-2006",
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "notes": "All three genera are documented regionally in the Morrison Formation. The draft correctly limits what co-occurrence establishes about ecological interactions."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "notes": "The recorded striation measurements and Table 5 document the method used to estimate possible trace-maker sizes."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0233115",
+        "counter-epmc-high-frequencies-of-theropod-bite-marks-provide-evi"
+      ],
+      "notes": "The study explicitly considers T. tanneri and other large theropods. The attribution remains unresolved, and the historical wording for Saurophaganax appropriately avoids asserting taxonomic consensus."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "notes": "The authors explicitly report no identified skeletal remains of T. tanneri in the examined assemblage. The claim is appropriately restricted to that study."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1080-08912963-2013-853056"
+      ],
+      "notes": "The documented theropod classification and limb anatomy support a comparative inference of bipedality. The preserved elements do not independently establish a specific hunting or grasping behavior."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "paleobiology-database-specimen-79452",
+        "verify-retrieval-summary"
+      ],
+      "notes": "The published systematic account explicitly assigns the left humerus and remaining bilateral forelimb material to BYU-VP 2002 and identifies Dry Mesa as the type locality."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-08912963-2013-853056",
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "notes": "The accessible abstract confirms the 1899 Wyoming discovery, limb sidedness and new phalanges. The open systematic account supplies the catalog number and detailed inventory."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1080-08912963-2013-853056"
+      ],
+      "notes": "The open-access referred-material inventory independently confirms three gastralial fragments, two right-hand elements and four left-foot elements. Missing zones should mean unrepresented in this published inventory. The observed level is implicit because the widget has no explicit evidenceLevel."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "paleobiology-database-specimen-79452",
+        "verify-retrieval-summary",
+        "pbdb-independent"
+      ],
+      "notes": "Dry Mesa Quarry, Montrose County, the Morrison Formation and Brushy Basin assignment are supported. The 2014 account identifies lectotype and paralectotype material, whereas PBDB retains holotype terminology. The unavailable coordinate provenance is justified. The numerical range is a taxon-level proxy."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "pbdb-independent"
+      ],
+      "notes": "The illustrated left maxilla, incomplete tooth row and diagnostic characters are documented in the comparative account. The broad American Morrison locality is conservative. No authenticated individual coordinates were supplied, so leaving it unmapped is appropriate."
+    },
+    {
+      "claimPath": "specimens[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1080-08912963-2013-853056",
+        "doi-10-1371-journal-pone-0088905",
+        "paleobiology-database-occurrence-491435"
+      ],
+      "notes": "The abstract establishes Freezeout Hills, Wyoming, the Field Museum and the collecting history. The open account confirms Carbon County, Morrison context and the catalogued bone inventory. Occurrence 491435 concerns a separate Como Bluff record and supplies no valid coordinates for FMNH PR 3060."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-torvosaurus-tanneri-reconstruction-png"
+      ],
+      "notes": "Commons confirms a species-specific reconstruction under CC BY-SA 4.0 by Fred Wierum. The current revision restores Wierum's rendering after a crop. Refine revision credits during supervised artwork review and preserve attribution and share-alike obligations."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-torvosaurus-tanneri"
+      ],
+      "notes": "PhyloPic confirms T. tanneri at species level, Jagged Fang Designs authorship and a CC0 1.0 dedication. The reconstruction classification is appropriate."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Keep 154.8–143.1 Ma explicitly identified as the broad PBDB occurrence interval. Avoid displaying it as an independently dated range for each specimen or as evidence of continuous survival.",
+    "Retain all three specimens as unmapped until an authenticated catalog-to-locality coordinate association is available. Do not reuse occurrence 491435 coordinates.",
+    "Document the discrepancy between PBDB holotype terminology and the lectotype treatment followed in the 2014 systematic account.",
+    "Clarify that the completeness matrix records elements listed for FMNH PR 3060. Add an explicit observed evidence level if the widget schema permits it.",
+    "During supervised artwork review, credit Fred Wierum as the Commons author and distinguish the reverted crop from substantive revisions. Replace filename-based alternative text with a descriptive accessibility caption."
+  ]
+}

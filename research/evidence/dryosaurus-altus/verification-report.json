@@ -1,0 +1,489 @@
+{
+  "speciesSlug": "dryosaurus-altus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, specimen leads, DOI checks and provenance results."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent PBDB extract confirms seven occurrences, the Morrison Formation and the broad age interval."
+    },
+    {
+      "sourceId": "doi-10-31711-giw-v5-pp167-207",
+      "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract establishes bipedality, specimen frequency and recognition of D. elderae. An accessible full-text copy was independently located and inspected."
+    },
+    {
+      "sourceId": "carpenter-galton-full-text",
+      "url": "https://pdfs.semanticscholar.org/880a/79257a03d5d960e74221c3867ef9551b0fed.pdf#page=35",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the taxonomic treatment and figures 27–31, including specimen identities, cranial anatomy, dentition, cervical comparisons and postcranial material."
+    },
+    {
+      "sourceId": "doi-10-1130-abs-2018ne-311037",
+      "url": "https://doi.org/10.1130/abs/2018ne-311037",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The retrieved abstract supports the locality, geological setting, diet and principal inventory. Its abbreviated treatment of the hands and first toe is clarified by the accessible poster."
+    },
+    {
+      "sourceId": "inabinett-2018-poster",
+      "url": "https://www.researchgate.net/publication/324230291_Postcranial_anatomy_of_a_new_well-preserved_specimen_of_the_dinosaur_Dryosaurus_altus_Ornithischia_Dryosauridae_from_Albany_County_Wyoming",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Author-uploaded conference poster inspected. The specimen inventory and figures 1, 6, 8 and 9 establish ACM 12370, its individual preserved elements and mount restorations."
+    },
+    {
+      "sourceId": "doi-10-1671-039-029-0312",
+      "url": "https://doi.org/10.1671/039.029.0312",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly supports the historical sampling range, growth comparison and absence of recognized adult histology. Individual specimen assignments were not independently audited."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-12362",
+      "url": "https://doi.org/10.7717/peerj.12362",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied Dryosauridae definition and composition passages."
+    },
+    {
+      "sourceId": "doi-10-5282-edoc-12598",
+      "url": "https://doi.org/10.5282/edoc.12598",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The partially extracted dissertation identifies YPM 1876 as the holotype in one passage but inconsistently describes CM 3392 elsewhere. The 2018 revision resolves the nomenclature."
+    },
+    {
+      "sourceId": "doi-10-5962-p-234845",
+      "url": "https://doi.org/10.5962/p.234845",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The title and abstract document Gilmore's historical treatment. The 2018 full text independently connects that treatment to CM 3392."
+    },
+    {
+      "sourceId": "doi-10-1098-rspb-2008-1909",
+      "url": "https://doi.org/10.1098/rspb.2008.1909",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied abstract omits the Dryosaurus comparison. The supplementary analysis was independently retrieved."
+    },
+    {
+      "sourceId": "mateus-2009-supplement",
+      "url": "https://docentes.fct.unl.pt/omateus/files/mateus_et_al_2009_stegosaur_miragaia_complete_with_suppl.pdf#page=16",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplementary methodology and table 3 document a simplified maximum browse-height model for Portuguese Dryosaurus sp."
+    },
+    {
+      "sourceId": "paleobiology-database-18916",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplied primary record confirms collection 39344, Wyoming, Morrison Formation, age 154.8–143.1 Ma and modern coordinates [-106.078903, 41.878601]."
+    },
+    {
+      "sourceId": "counter-oa-comparative-long-bone-histology-and-growth-of-the-hyp",
+      "url": "https://doi.org/10.1671/039.029.0312",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate of the cited Horner study. It provides no independent counter-evidence."
+    },
+    {
+      "sourceId": "phylopic-dryosaurus-altus",
+      "url": "https://www.phylopic.org/images/14184e4e-0777-4d0b-8cb4-00dedd216af4/dryosaurus-altus",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The matching PhyloPic identifier identifies Dryosaurus altus, Gareth Monger and CC BY 3.0."
+    },
+    {
+      "sourceId": "commons-dryosaurus-nt",
+      "url": "https://commons.wikimedia.org/wiki/File%3ADryosaurus_NT.jpg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The withheld illustration's Commons record identifies Nobu Tamura and CC BY-SA 4.0 for the supplied low-resolution work. It is outside the submitted media array."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-31711-giw-v5-pp167-207",
+    "carpenter-galton-full-text",
+    "doi-10-1130-abs-2018ne-311037",
+    "inabinett-2018-poster",
+    "doi-10-1671-039-029-0312",
+    "doi-10-7717-peerj-12362",
+    "doi-10-5282-edoc-12598",
+    "doi-10-5962-p-234845",
+    "doi-10-1098-rspb-2008-1909",
+    "mateus-2009-supplement",
+    "paleobiology-database-18916",
+    "counter-oa-comparative-long-bone-histology-and-growth-of-the-hyp",
+    "phylopic-dryosaurus-altus",
+    "commons-dryosaurus-nt"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text",
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster",
+        "doi-10-1671-039-029-0312",
+        "doi-10-7717-peerj-12362",
+        "paleobiology-database-18916",
+        "pbdb-independent",
+        "phylopic-dryosaurus-altus",
+        "commons-dryosaurus-nt"
+      ],
+      "notes": "The combined evidence supports the anatomical, dietary, locomotor and historical growth synthesis. The regional overlap is valid. Exact occurrence at 150 Ma and continuous occupation remain unestablished. Both media credit statements agree with the inspected records."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-31711-giw-v5-pp167-207",
+        "carpenter-galton-full-text"
+      ],
+      "notes": "The review explicitly includes D. altus among Morrison bipedal ornithischians. Locomotion remains an anatomical inference."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "notes": "The poster confirms both hindlimbs, right metatarsal I and every listed restoration. Figure 6 explicitly identifies the erroneous first-toe reconstruction. The uncertainty is appropriate for the original configuration."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text",
+        "inabinett-2018-poster"
+      ],
+      "notes": "The inspected descriptions concern anatomical proportions and preservation. They establish no maximum running speed. Keep the statement scoped to these descriptions."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-12362"
+      ],
+      "notes": "The Dryosauridae composition section explicitly includes all three named taxa under the primary reference phylogeny."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "notes": "The abstract and poster directly characterize the animal as a small herbivore living in a sauropod-dominated Morrison ecosystem."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "notes": "Figure 28 documents the left maxilla, both dentaries and the illustrated dental crown ridges of YPM 1876."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "mateus-2009-supplement",
+        "doi-10-1130-abs-2018ne-311037"
+      ],
+      "notes": "Supplementary table 3 estimates a maximum browse height of 1.1 m for Portuguese Dryosaurus sp. The model uses simplified skeletal assumptions. Its application to Wyoming D. altus is appropriately presented as tentative, with food preferences unresolved."
+    },
+    {
+      "claimPath": "story.chapters[1].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-31711-giw-v5-pp167-207"
+      ],
+      "notes": "The review reports approximately 15% for bipedal ornithischian specimens collectively. The widget correctly limits the interpretation of that percentage."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312"
+      ],
+      "notes": "The abstract expressly describes long-bone sampling from perinatal through the largest available stages under the historical taxonomy."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "counter-oa-comparative-long-bone-histology-and-growth-of-the-hyp"
+      ],
+      "notes": "The abstract supports comparable growth rates and identifies the two hadrosaurid comparators. The draft appropriately avoids extrapolating identical schedules or adult sizes."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312"
+      ],
+      "notes": "The reported absence of adult histological features and the authors' resulting interpretation are explicit in the available abstract."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "doi-10-31711-giw-v5-pp167-207",
+        "carpenter-galton-full-text"
+      ],
+      "notes": "The publication sequence and subsequent reassignment of historically referred material justify caution. The inspected evidence does not establish that the histological sample actually included D. elderae."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "doi-10-31711-giw-v5-pp167-207"
+      ],
+      "notes": "Perinatal sampling and the later species revision are documented. No unsupported numerical dimensions are supplied."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "carpenter-galton-full-text"
+      ],
+      "notes": "The historical histological comparison supports relatively rapid growth. The taxonomic caveat is warranted."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "carpenter-galton-full-text"
+      ],
+      "notes": "The largest sampled individuals lacked the comparative adult markers. Neither a definitive adult size nor the remaining growth can be established from this evidence."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "notes": "Figure 28 explicitly compares the slender suborbital jugal of YPM 1876 and juvenile DMNH 9001 with juvenile and older D. elderae."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-31711-giw-v5-pp167-207",
+        "carpenter-galton-full-text"
+      ],
+      "notes": "The diagnosis and figures 29 and 31 document the elongated cervical region and the long, low ilium."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5962-p-234845",
+        "carpenter-galton-full-text"
+      ],
+      "notes": "Gilmore's title establishes the original species assignment. The 2018 holotype treatment and figure 27 explicitly connect CM 3392 to Gilmore's illustrated skeleton and the new species."
+    },
+    {
+      "claimPath": "story.chapters[3].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "notes": "Figures 28 and 29 support the comparatively slender cheek and shorter, taller anterior cervical proportions of D. altus."
+    },
+    {
+      "claimPath": "story.chapters[3].items[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "notes": "The comparative figures support the deeper cheek and longer, lower cervical proportions. Some D. elderae centra are missing, and the authors use preserved neural arches to interpret those proportions."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text",
+        "doi-10-5282-edoc-12598",
+        "paleobiology-database-18916"
+      ],
+      "notes": "Figure 28 explicitly establishes YPM 1876, its holotype status and Quarry 5 at Como Bluff. The 2018 treatment resolves inconsistent nomenclature in the dissertation."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "notes": "The abstract establishes the setting and vertebral counts. The poster independently confirms ACM 12370, left metacarpal II and right metatarsal I."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "inabinett-2018-poster",
+        "doi-10-1130-abs-2018ne-311037"
+      ],
+      "notes": "The detailed inventory supports substantial gaps in the hands and vertebral series. The preserved caudals cannot establish complete tail length."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "notes": "The poster distinguishes individual fossils and restored components more precisely than the abbreviated abstract. A defensible overall completeness percentage is unavailable from the inspected material."
+    },
+    {
+      "claimPath": "story.chapters[4].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "inabinett-2018-poster",
+        "doi-10-1130-abs-2018ne-311037"
+      ],
+      "notes": "The anatomical zones and restoration inventory agree with the poster. Jaw and integument completeness remain appropriately unresolved. The current evidence level is taken from the widget's summaryNote because it lacks an explicit evidenceLevel field."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "paleobiology-database-18916",
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "carpenter-galton-full-text",
+        "doi-10-5282-edoc-12598"
+      ],
+      "notes": "YPM 1876 is the Como Bluff Quarry 5 holotype. Figures 28–31 support the inventory and plaster restoration. PBDB coordinates round correctly to [-106.079, 41.879]. The county-level precision and pbdb_verified provenance are conservative. The Morrison interval overlaps the regional window from 154.8 to 148 Ma. Consolidating repeated element records is justified."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster",
+        "pbdb-independent"
+      ],
+      "notes": "The poster confirms the catalog number, Beneski mount, Albany County quarry, inventory and restorations. The abstract establishes the Kimmeridgian Brushy Basin setting. The supplied numerical range is an approximate stage conversion compatible with the regional window. The unavailable coordinate provenance and unmapped status are appropriate. Species identification follows the conference contribution and remains provisional following the revision."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-dryosaurus-altus"
+      ],
+      "notes": "The matching PhyloPic record explicitly identifies D. altus and Gareth Monger under CC BY 3.0. The license permits derivatives with attribution. Species scope and reconstruction status are appropriate."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Add the independently verified Inabinett poster URL as a direct citation wherever individual hand, foot or restoration details are used. Update the specimen note that currently describes the poster link as unverified.",
+    "Retain direct links to the Carpenter and Galton full text and the Mateus supplementary analysis in the evidence manifest. The originally supplied abstracts omit several important observations.",
+    "Keep the growth discussion explicitly historical until the sampled specimens have been checked against the revised taxonomy. Avoid implying that the sample demonstrably contains both species.",
+    "Preserve the approximate age and coordinate qualifications. The snapshot is compatible through regional overlap, and exact presence at 150 Ma remains unconfirmed.",
+    "Include the license version in the displayed PhyloPic attribution and retain separate supervised review for the withheld Tamura illustration."
+  ]
+}

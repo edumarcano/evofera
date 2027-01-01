@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "anzu-wyliei",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "verifiedSourceDigest": "b30ebdcde4858555baa252c72f7dfa4819d6f6fc2c2167b2a52f1f11533dac04",
+  "localizedBundleDigest": "422f445007e14536c4c9d3bbd3080c3b1f26eac2bd715cded796674f343b90ef",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "anzu-wyliei",
+    "binomialName": "Anzu wyliei",
+    "nameDetails": {
+      "pronunciation": {
+        "en": "AN-zoo WYE-lee-eye",
+        "es": "AN-zu WAI-li-ai"
+      },
+      "meaning": {
+        "en": "Wylie's Anzu",
+        "es": "Anzu de Wylie"
+      },
+      "etymologyNote": {
+        "en": "Anzu was a feathered demon in ancient Mesopotamian mythology. The species name honors Wylie J. Tuttle, whose grandparents supported research and collections at Carnegie Museum of Natural History.",
+        "es": "Anzu era un demonio emplumado de la mitología mesopotámica antigua. El nombre de la especie honra a Wylie J. Tuttle, cuyos abuelos apoyaron la investigación y las colecciones del Carnegie Museum of Natural History."
+      },
+      "citations": [
+        {
+          "label": "Lamanna et al., 2014",
+          "url": "https://doi.org/10.1371/journal.pone.0092022",
+          "year": 2014
+        }
+      ]
+    },
+    "cladeLabel": {
+      "en": "Caenagnathid oviraptorosaur",
+      "es": "Oviraptorosaurio caenagnátido"
+    },
+    "dietCategory": "omnivore",
+    "ageRangeMa": [
+      68,
+      66
+    ],
+    "regionSlugs": [
+      "western-north-america"
+    ],
+    "hook": {
+      "en": "A towering crescent crowned the head of this long-legged, toothless dinosaur of the Hell Creek floodplains.",
+      "es": "Una alta cresta en forma de media luna coronaba la cabeza de este dinosaurio de patas largas y sin dientes, habitante de las llanuras aluviales de Hell Creek."
+    },
+    "wowFact": {
+      "en": "Anzu may have sliced through vegetation by sliding its toothless lower jaw back and forth.",
+      "es": "Anzu quizá cortaba la vegetación deslizando su mandíbula inferior sin dientes hacia delante y hacia atrás."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Body length",
+          "es": "Longitud corporal"
+        },
+        "value": {
+          "en": "About 3.5 m",
+          "es": "Aproximadamente 3.5 m"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Estimated mass",
+          "es": "Masa estimada"
+        },
+        "value": {
+          "en": "216–280 kg",
+          "es": "216–280 kg"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Thighbone length",
+          "es": "Longitud del fémur"
+        },
+        "value": {
+          "en": "50–52.5 cm",
+          "es": "50–52.5 cm"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "The bones at the front of its upper jaw rose into a tall, crescent-shaped crest above a toothless beak.",
+      "es": "Los huesos de la parte frontal de la mandíbula superior se elevaban formando una cresta alta, curvada como una media luna, sobre un pico sin dientes."
+    },
+    "ecologicalSummary": {
+      "en": "Anzu inhabited the river-crossed lowlands of western North America near the end of the Cretaceous. It may have been an omnivore, eating vegetation and small animals. The proportions of those foods remain unknown.",
+      "es": "Anzu habitaba las tierras bajas atravesadas por ríos del oeste de América del Norte hacia el final del Cretácico. Podría haber sido omnívoro y haber comido vegetación y animales pequeños. Se desconoce la proporción de esos alimentos."
+    },
+    "heroMediaId": "anzu-wyliei-paleoart",
+    "silhouetteMediaId": "anzu-wyliei-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "Three associated partial skeletons and a separate jaw element establish the distinctive anatomy of Anzu. Lamanna and colleagues proposed omnivory based on its feeding anatomy and comparisons with other dinosaurs. Published limb measurements and digital body reconstructions provide complementary evidence for its size.",
+        "es": "Tres esqueletos parciales asociados y un elemento mandibular separado establecen la anatomía distintiva de Anzu. Lamanna y sus colegas propusieron que era omnívoro basándose en su anatomía alimentaria y en comparaciones con otros dinosaurios. Las medidas publicadas de las extremidades y las reconstrucciones digitales del cuerpo aportan evidencias complementarias sobre su tamaño."
+      },
+      "citations": [
+        {
+          "label": "Lamanna et al., 2014",
+          "url": "https://doi.org/10.1371/journal.pone.0092022",
+          "year": 2014
+        },
+        {
+          "label": "Tsujimura et al., 2021",
+          "url": "https://doi.org/10.1139/cjes-2020-0171",
+          "year": 2021
+        },
+        {
+          "label": "Atkins-Weltman et al., 2021",
+          "url": "https://doi.org/10.18435/vamp29375",
+          "year": 2021
+        },
+        {
+          "label": "Atkins-Weltman et al., 2024",
+          "url": "https://doi.org/10.1371/journal.pone.0294901",
+          "year": 2024
+        }
+      ],
+      "notes": {
+        "en": "The 68–66 Ma interval is the regional late Maastrichtian display window for the Hell Creek material. Individual skeletons lack precise numerical dates. Omnivory remains a published hypothesis. The mass range reflects alternative assumptions in a digital reconstruction. Plumage and coloration in the artwork are reconstructed.",
+        "es": "El intervalo de 68–66 Ma corresponde al periodo regional del Maastrichtiense tardío representado por el material de Hell Creek. Los esqueletos individuales carecen de dataciones numéricas precisas. La omnivoría sigue siendo una hipótesis publicada. El intervalo de masa refleja distintos supuestos de una reconstrucción digital. El plumaje y la coloración de la ilustración son reconstrucciones."
+      }
+    },
+    "commonLabel": {
+      "en": "Anzu",
+      "es": "Anzu"
+    }
+  },
+  "story": {
+    "speciesSlug": "anzu-wyliei",
+    "subtitle": {
+      "en": "A crested, toothless giant among North America's birdlike dinosaurs",
+      "es": "Un gigante crestado y sin dientes entre los dinosaurios avianos de América del Norte"
+    },
+    "overview": {
+      "en": "Anzu walked on two long legs, carried a conspicuous crest and had large claws on its hands. Its unusual combination of features raises questions about how it gathered food and lived among the rivers of Hell Creek. Several complementary skeletons make it one of the best-known members of its family.",
+      "es": "Anzu caminaba sobre dos patas largas, tenía una cresta llamativa y grandes garras en las manos. Esta combinación inusual de rasgos plantea preguntas sobre cómo conseguía alimento y vivía entre los ríos de Hell Creek. Varios esqueletos complementarios lo convierten en uno de los miembros mejor conocidos de su familia."
+    },
+    "heroWidgets": [
+      {
+        "id": "anzu-length-comparison",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "From beak to tail",
+          "es": "Del pico a la cola"
+        },
+        "metric": "length_m",
+        "subjectMin": 3.5,
+        "subjectMax": 3.5,
+        "unit": "m",
+        "referenceObjectKey": "compact_car",
+        "analogyText": {
+          "en": "Anzu stretched nearly the length of a small compact car.",
+          "es": "Anzu medía casi lo mismo de largo que un automóvil compacto pequeño."
+        },
+        "evidenceLevel": "inferred",
+        "note": {
+          "en": "The published length estimate combines information from incomplete skeletons.",
+          "es": "La estimación publicada de longitud combina información de esqueletos incompletos."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          },
+          {
+            "label": "Tsujimura et al., 2021",
+            "url": "https://doi.org/10.1139/cjes-2020-0171",
+            "year": 2021
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "crescent-crest",
+        "title": {
+          "en": "A crest that began at the beak",
+          "es": "Una cresta que nacía en el pico"
+        },
+        "shortTitle": {
+          "en": "Crescent crest",
+          "es": "Cresta lunar"
+        },
+        "summary": {
+          "en": "Anzu carried a tall crescent of bone above its eyes. The crest rose from the same pair of bones that formed the front of its upper jaw. Viewed from the side, that sweeping curve would have given the animal a distinctive profile.\n\nSuch a conspicuous crest might have helped Anzu communicate visually with others of its kind. Two skulls preserve evidence of its shape, but the fossils leave its colors, any outer covering and the messages it might have conveyed open to investigation.",
+          "es": "Anzu tenía una alta cresta ósea en forma de media luna sobre los ojos. La cresta se elevaba a partir del mismo par de huesos que formaba la parte frontal de la mandíbula superior. De perfil, esa curva amplia habría dado al animal una silueta distintiva.\n\nUna cresta tan llamativa podría haber ayudado a Anzu a comunicarse visualmente con otros de su especie. Dos cráneos conservan indicios de su forma, pero los fósiles no permiten determinar su color, si tenía una cubierta externa ni qué mensajes podría haber transmitido."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Elongated projections of the paired premaxillae formed a tall median crescentic crest, a diagnostic feature documented in CM 78000 and CM 78001.",
+              "es": "Las prolongaciones alargadas de los premaxilares pareados formaban una alta cresta media en forma de media luna, rasgo diagnóstico documentado en CM 78000 y CM 78001."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "In a 2014 interview, paleontologist Lawrence Witmer proposed that the crest and probable feather covering facilitated visual communication. The specimens do not establish the crest's behavioral function, coloration or variation between sexes.",
+              "es": "En una entrevista de 2014, el paleontólogo Lawrence Witmer propuso que la cresta y su probable cubierta de plumas facilitaban la comunicación visual. Los especímenes no establecen la función conductual de la cresta, su coloración ni las diferencias entre sexos."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Joyce, 2014",
+                "url": "https://www.kpbs.org/news/2014/03/20/the-500-pound-chicken-from-hell-likely-ate",
+                "year": 2014
+              },
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "crest-comparison",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Did any other dinosaur have a similar crest?",
+              "es": "¿Tuvo algún otro dinosaurio una cresta parecida?"
+            },
+            "reveal": {
+              "en": "The Asian oviraptorid Rinchenia had a crest that researchers considered unusually similar in outline. It belonged to a different branch of the oviraptorosaur family tree.",
+              "es": "El oviraptórido asiático Rinchenia tenía una cresta cuyo contorno los investigadores consideraron inusualmente similar. Pertenecía a otra rama del árbol evolutivo de los oviraptorosaurios."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Tall crescent-shaped premaxillary crest",
+          "es": "Alta cresta premaxilar en forma de media luna"
+        },
+        "evolutionaryContext": {
+          "en": "Several oviraptorosaurs evolved prominent skull crests. The unusually long projections of the upper jaw distinguish Anzu within its family. The similar profile of Rinchenia offers a comparison across two separate oviraptorosaur lineages.",
+          "es": "Varios oviraptorosaurios desarrollaron crestas craneales prominentes. Las prolongaciones inusualmente largas de la mandíbula superior distinguen a Anzu dentro de su familia. El perfil similar de Rinchenia permite comparar dos linajes distintos de oviraptorosaurios."
+        }
+      },
+      {
+        "id": "toothless-feeding",
+        "title": {
+          "en": "What could a toothless dinosaur eat?",
+          "es": "¿Qué podía comer un dinosaurio sin dientes?"
+        },
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Alimentación"
+        },
+        "summary": {
+          "en": "Anzu may have closed its beak around a mouthful of plants and slid its lower jaw along the upper one. Ridges inside the lower jaw and the shape of the jaw joint suggest a way to shear tough food without teeth. Small animals may also have been on the menu.\n\nOne skeleton offered a tantalizing clue. Shells and tiny vertebrate bones lay between its ribs and pelvis. Flowing water could have gathered that debris there after death, leaving the contents of its last meal a mystery.",
+          "es": "Anzu podría haber cerrado el pico alrededor de un bocado de plantas y deslizado la mandíbula inferior contra la superior. Las crestas internas de la mandíbula inferior y la forma de la articulación mandibular sugieren una manera de cortar alimentos duros sin dientes. Es posible que también comiera animales pequeños.\n\nUn esqueleto ofreció una pista tentadora. Entre las costillas y la pelvis había conchas y pequeños huesos de vertebrados. El agua corriente podría haber acumulado esos restos allí después de la muerte, por lo que el contenido de su última comida sigue siendo un misterio."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The holotype preserves a nearly complete lower jaw with internal ridges and four or five lateral occlusal grooves. The premaxillary cutting margin was toothless and scalloped.",
+              "es": "El holotipo conserva una mandíbula inferior casi completa, con crestas internas y cuatro o cinco surcos oclusales laterales. El borde cortante premaxilar carecía de dientes y tenía un contorno festoneado."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Caenagnathid jaw joints suggest that the lower jaw could move fore and aft, potentially helping to shear plants. Lamanna and colleagues proposed that Anzu consumed both vegetation and small animals.",
+              "es": "Las articulaciones mandibulares de los caenagnátidos sugieren que la mandíbula inferior podía moverse hacia delante y hacia atrás, lo que quizá ayudaba a cortar plantas. Lamanna y sus colegas propusieron que Anzu consumía tanto vegetación como animales pequeños."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The concentration of mollusk shells, small vertebrate remains and organic debris in the abdominal region of CM 78001 could have accumulated through water transport. Its identification as gut contents remains unconfirmed.",
+              "es": "La concentración de conchas de moluscos, restos de vertebrados pequeños y detritos orgánicos en la región abdominal de CM 78001 podría haberse acumulado por transporte de agua. No se ha confirmado que fueran contenido intestinal."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "A nearly complete lower jaw, toothless upper jaw margins and a concentration of small fossils inside the outline of one skeleton.",
+          "es": "Una mandíbula inferior casi completa, bordes de la mandíbula superior sin dientes y una concentración de fósiles pequeños dentro del contorno de un esqueleto."
+        },
+        "inferredElements": {
+          "en": "A beak covering the jaws and a sliding motion that may have helped cut vegetation. A mixed diet is plausible.",
+          "es": "Un pico que cubría las mandíbulas y un movimiento deslizante que quizá ayudaba a cortar vegetación. Una dieta mixta es plausible."
+        },
+        "uncertainQuestions": {
+          "en": "Which foods made up most of its diet? Did the material near the belly arrive before or after the animal died?",
+          "es": "¿Qué alimentos constituían la mayor parte de su dieta? ¿El material junto al vientre llegó antes o después de la muerte del animal?"
+        }
+      },
+      {
+        "id": "body-mass-reconstruction",
+        "title": {
+          "en": "How much weight did those legs carry?",
+          "es": "¿Cuánto peso soportaban esas patas?"
+        },
+        "shortTitle": {
+          "en": "Body mass",
+          "es": "Masa corporal"
+        },
+        "summary": {
+          "en": "Each stride of Anzu would have shifted the weight of a substantial body onto one leg. Its thighbones measured about half a meter long, and a digital reconstruction suggests that the living animal could have weighed well over 200 kilograms.\n\nRebuilding that body required decisions about how much muscle and other tissue surrounded the skeleton. Even the space occupied by air inside the animal mattered. When researchers allowed more room for respiratory structures, their reconstructed Anzu became lighter without changing its outer shape.",
+          "es": "Cada zancada de Anzu habría trasladado el peso de un cuerpo considerable a una sola pata. Sus fémures medían aproximadamente medio metro de largo, y una reconstrucción digital sugiere que el animal en vida podría haber pesado bastante más de 200 kilogramos.\n\nPara reconstruir ese cuerpo hubo que decidir cuánto músculo y otros tejidos rodeaban el esqueleto. También importaba el espacio ocupado por el aire dentro del animal. Cuando los investigadores asignaron más espacio a las estructuras respiratorias, el Anzu reconstruido resultó más ligero sin cambiar su forma externa."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Three reported femora of Anzu measure between 500 and 525 mm in length.",
+              "es": "Los tres fémures de Anzu descritos miden entre 500 y 525 mm de largo."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Tsujimura et al., 2021",
+                "url": "https://doi.org/10.1139/cjes-2020-0171",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The anatomical volumetric model yielded 224–280 kg with 0.02 cubic meters of respiratory space and 216–270 kg with 0.03 cubic meters. The combined interval reported in the results and Table 2 is 216–280 kg.",
+              "es": "El modelo volumétrico anatómico produjo estimaciones de 224–280 kg con 0.02 metros cúbicos de espacio respiratorio y de 216–270 kg con 0.03 metros cúbicos. El intervalo combinado indicado en los resultados y en la Tabla 2 es de 216–280 kg."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Atkins-Weltman et al., 2021",
+                "url": "https://doi.org/10.18435/vamp29375",
+                "year": 2021
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Femoral circumference scaling yielded 202–342 kg. The minimum convex hull method yielded 159–199 kg, below the other estimates. These intervals describe differences between methods and cannot establish the range of body masses among living individuals.",
+              "es": "La estimación basada en la circunferencia femoral produjo 202–342 kg. El método de la envolvente convexa mínima produjo 159–199 kg, por debajo de las otras estimaciones. Estos intervalos describen diferencias entre métodos y no permiten establecer el rango de masas corporales de los individuos vivos."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Atkins-Weltman et al., 2021",
+                "url": "https://doi.org/10.18435/vamp29375",
+                "year": 2021
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "mass-methods",
+            "kind": "range_meter",
+            "title": {
+              "en": "Three ways to estimate Anzu's mass",
+              "es": "Tres maneras de estimar la masa de Anzu"
+            },
+            "unit": {
+              "en": "kg",
+              "es": "kg"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "Minimum skeletal envelopes",
+                  "es": "Envolventes esqueléticas mínimas"
+                },
+                "min": 159,
+                "max": 199,
+                "sourceNote": {
+                  "en": "Tight geometric envelopes around skeletal segments leave little room for soft tissue.",
+                  "es": "Las envolventes geométricas ajustadas alrededor de los segmentos esqueléticos dejan poco espacio para los tejidos blandos."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": false
+              },
+              {
+                "label": {
+                  "en": "Anatomical reconstruction",
+                  "es": "Reconstrucción anatómica"
+                },
+                "min": 216,
+                "max": 280,
+                "sourceNote": {
+                  "en": "A digital body with reconstructed soft tissues and alternative respiratory volumes.",
+                  "es": "Un cuerpo digital con tejidos blandos reconstruidos y volúmenes respiratorios alternativos."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Thighbone circumference",
+                  "es": "Circunferencia del fémur"
+                },
+                "min": 202,
+                "max": 342,
+                "sourceNote": {
+                  "en": "A statistical relationship between limb bone dimensions and body mass in living animals.",
+                  "es": "Una relación estadística entre las dimensiones de los huesos de las extremidades y la masa corporal de animales vivos."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": false
+              }
+            ],
+            "note": {
+              "en": "All three ranges are model estimates from Atkins-Weltman et al., 2021, Table 2. The anatomical reconstruction falls within the broader thighbone-based interval.",
+              "es": "Los tres intervalos son estimaciones de modelos de Atkins-Weltman et al., 2021, Tabla 2. La reconstrucción anatómica queda dentro del intervalo más amplio basado en el fémur."
+            }
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Femur length",
+              "es": "Longitud del fémur"
+            },
+            "value": {
+              "en": "500–525 mm",
+              "es": "500–525 mm"
+            },
+            "method": {
+              "en": "Measurements of three fossil thighbones.",
+              "es": "Mediciones de tres fémures fósiles."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Reconstructed body mass",
+              "es": "Masa corporal reconstruida"
+            },
+            "value": {
+              "en": "216–280 kg",
+              "es": "216–280 kg"
+            },
+            "method": {
+              "en": "Digital body volumes combined with alternative tissue densities and respiratory volumes.",
+              "es": "Volúmenes corporales digitales combinados con densidades de tejidos y volúmenes respiratorios alternativos."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Modeled respiratory space",
+              "es": "Espacio respiratorio modelado"
+            },
+            "value": {
+              "en": "20 or 30 liters",
+              "es": "20 o 30 litros"
+            },
+            "method": {
+              "en": "Two alternative reconstructions of the lungs and associated respiratory structures.",
+              "es": "Dos reconstrucciones alternativas de los pulmones y las estructuras respiratorias asociadas."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "hell-creek-floodplains",
+        "title": {
+          "en": "Beyond the riverbanks of Hell Creek",
+          "es": "Más allá de las riberas de Hell Creek"
+        },
+        "shortTitle": {
+          "en": "Floodplains",
+          "es": "Llanuras aluviales"
+        },
+        "summary": {
+          "en": "Anzu lived in a landscape where rivers crossed broad, damp lowlands. It may have spent much of its time out on the floodplain, where a varied diet could have helped it take advantage of different foods.\n\nTwo skeletons in South Dakota lay in fine sediment deposited by slow-moving water. One came from a spot close to an ancient swamp. A third skeleton in North Dakota came from a river channel, a reminder that water could carry bones away from the places where these dinosaurs lived.",
+          "es": "Anzu vivía en un paisaje donde los ríos cruzaban amplias tierras bajas húmedas. Puede que pasara gran parte del tiempo en la llanura aluvial, donde una dieta variada podría haberle permitido aprovechar distintos alimentos.\n\nDos esqueletos hallados en Dakota del Sur yacían en sedimentos finos depositados por aguas de movimiento lento. Uno procedía de un lugar cercano a un antiguo pantano. Un tercer esqueleto, encontrado en Dakota del Norte, procedía de un cauce fluvial, un recordatorio de que el agua podía transportar huesos lejos de los lugares donde vivían estos dinosaurios."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CM 78000 and CM 78001 were recovered from silty mudstones interpreted as low-energy floodplain deposits. A coal seam above CM 78001 suggests proximity to swampy conditions.",
+              "es": "CM 78000 y CM 78001 se recuperaron en lutitas limosas interpretadas como depósitos de llanura aluvial de baja energía. Una capa de carbón situada sobre CM 78001 sugiere la proximidad de condiciones pantanosas."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "MRF 319 was recovered from sandstone interpreted as a channel lag in the upper third of the Hell Creek Formation.",
+              "es": "MRF 319 se recuperó en arenisca interpretada como un depósito residual de canal en el tercio superior de la Formación Hell Creek."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The original description proposed a preference for well-watered floodplains. Burial environments alone cannot establish habitat preference or exclude regular use of river margins.",
+              "es": "La descripción original propuso que prefería las llanuras aluviales bien irrigadas. Los ambientes de enterramiento por sí solos no permiten establecer preferencias de hábitat ni descartar el uso habitual de las riberas."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The Hell Creek Formation also preserves Eoneophron infernalis, a smaller caenagnathid distinguished from Anzu by hind limb anatomy and evidence of skeletal maturity.",
+              "es": "La Formación Hell Creek también conserva Eoneophron infernalis, un caenagnátido más pequeño que se distingue de Anzu por la anatomía de las extremidades posteriores y las evidencias de madurez esquelética."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Atkins-Weltman et al., 2024",
+                "url": "https://doi.org/10.1371/journal.pone.0294901",
+                "year": 2024
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "neighboring-skeletons",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Did the two South Dakota individuals die together?",
+              "es": "¿Murieron juntos los dos individuos de Dakota del Sur?"
+            },
+            "reveal": {
+              "en": "Their skeletons lay only about 100 meters apart, but one was buried roughly 3.5 meters lower in the rock sequence. Their proximity offers no secure evidence of a shared death event.",
+              "es": "Sus esqueletos yacían a solo unos 100 metros de distancia, pero uno quedó enterrado aproximadamente 3.5 metros más abajo en la secuencia rocosa. Su proximidad no ofrece pruebas sólidas de que murieran en el mismo suceso."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "The Hell Creek Formation also preserves Eoneophron infernalis, a smaller relative of Anzu. Their presence in the same formation expands the known diversity of these toothless dinosaurs. How they divided available resources remains uncertain.",
+          "es": "La Formación Hell Creek también conserva Eoneophron infernalis, un pariente más pequeño de Anzu. Su presencia en la misma formación amplía la diversidad conocida de estos dinosaurios sin dientes. Sigue siendo incierto cómo se repartían los recursos disponibles."
+        },
+        "linkedSpeciesSlugs": []
+      },
+      {
+        "id": "recognizing-anzu",
+        "title": {
+          "en": "When a smaller relative looked like a young Anzu",
+          "es": "Cuando un pariente pequeño parecía un Anzu joven"
+        },
+        "shortTitle": {
+          "en": "Mistaken identity",
+          "es": "Identidad errónea"
+        },
+        "summary": {
+          "en": "A growing Anzu would once have been much smaller than the individuals represented by its largest skeletons. That made a partial hind limb from a smaller Hell Creek dinosaur an intriguing find. Could it reveal an earlier stage in the life of Anzu?\n\nResearchers examined the growth record inside the bones. Growth was already slowing, and several details of the hind limb differed from Anzu. In 2024 they named the animal Eoneophron infernalis, uncovering another species where they had hoped to find a youngster.",
+          "es": "Un Anzu en crecimiento habría sido mucho más pequeño que los individuos representados por sus esqueletos de mayor tamaño. Por eso, una extremidad posterior parcial de un dinosaurio más pequeño de Hell Creek resultaba un hallazgo intrigante. ¿Podría revelar una etapa temprana de la vida de Anzu?\n\nLos investigadores examinaron el registro de crecimiento dentro de los huesos. El crecimiento ya se estaba desacelerando y varios detalles de la extremidad posterior diferían de los de Anzu. En 2024 dieron al animal el nombre Eoneophron infernalis y descubrieron otra especie allí donde esperaban encontrar un ejemplar joven."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The original description assigned CM 78000, CM 78001, MRF 319 and FMNH PR 2296 to Anzu wyliei using overlapping diagnostic features. Together, the specimens preserve complementary parts of the skeleton.",
+              "es": "La descripción original asignó CM 78000, CM 78001, MRF 319 y FMNH PR 2296 a Anzu wyliei mediante rasgos diagnósticos coincidentes. En conjunto, los especímenes conservan partes complementarias del esqueleto."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Lamanna et al., 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0092022",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "CM 96523, the type specimen of Eoneophron infernalis, was distinguished from Anzu by hind limb morphology and histological evidence that growth was approaching an asymptote. It cannot be used as a juvenile stage of Anzu.",
+              "es": "CM 96523, el espécimen tipo de Eoneophron infernalis, se distinguió de Anzu por la morfología de las extremidades posteriores y por evidencias histológicas de que el crecimiento se acercaba a una asíntota. No puede usarse como una etapa juvenil de Anzu."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Atkins-Weltman et al., 2024",
+                "url": "https://doi.org/10.1371/journal.pone.0294901",
+                "year": 2024
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Isolated third and fourth metatarsals from South Dakota were tentatively attributed to Anzu. These bones help reconstruct its possible foot anatomy, although their species assignment remains less secure than that of the holotype.",
+              "es": "Unos metatarsianos tercero y cuarto aislados de Dakota del Sur se atribuyeron provisionalmente a Anzu. Estos huesos ayudan a reconstruir la posible anatomía de su pie, aunque su asignación a la especie es menos segura que la del holotipo."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Tsujimura et al., 2021",
+                "url": "https://doi.org/10.1139/cjes-2020-0171",
+                "year": 2021
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "anzu-holotype-preservation",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "How much of the name-bearing skeleton survives?",
+              "es": "¿Cuánto se conserva del esqueleto que da nombre a la especie?"
+            },
+            "specimenLabel": {
+              "en": "CM 78000, the holotype of Anzu wyliei",
+              "es": "CM 78000, el holotipo de Anzu wyliei"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "partial",
+                "note": {
+                  "en": "Fragments of the snout, an incomplete braincase and bones of the palate and jaw joint.",
+                  "es": "Fragmentos del hocico, una caja craneana incompleta y huesos del paladar y de la articulación mandibular."
+                }
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "partial",
+                "note": {
+                  "en": "The nearly complete lower jaw preserves the toothless feeding surfaces.",
+                  "es": "La mandíbula inferior casi completa conserva las superficies alimentarias sin dientes."
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "partial",
+                "note": {
+                  "en": "Several neck vertebrae and ribs.",
+                  "es": "Varias vértebras cervicales y costillas."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "partial",
+                "note": {
+                  "en": "Numerous ribs and belly ribs.",
+                  "es": "Numerosas costillas y costillas abdominales."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "Several tail vertebrae and bones from their underside.",
+                  "es": "Varias vértebras caudales y huesos de su cara inferior."
+                }
+              },
+              {
+                "zone": "forelimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Both shoulder girdles, arm bones and several finger bones and claws.",
+                  "es": "Se conservan ambas cinturas escapulares, huesos de los brazos y varios huesos de los dedos y garras."
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Both thighs, lower legs and ankles survive, along with parts of the feet.",
+                  "es": "Se conservan ambos fémures, las piernas y los tobillos, junto con partes de los pies."
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "unknown",
+                "note": {
+                  "en": "The original description documents no preserved feather covering for this individual.",
+                  "es": "La descripción original no documenta ninguna cubierta de plumas conservada en este individuo."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "The preserved bones are documented in the holotype inventory of Lamanna et al., 2014. Other individuals supply important details of the skull and the vertebrae along the neck and back.",
+              "es": "Los huesos conservados se documentan en el inventario del holotipo de Lamanna et al., 2014. Otros individuos aportan detalles importantes del cráneo y de las vértebras del cuello y la espalda."
+            }
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "Three associated partial skeletons and one separate lower jaw element form the original published specimen series. The two Carnegie Museum skeletons preserve complementary skull and limb anatomy.",
+          "es": "Tres esqueletos parciales asociados y un elemento mandibular inferior separado conforman la serie original de especímenes publicada. Los dos esqueletos del Carnegie Museum conservan partes complementarias de la anatomía del cráneo y las extremidades."
+        },
+        "reconstructedSummary": {
+          "en": "Whole-body restorations combine several individuals and fill gaps in the feet, tail and soft tissues. The available material does not establish a complete growth sequence for Anzu.",
+          "es": "Las reconstrucciones del cuerpo completo combinan varios individuos y completan las partes faltantes de los pies, la cola y los tejidos blandos. El material disponible no permite establecer una secuencia completa de crecimiento de Anzu."
+        },
+        "specimenIds": [
+          "cm-78000",
+          "cm-78001",
+          "mrf-319",
+          "fmnh-pr-2296"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "cm-78000",
+      "catalogNumber": "CM 78000",
+      "speciesSlug": "anzu-wyliei",
+      "repository": "Carnegie Museum of Natural History",
+      "localityLabel": {
+        "en": "Harding County, South Dakota, USA",
+        "es": "Condado de Harding, Dakota del Sur, EE. UU."
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "The holotype includes skull fragments, a nearly complete lower jaw, neck and tail vertebrae, ribs, shoulder bones, parts of both arms and hands, both thighbones, lower legs and ankles, and portions of the feet.",
+        "es": "El holotipo incluye fragmentos del cráneo, una mandíbula inferior casi completa, vértebras del cuello y la cola, costillas, huesos del hombro, partes de ambos brazos y manos, ambos fémures, las piernas y los tobillos, y partes de los pies."
+      },
+      "reconstructedNote": {
+        "en": "The complete skull, vertebral column, hands and feet require additional information from other specimens or comparative anatomy.",
+        "es": "El cráneo completo, la columna vertebral, las manos y los pies requieren información adicional de otros especímenes o de la anatomía comparada."
+      },
+      "revealsNote": {
+        "en": "This individual anchors the species name and preserves the distinctive jaw, wrist and ankle features used to identify other specimens.",
+        "es": "Este individuo da nombre a la especie y conserva los rasgos distintivos de la mandíbula, la muñeca y el tobillo utilizados para identificar otros especímenes."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The formal species description designates CM 78000 as the holotype and describes its associated skeletal remains and geological setting.",
+          "es": "La descripción formal de la especie designa CM 78000 como holotipo y describe sus restos esqueléticos asociados y su contexto geológico."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          }
+        ],
+        "notes": {
+          "en": "The numerical age is a regional late Maastrichtian approximation.",
+          "es": "La edad numérica es una aproximación regional del Maastrichtiense tardío."
+        }
+      }
+    },
+    {
+      "id": "cm-78001",
+      "catalogNumber": "CM 78001",
+      "speciesSlug": "anzu-wyliei",
+      "repository": "Carnegie Museum of Natural History",
+      "localityLabel": {
+        "en": "Harding County, South Dakota, USA",
+        "es": "Condado de Harding, Dakota del Sur, EE. UU."
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "A partial skeleton with substantial skull material, all neck and back vertebrae, part of the sacrum and tail, ribs, breastbone plates, pelvic bones, both hind limbs and several foot bones.",
+        "es": "Un esqueleto parcial con abundante material craneal, todas las vértebras del cuello y la espalda, parte del sacro y la cola, costillas, placas del esternón, huesos pélvicos, ambas extremidades posteriores y varios huesos del pie."
+      },
+      "reconstructedNote": {
+        "en": "The forelimbs, most of the feet, missing tail elements and soft tissues require reconstruction. Several preserved bones were damaged by weathering or movement along faults.",
+        "es": "Las extremidades anteriores, la mayor parte de los pies, los elementos faltantes de la cola y los tejidos blandos requieren reconstrucción. Varios huesos conservados sufrieron daños por meteorización o desplazamiento a lo largo de fallas."
+      },
+      "revealsNote": {
+        "en": "This skeleton preserves much of the crest and supplies the continuous neck and back series missing from the holotype. It also contributed extensively to the digital body reconstruction.",
+        "es": "Este esqueleto conserva gran parte de la cresta y aporta la serie continua de vértebras del cuello y la espalda que falta en el holotipo. También contribuyó ampliamente a la reconstrucción digital del cuerpo."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The original description documents diagnostic features shared with CM 78000. The volumetric study digitized multiple bones from CM 78001.",
+          "es": "La descripción original documenta rasgos diagnósticos compartidos con CM 78000. El estudio volumétrico digitalizó varios huesos de CM 78001."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          },
+          {
+            "label": "Atkins-Weltman et al., 2021",
+            "url": "https://doi.org/10.18435/vamp29375",
+            "year": 2021
+          }
+        ],
+        "notes": {
+          "en": "The small fossils near the abdomen cannot securely be identified as gut contents. The numerical age is approximate.",
+          "es": "No se puede identificar con seguridad los pequeños fósiles cerca del abdomen como contenido intestinal. La edad numérica es aproximada."
+        }
+      }
+    },
+    {
+      "id": "mrf-319",
+      "catalogNumber": "MRF 319",
+      "speciesSlug": "anzu-wyliei",
+      "repository": "Marmarth Research Foundation",
+      "localityLabel": {
+        "en": "Slope County, North Dakota, USA",
+        "es": "Condado de Slope, Dakota del Norte, EE. UU."
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Three neck vertebrae, a trunk rib, the left shoulder girdle and both bones of the left forearm.",
+        "es": "Tres vértebras cervicales, una costilla del tronco, la cintura escapular izquierda y ambos huesos del antebrazo izquierdo."
+      },
+      "reconstructedNote": {
+        "en": "The skull, much of the spine, hands, pelvis and hind limbs are absent from the published specimen inventory.",
+        "es": "El inventario publicado del espécimen no incluye el cráneo, gran parte de la columna vertebral, las manos, la pelvis ni las extremidades posteriores."
+      },
+      "revealsNote": {
+        "en": "Two rounded projections at the wrist end of the radius match a diagnostic feature of the holotype and support the identification of Anzu in North Dakota.",
+        "es": "Dos proyecciones redondeadas en el extremo de la muñeca del radio coinciden con un rasgo diagnóstico del holotipo y respaldan la identificación de Anzu en Dakota del Norte."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The original description identifies the associated bones, their repository and the distinctive distal radius shared with CM 78000.",
+          "es": "La descripción original identifica los huesos asociados, su repositorio y el radio distal distintivo que comparte con CM 78000."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          }
+        ],
+        "notes": {
+          "en": "This specimen comes from the upper third of the formation. Its precise numerical age is unresolved.",
+          "es": "Este espécimen procede del tercio superior de la formación. Su edad numérica precisa sigue sin resolverse."
+        }
+      }
+    },
+    {
+      "id": "fmnh-pr-2296",
+      "catalogNumber": "FMNH PR 2296",
+      "speciesSlug": "anzu-wyliei",
+      "repository": "Field Museum of Natural History",
+      "localityLabel": {
+        "en": "Harding County, South Dakota, USA",
+        "es": "Condado de Harding, Dakota del Sur, EE. UU."
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "A fused group of three bones from the rear of the left lower jaw, comprising the surangular, articular and coronoid.",
+        "es": "Un conjunto fusionado de tres huesos de la parte posterior de la mandíbula inferior izquierda, formado por el surangular, el articular y el coronoides."
+      },
+      "reconstructedNote": {
+        "en": "The front of the jaw and the remainder of the skeleton are unknown for this individual.",
+        "es": "Se desconoce la parte frontal de la mandíbula y el resto del esqueleto de este individuo."
+      },
+      "revealsNote": {
+        "en": "An elongated projection behind the jaw joint matches the corresponding feature of the holotype and supports its referral to Anzu.",
+        "es": "Una proyección alargada detrás de la articulación mandibular coincide con el rasgo correspondiente del holotipo y respalda su asignación a Anzu."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The original species description recognizes this jaw complex, formerly cataloged as BHM 2033, as a referred specimen on the basis of its elongated retroarticular process.",
+          "es": "La descripción original de la especie reconoce este complejo mandibular, antes catalogado como BHM 2033, como espécimen referido por su apófisis retroarticular alargada."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          }
+        ],
+        "notes": {
+          "en": "The referral rests on limited anatomical overlap with the holotype. The numerical age is approximate.",
+          "es": "La asignación se basa en una coincidencia anatómica limitada con el holotipo. La edad numérica es aproximada."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "anzu-wyliei-paleoart",
+      "kind": "paleoart",
+      "src": "/media/originals/anzu-wyliei.webp",
+      "alt": {
+        "en": "Life reconstruction of Anzu wyliei in left lateral view showing its tall rounded crest, toothless beak, feathered wings, and tail fan.",
+        "es": "Reconstrucción en vida de Anzu wyliei en vista lateral izquierda que muestra su cresta alta y redondeada, pico desdentado, alas emplumadas y abanico caudal."
+      },
+      "caption": {
+        "en": "Licensed paleoart by Connor Ashbridge (CC BY 4.0). Coloration and feather shape are interpretive.",
+        "es": "Paleoarte con licencia de Connor Ashbridge (CC BY 4.0). La coloración y la forma de las plumas son interpretativas."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Connor Ashbridge",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei_life_reconstruction.png",
+        "attributionText": {
+          "en": "Connor Ashbridge, \"Anzu wyliei life reconstruction.png\" (CC BY 4.0), converted to WebP and resized.",
+          "es": "Connor Ashbridge, «Anzu wyliei life reconstruction.png» (CC BY 4.0), convertido a WebP y redimensionado."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true,
+        "rightsNotes": {
+          "en": "Converted from PNG to WebP and resized to 1600 px wide. Minor adjustment uploaded by Ddinodan on 2026-10-14.",
+          "es": "Convertido de PNG a WebP y redimensionado a 1600 px de ancho. Ajuste menor subido por Ddinodan el 14-10-2026."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Lateral reconstruction informed by caenagnathid fossils (CM 78000 series); plumage extent and colors are inferred from oviraptorosaur relatives.",
+          "es": "Reconstrucción lateral basada en fósiles de caenagnátidos (serie CM 78000); la extensión del plumaje y los colores se infieren de parientes oviraptorosaurios."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          }
+        ]
+      }
+    },
+    {
+      "id": "anzu-wyliei-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/anzu-wyliei.svg",
+      "alt": {
+        "en": "Left-facing silhouette of Anzu wyliei with feathered forelimbs and tail fan.",
+        "es": "Silueta de Anzu wyliei orientada a la izquierda con extremidades anteriores emplumadas y abanico caudal."
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC0 1.0 Universal",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Itai Fein",
+        "sourceUrl": "https://www.phylopic.org/images/0de79605-b06b-4efe-8617-397fa715b59e",
+        "attributionText": {
+          "en": "Itai Fein via PhyloPic (CC0 1.0 Universal). XML metadata stripped.",
+          "es": "Itai Fein vía PhyloPic (CC0 1.0 Universal). Metadatos XML eliminados."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": false
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Silhouette of Anzu wyliei; feather outlines are interpretive.",
+          "es": "Silueta de Anzu wyliei; el contorno de las plumas es interpretativo."
+        },
+        "citations": [
+          {
+            "label": "Lamanna et al., 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0092022",
+            "year": 2014
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/anzu-wyliei"
+}

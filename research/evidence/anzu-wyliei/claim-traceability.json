@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "anzu-wyliei",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2026-12-31T21:55:42.443Z",
+  "draftSha256": "f17336a4f9782b374ab054bae54c80c555dc47a4154b7a4692a7c700fbc7c5ec",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A towering crescent crowned the head of this long-legged, toothless dinosaur of the Hell Creek floodplains. The bones at the front of its upper jaw rose into a tall, crescent-shaped crest above a toothless beak. [dietCategory: omnivore] Anzu inhabited the river-crossed lowlands of western North America near the end of the Cretaceous. It may have been an omnivore, eating vegetation and small animals. The proportions of those foods remain unknown.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022",
+        "https://doi.org/10.1139/cjes-2020-0171",
+        "https://doi.org/10.18435/vamp29375",
+        "https://doi.org/10.1371/journal.pone.0294901"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022",
+        "10.1139/cjes-2020-0171",
+        "10.18435/vamp29375",
+        "10.1371/journal.pone.0294901"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "doi-10-1139-cjes-2020-0171",
+        "doi-10-18435-vamp29375",
+        "doi-10-1371-journal-pone-0294901",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02",
+        "3064bd4e4d448bdb5e6ad9d890204ae74d03a6bbdf507e5c79fdedd07f788e3e",
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066",
+        "bafc5eeefc613be04a0f16396e9b3e2b590367339fece825ef70e86f0b527746"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.heroWidgets[0]",
+      "claimTextEn": "From beak to tail: 3.5–3.5 m (Anzu stretched nearly the length of a small compact car.)",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022",
+        "https://doi.org/10.1139/cjes-2020-0171"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022",
+        "10.1139/cjes-2020-0171"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "doi-10-1139-cjes-2020-0171"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02",
+        "3064bd4e4d448bdb5e6ad9d890204ae74d03a6bbdf507e5c79fdedd07f788e3e"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Elongated projections of the paired premaxillae formed a tall median crescentic crest, a diagnostic feature documented in CM 78000 and CM 78001.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "In a 2014 interview, paleontologist Lawrence Witmer proposed that the crest and probable feather covering facilitated visual communication. The specimens do not establish the crest's behavioral function, coloration or variation between sexes.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://www.kpbs.org/news/2014/03/20/the-500-pound-chicken-from-hell-likely-ate",
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "joyce-2014",
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "48b810c9cb90795cedf7f18a863098b5579ae98d343948c13004a4aa636b00ad",
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].widgets[0]",
+      "claimTextEn": "Did any other dinosaur have a similar crest? The Asian oviraptorid Rinchenia had a crest that researchers considered unusually similar in outline. It belonged to a different branch of the oviraptorosaur family tree.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The holotype preserves a nearly complete lower jaw with internal ridges and four or five lateral occlusal grooves. The premaxillary cutting margin was toothless and scalloped.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Caenagnathid jaw joints suggest that the lower jaw could move fore and aft, potentially helping to shear plants. Lamanna and colleagues proposed that Anzu consumed both vegetation and small animals.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "The concentration of mollusk shells, small vertebrate remains and organic debris in the abdominal region of CM 78001 could have accumulated through water transport. Its identification as gut contents remains unconfirmed.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Three reported femora of Anzu measure between 500 and 525 mm in length.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/cjes-2020-0171"
+      ],
+      "citedDois": [
+        "10.1139/cjes-2020-0171"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1139-cjes-2020-0171"
+      ],
+      "sourceSha256s": [
+        "3064bd4e4d448bdb5e6ad9d890204ae74d03a6bbdf507e5c79fdedd07f788e3e"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The anatomical volumetric model yielded 224–280 kg with 0.02 cubic meters of respiratory space and 216–270 kg with 0.03 cubic meters. The combined interval reported in the results and Table 2 is 216–280 kg.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375",
+        "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using"
+      ],
+      "sourceSha256s": [
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066",
+        "c38a19573ed5fc246ae0b1396ef963aecdb3a1c16a6d8e2558d28159f8479603"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Femoral circumference scaling yielded 202–342 kg. The minimum convex hull method yielded 159–199 kg, below the other estimates. These intervals describe differences between methods and cannot establish the range of body masses among living individuals.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375",
+        "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using"
+      ],
+      "sourceSha256s": [
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066",
+        "c38a19573ed5fc246ae0b1396ef963aecdb3a1c16a6d8e2558d28159f8479603"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].widgets[0]",
+      "claimTextEn": "Three ways to estimate Anzu's mass: Minimum skeletal envelopes 159–199 kg; Anatomical reconstruction 216–280 kg; Thighbone circumference 202–342 kg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1139/cjes-2020-0171",
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.1139/cjes-2020-0171",
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375"
+      ],
+      "sourceSha256s": [
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].measurements[0]",
+      "claimTextEn": "Femur length: 500–525 mm (Measurements of three fossil thighbones.)",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1139/cjes-2020-0171",
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.1139/cjes-2020-0171",
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1139-cjes-2020-0171"
+      ],
+      "sourceSha256s": [
+        "3064bd4e4d448bdb5e6ad9d890204ae74d03a6bbdf507e5c79fdedd07f788e3e"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].measurements[1]",
+      "claimTextEn": "Reconstructed body mass: 216–280 kg (Digital body volumes combined with alternative tissue densities and respiratory volumes.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1139/cjes-2020-0171",
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.1139/cjes-2020-0171",
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375",
+        "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using"
+      ],
+      "sourceSha256s": [
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066",
+        "c38a19573ed5fc246ae0b1396ef963aecdb3a1c16a6d8e2558d28159f8479603"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[2].measurements[2]",
+      "claimTextEn": "Modeled respiratory space: 20 or 30 liters (Two alternative reconstructions of the lungs and associated respiratory structures.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1139/cjes-2020-0171",
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.1139/cjes-2020-0171",
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375"
+      ],
+      "sourceSha256s": [
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "CM 78000 and CM 78001 were recovered from silty mudstones interpreted as low-energy floodplain deposits. A coal seam above CM 78001 suggests proximity to swampy conditions.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "MRF 319 was recovered from sandstone interpreted as a channel lag in the upper third of the Hell Creek Formation.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "The original description proposed a preference for well-watered floodplains. Burial environments alone cannot establish habitat preference or exclude regular use of river margins.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[3].claims[3]",
+      "claimTextEn": "The Hell Creek Formation also preserves Eoneophron infernalis, a smaller caenagnathid distinguished from Anzu by hind limb anatomy and evidence of skeletal maturity.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0294901"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0294901"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0294901",
+        "counter-epmc-a-new-oviraptorosaur-dinosauria-theropoda-from-the-"
+      ],
+      "sourceSha256s": [
+        "bafc5eeefc613be04a0f16396e9b3e2b590367339fece825ef70e86f0b527746"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "Did the two South Dakota individuals die together? Their skeletons lay only about 100 meters apart, but one was buried roughly 3.5 meters lower in the rock sequence. Their proximity offers no secure evidence of a shared death event.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "The original description assigned CM 78000, CM 78001, MRF 319 and FMNH PR 2296 to Anzu wyliei using overlapping diagnostic features. Together, the specimens preserve complementary parts of the skeleton.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "CM 96523, the type specimen of Eoneophron infernalis, was distinguished from Anzu by hind limb morphology and histological evidence that growth was approaching an asymptote. It cannot be used as a juvenile stage of Anzu.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0294901"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0294901"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0294901",
+        "counter-epmc-a-new-oviraptorosaur-dinosauria-theropoda-from-the-",
+        "counter-oa-morphology-and-osteohistology-of-a-large-bodied-caena"
+      ],
+      "sourceSha256s": [
+        "bafc5eeefc613be04a0f16396e9b3e2b590367339fece825ef70e86f0b527746",
+        "830890c3318812dc89b712619ee19f48d96c657df217551a998906df4f778d2e"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "Isolated third and fourth metatarsals from South Dakota were tentatively attributed to Anzu. These bones help reconstruct its possible foot anatomy, although their species assignment remains less secure than that of the holotype.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1139/cjes-2020-0171"
+      ],
+      "citedDois": [
+        "10.1139/cjes-2020-0171"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1139-cjes-2020-0171",
+        "counter-oa-metatarsals-of-a-large-caenagnathid-cf-anzu-wyliei-th",
+        "doi-10-1371-journal-pone-0294901"
+      ],
+      "sourceSha256s": [
+        "3064bd4e4d448bdb5e6ad9d890204ae74d03a6bbdf507e5c79fdedd07f788e3e",
+        "c8b24634c194bc0ea478f5be3ddfaa7bd6e0387d3483d453070759de4bbaaecc",
+        "bafc5eeefc613be04a0f16396e9b3e2b590367339fece825ef70e86f0b527746"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "story.chapters[4].widgets[0]",
+      "claimTextEn": "How much of the name-bearing skeleton survives?: skull=partial, jaw_teeth=partial, neck=partial, trunk_back=partial, tail=partial, forelimbs=partial, hindlimbs=partial, armor_integument=unknown",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022",
+        "https://doi.org/10.1371/journal.pone.0294901",
+        "https://doi.org/10.1139/cjes-2020-0171"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022",
+        "10.1371/journal.pone.0294901",
+        "10.1139/cjes-2020-0171"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-25",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "CM 78000 (Hell Creek): The holotype includes skull fragments, a nearly complete lower jaw, neck and tail vertebrae, ribs, shoulder bones, parts of both arms and hands, both thighbones, lower legs and ankles, and portions of the feet.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-26",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "CM 78001 (Hell Creek): A partial skeleton with substantial skull material, all neck and back vertebrae, part of the sacrum and tail, ribs, breastbone plates, pelvic bones, both hind limbs and several foot bones.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022",
+        "https://doi.org/10.18435/vamp29375"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022",
+        "10.18435/vamp29375"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "doi-10-18435-vamp29375",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02",
+        "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066"
+      ]
+    },
+    {
+      "claimId": "claim-27",
+      "claimPath": "specimens[2]",
+      "claimTextEn": "MRF 319 (Hell Creek): Three neck vertebrae, a trunk rib, the left shoulder girdle and both bones of the left forearm.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-28",
+      "claimPath": "specimens[3]",
+      "claimTextEn": "FMNH PR 2296 (Hell Creek): A fused group of three bones from the rear of the left lower jaw, comprising the surangular, articular and coronoid.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0092022"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0092022"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "419892ce7bcf1573620b83ea6637bb10281edf0c64b37e1a4e0c14fd14290a02"
+      ]
+    },
+    {
+      "claimId": "claim-29",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-anzu-wyliei-life-reconstruction-png: File:Anzu wyliei life reconstruction.png",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Anzu_wyliei_life_reconstruction.png",
+        "https://creativecommons.org/licenses/by/4.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-anzu-wyliei-life-reconstruction-png"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-30",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-anzu-wyliei-2: Anzu wyliei",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/0de79605-b06b-4efe-8617-397fa715b59e",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "followup-https-www-phylopic-org-images-0de79605-b06b-4efe-8617-3",
+        "followup-outcomes"
+      ],
+      "sourceSha256s": [
+        "ee843eddf5afd5a4052e9886f5bfb4cd5719ad9a705cea207058f39fb46d9636"
+      ]
+    }
+  ]
+}

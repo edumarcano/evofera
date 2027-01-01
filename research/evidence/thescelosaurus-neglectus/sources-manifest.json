@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "thescelosaurus-neglectus",
+  "generatedAt": "2027-01-01T01:41:41.105Z",
+  "sources": [
+    {
+      "id": "doi-10-7717-peerj-669",
+      "title": "The cranial anatomy of the neornithischian dinosaur\n <i>Thescelosaurus neglectus</i>",
+      "url": "https://doi.org/10.7717/peerj.669",
+      "doi": "10.7717/peerj.669",
+      "year": 2014,
+      "authors": [
+        "Boyd"
+      ],
+      "citationLabel": "Boyd, 2014",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/aa6591dec87942fddf175a54bf6e6709.json",
+      "retrievedAt": "2027-01-01T01:41:41.073Z"
+    },
+    {
+      "id": "doi-10-1038-s41598-023-45658-3",
+      "title": "Neuroanatomy of the late Cretaceous Thescelosaurus neglectus (Neornithischia: Thescelosauridae) reveals novel ecological specialisations within Dinosauria",
+      "url": "https://doi.org/10.1038/s41598-023-45658-3",
+      "doi": "10.1038/s41598-023-45658-3",
+      "year": 2023,
+      "authors": [
+        "Button",
+        "Zanno"
+      ],
+      "citationLabel": "Button and Zanno, 2023",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3",
+      "extractedCharCount": 58838,
+      "cacheRelativePath": "europepmc/97f146a9c1e8cd26497ac0a1e0b4c738.json",
+      "retrievedAt": "2027-01-01T01:41:41.080Z"
+    },
+    {
+      "id": "doi-10-1671-039-029-0328",
+      "title": "Taxonomic revison of the basal neornithischian taxa\n <i>Thescelosaurus</i>\n and\n <i>Bugenasaura</i>",
+      "url": "https://doi.org/10.1671/039.029.0328",
+      "doi": "10.1671/039.029.0328",
+      "year": 2009,
+      "authors": [
+        "Boyd",
+        "Brown",
+        "Scheetz",
+        "Clarke"
+      ],
+      "citationLabel": "Boyd et al., 2009",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "f2987896ca6c08d9be6ea4c2f2b50162de0f6bc53d35f9b0097b8a494b8a2c23",
+      "extractedCharCount": 1781,
+      "cacheRelativePath": "openalex/869d678bc781f4545aae1083b1c0646f.json",
+      "retrievedAt": "2027-01-01T01:41:41.052Z"
+    },
+    {
+      "id": "doi-10-1130-abs-2020am-356848",
+      "title": "QUALITATIVE AND QUANTITATIVE ASSESSMENT OF DENTAL DIFFERENCES BETWEEN <i>STEGOCERAS VALIDUM</i> (ORNITHISCHIA: PACHYCEPHALOSAURIDAE) AND <i>THESCELOSAURUS NEGLECTUS</i> (ORNITHISCHIA: THESCELOSAURIDAE) WITH IMPLICATIONS FOR PALEOECOLOGY AND IDENTIFICATION OF TEETH FROM MICROSITES",
+      "url": "https://doi.org/10.1130/abs/2020am-356848",
+      "doi": "10.1130/abs/2020am-356848",
+      "year": 2020,
+      "authors": [
+        "University of Alberta",
+        "Hudgins",
+        "Currie",
+        "Sullivan"
+      ],
+      "citationLabel": "University of Alberta et al., 2020",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5725fc9789ba4e5fb12d864da341f69f01553395caf2d96900e7a8e017965c46",
+      "extractedCharCount": 2000,
+      "cacheRelativePath": "openalex/dd593e56fab85ff8381d3bd93c764473.json",
+      "retrievedAt": "2027-01-01T01:41:41.052Z"
+    },
+    {
+      "id": "paleobiology-database-specimen-18697",
+      "title": "Paleobiology Database, specimen 18697",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18697&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "f6102b921a95fc5aad7970be65cb3091c5863bdef5c06b6958e09d9eb9952cf4",
+      "extractedCharCount": 479,
+      "cacheRelativePath": "primary/671505e2b2ab348f40a2597a9b34435d.json",
+      "retrievedAt": "2027-01-01T01:41:41.043Z"
+    },
+    {
+      "id": "counter-oa-the-cranial-anatomy-of-the-neornithischian-dinosaur-t",
+      "title": "The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus",
+      "url": "https://doi.org/10.7717/peerj.669",
+      "doi": "10.7717/peerj.669",
+      "year": 2014,
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/aa6591dec87942fddf175a54bf6e6709.json",
+      "retrievedAt": "2027-01-01T01:41:41.094Z"
+    },
+    {
+      "id": "counter-oa-peer-review-3-of-the-cranial-anatomy-of-the-neornithi",
+      "title": "Peer Review #3 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"",
+      "url": "https://doi.org/10.7287/peerj.669v0.1/reviews/3",
+      "doi": "10.7287/peerj.669v0.1/reviews/3",
+      "year": 2014,
+      "oaStatus": "open",
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "cacheRelativePath": "openalex/7636c9c02725daee71ceac3ec0b4a9b0.json",
+      "retrievedAt": "2027-01-01T01:41:41.095Z"
+    },
+    {
+      "id": "counter-epmc-neuroanatomy-of-the-late-cretaceous-thescelosaurus-",
+      "title": "Neuroanatomy of the late Cretaceous Thescelosaurus neglectus (Neornithischia: Thescelosauridae) reveals novel ecological specialisations within Dinosauria.",
+      "url": "https://europepmc.org/article/PMC/PMC10628235",
+      "doi": "10.1038/s41598-023-45658-3",
+      "year": 2023,
+      "authors": [
+        "Button",
+        "Zanno"
+      ],
+      "citationLabel": "Button and Zanno, 2023",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3",
+      "extractedCharCount": 58838,
+      "cacheRelativePath": "europepmc/97f146a9c1e8cd26497ac0a1e0b4c738.json",
+      "retrievedAt": "2027-01-01T01:41:41.104Z"
+    }
+  ]
+}

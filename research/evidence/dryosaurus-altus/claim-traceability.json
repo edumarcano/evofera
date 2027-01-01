@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "dryosaurus-altus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2027-01-01T01:48:16.476Z",
+  "draftSha256": "399c1b9023803928607a951f01d91a7409a654a0007eceaa7ba4a8254ad3ae09",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "Among the giant plant eaters of Jurassic North America lived a much smaller dinosaur that walked on two legs. A slender cheekbone beneath the eye and relatively short, tall vertebrae at the front of the neck distinguish it from Dryosaurus elderae. [dietCategory: herbivore] Dryosaurus altus was a small, two-legged herbivore in the Morrison Basin, where enormous sauropods dominated the dinosaur fauna. Its preferred plants and feeding height remain uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037",
+        "https://doi.org/10.31711/giw.v5.pp167-207",
+        "https://doi.org/10.1671/039.029.0312",
+        "https://doi.org/10.7717/peerj.12362",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037",
+        "10.31711/giw.v5.pp167-207",
+        "10.1671/039.029.0312",
+        "10.7717/peerj.12362"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text",
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster",
+        "doi-10-1671-039-029-0312",
+        "doi-10-7717-peerj-12362",
+        "paleobiology-database-18916",
+        "pbdb-independent",
+        "phylopic-dryosaurus-altus",
+        "commons-dryosaurus-nt"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced",
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8",
+        "0ec686fc7e7b9803f8aff722050819a5fb186d7d76086871042315ba2497b200",
+        "a8ec9f35c0341f2f27b79bbebfb0c85795a2a0572b2992fcd2c6e04e9dccf29a"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Carpenter and Galton included Dryosaurus altus among the bipedal ornithischians of the Morrison Formation.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-31711-giw-v5-pp167-207",
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": [
+        "4a602d36d0c5ab2d461321fec334a0d271fe03ea206eb940630b594b20c1bb06"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "Both hindlimbs are represented in ACM 12370. Inabinett's conference poster lists right metatarsal I among the fossils. Figures 6, 8 and 9 identify the first-digit phalanges, medial distal tarsal, second phalanx of digit III and proximal third of the right fibula as restorations. The mounted first digit is an unreliable guide to its original configuration.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "The available anatomical descriptions do not establish a maximum running speed for Dryosaurus altus.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037",
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037",
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text",
+        "inabinett-2018-poster"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].claims[3]",
+      "claimTextEn": "The reference phylogeny used by Madzia and colleagues places Dryosaurus altus, Dysalotosaurus lettowvorbecki and Eousdryosaurus nanohallucis within Dryosauridae.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.12362"
+      ],
+      "citedDois": [
+        "10.7717/peerj.12362"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-12362"
+      ],
+      "sourceSha256s": [
+        "0ec686fc7e7b9803f8aff722050819a5fb186d7d76086871042315ba2497b200"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The description of the Middleton skeleton identifies Dryosaurus altus as a small herbivore from a Morrison ecosystem dominated by giant sauropods.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "The holotype YPM 1876 preserves a left maxilla, both dentaries and teeth illustrated with primary and secondary crown ridges.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "The supplementary browse-height analysis by Mateus and colleagues estimated low feeding heights for material identified as Dryosaurus sp. in Portugal's Lourinhã Formation. Low browsing is plausible for Dryosaurus altus by comparison, although its preferred feeding height and plant choices in the Morrison Formation remain unknown.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2008.1909",
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2008.1909",
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "mateus-2009-supplement",
+        "doi-10-1130-abs-2018ne-311037"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].widgets[0]",
+      "claimTextEn": "How often do two-legged bird-hipped dinosaurs turn up in the Morrison fossil record? A 2018 review estimated that bipedal ornithischians together accounted for about 15% of Morrison dinosaur specimens. That figure covers several species and cannot tell us how common living Dryosaurus was.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-31711-giw-v5-pp167-207"
+      ],
+      "sourceSha256s": [
+        "4a602d36d0c5ab2d461321fec334a0d271fe03ea206eb940630b594b20c1bb06"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Horner and colleagues examined long-bone tissue across growth stages, from individuals around hatching to the largest available specimens assigned to Dryosaurus altus under the taxonomy used in 2009.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Bone tissue in the historical Dryosaurus sample suggested growth rates comparable to those of larger ornithopods, including hadrosaurids such as Maiasaura and Hypacrosaurus. The comparison establishes neither identical growth schedules nor equivalent adult sizes.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "counter-oa-comparative-long-bone-histology-and-growth-of-the-hyp"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "The largest Dryosaurus individuals sampled in 2009 lacked the adult histological features recognized in the comparative ornithopods. The authors inferred that an adult growth stage had yet to be recognized in their historical sample.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].claims[3]",
+      "claimTextEn": "The 2009 growth study preceded the 2018 recognition of Dryosaurus elderae. Applying the entire historical growth series exclusively to Dryosaurus altus requires checking individual specimen assignments.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312",
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312",
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "doi-10-31711-giw-v5-pp167-207",
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8",
+        "4a602d36d0c5ab2d461321fec334a0d271fe03ea206eb940630b594b20c1bb06"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].stages[0]",
+      "claimTextEn": "Around hatching (Dimensions unconfirmed): The earliest samples in the 2009 Dryosaurus growth series represent individuals close to hatching. The study predates recognition of Dryosaurus elderae.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312",
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312",
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "doi-10-31711-giw-v5-pp167-207"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8",
+        "4a602d36d0c5ab2d461321fec334a0d271fe03ea206eb940630b594b20c1bb06"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[2].stages[1]",
+      "claimTextEn": "Active growth (Increasing through the sampled series): The organization of bone tissue suggests relatively rapid bone formation in the historical sample. Its species assignments need reassessment.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312",
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312",
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[2].stages[2]",
+      "claimTextEn": "Largest sampled individuals (Adult size unresolved): The largest individuals in the 2009 sample lacked the expected tissue markers of maturity. How much growth remained and which specimens belong to Dryosaurus altus remain uncertain.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0312",
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0312",
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1671-039-029-0312",
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": [
+        "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "The portion of the jugal beneath the orbit is slender in the Dryosaurus altus holotype and the referred juvenile DMNH 9001. Carpenter and Galton illustrated a deeper corresponding region in Dryosaurus elderae.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "The 2018 diagnosis distinguished Dryosaurus elderae by a combination of features including elongated anterior cervical vertebrae and a long, low ilium.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-31711-giw-v5-pp167-207",
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": [
+        "4a602d36d0c5ab2d461321fec334a0d271fe03ea206eb940630b594b20c1bb06"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "Gilmore described the Dinosaur National Monument skeleton CM 3392 as Dryosaurus altus in 1925. Carpenter and Galton designated it the holotype of Dryosaurus elderae in their 2018 revision.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.5962/p.234845",
+        "https://doi.org/10.31711/giw.v5.pp167-207"
+      ],
+      "citedDois": [
+        "10.5962/p.234845",
+        "10.31711/giw.v5.pp167-207"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5962-p-234845",
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": [
+        "1ddf4f8f84bdbe4a0a2318fa5421e53805000b7f3e15619b81129fc77f8493f3"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "story.chapters[3].items[0]",
+      "claimTextEn": "Dryosaurus altus: Cheek and neck — A slender cheekbone beneath the eye accompanies relatively short, tall vertebrae at the front of the neck.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207",
+        "https://doi.org/10.5962/p.234845"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207",
+        "10.5962/p.234845"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "story.chapters[3].items[1]",
+      "claimTextEn": "Dryosaurus elderae: Cheek and neck — The Utah specimens have a deeper cheekbone beneath the eye and proportionally longer, lower vertebrae at the front of the neck.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207",
+        "https://doi.org/10.5962/p.234845"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207",
+        "10.5962/p.234845"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "YPM 1876 is the partial skeleton from Quarry 5 at Como Bluff, Wyoming, that serves as the holotype of Dryosaurus altus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207",
+        "https://doi.org/10.5282/edoc.12598"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207",
+        "10.5282/edoc.12598"
+      ],
+      "inspectedSourceIds": [
+        "carpenter-galton-full-text",
+        "doi-10-5282-edoc-12598",
+        "paleobiology-database-18916"
+      ],
+      "sourceSha256s": [
+        "10427a344968ea2db4633a1b9d21671c2d7eff274935785893f93375c159f85b",
+        "a8ec9f35c0341f2f27b79bbebfb0c85795a2a0572b2992fcd2c6e04e9dccf29a"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "The Middleton specimen, ACM 12370, comes from East Camarasaurus Quarry in the Brushy Basin Member of the Morrison Formation. Its description records three neck vertebrae, five back vertebrae and 23 tail vertebrae, along with the sacrum, pelvis and limb material. Inabinett's detailed conference poster inventory includes left metacarpal II and right metatarsal I.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "The largely incomplete hands and gaps in the vertebral series require reconstruction in a full skeletal mount. Left metacarpal II survives. The 23 preserved caudal vertebrae establish neither the total number of vertebrae in life nor the complete tail length.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "inabinett-2018-poster",
+        "doi-10-1130-abs-2018ne-311037"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-25",
+      "claimPath": "story.chapters[4].claims[3]",
+      "claimTextEn": "Overall skeletal completeness remains uncertain. The poster's individual bone inventory and figures 6, 8 and 9 distinguish preserved material from reconstructed elements more precisely than the conference abstract.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-26",
+      "claimPath": "story.chapters[4].widgets[0]",
+      "claimTextEn": "Which parts survived together?: skull=partial, jaw_teeth=unknown, neck=partial, trunk_back=partial, tail=partial, forelimbs=partial, hindlimbs=partial, armor_integument=unknown",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207",
+        "https://doi.org/10.5282/edoc.12598",
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207",
+        "10.5282/edoc.12598",
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "inabinett-2018-poster",
+        "doi-10-1130-abs-2018ne-311037"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-27",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "YPM 1876 (Morrison): Partial skeleton including upper and lower jaw bones, teeth, cheekbones, a frontal, a quadrate, portions of the braincase, neck and back vertebrae, pelvic material and bones of the forelimbs and hindlimbs.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.31711/giw.v5.pp167-207",
+        "https://doi.org/10.5282/edoc.12598",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.31711/giw.v5.pp167-207",
+        "10.5282/edoc.12598"
+      ],
+      "inspectedSourceIds": [
+        "paleobiology-database-18916",
+        "pbdb-independent",
+        "verify-retrieval-summary",
+        "carpenter-galton-full-text",
+        "doi-10-5282-edoc-12598"
+      ],
+      "sourceSha256s": [
+        "a8ec9f35c0341f2f27b79bbebfb0c85795a2a0572b2992fcd2c6e04e9dccf29a",
+        "10427a344968ea2db4633a1b9d21671c2d7eff274935785893f93375c159f85b"
+      ]
+    },
+    {
+      "claimId": "claim-28",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "ACM 12370 (Morrison): Substantial skull material, three neck vertebrae, five back vertebrae, the sacrum, a partial pelvis, 23 tail vertebrae, ribs and chevrons. Both forelimbs and hindlimbs are represented. The largely incomplete hands include left metacarpal II. Right metatarsal I survives alongside numerous other bones of the right foot.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2018ne-311037"
+      ],
+      "citedDois": [
+        "10.1130/abs/2018ne-311037"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2018ne-311037",
+        "inabinett-2018-poster",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced"
+      ]
+    },
+    {
+      "claimId": "claim-29",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "phylopic-dryosaurus-altus: Dryosaurus altus",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/14184e4e-0777-4d0b-8cb4-00dedd216af4",
+        "https://creativecommons.org/licenses/by/3.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-dryosaurus-altus"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

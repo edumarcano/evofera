@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "camarasaurus-lentus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "ad7f64302a274b988d63170e237758f8cb65373c137c185b0ebaf3a0078c2e3e",
+  "localizedBundleDigest": "4b21f2462efc2a04d13cab0dcced0674c9f224c21baf28012c3d4c84c0179333",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "camarasaurus-lentus",
+    "binomialName": "Camarasaurus lentus",
+    "nameDetails": {
+      "pronunciation": {
+        "en": "kam-uh-ruh-SAWR-us LEN-tus",
+        "es": "ka-ma-ra-SAU-rus LEN-tus"
+      },
+      "meaning": {
+        "en": "Chamber lizard (genus name)",
+        "es": "Lagarto de cámaras (nombre del género)"
+      },
+      "etymologyNote": {
+        "en": "Camarasaurus refers to the chambers inside its vertebrae. The National Park Service account explains the genus name but leaves the meaning of lentus unspecified.",
+        "es": "Camarasaurus alude a las cámaras del interior de sus vértebras. La explicación del National Park Service aclara el nombre del género, pero no especifica el significado de lentus."
+      },
+      "citations": [
+        {
+          "label": "National Park Service, 2025",
+          "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+          "year": 2025
+        }
+      ]
+    },
+    "cladeLabel": {
+      "en": "Macronarian sauropod",
+      "es": "Saurópodo macronario"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      154.8,
+      143.1
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "A long-necked plant eater with a deep skull and broad teeth suited to tackling tough vegetation.",
+      "es": "Un herbívoro de cuello largo, con cráneo profundo y dientes anchos, aptos para arrancar vegetación resistente."
+    },
+    "wowFact": {
+      "en": "Camarasaurus lentus could probably bite through tougher vegetation than its long-necked neighbor Diplodocus.",
+      "es": "Camarasaurus lentus probablemente podía morder vegetación más resistente que su vecino de cuello largo Diplodocus."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Neck vertebrae in CM 11338",
+          "es": "Vértebras cervicales en CM 11338"
+        },
+        "value": {
+          "en": "12",
+          "es": "12"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Modeled adult body surface",
+          "es": "Superficie corporal modelada de un adulto"
+        },
+        "value": {
+          "en": "About 61 m²",
+          "es": "Aproximadamente 61 m²"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Geological period",
+          "es": "Período geológico"
+        },
+        "value": {
+          "en": "Late Jurassic",
+          "es": "Jurásico tardío"
+        },
+        "evidenceLevel": "inferred"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "A tall, sturdy skull housed broad, spoon-shaped teeth above a deep lower jaw. Together these features likely helped the animal crop resistant plants.",
+      "es": "Un cráneo alto y robusto alojaba dientes anchos, con forma de cuchara, sobre una mandíbula inferior profunda. En conjunto, estos rasgos probablemente ayudaban al animal a arrancar plantas resistentes."
+    },
+    "ecologicalSummary": {
+      "en": "Camarasaurus lentus browsed in the Morrison Basin alongside other enormous plant eaters. Its robust jaws may have given it access to coarser vegetation, helping several kinds of sauropods share the same landscape.",
+      "es": "Camarasaurus lentus ramoneaba en la cuenca de Morrison junto con otros enormes herbívoros. Sus mandíbulas robustas quizá le permitían acceder a vegetación más áspera, lo que habría ayudado a varias clases de saurópodos a compartir el mismo paisaje."
+    },
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "Preserved skulls, teeth and skeletons document the animal's anatomy. The National Park Service explicitly identifies C. lentus as a plant eater. Comparative dental wear and feeding models support its ability to crop resistant vegetation. Digital reconstructions provide estimates of bite force and body surface area.",
+        "es": "Los cráneos, dientes y esqueletos preservados documentan la anatomía del animal. El National Park Service identifica explícitamente a C. lentus como herbívoro. El desgaste dental comparativo y los modelos de alimentación respaldan su capacidad para arrancar vegetación resistente. Las reconstrucciones digitales proporcionan estimaciones de la fuerza de mordida y la superficie corporal."
+      },
+      "citations": [
+        {
+          "label": "National Park Service, 2025",
+          "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+          "year": 2025
+        },
+        {
+          "label": "Button et al., 2014",
+          "url": "https://doi.org/10.1098/rspb.2014.2114",
+          "year": 2014
+        },
+        {
+          "label": "Barbosa et al., 2026",
+          "url": "https://doi.org/10.1038/s41598-026-75591-0",
+          "year": 2026
+        },
+        {
+          "label": "Henderson, 2013",
+          "url": "https://doi.org/10.1371/journal.pone.0077108",
+          "year": 2013
+        },
+        {
+          "label": "Reutter et al., 2026",
+          "url": "https://doi.org/10.7717/peerj.20945",
+          "year": 2026
+        },
+        {
+          "label": "Ikejiri, 2004",
+          "url": "https://doi.org/10.58809/gdqx4915",
+          "year": 2004
+        },
+        {
+          "label": "Knoll et al., 2012",
+          "url": "https://doi.org/10.1371/journal.pone.0030060",
+          "year": 2012
+        },
+        {
+          "label": "Paleobiology Database, 408069",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=408069&show=coords,loc,strat,ages,ref"
+        },
+        {
+          "label": "Paleobiology Database, 219980",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=219980&show=coords,loc,strat,ages,ref"
+        },
+        {
+          "label": "Paleobiology Database, 528339",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=528339&show=coords,loc,strat,ages,ref"
+        }
+      ],
+      "notes": {
+        "en": "The 154.8–143.1 Ma interval is an aggregated database envelope across nine Paleobiology Database occurrences. Its overlap with the regional 155–148 Ma window supports inclusion in this snapshot. The records establish neither presence at exactly 150 Ma nor survival until 143.1 Ma. The species silhouette is omitted pending correction of its attribution and separate artwork review. Commons credits PaleoGeekSquared as the artist and dates the artwork to 11 April 2018. Sittaco uploaded the file on 5 December 2022. The museum skull photograph remains excluded because of its incorrect media classification.",
+        "es": "El intervalo de 154.8–143.1 Ma es una envolvente agregada de la base de datos que reúne nueve registros de Paleobiology Database. Su solapamiento con el intervalo regional de 155–148 Ma respalda su inclusión en esta síntesis. Los registros no demuestran ni presencia exactamente a 150 Ma ni supervivencia hasta 143.1 Ma. Se omite la silueta de la especie hasta corregir su atribución y revisar por separado la ilustración. Commons atribuye la obra a PaleoGeekSquared y la fecha el 11 April 2018. Sittaco subió el archivo el 5 December 2022. La fotografía del cráneo del museo sigue excluida por su clasificación incorrecta como recurso multimedia."
+      }
+    },
+    "heroMediaId": "camarasaurus-lentus-paleoart",
+    "silhouetteMediaId": "camarasaurus-lentus-silhouette",
+    "commonLabel": {
+      "en": "Camarasaurus",
+      "es": "camarasaurio"
+    }
+  },
+  "story": {
+    "speciesSlug": "camarasaurus-lentus",
+    "subtitle": {
+      "en": "A sturdy bite among the giants of the Morrison Basin",
+      "es": "Una mordida robusta entre los gigantes de la cuenca de Morrison"
+    },
+    "overview": {
+      "en": "Camarasaurus lentus lived among some of the largest plant eaters ever to walk the Earth. Its unusually sturdy head offers a clue to how so many hungry giants could find enough to eat. A remarkably well-preserved youngster and the remains of mature adults also reveal how this dinosaur changed as it grew.",
+      "es": "Camarasaurus lentus vivió entre algunos de los herbívoros más grandes que hayan caminado sobre la Tierra. Su cabeza inusualmente robusta ofrece una pista de cómo tantos gigantes hambrientos podían encontrar suficiente alimento. Un ejemplar joven excepcionalmente bien conservado y los restos de adultos maduros también muestran cómo cambiaba este dinosaurio al crecer."
+    },
+    "heroWidgets": [
+      {
+        "id": "adult-length-comparison",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How long was an adult?",
+          "es": "¿Cuánto medía un adulto?"
+        },
+        "metric": "length_m",
+        "subjectMin": 15.5,
+        "subjectMax": 15.5,
+        "unit": "m",
+        "referenceObjectKey": "city_bus",
+        "analogyText": {
+          "en": "One reconstructed adult stretched farther from snout to tail than a typical city bus.",
+          "es": "Un adulto reconstruido se extendía más, del hocico a la cola, que un autobús urbano típico."
+        },
+        "evidenceLevel": "model_reconstruction",
+        "note": {
+          "en": "The 15.5-metre length comes from a published adult body model. Individual adults could have differed in size.",
+          "es": "La longitud de 15.5 m procede de un modelo corporal adulto publicado. El tamaño de cada individuo adulto podría haber sido distinto."
+        },
+        "citations": [
+          {
+            "label": "Henderson, 2013",
+            "url": "https://doi.org/10.1371/journal.pone.0077108",
+            "year": 2013
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "a-mouth-for-tough-plants",
+        "title": {
+          "en": "A mouth for tough plants",
+          "es": "Una boca para plantas resistentes"
+        },
+        "shortTitle": {
+          "en": "Broad teeth",
+          "es": "Dientes anchos"
+        },
+        "summary": {
+          "en": "When Camarasaurus lentus closed its jaws on a mouthful of foliage, broad teeth met the plants along a sturdy snout. Behind them, a deep skull provided room for substantial jaw muscles. Together, these features could help it crop vegetation that resisted a weaker bite.\n\nTiny marks left on Camarasaurus teeth offer another clue. Their wear is consistent with a coarser diet than that of Diplodocus, a neighboring sauropod with slender teeth. The two dinosaurs may have found different meals even among the same plants.",
+          "es": "Cuando Camarasaurus lentus cerraba las mandíbulas sobre un bocado de follaje, sus dientes anchos entraban en contacto con las plantas junto a un hocico robusto. Detrás, el cráneo profundo dejaba espacio para músculos mandibulares considerables. En conjunto, estos rasgos podrían ayudarle a arrancar vegetación que resistía una mordida más débil.\n\nLas diminutas marcas del desgaste en los dientes de Camarasaurus ofrecen otra pista. Ese desgaste concuerda con una dieta más áspera que la de Diplodocus, un saurópodo vecino de dientes delgados. Es posible que ambos dinosaurios encontraran alimentos distintos incluso entre las mismas plantas."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Camarasaurus possessed broad tooth crowns and robust cranial anatomy. Reconstructions of the jaw muscles and skull of C. lentus support efficient transmission of muscle force during biting.",
+              "es": "Camarasaurus tenía coronas dentales anchas y una anatomía craneal robusta. Las reconstrucciones de los músculos mandibulares y del cráneo de C. lentus respaldan una transmisión eficiente de la fuerza muscular durante la mordida."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              },
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              },
+              {
+                "label": "National Park Service, 2025",
+                "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Published tooth microwear comparisons at the genus level support consumption of coarser food by Camarasaurus than by Diplodocus. They do not identify particular plant species eaten by C. lentus.",
+              "es": "Las comparaciones publicadas del microdesgaste dental a nivel de género respaldan que Camarasaurus consumía alimentos más ásperos que Diplodocus. No identifican especies concretas de plantas que comiera C. lentus."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Comparative models of Camarasaurus and the earlier sauropodomorph Plateosaurus linked greater bite force in Camarasaurus to differences in lower-jaw shape and proportionally larger jaw-closing muscles.",
+              "es": "Los modelos comparativos de Camarasaurus y el sauropodomorfo anterior Plateosaurus relacionaron una mayor fuerza de mordida en Camarasaurus con diferencias en la forma de la mandíbula inferior y con músculos que la cerraban proporcionalmente más grandes."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2016",
+                "url": "https://doi.org/10.1111/pala.12266",
+                "year": 2016
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Broad teeth and reinforced jaws",
+          "es": "Dientes anchos y mandíbulas reforzadas"
+        },
+        "evolutionaryContext": {
+          "en": "Comparisons with the earlier sauropodomorph Plateosaurus suggest that changes in jaw shape and muscle size helped sauropods such as Camarasaurus generate and withstand greater feeding forces.",
+          "es": "Las comparaciones con el sauropodomorfo anterior Plateosaurus sugieren que los cambios en la forma de la mandíbula y el tamaño de los músculos ayudaron a saurópodos como Camarasaurus a generar y soportar mayores fuerzas de alimentación."
+        }
+      },
+      {
+        "id": "testing-the-bite",
+        "title": {
+          "en": "Where the jaws worked hardest",
+          "es": "Dónde ejercían más fuerza las mandíbulas"
+        },
+        "shortTitle": {
+          "en": "Bite mechanics",
+          "es": "Mecánica de mordida"
+        },
+        "summary": {
+          "en": "A tough stem caught near the back of the mouth would give Camarasaurus lentus a mechanical advantage. Closer to the jaw joint, its jaws could deliver roughly twice the force available at the tip of the snout.\n\nTwo analyses recovered this pattern using the same digital skull reconstruction. The later team tested several dinosaurs under a common set of conditions. Although the estimates differ in absolute force, both studies suggest that Camarasaurus transferred muscle effort into a bite more efficiently than Diplodocus carnegii.",
+          "es": "Un tallo resistente atrapado cerca de la parte posterior de la boca habría dado a Camarasaurus lentus una ventaja mecánica. Más cerca de la articulación mandibular, sus mandíbulas podían ejercer aproximadamente el doble de fuerza que en la punta del hocico.\n\nDos análisis obtuvieron este patrón usando la misma reconstrucción digital del cráneo. El equipo posterior evaluó varios dinosaurios bajo un conjunto común de condiciones. Aunque las estimaciones difieren en la fuerza absoluta, ambos estudios sugieren que Camarasaurus transfería el esfuerzo muscular a la mordida con mayor eficiencia que Diplodocus carnegii."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The 2014 reconstruction used CT scans of juvenile CM 11338, scaled to adult dimensions using DINO 28. Maximum modeled anterior and posterior bite forces were 981.8 and 1,859 newtons, respectively.",
+              "es": "La reconstrucción de 2014 utilizó tomografías computarizadas de CM 11338, un ejemplar juvenil, escaladas a dimensiones adultas mediante DINO 28. Las fuerzas máximas de mordida modeladas en la parte anterior y posterior fueron de 981.8 y 1,859 newtons, respectivamente."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "In the original-size intrinsic loading scenarios reported in Table 1 of Barbosa et al. (2026), C. lentus produced estimated anterior and posterior bite forces of 488.65 and 979.26 newtons. Its relative bite force was 0.398, compared with 0.167 for Diplodocus carnegii, which produced the greater absolute posterior force. Table 2 reports separate comparisons using rescaled models.",
+              "es": "En los escenarios de carga intrínseca a tamaño original que se presentan en la Tabla 1 de Barbosa et al. (2026), C. lentus produjo fuerzas de mordida anterior y posterior estimadas en 488.65 y 979.26 newtons. Su fuerza de mordida relativa fue de 0.398, frente a 0.167 en Diplodocus carnegii, que produjo la mayor fuerza posterior absoluta. La Tabla 2 presenta comparaciones separadas con modelos reescalados."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Barbosa and colleagues obtained the digital Camarasaurus and Diplodocus models from David Button. Their C. lentus model reused the reconstruction of juvenile CM 11338 scaled to adult DINO 28, so the analyses share underlying skull geometry.",
+              "es": "Barbosa y sus colegas obtuvieron de David Button los modelos digitales de Camarasaurus y Diplodocus. Su modelo de C. lentus reutilizó la reconstrucción de CM 11338, un ejemplar juvenil, escalada al DINO 28 adulto, por lo que los análisis comparten la geometría craneal subyacente."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              },
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Absolute bite forces depend on reconstructed muscle forces and loading assumptions. Differences in analytical methods limit direct comparisons between the two sets of estimates.",
+              "es": "Las fuerzas absolutas de mordida dependen de las fuerzas musculares reconstruidas y de los supuestos de carga. Las diferencias entre los métodos analíticos limitan las comparaciones directas entre ambos conjuntos de estimaciones."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              },
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "bite-force-by-position",
+            "kind": "range_meter",
+            "title": {
+              "en": "Front and rear bites in two analyses",
+              "es": "Mordidas delanteras y traseras en dos análisis"
+            },
+            "unit": {
+              "en": "Newtons",
+              "es": "Newtons"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "2014 analysis",
+                  "es": "Análisis de 2014"
+                },
+                "min": 981.8,
+                "max": 1859,
+                "sourceNote": {
+                  "en": "Button et al., 2014. Maximum modeled forces at the front and rear teeth.",
+                  "es": "Button et al., 2014. Fuerzas máximas modeladas en los dientes delanteros y traseros."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": false
+              },
+              {
+                "label": {
+                  "en": "2026 analysis",
+                  "es": "Análisis de 2026"
+                },
+                "min": 488.65,
+                "max": 979.26,
+                "sourceNote": {
+                  "en": "Barbosa et al., 2026, Table 1. Original-size intrinsic bite scenarios using the earlier adult-scaled skull reconstruction.",
+                  "es": "Barbosa et al., 2026, Tabla 1. Escenarios de mordida intrínseca a tamaño original que usan la reconstrucción craneal anterior escalada a dimensiones adultas."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": true
+              }
+            ],
+            "note": {
+              "en": "Each bar runs from the front bite to the rear bite within one analysis. The endpoints represent tooth positions. Both analyses share the same underlying skull reconstruction. The 2026 values exclude the separately scaled comparisons in Table 2.",
+              "es": "Cada barra va desde la mordida delantera hasta la trasera dentro de un mismo análisis. Los extremos representan posiciones dentales. Ambos análisis comparten la reconstrucción craneal subyacente. Los valores de 2026 excluyen las comparaciones con modelos reescalados presentadas por separado en la Tabla 2."
+            }
+          }
+        ],
+        "kind": "biomechanics",
+        "measurements": [
+          {
+            "label": {
+              "en": "Front bite, 2014",
+              "es": "Mordida delantera, 2014"
+            },
+            "value": {
+              "en": "982 N",
+              "es": "982 N"
+            },
+            "method": {
+              "en": "Adult-scaled skull reconstruction with estimated maximum jaw muscle forces.",
+              "es": "Reconstrucción craneal escalada a dimensiones adultas con fuerzas máximas estimadas para los músculos mandibulares."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Rear bite, 2014",
+              "es": "Mordida trasera, 2014"
+            },
+            "value": {
+              "en": "1,859 N",
+              "es": "1,859 N"
+            },
+            "method": {
+              "en": "The same reconstruction loaded at the rear teeth.",
+              "es": "La misma reconstrucción, con carga en los dientes traseros."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Front bite, 2026",
+              "es": "Mordida delantera, 2026"
+            },
+            "value": {
+              "en": "489 N",
+              "es": "489 N"
+            },
+            "method": {
+              "en": "Original-size intrinsic anterior bite scenario from Table 1 of Barbosa et al. (2026).",
+              "es": "Escenario de mordida intrínseca anterior a tamaño original de la Tabla 1 de Barbosa et al. (2026)."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Rear bite, 2026",
+              "es": "Mordida trasera, 2026"
+            },
+            "value": {
+              "en": "979 N",
+              "es": "979 N"
+            },
+            "method": {
+              "en": "Original-size intrinsic posterior bite scenario from Table 1 of Barbosa et al. (2026).",
+              "es": "Escenario de mordida intrínseca posterior a tamaño original de la Tabla 1 de Barbosa et al. (2026)."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "sharing-the-morrison",
+        "title": {
+          "en": "How many giants could share a forest?",
+          "es": "¿Cuántos gigantes podían compartir un bosque?"
+        },
+        "shortTitle": {
+          "en": "Shared habitat",
+          "es": "Hábitat compartido"
+        },
+        "summary": {
+          "en": "Camarasaurus lentus foraged in a landscape of tall conifers and lower-growing ferns, cycads and horsetails. Diplodocus carnegii lived in the same region. Each enormous herbivore needed a steady supply of plants, raising a puzzle about how the landscape supported them both.\n\nDifferences in their skulls suggest one answer. Camarasaurus could probably tackle tougher growth, while Diplodocus had a head suited to other ways of gathering foliage. Their diets could overlap while still leaving each dinosaur with different feeding opportunities.",
+          "es": "Camarasaurus lentus buscaba alimento en un paisaje de coníferas altas y helechos, cícadas y equisetos de menor altura. Diplodocus carnegii vivía en la misma región. Cada herbívoro enorme necesitaba un suministro constante de plantas, lo que plantea la pregunta de cómo el paisaje podía alimentar a ambos.\n\nLas diferencias entre sus cráneos sugieren una posible respuesta. Camarasaurus probablemente podía consumir vegetación más resistente, mientras que la cabeza de Diplodocus era adecuada para otras formas de recoger follaje. Sus dietas podían solaparse y, aun así, dejar a cada dinosaurio distintas oportunidades de alimentación."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "C. lentus and Diplodocus carnegii regularly occurred together in Morrison Formation ecosystems containing tall conifers and diverse lower vegetation.",
+              "es": "C. lentus y Diplodocus carnegii aparecen juntos con regularidad en ecosistemas de la Formación Morrison que contenían coníferas altas y vegetación baja diversa."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Differences in cranial performance and genus-level dental wear support dietary niche partitioning. Exact feeding heights, preferred plant species and the extent of competition remain unresolved.",
+              "es": "Las diferencias en el desempeño craneal y el desgaste dental a nivel de género respaldan una partición de los nichos alimentarios. Las alturas exactas de alimentación, las especies de plantas preferidas y el grado de competencia siguen sin resolverse."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              },
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Diplodocus carnegii provides a documented comparison from the Morrison Formation. Shared occurrence establishes regional coexistence, while their feeding differences suggest a possible way of dividing plant resources.",
+          "es": "Diplodocus carnegii ofrece una comparación documentada de la Formación Morrison. Su presencia compartida demuestra coexistencia regional, mientras que las diferencias en su alimentación sugieren una posible forma de repartirse los recursos vegetales."
+        },
+        "linkedSpeciesSlugs": [
+          "diplodocus-carnegii"
+        ]
+      },
+      {
+        "id": "growing-into-a-giant",
+        "title": {
+          "en": "Growing into a giant",
+          "es": "Cómo llegó a ser un gigante"
+        },
+        "shortTitle": {
+          "en": "Growth",
+          "es": "Crecimiento"
+        },
+        "summary": {
+          "en": "As Camarasaurus lentus grew, its skeleton had to support an increasingly massive body. Joints between parts of the vertebrae closed, and bones around the shoulder fused. These changes help paleontologists recognize mature individuals even when their exact ages remain unknown.\n\nA young skeleton from Utah preserves an unusually detailed record of the animal before maturity. Two large skeletons from Wyoming show the other end of the story. Together they offer glimpses of growth, although the years between these stages remain difficult to reconstruct.",
+          "es": "A medida que Camarasaurus lentus crecía, su esqueleto tenía que sostener un cuerpo cada vez más pesado. Se cerraban las articulaciones entre partes de las vértebras y se fusionaban huesos alrededor del hombro. Estos cambios ayudan a los paleontólogos a reconocer individuos maduros, aunque se desconozca su edad exacta.\n\nUn esqueleto joven de Utah conserva un registro inusualmente detallado del animal antes de alcanzar la madurez. Dos esqueletos grandes de Wyoming muestran la otra etapa. En conjunto, ofrecen vislumbres del crecimiento, aunque resulta difícil reconstruir los años entre ambas etapas."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CM 11338 is a juvenile C. lentus whose skull and lower jaw were scanned for anatomical reconstruction.",
+              "es": "CM 11338 es un ejemplar juvenil de C. lentus cuyo cráneo y mandíbula inferior se escanearon para reconstruir su anatomía."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              },
+              {
+                "label": "National Park Service, 2025",
+                "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The two adult skeletons from near Thermopolis exhibited fused vertebral centra and neural arches, closed scapulocoracoid sutures and heavily textured joint surfaces. These features supported an interpretation of skeletal maturity.",
+              "es": "Los dos esqueletos adultos hallados cerca de Thermopolis presentaban centros vertebrales y arcos neurales fusionados, suturas escapulocoracoideas cerradas y superficies articulares muy texturizadas. Estos rasgos respaldaron una interpretación de madurez esquelética."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Ikejiri, 2004",
+                "url": "https://doi.org/10.58809/gdqx4915",
+                "year": 2004
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Separate juvenile and adult body models yielded lengths of 5.73 and 15.5 metres and estimated total surface areas of 8.15 and 60.8 square metres, respectively. These reconstructions provide two size comparisons without establishing an individual growth trajectory.",
+              "es": "Los modelos corporales separados de un ejemplar juvenil y uno adulto arrojaron longitudes de 5.73 y 15.5 m y superficies corporales totales estimadas de 8.15 y 60.8 m², respectivamente. Estas reconstrucciones proporcionan dos comparaciones de tamaño, pero no establecen la trayectoria de crecimiento de un individuo."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Henderson, 2013",
+                "url": "https://doi.org/10.1371/journal.pone.0077108",
+                "year": 2013
+              }
+            ]
+          }
+        ],
+        "kind": "ontogeny",
+        "stages": [
+          {
+            "stageName": {
+              "en": "Juvenile",
+              "es": "Juvenil"
+            },
+            "estimatedSize": {
+              "en": "5.73 m long with 8.15 m² of modeled body surface",
+              "es": "5.73 m de largo, con 8.15 m² de superficie corporal modelada"
+            },
+            "notes": {
+              "en": "The juvenile reconstruction provides a small-bodied comparison. The young skeleton CM 11338 preserves detailed skull and jaw anatomy.",
+              "es": "La reconstrucción juvenil ofrece una comparación de un cuerpo pequeño. El esqueleto joven CM 11338 conserva detalles anatómicos del cráneo y la mandíbula."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "stageName": {
+              "en": "Adult",
+              "es": "Adulto"
+            },
+            "estimatedSize": {
+              "en": "15.5 m long with 60.8 m² of modeled body surface",
+              "es": "15.5 m de largo, con 60.8 m² de superficie corporal modelada"
+            },
+            "notes": {
+              "en": "The adult reconstruction has about seven and a half times the surface area of the juvenile model. Mature Wyoming skeletons also show extensive bone fusion.",
+              "es": "La reconstrucción adulta tiene aproximadamente siete veces y media la superficie del modelo juvenil. Los esqueletos maduros de Wyoming también muestran una fusión ósea extensa."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "the-young-skeleton",
+        "title": {
+          "en": "A youngster that helped rebuild a bite",
+          "es": "Un ejemplar joven que ayudó a reconstruir una mordida"
+        },
+        "shortTitle": {
+          "en": "Young skeleton",
+          "es": "Esqueleto joven"
+        },
+        "summary": {
+          "en": "One young Camarasaurus lentus carried its head on a neck made up of twelve vertebrae. Its skeleton, known as CM 11338, survived in Utah sandstone with the neck bones still joined in sequence. Even the skull and lower jaw remained unusually well preserved.\n\nResearchers traced individual bones through CT scans and digitally repositioned parts displaced during fossilization. They then enlarged the reconstructed skull using an adult specimen for scale. That step matters because the resulting bite estimates describe an adult reconstructed partly from a youngster's anatomy.",
+          "es": "Un Camarasaurus lentus joven llevaba la cabeza sobre un cuello formado por doce vértebras. Su esqueleto, conocido como CM 11338, se conservó en arenisca de Utah con las vértebras del cuello aún articuladas en secuencia. Incluso el cráneo y la mandíbula inferior estaban inusualmente bien preservados.\n\nLos investigadores identificaron huesos individuales en tomografías computarizadas y recolocaron digitalmente las partes desplazadas durante la fosilización. Después ampliaron el cráneo reconstruido usando un ejemplar adulto como referencia de escala. Ese paso es importante porque las estimaciones de mordida resultantes describen a un adulto reconstruido, en parte, a partir de la anatomía de un ejemplar joven."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CM 11338 is a juvenile C. lentus with preserved cranial material and an articulated neck. Reutter and colleagues report twelve cervical vertebrae with reference to this individual. The count should not be generalized to every Camarasaurus species.",
+              "es": "CM 11338 es un ejemplar juvenil de C. lentus que conserva material craneal y el cuello articulado. Reutter y sus colegas informan que este individuo tiene doce vértebras cervicales. El recuento no debe generalizarse a todas las especies de Camarasaurus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Knoll et al., 2012",
+                "url": "https://doi.org/10.1371/journal.pone.0030060",
+                "year": 2012
+              },
+              {
+                "label": "Reutter et al., 2026",
+                "url": "https://doi.org/10.7717/peerj.20945",
+                "year": 2026
+              },
+              {
+                "label": "National Park Service, 2025",
+                "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+                "year": 2025
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The 2014 C. lentus skull model was digitally restored from juvenile material and scaled using an adult reference. Changes in skull proportions and jaw musculature during growth remain a source of uncertainty.",
+              "es": "El modelo craneal de C. lentus de 2014 se restauró digitalmente a partir de material juvenil y se escaló usando una referencia adulta. Los cambios en las proporciones del cráneo y la musculatura mandibular durante el crecimiento siguen siendo una fuente de incertidumbre."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button et al., 2014",
+                "url": "https://doi.org/10.1098/rspb.2014.2114",
+                "year": 2014
+              },
+              {
+                "label": "Barbosa et al., 2026",
+                "url": "https://doi.org/10.1038/s41598-026-75591-0",
+                "year": 2026
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The National Park Service documents CM 11338 from Carnegie Quarry. The International Union of Geological Sciences reports a lead-uranium date of 150.77 Ma for the quarry bone deposit. This provides an approximate geological age for the skeleton, which has no direct numerical date.",
+              "es": "El National Park Service documenta CM 11338 en Carnegie Quarry. La International Union of Geological Sciences informa una datación de 150.77 Ma mediante plomo-uranio para el depósito óseo de la cantera. Esto proporciona una edad geológica aproximada para el esqueleto, que no cuenta con una datación numérica directa."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "National Park Service, 2025",
+                "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+                "year": 2025
+              },
+              {
+                "label": "International Union of Geological Sciences",
+                "url": "https://iugs-geoheritage.org/geoheritage_sites/upper-jurassic-carnegie-quarry-dinosaur-bone-site/"
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "original-tail-position",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Was the youngster found with its tail stretched out behind it?",
+              "es": "¿Encontraron al ejemplar joven con la cola extendida hacia atrás?"
+            },
+            "reveal": {
+              "en": "Its tail originally curved over its back, and its hind legs were tucked beneath its body. Museum preparators documented the original positions before straightening the tail and legs for display.",
+              "es": "La cola originalmente se curvaba sobre el lomo y las patas traseras estaban plegadas bajo el cuerpo. Los preparadores del museo documentaron las posiciones originales antes de enderezar la cola y las patas para la exhibición."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "National Park Service, 2025",
+                "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+                "year": 2025
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "CM 11338 preserves a juvenile skeleton with a skull, lower jaw and articulated neck. Two additional partial skeletons from Wyoming provide evidence of mature anatomy.",
+          "es": "CM 11338 conserva un esqueleto juvenil con cráneo, mandíbula inferior y cuello articulado. Otros dos esqueletos parciales de Wyoming aportan evidencia de anatomía adulta."
+        },
+        "reconstructedSummary": {
+          "en": "Digital restoration corrects displacement of skull bones. Adult scaling and reconstructed muscles allow feeding tests, with uncertainty about how the head changed during growth. Museum preparators also repositioned parts of the original skeleton for display.",
+          "es": "La restauración digital corrige el desplazamiento de los huesos del cráneo. La escala adulta y los músculos reconstruidos permiten evaluar la alimentación, aunque persiste incertidumbre sobre cómo cambió la cabeza durante el crecimiento. Los preparadores del museo también recolocaron partes del esqueleto original para exhibirlo."
+        },
+        "specimenIds": [
+          "cm-11338"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "cm-11338",
+      "catalogNumber": "CM 11338",
+      "speciesSlug": "camarasaurus-lentus",
+      "repository": "Carnegie Museum of Natural History, Pittsburgh",
+      "localityLabel": {
+        "en": "Carnegie Quarry, Dinosaur National Monument, Uintah County, Utah, USA",
+        "es": "Carnegie Quarry, Dinosaur National Monument, Uintah County, Utah, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        150.77,
+        150.77
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "An exceptionally complete juvenile skeleton retaining the skull, lower jaw, articulated neck, trunk, limbs and most of the tail. Much of the skeleton remains embedded in its original sandstone block.",
+        "es": "Un esqueleto juvenil excepcionalmente completo que conserva el cráneo, la mandíbula inferior, el cuello articulado, el tronco, las extremidades y la mayor parte de la cola. Gran parte del esqueleto sigue incrustada en su bloque de arenisca original."
+      },
+      "reconstructedNote": {
+        "en": "Museum preparators repositioned the tail, hind legs and a displaced shoulder bone for display. Researchers digitally restored the skull and lower jaw from CT scans and scaled the reconstruction to adult dimensions for feeding analyses. Soft tissues and adult muscle forces remain estimates.",
+        "es": "Los preparadores del museo recolocaron la cola, las patas traseras y un hueso del hombro desplazado para la exhibición. Los investigadores restauraron digitalmente el cráneo y la mandíbula inferior a partir de tomografías computarizadas y escalaron la reconstrucción a dimensiones adultas para analizar la alimentación. Los tejidos blandos y las fuerzas musculares adultas siguen siendo estimaciones."
+      },
+      "revealsNote": {
+        "en": "This youngster preserves twelve neck vertebrae and unusually detailed skull anatomy. Its skull provided the anatomical starting point for two analyses of adult feeding mechanics.",
+        "es": "Este ejemplar joven conserva doce vértebras cervicales y una anatomía craneal inusualmente detallada. Su cráneo proporcionó el punto de partida anatómico para dos análisis de la mecánica alimentaria adulta."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The National Park Service documents the juvenile skeleton, its excavation at Carnegie Quarry and its preservation in Pittsburgh. Comparative anatomical studies identify CM 11338 as Camarasaurus lentus and document its cranial material and cervical anatomy. The International Union of Geological Sciences reports a deposit age of 150.77 Ma for Carnegie Quarry.",
+          "es": "El National Park Service documenta el esqueleto juvenil, su excavación en Carnegie Quarry y su conservación en Pittsburgh. Estudios anatómicos comparativos identifican CM 11338 como Camarasaurus lentus y documentan su material craneal y anatomía cervical. La International Union of Geological Sciences informa una edad de 150.77 Ma para el depósito de Carnegie Quarry."
+        },
+        "citations": [
+          {
+            "label": "National Park Service, 2025",
+            "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+            "year": 2025
+          },
+          {
+            "label": "International Union of Geological Sciences",
+            "url": "https://iugs-geoheritage.org/geoheritage_sites/upper-jurassic-carnegie-quarry-dinosaur-bone-site/"
+          },
+          {
+            "label": "Knoll et al., 2012",
+            "url": "https://doi.org/10.1371/journal.pone.0030060",
+            "year": 2012
+          },
+          {
+            "label": "Button et al., 2014",
+            "url": "https://doi.org/10.1098/rspb.2014.2114",
+            "year": 2014
+          },
+          {
+            "label": "Reutter et al., 2026",
+            "url": "https://doi.org/10.7717/peerj.20945",
+            "year": 2026
+          },
+          {
+            "label": "Barbosa et al., 2026",
+            "url": "https://doi.org/10.1038/s41598-026-75591-0",
+            "year": 2026
+          }
+        ],
+        "notes": {
+          "en": "Observed status applies to the preserved anatomy. Both age endpoints encode the single published quarry estimate of 150.77 Ma. The source supplies no uncertainty interval for that estimate. The geological age of CM 11338 is inferred from its depositional context. The previously cited magnetostratigraphic interval was omitted because its supporting abstract could not be verified. Some publications use the institutional prefix CMNH for the same specimen number.",
+          "es": "El estatus de observado se aplica a la anatomía preservada. Ambos extremos de edad codifican la única estimación publicada para la cantera, de 150.77 Ma. La fuente no proporciona un intervalo de incertidumbre para esa estimación. La edad geológica de CM 11338 se infiere a partir de su contexto deposicional. Se omitió el intervalo magnetoestratigráfico citado anteriormente porque no se pudo verificar el resumen que lo sustenta. Algunas publicaciones usan el prefijo institucional CMNH para el mismo número de ejemplar."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "camarasaurus-lentus-paleoart",
+      "kind": "paleoart",
+      "src": "/media/originals/camarasaurus-lentus.webp",
+      "alt": {
+        "en": "Life reconstruction of Camarasaurus supremus (used as a genus-level stand-in for Camarasaurus lentus) in left lateral view.",
+        "es": "Reconstrucción en vida de Camarasaurus supremus (usada como representación del género para Camarasaurus lentus) en vista lateral izquierda."
+      },
+      "caption": {
+        "en": "Licensed paleoart depicting the closely related Camarasaurus supremus by Connor Ashbridge (CC BY 4.0), used as a genus-level visual stand-in. Coloration is interpretive.",
+        "es": "Paleoarte con licencia que representa al pariente cercano Camarasaurus supremus, de Connor Ashbridge (CC BY 4.0), usado como referencia visual del género. La coloración es interpretativa."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Connor Ashbridge",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png",
+        "attributionText": {
+          "en": "Connor Ashbridge, \"Camarasaurus supremus life reconstruction.png\" (CC BY 4.0), converted to WebP and resized (genus-level stand-in).",
+          "es": "Connor Ashbridge, «Camarasaurus supremus life reconstruction.png» (CC BY 4.0), convertido a WebP y redimensionado (representación del género)."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true,
+        "rightsNotes": {
+          "en": "Converted from PNG to WebP and resized to 1600 px wide. Minor adjustment uploaded by Ddinodan on 2026-09-25. Depicts C. supremus, not C. lentus.",
+          "es": "Convertido de PNG a WebP y redimensionado a 1600 px de ancho. Ajuste menor subido por Ddinodan el 25-09-2026. Representa a C. supremus, no a C. lentus."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Genus-level visual stand-in depicting Camarasaurus supremus rather than C. lentus; coloration and adult proportions differ from juvenile CM 11338.",
+          "es": "Referencia visual a nivel de género que representa a Camarasaurus supremus en lugar de C. lentus; la coloración y las proporciones adultas difieren del ejemplar juvenil CM 11338."
+        },
+        "citations": [
+          {
+            "label": "PaleoGeekSquared, Camarasaurus Size Comparison",
+            "url": "https://commons.wikimedia.org/wiki/File:Camarasaurus_Size_Comparison_by_PaleoGeek.svg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "camarasaurus-lentus-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/camarasaurus-lentus.svg",
+      "alt": {
+        "en": "Left-facing silhouette of Camarasaurus lentus.",
+        "es": "Silueta de Camarasaurus lentus orientada a la izquierda."
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "PaleoGeekSquared",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camarasaurus_Silhouette.svg",
+        "attributionText": {
+          "en": "PaleoGeekSquared (uploaded by Sittaco), \"Camarasaurus Silhouette.svg\" (CC BY-SA 4.0). Inkscape metadata stripped; recolored for display.",
+          "es": "PaleoGeekSquared (subido por Sittaco), «Camarasaurus Silhouette.svg» (CC BY-SA 4.0). Metadatos de Inkscape eliminados; recoloreado para visualización."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Adult Camarasaurus lentus silhouette extracted from PaleoGeekSquared’s size chart; dorsal spines and soft tissue are interpretive.",
+          "es": "Silueta adulta de Camarasaurus lentus extraída del gráfico de PaleoGeekSquared; las espinas dorsales y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "PaleoGeekSquared, Camarasaurus Size Comparison",
+            "url": "https://commons.wikimedia.org/wiki/File:Camarasaurus_Size_Comparison_by_PaleoGeek.svg"
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/camarasaurus-lentus"
+}

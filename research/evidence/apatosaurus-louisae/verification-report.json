@@ -1,0 +1,466 @@
+{
+  "speciesSlug": "apatosaurus-louisae",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, occurrence summaries, specimen leads and provenance checks."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Five Morrison occurrences and seven specimen leads. No explicit Carnegie catalog-number cross-reference."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-857",
+      "url": "https://doi.org/10.7717/peerj.857",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supplementary inspection of the published revision confirmed the YPM 1861 referral, skull association, taxonomic diagnosis and quarry horizon."
+    },
+    {
+      "sourceId": "doi-10-5962-p-234849",
+      "url": "https://doi.org/10.5962/p.234849",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The supplied extract is unrelated geological text and provides no usable anatomical evidence. The relevant page 243 passage is independently reproduced by Taylor."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0078213",
+      "url": "https://doi.org/10.1371/journal.pone.0078213",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Documents personal observations of pneumatic fossae on the first three caudals of CM 3018 and discusses discontinuous skeletal pneumaticity."
+    },
+    {
+      "sourceId": "doi-10-5962-p-228587",
+      "url": "https://doi.org/10.5962/p.228587",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract explicitly supports a probable Diplodocus-like skull. The specimen-specific interpretation is corroborated by the 2015 revision."
+    },
+    {
+      "sourceId": "doi-10-1017-s2475262200009436",
+      "url": "https://doi.org/10.1017/s2475262200009436",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly documents the discovery, headless exhibition, adjacent Diplodocus and December 1932 skull installation."
+    },
+    {
+      "sourceId": "doi-10-59350-f02yv-ztk59",
+      "url": "https://doi.org/10.59350/f02yv-ztk59",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Retrieved the complete Taylor post independently. Its opening quotation confirms both historical lengths and the eighteen estimated terminal caudals. This is a secondary quotation of Gilmore."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-12810",
+      "url": "https://doi.org/10.7717/peerj.12810",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Specifically documents incomplete cervical preservation, plaster replacements and biomechanical limitations in CM 3018."
+    },
+    {
+      "sourceId": "doi-10-1098-rsos-210377",
+      "url": "https://doi.org/10.1098/rsos.210377",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supports Morrison sauropod diversity and illustrates posterior dorsal material of CM 3018 in figure 6."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-20945",
+      "url": "https://doi.org/10.7717/peerj.20945",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Supports herbivory at the sauropod clade level. Its primary subject is an Argentine macronarian."
+    },
+    {
+      "sourceId": "wedel-and-sanders-2002",
+      "url": "https://sauroposeidon.wordpress.com/wp-content/uploads/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the published PDF, including the cervical-rib discussion and figure 3 panels B and E."
+    },
+    {
+      "sourceId": "paleobiology-database-150311",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=150311&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Colorado Morrison occurrence with the broad 154.8–143.1 Ma database interval. Its coordinates cannot establish the Utah specimens' locations."
+    },
+    {
+      "sourceId": "paleobiology-database-474524",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=474524&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Utah Morrison occurrence dated 149.2–145.06 Ma, citing Holland 1915. The supplied record lacks explicit CM catalog identifiers."
+    },
+    {
+      "sourceId": "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod",
+      "url": "https://doi.org/10.1080/14772019.2012.746589",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Addresses Kaatedocus and comparative diplodocid anatomy. No direct contradiction of the focal claims."
+    },
+    {
+      "sourceId": "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo",
+      "url": "https://doi.org/10.26879/674",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Documents ontogenetic variation in diplodocid skeletal morphology and pneumaticity. Supports caution when generalizing from individual specimens."
+    },
+    {
+      "sourceId": "counter-oa-the-evolution-of-manus-shape-in-sauropod-dinosaurs-im",
+      "url": "https://doi.org/10.1671/a1108",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract discusses quadrupedal forelimb mechanics and an A. louisae scale model. No relevant contradiction."
+    },
+    {
+      "sourceId": "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-",
+      "url": "https://europepmc.org/article/PMC/PMC8793732",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate retrieval of Taylor 2022. Counted as the same publication for evidentiary independence."
+    },
+    {
+      "sourceId": "wikimedia-file-apatosaurus-louisae-by-durbed-jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae_by_durbed.jpg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Commons identifies A. louisae, credits Durbed and confirms CC BY-SA 3.0. The description explicitly identifies speculative spine placement."
+    },
+    {
+      "sourceId": "phylopic-apatosaurus-louisae",
+      "url": "https://www.phylopic.org/images/845f10ca-0c90-4f65-b277-c7ae6faae1f7",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The matching PhyloPic UUID identifies Apatosaurus louisae, Jagged Fang Designs, CC0 1.0 and an available SVG."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-7717-peerj-857",
+    "doi-10-5962-p-234849",
+    "doi-10-1371-journal-pone-0078213",
+    "doi-10-5962-p-228587",
+    "doi-10-1017-s2475262200009436",
+    "doi-10-59350-f02yv-ztk59",
+    "doi-10-7717-peerj-12810",
+    "doi-10-1098-rsos-210377",
+    "doi-10-7717-peerj-20945",
+    "wedel-and-sanders-2002",
+    "paleobiology-database-150311",
+    "paleobiology-database-474524",
+    "counter-oa-the-skull-and-neck-of-a-new-flagellicaudatan-sauropod",
+    "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo",
+    "counter-oa-the-evolution-of-manus-shape-in-sauropod-dinosaurs-im",
+    "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-",
+    "wikimedia-file-apatosaurus-louisae-by-durbed-jpg",
+    "phylopic-apatosaurus-louisae"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "wedel-and-sanders-2002",
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1371-journal-pone-0078213",
+        "doi-10-7717-peerj-20945",
+        "doi-10-1098-rsos-210377",
+        "paleobiology-database-150311",
+        "paleobiology-database-474524",
+        "pbdb-independent"
+      ],
+      "notes": "The anatomical, taxonomic and ecological synthesis is supported. Herbivory and respiratory anatomy remain appropriately inferred. The historical length is explicitly reconstructed. The database envelope overlaps the regional window and the summary appropriately disclaims exact 150 Ma presence."
+    },
+    {
+      "claimPath": "story.heroWidgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-5962-p-234849"
+      ],
+      "notes": "[Taylor's complete quotation](https://doi.org/10.59350/f02yv-ztk59) confirms 71 feet 6 inches for the mount and 76 feet 6 inches after adding eighteen estimated caudals. These convert to 21.79 m and 23.32 m. The bus comparison is accurate."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-857"
+      ],
+      "notes": "[Figure 3B and 3E](https://sauroposeidon.wordpress.com/wp-content/uploads/2010/04/wedel-sanders-2002-sauropod-necks.pdf) document the projections and historical identification. The [2015 revision](https://doi.org/10.7717/peerj.857) explicitly lists YPM 1861 among specimens referred to A. louisae."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "wedel-and-sanders-2002"
+      ],
+      "notes": "The cervical-rib discussion supports possible muscle attachments and the avian comparison. The specific muscles remain unresolved, and the absence of an obvious processus caroticus counterpart is documented."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-857"
+      ],
+      "notes": "The 2002 authors expressly questioned the diagnostic utility of anterior processes. The subsequent reassignment of YPM 1861 changes the historical comparison. The uncertainty is justified."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-12810",
+        "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-"
+      ],
+      "notes": "Taylor explicitly connects posterior cervical damage and plaster replacements with limitations on biomechanical models of CM 3018."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0078213"
+      ],
+      "notes": "Wedel and Taylor explicitly report personal observations of pneumatic fossae on the first three caudals of CM 3018."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0078213",
+        "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo"
+      ],
+      "notes": "The respiratory interpretation and documented pneumatic hiatuses support the inference. The draft appropriately avoids assigning an exact distal limit to the diverticula."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436"
+      ],
+      "notes": "The accessible 1994 abstract explicitly supplies all three dates and identifies the installed skull as Camarasaurus."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "doi-10-5962-p-228587"
+      ],
+      "notes": "The [2015 revision](https://doi.org/10.7717/peerj.857) accepts the elongated skull morphology and assesses common individual identity as highly probable based on proximity and anatomical fit. The draft preserves the distinction between referral and proof of association."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436",
+        "doi-10-7717-peerj-857"
+      ],
+      "notes": "The historical abstract documents discovery in 1909 at the present monument. The revision identifies the Carnegie holotype and quarry."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436",
+        "doi-10-7717-peerj-857"
+      ],
+      "notes": "The 1915 headless exhibition alongside Diplodocus carnegii is explicitly documented. The revision corroborates historical uncertainty over skull identity."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436"
+      ],
+      "notes": "The historical abstract confirms the seventeen-year interval and the installation of a Camarasaurus head in December 1932."
+    },
+    {
+      "claimPath": "story.chapters[2].stages[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-5962-p-228587",
+        "doi-10-7717-peerj-857"
+      ],
+      "notes": "The 1978 abstract explicitly advances a probable Diplodocus-like skull, and the later revision confirms the significance of that reassessment."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "doi-10-7717-peerj-12810"
+      ],
+      "notes": "The revision identifies the holotype as the most complete Apatosaurus specimen in its assessment. Taylor documents damaged and incomplete cervicals and plaster substitutions."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-5962-p-234849",
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-1017-s2475262200009436"
+      ],
+      "notes": "Taylor reproduces the page 243 measurement between perpendiculars with the skull installed. The historical chronology establishes which head was then displayed. This is an observed mount measurement."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-5962-p-234849",
+        "doi-10-1017-s2475262200009436",
+        "doi-10-7717-peerj-12810"
+      ],
+      "notes": "The complete Taylor quotation verifies the eighteen reconstructed caudals and the 76-foot-6-inch estimate. Dependence on head choice and mounting posture is a reasonable methodological qualification."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1098-rsos-210377",
+        "doi-10-1371-journal-pone-0078213",
+        "doi-10-59350-f02yv-ztk59"
+      ],
+      "notes": "The four preservation zones are supported. Unknown skull association is conservative given the probable referral. Posterior dorsals are illustrated in Mannion et al., figure 6. The widget lacks an explicit evidence level, so observed was assigned to its primary preservation inventory."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1371-journal-pone-0078213",
+        "doi-10-1098-rsos-210377",
+        "doi-10-59350-f02yv-ztk59",
+        "paleobiology-database-150311",
+        "paleobiology-database-474524",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "CM 3018, its holotype status, Utah Morrison quarry and preserved material are supported. The [published revision](https://doi.org/10.7717/peerj.857) specifies Late Kimmeridgian to Early Tithonian. Unmapped status and unavailable coordinate provenance are justified. The numerical interval is explicitly qualified as a taxon-wide fallback and should remain distinguishable from specimen dating."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "doi-10-5962-p-228587",
+        "doi-10-1017-s2475262200009436",
+        "paleobiology-database-150311",
+        "paleobiology-database-474524",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "The 2015 revision explicitly refers CM 11162 to A. louisae and gives the same Utah Morrison locality and horizon. Association with CM 3018 is highly probable but unconfirmed. No supplied PBDB record explicitly maps this skull. The broad numerical age remains a qualified fallback."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-apatosaurus-louisae-by-durbed-jpg"
+      ],
+      "notes": "The [Commons record](https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae_by_durbed.jpg) confirms species-specific paleoart by Durbed under CC BY-SA 3.0. Attribution and share-alike obligations apply. Revision credits and speculative spine placement can be reviewed during supervised artwork selection."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-apatosaurus-louisae"
+      ],
+      "notes": "The [PhyloPic record](https://www.phylopic.org/images/845f10ca-0c90-4f65-b277-c7ae6faae1f7) confirms the exact species, matching UUID, Jagged Fang Designs and CC0 1.0. Reconstruction status is appropriate."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Keep the 154.8–143.1 Ma interval explicitly identified as an aggregate PBDB envelope. Prefer a separate specimen-age provenance field or the published quarry horizon for both Carnegie records.",
+    "Retain unmapped locality precision until a catalog-linked coordinate source is available. The Utah occurrence overlaps the regional fossil window from 149.2 to 148 Ma, which supports snapshot compatibility without establishing presence at exactly 150 Ma.",
+    "Preserve Taylor's complete quotation as accessible support for the historical length estimate. Replace the unusable Gilmore extraction when a reliable scan becomes available.",
+    "During supervised artwork review, confirm revision credits, retain CC BY-SA obligations and identify speculative dorsal ornamentation. Replace filename-based alternative text with a descriptive equivalent.",
+    "Add an explicit observed evidence level to the completeness widget if the content schema permits it, while preserving its qualifications about uncertain association and reconstructed elements."
+  ]
+}

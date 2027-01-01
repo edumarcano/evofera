@@ -1,0 +1,813 @@
+{
+  "speciesSlug": "dryosaurus-altus",
+  "binomialName": "Dryosaurus altus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=7/7).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 7,
+    "paleoCoordTotalCount": 7,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 7,
+    "reasons": [
+      "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=7/7)."
+    ]
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "408067",
+      "collectionNo": "39253",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.963,
+        41.908
+      ],
+      "paleoLonLat": [
+        -53.24,
+        37.85
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=408067&show=coords,loc,strat,ages,ref",
+      "notes": "O. C. Marsh. 1878. Principal characters of American Jurassic dinosaurs. Part I. American Journal of Science and Arts 16:411-416"
+    },
+    {
+      "id": "408756",
+      "collectionNo": "39344",
+      "localityName": "Carbon, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.079,
+        41.879
+      ],
+      "paleoLonLat": [
+        -53.35,
+        37.84
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=408756&show=coords,loc,strat,ages,ref",
+      "notes": "O. C. Marsh. 1878. Principal characters of American Jurassic dinosaurs. Part I. American Journal of Science and Arts 16:411-416"
+    },
+    {
+      "id": "490814",
+      "collectionNo": "45975",
+      "localityName": "Montrose, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -108.397,
+        38.583
+      ],
+      "paleoLonLat": [
+        -61.23,
+        35.2
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=490814&show=coords,loc,strat,ages,ref",
+      "notes": "J. R. Horner, A. de Ricqlès, K. Padian, and R. D. Scheetz. 2009. Comparative long bone histology and growth of the \"hypsilophodontid\" dinosaurs Orodromeus makelai, Dryosaurus altus, and Tenontosaurus tillettii (Ornithlschla: Euornithopoda). Journal of Vertebrate Paleontology 29(3):734-747"
+    },
+    {
+      "id": "491258",
+      "collectionNo": "22648",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.049,
+        42.018
+      ],
+      "paleoLonLat": [
+        -53.29,
+        37.97
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=491258&show=coords,loc,strat,ages,ref",
+      "notes": "C. E. Turner and F. Peterson. 1999. Biostratigraphy of dinosaurs in the Upper Jurassic Morrison Formation of the Western Interior, U.S.A.  In D. D. Gillette (ed.), Vertebrate Paleontology in Utah, Utah Geological Survey Miscellaneous Publication 99-1:77-114"
+    },
+    {
+      "id": "520483",
+      "collectionNo": "53041",
+      "localityName": "Montrose, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.828,
+        38.316
+      ],
+      "paleoLonLat": [
+        -61.79,
+        35.1
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=520483&show=coords,loc,strat,ages,ref",
+      "notes": "P. M. Galton and J. A. Jensen. 1973. Small bones of the hypsilophodontid dinosaur Dryosaurus altus from the Upepr Jurassic of Colorado. The Great Basin Naturalist 33(2):129-132"
+    },
+    {
+      "id": "1123586",
+      "collectionNo": "25141",
+      "localityName": "Moffat, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.392,
+        40.456
+      ],
+      "paleoLonLat": [
+        -60.52,
+        36.87
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1123586&show=coords,loc,strat,ages,ref",
+      "notes": "J. S. McIntosh. 1981. Annotated catalogue of the dinosaurs (Reptilia, Archosauria) in the collections of the Carnegie Museum of Natural History. Bulletin of Carnegie Museum of Natural History 18:1-67"
+    },
+    {
+      "id": "1633728",
+      "collectionNo": "231621",
+      "localityName": "Mesa, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -109.022,
+        39.14
+      ],
+      "paleoLonLat": [
+        -61.71,
+        35.83
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1633728&show=coords,loc,strat,ages,ref",
+      "notes": "C. E. Turner and F. Peterson. 1999. Biostratigraphy of dinosaurs in the Upper Jurassic Morrison Formation of the Western Interior, U.S.A.  In D. D. Gillette (ed.), Vertebrate Paleontology in Utah, Utah Geological Survey Miscellaneous Publication 99-1:77-114"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "18916",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.079,
+        41.879
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, holotype"
+    },
+    {
+      "specimenId": "18917",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.079,
+        41.879
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18917&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18917&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius, holotype"
+    },
+    {
+      "specimenId": "18918",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.079,
+        41.879
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18918&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18918&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, holotype"
+    },
+    {
+      "specimenId": "18919",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.079,
+        41.879
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18919&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18919&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, holotype"
+    },
+    {
+      "specimenId": "55863",
+      "catalogNumber": "AM 834",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=55863&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "55864",
+      "catalogNumber": "CM 1949",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=55864&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "86547",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86547&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, right"
+    },
+    {
+      "specimenId": "86548",
+      "catalogNumber": "AMNH 834",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86548&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, left"
+    },
+    {
+      "specimenId": "86549",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86549&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius, right"
+    },
+    {
+      "specimenId": "86550",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86550&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna, left"
+    },
+    {
+      "specimenId": "86551",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86551&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna, right"
+    },
+    {
+      "specimenId": "86552",
+      "catalogNumber": "CM 1949",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86552&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, right"
+    },
+    {
+      "specimenId": "86553",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86553&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, right"
+    },
+    {
+      "specimenId": "86554",
+      "catalogNumber": "AMNH 834",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86554&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, right"
+    },
+    {
+      "specimenId": "86555",
+      "catalogNumber": "CM 1949",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86555&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, right"
+    },
+    {
+      "specimenId": "86556",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86556&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, left"
+    },
+    {
+      "specimenId": "86557",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86557&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, right"
+    },
+    {
+      "specimenId": "86558",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86558&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula, left"
+    },
+    {
+      "specimenId": "86559",
+      "catalogNumber": "YPM 1876",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=86559&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula, right"
+    }
+  ],
+  "sources": [
+    {
+      "id": "postcranial-anatomy-of-a-new-well-preserved-specimen-of-the-dino",
+      "title": "POSTCRANIAL ANATOMY OF A NEW, WELL-PRESERVED SPECIMEN OF THE DINOSAUR DRYOSAURUS ALTUS (ORNITHISCHIA, DRYOSAURIDAE) FROM ALBANY COUNTY, WYOMING",
+      "url": "https://doi.org/10.1130/abs/2018ne-311037",
+      "doi": "10.1130/abs/2018ne-311037",
+      "year": 2018,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1999,
+      "excerpt": "The ornithopod dinosaur Dryosaurus altus is a small herbivore known from the well-studied Morrison Formation of the North American Late Jurassic, which was deposited in an environment dominated by giant sauropods where smaller herbivores like Dryosaurus seem to have been comparatively rare. Although Dryosaurus is the best-known member of the ornithopod clade Dryosauridae, most specimens are quite fragmentary, and the Dryosauridae as a whole is not well-known. The “Middleton Dryosaurus,” donated to Amherst College from a private collection in 2013, is a very well-preserved individual collected from East Camarasaurus Quarry in southeastern Wyoming, in the Kimmeridgian-aged Brushy Basin Member of the Morrison Formation. This specimen is minimally distorted and preserves a considerable amount of the skull and postcranial skeleton. Three cervical vertebrae, five dorsal vertebrae, the sacrum and pelvic girdle, 23 caudal vertebrae, several ribs and chevrons, both forelimbs (except the manus), and both hindlimbs are completely or partially preserved; the right hindlimb is especially well-preserved, as all elements except digit I are present and most are complete. Anatomical description of the Middleton Dryosaurus provides additional information that is useful to understanding this genus and other members of Dryosauridae, which appears to have been a widespread group in the Late Jurassic and Early Cretaceous. For example, the several largely-complete caudal vertebrae in the Middleton Dryosaurus confirm differences in characters between this genus and other dryosaurids. Informatio..."
+    },
+    {
+      "id": "a-photo-documentation-of-bipedal-ornithischian-dinosaurs-from-th",
+      "title": "A photo documentation of bipedal ornithischian dinosaurs from the Upper Jurassic Morrison Formation, USA",
+      "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+      "doi": "10.31711/giw.v5.pp167-207",
+      "year": 2018,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 898,
+      "excerpt": "Bipedal ornithischian dinosaurs from the Upper Jurassic Morrison Formation are rare, forming only about 15% of the dinosaur specimens. Nevertheless, one of them was among the first dinosaurs named from what was then the ‘’Atlantosaurus Beds’’ of Colorado. Collecting and restudy for 140 years has increased the diversity from the initial 1877 discovery to the currently valid four genera and six species, viz., Fruitadens haagaroum, Nanosaurus agilis, Camptosaurus dispar, C. aphanoecetes, Dryosaurus altus, and D. elderae, which we briefly review. We demonstrate that the enigmatic Nanosaurus agilis is the senior name for Drinker nisti, Othnielosaurus consors, and Othnielia rex. In addition, a new species, Dryosaurus elderae is proposed for the Dryosaurus specimens from Dinosaur National Monument that are characterized by elongate cervical verebrae and a long, low ilium among other features."
+    },
+    {
+      "id": "comparative-long-bone-histology-and-growth-of-the-hypsilophodont",
+      "title": "Comparative long bone histology and growth of the “hypsilophodontid” dinosaurs Orodromeus makelai, Dryosaurus altus, and Tenontosaurus tillettii(Ornithischia: Euornithopoda)",
+      "url": "https://doi.org/10.1671/039.029.0312",
+      "doi": "10.1671/039.029.0312",
+      "year": 2009,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1249,
+      "excerpt": "The long bone histology of the “hypsilophodontid” dinosaurs Orodromeus makelai, Dryosaurus altus, and Tenontosaurus tilletti, was examined from perinate to largest available ontogenetic stages. These ontogenies were compared with each other, and to those of other dinosaurs, notably hadrosaurids such as Maiasaura and Hypacrosaurus. Orodromeus is a small dinosaur, and its more moderate growth trajectory is consistent with those generally observed for relatively small dinosaurs and other small ornithosuchians. Tenontosaurus achieves a relatively larger adult size, and its bone histology through ontogeny is similar to those of hadrosaurs, although reflective of slightly lower growth rates. Dryosaurus is thought to be a small dinosaur, but in its largest recognized ontogenetic stages it does not display the “adult” histological features of other ornithopod adults, although it does suggest growth rates comparable to those of larger ornithopods, including hadrosaurs. Determinate growth is observed in Orodromeus, Tenontosaurus, and hadrosaurs, so we infer that the adult stage of Dryosaurus has not yet been recognized. Dinosaurs continued to grow slowly after reaching adult size, so the largest known specimens of most taxa are not maxima."
+    },
+    {
+      "id": "small-bones-of-the-hypsilophodontid-dinosaur-dryosaurus-altus-fr",
+      "title": "SMALL BONES OF THE HYPSILOPHODONTID DINOSAUR DRYOSAURUS-ALTUS FROM THE UPPER JURASSIC OF COLORADO",
+      "url": "https://scholarsarchive.byu.edu/gbn/vol33/iss2/9",
+      "doi": "10.5281/zenodo.16253027",
+      "year": 1973,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 996,
+      "excerpt": "This note reports the discovery of numerous fragments of a small ornithopod dinosaur from the Morrison Formation (Upper Jurassic) of Colorado. This material is referred to the hypsilopho- dontid Dryosaurus alius (Marsh) and represents juvenile individuals of this species. Very few specimens of hypsilophodontid dinosaurs have been reported from Colorado, and those were found almost a hundred years ago. Marsh (1887a) erected Nanosaurus agilis for a specimen (Yale Peabody Museum No. 1913) from Garden City, a few miles north of Canon City, with material from the Hallopus Beds of probable Upper Jurassic age (Schuchert, 1939). However, the specimen is very fragmentary, with many of the bones represented by natural molds (Huene and Lull, 1908), and it is not demonstrably hypsilophodontid. Marsh (1877b) also described a well-preserved femur (YPM 1915) from the Morrison FoiTnation of Garden City as Nanosaurus rex, but Huene and Lull (1908) correctly referred it to the genus Laosaurus Marsh."
+    },
+    {
+      "id": "osteology-of-ornithopodous-dinosaurs-from-dinosaur-national-monu",
+      "title": "Osteology of ornithopodous dinosaurs from Dinosaur National Monument, Utah. Part I. On a skeleton of Camptosaurus medius Marsh. Part II. On a skeleton of Dryosaurus altus Marsh. Part III. On a skeleton of Laosauruls gracilis Marsh",
+      "url": "https://doi.org/10.5962/p.234845",
+      "doi": "10.5962/p.234845",
+      "year": 1925,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 334,
+      "excerpt": "Three partly articulated skeletons pertaining to the Ornithischian genera Camptosaurus, Dryosaurus, and Laosaurus, in the paleontological collection of the Carnegie Museum, are of unusual interest in that they furnish information concerning the skeletal anatomy of these genera, which has long been obscure, if not previously unknown."
+    },
+    {
+      "id": "a-new-dryosaurid-ornithopod-dinosauria-ornithischia-from-the-lat",
+      "title": "A new dryosaurid ornithopod (Dinosauria, Ornithischia) from the Late Jurassic of Portugal",
+      "url": "https://hdl.handle.net/20.500.14468/31946",
+      "doi": "10.1080/02724634.2014.849715",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "b8e078fbc62352c2f3aa2041ce80df8c7ac7efbd77862e8dcf98fad9b00e893a",
+      "extractedCharCount": 42728,
+      "excerpt": "[chars 1162–1657] ABSTRACT—A new dryosaurid ornithopod, Eousdryosaurus nanohallucis gen. et sp. nov.,26\nis described here based on a single specimen from the Late Jurassic Alcobaça Formation of27\nPortugal. Eousdryosaurus nanohallucis is distinguished from all other dryosaurids by eight28\nautapomorphic features and a unique combination of characters, some of which are also29\nshared by other dryosaurids. Eousdryosaurus is linked with Dryosauridae, because the fourth30\ntrochanter is proximally placed and widely\n...\n[chars 4277–4723] larger sub-adult individuals of Dryosaurus altus (Horner et al., 2009), as well as to sexually67\nimmature individuals of Dysalotosaurus lettowvorbecki (Hübner, 2012). It was found in a68\nmicaceous fine-grained grey sandstone in association with abundant small carbonized plant69\ndebris (Dantas et al., 2000) belonging to the upper Kimmeridgian Praia da Amoreira-Porto70\nNovo Member of the Alcobaça Formation (Manupella et al., 1999; Yagüe et al.,\n...\n[chars 33080–33528] for phylogenetic424\nanalysis. Cladistics 24:774–786.425\nHan, F.-L., P. M. Barrett, R. J. Butler, and X. Xu. 2012. Postcranial anatomy of Jeholosaurus426\nshangyuanensis (Dinosauria, Ornithischia) from the Lower Cretaceous Yixian427\nFormation of China. Journal of Vertebrate Paleontology 32:1370–1395.428\nHorner J. R., D. B. Weishampel, and C. A. Foster. 2004. Hadrosauridae; pp. 438–463 in D. B.429\nWeishampel, P. Dodson, and H. Osmólska (eds.), The\n...\n[chars 33529–33969] Dinosauria, second edition.430\nUniversity of California Press, Berkeley, California.431\nHorner J. R., A. de Ricqlès,..."
+    },
+    {
+      "id": "dryosaurus-a-hypsilophodontid-dinosaur-from-the-upper-jurassic-o",
+      "title": "Dryosaurus, a hypsilophodontid dinosaur from the upper jurassic of north America and Africa postcranial skeleton",
+      "url": "https://doi.org/10.1007/bf02988144",
+      "doi": "10.1007/bf02988144",
+      "year": 1981,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Paläontologische Zeitschrift, 1981): Dryosaurus, a hypsilophodontid dinosaur from the upper jurassic of north America and Africa postcranial skeleton."
+    },
+    {
+      "id": "femoral-ontogeny-and-locomotor-biomechanics-of-dryosaurus-lettow",
+      "title": "Femoral ontogeny and locomotor biomechanics of Dryosaurus lettowvorbecki (Dinosauria, Iguanodontia)",
+      "url": "https://doi.org/10.1006/zjls.1993.1021",
+      "doi": "10.1006/zjls.1993.1021",
+      "year": 1993,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Zoological Journal of the Linnean Society, 1993): Femoral ontogeny and locomotor biomechanics of Dryosaurus lettowvorbecki (Dinosauria, Iguanodontia)."
+    },
+    {
+      "id": "the-ornithopod-dinosaur-dryosaurus-and-a-laurasia-gondwanaland-c",
+      "title": "The ornithopod dinosaur Dryosaurus and a Laurasia–Gondwanaland connection in the Upper Jurassic",
+      "url": "https://doi.org/10.1038/268230a0",
+      "doi": "10.1038/268230a0",
+      "year": 1977,
+      "provider": "crossref",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": "6199a10813285c63db0a9802768ef77b51f3674a17302efacd9620c23e4cc537",
+      "extractedCharCount": 8026,
+      "excerpt": "[chars 887–1385] Abstract COMPARISONS of Upper Jurassic ornithopod dinosaurs show that Dysalotosaurus lettow-vorbecki (Tendaguru Beds, Tanzania, East Africa) is referable to the genus Dryosaurus (Morrison Formation, western North America). This extended distribution of Dryosaurus provides additional evidence for a land connection between Laurasia and Gondwanaland sometime in the Upper Jurassic. This is a preview of subscription content, access via your institution Access options Access through your institution\n...\n[chars 0–447] The ornithopod dinosaur Dryosaurus and a Laurasia–Gondwanaland connection in the Upper Jurassic | Nature Skip to main content Thank you for visiting nature.com. You are using a browser version with limited support for CSS. To obtain the best experience, we recommend you use a more up to date browser (or turn off compatibility mode in Internet Explorer). In the meantime, to ensure continued support, we are displaying the site without styles and\n...\n[chars 1583–2026] Geometric Morphometrics in Phylogenetic Analysis References Hallam, A. Jurassic Environments (Cambridge University Press, Cambridge, 1975). Google Scholar Hallam, A. Scient. Am. 227 , 56–66 (1972). Article Google Scholar Charig, A. J. in Faunal Provinces in Space and Time (eds Middlemass, F. A., Rawson, P. F. & Newall, G.) 111–128 (Seel House, Liverpool, 1971). Google Scholar Cox, C. B. J. Biogeogr. 1 , 75–94 (1974). Article Google Scholar\n...\n[chars 3602–4048] Spec. Publs Soc. econ. Palaeont. Miner., Tulsa 21 , 136–147 (1974). Google Scholar Dietz, R. S. & Holden, J. C. J. geophys. Res..."
+    },
+    {
+      "id": "ontogeny-in-dysalotosaurus-lettowvorbecki",
+      "title": "Ontogeny in Dysalotosaurus lettowvorbecki",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bvb:19-125983",
+      "doi": "10.5282/edoc.12598",
+      "year": 2011,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "10427a344968ea2db4633a1b9d21671c2d7eff274935785893f93375c159f85b",
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–500] Ontogeny\nin\nDysalotosaurus lettowvorbecki\nDissertation der Fakultät für Geowissenschaften\nder Ludwig-Maximilians-Universität München\nvon Diplom-Geologe\nTom Hübner\nAntrag auf Zulassung zur Promotion: 11.08.2010\n\n1. Gutachter: Dr. O.W.M. Rauhut\nBayerische Staatssammlung für Paläontologie und Geobiologie\nMünchen\n2. Gutachter: Prof. Dr. P.M. Sander\nSteinmann-Institut für Geologie, Mineralogie und Paläontologie\nder Universität Bonn\nTag der Disputation: 12.01.2011\n\n„Jemand hat mir mal gesagt, die Zeit\n...\n[chars 9678–10124] be\nproofed by its skull ontogeny.\nNumerous ontogenetic changes were found in the postcranial skeleton of Dysalotosaurus\nafter numerous morphological observations and the statistical evaluation of approximately 6000\nmeasurements. The neurocentral sutures of the vertebrae close from back to front, but the\nincomplete (if at all) closure in sacral and presacral vertebrae in even the largest preserved\nspecimens demonstrates an indeterminate growth\n...\n[chars 23178–23625] 4.3.7 Accessory elements 60\n4.3.8 Axial skeleton preserved in the juvenile skull 61\n4.4 Discussion 63\n4.4.1 Cranial anatomy of Dysalotosaurus 64\n4.4.2 General ontogenetic changes 64\n\n4.4.3 Ontogenetic variation in single elements 67\n4.5 Evolutionary implications 81\n4.6 Taxonomical implications 83\n4.7 Conclusions 85\n5. Ontogeny of the postcranium of Dysalotosaurus lettowvorbecki 89\n5.1 Introduction 89\n5.2 Material and methods 91\n5.3 Ontogeny of\n...\n[chars 43203–43652] are related to each other and each of them to other family members,\nrespectively.\nAnother source of confusion is the..."
+    },
+    {
+      "id": "the-phylogenetic-nomenclature-of-ornithischian-dinosaurs",
+      "title": "The phylogenetic nomenclature of ornithischian dinosaurs",
+      "url": "https://doi.org/10.7717/peerj.12362",
+      "doi": "10.7717/peerj.12362",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–499] Introduction The ornithischian, or ‘bird-hipped’, dinosaurs were a species-rich clade of Mesozoic archosaurs that first appeared in the Triassic ( e.g ., Langer & Ferigolo, 2013 ; Cabreira et al., 2016 ; Pacheco et al., 2019 ; Desojo et al., 2020 ; Müller & Garcia, 2020 ) or the earliest Jurassic ( Agnolín & Rozadilla, 2018 ; Baron, 2019 ) and died out during the Cretaceous/Paleogene extinction event ( e.g ., Brusatte et al., 2015 ). Throughout their >134 million-year-long evolutionary history,\n...\n[chars 73132–73581] and Parasaurolophini . Synonyms. No other taxon names are currently in use for the same or approximate clade. Comments. The name Corythosauria is established for the well-supported node uniting Lambeosaurini and Parasaurolophini , two lambeosaurine clades characterized by their distinctive, ‘crested’ crania. Dryomorpha Sereno, 1986 (converted clade name) Registration number: 606 Definition. The smallest clade containing Dryosaurus altus ( Marsh,\n...\n[chars 73582–74026] 1878 ) and Iguanodon bernissartensis Boulenger in Beneden, 1881 . This is a minimum-clade definition. Abbreviated definition: min ∇ ( Dryosaurus altus ( Marsh, 1878 ) & Iguanodon bernissartensis Boulenger in Beneden, 1881 ). Reference phylogeny. Figure 12 of Madzia, Jagt & Mulder (2020) is treated here as the primary reference phylogeny. Additional reference phylogenies include Figure 20 of Verdú et al. (2018) , Figure 2 of Dieudonné et al.\n...\n[chars 74930–75380] a part of Dryomorpha . Dryosauridae Milner & Norman, 1984 (converted clade name) Registration number: 607 Definition..."
+    },
+    {
+      "id": "a-new-leptoceratopsid-ornithischia-ceratopsia-with-a-unique-isch",
+      "title": "A New Leptoceratopsid (Ornithischia, Ceratopsia) with a Unique Ischium from the Upper Cretaceous of Shandong Province, China",
+      "url": "https://doi.org/10.1371/journal.pone.0144148",
+      "doi": "10.1371/journal.pone.0144148",
+      "year": 2015,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 42773,
+      "excerpt": "[chars 0–498] Introduction The leptoceratopsids are a group of small, quadrupedal horned dinosaurs that have so far been found exclusively in the Upper Cretaceous (upper Santonian—upper Maastrichtian) of Asia and western North America [ 1 ]. With a typical body length of about two meters, they are much smaller than the contemporary ceratopsids [ 2 ]. The leptoceratopsids are characterized by robust jaws equipped with highly specialized large teeth and, unlike ceratopsids, lack horns and have extremely short\n...\n[chars 2702–3152] (ZCDM V00016 [Zhucheng Dinosaur Museum, Zhucheng, Shandong, China]) was excavated from Kugou, Zhucheng, Shandong Province, China; Upper Cretaceous Wangshi Group. The specimen was examined, measured, photographed at the Institute of Vertebrate Palaeontology and Paleoanthropology, Chinese Academy of Sciences, Beijing, China. Ischioceratops zhuchengensis is known exclusively from the holotype materials comprising an incomplete, partially articulated\n...\n[chars 5410–5853] foxii , outlined from [ 34 ]; A4, Hexinlusaurus multidens , based on ZDMT 6001, outlined from [ 47 ]; A5 Agilisaurus louderbacki , based on ZDMT 6011, outlined from [ 47 ]; A6, Jeholosaurus shangyuanensis , based on IVPP V15939, outlined from [ 20 ]; B1, Tenontosaurus tilleti outlined from [ 48 ]; B2, Dryosaurus altus , based on HNM dy II, outlined from [ 49 ]; B3, Camptosaurus dispar , outlined from [ 50 ]; B4, Iguanodon atherfieldensis ,\n...\n[chars 30155–30602] view. All figures are just outlines, similar but not identical to the original image. All figures are for illustrative pu..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-beneski-museum-of-natural-history-dryosaurus-altu",
+      "title": "File:Beneski Museum of Natural History Dryosaurus altus.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Beneski_Museum_of_Natural_History_Dryosaurus_altus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Richard Haddad; revised by FunkMonk",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Beneski_Museum_of_Natural_History_Dryosaurus_altus.jpg"
+    },
+    {
+      "id": "wikimedia-file-dryosaurus-nt-jpg",
+      "title": "File:Dryosaurus NT.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Dryosaurus_NT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Nobu Tamura (nobu.tamura@yahoo.com); revised by Monsieur X",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Dryosaurus_NT.jpg"
+    },
+    {
+      "id": "wikimedia-file-dryosaurus-altus-scapulocoracoid-png",
+      "title": "File:Dryosaurus altus scapulocoracoid.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Dryosaurus_altus_scapulocoracoid.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "IJReid",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Dryosaurus_altus_scapulocoracoid.png"
+    },
+    {
+      "id": "wikimedia-file-dryosaurus-altus-beneski-jpg",
+      "title": "File:Dryosaurus altus Beneski.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Dryosaurus_altus_Beneski.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Jonathan Chen; revised by Morosaurus millenii",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Dryosaurus_altus_Beneski.jpg"
+    },
+    {
+      "id": "wikimedia-file-dryosaurus-altus-skull-beneski-jpg",
+      "title": "File:Dryosaurus altus skull Beneski.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Dryosaurus_altus_skull_Beneski.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Jonathan Chen; revised by Morosaurus millenii",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Dryosaurus_altus_skull_Beneski.jpg"
+    },
+    {
+      "id": "phylopic-dryosaurus-altus",
+      "title": "Dryosaurus altus",
+      "url": "https://images.phylopic.org/images/14184e4e-0777-4d0b-8cb4-00dedd216af4/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Gareth Monger",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/14184e4e-0777-4d0b-8cb4-00dedd216af4"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-31T21:58:20.477Z"
+}

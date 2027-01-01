@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "dryosaurus-altus",
+  "generatedAt": "2027-01-01T01:45:41.453Z",
+  "sources": [
+    {
+      "id": "doi-10-31711-giw-v5-pp167-207",
+      "title": "A photo documentation of bipedal ornithischian dinosaurs from the Upper Jurassic Morrison Formation, USA",
+      "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+      "doi": "10.31711/giw.v5.pp167-207",
+      "year": 2018,
+      "authors": [
+        "Carpenter",
+        "Galton"
+      ],
+      "citationLabel": "Carpenter and Galton, 2018",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "4a602d36d0c5ab2d461321fec334a0d271fe03ea206eb940630b594b20c1bb06",
+      "extractedCharCount": 898,
+      "cacheRelativePath": "primary/6bd353cbfb2fc39b782a6be904462f0a.json",
+      "retrievedAt": "2027-01-01T01:45:35.268Z"
+    },
+    {
+      "id": "doi-10-1130-abs-2018ne-311037",
+      "title": "POSTCRANIAL ANATOMY OF A NEW, WELL-PRESERVED SPECIMEN OF THE DINOSAUR <b>DRYOSAURUS ALTUS</b> (ORNITHISCHIA, DRYOSAURIDAE) FROM ALBANY COUNTY, WYOMING",
+      "url": "https://doi.org/10.1130/abs/2018ne-311037",
+      "doi": "10.1130/abs/2018ne-311037",
+      "year": 2018,
+      "authors": [
+        "Amherst College",
+        "Inabinett"
+      ],
+      "citationLabel": "Amherst College and Inabinett, 2018",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "6a342ca0393007ba303e8ef65209a2ef88355c5b0d38dfd8d674c478eae36ced",
+      "extractedCharCount": 1999,
+      "cacheRelativePath": "openalex/5616c3614acf746e32dc65ae116925a3.json",
+      "retrievedAt": "2027-01-01T01:45:35.239Z"
+    },
+    {
+      "id": "doi-10-1671-039-029-0312",
+      "title": "Comparative long bone histology and growth of the “hypsilophodontid” dinosaurs<i>Orodromeus makelai, Dryosaurus altus</i>, and<i>Tenontosaurus tillettii</i>(Ornithischia: Euornithopoda)",
+      "url": "https://doi.org/10.1671/039.029.0312",
+      "doi": "10.1671/039.029.0312",
+      "year": 2009,
+      "authors": [
+        "Horner",
+        "De Ricqlès",
+        "Padian",
+        "Scheetz"
+      ],
+      "citationLabel": "Horner et al., 2009",
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8",
+      "extractedCharCount": 1249,
+      "cacheRelativePath": "openalex/c59618f2144fe622469c3024781650ed.json",
+      "retrievedAt": "2027-01-01T01:45:35.240Z"
+    },
+    {
+      "id": "doi-10-7717-peerj-12362",
+      "title": "The phylogenetic nomenclature of ornithischian dinosaurs",
+      "url": "https://doi.org/10.7717/peerj.12362",
+      "doi": "10.7717/peerj.12362",
+      "year": 2021,
+      "authors": [
+        "Madzia",
+        "Arbour",
+        "Boyd",
+        "Farke",
+        "Cruzado-Caballero",
+        "Evans"
+      ],
+      "citationLabel": "Madzia et al., 2021",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "0ec686fc7e7b9803f8aff722050819a5fb186d7d76086871042315ba2497b200",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "europepmc/d1ad63579e7d9d6416273bf7358517e2.json",
+      "retrievedAt": "2027-01-01T01:45:35.286Z"
+    },
+    {
+      "id": "doi-10-5282-edoc-12598",
+      "title": "Ontogeny in Dysalotosaurus lettowvorbecki",
+      "url": "http://nbn-resolving.de/urn:nbn:de:bvb:19-125983",
+      "doi": "10.5282/edoc.12598",
+      "year": 2011,
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "contentSha256": "10427a344968ea2db4633a1b9d21671c2d7eff274935785893f93375c159f85b",
+      "extractedCharCount": 120000,
+      "cacheRelativePath": "primary/35953b9a8d660bd07fc5062f0a8bb8fa.json",
+      "retrievedAt": "2027-01-01T01:45:35.300Z"
+    },
+    {
+      "id": "doi-10-5962-p-234845",
+      "title": "Osteology of ornithopodous dinosaurs from Dinosaur National Monument, Utah. Part I. On a skeleton of Camptosaurus medius Marsh. Part II. On a skeleton of Dryosaurus altus Marsh. Part III. On a skeleton of Laosauruls gracilis Marsh",
+      "url": "https://doi.org/10.5962/p.234845",
+      "doi": "10.5962/p.234845",
+      "year": 1925,
+      "authors": [
+        "Gilmore"
+      ],
+      "citationLabel": "Gilmore, 1925",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "contentSha256": "1ddf4f8f84bdbe4a0a2318fa5421e53805000b7f3e15619b81129fc77f8493f3",
+      "extractedCharCount": 334,
+      "cacheRelativePath": "primary/96e4825a3d32c39664e526c031590479.json",
+      "retrievedAt": "2027-01-01T01:45:35.300Z"
+    },
+    {
+      "id": "doi-10-1098-rspb-2008-1909",
+      "title": "A new long-necked ‘sauropod-mimic’ stegosaur and the evolution of the plated dinosaurs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2674496/",
+      "doi": "10.1098/rspb.2008.1909",
+      "year": 2009,
+      "authors": [
+        "Mateus",
+        "Maidment",
+        "Christiansen"
+      ],
+      "citationLabel": "Mateus et al., 2009",
+      "oaStatus": "open",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "6f843f2fdf4cb41ebdf06730d5afe495eca8bce404fe478370b3da200679afc5",
+      "extractedCharCount": 1091,
+      "cacheRelativePath": "primary/1e83053a5a6d073a9988c98b0a24a1e6.json",
+      "retrievedAt": "2027-01-01T01:45:41.452Z"
+    },
+    {
+      "id": "paleobiology-database-18916",
+      "title": "Paleobiology Database, 18916",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr",
+      "oaStatus": "open",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "a8ec9f35c0341f2f27b79bbebfb0c85795a2a0572b2992fcd2c6e04e9dccf29a",
+      "extractedCharCount": 429,
+      "cacheRelativePath": "primary/79716cf2143c2c0e21f39c49fea9894e.json",
+      "retrievedAt": "2027-01-01T01:45:35.238Z"
+    },
+    {
+      "id": "counter-oa-comparative-long-bone-histology-and-growth-of-the-hyp",
+      "title": "Comparative long bone histology and growth of the “hypsilophodontid” dinosaurs Orodromeus makelai, Dryosaurus altus, and Tenontosaurus tillettii(Ornithischia: Euornithopoda)",
+      "url": "https://doi.org/10.1671/039.029.0312",
+      "doi": "10.1671/039.029.0312",
+      "year": 2009,
+      "oaStatus": "closed",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "contentSha256": "a8bc9636dd94182abacee11ce2196f843f8d7d4ad5f1ec0f71aa428517f484d8",
+      "extractedCharCount": 1249,
+      "cacheRelativePath": "openalex/c46ede82e7986675096d08c02f9a4125.json",
+      "retrievedAt": "2027-01-01T01:45:35.267Z"
+    }
+  ]
+}

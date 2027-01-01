@@ -1,0 +1,626 @@
+{
+  "speciesSlug": "camarasaurus-lentus",
+  "binomialName": "Camarasaurus lentus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=9/9).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 9,
+    "paleoCoordTotalCount": 9,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 9,
+    "reasons": [
+      "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=9/9)."
+    ]
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "219980",
+      "collectionNo": "22650",
+      "localityName": "Hot Springs, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        149.2
+      ],
+      "coordinatesLonLat": [
+        -108.12,
+        43.38
+      ],
+      "paleoLonLat": [
+        -54.23,
+        39.25
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=219980&show=coords,loc,strat,ages,ref",
+      "notes": "T. Ikejiri, V. Tidwell, and D. L. Trexler. 2005. New adult specimens of Camarasaurus lentus highlight ontogenetic variation within the species.  In K. Carpenter and V. Tidwell (eds.), Thunder-Lizards: The Sauropodomorph Dinosaurs. Indiana University Press, Bloomington"
+    },
+    {
+      "id": "408069",
+      "collectionNo": "39253",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.963,
+        41.908
+      ],
+      "paleoLonLat": [
+        -53.24,
+        37.85
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=408069&show=coords,loc,strat,ages,ref",
+      "notes": "O. C. Marsh. 1889. Notice of new American Dinosauria. The American Journal of Science and Arts, series 3 38:331-336"
+    },
+    {
+      "id": "409322",
+      "collectionNo": "11611",
+      "localityName": "Mesa, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.996,
+        39.238
+      ],
+      "paleoLonLat": [
+        -61.34,
+        35.75
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=409322&show=coords,loc,strat,ages,ref",
+      "notes": "J. R. Foster, R. K. Hunt-Foster, M. A. Gorman, K.C. Trujillo, C. A. Suarez, J. B. McHugh, J. E. Peterson, J. P. Warnock, and H. E. Schoenstein. 2018. Paleontology, taphonomy, and sedimentology of the Mygatt-Moore Quarry, a large dinosaur bonebed in the Morrison Formation, western Colorado—implications for Upper Jurassic dinosaur preservation modes. Geology of the Intermountain West 5:23-93"
+    },
+    {
+      "id": "528339",
+      "collectionNo": "21852",
+      "localityName": "Uintah, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "paleoLonLat": [
+        -61.86,
+        37.35
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=528339&show=coords,loc,strat,ages,ref",
+      "notes": "W. J. Holland. 1919. Section V. Paleontology. Carnegie Institute, Annual Reports 1918-1919:167-169"
+    },
+    {
+      "id": "565109",
+      "collectionNo": "21852",
+      "localityName": "Uintah, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "paleoLonLat": [
+        -61.86,
+        37.35
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=565109&show=coords,loc,strat,ages,ref",
+      "notes": "T. U. H. Ellinger. 1950. Camarosaurus annae—a new American sauropod dinosaur. The American Naturalist 84(816):225-228"
+    },
+    {
+      "id": "632801",
+      "collectionNo": "11611",
+      "localityName": "Mesa, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.996,
+        39.238
+      ],
+      "paleoLonLat": [
+        -61.34,
+        35.75
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=632801&show=coords,loc,strat,ages,ref",
+      "notes": "J. R. Foster, R. K. Hunt-Foster, M. A. Gorman, K.C. Trujillo, C. A. Suarez, J. B. McHugh, J. E. Peterson, J. P. Warnock, and H. E. Schoenstein. 2018. Paleontology, taphonomy, and sedimentology of the Mygatt-Moore Quarry, a large dinosaur bonebed in the Morrison Formation, western Colorado—implications for Upper Jurassic dinosaur preservation modes. Geology of the Intermountain West 5:23-93"
+    },
+    {
+      "id": "831033",
+      "collectionNo": "46439",
+      "localityName": "Emery, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "paleoLonLat": [
+        -63.34,
+        36.34
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=831033&show=coords,loc,strat,ages,ref",
+      "notes": "T. Ikejiri. 2005. Distribution and biochronology of Camarasaurus (Dinosauria, Sauropoda) from the Jurassic Morrison Formation of the Rocky Mountain region.  In S. G. Lucas, K. E. Ziegler, V. W. Lueth, D. E. Owen (eds.), New Mexico Geological Society, 56th Field Conference, Geology of the Chama Basin. New Mexico Geological Society Guidebook. New Mexico Geological Society. 56:367-379"
+    },
+    {
+      "id": "1195295",
+      "collectionNo": "22650",
+      "localityName": "Hot Springs, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        149.2
+      ],
+      "coordinatesLonLat": [
+        -108.12,
+        43.38
+      ],
+      "paleoLonLat": [
+        -54.23,
+        39.25
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1195295&show=coords,loc,strat,ages,ref",
+      "notes": "T. Ikejiri, V. Tidwell, and D. L. Trexler. 2005. New adult specimens of Camarasaurus lentus highlight ontogenetic variation within the species.  In K. Carpenter and V. Tidwell (eds.), Thunder-Lizards: The Sauropodomorph Dinosaurs. Indiana University Press, Bloomington"
+    },
+    {
+      "id": "1220161",
+      "collectionNo": "46439",
+      "localityName": "Emery, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -110.688,
+        39.324
+      ],
+      "paleoLonLat": [
+        -63.34,
+        36.34
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1220161&show=coords,loc,strat,ages,ref",
+      "notes": "T. Ikejiri. 2005. Distribution and biochronology of Camarasaurus (Dinosauria, Sauropoda) from the Jurassic Morrison Formation of the Rocky Mountain region.  In S. G. Lucas, K. E. Ziegler, V. W. Lueth, D. E. Owen (eds.), New Mexico Geological Society, 56th Field Conference, Geology of the Chama Basin. New Mexico Geological Society Guidebook. New Mexico Geological Society. 56:367-379"
+    }
+  ],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "anatomy-of-camarasaurus-lentus-dinosauria-sauropoda-from-the-mor",
+      "title": "Anatomy of Camarasaurus Lentus (Dinosauria: Sauropoda) from the Morrison Formation (Late Jurassic),. . .",
+      "url": "https://doi.org/10.58809/gdqx4915",
+      "doi": "10.58809/gdqx4915",
+      "year": 2004,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 2000,
+      "excerpt": "Two large skeletons of Camarasaurus (Dinosauria. Sauropoda) were excavated from single quarry near Thermopolis, central Wyoming from the Upper Morrison Formation (Kimmeridgian, Late Jurassic). Shed theropod teeth and abundant fossil plants and lignite were also found at the quarry. A complicated stratigraphic sequence based on random patterns and thickness of dark gray mudstone, light gray mudstone, thin sandstone, and carbonate nodule layers suggests that the carcasses of the sauropods were buried under an anastomosing river environment. The two partial skeletons include two partial crania, 15 cervical vertebrae, 14 dorsal vertebrae, two sacra, 51 caudal vertebrae, three scapulocoracoids, two sternal pIates, three humeri, two ulnae, two radii, a partial manus, four ilia, four pubes, four Ischia, four femora, a tibia, a fibula, and many rib and chevron fragments. These bones provide new information on the anatomy of Camarasaurus; particularly, the transit ion from the posterior cervicals to anterior dorsal vertebrae that are significant for the taxonomy and morphological variation in the genus. Moreover, the first chevron is also preserved, which has not been previously described well in any sauropod taxa. An unusual pathology is also found in one of the thoracic ribs. The two Camarasaurus are fully grown individuals based on the completely fused centra and neural arches of all the vertebrae, the closed suture between the scapulocoracoids, and the very rugose articulated surfaces on the limb and girdle bones. The massive short neural arches in the anterior and mid-dorsal..."
+    },
+    {
+      "id": "reconstructing-dinosaur-ecology-and-niche-utilization-in-the-jur",
+      "title": "RECONSTRUCTING DINOSAUR ECOLOGY AND NICHE UTILIZATION IN THE JURASSIC USING C, O, AND CA STABLE ISOTOPES IN TEETH",
+      "url": "https://doi.org/10.1130/abs/2022am-377333",
+      "doi": "10.1130/abs/2022am-377333",
+      "year": 2022,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1999,
+      "excerpt": "Stable isotopes of carbon, oxygen, and calcium can preserve information about diet and ecosystem structure in the fossil record that might not be discernable from body fossils alone. Studying these isotopes has allowed for a greater understanding of many ecosystems, and here we apply it to an Late Jurassic North American ecosystem. Sauropod dinosaurs are the largest known terrestrial herbivores, and here we studied isotopes from the teeth of two sauropods, Camarasaurus lentus and Diplodocus longus, and one theropod, Allosaurus fragilis, to determine niche partitioning between herbivores and if these herbivores were being eaten by this significantly smaller carnivore. The Morrison Formation preserves abundant large-bodied herbivores, including multiple types of sauropods. The large size of these animals suggests that food would be scarce in an environment with this many herbivores, and niche partitioning would be necessary to have so many large species in a single locality. Their large size also suggests that predators would not actively hunt large prey, but would preferentially seek out young, old, or injured individuals. We hypothesize that C. lentus and D. longus occupied different niches and will preserve isotope ratios indicative of feeding on upper and lower canopy, respectively. We also hypothesize that A. fragilis will preserve Calcium isotope ratios consistent with modern predator-prey isotope fractionation. Here we examine δ18O, δ13C, and δ44Ca of carbonate preserved in the enamel of C. lentus, D. longus, and A. fragilis. Higher C and Ca isotope ratios indicate..."
+    },
+    {
+      "id": "cranial-biomechanics-underpins-high-sauropod-diversity-in-resour",
+      "title": "Cranial biomechanics underpins high sauropod diversity in resource-poor environments",
+      "url": "https://doi.org/10.1098/rspb.2014.2114",
+      "doi": "10.1098/rspb.2014.2114",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 47593,
+      "excerpt": "[chars 3–502] Introduction Large herbivores are primarily limited by their high gross energy requirements, and so ultimately by plant productivity [ 1 , 2 ]. Despite this, very high diversities of megaherbivores (those greater than 10 3 kg [ 3 ]) in extant and Neogene mammalian communities are recognized from limiting environments [ 4 – 6 ]. An extreme example of this paradox is presented by the fauna of the Late Jurassic Morrison Formation of North America. The Morrison contains a uniquely high abundance of\n...\n[chars 2253–2696] resource-limited herbivore communities is facilitated by dietary niche partitioning [ 18 – 24 ]. Dietary and foraging specializations may be preserved in skeletal and dental correlates of feeding ecology [ 25 – 27 ], such as the correlation observed between muzzle shape and incisor width with feeding height and dietary selectivity in extant ungulates [ 25 , 28 ]. These correlates, together with tooth meso- and microwear data [ 27 ], enable\n...\n[chars 22952–23401] and cranial robustness indicate that Camarasaurus would have been able to crop harder foodstuffs than Diplodocus , which would have had a more restricted diet and/or engaged in less oral processing. This is consistent with tooth microwear evidence demonstrating a coarser diet in Camarasaurus than Diplodocus [ 34 , 68 , 69 ]. These results are also consistent with reconstructed feeding heights [ 34 , 67 – 71 ] (but see [ 72 ]) and higher relative\n...\n[chars 36227–36670] from the Dinosaur Park Formation (upper Campanian) of Alberta, Canada. PLoS ONE 9, e98605 ( 10.1371/journal.pone.009860..."
+    },
+    {
+      "id": "comparative-cranial-myology-and-biomechanics-of-plateosaurus-and",
+      "title": "Comparative cranial myology and biomechanics of Plateosaurus and Camarasaurus and evolution of the sauropod feeding apparatus",
+      "url": "https://doi.org/10.1111/pala.12266",
+      "doi": "10.1111/pala.12266",
+      "year": 2016,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 1736,
+      "excerpt": "Sauropodomorpha represents an important group of Mesozoic megaherbivores, and includes the largest terrestrial animals ever known. It was the first dinosaur group to become abundant and widespread, and its members formed a significant component of terrestrial ecosystems from the Late Triassic until the end of the Cretaceous. Both of these factors have been explained by their adoption of herbivory, but understanding the evolution of sauropodomorph feeding has been hampered by the scarcity of biomechanical studies. To address this, the jaw adductor musculature of the basal sauropodomorph Plateosaurus and the sauropod Camarasaurus have been reconstructed. These reconstructions provide boundary conditions for finite element models to assess differences in structural performance between the two taxa. Results demonstrate that Camarasaurus was capable of much greater bite forces than Plateosaurus, due to greater relative adductor muscle mass and shape changes to the mandible. The skull and mandible of Camarasaurus are also ‘stronger’ under static biting. The Plateosaurus mandible appears to compromise structural efficiency and force transmission in order to maintain relatively high jaw closure speed. This supports suggestions of facultative omnivory in basal sauropodomorph taxa. The expanded mandibular symphysis and ‘lateral plates’ of sauropods each lead to greater overall craniomandibular robustness, and may have been especially important in accommodating forces related to asymmetric loading. The functional roles of these characters, and observed general shape changes in incr..."
+    },
+    {
+      "id": "skull-and-atlas-axis-complex-of-the-upper-jurassic-sauropod-cama",
+      "title": "Skull and atlas-axis complex of the Upper Jurassic sauropod Camarasaurus Cope (Reptilia: Saurischia)",
+      "url": "https://doi.org/10.5962/p.240778",
+      "doi": "10.5962/p.240778",
+      "year": 1995,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 1154,
+      "excerpt": "The skull, lower jaw, and atlas-axis complex of the Upper Jurassic sauropod Camarasaurus Cope are described in detail on the basis of articulated specimens and isolated elements collected primarily from the Cleveland-Lloyd and Dinosaur National Monument quarries in Utah. Two elements heretofore unreported in the sauropod skull and mandible, the stapes and coronoid, are described. Each disarticulated element has been figured in multiple views, and in many instances the same element of several specimens is shown in order to illustrate the range of individual variation. In addition to the materials from the two principal quarries, all cranial materials known to belong to Camarasaurus are listed, and the fragmentary materials belonging to holotypic specimens are also figured. The skull and lower jaw of Camarasaurus are compared with those of the prosauropod Plateosaurus and other sauropods. Unlike many vertebrate groups the sauropods exhibit greater morphological variation in the postcranial skeleton than in the skull, and therefore any attempt to revise the genus Camarasaurus must await the full study of articulated postcranial skeletorts."
+    },
+    {
+      "id": "evidence-of-osteomyelitis-in-a-sauropod-rib-caused-by-a-potentia",
+      "title": "EVIDENCE OF OSTEOMYELITIS IN A SAUROPOD RIB CAUSED BY A POTENTIAL BITE",
+      "url": "https://doi.org/10.1130/abs/2017am-306865",
+      "doi": "10.1130/abs/2017am-306865",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 757,
+      "excerpt": "A partial rib from an adult Camarasaurus lentus (Sauropodomorpha: Camarasaurinae), was discovered at the Beside Sauropod (BS) Quarry from the Late Jurassic (Kimmeridgian) in the upper Brushy Basin Member of the Morrison Formation in Hot Springs County, Wyoming. This rib, (a right dorsal, number 9-11) displays a pathology, 33 cm from the tuberculum rib head, which is believed to be a healed bite mark. There is also what is believed to be a corresponding drain hole on the ventral side of the rib, opposite of the pathology. The bone area which displays the bite mark is enlarged, possibly containing a tooth that occurred antemortem, as evidence per a CT scan. The bone appears to show signs of osteomyelitis due to a foreign object embedded in the bone."
+    },
+    {
+      "id": "did-large-foraging-migrations-favor-the-enormous-body-size-of-gi",
+      "title": "Did large foraging migrations favor the enormous body size of giant sauropods? The case of Turiasaurus",
+      "url": "http://dx.doi.org/10.7203/sjp.28176",
+      "doi": "10.7203/sjp.28176",
+      "year": 2024,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 929,
+      "excerpt": "We propose that the huge sizes attained by many sauropod dinosaurs can be explained in the context of a climate characterized by pronounced seasonal changes. Under these conditions, the large herbivores would have become migratory, forced to move great distances during the drier times of year, in which case large body size becomes an adaptive advantage, since large home ranges and the ability to travel great distances increase with size. In this way, the need for a large foraging radius is a potent source of selection for larger size, and the capacity for sauropods to migrate and explore new territory was significantly higher than in extant herbivores. Examples discussed are Turiasaurus riodevensis and Camarasaurus lentus; some of their anatomical structures, such as vertebral neural extensions and crests associated with nasal cavities, can also be explained under this scenario, as adaptations to drought conditions."
+    },
+    {
+      "id": "the-braincase-of-camarasaurus-lentus-marsh",
+      "title": "THE BRAINCASE OF CAMARASAURUS LENTUS (MARSH)",
+      "url": "https://www.jstor.org/stable/1300674",
+      "year": 1958,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 780,
+      "excerpt": "The taxonomy of the genus Camarasaurus is discussed. On the basis of the material examined only two species (supremus Cope and lentus Marsh) are considered valid. An additional braincase of the problematical Camarasaurus agilis (Marsh) is briefly described. The braincase of Apatosaurus ajax Marsh is briefly described from the type specimen and a specimen in the American Museum of Natural History. The braincase and the internal aspects of several skull bones of C. lentus (Marsh) are described in detail and figured. The mode of articulation of the lower jaw with the quadrate and the type of wear of the teeth suggest that this herbivorous dinosaur chewed its food in the manner of the herbivorous mammals. The order of tooth replacement in herbivorous dinosaurs is discussed."
+    },
+    {
+      "id": "plant-eating-machines-cranial-performance-and-feeding-behaviour-",
+      "title": "Plant-eating machines: cranial performance and feeding behaviour in sauropodomorpha",
+      "url": "https://doi.org/10.1038/s41598-026-75591-0",
+      "doi": "10.1038/s41598-026-75591-0",
+      "year": 2026,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821",
+      "extractedCharCount": 67501,
+      "excerpt": "[chars 572–1069] Abstract\nThe evolution of sauropodomorph skulls involved major shifts in cranial architecture, feeding mechanics, and\necological strategies. Here, we integrate finite element analysis, safety-factor estimation, relative bite force, and\ngape modelling within a standardised framework to compare the early sauropodiform Yizhousaurus sunae, the\ndiplodocid Diplodocus carnegii, and the macronarians Camarasaurus lentus and Sarmientosaurus musacchioi.\nY. sunae exhibited the highest relative bite force\n...\n[chars 4276–4723] volume in taxa such as Brachiosau-\nrus20,21. This reduction in relative skull size was accompanied by increased cranial robustness and bite force at\nthe base of Sauropoda, consistent with the evolution of bulk-feeding herbivory11,22. Transitional forms such as\nYizhousaurus sunae exhibit a greater skull height-to-length ratio (> 0.5) than earlier sauropodomorphs (0.3–\n0.4)23, together with thicker cranial bones that contributed to a more robust\n...\n[chars 36684–37132] applied vertical and lateral loads modelled here27. Those earlier results therefore indicate that\nbranch stripping was biomechanically plausible, rather than demonstrating that it represented the sole feeding\nbehaviour of D. carnegii.\nWithin the Morrison Formation, C. lentus and D. carnegii regularly co-occurred in ecosystems containing\ntall conifers and diverse lower-growing assemblages of ferns, cycads, ginkgophytes, and horsetails, providing\n...\n[chars 55352–55802] 9. Bronzati, M., Müller, R. T. & Langer, M. C. Skull remains of the dinosaur Saturnalia tupiniquim (Late Triassic,..."
+    },
+    {
+      "id": "new-adult-specimens-of-camarasaurus-lentus-highlight-ontogenetic",
+      "title": "New adult specimens of Camarasaurus lentus highlight ontogenetic variation within the species",
+      "url": "https://eurekamag.com/research/023/118/023118280.php",
+      "year": 2005,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record: New adult specimens of Camarasaurus lentus highlight ontogenetic variation within the species."
+    },
+    {
+      "id": "on-the-specimen-number-and-repository-of-white-s-camarasaurus-le",
+      "title": "On the specimen number and repository of White's Camarasaurus lentus material",
+      "url": "https://pubs.geoscienceworld.org/jpaleontol/article-abstract/55/3/686/108031/On-the-specimen-number-and-repository-of-White-s",
+      "year": 1981,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Journal of Paleontology, 1981): On the specimen number and repository of White's Camarasaurus lentus material."
+    },
+    {
+      "id": "skeleton-of-camarasaurus-lentus-recently-mounted-at-yale",
+      "title": "Skeleton of Camarasaurus lentus recently mounted at Yale",
+      "url": "https://doi.org/10.2475/ajs.s5-19.109.1",
+      "doi": "10.2475/ajs.s5-19.109.1",
+      "year": 1930,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (American Journal of Science, 1930): Skeleton of Camarasaurus lentus recently mounted at Yale."
+    },
+    {
+      "id": "articulated-bone-sets-of-manus-and-pedes-of-camarasaurus-sauropo",
+      "title": "Articulated bone sets of manus and pedes of Camarasaurus (Sauropoda, Dinosauria)",
+      "url": "https://doi.org/10.26879/559",
+      "doi": "10.26879/559",
+      "year": 2015,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Palaeontologia Electronica, 2015): Articulated bone sets of manus and pedes of Camarasaurus (Sauropoda, Dinosauria)."
+    },
+    {
+      "id": "sauropod-necks-are-they-really-for-heat-loss",
+      "title": "Sauropod Necks: Are They Really for Heat Loss?",
+      "url": "https://doi.org/10.1371/journal.pone.0077108",
+      "doi": "10.1371/journal.pone.0077108",
+      "year": 2013,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 36182,
+      "excerpt": "[chars 0–499] Introduction Metabolic activity results in the production of body heat, and for large animals elimination of excess body heat is an important factor [1] . As the largest land animals known to have existed, sauropods are expected to have been more susceptible to overheating than even the largest extant tropical forms such as elephants [2] . It has been suggested that the exceptionally long necks of sauropods, in addition to being food-gathering adaptations [3] , [4] , may have also functioned as\n...\n[chars 6979–7429] reasons. (A) Camarasaurus lentus . (B) Haplocanthosaurus priscus . (C) Saltasaurus loricatus . (D) Brachiosaurus brancai . Details as per Figure 1 . Methods Body Mass Estimations Determination of the body masses of the sauropod models requires estimating the volumes of the various body parts and assigning those parts specific density values. Volumes of the axial body and the limbs of the sauropod models were calculated using the three-dimensional\n...\n[chars 13051–13498] faster than body mass. Table 2 Sauropod model surface areas. All areas measured in square metres. Total Axial Body Single Leg Single Arm Neck Tail Apatosaurus louisae 78.2 53.8 9.04 3.15 16.5 4.75 Barosaurus lentus 75.2 56.4 6.57 2.83 19.5 3.94 Brachiosaurus branchai 114 79.2 10.7 7.12 21.5 16.5 Camarasaurus lentus (adult) 60.8 42.2 6.36 2.97 9.49 11.8 Camarasaurus lentus (juvenile) 8.15 5.65 0.860 0.389 1.03 1.56 Dicraeosaurus hansemanni 29.8\n...\n[chars 17108–17558] the others existed at different times and on different continents. This lumping combines animals that would have e..."
+    },
+    {
+      "id": "the-braincase-of-the-basal-sauropod-dinosaur-spinophorosaurus-an",
+      "title": "The Braincase of the Basal Sauropod Dinosaur Spinophorosaurus and 3D Reconstructions of the Cranial Endocast and Inner Ear",
+      "url": "https://doi.org/10.1371/journal.pone.0030060",
+      "doi": "10.1371/journal.pone.0030060",
+      "year": 2012,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 51816,
+      "excerpt": "[chars 0–496] Introduction In 2006, a well-preserved sauropod skeleton was found in Niger as part of a cooperative project called PALDES ( PALeontología y DESarrollo ). The specimen was identified as a new species. Remes et al. [1] published a description and phylogenetic analysis of this taxon, which they named Spinophorosaurus nigerensis . Spinophorosaurus comes from the ‘Argiles de l'Irhazer’. This rock unit underlies the Tiourarén Formation, which is probably of latest Middle Jurassic age [2] , and is\n...\n[chars 2253–2696] Tanzania), Giraffatitan brancai (Janensch, 1914) [7] (Kimmeridgian-Tithonian, Tanzania), and Tornieria africana (Fraas, 1908) [8] (Kimmeridgian-Tithonian, Tanzania). We concur with Remes [9] that the sauropod cranial specimens from Tendaguru most probably represent more than the three taxa suggested by Janensch [10] , though we provisionally maintain this taxonomy pending a comprehensive systematic revision of this material. Unfortunately,\n...\n[chars 3377–3825] dd316) and MB.R.2180.22.5 (formerly S66)), and the literature (mostly [4] , [6] , [10] – [13] ). We also drew on comparisons, particularly for the cranial endocast, with North American Jurassic (Kimmeridgian-Tithonian) sauropods, such as Diplodocus longus Marsh, 1878 [14] (especially AMNH 694, CM 11161, and CM 3452), Camarasaurus lentus (Marsh, 1889) [15] (CM 11338), and Suuwassea emilieae Harris et Dodson, 2004 [16] (ANS 21122), as well as the\n...\n[chars 3826–4275] Nigerian Cretaceous (?Aptian) sauropod Nigersaurus taqueti Sereno et al., 1999 [6] (MNN GAD512) and the southern African Jurass..."
+    },
+    {
+      "id": "photographic-atlas-and-three-dimensional-reconstruction-of-the-h",
+      "title": "Photographic Atlas and Three-Dimensional Reconstruction of the Holotype Skull of Euhelopus zdanskyi with Description of Additional Cranial Elements",
+      "url": "https://doi.org/10.1371/journal.pone.0079932",
+      "doi": "10.1371/journal.pone.0079932",
+      "year": 2013,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 41104,
+      "excerpt": "[chars 0–499] Introduction Sauropod skull material is relatively rare in the fossil record. Of the 276 named taxa, 72 (∼26%) are represented by at least one non-dental skull element ( Table S1 ); however, in many cases where cranial remains are present, the skull is very incompletely known (table 1 in [1] ). The inclusion of dental material increases the number of species represented by cranial material to 105 of 276 (∼38%), though in several cases these teeth are the only material on which the name is based\n...\n[chars 2929–3376] the material is fairly broadly spread both temporally and geographically – at least one Jurassic and two Cretaceous sauropod taxa from each continent (excluding Australasia and Antarctica) are known from cranial elements other than teeth ( Table S1 ). The skull of Euhelopus zdanskyi has received more attention than many sauropod skulls since its initial description [43] – [45] . Nevertheless, some elements have never been figured or described,\n...\n[chars 7655–8105] more difficult to place; it may represent the right splenial, though it is not possible to be certain of this identification as it is too fragile to be prepared from the encasing matrix. The holotype specimen of Euhelopus zdanskyi , which includes all of the known skull material, was formerly catalogued as PMU R 233 but is now catalogued as PMU 24705 [78] . Aside from the skull elements which were put on display (which were catalogued together as\n...\n[chars 38266–38715] suggests that titanosaurs filled a somewhat different niche to broad-toothed euhelopodids like Euhelopus (despite th..."
+    },
+    {
+      "id": "a-new-sauropod-dinosaur-hindlimb-from-the-lower-cretaceous-wesse",
+      "title": "A new sauropod dinosaur hindlimb from the Lower Cretaceous Wessex Formation, Isle of Wight, UK.",
+      "url": "https://europepmc.org/article/PMC/PMC11522884",
+      "doi": "10.1098/rsos.240642",
+      "year": 2024,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 65727,
+      "excerpt": "[chars 4–498] Introduction Since the first discoveries in the mid-nineteenth century, the formations of the Lower Cretaceous Wealden Supergroup of southern England have yielded numerous sauropod dinosaur remains [ 1 – 10 ]. However, most of these specimens are fragmentary and do not overlap anatomically, leading to taxonomic and nomenclatural confusion [ 10 ]. During the past two decades, several authors have re-described and/or reviewed elements of these Early Cretaceous sauropod faunas, resulting in a\n...\n[chars 676–1123] of rebbachisaurid diplodocoids, early-branching somphospondylans and putative brachiosaurids, some of the earliest known titanosaurian remains, and more enigmatic specimens such as the tooth of Oplosaurus that might represent a late-surviving non-neosauropod eusauropod lineage [ 10 , 13 , 16 , 19 – 22 ]. Despite this progress, which has been facilitated by an improved understanding of sauropod phylogeny, the fragmentary nature of the available\n...\n[chars 3156–3605] lower Barremian, Lower Cretaceous. This specimen was collected by Alan Parfitt and donated to the NHMUK in 2002. Additional information in the accession notes indicates that the specimen was found in the ‘Sudmore Point sandstone member’, an informal division of the Wessex Formation, that outcrops between Brook Chine and Chilton Chine on the southwest coast of the Isle of Wight (see [ 26 , pp. 87–90 and fig. 23]). This sandstone occurs just above\n...\n[chars 48604–49050] It is clear from our phylogenetic results that the identification of NHMUK PV R16500 must remain tentative at this stage, a..."
+    },
+    {
+      "id": "lt-i-gt-bicharracosaurus-dionidei-lt-i-gt-gen-et-sp-nov-a-new-ma",
+      "title": "&lt;i&gt;Bicharracosaurus dionidei,&lt;/i&gt; gen. et sp. nov., a new macronarian (Dinosauria, Sauropoda) from the Late Jurassic Cañadón Calcáreo Formation of Argentina and the problematic early evolution of macronarians.",
+      "url": "https://europepmc.org/article/PMC/PMC13092234",
+      "doi": "10.7717/peerj.20945",
+      "year": 2026,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–493] Introduction Sauropoda is one of the main dinosaur lineages that represents one of the most important groups of herbivorous vertebrates during the Mesozoic. Sauropods first appeared in the latest Triassic and survived until the end of the Cretaceous ( Upchurch, Barrett & Dodson, 2004 ). The group was taxonomically diverse and included the largest terrestrial animals that ever lived ( Bonaparte & Coria, 1993 ; Sander & Clauss, 2008 ; Sander et al., 2011 ; Carballido et al., 2017b ). Within\n...\n[chars 9007–9452] in inferring the life history and ontogenetic stage of the specimens ( e.g. , Waskow & Sander, 2014 ; Waskow & Mateus, 2017 ; Windholz et al., 2023 ). To infer the ontogenetic stages of the here studied specimen, histological samples were obtained from two dorsal ribs (MPEF-PV 1730/29 and /35). Both elements were sectioned in their proximal areas at the Paleohistological Laboratory of the MPEF. Identification of the first dorsal vertebra The\n...\n[chars 21379–21828] Dionide 3 locality, approximately 24 km north of Cerro Cóndor and east of the Chubut River, Chubut Province, Argentina. Higher parts of the Cañadón Calcáreo Formation, Oxfordian-Kimmeridgian, Late Jurassic ( Cúneo et al., 2013 ). Referred specimens: MPEF-PV 1324, posterior dorsal vertebral centra ( Rauhut, Carballido & Pol, 2015 ). Diagnosis: The new genus and species can be diagnosed by three unique autapomorphies (denoted with an asterisk) and\n...\n[chars 25653–26098] et al., 2021 ), they suggest that the type specimen of Bicharracosaurus reached skeletal maturity, in concordance with the..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-camarasaurus-lentus-jpg",
+      "title": "File:Camarasaurus lentus.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Camarasaurus_lentus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "No machine-readable author provided. Quadell assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Camarasaurus_lentus.jpg"
+    },
+    {
+      "id": "wikimedia-file-camarasaurus-lentus-carnegie-jpg",
+      "title": "File:Camarasaurus lentus Carnegie.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Camarasaurus_lentus_Carnegie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "James St. John; revised by FunkMonk",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Camarasaurus_lentus_Carnegie.jpg"
+    },
+    {
+      "id": "wikimedia-file-camarasaurus-lentus-usnm-jpg",
+      "title": "File:Camarasaurus lentus USNM.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Camarasaurus_lentus_USNM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Ben Miller; revised by Augustios Paleo",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Camarasaurus_lentus_USNM.jpg"
+    },
+    {
+      "id": "wikimedia-file-camarasaurus-silhouette-svg",
+      "title": "File:Camarasaurus Silhouette.svg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Camarasaurus_Silhouette.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "PaleoGeekSquared; revised by Sittaco",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Camarasaurus_Silhouette.svg"
+    },
+    {
+      "id": "wikimedia-file-lull1930-skeleton-of-camarasaurus-lentus-recently",
+      "title": "File:Lull1930-skeleton-of-camarasaurus-lentus-recently-mounted-at-yale-fig1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Lull1930-skeleton-of-camarasaurus-lentus-recently-mounted-at-yale-fig1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Richard Swan Lull; revised by Beao, Augustios Paleo",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Lull1930-skeleton-of-camarasaurus-lentus-recently-mounted-at-yale-fig1.jpg"
+    },
+    {
+      "id": "phylopic-camarasaurus-grandis",
+      "title": "Camarasaurus grandis",
+      "url": "https://images.phylopic.org/images/8c378565-ab5b-4f49-8344-b06f047a4738/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Elihu Guzmán Arroyo",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "genus",
+      "notes": "https://www.phylopic.org/images/8c378565-ab5b-4f49-8344-b06f047a4738"
+    },
+    {
+      "id": "phylopic-camarasaurus-supremus",
+      "title": "Camarasaurus supremus",
+      "url": "https://images.phylopic.org/images/7a99b167-b719-4233-946c-addf3ef1c06c/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Mathew Wedel",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "genus",
+      "notes": "https://www.phylopic.org/images/7a99b167-b719-4233-946c-addf3ef1c06c"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 2
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T21:57:28.188Z"
+}

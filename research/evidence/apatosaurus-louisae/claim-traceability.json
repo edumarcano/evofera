@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "apatosaurus-louisae",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2027-01-01T01:25:36.428Z",
+  "draftSha256": "3c7ead9508d7154a2a3ca46a8d41063b8e6a56676c420a7071e36b5b7a1f0c8b",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A long-necked plant eater with remarkably sturdy neck ribs and a tail that tapered to a slender tip. A particularly sturdy neck with bony projections along the underside of its neck ribs, paired with the long, tapering tail characteristic of diplodocids. [dietCategory: herbivore] This giant herbivore lived in the Morrison Basin of western North America, where several kinds of long-necked dinosaurs shared the landscape. Its neck extended its feeding reach, although its preferred browsing height remains uncertain.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.857",
+        "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+        "https://doi.org/10.5962/p.234849",
+        "https://doi.org/10.59350/f02yv-ztk59",
+        "https://doi.org/10.7717/peerj.12810",
+        "https://doi.org/10.1371/journal.pone.0078213",
+        "https://doi.org/10.7717/peerj.20945",
+        "https://doi.org/10.1098/rsos.210377",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=150311&show=coords,loc,strat,ages,ref",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=474524&show=coords,loc,strat,ages,ref"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857",
+        "10.5962/p.234849",
+        "10.59350/f02yv-ztk59",
+        "10.7717/peerj.12810",
+        "10.1371/journal.pone.0078213",
+        "10.7717/peerj.20945",
+        "10.1098/rsos.210377"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "wedel-and-sanders-2002",
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1371-journal-pone-0078213",
+        "doi-10-7717-peerj-20945",
+        "doi-10-1098-rsos-210377",
+        "paleobiology-database-150311",
+        "paleobiology-database-474524",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+        "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+        "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "8963a4032142d3279598a9494610cfe8a74328cf826319b95134646575eab4ee",
+        "c461b9719983d3f5d9de6a1fede96ac6fc5ac2c92ec2517e57f49ec5baa6d75b",
+        "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107",
+        "e1759312e0419158cfcf5e9df98fdbfa956b1f2a0b248fbf025fff7884fa45f3",
+        "2210122948b54728e9f25499f65dd003b831063757c589e3ae4da862e98b28d1"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.heroWidgets[0]",
+      "claimTextEn": "How long was the Carnegie giant?: 23.3–23.3 m (Nearly two 12-meter city buses lined up end to end.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.5962/p.234849",
+        "https://doi.org/10.59350/f02yv-ztk59"
+      ],
+      "citedDois": [
+        "10.5962/p.234849",
+        "10.59350/f02yv-ztk59"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-5962-p-234849"
+      ],
+      "sourceSha256s": [
+        "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9",
+        "d0391f3de9a749c1d4d4b336b60a6a64b90f0de1a051bd4d0cd5553a634c38b4"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The cervical ribs of CM 3018 and YPM 1861 bear ventrolateral processes, illustrated by Wedel and Sanders in figure 3. Their 2002 study identified YPM 1861 as Apatosaurus ajax. Tschopp and colleagues subsequently referred it to Apatosaurus louisae in their 2015 revision.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+        "https://doi.org/10.7717/peerj.857"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857"
+      ],
+      "inspectedSourceIds": [
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-857"
+      ],
+      "sourceSha256s": [
+        "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "The ventrolateral projections are plausible attachment sites for neck muscles. Comparisons with birds suggest similarities in muscle arrangement, although sauropod vertebrae lack an obvious counterpart to the avian processus caroticus.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wedel-and-sanders-2002"
+      ],
+      "sourceSha256s": [
+        "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "Wedel and Sanders questioned whether the absence of forward-projecting cervical-rib processes uniquely identified A. louisae under the classifications used in 2002. Subsequent changes in specimen assignments, including the referral of YPM 1861 to A. louisae, make the diagnostic value of that historical comparison uncertain.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+        "https://doi.org/10.7717/peerj.857"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857"
+      ],
+      "inspectedSourceIds": [
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-857"
+      ],
+      "sourceSha256s": [
+        "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[0].claims[3]",
+      "claimTextEn": "Damage to the posterior cervical vertebrae of CM 3018 and their replacement with plaster models in the mount limit the precision of biomechanical reconstructions of neck posture.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.12810"
+      ],
+      "citedDois": [
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-12810",
+        "counter-epmc-almost-all-known-sauropod-necks-are-incomplete-and-"
+      ],
+      "sourceSha256s": [
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "Wedel and Taylor directly identified pneumatic fossae on the first three caudal vertebrae of Apatosaurus louisae CM 3018.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0078213"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0078213"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0078213"
+      ],
+      "sourceSha256s": [
+        "8963a4032142d3279598a9494610cfe8a74328cf826319b95134646575eab4ee"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Pneumatic fossae support the presence of respiratory diverticula at the tail base. The absence of visible pneumatic features farther along a vertebral series cannot independently establish the limit of those soft tissues.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0078213"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0078213"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0078213",
+        "counter-oa-a-new-multi-faceted-framework-for-deciphering-diplodo"
+      ],
+      "sourceSha256s": [
+        "8963a4032142d3279598a9494610cfe8a74328cf826319b95134646575eab4ee",
+        "29ccaa0739788be97c309af3c7bbea1591874d788b07ed25c8e36b11e69210e5"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The Carnegie skeleton was discovered in 1909, mounted without a head in 1915 and fitted with a Camarasaurus skull in December 1932.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1017/s2475262200009436"
+      ],
+      "citedDois": [
+        "10.1017/s2475262200009436"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436"
+      ],
+      "sourceSha256s": [
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The nearby diplodocid skull CM 11162 supports the accepted elongated skull reconstruction for Apatosaurus. Its association with the individual represented by CM 3018 remains probable but unconfirmed.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.5962/p.228587"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857",
+        "10.5962/p.228587"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "doi-10-5962-p-228587"
+      ],
+      "sourceSha256s": [
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+        "a2c760fe9b006b7364c9ac4b31662e04ab5b4c439dbdad59f25602155bf17205"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].stages[0]",
+      "claimTextEn": "1909 | Discovery in Utah: Excavators uncovered the skeleton that became CM 3018 at what is now Dinosaur National Monument.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1017/s2475262200009436",
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.5962/p.228587"
+      ],
+      "citedDois": [
+        "10.1017/s2475262200009436",
+        "10.7717/peerj.857",
+        "10.5962/p.228587"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436",
+        "doi-10-7717-peerj-857"
+      ],
+      "sourceSha256s": [
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053",
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].stages[1]",
+      "claimTextEn": "1915 | A headless debut: The Carnegie Museum displayed the skeleton alongside Diplodocus carnegii while the identity of its skull remained unresolved.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1017/s2475262200009436",
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.5962/p.228587"
+      ],
+      "citedDois": [
+        "10.1017/s2475262200009436",
+        "10.7717/peerj.857",
+        "10.5962/p.228587"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436",
+        "doi-10-7717-peerj-857"
+      ],
+      "sourceSha256s": [
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053",
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].stages[2]",
+      "claimTextEn": "1932 | A borrowed skull: After 17 years without a head, the mount received a skull modeled on Camarasaurus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1017/s2475262200009436",
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.5962/p.228587"
+      ],
+      "citedDois": [
+        "10.1017/s2475262200009436",
+        "10.7717/peerj.857",
+        "10.5962/p.228587"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1017-s2475262200009436"
+      ],
+      "sourceSha256s": [
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[2].stages[3]",
+      "claimTextEn": "1978 | The skull reassessed: Berman and McIntosh published evidence that Apatosaurus probably had an elongated head resembling that of Diplodocus.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1017/s2475262200009436",
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.5962/p.228587"
+      ],
+      "citedDois": [
+        "10.1017/s2475262200009436",
+        "10.7717/peerj.857",
+        "10.5962/p.228587"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5962-p-228587",
+        "doi-10-7717-peerj-857"
+      ],
+      "sourceSha256s": [
+        "a2c760fe9b006b7364c9ac4b31662e04ab5b4c439dbdad59f25602155bf17205",
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "CM 3018 is the postcranial holotype of Apatosaurus louisae. The 2015 diplodocid revision identified it as the most complete Apatosaurus specimen. Its cervical series nevertheless includes damaged and incomplete vertebrae, with plaster replacements in the mount.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.7717/peerj.12810"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857",
+        "10.7717/peerj.12810"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "doi-10-7717-peerj-12810"
+      ],
+      "sourceSha256s": [
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "Gilmore reported a horizontal length of approximately 71 feet 6 inches for the historical mount with its skull in position. Taylor reproduces this measurement from page 243 of Gilmore's monograph. It includes the head then used on display.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.5962/p.234849",
+        "https://doi.org/10.59350/f02yv-ztk59",
+        "https://doi.org/10.1017/s2475262200009436"
+      ],
+      "citedDois": [
+        "10.5962/p.234849",
+        "10.59350/f02yv-ztk59",
+        "10.1017/s2475262200009436"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-5962-p-234849",
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-1017-s2475262200009436"
+      ],
+      "sourceSha256s": [
+        "d0391f3de9a749c1d4d4b336b60a6a64b90f0de1a051bd4d0cd5553a634c38b4",
+        "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9",
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "Gilmore's reconstruction, quoted in full by Taylor from page 243, added an estimated 18 terminal caudal vertebrae to reach 76 feet 6 inches, approximately 23.3 meters. Skull choice and mounting posture also affect this historical estimate.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.5962/p.234849",
+        "https://doi.org/10.59350/f02yv-ztk59"
+      ],
+      "citedDois": [
+        "10.5962/p.234849",
+        "10.59350/f02yv-ztk59"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-59350-f02yv-ztk59",
+        "doi-10-5962-p-234849",
+        "doi-10-1017-s2475262200009436",
+        "doi-10-7717-peerj-12810"
+      ],
+      "sourceSha256s": [
+        "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9",
+        "d0391f3de9a749c1d4d4b336b60a6a64b90f0de1a051bd4d0cd5553a634c38b4",
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "What survives of the Carnegie individual?: skull=unknown, neck=partial, trunk_back=recovered, tail=partial",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.7717/peerj.12810",
+        "https://doi.org/10.5962/p.234849",
+        "https://doi.org/10.59350/f02yv-ztk59",
+        "https://doi.org/10.1017/s2475262200009436"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857",
+        "10.7717/peerj.12810",
+        "10.5962/p.234849",
+        "10.59350/f02yv-ztk59",
+        "10.1017/s2475262200009436"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1098-rsos-210377",
+        "doi-10-1371-journal-pone-0078213",
+        "doi-10-59350-f02yv-ztk59"
+      ],
+      "sourceSha256s": [
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+        "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107",
+        "8963a4032142d3279598a9494610cfe8a74328cf826319b95134646575eab4ee",
+        "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "CM 3018 (Morrison): Extensive postcranial skeleton, including an incompletely preserved series of neck vertebrae and ribs, dorsal vertebrae and an incomplete tail with its first three vertebrae preserved.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.857",
+        "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+        "https://doi.org/10.1371/journal.pone.0078213",
+        "https://doi.org/10.7717/peerj.12810",
+        "https://doi.org/10.5962/p.234849",
+        "https://doi.org/10.59350/f02yv-ztk59"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857",
+        "10.1371/journal.pone.0078213",
+        "10.7717/peerj.12810",
+        "10.5962/p.234849",
+        "10.59350/f02yv-ztk59"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "wedel-and-sanders-2002",
+        "doi-10-7717-peerj-12810",
+        "doi-10-1371-journal-pone-0078213",
+        "doi-10-1098-rsos-210377",
+        "doi-10-59350-f02yv-ztk59",
+        "paleobiology-database-150311",
+        "paleobiology-database-474524",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+        "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+        "3ec6f04582d5f0798473f59d91ad73a51ef097e20b5c22e82f102277b0da31bb",
+        "8963a4032142d3279598a9494610cfe8a74328cf826319b95134646575eab4ee",
+        "5c101ee2f8067b0d16e1e46f2310f78b8178a03c68a096944fa0825f9f6bd107",
+        "5c18d503d186a962aa8965f141d98768b5508c87c67e338183eb3abab1239de9",
+        "e1759312e0419158cfcf5e9df98fdbfa956b1f2a0b248fbf025fff7884fa45f3",
+        "2210122948b54728e9f25499f65dd003b831063757c589e3ae4da862e98b28d1"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "CM 11162 (Morrison): An elongated diplodocid skull recovered near the postcranial skeleton CM 3018.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.857",
+        "https://doi.org/10.5962/p.228587",
+        "https://doi.org/10.1017/s2475262200009436"
+      ],
+      "citedDois": [
+        "10.7717/peerj.857",
+        "10.5962/p.228587",
+        "10.1017/s2475262200009436"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-857",
+        "doi-10-5962-p-228587",
+        "doi-10-1017-s2475262200009436",
+        "paleobiology-database-150311",
+        "paleobiology-database-474524",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "58c84eccaac48d9fb09499a2503fdbb450ad0140bd48fd5ade3cd1d4d7277acc",
+        "a2c760fe9b006b7364c9ac4b31662e04ab5b4c439dbdad59f25602155bf17205",
+        "5ebf373f699345721d7657013a77cfc255d86bb1c6a885008ea1e95ce6f0e053",
+        "e1759312e0419158cfcf5e9df98fdbfa956b1f2a0b248fbf025fff7884fa45f3",
+        "2210122948b54728e9f25499f65dd003b831063757c589e3ae4da862e98b28d1"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-apatosaurus-louisae-by-durbed-jpg: File:Apatosaurus louisae by durbed.jpg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae_by_durbed.jpg",
+        "https://creativecommons.org/licenses/by-sa/3.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-apatosaurus-louisae-by-durbed-jpg"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-apatosaurus-louisae: Apatosaurus louisae",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/845f10ca-0c90-4f65-b277-c7ae6faae1f7",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-apatosaurus-louisae"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

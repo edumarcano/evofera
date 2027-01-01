@@ -1,0 +1,473 @@
+{
+  "speciesSlug": "anzu-wyliei",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Inspected retrieval metadata, DOI resolutions, PBDB aggregation and provenance precheck."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Five US occurrences in Hell Creek. The broad 72.2–66 Ma interval overlaps the regional display window. No catalog-linked coordinates were supplied."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0092022",
+      "url": "https://doi.org/10.1371/journal.pone.0092022",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the original description, specimen inventories, diagnosis, locality descriptions, anatomical comparisons and ecological discussion in the accessible PLOS publication."
+    },
+    {
+      "sourceId": "doi-10-1139-cjes-2020-0171",
+      "url": "http://hdl.handle.net/1807/106678",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Retrieved manuscript excerpts explicitly document three femoral measurements, estimated total length and tentative metatarsal referral."
+    },
+    {
+      "sourceId": "doi-10-18435-vamp29375",
+      "url": "https://doi.org/10.18435/vamp29375",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected methods, published results and Table 2 through accessible article text. Confirmed the respiratory assumptions and all three mass intervals."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0294901",
+      "url": "https://doi.org/10.1371/journal.pone.0294901",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected holotype designation, morphological comparisons and histological interpretation of Eoneophron."
+    },
+    {
+      "sourceId": "joyce-2014",
+      "url": "https://www.kpbs.org/news/2014/03/20/the-500-pound-chicken-from-hell-likely-ate",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Direct inspection of the interview confirms Lawrence Witmer's visual-display interpretation."
+    },
+    {
+      "sourceId": "counter-oa-morphology-and-osteohistology-of-a-large-bodied-caena",
+      "url": "https://zenodo.org/records/4954280",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The abstract documents probable referral of a growing Montana specimen and cautions against size-based identification."
+    },
+    {
+      "sourceId": "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using",
+      "url": "https://doi.org/10.18435/vamp29375",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate abstract confirms volumetric and convex-hull mass ranges."
+    },
+    {
+      "sourceId": "counter-oa-metatarsals-of-a-large-caenagnathid-cf-anzu-wyliei-th",
+      "url": "http://hdl.handle.net/1807/106678",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "Duplicate abstract confirms qualified identification of isolated metatarsals III and IV."
+    },
+    {
+      "sourceId": "counter-epmc-a-new-oviraptorosaur-dinosauria-theropoda-from-the-",
+      "url": "https://europepmc.org/article/PMC/PMC10807829",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate retrieval of the 2024 publication supports rejection of the juvenile Anzu interpretation."
+    },
+    {
+      "sourceId": "wikimedia-file-anzu-wyliei-life-reconstruction-png",
+      "url": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei_life_reconstruction.png",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Directly inspected Commons description, author, revision history and CC BY 4.0 license. Connor Ashbridge is credited as author and Ddinodan uploaded and revised the work."
+    },
+    {
+      "sourceId": "followup-https-www-phylopic-org-images-0de79605-b06b-4efe-8617-3",
+      "url": "https://www.phylopic.org/images/0de79605-b06b-4efe-8617-397fa715b59e/anzu-wyliei",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The retrieved image record explicitly confirms the UUID, subject, Itai Fein credit, SVG availability and CC0 1.0 dedication."
+    },
+    {
+      "sourceId": "followup-outcomes",
+      "url": null,
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Successful PhyloPic retrieval resolves the outstanding silhouette licensing question."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1371-journal-pone-0092022",
+    "doi-10-1139-cjes-2020-0171",
+    "doi-10-18435-vamp29375",
+    "doi-10-1371-journal-pone-0294901",
+    "joyce-2014",
+    "counter-oa-morphology-and-osteohistology-of-a-large-bodied-caena",
+    "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using",
+    "counter-oa-metatarsals-of-a-large-caenagnathid-cf-anzu-wyliei-th",
+    "counter-epmc-a-new-oviraptorosaur-dinosauria-theropoda-from-the-",
+    "wikimedia-file-anzu-wyliei-life-reconstruction-png",
+    "followup-https-www-phylopic-org-images-0de79605-b06b-4efe-8617-3",
+    "followup-outcomes"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "doi-10-1139-cjes-2020-0171",
+        "doi-10-18435-vamp29375",
+        "doi-10-1371-journal-pone-0294901",
+        "pbdb-independent"
+      ],
+      "notes": "The original series comprises three associated partial skeletons and a separate jaw complex. Published measurements and modeling support the size summary. Omnivory is appropriately presented as a hypothesis. The regional age window is compatible with upper Maastrichtian Hell Creek occurrences."
+    },
+    {
+      "claimPath": "story.heroWidgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "doi-10-1139-cjes-2020-0171"
+      ],
+      "notes": "Both publications report approximately 3.5 m total length. The compact-car analogy is illustrative. Preserve the approximation when displaying identical minimum and maximum values."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The diagnosis identifies the elongated premaxillary processes and crescentic crest. Taxonomic comments explicitly identify this feature in both Carnegie specimens."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "joyce-2014",
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "Witmer explicitly proposed visual communication involving the crest and probable feathers. The fossils do not resolve coloration, sexual variation or behavioral function."
+    },
+    {
+      "claimPath": "story.chapters[0].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The anatomical discussion singles out Rinchenia for crest resemblance and places it among oviraptorids, separate from caenagnathid Anzu."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The holotype inventory and mandibular description support the nearly complete jaw, ridges and four or five grooves. The premaxillary margin is described as toothless and crenulated."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The discussion connects anteroposterior jaw movement with possible vegetation shearing and proposes a mixed diet including small animals. Both interpretations remain inferential."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The original description records the abdominal debris and explicitly identifies fluvial contamination as a plausible explanation. Gut contents remain unconfirmed."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1139-cjes-2020-0171"
+      ],
+      "notes": "The manuscript explicitly reports three known femora measuring 500–525 mm."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375",
+        "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using"
+      ],
+      "notes": "The results give 224–280 kg for 0.02 m³ and 216–270 kg for 0.03 m³ of respiratory space. Table 2 and the abstract support the combined 216–280 kg interval."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375",
+        "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using"
+      ],
+      "notes": "The reported circumference regression and minimum convex-hull intervals are 202–342 kg and 159–199 kg respectively. The distinction between methodological variation and population variation is sound."
+    },
+    {
+      "claimPath": "story.chapters[2].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375"
+      ],
+      "notes": "All three entries reproduce the published comparison. The anatomical model interval lies within the circumference-based interval. The widget level is derived from its consistently labeled entries."
+    },
+    {
+      "claimPath": "story.chapters[2].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1139-cjes-2020-0171"
+      ],
+      "notes": "The 500–525 mm range and sample of three femora are explicitly documented."
+    },
+    {
+      "claimPath": "story.chapters[2].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375",
+        "counter-oa-constraining-the-body-mass-range-of-anzu-wyliei-using"
+      ],
+      "notes": "The digital volumetric reconstruction supports 216–280 kg under alternative density and respiratory assumptions."
+    },
+    {
+      "claimPath": "story.chapters[2].measurements[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-18435-vamp29375"
+      ],
+      "notes": "The published pulmonary volumes of 0.02 and 0.03 m³ convert correctly to 20 and 30 liters."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "Both Carnegie specimens occur in silty mudstones interpreted as low-energy floodplain deposits. The overlying coal seam supports the proposed swamp proximity for CM 78001."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The locality account explicitly places MRF 319 in sandstone in the upper third of Hell Creek and interprets the deposit as a channel lag."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The authors discuss preservation effects alongside possible habitat preference. The draft appropriately leaves habitual habitat selection unresolved."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0294901",
+        "counter-epmc-a-new-oviraptorosaur-dinosauria-theropoda-from-the-"
+      ],
+      "notes": "The 2024 study establishes the smaller Hell Creek caenagnathid using hindlimb morphology and histological evidence of advanced growth. Formation-level coexistence is supported."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "CM 78001 was approximately 100 m east and 3.5 m stratigraphically below CM 78000. These observations justify caution about a shared mortality event."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The original taxonomic comments document all four assignments and identify the shared diagnostic features supporting each referral."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0294901",
+        "counter-epmc-a-new-oviraptorosaur-dinosauria-theropoda-from-the-",
+        "counter-oa-morphology-and-osteohistology-of-a-large-bodied-caena"
+      ],
+      "notes": "CM 96523 is explicitly designated the Eoneophron holotype. Its morphology and slowing growth support exclusion from a juvenile Anzu sequence. Earlier research independently cautions against relying on size alone."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1139-cjes-2020-0171",
+        "counter-oa-metatarsals-of-a-large-caenagnathid-cf-anzu-wyliei-th",
+        "doi-10-1371-journal-pone-0294901"
+      ],
+      "notes": "The authors qualify the attribution of isolated metatarsals III and IV. Recognition of additional Hell Creek caenagnathids reinforces the need to retain that qualification."
+    },
+    {
+      "claimPath": "story.chapters[4].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022"
+      ],
+      "notes": "The holotype inventory supports all seven partial skeletal zones and the absence of documented preserved plumage. The observed level is assigned from the inventory because the widget lacks an explicit overall evidence level."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "CM 78000 is the Carnegie holotype from Harding County, South Dakota, in upper Maastrichtian Hell Creek. The inventory and diagnostic features match. The approximate locality southwest of Buffalo does not establish exact coordinates. Unmapped provenance is appropriate."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "doi-10-18435-vamp29375",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "CM 78001 is a Carnegie specimen from Harding County, South Dakota, in Hell Creek. The skull, complete cervical and dorsal series, preservation damage and digital-model contribution are documented. Relative position alone cannot establish absolute coordinates."
+    },
+    {
+      "claimPath": "specimens[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "MRF 319 is deposited at the Marmarth Research Foundation. Its Slope County locality, upper-third Hell Creek position, preserved elements and diagnostic radius match the publication. The approximate location northwest of Marmarth warrants unmapped status."
+    },
+    {
+      "claimPath": "specimens[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0092022",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "FMNH PR 2296, formerly BHM 2033, is the Field Museum jaw complex from Harding County, South Dakota, in Hell Creek. The coossified elements and diagnostic retroarticular process match the description. No verified specimen coordinates were supplied."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-anzu-wyliei-life-reconstruction-png"
+      ],
+      "notes": "The Commons record identifies an Anzu life reconstruction under permitted CC BY 4.0 terms. Author and revision history support the supplied credit. Preserve attribution, license linkage and any subsequent modification notices."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "followup-https-www-phylopic-org-images-0de79605-b06b-4efe-8617-3",
+        "followup-outcomes"
+      ],
+      "notes": "The resolved PhyloPic record confirms Anzu wyliei, Itai Fein and CC0 1.0 for the matching UUID. The silhouette is correctly classified as reconstructed. Attribution is optional."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the 68–66 Ma regional display window and distinguish it from the 70 Ma PALEOMAP slice. Avoid implying confirmed occurrence at exactly 70 Ma.",
+    "Keep all four specimens unmapped. The PBDB aggregate and independent extract differ on specimen count, and neither establishes catalog-linked coordinates.",
+    "Keep omnivory, visual display and habitat preference explicitly qualified in all public-facing summaries and filters.",
+    "Preserve the distinction between the original four-specimen series and subsequently proposed referrals, including the probable Montana material.",
+    "Add explicit overall evidence levels to the mass comparison and holotype completeness widgets for consistent machine-readable provenance.",
+    "Retain the Commons attribution and license link wherever the paleoart is displayed."
+  ]
+}

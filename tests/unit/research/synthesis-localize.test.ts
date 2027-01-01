@@ -1782,4 +1782,39 @@ describe('Phase 7 Packet 4: StoryWidget, wowFact, quickStats, and two-tier edito
     expect(gate.passed).toBe(false);
     expect(gate.blockingIssues.some((msg) => /empty-matrix.*all zones marked "unknown"/.test(msg))).toBe(true);
   });
+
+  it('ignores negated Spanish confirmation hedges and English prose words after genus names', async () => {
+    const dossier = makeSparseDossier();
+    const { draft } = await synthesizeSpecies(dossier, {
+      runner: new MockHeadlessRunner(() => makeStrictDraft(dossier)),
+    });
+    draft.summary.wowFact = {
+      en: 'Camarasaurus refers to chambered vertebrae; Torvosaurus bit deeply and Plateosaurus suggest broader sauropodomorph trends, though gut contents remain uncertain.',
+    };
+    expect(() =>
+      assertLocalizationSemanticParity(draft, {
+        ...draft,
+        summary: {
+          ...draft.summary,
+          wowFact: {
+            en: draft.summary.wowFact!.en,
+            es: 'El nombre alude a vértebras con cámaras; su mordida era profunda y sugiere tendencias amplias, aunque no se ha confirmado ni está confirmado que fueran contenidos intestinales.',
+          },
+        },
+      })
+    ).not.toThrow();
+
+    expect(() =>
+      assertLocalizationSemanticParity(draft, {
+        ...draft,
+        summary: {
+          ...draft.summary,
+          wowFact: {
+            en: draft.summary.wowFact!.en,
+            es: 'Se ha confirmado definitivamente que eran contenidos intestinales.',
+          },
+        },
+      })
+    ).toThrow(LocalizationSemanticParityError);
+  });
 });

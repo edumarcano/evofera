@@ -1,0 +1,1286 @@
+{
+  "speciesSlug": "thescelosaurus-neglectus",
+  "binomialName": "Thescelosaurus neglectus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "ageRangeMa": [
+    83.6,
+    66
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      83.6,
+      66
+    ],
+    "primaryWindowMa": [
+      83.6,
+      66
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US",
+      "CA"
+    ],
+    "matchedFormations": [
+      "Hell Creek",
+      "Frenchman",
+      "Lance"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [83.6, 66] Ma overlaps target region [68, 66] Ma (countries=US,CA; formations=Hell Creek,Frenchman,Lance; paleocoords=28/28).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 28,
+    "paleoCoordTotalCount": 28,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 28,
+    "reasons": [
+      "Primary window [83.6, 66] Ma overlaps target region [68, 66] Ma (countries=US,CA; formations=Hell Creek,Frenchman,Lance; paleocoords=28/28)."
+    ]
+  },
+  "formations": [
+    "Hell Creek",
+    "Oldman",
+    "Dinosaur Park",
+    "Frenchman",
+    "Lance"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "457805",
+      "collectionNo": "45098",
+      "localityName": "Bowman, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.962,
+        45.949
+      ],
+      "paleoLonLat": [
+        -77.74,
+        52.46
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=457805&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "457812",
+      "collectionNo": "45099",
+      "localityName": "Bowman, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.962,
+        45.949
+      ],
+      "paleoLonLat": [
+        -77.74,
+        52.46
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=457812&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "457837",
+      "collectionNo": "14610",
+      "localityName": "Bowman, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.3,
+        46.1
+      ],
+      "paleoLonLat": [
+        -76.95,
+        52.47
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=457837&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "457860",
+      "collectionNo": "45102",
+      "localityName": "Bowman, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.754,
+        45.978
+      ],
+      "paleoLonLat": [
+        -77.5,
+        52.44
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=457860&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "457985",
+      "collectionNo": "45128",
+      "localityName": "Slope, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.94,
+        46.406
+      ],
+      "paleoLonLat": [
+        -77.49,
+        52.89
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=457985&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "458112",
+      "collectionNo": "45136",
+      "localityName": "Slope, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.964,
+        46.382
+      ],
+      "paleoLonLat": [
+        -77.53,
+        52.87
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=458112&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "458260",
+      "collectionNo": "45144",
+      "localityName": "Slope, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.898,
+        46.334
+      ],
+      "paleoLonLat": [
+        -77.48,
+        52.81
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=458260&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "459346",
+      "collectionNo": "45240",
+      "localityName": "Alberta, CA, Oldman",
+      "country": "CA",
+      "formation": "Oldman",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.512,
+        50.752
+      ],
+      "paleoLonLat": [
+        -75.79,
+        59.05
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=459346&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "459530",
+      "collectionNo": "45261",
+      "localityName": "Alberta, CA, Dinosaur Park",
+      "country": "CA",
+      "formation": "Dinosaur Park",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.458,
+        50.749
+      ],
+      "paleoLonLat": [
+        -75.73,
+        59.04
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=459530&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "459557",
+      "collectionNo": "45262",
+      "localityName": "Alberta, CA, Dinosaur Park",
+      "country": "CA",
+      "formation": "Dinosaur Park",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.51,
+        50.748
+      ],
+      "paleoLonLat": [
+        -75.79,
+        59.05
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=459557&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "459586",
+      "collectionNo": "45264",
+      "localityName": "Alberta, CA, Dinosaur Park",
+      "country": "CA",
+      "formation": "Dinosaur Park",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.502,
+        50.748
+      ],
+      "paleoLonLat": [
+        -75.78,
+        59.05
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=459586&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "460505",
+      "collectionNo": "45390",
+      "localityName": "Harding, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.946,
+        45.939
+      ],
+      "paleoLonLat": [
+        -77.73,
+        52.45
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=460505&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Pearson, T. Schaefer, K. R. Johnson, D. J. Nichols, and J. P. Hunter. 2002. Vertebrate biostratigraphy of the Hell Creek Formation in southwestern North Dakota and northwestern South Dakota.  In J. H. Hartman, J. R. Johnson, and D. J. Nichols (eds.), The Hell Creek Formation and the Cretaceous-Tertiary Boundary in the Northern Great Plains: An Integrated Continental Record of the End of the Cretaceous, Geological Society of America Special Paper 361:145-167"
+    },
+    {
+      "id": "463048",
+      "collectionNo": "45675",
+      "localityName": "Saskatchewan, CA, Frenchman",
+      "country": "CA",
+      "formation": "Frenchman",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.597,
+        49.036
+      ],
+      "paleoLonLat": [
+        -79.06,
+        55.94
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=463048&show=coords,loc,strat,ages,ref",
+      "notes": "C. M. Sternberg. 1924. Report on a collection of vertebrates from Wood Mountain, southern Saskatchewan, collected by C. M. Sternberg, 1921. Canada Department of Mines Geological Survey Bulletin (Geological Series) 38(43):27-28"
+    },
+    {
+      "id": "479486",
+      "collectionNo": "47794",
+      "localityName": "Alberta, CA, Oldman",
+      "country": "CA",
+      "formation": "Oldman",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.531,
+        50.755
+      ],
+      "paleoLonLat": [
+        -75.81,
+        59.06
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=479486&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "479513",
+      "collectionNo": "47795",
+      "localityName": "Alberta, CA, Oldman",
+      "country": "CA",
+      "formation": "Oldman",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.322,
+        50.829
+      ],
+      "paleoLonLat": [
+        -75.52,
+        59.08
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=479513&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "479626",
+      "collectionNo": "47809",
+      "localityName": "Alberta, CA, Oldman",
+      "country": "CA",
+      "formation": "Oldman",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.524,
+        50.765
+      ],
+      "paleoLonLat": [
+        -75.8,
+        59.07
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=479626&show=coords,loc,strat,ages,ref",
+      "notes": "D. B. Brinkman. 1990. Paleontology of the Judith River Formation (Campanian) of Dinosaur National Park, Alberta, Canada: evidence from vertebrate microfossil locality. Palaeogeography, Palaeoclimatology, Palaeoecology 78:37-54"
+    },
+    {
+      "id": "479744",
+      "collectionNo": "47816",
+      "localityName": "Alberta, CA, Dinosaur Park",
+      "country": "CA",
+      "formation": "Dinosaur Park",
+      "ageRangeMa": [
+        83.6,
+        72.2
+      ],
+      "coordinatesLonLat": [
+        -111.475,
+        50.75
+      ],
+      "paleoLonLat": [
+        -75.75,
+        59.04
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=479744&show=coords,loc,strat,ages,ref",
+      "notes": "D. A. Eberth, D. B. Brinkman, and P. A. Johnston. 1988. Bonebed 31. In D. A. Eberth (ed.), Palaeoecology of Upper Cretaceous Judith River Formation at Dinosaur Provincial Park, Alberta, Canada. Society of Vertebrate Paleontology 48th Annual Meeting, Field Trip \"B\" (October 12, 1988). Occasional Paper of theTyrrell Museum of Palaeontology 7:23-26"
+    },
+    {
+      "id": "486009",
+      "collectionNo": "48626",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "paleoLonLat": [
+        -79.62,
+        50.02
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=486009&show=coords,loc,strat,ages,ref",
+      "notes": "C. W. Gilmore. 1913. A new dinosaur from the Lance Formation of Wyoming. Smithsonian Miscellaneous Publications 61(5):1-5"
+    },
+    {
+      "id": "486012",
+      "collectionNo": "48629",
+      "localityName": "Valley, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.189,
+        47.94
+      ],
+      "paleoLonLat": [
+        -79.19,
+        54.81
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=486012&show=coords,loc,strat,ages,ref",
+      "notes": "P. M. Galton. 1974. Notes on Thescelosaurus, a conservative ornithopod dinosaur from the Upper Cretaceous of North America, with comments on ornithopod classification. Journal of Paleontology 48(5):1048-1067"
+    },
+    {
+      "id": "496309",
+      "collectionNo": "50084",
+      "localityName": "Butte, South Dakota, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.183,
+        44.998
+      ],
+      "paleoLonLat": [
+        -77.34,
+        51.39
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=496309&show=coords,loc,strat,ages,ref",
+      "notes": "C. W. Gilmore. 1915. Osteology of Thescelosaurus, an orthopodous dinosaur from the Lance Formation of Wyoming. Proceedings of the United States National Museum 49(2127):591-616"
+    },
+    {
+      "id": "496310",
+      "collectionNo": "50085",
+      "localityName": "Niobrara, Wyoming, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "paleoLonLat": [
+        -79.62,
+        50.02
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=496310&show=coords,loc,strat,ages,ref",
+      "notes": "C. W. Gilmore. 1913. A new dinosaur from the Lance Formation of Wyoming. Smithsonian Miscellaneous Publications 61(5):1-5"
+    },
+    {
+      "id": "529357",
+      "collectionNo": "54080",
+      "localityName": "Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.278,
+        47.812
+      ],
+      "paleoLonLat": [
+        -79.36,
+        54.71
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=529357&show=coords,loc,strat,ages,ref",
+      "notes": "P. M. Galton. 1974. Notes on Thescelosaurus, a conservative ornithopod dinosaur from the Upper Cretaceous of North America, with comments on ornithopod classification. Journal of Paleontology 48(5):1048-1067"
+    },
+    {
+      "id": "529358",
+      "collectionNo": "54081",
+      "localityName": "McCone, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.978,
+        47.683
+      ],
+      "paleoLonLat": [
+        -78.41,
+        54.53
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=529358&show=coords,loc,strat,ages,ref",
+      "notes": "P. M. Galton. 1974. Notes on Thescelosaurus, a conservative ornithopod dinosaur from the Upper Cretaceous of North America, with comments on ornithopod classification. Journal of Paleontology 48(5):1048-1067"
+    },
+    {
+      "id": "692636",
+      "collectionNo": "14674",
+      "localityName": "McCone, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.1,
+        47.8
+      ],
+      "paleoLonLat": [
+        -79.17,
+        54.66
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=692636&show=coords,loc,strat,ages,ref",
+      "notes": "C. Lupton, D. Gabriel, and R. M. West. 1980. Paleobiology and depositional setting of a Late Cretaceous vertebrate locality, Hell Creek Formation, McCone County, Montana. Contributions to Geology, University of Wyoming 18(2):117-126"
+    },
+    {
+      "id": "1123587",
+      "collectionNo": "142326",
+      "localityName": "Carter, Montana, US, Lance",
+      "country": "US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.192,
+        45.482
+      ],
+      "paleoLonLat": [
+        -78.21,
+        52.06
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1123587&show=coords,loc,strat,ages,ref",
+      "notes": "J. S. McIntosh. 1981. Annotated catalogue of the dinosaurs (Reptilia, Archosauria) in the collections of the Carnegie Museum of Natural History. Bulletin of Carnegie Museum of Natural History 18:1-67"
+    },
+    {
+      "id": "1409262",
+      "collectionNo": "14537",
+      "localityName": "Harding, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.1,
+        45.5
+      ],
+      "paleoLonLat": [
+        -77.02,
+        51.85
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1409262&show=coords,loc,strat,ages,ref",
+      "notes": "M. T. Greenwald. 1971. The Lower Vertebrates of the Hell Creek Formation, Harding County, South Dakota.. Rapid City: South Dakota School of Mines and Technoology."
+    },
+    {
+      "id": "1409292",
+      "collectionNo": "192251",
+      "localityName": "Harding, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.488,
+        45.644
+      ],
+      "paleoLonLat": [
+        -77.37,
+        52.07
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1409292&show=coords,loc,strat,ages,ref",
+      "notes": "M. T. Greenwald. 1971. The Lower Vertebrates of the Hell Creek Formation, Harding County, South Dakota.. Rapid City: South Dakota School of Mines and Technoology."
+    },
+    {
+      "id": "1588499",
+      "collectionNo": "224484",
+      "localityName": "Butte, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.189,
+        45
+      ],
+      "paleoLonLat": [
+        -77.35,
+        51.39
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1588499&show=coords,loc,strat,ages,ref",
+      "notes": "W. W. Stein. 2021. The paleontology, geology and taphonomy of the Tooth Draw Deposit; Hell Creek Formation (Maastrictian), Butte County, South Dakota. The Journal of Paleontological Sciences JPS.C.21:0001:1-108"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "18697",
+      "catalogNumber": "USNM 7757",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18697&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18697&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna, holotype"
+    },
+    {
+      "specimenId": "18698",
+      "catalogNumber": "USNM 7757",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18698&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18698&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius, holotype"
+    },
+    {
+      "specimenId": "18699",
+      "catalogNumber": "USNM 7757",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18699&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18699&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur, holotype"
+    },
+    {
+      "specimenId": "18700",
+      "catalogNumber": "USNM 7757",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18700&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18700&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, holotype"
+    },
+    {
+      "specimenId": "18701",
+      "catalogNumber": "USNM 7757",
+      "repository": null,
+      "locality": "Wyoming, US",
+      "formation": "Lance",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18701&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18701&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula, holotype"
+    },
+    {
+      "specimenId": "18702",
+      "catalogNumber": "AMNH 5031",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.978,
+        47.683
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18702&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18702&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus"
+    },
+    {
+      "specimenId": "18703",
+      "catalogNumber": "AMNH 5031",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.978,
+        47.683
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18703&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18703&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia"
+    },
+    {
+      "specimenId": "18704",
+      "catalogNumber": "AMNH 5034",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.278,
+        47.812
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18704&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18704&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus"
+    },
+    {
+      "specimenId": "18705",
+      "catalogNumber": "AMNH 5034",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.278,
+        47.812
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18705&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18705&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna"
+    },
+    {
+      "specimenId": "18706",
+      "catalogNumber": "AMNH 5034",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -106.278,
+        47.812
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18706&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18706&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius"
+    },
+    {
+      "specimenId": "87658",
+      "catalogNumber": "AMNH 5031",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.978,
+        47.683
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=87658&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=87658&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "scapula"
+    },
+    {
+      "specimenId": "87659",
+      "catalogNumber": "AMNH 5031",
+      "repository": null,
+      "locality": "Montana, US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -105.978,
+        47.683
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=87659&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=87659&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "coracoid"
+    }
+  ],
+  "sources": [
+    {
+      "id": "a-new-basal-ornithopod-dinosaur-frenchman-formation-saskatchewan",
+      "title": "A new basal ornithopod dinosaur (Frenchman Formation, Saskatchewan, Canada), and implications for late Maastrichtian ornithischian diversity in North America",
+      "url": "https://doi.org/10.1111/j.1096-3642.2011.00735.x",
+      "doi": "10.1111/j.1096-3642.2011.00735.x",
+      "year": 2011,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1464,
+      "excerpt": "A small, articulated basal ornithopod skeleton from the Frenchman Formation (late Maastrichtian) of Saskatchewan (RSM P 1225.1), previously referred to the taxon Thescelosaurus, differs from both recognized species of this taxon (Thescelosaurus neglectus and Thescelosaurus garbanii). The differences are taxonomically informative and we recognize this specimen as the holotype of a new species, Thescelosaurus assiniboiensis sp. nov., diagnosed by the presence of two autapomorphies, and displaying plesiomorphic traits more similar to those of Parksosaurus, than to those of the other Thescelosaurus species. The Frenchman Formation also harbours an intriguing faunal assemblage in which Thescelosaurus represents one of the most abundant dinosaur taxa, and preserves a relatively high proportion of small (putatively juvenile and subadult) specimens of many dinosaur taxa. Further work that increases the faunal sample from this formation, and that permits quantitative comparisons with contemporary formations, will determine whether or not these differences are well supported, and will determine their ultimate palaeobiological significance. Identification of a third species of Thescelosaurus from the late Maastrichtian of North America suggests that this taxon was more diverse than previously recognized, and shows an increase in diversity from the Campanian through the late Maastrichtian, contrasting the trends seen in most other ornithischian clades."
+    },
+    {
+      "id": "neuroanatomy-of-the-late-cretaceous-thescelosaurus-neglectus-neo",
+      "title": "Neuroanatomy of the late Cretaceous Thescelosaurus neglectus (Neornithischia: Thescelosauridae) reveals novel ecological specialisations within Dinosauria",
+      "url": "https://doi.org/10.1038/s41598-023-45658-3",
+      "doi": "10.1038/s41598-023-45658-3",
+      "year": 2023,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 58838,
+      "excerpt": "[chars 0–496] Introduction Reconstructing the ecology and behaviour of fossil taxa relies upon multiple lines of evidence and inference 1 including paleoneurology, the study of the brain and other nervous tissues of extinct animals 2 , 3 . The neurology of extinct taxa can be investigated through study of endocasts taken from the internal surfaces of the cranial vault 2 , 3 , representing the surface of the dural envelope, providing information on the size and structure of the brain and its major regions,\n...\n[chars 1576–2025] are more sparsely sampled across the remainder of Ornithischia. Here, we present a three-dimensional endocranial reconstruction based upon CT-scanning of the skull of NCSM 15728 (‘Willo’), a specimen of the latest-Cretaceous 27 neornithischian Thescelosaurus neglectus (Gilmore 28 ). CT-scanning and virtual segmentation carry many advantages over classical techniques in palaeoneurology, allowing extraction of fine-scale information 29 and virtual\n...\n[chars 2026–2475] restoration of deformed braincases 30 . Although known for over a century from multiple specimens encompassing most of the skeleton 31 , the biology and ecology of Thesceosaurus remain enigmatic. It is unusual in both its large size 27 and robust proportions 32 , 33 relative to phylogenetically proximate taxa, and assessments of its locomotory behaviour have ranged from an agile and cursorial 34 through graviportal 33 , 35 – 37 biped, or even as\n...\n[chars 16205–16654] the clade (short cochlear duct 62 , expansive dural peak 49 , 70 ) (see Supplementary Information). The endocast of T...."
+    },
+    {
+      "id": "the-cranial-anatomy-of-the-neornithischian-dinosaur-thescelosaur",
+      "title": "The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus",
+      "url": "https://doi.org/10.7717/peerj.669",
+      "doi": "10.7717/peerj.669",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–493] Introduction Thescelosaurus neglectus is a relatively large-bodied ‘hypsilophodontid’ taxon (adult size >4 m: Fisher et al., 2000 ) known only from the late Maastrichtian of North America ( Norman et al., 2004 ; Boyd et al., 2009 ). The holotype (USNM 7757) and paratype (USNM 7758) were each collected from sediments of the Lance Formation exposed in Niobrara County, Wyoming ( Gilmore, 1913 ). While the holotype consists of a relatively complete postcranial skeleton, the paratype is highly\n...\n[chars 678–1126] and other specimens was published by Gilmore in 1915 and although the anatomy of nearly the entire postcranial skeleton was described, no portion of the skull was recognized at that time ( Gilmore, 1915 ). The cranial anatomy of T. neglectus was completely unknown until 1974 when Thescelosaurus edmontonensis (holotype = CMN 8537) from the Scollard Formation of Alberta, Canada was subjectively synonymized with T. neglectus ( Galton, 1974b ). The\n...\n[chars 1127–1576] holotype and only specimen of T. edmontonensis includes the frontals, parietal, left postorbital, right prootic, supraoccipital, fused left opisthotic/exoccipital, and an articulated left lower jaw missing the coronoid and predentary ( Boyd et al., 2009 : Fig. 2). At the same time, an isolated, toothless dentary (AMNH 5052) from the Hell Creek Formation of Montana was referred to T. neglectus based on its similarity to that of CMN 8537 ( Galton,\n...\n[chars 2033–2476] Formation of Saskatchewan, Canada that preserves a partial skull, including a relatively complete braincase ( Galton, 1989 )...."
+    },
+    {
+      "id": "taxonomic-revison-of-the-basal-neornithischian-taxa-thescelosaur",
+      "title": "Taxonomic revison of the basal neornithischian taxa Thescelosaurus and Bugenasaura",
+      "url": "https://doi.org/10.1671/039.029.0328",
+      "doi": "10.1671/039.029.0328",
+      "year": 2009,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1781,
+      "excerpt": "Considerable controversy surrounds the taxonomy and phylogenetic relationships of Maastrichtian basal neornithischian taxa from North America. Discovery of previously unrecognized cranial material from the paratype specimen of Thescelosaurus neglectus (USNM 7758), along with the examination of two new specimens that preserve nearly complete skulls and mandibles, allows for reevaluation of specimens previously referred to Thescelosaurus that preserve cranial material, including the holotypes of Bugenasaura infernalis (SDSM 7210) and Parksosaurus warreni (ROM 804). A phylogenetic analysis was conducted that included as terminals the holotypes of B. infernalis and P. warreni, the type series of T. neglectus, and six specimens previously referred to Thescelosaurus. This analysis is the first to recover a clade containing all basal neornithischian taxa from the Cretaceous of North America, within which P. warreni is recovered as the sister taxon to a Thescelosaurus clade whose monophyly is supported by five cranial autapomorphies. The results of this analysis support: (1) the synonymization of Bugenasaura with Thescelosaurus; (2) the removal of ROM 804 from Thescelosaurus; and (3) the validity of Thescelosaurus garbanii and its referral to Thescelosaurus despite its fragmentary nature. Currently, Parksosaurus and Thescelosaurus are the only basal neor-nithischian taxa definitively known from Maastrichtian age sediments of North America, while other basal neornithischian taxa proposed to demonstrate fossorial behavior (i.e., Orodromeus, Oryctodromeus, and Zephyrosaurus) are kn..."
+    },
+    {
+      "id": "a-new-basal-iguanodontian-dinosauria-ornithischia-from-the-upper",
+      "title": "A new basal iguanodontian (Dinosauria, Ornithischia) from the Upper Cretaceous of Patagonia",
+      "url": "https://biblat.unam.mx/es/revista/ameghiniana/articulo/a-new-basal-iguanodontian-dinosauria-ornithischia-from-the-upper-cretaceous-of-patagonia",
+      "year": 2004,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 2000,
+      "excerpt": "We report the discovery of an almost complete skeleton of a new iguanodontian dinosaur, Talenkauen santacrucensis n. gen. et sp., from Maastrichtiano rocks of southwestern Patagonia. Talenkauen is odd in the presence of plate-like structures on both sides of the thorax, which are better interpreted as uncinate processes than dermal armor. Talenkauen and the also Maastrichtian Thescelosaurus neglectus Gilmore from North America, represent the only two ornithischians in which this peculiar feature is currently known. Some derived features unite Talenkauen with other Gondwanan ornithopods, but all the evidence does not offer enough support for an iguanodontian clade endemic from the Southern Hemisphere. Small- to medium-sized ornithischians appear to have been the dominant plant-eating dinosaurs in Antarctica and Australia during the Cretaceous, in contrast with the outstanding abundance of medium sized to giant sauropods in central Gondwana (e.g., South America, Africa, India). Resumen. UN NUEVO IGUANODONTE BASAL (DINOSAURIA, ORNITHISCHIA) DEL CRETACICO SUPERIOR DE LA PATAGONIA. Se reporta el descubrimiento de un esqueleto casi completo de un nuevo dinosaurio iguanodonte, Talenkauen santacrucensis n. gen. et sp., de rocas de edad Maastrichtiano del sudoeste de Patagonia. Talenkauen posee placas en ambos lados del torax, las cuales son interpretadas como procesos uncinados en lugar de armadura dermica. Talenkauen y Thescelosaurus neglectus (Maastrichtiano, America del Norte), son los unicos dos ornitisquios en los que se conoce esta peculiar caracteristica. Algunos caracter..."
+    },
+    {
+      "id": "the-species-of-the-basal-hypsilophodontid-dinosaur-thescelosauru",
+      "title": "The species of the basal hypsilophodontid dinosaur Thescelosaurus Gilmore (Ornithischia: Ornithopoda) from the Late Cretaceous of North America",
+      "url": "https://doi.org/10.1127/njgpa/198/1995/297",
+      "doi": "10.1127/njgpa/198/1995/297",
+      "year": 1995,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 612,
+      "excerpt": "Thescelosaurus neglectus Gilmore, 1913 is the only valid species with T. edmontonensis Sternberg, 1940 as a junior synonym. Thescelosaurus warreni Parks, 1926 is the type species of Parksosaurus Sternberg, 1937. The skull of ?Thescelosaurus sp. of Morris, 1976 is the holotype of the hypsilophodontid Bugenasaura infernalis n. g., n. sp., and the hindlimb of ?Thescelosaurus garbanii Morris, 1976 is tentatively referred to this taxon. Thescelosaurus is restricted to the late Maastrichtian. Supposed teeth of this genus from the late Campanian of Montana are referred to the hypsilophodontid Orodromeus makelai."
+    },
+    {
+      "id": "systematics-of-hypsilophodontidae-and-basal-iguanodontia-dinosau",
+      "title": "Systematics of hypsilophodontidae and basal Iguanodontia (dinosauria: Ornithopoda)",
+      "url": "https://doi.org/10.1080/10292389209380426",
+      "doi": "10.1080/10292389209380426",
+      "year": 1992,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1377,
+      "excerpt": "The phylogenetic relationships of species attributed to the ornithopod family Hypsilophodontidae are evaluated using morphological characters from the skull, dentition, and postcranium. Based on our analyses, Hypsilophodontidae constitutes a monophyletic taxon that comprises the sister taxon to Iguanodontia, together forming Euornithopoda. Three clades within the family are consistently demonstrated: Zephyrosaurus schaff+Orodromeus makelai, Parksosaurus warreni+Hypsilophodon foxii and Yandusaurus hongheensis+Othnielia rex. Thescelosaurus neglectus is the sister taxon to these six genera and constitutes the basal hypsilophodontid. Tenontosaurus tilletti is the basal member of Iguanodontia, with species of Dryosaurus and Camptosaurus as higher taxa within the clade. To understand the effects missing data may have on tree topology, tree length, and consistency indices, poorly represented characters were secondarily removed from the character matrix. In these analyses, all relationships remain stable, but tree length and consistency index decrease with increasingly more complete culled data sets. An average of 42.5 million years is accumulated as minimal divergence time for the hypsilophodontid and basal iguanodontian relationships described here. These figures underscore the large amount of hypsilophodontid evolution yet unaccounted for in the fossil record."
+    },
+    {
+      "id": "qualitative-and-quantitative-assessment-of-dental-differences-be",
+      "title": "QUALITATIVE AND QUANTITATIVE ASSESSMENT OF DENTAL DIFFERENCES BETWEEN STEGOCERAS VALIDUM (ORNITHISCHIA: PACHYCEPHALOSAURIDAE) AND THESCELOSAURUS NEGLECTUS (ORNITHISCHIA: THESCELOSAURIDAE) WITH IMPLICATIONS FOR PALEOECOLOGY AND IDENTIFICATION OF TEETH FROM MICROSITES",
+      "url": "https://doi.org/10.1130/abs/2020am-356848",
+      "doi": "10.1130/abs/2020am-356848",
+      "year": 2020,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 2000,
+      "excerpt": "Small herbivorous dinosaurs of the clades Pachycephalosauridae and Thescelosauridae occur in multiple Cretaceous formations in North America, their coexistence likely made possible by differences in feeding style. While fossils of these gracile taxa are generally rare, isolated pachycephalosaur and thescelosaur teeth are common at microfossil sites, though easily misidentified. We use qualitative features and 15 linear measurements to compare dentitions of the pachycephalosaur Stegoceras validum and the thescelosaur Thescelosaurus neglectus, based on teeth preserved in identifiable skeletons. S. validum and T. neglectus possess heterodont dentitions with bulbous premaxillary teeth, broad maxillary teeth and triangular dentary teeth. Principal component (PC) analysis of the measurements shows that PC 1 and PC 2 account for 41% and 18% of the total variation, respectively. T. neglectus premaxillary, maxillary, and dentary crowns cluster separately on the PC plot, whereas all S. validum crowns cluster closely and overlap with the dentary crowns of T. neglectus. Linear discriminant function analysis shows little overlap between S. validum and T. neglectus. These results indicate strong heterodonty among the premaxilla, maxilla and dentary of T. neglectus contrasting with more morphometrically uniform teeth in S. validum that resemble those on the dentary of T. neglectus. Differences in feeding mode between the taxa can at least partly explain the discrepancies between their teeth in size, shape and the occurrence of qualitative characters. The high level of heterodonty in T...."
+    },
+    {
+      "id": "thescelosaur-right-exoccipital",
+      "title": "Thescelosaur right exoccipital",
+      "url": "https://doi.org/10.5281/zenodo.10351934",
+      "doi": "10.5281/zenodo.10351934",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 141,
+      "excerpt": "Right exocippital of a thescelosaurus neglectus, latest cretaceous (Hell Creek formation) near Marmarth, ND Source: Objaverse 1.0 / Sketchfab"
+    },
+    {
+      "id": "thescelosaur-ungual",
+      "title": "Thescelosaur ungual",
+      "url": "https://doi.org/10.5281/zenodo.10340722",
+      "doi": "10.5281/zenodo.10340722",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 130,
+      "excerpt": "Ungual of a thescelosaurus neglectus, latest cretaceous (Hell Creek formation) near Marmarth, ND Source: Objaverse 1.0 / Sketchfab"
+    },
+    {
+      "id": "thescelosaur-left-exoccipital",
+      "title": "Thescelosaur left exoccipital",
+      "url": "https://doi.org/10.5281/zenodo.10336127",
+      "doi": "10.5281/zenodo.10336127",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 140,
+      "excerpt": "Left exocippital of a thescelosaurus neglectus, latest cretaceous (Hell Creek formation) near Marmarth, ND Source: Objaverse 1.0 / Sketchfab"
+    },
+    {
+      "id": "peer-review-2-of-the-cranial-anatomy-of-the-neornithischian-dino",
+      "title": "Peer Review #2 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"",
+      "url": "https://doi.org/10.7287/peerj.669v0.1/reviews/2",
+      "doi": "10.7287/peerj.669v0.1/reviews/2",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (PeerJ, 2014): Peer Review #2 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"."
+    },
+    {
+      "id": "peer-review-1-of-the-cranial-anatomy-of-the-neornithischian-dino",
+      "title": "Peer Review #1 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"",
+      "url": "https://doi.org/10.7287/peerj.669v0.1/reviews/1",
+      "doi": "10.7287/peerj.669v0.1/reviews/1",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (PeerJ, 2014): Peer Review #1 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"."
+    },
+    {
+      "id": "peer-review-3-of-the-cranial-anatomy-of-the-neornithischian-dino",
+      "title": "Peer Review #3 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"",
+      "url": "https://doi.org/10.7287/peerj.669v0.1/reviews/3",
+      "doi": "10.7287/peerj.669v0.1/reviews/3",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "paywalled",
+      "contentSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (PeerJ, 2014): Peer Review #3 of \"The cranial anatomy of the neornithischian dinosaur Thescelosaurus neglectus (v0.1)\"."
+    },
+    {
+      "id": "dental-assessment-of-stegoceras-validum-ornithischia-pachycephal",
+      "title": "Dental assessment of Stegoceras validum (Ornithischia: Pachycephalosauridae) and Thescelosaurus neglectus (Ornithischia: Thescelosauridae): paleoecological inferences",
+      "url": "https://doi.org/10.1016/j.cretres.2021.105058",
+      "doi": "10.1016/j.cretres.2021.105058",
+      "year": 2022,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "paywalled",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Cretaceous Research, 2022): Dental assessment of Stegoceras validum (Ornithischia: Pachycephalosauridae) and Thescelosaurus neglectus (Ornithischia: Thescelosauridae): paleoecological inferences."
+    },
+    {
+      "id": "cranial-anatomy-palaeoneurology-palaeobiology-and-stratigraphic-",
+      "title": "Cranial anatomy, palaeoneurology, palaeobiology and stratigraphic age of the large-bodied ornithopod, &lt;i&gt;Muttaburrasaurus langdoni&lt;/i&gt; Bartholomai and Molnar, 1981, from the mid-Cretaceous of Australia.",
+      "url": "https://europepmc.org/article/PMC/PMC13070326",
+      "doi": "10.7717/peerj.20794",
+      "year": 2026,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–498] Introduction The holotype of the large-bodied ornithopod dinosaur, Muttaburrasaurus langdoni Bartholomai & Molnar, 1981 , from the mid-Cretaceous of Australia, is among the most skeletally complete ornithopods from Gondwana and is the fossil emblem of the state of Queensland. The holotype (QMF6140) was discovered in 1963 near the central western Queensland township of Muttaburra (Iningai Country) by local grazier Doug Langdon ( Fig. 1A ). Soon after its discovery, the specimen was collected by\n...\n[chars 2928–3374] conformably underlies the Mackunda Formation. These specimens include a partial skull with a partial postcranial skeleton ( QMF14921 ); known as the ‘Dunluce’ specimen) and a dentary fragment ( QMF12541 ; known as the ‘Iona’ specimen) from another partial skeleton ( Molnar, 1995 ; Molnar, 1996 ). The remaining material of this latter specimen is in a private collection and is unavailable for study. Three isolated teeth ( AMF81865 , QMF14420 ,\n...\n[chars 9011–9454] cranium has inhibited accurate cranial comparisons with other ornithischians and the acquisition of much needed cranial phylogenetic data to better analyse the ancestral affiliations of the taxon. As work on other dinosaurs has shown, the behaviour and palaeoecology of Muttaburrasaurus will be better informed from an understanding of the neural endocast (regions of the brain and inner ear canals), greater understanding of the dentition and\n...\n[chars 9904–10352] that were not previously published. With the aid of CT, we extensively revise the cranial osteology of the Muttaburrasaurus la..."
+    },
+    {
+      "id": "lt-i-gt-enigmacursor-mollyborthwickae-lt-i-gt-a-neornithischian-",
+      "title": "&lt;i&gt;Enigmacursor mollyborthwickae&lt;/i&gt;, a neornithischian dinosaur from the Upper Jurassic Morrison Formation of the western USA.",
+      "url": "https://europepmc.org/article/PMC/PMC12188093",
+      "doi": "10.1098/rsos.242195",
+      "year": 2025,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 3–494] Introduction The Morrison Formation of western North America (Upper Jurassic: Kimmeridgian–Tithonian) has yielded a diverse, globally important fauna of non-avian dinosaurs (e.g. [ 1 , 2 ]). Although many Morrison Formation taxa are well known and have been intensively studied, some remain relatively obscure and have not been subjected to detailed scrutiny. Perhaps the most neglected group is composed of the small-bodied, bipedal ornithischian dinosaurs (see reviews in [ 3 , 4 ]). First\n...\n[chars 1357–1799] of Morrison small ornithischians are problematic, some of the other material collected from the formation has more promise for understanding the anatomy, taxonomy and diversity of these taxa. These include associated or articulated skeletons that consist of substantial portions of the postcranium and, rarely, cranial remains. The first to be mentioned was an articulated postcranial skeleton lacking skull from Emery County, Utah, which was\n...\n[chars 6528–6973] small-bodied ornithischians from the Morrison Formation; cursor , from the Latin for ‘runner’, in reference to the cursorial morphology of the elongated hind limb and pes. The species name honours Molly Borthwick, whose generous donation allowed the NHMUK to acquire the specimen. Holotype —NHMUK PV R 39000, a partial skeleton that includes three teeth, three cervical, 11 dorsal, two dorsosacral and five caudal vertebrae, 10 dorsal ribs, five\n...\n[chars 6984–7433] right sternum, both scapulae, both humeri, both radii, both ulnae, three metacarpals, left ilium, right ischium, right pubis, both femor..."
+    },
+    {
+      "id": "skull-morphology-and-histology-indicate-the-presence-of-an-unexp",
+      "title": "Skull morphology and histology indicate the presence of an unexpected buccal soft tissue structure in dinosaurs.",
+      "url": "https://europepmc.org/article/PMC/PMC12397203",
+      "doi": "10.1111/joa.14242",
+      "year": 2025,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 84139,
+      "excerpt": "[chars 2–502] INTRODUCTION With few exceptions (e.g. Brown, 1916 ; Kellner, 1996 ; Zheng et al., 2021 ), non‐bony connective tissue is not preserved in the dinosaur fossil record. This presents a limitation for studies in areas such as functional morphology and behaviour, which require prior anatomical information on these types of tissues (Witmer, 1995 ). To inform such studies, dinosaur muscles and ligaments are often reconstructed based on osteological structures that are hypothesised to be homologous with\n...\n[chars 28803–29248] of Euoplocephalus tutus (mirrored). (d–f) Thescelosaurus neglectus (mirrored); (g–i) Centrosaurus apertus (mirrored); (j–l) Stegoceras validum ; (m–o) Maiasaura peeblesorum (mirrored); (p) full view and close‐up of hadrosaurid jugal UALVP 54667. An, angular; d, dentary; j, jugal; qj, quadratojugal; sa, surangular; sp, splenial. In early branching thyreophorans, there is a distinct dorsally projecting ridge running anteroposteriorly along the\n...\n[chars 36460–36906] quarry Iguanodon specimens. In some hadrosaurids, the striations on the lateral surface are concentrated on the sulcate posteroventral margin of the flange (similar to T. neglectus ). In hadrosaurids, rugosities and striations are more abundant on the medial surface of the jugal flange than on the lateral surface; medial textures are unreported in other ornithopods. In some hadrosaurids (e.g. M. peeblesorum ROM 44770, Figure 6n ), small spurs\n...\n[chars 46127–46575] surface of the jugal and extends from the mid‐orbit region to the region ventral to the postorbital contact. Immature..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-thescelosaurus-bw3-jpg",
+      "title": "File:Thescelosaurus BW3.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Thescelosaurus_BW3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Nobu Tamura ( http://spinops.blogspot.com ); revised by FunkMonk, ArthurWeasley~commonswiki",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_BW3.jpg"
+    },
+    {
+      "id": "wikimedia-file-thescelosaurus-neglectus-usnm-7758-jpg",
+      "title": "File:Thescelosaurus neglectus USNM 7758.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Thescelosaurus_neglectus_USNM_7758.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Michael Brett-Surman; revised by IJReid",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_neglectus_USNM_7758.jpg"
+    },
+    {
+      "id": "wikimedia-file-thescelosaurus-neglectus-usnm-7758-cervical-jpg",
+      "title": "File:Thescelosaurus neglectus USNM 7758 cervical.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Thescelosaurus_neglectus_USNM_7758_cervical.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Michael Brett-Surman; revised by IJReid",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_neglectus_USNM_7758_cervical.jpg"
+    },
+    {
+      "id": "wikimedia-file-thescelosaurus-neglectus-usnm-7758-pes-jpg",
+      "title": "File:Thescelosaurus neglectus USNM 7758 pes.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Thescelosaurus_neglectus_USNM_7758_pes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Michael Brett-Surman; revised by IJReid",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_neglectus_USNM_7758_pes.jpg"
+    },
+    {
+      "id": "wikimedia-file-thescelosaurus-neglectus-usnm-7757-display-tif",
+      "title": "File:Thescelosaurus neglectus USNM 7757 display.tif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Thescelosaurus_neglectus_USNM_7757_display.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Smithsonian Institution Archives; revised by IJReid",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_neglectus_USNM_7757_display.tif"
+    },
+    {
+      "id": "phylopic-thescelosaurus-neglectus",
+      "title": "Thescelosaurus neglectus",
+      "url": "https://images.phylopic.org/images/b7879e57-baca-4cd2-83c5-e85e8971a85f/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Caleb M. Brown",
+      "license": "CC BY-SA",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/b7879e57-baca-4cd2-83c5-e85e8971a85f"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 1
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T21:38:45.253Z"
+}
