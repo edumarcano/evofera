@@ -1,0 +1,396 @@
+{
+  "speciesSlug": "thescelosaurus-neglectus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "doi-10-7717-peerj-669",
+      "url": "https://doi.org/10.7717/peerj.669",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied excerpts and additional indexed passages from the published article covering dentition, specimen preservation and localities."
+    },
+    {
+      "sourceId": "doi-10-1038-s41598-023-45658-3",
+      "url": "https://doi.org/10.1038/s41598-023-45658-3",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied excerpts and additional indexed article passages covering sensory estimates, skeletal adaptations and limitations of the fossorial hypothesis."
+    },
+    {
+      "sourceId": "doi-10-1671-039-029-0328",
+      "url": "https://doi.org/10.1671/039.029.0328",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly documents newly recognized cranial material in USNM 7758. Other specimen details are independently supported by Boyd 2014."
+    },
+    {
+      "sourceId": "doi-10-1130-abs-2020am-356848",
+      "url": "https://doi.org/10.1130/abs/2020am-356848",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The retrieved conference abstract explicitly supports the herbivore classification, associated dentitions, crown shapes and comparative heterodonty. Dietary exclusivity is not established."
+    },
+    {
+      "sourceId": "paleobiology-database-specimen-18697",
+      "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18697&show=coords,loc,strat,ages,ref,attr",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The supplied primary JSON record confirms the Lance Formation, Wyoming, the broader Maastrichtian interval and modern coordinates."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Inspected the supplied independent PBDB aggregation, including repeated element records for USNM 7757 and older taxonomic assignments."
+    },
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, specimen leads, DOI checks and provenance precheck. The automated precheck was not treated as independent scientific confirmation."
+    },
+    {
+      "sourceId": "counter-oa-the-cranial-anatomy-of-the-neornithischian-dinosaur-t",
+      "url": "https://doi.org/10.7717/peerj.669",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate of Boyd 2014. It corroborates the late Maastrichtian restriction and type-series history without providing independent replication."
+    },
+    {
+      "sourceId": "counter-oa-peer-review-3-of-the-cranial-anatomy-of-the-neornithi",
+      "url": "https://doi.org/10.7287/peerj.669v0.1/reviews/3",
+      "accessStatus": "metadata_only",
+      "retrievedContentLevel": "metadata_only",
+      "inspected": true,
+      "note": "Only bibliographic metadata was supplied. No substantive objection can be established from this record."
+    },
+    {
+      "sourceId": "counter-epmc-neuroanatomy-of-the-late-cretaceous-thescelosaurus-",
+      "url": "https://europepmc.org/article/PMC/PMC10628235",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Duplicate retrieval of Button and Zanno 2023. Its stated limitations support retaining uncertainty about digging behavior."
+    },
+    {
+      "sourceId": "wikimedia-file-thescelosaurus-bw3-jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_BW3.jpg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Commons identifies the illustrated species as Thescelosaurus neglectus and provides CC BY 2.5 licensing and revision history."
+    },
+    {
+      "sourceId": "phylopic-thescelosaurus-neglectus",
+      "url": "https://www.phylopic.org/images/b7879e57-baca-4cd2-83c5-e85e8971a85f",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "PhyloPic confirms the species, Caleb M. Brown attribution and CC BY-SA 3.0 license."
+    }
+  ],
+  "inspectedSourceIds": [
+    "doi-10-7717-peerj-669",
+    "doi-10-1038-s41598-023-45658-3",
+    "doi-10-1671-039-029-0328",
+    "doi-10-1130-abs-2020am-356848",
+    "paleobiology-database-specimen-18697",
+    "pbdb-independent",
+    "verify-retrieval-summary",
+    "counter-oa-the-cranial-anatomy-of-the-neornithischian-dinosaur-t",
+    "counter-oa-peer-review-3-of-the-cranial-anatomy-of-the-neornithi",
+    "counter-epmc-neuroanatomy-of-the-late-cretaceous-thescelosaurus-",
+    "wikimedia-file-thescelosaurus-bw3-jpg",
+    "phylopic-thescelosaurus-neglectus"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1038-s41598-023-45658-3",
+        "doi-10-1130-abs-2020am-356848",
+        "pbdb-independent"
+      ],
+      "notes": "The anatomy, adult length exceeding four metres, herbivory inference, reconstructed sensory performance and tentative digging hypothesis are supported. The late Maastrichtian occurrence overlaps the regional 68–66 Ma window. The draft correctly distinguishes that window from the 70 Ma map slice."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The paper reports approximately 3% of reconstructed endocast volume for the olfactory bulbs. This is appropriately classified as a reconstruction."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The comparative regression reports the largest positive size-adjusted olfactory residual among sampled taxa. Enhanced smell is a reasonable inference, with detection thresholds and particular behaviors unresolved."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The published cochlear analysis supports a relatively short duct and the estimated 296–2,150 Hz best-hearing band."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The paper explicitly compares reduced high-frequency sensitivity with Dysalotosaurus and discusses the absence of enhanced low-frequency sensitivity characteristic of sampled lambeosaurines."
+    },
+    {
+      "claimPath": "story.chapters[1].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "Both numerical bands match the published comparison. The widget appropriately distinguishes estimated best sensitivity from absolute audibility limits."
+    },
+    {
+      "claimPath": "story.chapters[1].items[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The upper estimate of 2.15 kHz and comparatively narrower band are supported."
+    },
+    {
+      "claimPath": "story.chapters[1].items[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The reported Dysalotosaurus comparison extends to approximately 3.85 kHz and spans a broader frequency interval."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669"
+      ],
+      "notes": "Boyd documents six teeth in each premaxilla. The mature-material qualification appropriately limits generalization across growth stages."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669"
+      ],
+      "notes": "Boyd proposes an ontogenetic increase in premaxillary tooth number and relates unusually high tooth counts to skull elongation. Both remain interpretive proposals."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2020am-356848",
+        "doi-10-7717-peerj-669"
+      ],
+      "notes": "The retrieved abstract explicitly describes all three crown morphologies in teeth associated with identifiable skeletons. Its accessible text is sufficient for this claim."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2020am-356848",
+        "doi-10-7717-peerj-669"
+      ],
+      "notes": "Herbivory and pronounced dental differentiation are supported by the accessible abstract. Functional differentiation is a plausible inference. The draft appropriately leaves dietary composition and exclusivity unresolved."
+    },
+    {
+      "claimPath": "story.chapters[2].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669"
+      ],
+      "notes": "Boyd describes the first root as directed posteriorly at approximately 45 degrees relative to the premaxillary body’s long axis. The more posterior roots have different orientations. Naming the premaxilla would improve anatomical precision."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3",
+        "doi-10-7717-peerj-669"
+      ],
+      "notes": "The cited osteological discussion documents forelimb robustness, scapular expansion and partial premaxillary fusion. Their possible digging function remains inferential."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The combined sensory and skeletal evidence supports a possible semifossorial ecology. The authors acknowledge alternative explanations, including inheritance of ancestral traits."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The authors explicitly identify missing corroborating tunnel and trace evidence as a limitation. Burrow construction by this species remains unresolved."
+    },
+    {
+      "claimPath": "story.chapters[3].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The study documents Oryctodromeus individuals preserved within burrows. The widget correctly confines direct evidence to the relative and distinguishes the unresolved behavior of Thescelosaurus."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1671-039-029-0328"
+      ],
+      "notes": "Boyd 2014 confirms the type designation, collection year, formation and skeletal completeness. The accessible 2009 abstract explicitly confirms recognition of cranial remains in the paratype."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "Boyd describes the exceptionally complete three-dimensional skull, missing part of the left quadratojugal, and the associated skeleton. The later neuroanatomical study also accepts the species referral."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "notes": "The CT reconstruction and segmentation methods support the endocast and inner-ear models. The qualification concerning the dural envelope and surrounding tissues is scientifically appropriate."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "paleobiology-database-specimen-18697",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "notes": "USNM 7757 is the Lance Formation holotype from Doegie Creek, Niobrara County, Wyoming. PBDB coordinates [-104.570831,43.272221] correctly round to [-104.571,43.272]. The pbdb_verified basis and conservative county precision are appropriate. Five element records represent the same catalogued individual. Its broader 72.2–66 Ma database interval overlaps the regional window."
+    },
+    {
+      "claimPath": "specimens[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1671-039-029-0328",
+        "pbdb-independent"
+      ],
+      "notes": "USNM 7758 is the fragmentary paratype collected in 1889 at Lance Creek, Niobrara County, Wyoming, in the Lance Formation. Its cranial remains are documented. Unavailable coordinate provenance and unmapped status are appropriate because the supplied PBDB leads provide no independent point for this individual."
+    },
+    {
+      "claimPath": "specimens[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1038-s41598-023-45658-3",
+        "pbdb-independent"
+      ],
+      "notes": "NCSM 15728 is supported as an adult from the Hell Creek Formation of Harding County, South Dakota. Boyd documents the skull and predominantly right-sided appendicular preservation. The unavailable coordinate basis is appropriate. Montana coordinates for other specimens cannot be transferred to Willo. The numerical interval is explicitly a regional display window."
+    },
+    {
+      "claimPath": "mediaAssets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "wikimedia-file-thescelosaurus-bw3-jpg"
+      ],
+      "notes": "The Commons description specifies Thescelosaurus neglectus and permits CC BY 2.5 reuse. The reconstruction classification is appropriate. Final author and revision credits should be reconciled during supervised artwork review. The filename-based alternative text should be replaced before publication."
+    },
+    {
+      "claimPath": "mediaAssets[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "phylopic-thescelosaurus-neglectus"
+      ],
+      "notes": "The PhyloPic record confirms species-level identification, Caleb M. Brown authorship and CC BY-SA 3.0 licensing. Derivatives are permitted subject to attribution and ShareAlike obligations. The silhouette is correctly classified as reconstructed."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Retain the 68–66 Ma regional display window and the explicit distinction between fossil occurrence and the 70 Ma paleogeographic slice.",
+    "Keep older Campanian PBDB assignments excluded pending taxonomic reassessment. The supplied aggregate age span alone cannot establish those occurrences.",
+    "Use Hudgins et al., 2020 as the dental abstract's author citation after normalizing the institutional affiliation in the bibliographic metadata.",
+    "Describe the tooth-root angle relative to the long axis of the premaxilla for anatomical precision.",
+    "During supervised artwork review, finalize Commons revision credits, replace filename-based alternative text and include the full CC BY-SA 3.0 designation in the silhouette attribution.",
+    "Preserve the distinction between reconstructed sensory performance, inferred digging capacity and unresolved burrow construction."
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "dryosaurus-altus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "6ca22a2364743a089aed217b0b51c00bf2c095c9035423c5d7cc10a64c233b2e",
+  "localizedBundleDigest": "db8bdbe295d825710d443eff9f500cbb35483637b4fcc1823edc8935fa162361",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "dryosaurus-altus",
+    "binomialName": "Dryosaurus altus",
+    "cladeLabel": {
+      "en": "Dryosaurid ornithopod",
+      "es": "Ornitópodo dryosáurido"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      154.8,
+      143.1
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "Among the giant plant eaters of Jurassic North America lived a much smaller dinosaur that walked on two legs.",
+      "es": "Entre los gigantescos herbívoros del Jurásico de América del Norte vivía un dinosaurio mucho más pequeño que caminaba sobre dos patas."
+    },
+    "wowFact": {
+      "en": "Dryosaurus altus had a slender bridge of bone beneath each eye that helps distinguish it from its close Utah relative.",
+      "es": "Dryosaurus altus tenía un puente óseo delgado bajo cada ojo que ayuda a distinguirlo de su pariente cercano de Utah."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Movement",
+          "es": "Locomoción"
+        },
+        "value": {
+          "en": "Two-legged",
+          "es": "Bípedo"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Diet",
+          "es": "Dieta"
+        },
+        "value": {
+          "en": "Plants",
+          "es": "Plantas"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Adult size",
+          "es": "Tamaño adulto"
+        },
+        "value": {
+          "en": "Still uncertain",
+          "es": "Aún incierto"
+        },
+        "evidenceLevel": "uncertain"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "A slender cheekbone beneath the eye and relatively short, tall vertebrae at the front of the neck distinguish it from Dryosaurus elderae.",
+      "es": "Un hueso yugal delgado bajo el ojo y vértebras relativamente cortas y altas en la parte anterior del cuello lo distinguen de Dryosaurus elderae."
+    },
+    "ecologicalSummary": {
+      "en": "Dryosaurus altus was a small, two-legged herbivore in the Morrison Basin, where enormous sauropods dominated the dinosaur fauna. Its preferred plants and feeding height remain uncertain.",
+      "es": "Dryosaurus altus era un herbívoro pequeño y bípedo de la cuenca de Morrison, donde los enormes saurópodos dominaban la fauna de dinosaurios. Sus plantas preferidas y la altura a la que se alimentaba siguen siendo inciertas."
+    },
+    "silhouetteMediaId": "dryosaurus-altus-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "Wyoming skeletons preserve skull bones, limbs and portions of the backbone. Comparative anatomy supports two-legged locomotion, and the Middleton specimen description explicitly identifies Dryosaurus altus as herbivorous. A 2009 study suggests rapid growth in specimens assigned to this species before the recognition of Dryosaurus elderae.",
+        "es": "Los esqueletos de Wyoming conservan huesos del cráneo, extremidades y partes de la columna vertebral. La anatomía comparada respalda la locomoción bípeda, y la descripción del ejemplar de Middleton identifica explícitamente a Dryosaurus altus como herbívoro. Un estudio de 2009 sugiere un crecimiento rápido en ejemplares asignados a esta especie antes del reconocimiento de Dryosaurus elderae."
+      },
+      "citations": [
+        {
+          "label": "Amherst College and Inabinett, 2018",
+          "url": "https://doi.org/10.1130/abs/2018ne-311037",
+          "year": 2018
+        },
+        {
+          "label": "Carpenter and Galton, 2018",
+          "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+          "year": 2018
+        },
+        {
+          "label": "Horner et al., 2009",
+          "url": "https://doi.org/10.1671/039.029.0312",
+          "year": 2009
+        },
+        {
+          "label": "Madzia et al., 2021",
+          "url": "https://doi.org/10.7717/peerj.12362",
+          "year": 2021
+        },
+        {
+          "label": "Paleobiology Database, 18916",
+          "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr"
+        }
+      ],
+      "notes": {
+        "en": "The broad database age interval overlaps the regional window of 155–148 million years ago. Continuous occupation throughout that interval and occurrence at exactly 150 million years ago remain unconfirmed. The historical growth sample requires taxonomic reassessment. Gareth Monger's reconstructed silhouette is licensed under CC BY 3.0. The hero illustration by Nobu Tamura, licensed under CC BY-SA 4.0, is withheld pending separate artwork review and correction of its attribution metadata.",
+        "es": "El amplio intervalo de edad de la base de datos se superpone con el intervalo regional de 155–148 millones de años. La ocupación continua durante todo ese intervalo y la presencia exactamente hace 150 millones de años siguen sin confirmarse. La muestra histórica de crecimiento requiere una reevaluación taxonómica. La silueta reconstruida de Gareth Monger está bajo licencia CC BY 3.0. La ilustración principal de Nobu Tamura, bajo licencia CC BY-SA 4.0, se retiene a la espera de una revisión independiente de la obra y la corrección de sus metadatos de atribución."
+      }
+    },
+    "heroMediaId": "dryosaurus-altus-paleoart",
+    "commonLabel": {
+      "en": "Dryosaurus",
+      "es": "driosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "dry-oh-SAWR-us AL-tus",
+        "es": "dri-o-SAU-rus AL-tus"
+      },
+      "meaning": {
+        "en": "High tree lizard",
+        "es": "Lagarto del árbol alto"
+      },
+      "etymologyNote": {
+        "en": "Dryosaurus comes from Greek drys (\"oak\" or \"tree\") and sauros (\"lizard\"), reflecting the leaf-shaped cheek teeth O. C. Marsh associated with woodland browsing. Altus is Latin for \"high\" or \"tall\".",
+        "es": "Dryosaurus procede del griego drys («roble» o «árbol») y sauros («lagarto»), en alusión a los dientes en forma de hoja que O. C. Marsh asoció con el ramoneo forestal. Altus significa «alto» en latín."
+      },
+      "citations": [
+        {
+          "label": "Marsh, 1878",
+          "url": "https://doi.org/10.2475/ajs.s3-16.95.411",
+          "year": 1878
+        },
+        {
+          "label": "Marsh, 1894",
+          "url": "https://doi.org/10.2475/ajs.s3-48.283.85",
+          "year": 1894
+        }
+      ]
+    }
+  },
+  "story": {
+    "speciesSlug": "dryosaurus-altus",
+    "subtitle": {
+      "en": "A small Jurassic plant eater and the puzzle of its adult size",
+      "es": "Un pequeño herbívoro jurásico y el enigma de su tamaño adulto"
+    },
+    "overview": {
+      "en": "Dryosaurus altus walked on its hind legs through the Late Jurassic Morrison Basin. Wyoming skeletons preserve the delicate bones around its eyes and much of the anatomy behind each step. A study of animals historically assigned to this species suggests surprisingly rapid growth, although the discovery of a second Dryosaurus species complicates the picture.",
+      "es": "Dryosaurus altus caminaba sobre sus patas traseras por la cuenca de Morrison durante el Jurásico Superior. Los esqueletos de Wyoming conservan los delicados huesos alrededor de los ojos y gran parte de la anatomía que intervenía en cada paso. Un estudio de animales asignados históricamente a esta especie sugiere un crecimiento sorprendentemente rápido, aunque el descubrimiento de una segunda especie de Dryosaurus complica la interpretación."
+    },
+    "chapters": [
+      {
+        "id": "walking-on-two-legs",
+        "title": {
+          "en": "A life on two legs",
+          "es": "Una vida sobre dos patas"
+        },
+        "shortTitle": {
+          "en": "Movement",
+          "es": "Locomoción"
+        },
+        "summary": {
+          "en": "Dryosaurus carried its weight on its hind legs as it moved through the Morrison landscape. Its forelimbs were free from the usual work of walking, giving it a different posture from the enormous four-legged sauropods that shared the region.\n\nAn unusually well-preserved Wyoming skeleton lets us follow the right leg from the thigh down to individual toe bones. Even the small bone at the base of the first toe survives. Several bones in the mounted foot are restorations, leaving some details of the living foot uncertain.",
+          "es": "Dryosaurus apoyaba su peso en las patas traseras al desplazarse por el paisaje de Morrison. Sus extremidades anteriores quedaban libres de la tarea habitual de caminar, lo que le daba una postura distinta de la de los enormes saurópodos cuadrúpedos que compartían la región.\n\nUn esqueleto de Wyoming excepcionalmente bien conservado permite seguir la pata derecha desde el fémur hasta los huesos individuales de los dedos. Incluso se conserva el pequeño hueso en la base del primer dedo. Varios huesos del pie montado son restauraciones, por lo que algunos detalles del pie en vida siguen siendo inciertos."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Carpenter and Galton included Dryosaurus altus among the bipedal ornithischians of the Morrison Formation.",
+              "es": "Carpenter y Galton incluyeron Dryosaurus altus entre los ornitisquios bípedos de la Formación Morrison."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Both hindlimbs are represented in ACM 12370. Inabinett's conference poster lists right metatarsal I among the fossils. Figures 6, 8 and 9 identify the first-digit phalanges, medial distal tarsal, second phalanx of digit III and proximal third of the right fibula as restorations. The mounted first digit is an unreliable guide to its original configuration.",
+              "es": "Ambas patas traseras están representadas en ACM 12370. El póster de congreso de Inabinett enumera el metatarsiano I derecho entre los fósiles. Las figuras 6, 8 y 9 identifican como restauraciones las falanges del primer dedo, el tarso distal medial, la segunda falange del dedo III y el tercio proximal de la fíbula derecha. El primer dedo del montaje es una guía poco fiable para conocer su configuración original."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The available anatomical descriptions do not establish a maximum running speed for Dryosaurus altus.",
+              "es": "Las descripciones anatómicas disponibles no permiten establecer una velocidad máxima de carrera para Dryosaurus altus."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              },
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The reference phylogeny used by Madzia and colleagues places Dryosaurus altus, Dysalotosaurus lettowvorbecki and Eousdryosaurus nanohallucis within Dryosauridae.",
+              "es": "La filogenia de referencia utilizada por Madzia y sus colaboradores sitúa a Dryosaurus altus, Dysalotosaurus lettowvorbecki y Eousdryosaurus nanohallucis dentro de Dryosauridae."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Madzia et al., 2021",
+                "url": "https://doi.org/10.7717/peerj.12362",
+                "year": 2021
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Habitual two-legged locomotion",
+          "es": "Locomoción bípeda habitual"
+        },
+        "evolutionaryContext": {
+          "en": "Dryosaurus belonged to the dryosaurids, a branch of ornithopods that also included Dysalotosaurus and Eousdryosaurus. Wyoming skeletons preserve much of the limb anatomy used to reconstruct the posture of Dryosaurus altus.",
+          "es": "Dryosaurus pertenecía a los dryosáuridos, una rama de los ornitópodos que también incluía a Dysalotosaurus y Eousdryosaurus. Los esqueletos de Wyoming conservan buena parte de la anatomía de las extremidades utilizada para reconstruir la postura de Dryosaurus altus."
+        }
+      },
+      {
+        "id": "feeding-among-giants",
+        "title": {
+          "en": "Feeding among giants",
+          "es": "Alimentarse entre gigantes"
+        },
+        "shortTitle": {
+          "en": "Diet",
+          "es": "Dieta"
+        },
+        "summary": {
+          "en": "Dryosaurus ate plants in a landscape famous for herbivores many times its size. Low-growing vegetation may have been within easy reach. A study of dinosaurs from Portugal placed an animal identified as Dryosaurus among the low browsers, offering a comparison for the Wyoming species.\n\nThe Wyoming skeleton that gives Dryosaurus altus its name preserves parts of both jaws and teeth with raised ridges on their crowns. These fossils reveal the surfaces that worked on food. Which plants it preferred remains an open question.",
+          "es": "Dryosaurus comía plantas en un paisaje famoso por herbívoros muchas veces más grandes. La vegetación baja quizá estuviera a su alcance con facilidad. Un estudio de dinosaurios de Portugal situó entre los ramoneadores bajos a un animal identificado como Dryosaurus, lo que ofrece una comparación para la especie de Wyoming.\n\nEl esqueleto de Wyoming que da nombre a Dryosaurus altus conserva partes de ambas mandíbulas y dientes con crestas elevadas en sus coronas. Estos fósiles muestran las superficies que actuaban sobre el alimento. Qué plantas prefería sigue siendo una cuestión abierta."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The description of the Middleton skeleton identifies Dryosaurus altus as a small herbivore from a Morrison ecosystem dominated by giant sauropods.",
+              "es": "La descripción del esqueleto de Middleton identifica a Dryosaurus altus como un pequeño herbívoro de un ecosistema de Morrison dominado por saurópodos gigantes."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The holotype YPM 1876 preserves a left maxilla, both dentaries and teeth illustrated with primary and secondary crown ridges.",
+              "es": "El holotipo YPM 1876 conserva un maxilar izquierdo, ambos dentarios y dientes ilustrados con crestas primarias y secundarias en las coronas."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The supplementary browse-height analysis by Mateus and colleagues estimated low feeding heights for material identified as Dryosaurus sp. in Portugal's Lourinhã Formation. Low browsing is plausible for Dryosaurus altus by comparison, although its preferred feeding height and plant choices in the Morrison Formation remain unknown.",
+              "es": "El análisis complementario de la altura de ramoneo de Mateus y sus colaboradores estimó alturas de alimentación bajas para material identificado como Dryosaurus sp. en la Formación Lourinhã de Portugal. Por comparación, el ramoneo bajo es plausible para Dryosaurus altus, aunque se desconocen la altura de alimentación preferida y las plantas que consumía en la Formación Morrison."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Mateus et al., 2009",
+                "url": "https://doi.org/10.1098/rspb.2008.1909",
+                "year": 2009
+              },
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "morrison-biped-frequency",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "How often do two-legged bird-hipped dinosaurs turn up in the Morrison fossil record?",
+              "es": "¿Con qué frecuencia aparecen dinosaurios ornitisquios bípedos en el registro fósil de Morrison?"
+            },
+            "reveal": {
+              "en": "A 2018 review estimated that bipedal ornithischians together accounted for about 15% of Morrison dinosaur specimens. That figure covers several species and cannot tell us how common living Dryosaurus was.",
+              "es": "Una revisión de 2018 estimó que, en conjunto, los ornitisquios bípedos representaban cerca del 15% de los ejemplares de dinosaurios de Morrison. Esa cifra abarca varias especies y no permite saber qué tan común era Dryosaurus en vida."
+            },
+            "evidenceLevel": "inferred",
+            "citations": [
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Giant sauropods were prominent members of the Morrison herbivore community. Direct competition or feeding interactions between Dryosaurus altus and a particular sauropod species remain undocumented.",
+          "es": "Los saurópodos gigantes eran miembros destacados de la comunidad de herbívoros de Morrison. No se han documentado interacciones de competencia directa o alimentación entre Dryosaurus altus y una especie concreta de saurópodo."
+        },
+        "linkedSpeciesSlugs": []
+      },
+      {
+        "id": "growing-up-fast",
+        "title": {
+          "en": "Where are the grown-ups?",
+          "es": "¿Dónde están los adultos?"
+        },
+        "shortTitle": {
+          "en": "Growth",
+          "es": "Crecimiento"
+        },
+        "summary": {
+          "en": "Young dinosaurs identified as Dryosaurus altus in a 2009 study may have grown as quickly as some much larger duck-billed dinosaurs. Even the largest individuals examined lacked familiar microscopic signs of adult bone tissue.\n\nThe researchers compared long bones from animals close to hatching with those of much larger individuals. Their study came before paleontologists recognized a second species, Dryosaurus elderae. Until the identities of the sampled fossils are reassessed, exactly how fast Dryosaurus altus grew and how large it became remain open questions.",
+          "es": "Es posible que los dinosaurios jóvenes identificados como Dryosaurus altus en un estudio de 2009 crecieran tan rápido como algunos dinosaurios de pico de pato mucho más grandes. Incluso los individuos más grandes examinados carecían de señales microscópicas conocidas de tejido óseo adulto.\n\nLos investigadores compararon huesos largos de animales cercanos a la eclosión con los de individuos mucho mayores. El estudio se publicó antes de que los paleontólogos reconocieran una segunda especie, Dryosaurus elderae. Hasta que se reevalúen las identidades de los fósiles muestreados, la rapidez exacta del crecimiento de Dryosaurus altus y el tamaño que alcanzaba siguen siendo cuestiones abiertas."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Horner and colleagues examined long-bone tissue across growth stages, from individuals around hatching to the largest available specimens assigned to Dryosaurus altus under the taxonomy used in 2009.",
+              "es": "Horner y sus colaboradores examinaron el tejido de huesos largos a través de varias etapas de crecimiento, desde individuos cercanos a la eclosión hasta los ejemplares más grandes disponibles asignados a Dryosaurus altus según la taxonomía utilizada en 2009."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Horner et al., 2009",
+                "url": "https://doi.org/10.1671/039.029.0312",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Bone tissue in the historical Dryosaurus sample suggested growth rates comparable to those of larger ornithopods, including hadrosaurids such as Maiasaura and Hypacrosaurus. The comparison establishes neither identical growth schedules nor equivalent adult sizes.",
+              "es": "El tejido óseo de la muestra histórica de Dryosaurus sugiere tasas de crecimiento comparables a las de ornitópodos más grandes, incluidos hadrosáuridos como Maiasaura e Hypacrosaurus. La comparación no demuestra que tuvieran calendarios de crecimiento idénticos ni tamaños adultos equivalentes."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Horner et al., 2009",
+                "url": "https://doi.org/10.1671/039.029.0312",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The largest Dryosaurus individuals sampled in 2009 lacked the adult histological features recognized in the comparative ornithopods. The authors inferred that an adult growth stage had yet to be recognized in their historical sample.",
+              "es": "Los individuos de Dryosaurus más grandes incluidos en la muestra de 2009 carecían de las características histológicas adultas observadas en los ornitópodos comparados. Los autores infirieron que aún no se había identificado una etapa adulta de crecimiento en su muestra histórica."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Horner et al., 2009",
+                "url": "https://doi.org/10.1671/039.029.0312",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The 2009 growth study preceded the 2018 recognition of Dryosaurus elderae. Applying the entire historical growth series exclusively to Dryosaurus altus requires checking individual specimen assignments.",
+              "es": "El estudio de crecimiento de 2009 precedió al reconocimiento de Dryosaurus elderae en 2018. Para aplicar toda la serie histórica de crecimiento exclusivamente a Dryosaurus altus, es necesario verificar la asignación de cada ejemplar."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Horner et al., 2009",
+                "url": "https://doi.org/10.1671/039.029.0312",
+                "year": 2009
+              },
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          }
+        ],
+        "kind": "ontogeny",
+        "stages": [
+          {
+            "stageName": {
+              "en": "Around hatching",
+              "es": "Cerca de la eclosión"
+            },
+            "estimatedSize": {
+              "en": "Dimensions unconfirmed",
+              "es": "Dimensiones sin confirmar"
+            },
+            "notes": {
+              "en": "The earliest samples in the 2009 Dryosaurus growth series represent individuals close to hatching. The study predates recognition of Dryosaurus elderae.",
+              "es": "Las muestras más tempranas de la serie de crecimiento de Dryosaurus de 2009 representan individuos cercanos a la eclosión. El estudio es anterior al reconocimiento de Dryosaurus elderae."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "stageName": {
+              "en": "Active growth",
+              "es": "Crecimiento activo"
+            },
+            "estimatedSize": {
+              "en": "Increasing through the sampled series",
+              "es": "Aumento a lo largo de la serie muestreada"
+            },
+            "notes": {
+              "en": "The organization of bone tissue suggests relatively rapid bone formation in the historical sample. Its species assignments need reassessment.",
+              "es": "La organización del tejido óseo sugiere una formación ósea relativamente rápida en la muestra histórica. Es necesario reevaluar la asignación de sus ejemplares a las especies."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "stageName": {
+              "en": "Largest sampled individuals",
+              "es": "Individuos muestreados más grandes"
+            },
+            "estimatedSize": {
+              "en": "Adult size unresolved",
+              "es": "Tamaño adulto sin resolver"
+            },
+            "notes": {
+              "en": "The largest individuals in the 2009 sample lacked the expected tissue markers of maturity. How much growth remained and which specimens belong to Dryosaurus altus remain uncertain.",
+              "es": "Los individuos más grandes de la muestra de 2009 carecían de los marcadores tisulares esperados de madurez. Sigue siendo incierto cuánto crecimiento les faltaba y qué ejemplares pertenecen a Dryosaurus altus."
+            },
+            "evidenceLevel": "uncertain"
+          }
+        ]
+      },
+      {
+        "id": "two-dryosaurus-species",
+        "title": {
+          "en": "Two faces of Dryosaurus",
+          "es": "Dos caras de Dryosaurus"
+        },
+        "shortTitle": {
+          "en": "Relatives",
+          "es": "Parientes"
+        },
+        "summary": {
+          "en": "Look just beneath the eye of Dryosaurus altus and you will find a slender bridge of bone. A close relative from what is now Utah had a deeper cheekbone in the same spot. The difference is visible even in young individuals assigned to the two species.\n\nFor decades, researchers placed famous skeletons from Dinosaur National Monument in Dryosaurus altus. A fresh comparison of the cheeks, necks and hips led two paleontologists to give the Utah animals their own species name in 2018, Dryosaurus elderae.",
+          "es": "Justo debajo del ojo de Dryosaurus altus hay un puente óseo delgado. Un pariente cercano de lo que hoy es Utah tenía un hueso yugal más profundo en el mismo lugar. La diferencia se observa incluso en individuos jóvenes asignados a las dos especies.\n\nDurante décadas, los investigadores clasificaron como Dryosaurus altus los famosos esqueletos del Monumento Nacional Dinosaur. Una nueva comparación de los pómulos, cuellos y caderas llevó a dos paleontólogos a dar a los animales de Utah su propio nombre de especie en 2018: Dryosaurus elderae."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The portion of the jugal beneath the orbit is slender in the Dryosaurus altus holotype and the referred juvenile DMNH 9001. Carpenter and Galton illustrated a deeper corresponding region in Dryosaurus elderae.",
+              "es": "La porción del yugal debajo de la órbita es delgada en el holotipo de Dryosaurus altus y en el juvenil referido DMNH 9001. Carpenter y Galton ilustraron una región correspondiente más profunda en Dryosaurus elderae."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The 2018 diagnosis distinguished Dryosaurus elderae by a combination of features including elongated anterior cervical vertebrae and a long, low ilium.",
+              "es": "El diagnóstico de 2018 distinguió Dryosaurus elderae por una combinación de rasgos que incluía vértebras cervicales anteriores alargadas y un ilion largo y bajo."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Gilmore described the Dinosaur National Monument skeleton CM 3392 as Dryosaurus altus in 1925. Carpenter and Galton designated it the holotype of Dryosaurus elderae in their 2018 revision.",
+              "es": "En 1925, Gilmore describió como Dryosaurus altus el esqueleto CM 3392 del Monumento Nacional Dinosaur. Carpenter y Galton lo designaron holotipo de Dryosaurus elderae en su revisión de 2018."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Gilmore, 1925",
+                "url": "https://doi.org/10.5962/p.234845",
+                "year": 1925
+              },
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              }
+            ]
+          }
+        ],
+        "kind": "comparison",
+        "items": [
+          {
+            "label": {
+              "en": "Dryosaurus altus",
+              "es": "Dryosaurus altus"
+            },
+            "metric": {
+              "en": "Cheek and neck",
+              "es": "Pómulo y cuello"
+            },
+            "detail": {
+              "en": "A slender cheekbone beneath the eye accompanies relatively short, tall vertebrae at the front of the neck.",
+              "es": "Un hueso yugal delgado bajo el ojo se acompaña de vértebras relativamente cortas y altas en la parte anterior del cuello."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "Dryosaurus elderae",
+              "es": "Dryosaurus elderae"
+            },
+            "metric": {
+              "en": "Cheek and neck",
+              "es": "Pómulo y cuello"
+            },
+            "detail": {
+              "en": "The Utah specimens have a deeper cheekbone beneath the eye and proportionally longer, lower vertebrae at the front of the neck.",
+              "es": "Los ejemplares de Utah tienen un hueso yugal más profundo bajo el ojo y vértebras proporcionalmente más largas y bajas en la parte anterior del cuello."
+            },
+            "evidenceLevel": "observed"
+          }
+        ]
+      },
+      {
+        "id": "wyoming-skeletons",
+        "title": {
+          "en": "Putting the animal back together",
+          "es": "Reconstruir el animal"
+        },
+        "shortTitle": {
+          "en": "Skeletons",
+          "es": "Esqueletos"
+        },
+        "summary": {
+          "en": "Every step Dryosaurus took depended on a chain of connected parts, from its backbone and hips down to its feet. Finding those parts together gives paleontologists a chance to reconstruct the proportions of a single animal.\n\nTwo Wyoming skeletons are especially helpful. The partial skeleton from Como Bluff provides the reference for identifying the species. Another individual, known as the Middleton Dryosaurus, preserves much of the skull, bones from all four limbs and 23 tail vertebrae. Its museum mount also contains restored bones, including several in the right foot.",
+          "es": "Cada paso de Dryosaurus dependía de una cadena de partes conectadas, desde la columna vertebral y las caderas hasta los pies. Encontrar esas partes juntas permite a los paleontólogos reconstruir las proporciones de un solo animal.\n\nDos esqueletos de Wyoming son especialmente útiles. El esqueleto parcial de Como Bluff sirve como referencia para identificar la especie. Otro individuo, conocido como el Dryosaurus de Middleton, conserva gran parte del cráneo, huesos de las cuatro extremidades y 23 vértebras caudales. El montaje del museo también contiene huesos restaurados, incluidos varios del pie derecho."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "YPM 1876 is the partial skeleton from Quarry 5 at Como Bluff, Wyoming, that serves as the holotype of Dryosaurus altus.",
+              "es": "YPM 1876 es el esqueleto parcial de Quarry 5, en Como Bluff, Wyoming, que sirve como holotipo de Dryosaurus altus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Carpenter and Galton, 2018",
+                "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+                "year": 2018
+              },
+              {
+                "label": "Hübner, 2011",
+                "url": "https://doi.org/10.5282/edoc.12598",
+                "year": 2011
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The Middleton specimen, ACM 12370, comes from East Camarasaurus Quarry in the Brushy Basin Member of the Morrison Formation. Its description records three neck vertebrae, five back vertebrae and 23 tail vertebrae, along with the sacrum, pelvis and limb material. Inabinett's detailed conference poster inventory includes left metacarpal II and right metatarsal I.",
+              "es": "El ejemplar de Middleton, ACM 12370, procede de East Camarasaurus Quarry, en el Miembro Brushy Basin de la Formación Morrison, condado de Albany, Wyoming. Su descripción registra tres vértebras cervicales, cinco dorsales y 23 caudales, además del sacro, la pelvis y material de las extremidades. El inventario detallado de huesos del póster de congreso de Inabinett incluye el metacarpiano II izquierdo y el metatarsiano I derecho."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The largely incomplete hands and gaps in the vertebral series require reconstruction in a full skeletal mount. Left metacarpal II survives. The 23 preserved caudal vertebrae establish neither the total number of vertebrae in life nor the complete tail length.",
+              "es": "Las manos en gran parte incompletas y los huecos en la serie vertebral requieren reconstrucción en un montaje esquelético completo. Se conserva el metacarpiano II izquierdo. Las 23 vértebras caudales conservadas no establecen ni el número total de vértebras en vida ni la longitud completa de la cola."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Overall skeletal completeness remains uncertain. The poster's individual bone inventory and figures 6, 8 and 9 distinguish preserved material from reconstructed elements more precisely than the conference abstract.",
+              "es": "La integridad general del esqueleto sigue siendo incierta. El inventario individual de huesos y las figuras 6, 8 y 9 del póster distinguen el material conservado de los elementos reconstruidos con más precisión que el resumen del congreso."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Amherst College and Inabinett, 2018",
+                "url": "https://doi.org/10.1130/abs/2018ne-311037",
+                "year": 2018
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "middleton-preservation",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "Which parts survived together?",
+              "es": "¿Qué partes se conservaron juntas?"
+            },
+            "specimenLabel": {
+              "en": "Middleton Dryosaurus, ACM 12370",
+              "es": "Dryosaurus de Middleton, ACM 12370"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "partial",
+                "note": {
+                  "en": "A substantial portion of the skull survives.",
+                  "es": "Se conserva una porción considerable del cráneo."
+                }
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "unknown",
+                "note": {
+                  "en": "The postcranial inventory does not establish the completeness of the jaws and teeth.",
+                  "es": "El inventario poscraneal no permite establecer qué tan completos están las mandíbulas y los dientes."
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "partial",
+                "note": {
+                  "en": "Three cervical vertebrae survive.",
+                  "es": "Se conservan tres vértebras cervicales."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "partial",
+                "note": {
+                  "en": "Five dorsal vertebrae, several ribs, the sacrum and parts of the pelvis survive.",
+                  "es": "Se conservan cinco vértebras dorsales, varias costillas, el sacro y partes de la pelvis."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "Twenty-three vertebrae and several chevrons survive. The original tail length remains uncertain.",
+                  "es": "Se conservan 23 vértebras y varios chevrones. La longitud original de la cola sigue siendo incierta."
+                }
+              },
+              {
+                "zone": "forelimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Both forelimbs are represented. The hands are largely incomplete, although the second metacarpal of the left hand survives.",
+                  "es": "Ambas extremidades anteriores están representadas. Las manos son en gran parte incompletas, aunque se conserva el segundo metacarpiano de la mano izquierda."
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Both legs are represented, and right metatarsal I survives. The mount restores the first-toe phalanges, medial distal tarsal, second phalanx of digit III and upper third of the right fibula.",
+                  "es": "Ambas patas están representadas y se conserva el metatarsiano I derecho. El montaje restaura las falanges del primer dedo, el tarso distal medial, la segunda falange del dedo III y el tercio superior de la fíbula derecha."
+                }
+              },
+              {
+                "zone": "armor_integument",
+                "status": "unknown"
+              }
+            ],
+            "summaryNote": {
+              "en": "The overall evidence level is uncertain. This inventory follows Inabinett's detailed conference poster where it differs from the abbreviated abstract. Restored mount components are excluded from the surviving material.",
+              "es": "El nivel general de evidencia es incierto. Este inventario sigue el póster detallado de Inabinett cuando difiere del resumen abreviado. Los componentes restaurados del montaje no se cuentan como material conservado."
+            }
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "The Como Bluff holotype preserves skull and jaw bones, teeth, vertebrae, limb bones and pelvic material. The Middleton individual adds a well-preserved right hindlimb, a surviving left hand bone and an extensive series of tail vertebrae.",
+          "es": "El holotipo de Como Bluff conserva huesos del cráneo y las mandíbulas, dientes, vértebras, huesos de las extremidades y material pélvico. El individuo de Middleton añade una pata trasera derecha bien conservada, un hueso de la mano izquierda y una extensa serie de vértebras caudales."
+        },
+        "reconstructedSummary": {
+          "en": "A complete outline requires restoring gaps in the backbone and largely incomplete hands. The Middleton mount incorporates reconstructed ankle and toe bones. Its restored first-toe phalanges are unreliable. The original tail length, soft tissues and final adult proportions remain uncertain.",
+          "es": "Para obtener un contorno completo hay que restaurar los huecos de la columna vertebral y las manos, en gran parte incompletas. El montaje de Middleton incorpora huesos reconstruidos del tobillo y los dedos. Las falanges restauradas del primer dedo son poco fiables. La longitud original de la cola, los tejidos blandos y las proporciones adultas finales siguen siendo inciertos."
+        },
+        "specimenIds": [
+          "ypm-1876",
+          "acm-12370"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "ypm-1876",
+      "catalogNumber": "YPM 1876",
+      "speciesSlug": "dryosaurus-altus",
+      "repository": "Yale Peabody Museum",
+      "localityLabel": {
+        "en": "Quarry 5, Como Bluff, Wyoming, USA",
+        "es": "Quarry 5, Como Bluff, Wyoming, EE. UU."
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -106.079,
+        41.879
+      ],
+      "preservedMaterial": {
+        "en": "Partial skeleton including upper and lower jaw bones, teeth, cheekbones, a frontal, a quadrate, portions of the braincase, neck and back vertebrae, pelvic material and bones of the forelimbs and hindlimbs.",
+        "es": "Esqueleto parcial que incluye huesos de las mandíbulas superior e inferior, dientes, huesos yugales, un frontal, un cuadrado, partes de la caja craneana, vértebras del cuello y el dorso, material pélvico y huesos de las extremidades anteriores y posteriores."
+      },
+      "reconstructedNote": {
+        "en": "The published braincase illustration includes a plaster restoration. A complete skull and articulated body require additional reconstruction.",
+        "es": "La ilustración publicada de la caja craneana incluye una restauración de yeso. Para obtener un cráneo completo y un cuerpo articulado se requiere reconstrucción adicional."
+      },
+      "revealsNote": {
+        "en": "As the name-bearing specimen, this skeleton provides the reference for identifying Dryosaurus altus. Its slender cheekbone and neck vertebrae help distinguish it from Dryosaurus elderae.",
+        "es": "Como ejemplar que da nombre a la especie, este esqueleto proporciona la referencia para identificar Dryosaurus altus. Su hueso yugal delgado y sus vértebras cervicales ayudan a distinguirlo de Dryosaurus elderae."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The 2018 anatomical review illustrates and identifies the Como Bluff holotype. Hübner independently identifies YPM 1876 as the holotype, and PBDB supplies the associated geographic record.",
+          "es": "La revisión anatómica de 2018 ilustra e identifica el holotipo de Como Bluff. Hübner identifica YPM 1876 de manera independiente como holotipo, y PBDB proporciona el registro geográfico asociado."
+        },
+        "citations": [
+          {
+            "label": "Carpenter and Galton, 2018",
+            "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+            "year": 2018
+          },
+          {
+            "label": "Hübner, 2011",
+            "url": "https://doi.org/10.5282/edoc.12598",
+            "year": 2011
+          },
+          {
+            "label": "Paleobiology Database, 18916",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18916&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "Multiple PBDB entries bearing the same catalog number are consolidated here as one individual. The database age interval is broad and does not establish the precise age of this skeleton.",
+          "es": "Varias entradas de PBDB con el mismo número de catálogo se consolidan aquí como un solo individuo. El intervalo de edad de la base de datos es amplio y no establece la edad precisa de este esqueleto."
+        }
+      }
+    },
+    {
+      "id": "acm-12370",
+      "catalogNumber": "ACM 12370",
+      "nickname": "Middleton Dryosaurus",
+      "speciesSlug": "dryosaurus-altus",
+      "repository": "Beneski Museum of Natural History, Amherst College",
+      "localityLabel": {
+        "en": "East Camarasaurus Quarry, Albany County, Wyoming, USA",
+        "es": "East Camarasaurus Quarry, condado de Albany, Wyoming, EE. UU."
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        149.2
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Substantial skull material, three neck vertebrae, five back vertebrae, the sacrum, a partial pelvis, 23 tail vertebrae, ribs and chevrons. Both forelimbs and hindlimbs are represented. The largely incomplete hands include left metacarpal II. Right metatarsal I survives alongside numerous other bones of the right foot.",
+        "es": "Material craneano considerable, tres vértebras cervicales, cinco dorsales, el sacro, una pelvis parcial, 23 vértebras caudales, costillas y chevrones. Están representadas ambas extremidades anteriores y posteriores. Las manos, en gran parte incompletas, incluyen el metacarpiano II izquierdo. Se conserva el metatarsiano I derecho junto con numerosos huesos del pie derecho."
+      },
+      "reconstructedNote": {
+        "en": "The museum mount combines fossils and restorations. Reconstructed elements include the upper third of the right fibula, the medial distal tarsal, the second phalanx of digit III and the phalanges of digit I. Inabinett identified the mounted first toe as an erroneous reconstruction. The surviving first metatarsal alone does not establish the original toe configuration.",
+        "es": "El montaje del museo combina fósiles y restauraciones. Entre los elementos reconstruidos están el tercio superior de la fíbula derecha, el tarso distal medial, la segunda falange del dedo III y las falanges del dedo I. Inabinett identificó el primer dedo montado como una reconstrucción errónea. El metatarsiano I conservado por sí solo no permite establecer la configuración original del dedo."
+      },
+      "revealsNote": {
+        "en": "Limited distortion makes this skeleton especially useful for comparing limb proportions and the shapes of tail vertebrae across dryosaurids.",
+        "es": "Su escasa deformación hace que este esqueleto sea especialmente útil para comparar las proporciones de las extremidades y las formas de las vértebras caudales entre los dryosáuridos."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The 2018 Geological Society of America abstract establishes the geological setting and principal skeletal inventory. The accompanying author-uploaded poster for the same conference contribution identifies ACM 12370 and lists the surviving hand and foot bones individually. Figures 6, 8 and 9 document restorations in the right hindlimb.",
+          "es": "El resumen de 2018 de la Geological Society of America establece el contexto geológico y el inventario esquelético principal. El póster de autoría publicado por el autor para la misma contribución de congreso identifica ACM 12370 y enumera individualmente los huesos conservados de la mano y el pie. Las figuras 6, 8 y 9 documentan restauraciones en la pata trasera derecha."
+        },
+        "citations": [
+          {
+            "label": "Amherst College and Inabinett, 2018",
+            "url": "https://doi.org/10.1130/abs/2018ne-311037",
+            "year": 2018
+          }
+        ],
+        "notes": {
+          "en": "The species assignment follows the conference description. The numerical interval approximates the reported Kimmeridgian age of the Brushy Basin Member at this locality. No direct radiometric date for this individual is established. The detailed poster resolves discrepancies in the abstract's account of the hands and right foot. The conference DOI identifies the contribution, while the separately hosted poster lacks a verified independent repository link.",
+          "es": "La asignación a la especie sigue la descripción del congreso. El intervalo numérico aproxima la edad kimmeridgiana reportada para el Miembro Brushy Basin en esta localidad. No se ha establecido una datación radiométrica directa de este individuo. El póster detallado resuelve discrepancias del resumen sobre las manos y el pie derecho. El DOI del congreso identifica la contribución, mientras que el póster alojado por separado carece de un enlace verificado a un repositorio independiente."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "dryosaurus-altus-paleoart",
+      "kind": "paleoart",
+      "src": "/media/originals/dryosaurus-altus.webp",
+      "alt": {
+        "en": "Life reconstruction of Dryosaurus altus in right lateral view showing slender legs and a long stiffened tail.",
+        "es": "Reconstrucción en vida de Dryosaurus altus en vista lateral derecha que muestra patas delgadas y una cola larga y rígida."
+      },
+      "caption": {
+        "en": "Licensed paleoart by TotalDino (CC BY 4.0). Coloration is interpretive.",
+        "es": "Paleoarte con licencia de TotalDino (CC BY 4.0). La coloración es interpretativa."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "TotalDino",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dryosaurus_TD.png",
+        "attributionText": {
+          "en": "TotalDino, \"Dryosaurus TD.png\" (CC BY 4.0), converted to WebP and resized.",
+          "es": "TotalDino, «Dryosaurus TD.png» (CC BY 4.0), convertido a WebP y redimensionado."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true,
+        "rightsNotes": {
+          "en": "Converted from PNG to WebP and resized to 1600 px wide. Hand shading updated by TotalDino on 2024-12-04.",
+          "es": "Convertido de PNG a WebP y redimensionado a 1600 px de ancho. Sombreado de la mano actualizado por TotalDino el 04-12-2024."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Lateral reconstruction of Dryosaurus altus; skin pattern and coloration are interpretive.",
+          "es": "Reconstrucción lateral de Dryosaurus altus; el patrón de piel y la coloración son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Carpenter and Galton, 2018",
+            "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+            "year": 2018
+          }
+        ]
+      }
+    },
+    {
+      "id": "dryosaurus-altus-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/dryosaurus-altus.svg",
+      "alt": {
+        "en": "Right-facing silhouette of Dryosaurus elderae (used as a genus-level stand-in for Dryosaurus altus).",
+        "es": "Silueta de Dryosaurus elderae orientada a la derecha (usada como representación del género para Dryosaurus altus)."
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "Public Domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dryosaurus_Scale.svg#Licensing",
+        "creator": "Slate Weasel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dryosaurus_Scale.svg",
+        "attributionText": {
+          "en": "Slate Weasel, \"Dryosaurus Scale.svg\" (Public domain; isolated from scale diagram and recolored; originally depicts D. elderae).",
+          "es": "Slate Weasel, «Dryosaurus Scale.svg» (dominio público; aislado del diagrama de escala y recoloreado; originalmente representa a D. elderae)."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": false
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Genus-level stand-in silhouette extracted from Slate Weasel’s Dryosaurus elderae scale chart (based on Greg Paul in Carpenter and Galton, 2018); mirrored for comparison.",
+          "es": "Silueta de referencia a nivel de género extraída del gráfico de escala de Dryosaurus elderae de Slate Weasel (basado en Greg Paul en Carpenter y Galton, 2018); volteada para la comparación."
+        },
+        "citations": [
+          {
+            "label": "Carpenter and Galton, 2018",
+            "url": "https://doi.org/10.31711/giw.v5.pp167-207",
+            "year": 2018
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/dryosaurus-altus"
+}

@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "torvosaurus-tanneri",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2027-01-01T01:35:42.764Z",
+  "draftSha256": "099c142659cbce9ca6433d116542f0d16349e8c7ab99dd309177d9bd79aabe9e",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A giant Morrison predator with long, coarsely serrated teeth and an unusual upper jaw. Along the inside of its upper jaw, fused plates between the teeth formed a row of broad V-shaped points. [dietCategory: carnivore] This large meat-eater shared the Morrison Basin with Allosaurus and Ceratosaurus. Its teeth suggest a capacity for cutting flesh, although its preferred prey and hunting methods remain unknown.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+        "https://doi.org/10.1080/08912963.2013.853056",
+        "https://doi.org/10.1371/journal.pone.0233115",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=491435&show=coords,loc,strat,ages,ref"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905",
+        "10.1080/08912963.2013.853056",
+        "10.1371/journal.pone.0233115"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1080-08912963-2013-853056",
+        "doi-10-1371-journal-pone-0233115",
+        "mateus-et-al-2006",
+        "pbdb-independent",
+        "paleobiology-database-occurrence-491435"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "ac42d5cf7a8afccae4ddd5df89325c831c28e58bea5f8811a7d52df2bba3a473",
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939",
+        "d37ed53c16e085a08d539db1bf24244311c7cdee5d3fa826bebbed4b58b259c0",
+        "92bfc63efe42f2cf4e0770ad67a61d366fbcaad56caabdabd7b1b44428cb62c6"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The American maxilla BYU-VP 9122 and the Portuguese Torvosaurus gurneyi specimen ML 1100 share large, elongated teeth with coarse serrations described as eight or fewer denticles per 5 mm in their anatomical comparison. A subsequent study reports an average of eight per 5 mm for both species.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://doi.org/10.1371/journal.pone.0233115"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905",
+        "10.1371/journal.pone.0233115"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "The shape and serrated edges of these teeth are consistent with cutting flesh. The anatomical comparison does not quantify bite force or cutting performance for this species.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "mateus-et-al-2006",
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "d37ed53c16e085a08d539db1bf24244311c7cdee5d3fa826bebbed4b58b259c0",
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "An anatomical examination estimated 11 or 12 tooth sockets in the incomplete American maxilla BYU-VP 9122.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The Portuguese maxilla ML 1100 was previously assigned to T. tanneri and subsequently designated part of the holotype of T. gurneyi from the Lourinhã Formation.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "mateus-et-al-2006",
+        "doi-10-1371-journal-pone-0088905",
+        "counter-oa-abelisauridae-dinosauria-theropoda-from-the-late-jura"
+      ],
+      "sourceSha256s": [
+        "d37ed53c16e085a08d539db1bf24244311c7cdee5d3fa826bebbed4b58b259c0",
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "5c4a2cc6ca7a3a185bf43f20b61ab2ef375d3dd69c9945a1b5192132a8cd5612"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "In BYU-VP 9122, the fused interdental plates terminate above the lower edge of the outer maxillary wall and have broad V-shaped lower margins. A prominent ridge also distinguishes the front of its medial shelf.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "Hendrickx and Mateus estimated 11 or 12 maxillary tooth positions in T. tanneri and at most 10 in T. gurneyi. These counts have limited diagnostic value on their own because tooth counts can vary within theropod species.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].items[0]",
+      "claimTextEn": "Torvosaurus tanneri: 11–12 estimated maxillary tooth positions — The American jaw has a prominent inner ridge and broad V-shaped points along the fused plates between teeth.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].items[1]",
+      "claimTextEn": "Torvosaurus gurneyi: At most 10 estimated maxillary tooth positions — The comparative Portuguese jaw has a straighter lower edge along its fused plates and lacks the same prominent ridge.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "Torvosaurus, Ceratosaurus and Allosaurus are documented in the Morrison Formation. Their regional occurrence does not establish a particular competitive or predator-prey interaction.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_-_2006_-_late_jurassic_dinosaurs_from_the_morrison_formation_usa_the_lourinha_and_alcobaca_formations_portugal_and_the_tendaguru_beds_tanzania_a_comparison.pdf",
+        "https://doi.org/10.1371/journal.pone.0233115"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0233115"
+      ],
+      "inspectedSourceIds": [
+        "mateus-2006",
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "sourceSha256s": [
+        "cb23dc88827abd546a851837fe3342b5f5ada224e32d9fbfcc266703fcdc399f",
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "The Mygatt-Moore Quarry study documented striations in theropod bite marks and measured their spacing to investigate the size of the animals responsible.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0233115"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0233115"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "sourceSha256s": [
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "Drumheller and colleagues identified T. tanneri as one possible maker of the largest set of bite-mark striations. They also considered other large theropods, including the specimen they discussed as Saurophaganax maximus. The marks do not securely identify their maker.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0233115"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0233115"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0233115",
+        "counter-epmc-high-frequencies-of-theropod-bite-marks-provide-evi"
+      ],
+      "sourceSha256s": [
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].claims[3]",
+      "claimTextEn": "The researchers reported no identified skeletal remains of T. tanneri in the Mygatt-Moore Quarry assemblage they examined.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0233115"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0233115"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0233115"
+      ],
+      "sourceSha256s": [
+        "7e1bbe911ba1f5dcbec122c53c088a6dac1709ed18be3745493696cc3163c939"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "Bipedal locomotion is inferred from the animal's theropod anatomy. The preserved limb material does not establish a particular grasping or hunting technique.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://doi.org/10.1080/08912963.2013.853056"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905",
+        "10.1080/08912963.2013.853056"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1080-08912963-2013-853056"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "ac42d5cf7a8afccae4ddd5df89325c831c28e58bea5f8811a7d52df2bba3a473"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "The type material cataloged as BYU-VP 2002 includes the left humerus and additional elements of both forelimbs from Dry Mesa Quarry.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "paleobiology-database-specimen-79452",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "2c8ed825d6e5bcc8aca7423a9107acb0396be1ee8cfd231b476f0264c8f7e3a2"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "FMNH PR 3060, collected in Wyoming in 1899, preserves parts of the right hand and left foot, including phalanges previously undescribed for Torvosaurus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/08912963.2013.853056",
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1080/08912963.2013.853056",
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-08912963-2013-853056",
+        "doi-10-1371-journal-pone-0088905"
+      ],
+      "sourceSha256s": [
+        "ac42d5cf7a8afccae4ddd5df89325c831c28e58bea5f8811a7d52df2bba3a473",
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "What survived from the Wyoming animal?: skull=missing, jaw_teeth=missing, neck=missing, trunk_back=partial, tail=missing, forelimbs=partial, hindlimbs=partial",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://doi.org/10.1080/08912963.2013.853056",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905",
+        "10.1080/08912963.2013.853056"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "doi-10-1080-08912963-2013-853056"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "ac42d5cf7a8afccae4ddd5df89325c831c28e58bea5f8811a7d52df2bba3a473"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "BYUVP 2002 (Morrison): A left upper arm bone and additional bones from the left and right forelimbs.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "paleobiology-database-specimen-79452",
+        "verify-retrieval-summary",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "2c8ed825d6e5bcc8aca7423a9107acb0396be1ee8cfd231b476f0264c8f7e3a2"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "BYU-VP 9122 (Morrison): An incomplete left maxilla, the principal tooth-bearing bone of the upper jaw, with preserved tooth sockets and fused plates between them.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0088905",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "specimens[2]",
+      "claimTextEn": "FMNH PR 3060 (Morrison): Three fragments of abdominal ribs, the third right metacarpal, a right finger bone, left metatarsals II–IV and a left toe bone.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1080/08912963.2013.853056",
+        "https://doi.org/10.1371/journal.pone.0088905"
+      ],
+      "citedDois": [
+        "10.1080/08912963.2013.853056",
+        "10.1371/journal.pone.0088905"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1080-08912963-2013-853056",
+        "doi-10-1371-journal-pone-0088905",
+        "paleobiology-database-occurrence-491435"
+      ],
+      "sourceSha256s": [
+        "ac42d5cf7a8afccae4ddd5df89325c831c28e58bea5f8811a7d52df2bba3a473",
+        "213346bee295c7180b6ecf9453b45735c58ae23713bee7c12c01cd21c87adf81",
+        "92bfc63efe42f2cf4e0770ad67a61d366fbcaad56caabdabd7b1b44428cb62c6"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-torvosaurus-tanneri-reconstruction-png: File:Torvosaurus tanneri Reconstruction.png",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction.png",
+        "https://creativecommons.org/licenses/by-sa/4.0"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-torvosaurus-tanneri-reconstruction-png"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-torvosaurus-tanneri: Torvosaurus tanneri",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/13d6de32-507a-4d96-ba11-897f71cecad1",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-torvosaurus-tanneri"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}

@@ -2153,4 +2153,64 @@ describe('Phase 5B Packet 6A: media classification gate, citation attribution ga
     expect(unbackedResult.passed).toBe(false);
     expect(unbackedResult.ungroundedCitations).toBe(1);
   });
+
+  it('rejects bot-gated mirror hosts (researchgate.net / academia.edu) without a resolved DOI and treats Commons credit wording as non-blocking in verifier prompt', () => {
+    const baseGrounded = [
+      'https://doi.org/10.1038/trex-1905',
+      'https://paleobiodb.org/data1.2/specs/single.json?id=101&show=coords,loc,strat,ages,ref,attr',
+    ];
+    const rgDraft = buildSampleDraft();
+    rgDraft.citations = [
+      {
+        label: 'Inabinett, 2018',
+        url: 'https://www.researchgate.net/publication/324230291_Dryosaurus_altus',
+        year: 2018,
+      },
+    ];
+    const blocked = runProvenanceGate(rgDraft, { groundedSourceUrls: baseGrounded });
+    expect(blocked.passed).toBe(false);
+    expect(blocked.ungroundedCitations).toBe(1);
+    expect(blocked.blockingIssues.some((i) => i.includes('bot-gated mirror host'))).toBe(true);
+
+    const rgWithDoi = buildSampleDraft();
+    rgWithDoi.citations = [
+      {
+        label: 'Inabinett, 2018',
+        url: 'https://www.researchgate.net/publication/324230291_Dryosaurus_altus',
+        doi: '10.1000/dryosaurus-2018',
+        year: 2018,
+      },
+    ];
+    const allowedWithDoi = runProvenanceGate(rgWithDoi, {
+      groundedSourceUrls: baseGrounded,
+      resolvedDois: ['10.1000/dryosaurus-2018'],
+    });
+    expect(allowedWithDoi.passed).toBe(true);
+
+    const prompt = buildVerificationPrompt(buildSampleDraft(), {
+      speciesSlug: 'tyrannosaurus-rex',
+      binomialName: 'Tyrannosaurus rex',
+      targetSnapshotId: 'maastrichtian-70ma',
+      cacheDir: '/tmp/verify',
+      retrievedAt: new Date().toISOString(),
+      counterEvidenceQuery: 'test',
+      pbdb: null,
+      doiChecks: [],
+      primaryUrlChecks: [],
+      counterEvidence: [],
+      groundedSourceUrls: baseGrounded,
+      evidenceBlocks: [],
+      notes: [],
+      sourcesManifest: {
+        schemaVersion: 1,
+        speciesSlug: 'tyrannosaurus-rex',
+        generatedAt: new Date().toISOString(),
+        sources: [],
+      },
+      sourcesManifestDigest: 'a'.repeat(64),
+    });
+    expect(prompt).toContain('non-blocking caveat');
+    expect(prompt).toContain('npm run research:artwork');
+    expect(prompt).toContain('disallowed licenses');
+  });
 });

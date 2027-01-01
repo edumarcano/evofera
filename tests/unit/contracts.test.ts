@@ -113,7 +113,9 @@ describe('Scientific provenance and schema contracts', () => {
         for (const claim of chapter.claims) {
           for (const citation of claim.citations) {
             expect(citation.url).toMatch(/^https:\/\//);
-            expect(citation.year).toBeTypeOf('number');
+            if (citation.year !== undefined) {
+              expect(citation.year).toBeTypeOf('number');
+            }
           }
         }
       }

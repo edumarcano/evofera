@@ -2343,7 +2343,15 @@ const NON_EPITHET_ENGLISH_WORDS: ReadonlySet<string> = new Set([
   'large', 'small', 'broad', 'narrow', 'long', 'short', 'low', 'high', 'heavy', 'light',
   'thick', 'thin', 'flat', 'wide', 'deep', 'distinct', 'similar', 'different', 'complete',
   'incomplete', 'fragmentary', 'partial', 'older', 'younger', 'earlier', 'later',
-  'relative', 'relatives', 'grow', 'grows', 'resemble', 'resembles', 'identify', 'identifies',
+  'relative', 'relatives', 'grow', 'grows', 'grew', 'resemble', 'resembles', 'identify', 'identifies',
+  'head', 'heads', 'bit', 'refer', 'refers', 'suggest', 'suggests', 'provide', 'provides',
+  'generate', 'generates', 'use', 'uses', 'share', 'shares', 'shared', 'hold', 'holds', 'held',
+  'carry', 'carries', 'ran', 'stood', 'remain', 'remains', 'came', 'lost', 'kept', 'built',
+  'ever', 'never', 'even', 'already', 'almost', 'nearly', 'once', 'twice', 'sample', 'samples',
+  'took', 'take', 'takes', 'made', 'make', 'makes', 'gave', 'give', 'gives', 'went', 'got',
+  'get', 'gets', 'put', 'set', 'saw', 'see', 'seen', 'knew', 'know', 'became', 'become',
+  'began', 'begin', 'well', 'down', 'away', 'again', 'first', 'second', 'third', 'last',
+  'next', 'now', 'soon', 'yet', 'too', 'much', 'less', 'quite', 'rather',
   'humerus', 'humeri', 'femur', 'femora', 'tibia', 'fibula', 'radius', 'ulna', 'scapula',
 ]);
 
@@ -2522,7 +2530,7 @@ export function findLocalizationSemanticParityIssues(
       const isNegatedConfirmed =
         absolutistMatch !== null &&
         absolutistMatch.index !== undefined &&
-        /^confirmad[oa]$/i.test(absolutistMatch[0]) &&
+        /^(?:se\s+ha\s+|est[aá]\s+)?confirmad[oa]$/i.test(absolutistMatch[0]) &&
         /\b(?:no|ning[uú]n[oa]?|sin|ni|nunca|tampoco)\b/i.test(
           pair.es
             .slice(Math.max(0, absolutistMatch.index - 80), absolutistMatch.index)

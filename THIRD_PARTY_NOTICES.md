@@ -34,6 +34,19 @@ Evofera offers its copyrightable contributions to the adaptations, if any, under
 | *Herrerasaurus ischigualastensis* | Fred Wierum, [Herrerasaurus ischigualastensis Illustration.jpg](https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Monsieur X cropped the image. |
 | *Eoraptor lunensis* | Nobu Tamura, [Eoraptor NT small.jpg](https://commons.wikimedia.org/wiki/File:Eoraptor_NT_small.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | FunkMonk revised the claws and anatomy. The source retains the human scale figure, which the adaptation omits. [Artist’s post](http://spinops.blogspot.dk/2015/07/eoraptor-lunensis.html?q=Eoraptor). |
 
+### Licensed originals (no AI habitat adaptation yet)
+
+These six Wave 2 stories display the credited Wikimedia Commons reconstructions converted to WebP and resized to 1600 px wide.
+
+| Species | Artist and Commons source | Source license | Revisions and notes |
+| --- | --- | --- | --- |
+| *Anzu wyliei* | Connor Ashbridge, [Anzu wyliei life reconstruction.png](https://commons.wikimedia.org/wiki/File:Anzu_wyliei_life_reconstruction.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Minor adjustment uploaded by Ddinodan (2026-10-14). |
+| *Thescelosaurus neglectus* | Connor Ashbridge, [Thescelosaurus neglectus.png](https://commons.wikimedia.org/wiki/File:Thescelosaurus_neglectus.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | No additional changes recorded. |
+| *Camarasaurus lentus* | Connor Ashbridge, [Camarasaurus supremus life reconstruction.png](https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Minor adjustment uploaded by Ddinodan (2026-09-25). Depicts *C. supremus* as a genus-level stand-in. |
+| *Dryosaurus altus* | TotalDino, [Dryosaurus TD.png](https://commons.wikimedia.org/wiki/File:Dryosaurus_TD.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Hand shading updated by TotalDino (2024-12-04). |
+| *Apatosaurus louisae* | Connor Ashbridge, [Apatosaurus louisae.png](https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | No additional changes recorded. |
+| *Torvosaurus tanneri* | Fred Wierum, [Torvosaurus tanneri Reconstruction.png](https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Based on Scott Hartman. Wierum adjusted the ear opening and rendered the image; a crop by Monsieur X was reverted by PaleoGeekSquared. |
+
 The [README screenshots](docs/screenshots) show the habitat adaptations above and the original *Tyrannosaurus rex* by Steveoc 86. The map also uses the [Ancient Earth datasets](#ancient-earth) and the [*Tyrannosaurus rex* silhouette](#silhouettes) by Jack Mayer Wood.
 
 ### Earlier illustrations
@@ -74,6 +87,12 @@ Nine profiles come from PhyloPic. Slate Weasel released the Eoraptor diagram and
 - [*Ceratosaurus nasicornis*](https://www.phylopic.org/images/4d7d38eb-0973-4bac-b7c7-99e63c40fe82) by Tasman Dixon · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - [*Pachycephalosaurus wyomingensis*](https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_size_chart.png) by Megaraptor-The-Allo · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 - [*Eodromaeus murphi*](https://commons.wikimedia.org/wiki/File:Eodromaeus_silhouette_01.png) by Conty · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) (mirrored to face left)
+- [*Anzu wyliei*](https://www.phylopic.org/images/0de79605-b06b-4efe-8617-397fa715b59e) by Itai Fein · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- [*Thescelosaurus neglectus*](https://www.phylopic.org/images/b7879e57-baca-4cd2-83c5-e85e8971a85f) by Caleb M. Brown · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [*Camarasaurus lentus*](https://commons.wikimedia.org/wiki/File:Camarasaurus_Silhouette.svg) by PaleoGeekSquared (uploaded by Sittaco) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [*Dryosaurus elderae*](https://commons.wikimedia.org/wiki/File:Dryosaurus_Scale.svg) by Slate Weasel · [Public domain](https://commons.wikimedia.org/wiki/File:Dryosaurus_Scale.svg#Licensing) (genus stand-in for *D. altus*, mirrored to face left)
+- [*Apatosaurus louisae*](https://www.phylopic.org/images/bac0680e-2f70-4f46-b814-b62b0b9059b1) by Iain Reid · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [*Torvosaurus tanneri*](https://www.phylopic.org/images/ed4e83ce-978a-4fe6-817c-cd717300127f) by Tasman Dixon · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
 
 ## Modern maps
 

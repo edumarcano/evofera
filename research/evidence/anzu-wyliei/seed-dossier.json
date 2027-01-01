@@ -1,0 +1,425 @@
+{
+  "speciesSlug": "anzu-wyliei",
+  "binomialName": "Anzu wyliei",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "ageRangeMa": [
+    72.2,
+    66
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      72.2,
+      66
+    ],
+    "primaryWindowMa": [
+      72.2,
+      66
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Hell Creek"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [72.2, 66] Ma overlaps target region [68, 66] Ma (countries=US; formations=Hell Creek; paleocoords=5/5).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 5,
+    "paleoCoordTotalCount": 5,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 5,
+    "reasons": [
+      "Primary window [72.2, 66] Ma overlaps target region [68, 66] Ma (countries=US; formations=Hell Creek; paleocoords=5/5)."
+    ]
+  },
+  "formations": [
+    "Hell Creek"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "1197891",
+      "collectionNo": "48235",
+      "localityName": "Harding, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.787,
+        45.873
+      ],
+      "paleoLonLat": [
+        -77.59,
+        52.35
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1197891&show=coords,loc,strat,ages,ref",
+      "notes": "M. C. Lamanna, H.-D. Sues, E. R. Schachner, and T. R. Lyson. 2014. A New large-bodied oviraptorosaurian theropod dinosaur from the latest Cretaceous of western North America. PLoS ONE 9(3):e92022:1-16"
+    },
+    {
+      "id": "1197990",
+      "collectionNo": "154928",
+      "localityName": "Slope, North Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.979,
+        46.328
+      ],
+      "paleoLonLat": [
+        -77.58,
+        52.82
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1197990&show=coords,loc,strat,ages,ref",
+      "notes": "M. C. Lamanna, H.-D. Sues, E. R. Schachner, and T. R. Lyson. 2014. A New large-bodied oviraptorosaurian theropod dinosaur from the latest Cretaceous of western North America. PLoS ONE 9(3):e92022:1-16"
+    },
+    {
+      "id": "1554584",
+      "collectionNo": "48235",
+      "localityName": "Harding, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.787,
+        45.873
+      ],
+      "paleoLonLat": [
+        -77.59,
+        52.35
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1554584&show=coords,loc,strat,ages,ref",
+      "notes": "K. Tsujimura, M. Manabe, Y. Chiba, and T. Tsuihiji. 2021. Metatarsals of a large caenagnathid cf. Anzu wyliei (Theropoda: Oviraptorosauria) from the Hell Creek Formation in South Dakota, U.S.A. Canadian Journal of Earth Sciences"
+    },
+    {
+      "id": "1554594",
+      "collectionNo": "152397",
+      "localityName": "Garfield County, Montana, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -107.35,
+        47.053
+      ],
+      "paleoLonLat": [
+        -80.94,
+        54.2
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1554594&show=coords,loc,strat,ages,ref",
+      "notes": "T. M. Cullen, D. J. Simon, E. K. C. Benner, and D. C. Evans. 2020. Morphology and osteohistology of a large‐bodied caenagnathid (Theropoda, Oviraptorosauria) from the Hell Creek Formation (Montana): implications for size‐based classifications and growth reconstruction in theropods. Papers in Palaeontology"
+    },
+    {
+      "id": "1588482",
+      "collectionNo": "224484",
+      "localityName": "Butte, South Dakota, US, Hell Creek",
+      "country": "US",
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        72.2,
+        66
+      ],
+      "coordinatesLonLat": [
+        -103.189,
+        45
+      ],
+      "paleoLonLat": [
+        -77.35,
+        51.39
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1588482&show=coords,loc,strat,ages,ref",
+      "notes": "W. W. Stein. 2021. The paleontology, geology and taphonomy of the Tooth Draw Deposit; Hell Creek Formation (Maastrictian), Butte County, South Dakota. The Journal of Paleontological Sciences JPS.C.21:0001:1-108"
+    }
+  ],
+  "specimenLeads": [],
+  "sources": [
+    {
+      "id": "a-new-large-bodied-oviraptorosaurian-theropod-dinosaur-from-the-",
+      "title": "A New Large-Bodied Oviraptorosaurian Theropod Dinosaur from the Latest Cretaceous of Western North America",
+      "url": "https://doi.org/10.1371/journal.pone.0092022",
+      "doi": "10.1371/journal.pone.0092022",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "c7e7a3f277d89824c3c1ef9cf92010b57ca8bde6dbf6e14f999fd22a1335dadb",
+      "extractedCharCount": 88211,
+      "excerpt": "[chars 710–1202] Abstract\nThe oviraptorosaurian theropod dinosaur clade Caenagnathidae has long been enigmatic due to the incomplete nature of\nnearly all described fossils. Here we describe Anzu wyliei gen. et sp. nov., a new taxon of large-bodied caenagnathid based\nprimarily on three well-preserved partial skeletons. The specimens were recovered from the uppermost Cretaceous (upper\nMaastrichtian) Hell Creek Formation of North and South Dakota, and are therefore among the stratigraphically youngest\nknown\n...\n[chars 10826–11275] DB96DA97308D\nAnzu wyliei sp. nov.\nurn:lsid:zoobank.org:act:E164FB53-289F-4B0E-916C-\nC581F2DE57A4\nHolotype. CM 78000, a disarticulated but closely associated\npartial skeleton that includes premaxilla fragments, the incomplete\nbraincase, both quadrates and pterygoids, additional cranial\nfragments, the nearly complete but disarticulated mandible,\nmultiple cervical and caudal vertebrae, numerous cervical and\ndorsal ribs, gastralia, and hemal arches,\n...\n[chars 12827–13273] collections activities at Carnegie Museum of Natural History.\nLocalities and horizon. Harding County, South Dakota,\nUnited States of America (CM 78000, CM 78001 [skeletons\nseparated by only ,100 m]; FMNH PR 2296); Slope County,\nNorth Dakota, United States of America (MRF 319) (Figure 1).\nUpper Cretaceous (upper Maastrichtian [55]) Hell Creek Forma-\ntion.\nThe holotype of Anzu wyliei gen. et sp. nov. (CM 78000) was\nrecovered from an exposure on\n...\n[chars 18002–18443] approximately 10% of maximum proximodistal length versus\napproximately 15% in H. giganteus).\nTaxonomic comments. We as..."
+    },
+    {
+      "id": "a-new-oviraptorosaur-dinosauria-theropoda-from-the-end-maastrich",
+      "title": "A new oviraptorosaur (Dinosauria: Theropoda) from the end-Maastrichtian Hell Creek Formation of North America",
+      "url": "https://doi.org/10.1371/journal.pone.0294901",
+      "doi": "10.1371/journal.pone.0294901",
+      "year": 2024,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 84449,
+      "excerpt": "[chars 0–491] Introduction Oviraptorosauria was a clade of maniraptoran theropods characterized by a foreshortened rostrum, often bearing an edentulous beak, and highly pneumatic skeletons, a combination that easily distinguishes them from other theropod groups [ 1 ]. Oviraptorosaurs are known from well-preserved fossils, primarily from Asia, that have yielded insight into the biology, morphology, diversity, and evolutionary history of this peculiar group of theropods [ 1 – 19 ]. The earliest certain\n...\n[chars 3603–4039] was the discoveries of three exceptionally complete caenagnathid skeletons and their description as Anzu wyliei [ 12 ], which remains one of the most completely known caenagnathids. This discovery drastically improved the phylogenetic representation of caenagnathids, and helped clarify different aspects of caenagnathid evolution [ 41 , 47 – 49 ]. Anzu wyliei specimens further elucidated the unusual skulls and skeletal proportions of\n...\n[chars 5627–6068] new, partial caenagnathid hindlimb intermediate in size between known specimens from the Hell Creek Formation. Building on recent work [ 46 , 51 , 52 ], we anticipated that this specimen might provide an opportunity to assess growth across ontogeny in Anzu wyliei . Surprisingly, our morphological and histological results indicate that the specimen does not represent a juvenile Anzu wyliei , but a morphologically-distinct adult individual\n...\n[chars 51084–51532] at presumably equivalent ontogenetic stages do not show this feature [ 3 , 32 ]. Together, these morphological features distinguish CM 96523 fro..."
+    },
+    {
+      "id": "new-caenagnathid-theropoda-oviraptorosauria-material-from-the-la",
+      "title": "NEW CAENAGNATHID (THEROPODA: OVIRAPTOROSAURIA) MATERIAL FROM THE LANCE FORMATION (MAASTRICHTIAN) OF WYOMING",
+      "url": "https://doi.org/10.1130/abs/2021am-370156",
+      "doi": "10.1130/abs/2021am-370156",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1377,
+      "excerpt": "The Maastrichtian (uppermost Cretaceous) deposits of North America are well-known for their numerous dinosaur fossils, including such well known genera as Tyrannosaurus and Triceratops. In 2014, a new genus of large caenagnathid oviraptorosaur, named Anzu wyliei was announced from the Hell Creek Formation of North and South Dakota. Additional finds have turned up in the Hell Creek Formation in both South Dakota and Montana. Nevertheless, Anzu continues to be a rare taxon with only a handful of specimens described. A recently discovered bonebed in the Lance Formation of eastern Wyoming has yielded associated skeletons of multiple dinosaur taxa including Edmontosaurus, Triceratops, Thescelosaurus, and Anzu. The Anzu fossils come from the left leg of a single individual, spread out along a single trajectory. The discovered material includes a tibia, fibula, astragalocalcaneum, metatarsal I, possible metatarsal II, possible metatarsal IV, two pedal phalanges, and a pedal ungual. We refer this specimen to Anzu due to the presence of the tubercle on the astragalocalcaneum as well as the similarity of the tibia and fibula to the Anzu type series. A radius was also discovered nearby at the site that may pertain to the same species and individual. These discoveries increase the known specimens of Anzu and are the first specimens described from the Lance Formation."
+    },
+    {
+      "id": "morphology-and-osteohistology-of-a-large-bodied-caenagnathid-the",
+      "title": "Morphology and osteohistology of a large‐bodied caenagnathid (Theropoda, Oviraptorosauria) from the Hell Creek Formation (Montana): implications for size‐based classifications and growth reconstruction in theropods",
+      "url": "https://zenodo.org/records/4954280",
+      "doi": "10.1002/spp2.1302",
+      "year": 2020,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1682,
+      "excerpt": "Oviraptorosaurs, like many coelurosaurians, are frequently diagnosed using incomplete or fragmentary skeletal remains, with factors such as body size often used to assign material to a particular taxon or as a basis for describing new species. Here we describe a partial skeleton,ROM VP65884, from the Hell Creek Formation (Montana,USA), and through morphological and phylogenetic comparisons identify it as belonging to Caenagnathidae, and probably referable to Anzu wyliei. We perform multi‐element osteohistological sampling of the tibia, fibula, manual phalanx, rib and gastralium ofROM VP65884 to determine the ontogenetic status of the individual, and to perform a detailed assessment of the intra‐skeletal variation present in a series of histological proxies for growth and development. Skeletochronological analysis suggestsROM VP65884 was still actively growing at time of death. Lacunar area was variable, but consistent with values reported for other dinosaurs and vertebrates. Osteocyte lacunar density was found to be relatively similar to the few previous measurements known from coelurosaurian dinosaurs, and preserved no ontogenetic pattern. Osteocyte lacunar density (OLD) was much higher in sampled rib and gastralia elements when compared to limbs, and the high variability inOLDoverall lends further support against the hypothesis of this feature acting as a proxy for mass‐specific growth rate. Our results stress the importance of using osteohistological analyses to constrain variation and permit ontogenetic assessment, and suggest caution be taken when using size as a de..."
+    },
+    {
+      "id": "caenagnathids-of-the-dinosaur-park-formation-campanian-of-albert",
+      "title": "Caenagnathids of the Dinosaur Park Formation (Campanian) of Alberta, Canada: anatomy, osteohistology, taxonomy, and evolution",
+      "url": "https://doi.org/10.18435/vamp29362",
+      "doi": "10.18435/vamp29362",
+      "year": 2020,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "fetch_blocked_or_paywalled",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 2000,
+      "excerpt": "Our understanding of caenagnathid anatomy, diversity, and ecology has improved considerably in the past twenty years, but numerous issues still remain. Among these, the diversity and taxonomy of caenagnathids from the Dinosaur Park Formation of Alberta, Canada, have remained problematic. Whereas some authors recognize three genera, others suggest only two were present, and there is considerable disagreement about which specimens are referable to which genus. This study aims to resolve this issue by reviewing the known specimens and using osteohistology, to establish a testable taxonomic framework of Dinosaur Park Formation caenagnathids. Numerous new specimens from all regions of the skeleton provide insight into morphological variation in caenagnathids, and three morphotypes are recognized based on a combination of morphological features and body size. Osteohistology shows that representatives in each body size class are at skeletal maturity, and therefore supports the delineation of three taxa: the smaller Citipes elegans gen. nov., the intermediate Chirostenotes pergracilis, and the larger Caenagnathus collinsi, new material of which shows it rivalled Anzu wyliei in size. However, these analyses also raise concerns about the referral of isolated material to each taxon in the absence of skeletal overlap between specimens or osteohistological analysis. Caenagnathids are consistently recovered throughout the Dinosaur Park Formation interval, and two geographic clusters of increased abundance probably reflect collection and taphonomic biases. The coexistence of three taxa..."
+    },
+    {
+      "id": "a-caenagnathid-oviraptorosaur-metatarsal-from-the-mesaverde-form",
+      "title": "A caenagnathid oviraptorosaur metatarsal from the Mesaverde Formation (Campanian), Wyoming",
+      "url": "https://doi.org/10.18435/vamp29376",
+      "doi": "10.18435/vamp29376",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "0c8cf769512aa49bf29167a9a20fdc28c10fa47637c1b7279ae3948f1f64c950",
+      "extractedCharCount": 54621,
+      "excerpt": "[chars 718–1216] INTRODUCTION\nCaenagnathidae is a group of edentulous theropods that\nis nested within the clade Oviraptorosauria, and their\nfossil remains have been reported from Cretaceous strata\nof western North America and Asia (e.g., Sullivan et al.,\n2011; Longrich et al. 2013; Lamanna et al. 2014; Funston\nand Currie 2016; Funston 2020). Derived oviraptorosaurs,\nincluding caenagnathids, are unique among theropods in\nthe possession of beaked jaws, prominent cranial crests,\nfeathered wings and pygostyle-like\n...\n[chars 13276–13713] left metatarsal I, missing only the proximal-most part\nof the bone and with some slightly abraded areas on the dis-\ntal articulation surface. The specimen measures 28 mm prox-\nimodistally, 11 mm dorsoventrally, and 9 mm mediolaterally\nat the distal articulation surface. Scaling from the holotype\nof Anzu wyliei (CM 78000) based on the distal width of the\ncorresponding bone, the original proximodistal length of\nUW 44439 is estimated at\n...\n[chars 39156–39605] con-\ndyle, triangular shaft) that is more reminiscent of the\ncondition seen in larger caenagnathids, like Anzu wyliei\nor “Macrophalangia canadensis” (CMN 8538). This raises\nquestions as to whether known variation in first metatarsals\nof caenagnathids is the result of allometry, ontogeny, tax-\nonomy, or a combination of these factors. Nonetheless, our\nfindings indicate that metatarsal I is distinctive in caenag-\nnathids and other oviraptorosaurs,\n...\n[chars 43435–43878] and aquatic vertebrate paleocommunities of the Mesaverde\nFormation (Upper Cretaceous, Campanian) of the Wind River\nand Bi..."
+    },
+    {
+      "id": "metatarsals-of-a-large-caenagnathid-cf-anzu-wyliei-theropoda-ovi",
+      "title": "Metatarsals of a large caenagnathid cf. Anzu wyliei (Theropoda: Oviraptorosauria) from the Hell Creek Formation in South Dakota, USA",
+      "url": "http://hdl.handle.net/1807/106678",
+      "doi": "10.1139/cjes-2020-0171",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "3064bd4e4d448bdb5e6ad9d890204ae74d03a6bbdf507e5c79fdedd07f788e3e",
+      "extractedCharCount": 50264,
+      "excerpt": "[chars 1386–1884] Abstract\n21 Isolated metatarsals III and IV of a caenagnathid theropod likely referable to Anzu wyliei are\n22 described from a locality of the Hell Creek Formation in northwestern South Dakota of the\n23 U.S.A. These bones are missing from the holotype and only partial shafts have been\n24 described for a specimen referable to this species. Accordingly, the present description adds\n25 further anatomical information on this already well-known species of Caenagnathidae. The\n26 present finding also\n...\n[chars 2026–2471] Caenagnathidae, Hell Creek Formation, Maastrichtian\n30\n31\n32\n33\n34\n35\n36\n37\n38\nPage 2 of 36\n\nDraft\n3\n39\n40\n41 Introduction\n42 The caenagnathid theropod Anzu wyliei has been described from localities of the\n43 Maastrichtian Hell Creek Formation in North and South Dakota (Lamanna et al. 2014). It is a\n44 large-bodied member of Oviraptorosauria and, with the femoral length ranging from 500 to\n45 525 mm and the total length estimated to be 3.5 m\n...\n[chars 21828–22269] mm and 147 mm in Elmisaurus rarus (ZPAL MgD-I/98;\n279 Osmólska, 1981) and 172 mm and 161 mm in Citipes elegans (TMP 1982.016.0006; Funston\n280 et al., 2016), respectively. The large oviraptorosaurian Anzu wyliei, of which three known\n281 femora range from 500 to 525 mm in length, was described from localities of the same\n282 formation exposed in North and South Dakota (Lamanna et al., 2014). Accordingly, it is\nPage 15 of 36\n\nDraft\n16\n283\n...\n[chars 33307–33755] Mosasaur, 1: 89–118.\n419 Fastovsky, D.E. 1987. Paleoenvironments of vertebrate-bearing strata during the\n420 Cretaceous-Pa..."
+    },
+    {
+      "id": "constraining-the-body-mass-range-of-anzu-wyliei-using-volumetric",
+      "title": "Constraining the body mass range of Anzu wyliei using volumetric and extant-scaling methods",
+      "url": "https://doi.org/10.18435/vamp29375",
+      "doi": "10.18435/vamp29375",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "2d1c689a4587cb5da5994ff234a7a3d1aceef5c106db28cd0e26086a73dc6066",
+      "extractedCharCount": 36058,
+      "excerpt": "[chars 716–1213] INTRODUCTION\nBody mass is an important characteristic of organisms, as\nit relates to many important life functions such as metabolic\nrate (Strotz et al. 2018), relative maturity, and biomechan-\nics (Hutchinson et al. 2011; Sander et al. 2011; Schmidt-\nNielsen 1984). However, it is much harder to estimate body\nmass of extinct taxa due to a variety of factors including a\nlack of soft tissues, and taphonomic distortion of bones.\nA wide range of techniques have been developed to try to\nsolve this\n...\n[chars 6754–7202] scaling method.\nMATERIALS AND METHODS\nVolumetric Mass Estimation\nTo conduct volumetric mass estimation, multiple elements\nof the paratype specimen of Anzu wyliei (CM 78001) and a\nsecond caenagnathid from the Hell Creek Formation (cur-\nrently being described) were digitized using photogram-\nmetry. Digital photographs were captured with a Canon\nEOS Rebel T3i DSLR, with point clouds derived from\nthe photos using Agisoft Metashape. Imperfections in\n...\n[chars 7653–8102] were digitized\nincluded the left metatarsal III and the right metatarsal IV.\nWhile not pertaining to Anzu wyliei, these elements were\nscaled to appropriate proportions using data from a cur-\nrently unpublished specimen (M. Lamanna, pers. comm.\n2020). 3D scans of a series of presacral vertebrae from both\nthe holotype (CM 78000) and referred specimen (CM\n78001) were provided by L. Roberts.\nTo surmount time constraints, the rest of the skeleton was\n...\n[chars 8327–8777] sculpted elements\nincluded cervical and dorsal ribs, sacral and caudal vertebrae\nand chevrons, the entire pectoral gi..."
+    },
+    {
+      "id": "a-new-caenagnathid-dinosaur-from-the-upper-cretaceous-wangshi-gr",
+      "title": "A new caenagnathid dinosaur from the Upper Cretaceous Wangshi Group of Shandong, China, with comments on size variation among oviraptorosaurs",
+      "url": "https://doi.org/10.1038/s41598-018-23252-2",
+      "doi": "10.1038/s41598-018-23252-2",
+      "year": 2018,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "f23cc522737fb1e403676db2d270d1c12e607152b74aa55c58b499596a11b5bf",
+      "extractedCharCount": 48844,
+      "excerpt": "[chars 0–498] 1SCiENtifiC REPORTS | (2018) 8:5030 | DOI:10.1038/s41598-018-23252-2\nwww.nature.com/scientificreports\nA new caenagnathid dinosaur from\nthe Upper Cretaceous Wangshi\nGroup of Shandong, China, with\ncomments on size variation among\noviraptorosaurs\nYilun Yu1, Kebai Wang2, Shuqing Chen2, Corwin Sullivan3,4, Shuo Wang 5,6, Peiye Wang2 &\nXing Xu7\nThe bone-beds of the Upper Cretaceous Wangshi Group in Zhucheng, Shandong, China are rich in fossil\nremains of the gigantic hadrosaurid Shantungosaurus. Here\n...\n[chars 30156–30601] end, longitudinal groove on distal\narticular surface, and prominent oblique, ridge-like medial hemicondyle at distal end. To determine whether\nthese hindlimb features imply any locomotor peculiarities would require a strict biomechanical analysis, but they\nnevertheless indicate the presence of an unusual endemic oviraptorosaurian group in the Late Cretaceous of Asia.\nSize evolution has been explored previously in dinosaurs as a whole, and in\n...\n[chars 38251–38695] Important features of Caudipteryx—Evidence from two nearly complete new\nspecimens. Vertebrata Pal Asiatica 38, 241–254 (2000).\n25. Xu, X., Tan, Q.-W., Sullivan, C., Han, F. L. & Xiao, D. A short-armed troodontid dinosaur from the Upper Cretaceous of Inner Mongolia\nand its implications for troodontid evolution. PLoS ONE 6, 1–12, e22916. https://doi.org/10.1371/journal.pone.0022916 (2011).\n26. Zanno, L. E., Varricchio, D. J., O’Connor, P. M.,\n...\n[chars 40733–41177] Museum\nNovitates 3654, 1–63 (2009).\n37. Currie, P. & Peng, J. H. A juvenile specimen of Saurornithoides mongoliensis from..."
+    },
+    {
+      "id": "functional-anatomy-of-a-giant-toothless-mandible-from-a-bird-lik",
+      "title": "Functional anatomy of a giant toothless mandible from a bird-like dinosaur: Gigantoraptor and the evolution of the oviraptorosaurian jaw",
+      "url": "https://doi.org/10.1038/s41598-017-15709-7",
+      "doi": "10.1038/s41598-017-15709-7",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 47422,
+      "excerpt": "[chars 0–495] Introduction The Oviraptorosauria is a group of coelurosaurian theropod dinosaurs that are first recorded in the Aptian stage of the Early Cretaceous (~125 million years ago) 1 , 2 (but some phylogenetic analyses suggest an earlier Middle-Late Jurassic age instead 3 ) and became extinct at the end of the Cretaceous (~66 million years ago) 4 . They are often described as ‘bird-like’ as they possess several characteristics that are also found in living birds, most notably a beak 4 , but early\n...\n[chars 1134–1584] However, little is known about how feeding behaviour might have changed within the clade along its two main lineages – Caenagnathidae and Oviraptoridae 12 , 13 . Caenagnathids are known from both North America and Asia whereas oviraptorids have only been discovered in Asia 12 . Both of them possess bizarre cranio-mandibular features that deviate from typical theropods (e.g. toothlessness, skull pneumatisation and possession of a cranial crest and\n...\n[chars 38480–38918] bite forces than caenagnathids, which indicates a likely difference in their feeding styles (e.g. more crushing-related feeding activities in oviraptorids compared to caenagnathids). The possession of a beak was linked to a shift from carnivory to herbivory in many coelurosaur lineages including Oviraptorosauria 5 , although the heavily worn teeth of the stemward oviraptorosaur Incisivosaurus still provides the most direct evidence of\n...\n[chars 39605–40054] oviraptorosaurs, its high plasticity allowed the diversification of beak forms in more crownward oviraptorosaurs without being..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-anzu-wyliei-localities-png",
+      "title": "File:Anzu wyliei localities.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Anzu_wyliei_localities.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Lamanna MC, Sues H-D, Schachner ER, Lyson TR; revised by Animalparty",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei_localities.png"
+    },
+    {
+      "id": "wikimedia-file-anzu-cmnh-white-background-jpg",
+      "title": "File:Anzu CMNH White Background.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Anzu_CMNH_White_Background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Tadek Kurpaski from Pittsburgh,PA, USA; revised by Skekzilla",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Anzu_CMNH_White_Background.jpg"
+    },
+    {
+      "id": "wikimedia-file-anzu-wyliei-jpg",
+      "title": "File:Anzu wyliei.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Anzu_wyliei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Fred Wierum; revised by PaleoGeekSquared, Monsieur X",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei.jpg"
+    },
+    {
+      "id": "wikimedia-file-anzu-wyliei-theropod-dinosaur-hell-creek-formatio",
+      "title": "File:Anzu wyliei theropod dinosaur (Hell Creek Formation, Upper Cretaceous; western Harding County, far-northwestern South Dakota, USA) 2 (15227887438).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Anzu_wyliei_theropod_dinosaur_%28Hell_Creek_Formation%2C_Upper_Cretaceous%3B_western_Harding_County%2C_far-northwestern_South_Dakota%2C_USA%29_2_%2815227887438%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "James St. John; revised by Ser Amantio di Nicolao",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei_theropod_dinosaur_(Hell_Creek_Formation,_Upper_Cretaceous;_western_Harding_County,_far-northwestern_South_Dakota,_USA)_2_(15227887438).jpg"
+    },
+    {
+      "id": "wikimedia-file-anzu-wyliei-life-reconstruction-png",
+      "title": "File:Anzu wyliei life reconstruction.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Anzu_wyliei_life_reconstruction.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Connor Ashbridge; revised by Ddinodan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Anzu_wyliei_life_reconstruction.png"
+    },
+    {
+      "id": "phylopic-anzu-wyliei",
+      "title": "Anzu wyliei",
+      "url": "https://images.phylopic.org/images/8d8bb37c-4f20-44f2-817a-ce7aabaf2bc8/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Will Toosey",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/8d8bb37c-4f20-44f2-817a-ce7aabaf2bc8"
+    },
+    {
+      "id": "phylopic-anzu-wyliei-2",
+      "title": "Anzu wyliei",
+      "url": "https://images.phylopic.org/images/0de79605-b06b-4efe-8617-397fa715b59e/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Itai Fein",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/0de79605-b06b-4efe-8617-397fa715b59e"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 2
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T21:38:57.836Z"
+}

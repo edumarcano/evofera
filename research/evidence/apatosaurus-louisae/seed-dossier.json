@@ -1,0 +1,843 @@
+{
+  "speciesSlug": "apatosaurus-louisae",
+  "binomialName": "Apatosaurus louisae",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 0
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=5/5).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 5,
+    "paleoCoordTotalCount": 5,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 5,
+    "reasons": [
+      "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=5/5)."
+    ]
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "150311",
+      "collectionNo": "13341",
+      "localityName": "Jefferson, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.187,
+        39.653
+      ],
+      "paleoLonLat": [
+        -53.04,
+        35.53
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=150311&show=coords,loc,strat,ages,ref",
+      "notes": "O. C. Marsh. 1879. Principal characters of American Jurassic dinosaurs. Part II. American Journal of Science, Series 3 17:86-92"
+    },
+    {
+      "id": "409321",
+      "collectionNo": "11611",
+      "localityName": "Mesa, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -108.996,
+        39.238
+      ],
+      "paleoLonLat": [
+        -61.34,
+        35.75
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=409321&show=coords,loc,strat,ages,ref",
+      "notes": "J. R. Foster, R. K. Hunt-Foster, M. A. Gorman, K.C. Trujillo, C. A. Suarez, J. B. McHugh, J. E. Peterson, J. P. Warnock, and H. E. Schoenstein. 2018. Paleontology, taphonomy, and sedimentology of the Mygatt-Moore Quarry, a large dinosaur bonebed in the Morrison Formation, western Colorado—implications for Upper Jurassic dinosaur preservation modes. Geology of the Intermountain West 5:23-93"
+    },
+    {
+      "id": "474524",
+      "collectionNo": "21852",
+      "localityName": "Uintah, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "paleoLonLat": [
+        -61.86,
+        37.35
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=474524&show=coords,loc,strat,ages,ref",
+      "notes": "W. J. Holland. 1915. A new species of Apatosaurus. Annals of Carnegie Museum 10(1-2):143-145"
+    },
+    {
+      "id": "481757",
+      "collectionNo": "48128",
+      "localityName": "Fremont, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.232,
+        38.548
+      ],
+      "paleoLonLat": [
+        -53.32,
+        34.45
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=481757&show=coords,loc,strat,ages,ref",
+      "notes": "K. Carpenter. 1998. Vertebrate biostratigraphy of the Morrison Formation near Cañon City, Colorado. Modern Geology 23:407-426"
+    },
+    {
+      "id": "1227703",
+      "collectionNo": "52815",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -105.909,
+        42.153
+      ],
+      "paleoLonLat": [
+        -53.13,
+        38.08
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1227703&show=coords,loc,strat,ages,ref",
+      "notes": "L. L. White. 1950. The Duquesne University Collection of Dinosaur Bones.. Pittsburgh: Duquesne University."
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "18690",
+      "catalogNumber": "PBDB-18690",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18690&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18690&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "femur"
+    },
+    {
+      "specimenId": "18691",
+      "catalogNumber": "PBDB-18691",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18691&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18691&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia"
+    },
+    {
+      "specimenId": "18692",
+      "catalogNumber": "PBDB-18692",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18692&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18692&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus"
+    },
+    {
+      "specimenId": "18693",
+      "catalogNumber": "PBDB-18693",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18693&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18693&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radius"
+    },
+    {
+      "specimenId": "18694",
+      "catalogNumber": "PBDB-18694",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18694&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18694&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna"
+    },
+    {
+      "specimenId": "18695",
+      "catalogNumber": "PBDB-18695",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18695&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18695&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "pubis"
+    },
+    {
+      "specimenId": "18696",
+      "catalogNumber": "PBDB-18696",
+      "repository": null,
+      "locality": "Utah, US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "coordinateProvenance": {
+        "basis": "pbdb_verified",
+        "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18696&show=coords,loc,strat,ages,ref,attr",
+        "note": "Coordinates reported by Paleobiology Database specimen/occurrence record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=18696&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "scapula"
+    }
+  ],
+  "sources": [
+    {
+      "id": "developmental-failure-of-segmentation-in-a-caudal-vertebra-of-ap",
+      "title": "Developmental Failure of Segmentation in a Caudal Vertebra of Apatosaurus (Sauropoda)",
+      "url": "https://doi.org/10.1002/ar.22887",
+      "doi": "10.1002/ar.22887",
+      "year": 2014,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1407,
+      "excerpt": "ABSTRACT A vertebral element assigned to an Apatosaurus cf. ajax from the Late Jurassic Morrison Formation is described. The specimen exhibits an unusual morphology where two vertebrae are nearly seamlessly fused together, including the haemal arch that spans them. This morphology is thought be the result of a developmental abnormality. CT scans of the specimen reveal a thin zone of dorsoventral thickening between the two neural arches consistent with cortical bone. Contrast in internal morphology differentiates the anterior and posterior vertebral bodies with the anterior expressing greater porosity, which increased accommodation for barite‐rich calcite precipitation. No vacuities are observed to suggest the former presence of an intervertebral disk or intervertebral joints: the absence of an intervertebral disc or intervertebral joints is indicative of a condition known as block vertebra. Block vertebrae occur with the loss, or inhibition, of somitocoele mesenchyme early in embyogenesis (i.e., during resegmentation of the somites responsible for the formation of the affected vertebra). The derivatives of somitocoele mesenchyme include the intervertebral disc and joints. Although vertebral paleopathologies are not uncommon in the fossil record, this specimen is the first recognized congenital malformation within Sauropoda. Anat Rec, 297:1262–1269, 2014. © 2014 Wiley Periodicals, Inc."
+    },
+    {
+      "id": "osteologica-l-correlates-of-cervical-musculature-in-aves-and-sau",
+      "title": "Osteologica l correlates of cervical musculature in Aves and Sauropoda (Dinosauria: Saurischia), with comments on the cervical ribs of Apatosaurus",
+      "url": "http://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+      "year": 2002,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "2a5ec5f345d6f847c0b03942367fb097724bf84b0097e55ddf077dd40d208905",
+      "extractedCharCount": 25678,
+      "excerpt": "[chars 0–492] Osteological correlates of cervical musculature in Aves and Sauropoda\n(Dinosauria: Saurischia), with comments on the cervical ribs of Apatosaurus\nM A T H E W J. W E D E L 1 and R. K E N T SANDERS2\n'University of California Museum of Paleontology, 1101 Valley Life Sciences Building, Berkeley, CA 94720-4780;\nsauropod@socrates.berkeley.edu. 2 Department of Radiology, University of Utah Medical Center, 50 N o r t h Medical\nDrive 1A71, Salt Lake City, U T 84132; kentsandersmd@netscape.net\nThe\n...\n[chars 680–1125] suggests similar cervical musculature in the\ntwo groups. O n e exception is the processus caroticus, which anchors the long ventral muscles of the bird neck but\nhas no obvious h o m o l o g in the vertebrae of sauropods.\nThe absence of anterior processes of the cervical ribs has traditionally been regarded as an autapomorphy of\nApatosaurus louisae. However, anterior processes are weakly developed or absent in some specimens of A. ajax and\nA.\n...\n[chars 11028–11478] will probably remain unanswered until we have\na better understanding of the evolution of cervical muscula-\nture in archosaurs and can frame the problem in a more\ncomplete phylogenetic context. We are therefore pleased to\nnote ongoing work by Tsuihiji (2001, 2002) on the evolu-\ntion of cervical musculature in diapsids, which promises much\nvaluable information.\nTHE CERVICAL RIBS OF APATOSAURUS\nThe cervical ribs of some specimens of Apatosaurus lack\n...\n[chars 13279–13729] typically bear one or more small bony processes on their\nventral margins (Fig. 3). Gilmore (1936:196) described ven-\ntrolate..."
+    },
+    {
+      "id": "new-paper-theropod-bite-marks-on-morrison-sauropod-bones",
+      "title": "New paper: theropod bite marks on Morrison sauropod bones",
+      "url": "https://doi.org/10.59350/y1twt-69r40",
+      "doi": "10.59350/y1twt-69r40",
+      "year": 2023,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 357,
+      "excerpt": "Distal end of MWC 4011, an ischium of Apatosaurus louisae that got munched on by a large theropod, probably Allosaurus or Ceratosaurus . On display at Dinosaur Journey in Fruita, Colorado. New paper out today in PeerJ: Lei R, Tschopp E, Hendrickx C, Wedel MJ, Norell M, Hone DWE. 2023. Bite and tooth marks on sauropod dinosaurs from the Morrison Formation."
+    },
+    {
+      "id": "supersonic-sauropods-tail-dynamics-in-the-diplodocids",
+      "title": "Supersonic sauropods? Tail dynamics in the diplodocids",
+      "url": "https://doi.org/10.1017/s0094837300019801",
+      "doi": "10.1017/s0094837300019801",
+      "year": 1997,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1019,
+      "excerpt": "Computer models of the tail of Apatosaurus louisae show it could reach supersonic velocities, producing a noise analogous to the “crack” of a bullwhip. Similarity in tail structure suggests this was feasible for other diplodocids, and possibly for unrelated sauropods like Mamenchisaurus and the dicraeosaurids. Lengthening of caudal vertebrae centra between positions 18 and 25 is consistent with adaptation to the stresses generated by such tail motion, as is coossification of vertebrae via diffuse idiopathic skeletal hyperostosis (DISH), which occurs in the same region in about half the specimens. The noise produced may have been used for defense, communication, intraspecific rivalry, or courtship, in which case supersonic “cracking” may have been a sexually dimorphic feature. Comparisons with the club-bearing tails of the sauropods Shunosaurus lii and Omeisaurus tianfuensis show the diplodocid whiplash tail was not well adapted as a direct-impact weapon, bringing the tail-as-weapon hypothesis into doubt."
+    },
+    {
+      "id": "the-recapitation-of-apatosaurus",
+      "title": "The Recapitation of Apatosaurus",
+      "url": "https://doi.org/10.1017/s2475262200009436",
+      "doi": "10.1017/s2475262200009436",
+      "year": 1994,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 732,
+      "excerpt": "In 1915 the Carnegie Museum of Natural History's magnificent skeleton of the sauropod dinosaur Apatosaurus louisae , discovered in 1909 at what is now Dinosaur National Monument in northeastern Utah, took its place alongside the equally impressive skeleton of Diplodocus carnegii in the Hall of Dinosaurs. At that time and for the next 17 years, however, it stood conspicuously headless. It was not until December of 1932 that the skeleton was completed, and then with the wrong head—a Camarasaurus skull. How this came about and how the error was corrected requires the untangling of a long series of events that began with the first discoveries and descriptions of the giant sauropod dinosaurs of North America over a century ago."
+    },
+    {
+      "id": "what-a-cervical-vertebra-of-an-800m-sauropod-would-look-like",
+      "title": "What a cervical vertebra of an 800m sauropod would look like",
+      "url": "https://doi.org/10.59350/f02yv-ztk59",
+      "doi": "10.59350/f02yv-ztk59",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 222,
+      "excerpt": "Gilmore (1936:243) says of the mounted skeleton of Apatosaurus louisae CM 3018 in the Carnegie Museum that \"with the skull in position the specimen has a total length between perpendiculars of about 71 feet and six inches."
+    },
+    {
+      "id": "apatosaurus-louisae-shooting-from-the-hip",
+      "title": "Apatosaurus louisae: shooting from the hip",
+      "url": "https://doi.org/10.59350/ka4bm-70v08",
+      "doi": "10.59350/ka4bm-70v08",
+      "year": 2022,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 395,
+      "excerpt": "Here at SV-POW! Towers, we like to show you iconic mounted skeletons from unusual perspectives. Here's one: Apatosaurus louisae holotype CM 3018, mounted skeleton in the public gallery of the Carnegie Museum of Natural History: head, neck, torso and hip in right posterolateral view. Photograph by Matt Wedel, 12th March 2019 (my birthday!) Oh, man, I love that museum. And I love that specimen."
+    },
+    {
+      "id": "ontogenetic-histology-of-apatosaurus-dinosauria-sauropoda-new-in",
+      "title": "Ontogenetic histology of Apatosaurus (Dinosauria: Sauropoda): New insights on growth rates and longevity",
+      "url": "https://doi.org/10.1080/02724634.1999.10011179",
+      "doi": "10.1080/02724634.1999.10011179",
+      "year": 1999,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Journal of Vertebrate Paleontology, 1999): Ontogenetic histology of Apatosaurus (Dinosauria: Sauropoda): New insights on growth rates and longevity."
+    },
+    {
+      "id": "apatosaurus-louisae-from-below",
+      "title": "Apatosaurus louisae from below",
+      "url": "https://doi.org/10.59350/qbqg4-bxc82",
+      "doi": "10.59350/qbqg4-bxc82",
+      "year": 2022,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 314,
+      "excerpt": "We've shown you the Apatosaurus louisae holotype mounted skeleton CM 3018 several times: shot from the hip, posing with another massive vertebrate, photographed from above, and more. Today we bring you a world first: Apatosaurus from below. Scroll and enjoy! Obviously there's a lot of perspective distortion here."
+    },
+    {
+      "id": "hey-look-sauropod-vertebrae",
+      "title": "Hey, look, sauropod vertebrae!",
+      "url": "https://doi.org/10.59350/7bvzg-twh32",
+      "doi": "10.59350/7bvzg-twh32",
+      "year": 2021,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 364,
+      "excerpt": "It's been a minute, hasn't it? Up top, C10 and C11 of Diplodocus carnegii CM 84, from Hatcher (1901). Below, C9 and C10 of Apatosaurus louisae CM 3018, from Gilmore (1936). The Diplodocus verts are in right lateral view but reversed for ease of comparison, and the Apatosaurus verts are in left lateral view. Both sets scaled to the same cumulative centrum length."
+    },
+    {
+      "id": "apatosaurus-as-a-means-of-understanding-dinosaur-respiration",
+      "title": "Apatosaurus as a Means of Understanding Dinosaur Respiration",
+      "url": "https://doi.org/10.1017/s2475262200009527",
+      "doi": "10.1017/s2475262200009527",
+      "year": 1994,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 719,
+      "excerpt": "Dinosaur activity has been the object of speculation since the first skeletal reconstructions were completed in the last century. Charles Knight, the famous artist, painted dinosaurs as active agile animals whereas researchers later portrayed them as slow moving and clumsy due to some similarities with modern reptiles. Modern research leans toward an active lifestyle for such enormous animals. This implies that dinosaurs needed a lot of oxygen to supply the necessary energy for these activities, but is it possible to estimate just how much this really was? Modern investigations confirm that the ability to supply oxygen to active tissues such as muscle is the factor most likely to set the limits of performance."
+    },
+    {
+      "id": "skull-and-relationships-of-the-upper-jurassic-sauropod-apatosaur",
+      "title": "Skull and relationships of the Upper Jurassic sauropod Apatosaurus (Reptilia, Saurischia)",
+      "url": "https://doi.org/10.5962/p.228587",
+      "doi": "10.5962/p.228587",
+      "year": 1978,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Bulletin of Carnegie Museum of Natural History, 1978): Skull and relationships of the Upper Jurassic sauropod Apatosaurus (Reptilia, Saurischia)."
+    },
+    {
+      "id": "walking-around-the-mounted-skeleton-of-apatosaurus-louisae",
+      "title": "Walking around the mounted skeleton of Apatosaurus louisae",
+      "url": "https://doi.org/10.59350/czygq-rss53",
+      "doi": "10.59350/czygq-rss53",
+      "year": 2019,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 264,
+      "excerpt": "In case you haven't gotten to do this, or need a refresher, or just want a little more Apatosaurus in your life. And honestly, who doesn't? As with the previous Diplodocus walk-around, there's no narration, just whatever ambient sound reached the mic. Go have fun."
+    },
+    {
+      "id": "walking-around-the-mounted-skeleton-of-diplodocus-carnegii",
+      "title": "Walking around the mounted skeleton of Diplodocus carnegii",
+      "url": "https://doi.org/10.59350/paf2j-70987",
+      "doi": "10.59350/paf2j-70987",
+      "year": 2019,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 437,
+      "excerpt": "This is what it's like. The lack of narration is deliberate. We have other videos, which we'll post at other times, with lots of yap. This one is just for reference, in case later on we need to know what the ischia look like in posterior view, or how the scapulocoracoid is curved, or whatever. The Apatosaurus louisae walk-around video will be up in the near future. And a similar thing for both skeletons from the second floor balcony."
+    },
+    {
+      "id": "mwc-5659-is-a-beautiful-apatosaurus-vertebra",
+      "title": "MWC 5659 is a beautiful Apatosaurus vertebra",
+      "url": "https://doi.org/10.59350/k1zt4-zpk62",
+      "doi": "10.59350/k1zt4-zpk62",
+      "year": 2023,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 356,
+      "excerpt": "…that we have somehow managed to not blog about yet. It's figured by Foster et al. (2018: fig. 18E-F), which is a free download at the link below. Foster et al. referred it and the other Mygatt-Moore apatosaurine material to Apatosaurus louisae , which I've always thought was a reasonable move. More on this and other apatosaurine vertebrae in the future."
+    },
+    {
+      "id": "did-apatosaurs-have-unusually-large-neural-spines-too",
+      "title": "Did apatosaurs have unusually large neural spines, too?",
+      "url": "https://doi.org/10.59350/v8p35-0s376",
+      "doi": "10.59350/v8p35-0s376",
+      "year": 2018,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 406,
+      "excerpt": "We all know that apatosaurines have big honkin' cervical ribs (well, most of us know that). But did they also have unusually large neural spines? The question occurred to me the other day when I was driving home from work. I was thinking about C10 of CM 3018, the holotype of Apatosaurus louisae , and I thought, \"Man, that is a lot of neural spine right there.\" Why was I thinking about C10, particularly?"
+    },
+    {
+      "id": "osteology-of-apatosaurus-with-special-reference-to-specimens-in-",
+      "title": "Osteology of Apatosaurus with special reference to specimens in the Carnegie Museum",
+      "url": "https://doi.org/10.5962/p.234849",
+      "doi": "10.5962/p.234849",
+      "year": 1936,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (Memoirs of the Carnegie Museum, 1936): Osteology of Apatosaurus with special reference to specimens in the Carnegie Museum."
+    },
+    {
+      "id": "caudal-pneumaticity-and-pneumatic-hiatuses-in-the-sauropod-dinos",
+      "title": "Caudal Pneumaticity and Pneumatic Hiatuses in the Sauropod Dinosaurs Giraffatitan and Apatosaurus",
+      "url": "https://doi.org/10.1371/journal.pone.0078213",
+      "doi": "10.1371/journal.pone.0078213",
+      "year": 2013,
+      "provider": "crossref",
+      "oaStatus": "unknown",
+      "retrievedContentLevel": "metadata_only",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "metadata_only",
+      "contentSha256": null,
+      "extractedCharCount": 0,
+      "excerpt": "Bibliographic record (PLoS ONE, 2013): Caudal Pneumaticity and Pneumatic Hiatuses in the Sauropod Dinosaurs Giraffatitan and Apatosaurus."
+    },
+    {
+      "id": "apatosaurus-louisae-brontosaurus-parvus-cm-555-centra-of-c2-c6",
+      "title": "Apatosaurus louisae Brontosaurus parvus CM 555, centra of C2-C6",
+      "url": "https://doi.org/10.59350/d9krh-qqr50",
+      "doi": "10.59350/d9krh-qqr50",
+      "year": 2017,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 410,
+      "excerpt": "Or, how a single lateral fossa becomes two foramina: through a finely graded series of intermediate forms. Darwin would approve. The 'oblique lamina' that separates the paired lateral foramina in C6 starts is absent in C2, but C3 through C5 show how it grows outward from the median septum. How do I know it grows outward, instead of being left behind during the pneumatization of the more posterior cervicals?"
+    },
+    {
+      "id": "the-atlas-axis-complex-of-apatosaurus-louisae-cm-3018-in-dorsal-",
+      "title": "The atlas/axis complex of Apatosaurus louisae CM 3018 in dorsal and lateral views",
+      "url": "https://doi.org/10.59350/cxwfm-gxt34",
+      "doi": "10.59350/cxwfm-gxt34",
+      "year": 2026,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 108,
+      "excerpt": "(I wrote this post eleven months ago, but for some reason didn't get around to posting it. Well, now I have."
+    },
+    {
+      "id": "four-huge-beasts",
+      "title": "Four huge beasts",
+      "url": "https://doi.org/10.59350/bdsnb-jxp79",
+      "doi": "10.59350/bdsnb-jxp79",
+      "year": 2019,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 95,
+      "excerpt": "Left to right: Allosaurus fragilis , Apatosaurus louisae , Homo sapiens , Diplodocus carnegii ."
+    },
+    {
+      "id": "anatomy-and-systematics-of-the-diplodocoid-amphicoelias-altus-su",
+      "title": "Anatomy and systematics of the diplodocoid Amphicoelias altus supports high sauropod dinosaur diversity in the Upper Jurassic Morrison Formation of the USA.",
+      "url": "https://europepmc.org/article/PMC/PMC8206699",
+      "doi": "10.1098/rsos.210377",
+      "year": 2021,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 3–498] Introduction The Upper Jurassic Morrison Formation of the western USA has yielded a high diversity of sauropods, including some of the most iconic dinosaurs, such as Brachiosaurus , Brontosaurus and Diplodocus [ 1 – 3 ]. Apatosaurus and Camarasaurus were also abundant components of this fauna, whereas a number of other sauropod taxa are known from far fewer remains [ 4 ]. Some of these have only been recognized this century, namely Galeamopus [ 5 ], Kaatedocus [ 6 ], Smitanosaurus [ 7 ] and\n...\n[chars 19131–19575] 6. Comparative line drawings of posterior dorsal vertebrae of Morrison Formation diplodocoid sauropods occupying regions of the tree in which A. altus has been previously recovered and/or that have been proposed to be closely related: Haplocanthosaurus priscus (CM 572) in ( a ) anterior, ( b ) left lateral and ( c ) posterior views; Apatosaurus louisae (CM 3018) in ( d ) anterior, ( e ) left lateral and ( f ) posterior views; and Diplodocus\n...\n[chars 100354–100797] phylogenetic analysis and taxonomic revision of Diplodocidae (Dinosauria, Sauropoda). PeerJ 3, e857. ( 10.7717/peerj.857) 6. Tschopp E, Mateus O. 2013. The skull and neck of a new flagellicaudatan sauropod from the Morrison Formation and its implication for the evolution and ontogeny of diplodocid dinosaurs. J. Syst. Paleontol. 11, 853-888. ( 10.1080/14772019.2012.746589) 7. Whitlock JA, Wilson Mantilla JA. 2020. The Late Jurassic sauropod\n...\n[chars 115651–116091] 88. Lacovara KJ, et al. 2014. A gigantic, exceptionally complete titanosaurian sauropod dinosaur from Southern Patagonia,..."
+    },
+    {
+      "id": "lt-i-gt-bicharracosaurus-dionidei-lt-i-gt-gen-et-sp-nov-a-new-ma",
+      "title": "&lt;i&gt;Bicharracosaurus dionidei,&lt;/i&gt; gen. et sp. nov., a new macronarian (Dinosauria, Sauropoda) from the Late Jurassic Cañadón Calcáreo Formation of Argentina and the problematic early evolution of macronarians.",
+      "url": "https://europepmc.org/article/PMC/PMC13092234",
+      "doi": "10.7717/peerj.20945",
+      "year": 2026,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–493] Introduction Sauropoda is one of the main dinosaur lineages that represents one of the most important groups of herbivorous vertebrates during the Mesozoic. Sauropods first appeared in the latest Triassic and survived until the end of the Cretaceous ( Upchurch, Barrett & Dodson, 2004 ). The group was taxonomically diverse and included the largest terrestrial animals that ever lived ( Bonaparte & Coria, 1993 ; Sander & Clauss, 2008 ; Sander et al., 2011 ; Carballido et al., 2017b ). Within\n...\n[chars 9007–9452] in inferring the life history and ontogenetic stage of the specimens ( e.g. , Waskow & Sander, 2014 ; Waskow & Mateus, 2017 ; Windholz et al., 2023 ). To infer the ontogenetic stages of the here studied specimen, histological samples were obtained from two dorsal ribs (MPEF-PV 1730/29 and /35). Both elements were sectioned in their proximal areas at the Paleohistological Laboratory of the MPEF. Identification of the first dorsal vertebra The\n...\n[chars 21379–21828] Dionide 3 locality, approximately 24 km north of Cerro Cóndor and east of the Chubut River, Chubut Province, Argentina. Higher parts of the Cañadón Calcáreo Formation, Oxfordian-Kimmeridgian, Late Jurassic ( Cúneo et al., 2013 ). Referred specimens: MPEF-PV 1324, posterior dorsal vertebral centra ( Rauhut, Carballido & Pol, 2015 ). Diagnosis: The new genus and species can be diagnosed by three unique autapomorphies (denoted with an asterisk) and\n...\n[chars 25653–26098] et al., 2021 ), they suggest that the type specimen of Bicharracosaurus reached skeletal maturity, in concordance with the..."
+    },
+    {
+      "id": "a-specimen-level-phylogenetic-analysis-and-taxonomic-revision-of",
+      "title": "A specimen-level phylogenetic analysis and taxonomic revision of Diplodocidae (Dinosauria, Sauropoda).",
+      "url": "https://europepmc.org/article/PMC/PMC4393826",
+      "doi": "10.7717/peerj.857",
+      "year": 2015,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 120000,
+      "excerpt": "[chars 0–495] Introduction Overview of diplodocid sauropods The dinosaur clade Diplodocidae includes some of the most iconic sauropods. With their greatly elongated necks and tails, diplodocids constitute one of the typical popular images of sauropods. The clade is historically important, having provided the first published reconstruction of an entire sauropod skeleton (‘ Brontosaurus ’ excelsus ; Marsh, 1883 ), the first complete sauropod skull to be described ( Diplodocus ; Marsh, 1884 ), and the first\n...\n[chars 12832–13272] County, WY, USA Kimmeridgian; Morrison Form. Gigantosaurus africanus Fraas, 1908 SMNS 12141a, 12145a, 12143, 12140, 12142 individual also contains: SMNS 12145c, MB.R.2728, MB.R.2672, MB.R.2713 Tendaguru Quarry A, Tanzania Tithonian; Upper Dinosaur Member, Tendaguru Form. Apatosaurus louisae Holland, 1915a CM 3018 might include skull CM 11162 Dinosaur National Monument Quarry, Uintah County, UT, USA Kimmeridgian/Tithonian; Morrison Form.\n...\n[chars 25205–25653] found in the Lakes Quarry 1 ( McIntosh, 1995 ). Here, the specimens were kept apart in order to evaluate this hypothesis. Apatosaurus louisae , CM 3018* (holotype) and CM 11162* The most complete specimen of Apatosaurus is CM 3018, a postcranial skeleton that was preliminarily described as a new species by Holland (1915a) and reassessed in a detailed monograph by Gilmore (1936) . An obvious diplodocid skull (CM 11162) was found near it, but the\n...\n[chars 29704–30150] sp., FMNH P25112 Riggs (1903) described this specimen (formerly FMNH 7163) as A. excelsus , which led him to two important co..."
+    },
+    {
+      "id": "a-turiasaurian-sauropod-dinosaur-from-the-early-cretaceous-weald",
+      "title": "A turiasaurian sauropod dinosaur from the Early Cretaceous Wealden Supergroup of the United Kingdom.",
+      "url": "https://europepmc.org/article/PMC/PMC6348093",
+      "doi": "10.7717/peerj.6348",
+      "year": 2019,
+      "provider": "europepmc",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 22357,
+      "excerpt": "[chars 0–487] Introduction The Late Jurassic is often regarded as a period of heightened sauropod dinosaur diversity, prior to a precipitous decline across the Jurassic/Cretaceous (J/K) boundary (145 million years ago), at which point many ‘basal’ sauropod lineages went extinct ( Bakker, 1977 ; Hunt et al., 1994 ; Wilson & Sereno, 1998 ; Upchurch & Barrett, 2005 ; Barrett, McGowan & Page, 2009 ; Mannion et al., 2011 ). Increasingly, however, it is becoming apparent that any J/K extinction was not\n...\n[chars 1810–2256] 2014 ). Primarily consisting of isolated teeth, additional remains have been referred to Turiasauria from contemporaneous Iberian deposits ( Royo-Torres, Cobos & Alcalá, 2006 ; Royo-Torres et al., 2009 ; Mocho et al., 2016 ). Several authors have suggested that ‘heart’-shaped teeth from the Middle Jurassic–Early Cretaceous of the UK and France might also be attributable to turiasaurs, including the type specimens of ‘ Cardiodon rugulosus ’, ‘\n...\n[chars 2927–3374] of two fragmentary Middle Jurassic teeth from Madagascar and Morocco, as well as a partial tooth from the Early Cretaceous of Libya, with European turiasaurs. Xing et al. (2015) also recovered the Middle Jurassic Moroccan sauropod Atlasaurus imelakei in a polytomy with Losillasaurus and Turiasaurus . Royo-Torres & Cobos (2009) suggested that several postcranial remains from the Late Jurassic Tendaguru Formation of Tanzania might also belong to\n...\n[chars 17332–17782] for turiasaurs from the Late Jurassic Tendaguru Formation of Tanzania Upchurch, Mannion & Taylor (2015) recovered a sister taxon rel..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-louisae-jpg",
+      "title": "File:Louisae.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Louisae.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Tadek Kurpaski from London, Poland; revised by WolfmanSF, File Upload Bot (Magnus Manske)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Louisae.jpg"
+    },
+    {
+      "id": "wikimedia-file-apatosaurus-louisae-wikipedia-1-jpg",
+      "title": "File:Apatosaurus-louisae-Wikipedia-1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Apatosaurus-louisae-Wikipedia-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Source: Tadek Kurpaski from London, Poland Derivative: User:MathKnight; revised by DrKay",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Apatosaurus-louisae-Wikipedia-1.jpg"
+    },
+    {
+      "id": "wikimedia-file-apatosaurus-louisae-by-durbed-jpg",
+      "title": "File:Apatosaurus louisae by durbed.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Apatosaurus_louisae_by_durbed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Durbed; revised by FunkMonk, IJReid",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae_by_durbed.jpg"
+    },
+    {
+      "id": "wikimedia-file-apatosaurus-louisae-cm-jpg",
+      "title": "File:Apatosaurus louisae - CM.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Apatosaurus_louisae_-_CM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "AbstractionBlue",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae_-_CM.jpg"
+    },
+    {
+      "id": "wikimedia-file-apatosaurus-louisae-png",
+      "title": "File:Apatosaurus louisae.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Apatosaurus_louisae.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Connor Ashbridge; revised by Ddinodan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png"
+    },
+    {
+      "id": "phylopic-apatosaurus-louisae",
+      "title": "Apatosaurus louisae",
+      "url": "https://images.phylopic.org/images/845f10ca-0c90-4f65-b277-c7ae6faae1f7/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/845f10ca-0c90-4f65-b277-c7ae6faae1f7"
+    },
+    {
+      "id": "phylopic-apatosaurus-louisae-2",
+      "title": "Apatosaurus louisae",
+      "url": "https://images.phylopic.org/images/daadaf00-bc7e-46e5-b443-d3db19a565dd/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/daadaf00-bc7e-46e5-b443-d3db19a565dd"
+    },
+    {
+      "id": "phylopic-apatosaurus-louisae-3",
+      "title": "Apatosaurus louisae",
+      "url": "https://images.phylopic.org/images/5d8e8e61-a876-4398-8bf3-81e683f7128a/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/5d8e8e61-a876-4398-8bf3-81e683f7128a"
+    },
+    {
+      "id": "phylopic-apatosaurus-louisae-4",
+      "title": "Apatosaurus louisae",
+      "url": "https://images.phylopic.org/images/0a53dee8-ea6a-44f9-95b1-d142846110cd/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/0a53dee8-ea6a-44f9-95b1-d142846110cd"
+    },
+    {
+      "id": "phylopic-apatosaurus-louisae-5",
+      "title": "Apatosaurus louisae",
+      "url": "https://images.phylopic.org/images/bac0680e-2f70-4f46-b814-b62b0b9059b1/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Iain Reid",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/bac0680e-2f70-4f46-b814-b62b0b9059b1"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 5
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-31T22:11:53.108Z"
+}

@@ -1,0 +1,454 @@
+{
+  "speciesSlug": "camarasaurus-lentus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "verdict": "pass_with_caveats",
+  "snapshotCompatible": true,
+  "geoCompatible": true,
+  "sourceAccess": [
+    {
+      "sourceId": "verify-retrieval-summary",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected the supplied retrieval manifest, aggregate occurrence statistics and provenance checks."
+    },
+    {
+      "sourceId": "pbdb-independent",
+      "url": null,
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Independent supplied summary confirms nine US Morrison occurrences and the 154.8–143.1 Ma database envelope."
+    },
+    {
+      "sourceId": "doi-10-1098-rspb-2014-2114",
+      "url": "https://doi.org/10.1098/rspb.2014.2114",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Checked the [published article](https://doi.org/10.1098/rspb.2014.2114), including reconstruction methods, Table 1, microwear interpretation and ecological discussion."
+    },
+    {
+      "sourceId": "doi-10-1038-s41598-026-75591-0",
+      "url": "https://doi.org/10.1038/s41598-026-75591-0",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Checked the [published study](https://doi.org/10.1038/s41598-026-75591-0), including model provenance, original and scaled analyses, ecological interpretation and methodological limitations."
+    },
+    {
+      "sourceId": "doi-10-1111-pala-12266",
+      "url": "https://doi.org/10.1111/pala.12266",
+      "accessStatus": "abstract_only",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The accessible abstract explicitly supports the comparative bite-force and muscle reconstruction claim."
+    },
+    {
+      "sourceId": "doi-10-58809-gdqx4915",
+      "url": "https://doi.org/10.58809/gdqx4915",
+      "accessStatus": "paywalled",
+      "retrievedContentLevel": "abstract",
+      "inspected": true,
+      "note": "The retrieved abstract explicitly describes both Wyoming skeletons and all three skeletal maturity indicators used in the draft. Full text was unnecessary for those claims."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0077108",
+      "url": "https://doi.org/10.1371/journal.pone.0077108",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected supplied table excerpts containing adult and juvenile model lengths and surface areas."
+    },
+    {
+      "sourceId": "doi-10-1371-journal-pone-0030060",
+      "url": "https://doi.org/10.1371/journal.pone.0030060",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Inspected comparative passages identifying CM 11338 as C. lentus and documenting cranial anatomy."
+    },
+    {
+      "sourceId": "doi-10-7717-peerj-20945",
+      "url": "https://doi.org/10.7717/peerj.20945",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The comparative cervical description explicitly associates the twelve-cervical count with CM 11338 and personal observation."
+    },
+    {
+      "sourceId": "national-park-service-2025",
+      "url": "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Checked the [National Park Service account](https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm), including specimen identity, articulation, excavation, preparation and repository."
+    },
+    {
+      "sourceId": "international-union-of-geological-sciences",
+      "url": "https://iugs-geoheritage.org/geoheritage_sites/upper-jurassic-carnegie-quarry-dinosaur-bone-site/",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The [IUGS quarry description](https://iugs-geoheritage.org/geoheritage_sites/upper-jurassic-carnegie-quarry-dinosaur-bone-site/) explicitly reports a 150.77 Ma Pb/U deposit date and identifies the Morrison Formation."
+    },
+    {
+      "sourceId": "paleobiology-database-528339",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=528339&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Utah Morrison occurrence in collection 21852. Its coordinates and 149.2–145.06 Ma interval lack an explicit CM 11338 association."
+    },
+    {
+      "sourceId": "paleobiology-database-219980",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=219980&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Wyoming Morrison occurrence spanning 152.21–149.2 Ma, associated with published adult specimens."
+    },
+    {
+      "sourceId": "paleobiology-database-408069",
+      "url": "https://paleobiodb.org/data1.2/occs/single.json?id=408069&show=coords,loc,strat,ages,ref",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "Wyoming Morrison occurrence supplies the broad numerical envelope. Its Kimmeridgian label warrants caution when interpreting the younger endpoint."
+    },
+    {
+      "sourceId": "paleogeeksquared-2018",
+      "url": "https://commons.wikimedia.org/wiki/File:Camarasaurus_Silhouette.svg",
+      "accessStatus": "open_access",
+      "retrievedContentLevel": "full_text",
+      "inspected": true,
+      "note": "The [Commons record](https://commons.wikimedia.org/wiki/File:Camarasaurus_Silhouette.svg) confirms species scope, PaleoGeekSquared authorship, the 2018 artwork date and Sittaco's 2022 upload. No media asset is submitted for approval."
+    }
+  ],
+  "inspectedSourceIds": [
+    "verify-retrieval-summary",
+    "pbdb-independent",
+    "doi-10-1098-rspb-2014-2114",
+    "doi-10-1038-s41598-026-75591-0",
+    "doi-10-1111-pala-12266",
+    "doi-10-58809-gdqx4915",
+    "doi-10-1371-journal-pone-0077108",
+    "doi-10-1371-journal-pone-0030060",
+    "doi-10-7717-peerj-20945",
+    "national-park-service-2025",
+    "international-union-of-geological-sciences",
+    "paleobiology-database-528339",
+    "paleobiology-database-219980",
+    "paleobiology-database-408069",
+    "paleogeeksquared-2018"
+  ],
+  "claimChecks": [
+    {
+      "claimPath": "summary.scientificEvaluation",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "national-park-service-2025",
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0",
+        "doi-10-1371-journal-pone-0077108",
+        "doi-10-7717-peerj-20945",
+        "doi-10-58809-gdqx4915",
+        "doi-10-1371-journal-pone-0030060",
+        "paleobiology-database-408069",
+        "paleobiology-database-219980",
+        "paleobiology-database-528339",
+        "paleogeeksquared-2018"
+      ],
+      "notes": "Anatomical evidence, herbivory, comparative feeding performance and body models support the synthesis. The nine-occurrence envelope overlaps the regional window from 154.8 to 148 Ma. The draft correctly limits chronological interpretation and identifies the excluded silhouette's author and uploader."
+    },
+    {
+      "claimPath": "story.heroWidgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108"
+      ],
+      "notes": "Henderson reports a 15.5 m adult model. Identical endpoints appropriately represent one reconstruction. The bus comparison is illustrative and should use a standard non-articulated bus."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0",
+        "national-park-service-2025"
+      ],
+      "notes": "Broad teeth and robust cranial anatomy are documented. Comparative modeling supports comparatively efficient muscle-force transmission."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "Button explicitly discusses microwear consistent with coarser food in Camarasaurus. The genus-level qualification is appropriate. Later texture studies summarized by Barbosa add complexity to dietary interpretation."
+    },
+    {
+      "claimPath": "story.chapters[0].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1111-pala-12266"
+      ],
+      "notes": "The accessible abstract directly attributes greater modeled bite force to mandibular shape changes and relatively larger jaw adductors."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "notes": "Methods confirm CT reconstruction of juvenile CMNH 11338 and adult scaling using DINO 28. Table 1 reports maximum anterior and posterior forces of 981.8 and 1,859 N."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "Table 1 confirms 488.65 and 979.26 N and relative bite forces of 0.398 versus 0.167. Diplodocus has the greater absolute posterior force in this analysis. Table 2 separately reports scaled comparisons."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0",
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "notes": "Barbosa explicitly identifies David Button as the model provider and describes the same juvenile specimen and adult scaling reference. Shared reconstruction provenance is directly documented."
+    },
+    {
+      "claimPath": "story.chapters[1].claims[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "uncertain",
+      "recommendedEvidenceLevel": "uncertain",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "The studies use different muscle-force estimation approaches. Barbosa discusses potential underestimation in Camarasaurus and limitations involving muscle architecture and loading."
+    },
+    {
+      "claimPath": "story.chapters[1].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "All four endpoints match the respective Table 1 values. The widget correctly explains tooth positions, common geometry and exclusion of separately scaled results."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "notes": "The maximum anterior estimate of 981.8 N rounds to 982 N."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "notes": "The maximum posterior estimate is 1,859 N."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "The original-size anterior result of 488.65 N rounds to 489 N."
+    },
+    {
+      "claimPath": "story.chapters[1].measurements[3]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "The original-size posterior result of 979.26 N rounds to 979 N."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0",
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "notes": "Barbosa explicitly reports regular co-occurrence of the named species and describes conifers and diverse lower vegetation. The evidence supports regional ecological association without establishing simultaneous presence at an exact date."
+    },
+    {
+      "claimPath": "story.chapters[2].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "Both publications support dietary partitioning as an interpretation. Barbosa discusses limitations on reconstructing habitual feeding height and actual dietary breadth from mechanical performance."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "national-park-service-2025",
+        "doi-10-1371-journal-pone-0030060"
+      ],
+      "notes": "The juvenile identification and CT scanning of the skull and mandible are explicitly documented. CM and CMNH are used for the same catalog number in these sources."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "doi-10-58809-gdqx4915",
+        "paleobiology-database-219980"
+      ],
+      "notes": "Ikejiri's accessible abstract describes two Thermopolis-area skeletons, vertebral fusion, closed scapulocoracoid sutures and rugose joint surfaces. Skeletal maturity is the author's interpretation of those observations."
+    },
+    {
+      "claimPath": "story.chapters[3].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108"
+      ],
+      "notes": "The published model tables confirm juvenile and adult lengths of 5.73 and 15.5 m and surface areas of 8.15 and 60.8 m². The distinction between two models and an individual growth trajectory is sound."
+    },
+    {
+      "claimPath": "story.chapters[3].stages[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108",
+        "doi-10-1098-rspb-2014-2114",
+        "national-park-service-2025"
+      ],
+      "notes": "Both juvenile model measurements are correct. The accompanying anatomical statement about CM 11338 is independently documented."
+    },
+    {
+      "claimPath": "story.chapters[3].stages[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108",
+        "doi-10-58809-gdqx4915"
+      ],
+      "notes": "The adult values match Henderson. Dividing 60.8 by 8.15 gives approximately 7.46. Ikejiri's abstract supports the separate statement about adult skeletal fusion."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0030060",
+        "doi-10-7717-peerj-20945",
+        "national-park-service-2025"
+      ],
+      "notes": "The sources jointly establish species identification, juvenile status, cranial preservation and cervical articulation. Reutter explicitly uses CM 11338 as a twelve-cervical comparison. The specimen-specific qualification is appropriate."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[1]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "model_reconstruction",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "notes": "Restoration and adult scaling are directly documented. Button considered cranial variation during growth relatively low. Remaining uncertainty about adult muscle architecture and proportional scaling is reasonable, although its magnitude is unquantified."
+    },
+    {
+      "claimPath": "story.chapters[4].claims[2]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "inferred",
+      "recommendedEvidenceLevel": "inferred",
+      "inspectedSourceIds": [
+        "national-park-service-2025",
+        "international-union-of-geological-sciences"
+      ],
+      "notes": "NPS identifies Carnegie Quarry as the specimen locality. IUGS explicitly reports 150.77 Ma for the bone deposit. The draft appropriately treats the skeleton's numerical age as a contextual inference. No direct specimen date appears in the inspected material."
+    },
+    {
+      "claimPath": "story.chapters[4].widgets[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "national-park-service-2025"
+      ],
+      "notes": "NPS documents the original curved tail and tucked hind limbs, preparatory repositioning and photographic records of both configurations."
+    },
+    {
+      "claimPath": "specimens[0]",
+      "verificationStatus": "verified_supported",
+      "currentEvidenceLevel": "observed",
+      "recommendedEvidenceLevel": "observed",
+      "inspectedSourceIds": [
+        "national-park-service-2025",
+        "international-union-of-geological-sciences",
+        "doi-10-1371-journal-pone-0030060",
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-7717-peerj-20945",
+        "doi-10-1038-s41598-026-75591-0",
+        "paleobiology-database-528339",
+        "pbdb-independent"
+      ],
+      "notes": "CM 11338, its Pittsburgh repository, juvenile anatomy, sandstone preservation, preparation history and Carnegie Quarry provenance are supported. The Morrison deposit age of 150.77 Ma falls within the regional window. PBDB collection 21852 has a different age assignment and lacks an explicit specimen link. Its coordinates and IUGS site coordinates should remain unassigned to this individual. The unmapped status and unavailable coordinate provenance are appropriate. Observed status applies to preserved material, with age and reconstructed features separately qualified."
+    }
+  ],
+  "followUpRequests": null,
+  "blockingIssues": [],
+  "recommendations": [
+    "Keep the 154.8–143.1 Ma interval explicitly labeled as a PBDB occurrence envelope wherever displayed. The broad interval in occurrence 408069 should not imply demonstrated survival to 143.1 Ma.",
+    "Display the specimen age as approximately 150.77 Ma from quarry context. Identical numerical endpoints could otherwise imply unjustified precision. Preserve the distinction from PBDB collection 21852's younger interval.",
+    "Retain the distinction between mechanical capacity and realized diet. Barbosa's discussion of low-abrasion microwear in camarasaurids adds useful nuance to the older coarser-food interpretation.",
+    "Keep the shared skull reconstruction and differing muscle-force methods visible alongside both sets of bite estimates.",
+    "No media assets were submitted. Keep the excluded artwork and photograph outside the approved asset inventory pending separate review."
+  ]
+}

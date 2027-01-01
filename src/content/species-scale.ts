@@ -18,6 +18,66 @@ function hartman(path: string) {
 }
 
 export const profiles: Readonly<Partial<Record<string, Profile>>> = {
+  'anzu-wyliei': {
+    sha256: '3f7c1b62da0b3e46209711b4e7c6be4e19dfef0137c77c8d1218b9c11bdbdec6',
+    span: 2.9, bounds: [1, 1999, 1140, 1142],
+    reference: hartman('theropods/anzu-wyliei'),
+    note: {
+      en: 'Measured from the bony outline in Scott Hartman’s reconstruction (2.86 m). The feathered tail fan may add slightly to total length.',
+      es: 'Medido a partir del contorno óseo en la reconstrucción de Scott Hartman (2,86 m). El abanico de plumas de la cola puede sumar algo a la longitud total.',
+    },
+  },
+  'thescelosaurus-neglectus': {
+    sha256: '9cdc5fa1fd39a3dd554a0b6faf20189f8f2adfae16470ce5dc07b2f8689bfad4',
+    span: 4, bounds: [1, 1998, 578, 579],
+    reference: hartman('ornithischians/thescelosaurus-neglectus'),
+    note: {
+      en: 'Based on Scott Hartman’s lateral skeletal reconstruction of an adult individual.',
+      es: 'Basado en la reconstrucción esquelética lateral de Scott Hartman de un individuo adulto.',
+    },
+  },
+  'camarasaurus-lentus': {
+    sha256: '97527e21794a03d45889f45f47f69aa61fa853d32003fc68366aee44f7e4f4af',
+    span: 15, bounds: [78, 1972, 945, 953],
+    reference: {
+      url: 'https://commons.wikimedia.org/wiki/File:Camarasaurus_Size_Comparison_by_PaleoGeek.svg',
+      credit: 'PaleoGeekSquared',
+    },
+    note: {
+      en: 'Adult estimate from PaleoGeekSquared’s 1 m grid chart. Well-known CM 11338 was a much smaller juvenile.',
+      es: 'Estimación adulta del gráfico con cuadrícula de 1 m de PaleoGeekSquared. El célebre ejemplar CM 11338 era un juvenil mucho más pequeño.',
+    },
+  },
+  'dryosaurus-altus': {
+    sha256: '11656319993cf3feaed40533bc00cea5b9b5c9bdd457c27fa9d0bac987f5b936',
+    span: 3, bounds: [6, 1994, 645, 651], mirror: true,
+    reference: {
+      url: 'https://commons.wikimedia.org/wiki/File:Dryosaurus_Scale.svg',
+      credit: 'Slate Weasel',
+    },
+    note: {
+      en: 'Silhouette and 3 m scale reference depict the closely related Morrison species Dryosaurus elderae (mirrored to face left).',
+      es: 'La silueta y la referencia de escala de 3 m representan a la especie estrechamente emparentada de Morrison Dryosaurus elderae (volteada hacia la izquierda).',
+    },
+  },
+  'apatosaurus-louisae': {
+    sha256: '5bc6bc3e6c907aa74d5a75aa24e89e2d3f19b83d8dafd98433c6181bb6fa1091',
+    span: 21.8, bounds: [0, 1999, 435, 436],
+    reference: hartman('sauropods-and-kin/apatosaurus-louisae'),
+    note: {
+      en: 'Based on Scott Hartman’s reconstruction. Exact whip-tail curvature varies between reconstructions.',
+      es: 'Basado en la reconstrucción de Scott Hartman. La curvatura exacta de la cola de látigo varía entre reconstrucciones.',
+    },
+  },
+  'torvosaurus-tanneri': {
+    sha256: '231440074a9905fac3e3abf382eba523fa3c5d75aa684252eada9c7d9074297a',
+    span: 8, bounds: [0, 1999, 727, 728],
+    reference: hartman('theropods/torvosaurus-tanneri'),
+    note: {
+      en: 'Based on Scott Hartman’s reconstruction (~8.0 m). Larger referred estimates reach roughly 8.8–10 m.',
+      es: 'Basado en la reconstrucción de Scott Hartman (~8,0 m). Estimaciones mayores referidas alcanzan unos 8,8–10 m.',
+    },
+  },
   'ceratosaurus-nasicornis': {
     sha256: '1308682a1bf431ee72d5358e2cf899b4a4ae541bfc21ba0b28e0b70845268348',
     span: 5.5, bounds: [0, 1999, 727, 728],

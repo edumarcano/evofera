@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "torvosaurus-tanneri",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "d9f08d89a03900b5d388b99bc3eb8b9bb6ae69d038198ee8a1785439a4f85a21",
+  "localizedBundleDigest": "4cbe96af074bb9ddd6ad5f95b54e48398d24318b1b5c33b13c05cf129f8d4862",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "torvosaurus-tanneri",
+    "binomialName": "Torvosaurus tanneri",
+    "cladeLabel": {
+      "en": "Megalosaurid theropod",
+      "es": "Terópodo megalosáurido"
+    },
+    "dietCategory": "carnivore",
+    "ageRangeMa": [
+      154.8,
+      143.1
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "A giant Morrison predator with long, coarsely serrated teeth and an unusual upper jaw.",
+      "es": "Un gran depredador de Morrison, con dientes largos de bordes muy aserrados y una mandíbula superior inusual."
+    },
+    "wowFact": {
+      "en": "Torvosaurus tanneri had about eight serrations per half-centimeter along the cutting edges of its teeth.",
+      "es": "Torvosaurus tanneri tenía unos ocho dentículos por cada 5 mm a lo largo de los bordes cortantes de sus dientes."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Upper jaw",
+          "es": "Mandíbula superior"
+        },
+        "value": {
+          "en": "11–12 estimated tooth sockets per maxilla",
+          "es": "11–12 alvéolos dentales estimados por maxilar"
+        },
+        "evidenceLevel": "inferred"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "Along the inside of its upper jaw, fused plates between the teeth formed a row of broad V-shaped points.",
+      "es": "En la cara interna de la mandíbula superior, unas placas fusionadas entre los dientes formaban una hilera de amplias puntas en forma de V."
+    },
+    "ecologicalSummary": {
+      "en": "This large meat-eater shared the Morrison Basin with Allosaurus and Ceratosaurus. Its teeth suggest a capacity for cutting flesh, although its preferred prey and hunting methods remain unknown.",
+      "es": "Este gran carnívoro compartía la cuenca de Morrison con Allosaurus y Ceratosaurus. Sus dientes sugieren que podía cortar carne, aunque se desconocen sus presas habituales y sus métodos de caza."
+    },
+    "heroMediaId": "torvosaurus-tanneri-paleoart",
+    "silhouetteMediaId": "torvosaurus-tanneri-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "North American jaw and limb fossils establish the species' anatomy. Comparative studies identify Torvosaurus as a carnivore and document its distinctive dentition. Tooth shape supports the interpretation that it cut flesh. Bite marks at Mygatt-Moore Quarry provide possible evidence of feeding by Torvosaurus, although their makers remain uncertain.",
+        "es": "Los fósiles de mandíbulas y extremidades de Norteamérica establecen la anatomía de la especie. Los estudios comparativos identifican a Torvosaurus como carnívoro y documentan su dentición distintiva. La forma de los dientes respalda la interpretación de que cortaba carne. Las marcas de mordeduras de Mygatt-Moore Quarry podrían aportar pruebas de alimentación por parte de Torvosaurus, aunque no se conoce con certeza quién las produjo."
+      },
+      "citations": [
+        {
+          "label": "Hendrickx and Mateus, 2014",
+          "url": "https://doi.org/10.1371/journal.pone.0088905",
+          "year": 2014
+        },
+        {
+          "label": "Mateus et al., 2006",
+          "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+          "year": 2006
+        },
+        {
+          "label": "Hanson and Makovicky, 2013",
+          "url": "https://doi.org/10.1080/08912963.2013.853056",
+          "year": 2013
+        },
+        {
+          "label": "Drumheller et al., 2020",
+          "url": "https://doi.org/10.1371/journal.pone.0233115",
+          "year": 2020
+        },
+        {
+          "label": "Paleobiology Database, occurrence 491435",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=491435&show=coords,loc,strat,ages,ref"
+        }
+      ],
+      "notes": {
+        "en": "The numerical range reflects broad database occurrence intervals. Continuous survival throughout that span is unconfirmed. Published geological assignments place the species in the Kimmeridgian and Tithonian of the Late Jurassic. Both illustrations reconstruct its appearance. Portuguese material assigned to Torvosaurus gurneyi is excluded from American species-level size estimates. The premaxillary tooth comparison and the proposed bite on Allosaurus AMNH 813 were omitted because a persistent HTTPS source for Chure et al. (1998) could not be verified.",
+        "es": "El intervalo numérico refleja rangos amplios de presencia en bases de datos. No se ha confirmado que la especie sobreviviera de forma continua durante todo ese lapso. Las asignaciones geológicas publicadas sitúan a la especie en el Kimmeridgiense y el Titoniense del Jurásico tardío. Ambas ilustraciones reconstruyen su aspecto. El material portugués asignado a Torvosaurus gurneyi se excluye de las estimaciones de tamaño de la especie americana. Se omitieron la comparación de dientes premaxilares y la mordedura propuesta en Allosaurus AMNH 813 porque no se pudo verificar una fuente HTTPS persistente para Chure et al. (1998)."
+      }
+    },
+    "commonLabel": {
+      "en": "Torvosaurus",
+      "es": "torvosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "TOR-voh-SAWR-us TAN-er-eye",
+        "es": "tor-vo-SAU-rus TA-ne-ri"
+      },
+      "meaning": {
+        "en": "Tanner’s savage lizard",
+        "es": "Lagarto salvaje de Tanner"
+      },
+      "etymologyNote": {
+        "en": "Torvosaurus derives from Latin torvus (\"savage\" or \"fierce\") and Greek sauros (\"lizard\"). Tanneri honors Nathan Eldon Tanner, a supporter of Brigham Young University’s paleontology program.",
+        "es": "Torvosaurus deriva del latín torvus («salvaje» o «feroz») y del griego sauros («lagarto»). Tanneri honra a Nathan Eldon Tanner, impulsor del programa de paleontología de la Brigham Young University."
+      },
+      "citations": [
+        {
+          "label": "Galton and Jensen, 1979",
+          "url": "https://doi.org/10.5281/zenodo.3943059",
+          "year": 1979
+        }
+      ]
+    }
+  },
+  "story": {
+    "speciesSlug": "torvosaurus-tanneri",
+    "subtitle": {
+      "en": "The cutting teeth of a Morrison giant",
+      "es": "Los dientes cortantes de un gigante de Morrison"
+    },
+    "overview": {
+      "en": "Around 150 million years ago, Torvosaurus tanneri was among the large meat-eating dinosaurs of western North America. Its long teeth carried unusually coarse cutting edges. Behind them, a distinctive arrangement of bone helps scientists recognize the American species and distinguish it from a close relative across the Atlantic.",
+      "es": "Hace unos 150 millones de años, Torvosaurus tanneri era uno de los grandes dinosaurios carnívoros del oeste de Norteamérica. Sus dientes largos tenían bordes cortantes inusualmente gruesos. Detrás de ellos, una disposición ósea distintiva ayuda a los científicos a reconocer la especie americana y distinguirla de un pariente cercano del otro lado del Atlántico."
+    },
+    "chapters": [
+      {
+        "id": "cutting-teeth",
+        "title": {
+          "en": "A cutting edge with coarse serrations",
+          "es": "Un borde cortante con dentículos gruesos"
+        },
+        "shortTitle": {
+          "en": "Teeth",
+          "es": "Dientes"
+        },
+        "summary": {
+          "en": "When Torvosaurus bit into flesh, its long teeth likely helped it cut through tissue. Look closely at a cutting edge and the blade resolves into a series of small projections. Scientists call each one a denticle. In Torvosaurus, these projections were relatively large and widely spaced.\n\nA long bone called the maxilla carried much of the upper tooth row. An American fossil preserves enough of this bone for researchers to estimate that it once held eleven or twelve teeth.",
+          "es": "Cuando Torvosaurus mordía carne, es probable que sus dientes largos le ayudaran a cortar el tejido. Al observar de cerca un borde cortante, la hoja se revela como una serie de pequeñas proyecciones. Los científicos llaman dentículo a cada una. En Torvosaurus, estas proyecciones eran relativamente grandes y estaban muy espaciadas.\n\nUn hueso largo llamado maxilar sostenía buena parte de la hilera superior de dientes. Un fósil americano conserva suficiente de este hueso para que los investigadores estimen que originalmente tenía once o doce dientes."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The American maxilla BYU-VP 9122 and the Portuguese Torvosaurus gurneyi specimen ML 1100 share large, elongated teeth with coarse serrations described as eight or fewer denticles per 5 mm in their anatomical comparison. A subsequent study reports an average of eight per 5 mm for both species.",
+              "es": "El maxilar americano BYU-VP 9122 y el espécimen portugués de Torvosaurus gurneyi ML 1100 comparten dientes grandes y alargados, con dentículos gruesos descritos como ocho o menos por 5 mm en su comparación anatómica. Un estudio posterior informa un promedio de ocho por 5 mm en ambas especies."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              },
+              {
+                "label": "Drumheller et al., 2020",
+                "url": "https://doi.org/10.1371/journal.pone.0233115",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The shape and serrated edges of these teeth are consistent with cutting flesh. The anatomical comparison does not quantify bite force or cutting performance for this species.",
+              "es": "La forma y los bordes aserrados de estos dientes concuerdan con la función de cortar carne. La comparación anatómica no cuantifica la fuerza de mordida ni el rendimiento de corte de esta especie."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              },
+              {
+                "label": "Mateus et al., 2006",
+                "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+                "year": 2006
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "An anatomical examination estimated 11 or 12 tooth sockets in the incomplete American maxilla BYU-VP 9122.",
+              "es": "Un examen anatómico estimó que el maxilar americano incompleto BYU-VP 9122 tenía 11 o 12 alvéolos dentales."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Elongated teeth with coarse serrations",
+          "es": "Dientes alargados con dentículos gruesos"
+        },
+        "evolutionaryContext": {
+          "en": "Both Torvosaurus tanneri and Torvosaurus gurneyi carried these teeth. Their shared shape helps characterize the genus, while differences in the surrounding jaw bones help distinguish the species.",
+          "es": "Tanto Torvosaurus tanneri como Torvosaurus gurneyi tenían estos dientes. Su forma compartida ayuda a caracterizar el género, mientras que las diferencias en los huesos circundantes de la mandíbula permiten distinguir las especies."
+        }
+      },
+      {
+        "id": "two-torvosaurus-species",
+        "title": {
+          "en": "Two relatives with different jaws",
+          "es": "Dos parientes con mandíbulas distintas"
+        },
+        "shortTitle": {
+          "en": "Relatives",
+          "es": "Parientes"
+        },
+        "summary": {
+          "en": "A close relative of the American Torvosaurus lived in what is now Portugal. Both animals carried long teeth in remarkably similar upper jaws. Their resemblance was so strong that researchers initially assigned a Portuguese jaw to the American species.\n\nThe differences become clearer from inside the mouth. In the American animal, the bony plates between neighboring teeth ended in broad V-shaped points. In the Portuguese animal, their lower edge followed a straighter line. These details helped researchers recognize Torvosaurus gurneyi as a separate species.",
+          "es": "Un pariente cercano del Torvosaurus americano vivía en lo que hoy es Portugal. Ambos animales tenían dientes largos en mandíbulas superiores notablemente similares. El parecido era tan grande que, al principio, los investigadores asignaron una mandíbula portuguesa a la especie americana.\n\nLas diferencias se aprecian mejor desde el interior de la boca. En el animal americano, las placas óseas entre dientes vecinos terminaban en amplias puntas en forma de V. En el portugués, su borde inferior seguía una línea más recta. Estos detalles ayudaron a los investigadores a reconocer Torvosaurus gurneyi como una especie distinta."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The Portuguese maxilla ML 1100 was previously assigned to T. tanneri and subsequently designated part of the holotype of T. gurneyi from the Lourinhã Formation.",
+              "es": "El maxilar portugués ML 1100 se había asignado anteriormente a T. tanneri y posteriormente se designó como parte del holotipo de T. gurneyi, procedente de la Formación Lourinhã."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Mateus et al., 2006",
+                "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+                "year": 2006
+              },
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "In BYU-VP 9122, the fused interdental plates terminate above the lower edge of the outer maxillary wall and have broad V-shaped lower margins. A prominent ridge also distinguishes the front of its medial shelf.",
+              "es": "En BYU-VP 9122, las placas interd dentales fusionadas terminan por encima del borde inferior de la pared externa del maxilar y tienen márgenes inferiores anchos en forma de V. Una cresta prominente también distingue la parte frontal de su repisa medial."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Hendrickx and Mateus estimated 11 or 12 maxillary tooth positions in T. tanneri and at most 10 in T. gurneyi. These counts have limited diagnostic value on their own because tooth counts can vary within theropod species.",
+              "es": "Hendrickx y Mateus estimaron 11 o 12 posiciones dentales maxilares en T. tanneri y como máximo 10 en T. gurneyi. Por sí solos, estos recuentos tienen un valor diagnóstico limitado, ya que el número de dientes puede variar dentro de las especies de terópodos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "comparison",
+        "items": [
+          {
+            "label": {
+              "en": "Torvosaurus tanneri",
+              "es": "Torvosaurus tanneri"
+            },
+            "metric": {
+              "en": "11–12 estimated maxillary tooth positions",
+              "es": "11–12 posiciones dentales maxilares estimadas"
+            },
+            "detail": {
+              "en": "The American jaw has a prominent inner ridge and broad V-shaped points along the fused plates between teeth.",
+              "es": "La mandíbula americana tiene una cresta interna prominente y puntas anchas en forma de V en las placas fusionadas entre los dientes."
+            },
+            "evidenceLevel": "inferred"
+          },
+          {
+            "label": {
+              "en": "Torvosaurus gurneyi",
+              "es": "Torvosaurus gurneyi"
+            },
+            "metric": {
+              "en": "At most 10 estimated maxillary tooth positions",
+              "es": "Como máximo 10 posiciones dentales maxilares estimadas"
+            },
+            "detail": {
+              "en": "The comparative Portuguese jaw has a straighter lower edge along its fused plates and lacks the same prominent ridge.",
+              "es": "La mandíbula portuguesa comparada tiene un borde inferior más recto en sus placas fusionadas y carece de la misma cresta prominente."
+            },
+            "evidenceLevel": "inferred"
+          }
+        ]
+      },
+      {
+        "id": "morrison-carnivores",
+        "title": {
+          "en": "Who left the bite marks?",
+          "es": "¿Quién dejó las marcas de mordedura?"
+        },
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Alimentación"
+        },
+        "summary": {
+          "en": "Torvosaurus shared the Morrison Basin with other large carnivores, including Allosaurus and Ceratosaurus. When a serrated tooth scraped across bone during feeding, its cutting edge could leave a series of fine grooves. The spacing of those grooves offers clues to the animal that made them.\n\nAt Mygatt-Moore Quarry in Colorado, researchers found an unusually wide set of grooves. Torvosaurus was large enough to be a possible culprit. Other giant theropods also fit the evidence, and the study identified no Torvosaurus bones at the quarry.",
+          "es": "Torvosaurus compartía la cuenca de Morrison con otros grandes carnívoros, entre ellos Allosaurus y Ceratosaurus. Cuando un diente aserrado rozaba un hueso al alimentarse, su borde cortante podía dejar una serie de surcos finos. El espaciado de esos surcos ofrece pistas sobre el animal que los produjo.\n\nEn Mygatt-Moore Quarry, Colorado, los investigadores encontraron un conjunto de surcos inusualmente ancho. Torvosaurus tenía el tamaño suficiente para ser un posible responsable. Otros terópodos gigantes también concuerdan con las pruebas, y el estudio no identificó huesos de Torvosaurus en la cantera."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Torvosaurus, Ceratosaurus and Allosaurus are documented in the Morrison Formation. Their regional occurrence does not establish a particular competitive or predator-prey interaction.",
+              "es": "Torvosaurus, Ceratosaurus y Allosaurus están documentados en la Formación Morrison. Su presencia regional no demuestra una interacción competitiva o depredador-presa concreta."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Mateus, 2006",
+                "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_-_2006_-_late_jurassic_dinosaurs_from_the_morrison_formation_usa_the_lourinha_and_alcobaca_formations_portugal_and_the_tendaguru_beds_tanzania_a_comparison.pdf",
+                "year": 2006
+              },
+              {
+                "label": "Drumheller et al., 2020",
+                "url": "https://doi.org/10.1371/journal.pone.0233115",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The Mygatt-Moore Quarry study documented striations in theropod bite marks and measured their spacing to investigate the size of the animals responsible.",
+              "es": "El estudio de Mygatt-Moore Quarry documentó estrías en marcas de mordeduras de terópodos y midió su espaciado para investigar el tamaño de los animales responsables."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Drumheller et al., 2020",
+                "url": "https://doi.org/10.1371/journal.pone.0233115",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Drumheller and colleagues identified T. tanneri as one possible maker of the largest set of bite-mark striations. They also considered other large theropods, including the specimen they discussed as Saurophaganax maximus. The marks do not securely identify their maker.",
+              "es": "Drumheller y sus colegas identificaron a T. tanneri como uno de los posibles autores del conjunto más grande de estrías de marcas de mordedura. También consideraron otros terópodos grandes, incluido el espécimen al que se refirieron como Saurophaganax maximus. Las marcas no permiten identificar con seguridad a quien las produjo."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Drumheller et al., 2020",
+                "url": "https://doi.org/10.1371/journal.pone.0233115",
+                "year": 2020
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The researchers reported no identified skeletal remains of T. tanneri in the Mygatt-Moore Quarry assemblage they examined.",
+              "es": "Los investigadores informaron que no se identificaron restos óseos de T. tanneri en el conjunto de Mygatt-Moore Quarry que examinaron."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Drumheller et al., 2020",
+                "url": "https://doi.org/10.1371/journal.pone.0233115",
+                "year": 2020
+              }
+            ]
+          }
+        ],
+        "kind": "ecology",
+        "coexistingTaxaNote": {
+          "en": "Allosaurus and Ceratosaurus provide regional context for the large carnivore community. The Mygatt-Moore bite marks offer a possible trace of Torvosaurus feeding, with the identity of the animal still unresolved.",
+          "es": "Allosaurus y Ceratosaurus dan contexto regional a la comunidad de grandes carnívoros. Las marcas de mordedura de Mygatt-Moore podrían ser un rastro de alimentación de Torvosaurus, aunque aún no se ha resuelto la identidad del animal."
+        },
+        "linkedSpeciesSlugs": [
+          "allosaurus-fragilis",
+          "ceratosaurus-nasicornis"
+        ]
+      },
+      {
+        "id": "hands-feet-and-discovery",
+        "title": {
+          "en": "The hands and feet of a giant",
+          "es": "Las manos y los pies de un gigante"
+        },
+        "shortTitle": {
+          "en": "Limbs",
+          "es": "Extremidades"
+        },
+        "summary": {
+          "en": "Torvosaurus walked on its hind legs, leaving its hands free. How it used those hands is harder to establish. Forelimb bones from Colorado helped define the species, and a discovery in a museum collection later filled gaps in the anatomy of its fingers and toes.\n\nElmer Riggs collected the Wyoming fossils in 1899. They included parts of a right hand and a left foot. By the time scientists named Torvosaurus tanneri, those bones had already spent about eighty years in a museum collection.",
+          "es": "Torvosaurus caminaba sobre sus patas traseras y dejaba libres las manos. Es más difícil determinar cómo las utilizaba. Los huesos de las extremidades anteriores hallados en Colorado ayudaron a definir la especie, y un hallazgo posterior en una colección museística completó algunos vacíos en la anatomía de sus dedos de manos y pies.\n\nElmer Riggs recolectó los fósiles de Wyoming en 1899. Incluían partes de una mano derecha y un pie izquierdo. Cuando los científicos dieron nombre a Torvosaurus tanneri, esos huesos ya llevaban unos ochenta años en una colección museística."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Bipedal locomotion is inferred from the animal's theropod anatomy. The preserved limb material does not establish a particular grasping or hunting technique.",
+              "es": "La locomoción bípeda se infiere a partir de la anatomía del animal, propia de los terópodos. El material de las extremidades conservado no permite establecer una técnica concreta para agarrar o cazar."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              },
+              {
+                "label": "Hanson and Makovicky, 2013",
+                "url": "https://doi.org/10.1080/08912963.2013.853056",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The type material cataloged as BYU-VP 2002 includes the left humerus and additional elements of both forelimbs from Dry Mesa Quarry.",
+              "es": "El material tipo catalogado como BYU-VP 2002 incluye el húmero izquierdo y elementos adicionales de ambas extremidades anteriores, procedentes de Dry Mesa Quarry."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              },
+              {
+                "label": "Paleobiology Database, specimen 79452",
+                "url": "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr"
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "FMNH PR 3060, collected in Wyoming in 1899, preserves parts of the right hand and left foot, including phalanges previously undescribed for Torvosaurus.",
+              "es": "FMNH PR 3060, recolectado en Wyoming en 1899, conserva partes de la mano derecha y del pie izquierdo, incluidas falanges que no se habían descrito antes para Torvosaurus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Hanson and Makovicky, 2013",
+                "url": "https://doi.org/10.1080/08912963.2013.853056",
+                "year": 2013
+              },
+              {
+                "label": "Hendrickx and Mateus, 2014",
+                "url": "https://doi.org/10.1371/journal.pone.0088905",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "riggs-specimen-preservation",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What survived from the Wyoming animal?",
+              "es": "¿Qué se conservó del animal de Wyoming?"
+            },
+            "specimenLabel": {
+              "en": "FMNH PR 3060",
+              "es": "FMNH PR 3060"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "missing"
+              },
+              {
+                "zone": "jaw_teeth",
+                "status": "missing"
+              },
+              {
+                "zone": "neck",
+                "status": "missing"
+              },
+              {
+                "zone": "trunk_back",
+                "status": "partial",
+                "note": {
+                  "en": "Three fragments of abdominal ribs.",
+                  "es": "Tres fragmentos de costillas abdominales."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "missing"
+              },
+              {
+                "zone": "forelimbs",
+                "status": "partial",
+                "note": {
+                  "en": "A right hand bone and a finger bone.",
+                  "es": "Un hueso de la mano derecha y un hueso de un dedo."
+                }
+              },
+              {
+                "zone": "hindlimbs",
+                "status": "partial",
+                "note": {
+                  "en": "Three long bones of the left foot and a toe bone.",
+                  "es": "Tres huesos largos del pie izquierdo y un hueso de un dedo del pie."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "This inventory describes the Wyoming specimen alone. Other individuals preserve additional parts of the skeleton.",
+              "es": "Este inventario describe únicamente el espécimen de Wyoming. Otros individuos conservan partes adicionales del esqueleto."
+            }
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "Separate finds preserve forelimbs, part of an upper jaw, hand and foot bones, and abdominal rib fragments. These specimens document complementary parts of the animal.",
+          "es": "Hallazgos separados conservan extremidades anteriores, parte de una mandíbula superior, huesos de las manos y los pies, y fragmentos de costillas abdominales. Estos especímenes documentan partes complementarias del animal."
+        },
+        "reconstructedSummary": {
+          "en": "A full-body reconstruction combines information from multiple individuals. The exact posture of the hands, muscles, skin and coloration remain uncertain.",
+          "es": "Una reconstrucción de cuerpo completo combina información de varios individuos. La postura exacta de las manos, los músculos, la piel y la coloración siguen siendo inciertos."
+        },
+        "specimenIds": [
+          "byuvp-2002",
+          "byuvp-9122",
+          "fmnh-pr-3060"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "byuvp-2002",
+      "catalogNumber": "BYUVP 2002",
+      "speciesSlug": "torvosaurus-tanneri",
+      "repository": "Brigham Young University, Vertebrate Paleontology",
+      "localityLabel": {
+        "en": "Dry Mesa Quarry, Montrose County, Colorado, USA",
+        "es": "Dry Mesa Quarry, condado de Montrose, Colorado, EE. UU."
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "A left upper arm bone and additional bones from the left and right forelimbs.",
+        "es": "Un hueso del brazo superior izquierdo y huesos adicionales de ambas extremidades anteriores."
+      },
+      "reconstructedNote": {
+        "en": "The forelimb material establishes part of the skeleton. A complete animal requires evidence from other specimens.",
+        "es": "El material de las extremidades anteriores documenta una parte del esqueleto. Para reconstruir un animal completo se necesitan pruebas de otros especímenes."
+      },
+      "revealsNote": {
+        "en": "These are the forelimb fossils on which the scientific identity of Torvosaurus tanneri rests.",
+        "es": "Estos son los fósiles de las extremidades anteriores en los que se basa la identidad científica de Torvosaurus tanneri."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The systematic account identifies the left humerus as the lectotype and the remaining forelimb material under the same catalog number as paralectotype material.",
+          "es": "El estudio sistemático identifica el húmero izquierdo como lectotipo y el material restante de las extremidades anteriores bajo el mismo número de catálogo como material paralectotipo."
+        },
+        "citations": [
+          {
+            "label": "Hendrickx and Mateus, 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0088905",
+            "year": 2014
+          },
+          {
+            "label": "Paleobiology Database, specimen 79452",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "Repeated database entries under BYUVP 2002 are consolidated here. The numerical interval represents the broad occurrence window. The type horizon lies in the Brushy Basin Member near the Kimmeridgian–Tithonian transition.",
+          "es": "Aquí se consolidan las entradas repetidas de la base de datos bajo BYUVP 2002. El intervalo numérico representa el amplio rango de presencia. El horizonte tipo se encuentra en el Miembro Brushy Basin, cerca de la transición entre el Kimmeridgiense y el Titoniense."
+        }
+      }
+    },
+    {
+      "id": "byuvp-9122",
+      "catalogNumber": "BYU-VP 9122",
+      "speciesSlug": "torvosaurus-tanneri",
+      "repository": "Brigham Young University, Vertebrate Paleontology",
+      "localityLabel": {
+        "en": "Morrison Formation, western United States",
+        "es": "Formación Morrison, oeste de Estados Unidos"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "An incomplete left maxilla, the principal tooth-bearing bone of the upper jaw, with preserved tooth sockets and fused plates between them.",
+        "es": "Un maxilar izquierdo incompleto, el principal hueso portador de dientes de la mandíbula superior, con alvéolos dentales conservados y placas fusionadas entre ellos."
+      },
+      "reconstructedNote": {
+        "en": "The missing rear portion of the tooth row makes the original socket count an estimate of 11 or 12.",
+        "es": "La parte posterior ausente de la hilera dental hace que el recuento original de alvéolos, 11 o 12, sea una estimación."
+      },
+      "revealsNote": {
+        "en": "Its inner ridge and V-shaped plate margins help distinguish the American species from Torvosaurus gurneyi.",
+        "es": "Su cresta interna y los márgenes en forma de V de las placas ayudan a distinguir la especie americana de Torvosaurus gurneyi."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The 2014 anatomical study illustrates this American maxilla from several directions and compares it directly with the Portuguese holotype ML 1100.",
+          "es": "El estudio anatómico de 2014 ilustra este maxilar americano desde varias direcciones y lo compara directamente con el holotipo portugués ML 1100."
+        },
+        "citations": [
+          {
+            "label": "Hendrickx and Mateus, 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0088905",
+            "year": 2014
+          }
+        ],
+        "notes": {
+          "en": "The numerical interval uses the broad occurrence window because an individual numerical age was unavailable. The jaw is represented once, without counting casts as additional individuals.",
+          "es": "El intervalo numérico usa el amplio rango de presencia porque no se disponía de una edad numérica individual. La mandíbula se representa una sola vez, sin contar moldes como individuos adicionales."
+        }
+      }
+    },
+    {
+      "id": "fmnh-pr-3060",
+      "catalogNumber": "FMNH PR 3060",
+      "speciesSlug": "torvosaurus-tanneri",
+      "repository": "Field Museum of Natural History, Chicago",
+      "localityLabel": {
+        "en": "Freezeout Hills, Carbon County, Wyoming, USA",
+        "es": "Freezeout Hills, condado de Carbon, Wyoming, EE. UU."
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Three fragments of abdominal ribs, the third right metacarpal, a right finger bone, left metatarsals II–IV and a left toe bone.",
+        "es": "Tres fragmentos de costillas abdominales, el tercer metacarpiano derecho, un hueso de un dedo de la mano derecha, los metatarsianos izquierdos II–IV y un hueso de un dedo del pie izquierdo."
+      },
+      "reconstructedNote": {
+        "en": "The hand and foot are incomplete. Their full outlines and range of motion require reconstruction.",
+        "es": "La mano y el pie están incompletos. Para determinar sus contornos completos y su amplitud de movimiento hace falta una reconstrucción."
+      },
+      "revealsNote": {
+        "en": "The specimen preserves finger and toe bones previously unknown for Torvosaurus and extends its documented collecting history back to 1899.",
+        "es": "El espécimen conserva huesos de dedos de las manos y los pies que antes se desconocían en Torvosaurus, y amplía hasta 1899 la historia documentada de su recolección."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Hanson and Makovicky describe the Riggs discovery and its museum history. Hendrickx and Mateus list the catalog number and individual bones among material referred to T. tanneri.",
+          "es": "Hanson y Makovicky describen el hallazgo de Riggs y su historia museística. Hendrickx y Mateus incluyen el número de catálogo y los huesos individuales entre el material referido a T. tanneri."
+        },
+        "citations": [
+          {
+            "label": "Hanson and Makovicky, 2013",
+            "url": "https://doi.org/10.1080/08912963.2013.853056",
+            "year": 2013
+          },
+          {
+            "label": "Hendrickx and Mateus, 2014",
+            "url": "https://doi.org/10.1371/journal.pone.0088905",
+            "year": 2014
+          }
+        ],
+        "notes": {
+          "en": "The specimen came from a quarry containing several dinosaur taxa. The age interval represents the broad occurrence window, with no independent numerical date established for this specimen.",
+          "es": "El espécimen procede de una cantera que contiene varios taxones de dinosaurios. El intervalo de edad representa el amplio rango de presencia; no se ha establecido una fecha numérica independiente para este espécimen."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "torvosaurus-tanneri-paleoart",
+      "kind": "paleoart",
+      "src": "/media/originals/torvosaurus-tanneri.webp",
+      "alt": {
+        "en": "Life reconstruction of Torvosaurus tanneri in left lateral view showing its deep snout, strong arms, and striped hide.",
+        "es": "Reconstrucción en vida de Torvosaurus tanneri en vista lateral izquierda que muestra su hocico robusto, brazos fuertes y piel rayada."
+      },
+      "caption": {
+        "en": "Licensed paleoart by Fred Wierum (CC BY-SA 4.0), based on Scott Hartman’s skeletal drawing. Coloration is interpretive.",
+        "es": "Paleoarte con licencia de Fred Wierum (CC BY-SA 4.0), basado en el esqueleto de Scott Hartman. La coloración es interpretativa."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": "Fred Wierum",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction.png",
+        "attributionText": {
+          "en": "Fred Wierum, \"Torvosaurus tanneri Reconstruction.png\" (CC BY-SA 4.0), converted to WebP and resized.",
+          "es": "Fred Wierum, «Torvosaurus tanneri Reconstruction.png» (CC BY-SA 4.0), convertido a WebP y redimensionado."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true,
+        "rightsNotes": {
+          "en": "Converted from PNG to WebP and resized to 1600 px wide. Fred Wierum adjusted the ear opening and rendered the image; a crop by Monsieur X was reverted by PaleoGeekSquared.",
+          "es": "Convertido de PNG a WebP y redimensionado a 1600 px de ancho. Fred Wierum ajustó la abertura auditiva y coloreó la imagen; un recorte de Monsieur X fue revertido por PaleoGeekSquared."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Lateral reconstruction based on Scott Hartman’s skeletal of Torvosaurus tanneri; skin markings and colors are interpretive.",
+          "es": "Reconstrucción lateral basada en el dibujo esquelético de Torvosaurus tanneri de Scott Hartman; las marcas de piel y colores son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Galton and Jensen, 1979",
+            "url": "https://doi.org/10.5281/zenodo.3943059",
+            "year": 1979
+          }
+        ]
+      }
+    },
+    {
+      "id": "torvosaurus-tanneri-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/torvosaurus-tanneri.svg",
+      "alt": {
+        "en": "Left-facing silhouette of Torvosaurus tanneri.",
+        "es": "Silueta de Torvosaurus tanneri orientada a la izquierda."
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC0 1.0 Universal",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "creator": "Tasman Dixon",
+        "sourceUrl": "https://www.phylopic.org/images/ed4e83ce-978a-4fe6-817c-cd717300127f",
+        "attributionText": {
+          "en": "Tasman Dixon via PhyloPic (CC0 1.0 Universal). XML metadata stripped.",
+          "es": "Tasman Dixon vía PhyloPic (CC0 1.0 Universal). Metadatos XML eliminados."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": false
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Silhouette of Torvosaurus tanneri; body proportions are interpretive given incomplete fossils.",
+          "es": "Silueta de Torvosaurus tanneri; las proporciones corporales son interpretativas debido a lo incompleto de los fósiles."
+        },
+        "citations": [
+          {
+            "label": "Galton and Jensen, 1979",
+            "url": "https://doi.org/10.5281/zenodo.3943059",
+            "year": 1979
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/torvosaurus-tanneri"
+}

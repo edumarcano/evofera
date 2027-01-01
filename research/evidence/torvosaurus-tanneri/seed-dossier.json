@@ -1,0 +1,659 @@
+{
+  "speciesSlug": "torvosaurus-tanneri",
+  "binomialName": "Torvosaurus tanneri",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "ageRangeMa": [
+    154.8,
+    143.1
+  ],
+  "ageStats": {
+    "fullSpanMa": [
+      154.8,
+      143.1
+    ],
+    "primaryWindowMa": [
+      154.8,
+      143.1
+    ],
+    "outlierCount": 1
+  },
+  "geoCompatibility": {
+    "status": "compatible",
+    "matchedCountries": [
+      "US"
+    ],
+    "matchedFormations": [
+      "Morrison"
+    ],
+    "paleoWithinBounds": true,
+    "reason": "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=7/7).",
+    "stratigraphicOverlap": true,
+    "unmatchedCountries": [],
+    "paleoCoordMatchCount": 7,
+    "paleoCoordTotalCount": 7,
+    "paleoCoordMatchRatio": 1,
+    "occurrenceCount": 7,
+    "reasons": [
+      "Primary window [154.8, 143.1] Ma overlaps target region [155, 148] Ma (countries=US; formations=Morrison; paleocoords=7/7)."
+    ]
+  },
+  "formations": [
+    "Morrison"
+  ],
+  "occurrenceLeads": [
+    {
+      "id": "465143",
+      "collectionNo": "45975",
+      "localityName": "Montrose, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        152.21,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -108.397,
+        38.583
+      ],
+      "paleoLonLat": [
+        -61.23,
+        35.2
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=465143&show=coords,loc,strat,ages,ref",
+      "notes": "P. M. Galton and J. A. Jensen. 1979. A new large theropod dinosaur from the Upper Jurassic of Colorado. Brigham Young University Geology Studies 26(1):1-12"
+    },
+    {
+      "id": "482007",
+      "collectionNo": "48171",
+      "localityName": "Fremont, Colorado, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        149.2
+      ],
+      "coordinatesLonLat": [
+        -105.211,
+        38.517
+      ],
+      "paleoLonLat": [
+        -52.04,
+        33.7
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=482007&show=coords,loc,strat,ages,ref",
+      "notes": "M. Hanson and P. J. Makovicky. 2013. A new specimen of Torvoaurus tanneri originally collected by Elmer Riggs. Historical Biology 26(6):775-784"
+    },
+    {
+      "id": "491435",
+      "collectionNo": "49627",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.002,
+        41.893
+      ],
+      "paleoLonLat": [
+        -53.28,
+        37.84
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=491435&show=coords,loc,strat,ages,ref",
+      "notes": "R. T. Bakker, J. Siegwarth, D. Kralis, and J. Filla. 1992. Edmarka rex, a new, gigantic theropod dinosaur from the middle Morrison Formation, Late Jurassic of the Como Bluff outcrop region. Hunteria 2(9):1-24"
+    },
+    {
+      "id": "491436",
+      "collectionNo": "49628",
+      "localityName": "Albany, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.002,
+        41.893
+      ],
+      "paleoLonLat": [
+        -53.28,
+        37.84
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=491436&show=coords,loc,strat,ages,ref",
+      "notes": "R. T. Bakker, J. Siegwarth, D. Kralis, and J. Filla. 1992. Edmarka rex, a new, gigantic theropod dinosaur from the middle Morrison Formation, Late Jurassic of the Como Bluff outcrop region. Hunteria 2(9):1-24"
+    },
+    {
+      "id": "540447",
+      "collectionNo": "21852",
+      "localityName": "Uintah, Utah, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        149.2,
+        145.06
+      ],
+      "coordinatesLonLat": [
+        -109.301,
+        40.441
+      ],
+      "paleoLonLat": [
+        -61.86,
+        37.35
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=540447&show=coords,loc,strat,ages,ref",
+      "notes": "M. Hanson and P. J. Makovicky. 2013. A new specimen of Torvoaurus tanneri originally collected by Elmer Riggs. Historical Biology 26(6):775-784"
+    },
+    {
+      "id": "1189694",
+      "collectionNo": "57894",
+      "localityName": "Carbon, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.391,
+        42.036
+      ],
+      "paleoLonLat": [
+        -53.6,
+        38.04
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1189694&show=coords,loc,strat,ages,ref",
+      "notes": "M. Hanson and P. J. Makovicky. 2013. A new specimen of Torvoaurus tanneri originally collected by Elmer Riggs. Historical Biology 26(6):775-784"
+    },
+    {
+      "id": "1248849",
+      "collectionNo": "39370",
+      "localityName": "Carbon, Wyoming, US, Morrison",
+      "country": "US",
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "coordinatesLonLat": [
+        -106.107,
+        41.883
+      ],
+      "paleoLonLat": [
+        -53.38,
+        37.85
+      ],
+      "sourceUrl": "https://paleobiodb.org/data1.2/occs/single.json?id=1248849&show=coords,loc,strat,ages,ref",
+      "notes": "S. G. Dalman. 2014. New data on small theropod dinosaurs from the Upper Jurassic Morrison Formation of Como Bluff, Wyoming, USA. Volumina Jurassica 12(2):181-196"
+    }
+  ],
+  "specimenLeads": [
+    {
+      "specimenId": "79451",
+      "catalogNumber": "BYUVP 2003",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79451&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "skull, paratype"
+    },
+    {
+      "specimenId": "79452",
+      "catalogNumber": "BYUVP 2002",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79452&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, left, holotype"
+    },
+    {
+      "specimenId": "79453",
+      "catalogNumber": "BYUVP 2002",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79453&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "humerus, right, holotype"
+    },
+    {
+      "specimenId": "79454",
+      "catalogNumber": "BYUVP 2002",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79454&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "radi, holotype"
+    },
+    {
+      "specimenId": "79455",
+      "catalogNumber": "BYUVP 2002",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79455&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna, left, holotype"
+    },
+    {
+      "specimenId": "79456",
+      "catalogNumber": "BYUVP 2002",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79456&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "ulna, right, holotype"
+    },
+    {
+      "specimenId": "79457",
+      "catalogNumber": "BYUVP 2002",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79457&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "tibia, holotype"
+    },
+    {
+      "specimenId": "79458",
+      "catalogNumber": "BYUVP 5129",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79458&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula"
+    },
+    {
+      "specimenId": "79459",
+      "catalogNumber": "BYUVP 9620",
+      "repository": null,
+      "locality": "Unspecified PBDB locality",
+      "formation": null,
+      "ageRangeMa": null,
+      "coordinatesLonLat": null,
+      "coordinateProvenance": {
+        "basis": "unavailable",
+        "sourceUrl": null,
+        "note": "No coordinates reported in PBDB specimen record."
+      },
+      "sourceUrl": "https://paleobiodb.org/data1.2/specs/single.json?id=79459&show=coords,loc,strat,ages,ref,attr",
+      "preservedMaterial": "fibula"
+    }
+  ],
+  "sources": [
+    {
+      "id": "abelisauridae-dinosauria-theropoda-from-the-late-jurassic-of-por",
+      "title": "Abelisauridae (Dinosauria: Theropoda) from the Late Jurassic of Portugal and dentition-based phylogeny as a contribution for the identification of isolated theropod teeth",
+      "url": "https://doi.org/10.11646/zootaxa.3759.1.1",
+      "doi": "10.11646/zootaxa.3759.1.1",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 2000,
+      "excerpt": "Theropod dinosaurs form a highly diversified clade, and their teeth are some of the most common components of the Mesozoic dinosaur fossil record. This is the case in the Lourinhã Formation (Late Jurassic, Kimmeridgian-Tithonian) of Portugal, where theropod teeth are particularly abundant and diverse. Four isolated theropod teeth are here described and identified based on morphometric and anatomical data. They are included in a cladistic analysis performed on a data matrix of 141 dentition-based characters coded in 60 taxa, as well as a supermatrix combining our dataset with six recent datamatrices based on the whole theropod skeleton. The consensus tree resulting from the dentition-based data matrix reveals that theropod teeth provide reliable data for identification at approximately family level. Therefore, phylogenetic methods will help identifying theropod teeth with more confidence in the future. Although dental characters do not reliably indicate relationships among higher clades of theropods, they demonstrate interesting patterns of homoplasy suggesting dietary convergence in (1) alvarezsauroids, therizinosaurs and troodontids; (2) coelophysoids and spinosaurids; (3) compsognathids and dromaeosaurids; and (4) ceratosaurids, allosauroids and megalosaurids. Based on morphometric and cladistic analyses, the biggest tooth from Lourinhã is referred to a mesial crown of the megalosaurid Torvosaurus tanneri, due to the elliptical cross section of the crown base, the large size and elongation of the crown, medially positioned mesial and distal carinae, and the coarse dent..."
+    },
+    {
+      "id": "the-dry-mesa-dinosaur-quarry-mesa-county-colorado",
+      "title": "The Dry Mesa Dinosaur Quarry, Mesa County, Colorado",
+      "url": "http://archives.datapages.com/data/grand-junction-geo-soc/data/012/012001/31_gjgs-sp0120031.htm?q=%2BtextStrip%3Adeposition+textStrip%3Aenvironment+textStrip%3Astratigraphy+textStrip%3Anorth+textStrip%3Awestern+textStrip%3Adesert+textStrip%3Aegypt+-isMeetingAbstract%3Amtgabsyes",
+      "year": 1991,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 1905,
+      "excerpt": "Dry Mesa Dinosaur Quarry in southwestern Colorado was established in 1972 after discovery of a large theropod phalanx found the previous year. This quarry has produced several thousand fossil bones, mostly dinosaur, in the 12 field seasons in which collecting has taken place. Although study of the fauna is still in initial stages, it has been shown that the diversity of dinosaurs here far exceeds that for any other single quarry in the Morrison Formation. Preliminary research reveals the probability of 22 genera and species. Included are 18 genera of saurischians and 4 of ornithischians. To date four new genera and species have been reported from this fauna: Torvosaurus tanneri, Supersaurus vivianae, Ultrasaurus mcintoshi and Dystylosaurus edwini. A new genus and species of pterosaur, Mesadactylus ornithosphyos, has also come from the quarry. This flying reptile along with bones of fish, amphibian, turtle, lizard, crocodile, avian-like reptile and mammal constitute a small but interesting non-dinosaurian assemblage. Faunal aspect and preliminary fission track dating suggest a latest Jurassic/earliest Cretaceous age for the Dry Mesa Dinosaur Quarry. Paleobotanical evidence is not available to demonstrate what the vegetation and climate were like in this area at that time. However, a significant number of plants must have existed to sustain the large sauropods present. Geological evidence indicates the presence of at least a moderate sized stream in the vicinity of the site. Earlier authors differ in opinion whether the Morrison Formation indicates mostly humid or mostly a..."
+    },
+    {
+      "id": "a-new-specimen-of-torvosaurus-tanneri-originally-collected-by-el",
+      "title": "A new specimen of Torvosaurus tanneri originally collected by Elmer Riggs",
+      "url": "https://doi.org/10.1080/08912963.2013.853056",
+      "doi": "10.1080/08912963.2013.853056",
+      "year": 2013,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 861,
+      "excerpt": "A new specimen of the theropod dinosaur Torvosaurus tanneri discovered by Elmer Riggs in 1899 in the Freezeout Hills of Wyoming and held in the Field Museum of Natural History is described. This specimen demonstrates that unreported material of this species has been present in museum collections 80 years prior to the species' scientific description and it likely represents the first non-dental material of this species to be collected. This material comprises parts of the left foot and right hand, including phalanges which were previously unknown for Torvosaurus, and substantiates the possibility that other Torvosaurus material may be undiscovered in museum collections. Its occurrence in a multitaxon quarry is consistent with other skeletal finds of Torvosaurus, all or most of which occur in association with other, more common Morrison dinosaur taxa."
+    },
+    {
+      "id": "the-large-theropod-fauna-of-the-lourinh-formation-portugal-and-i",
+      "title": "THE LARGE THEROPOD FAUNA OF THE LOURINHÃ FORMATION (PORTUGAL) AND ITS SIMILARITY TO THE MORRISON FORMATION, WITH A DESCRIPTION OF A NEW SPECIES OF ALLOSAURUS",
+      "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_walen_antunes_-_2006_-_the_large_theropod_fauna_of_the_lourinha_formation__portugal__and_its_similarity_to_the_morrison_formation__with_a_description_of_a_new_species_of_allosaurus.pdf",
+      "year": 2006,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "d37ed53c16e085a08d539db1bf24244311c7cdee5d3fa826bebbed4b58b259c0",
+      "extractedCharCount": 27695,
+      "excerpt": "[chars 822–1318] Abstract—Late Jurassic theropod dinosaurs have been known in Portugal since 1863 but only now are they being\nfully understood, with the recognition of genera such as Allosaurus, Aviatyrannis, Ceratosaurus, Lourinhanosaurus,\nand Torvosaurus from the Lourinhã and Alcobaça Formations (Kimmeridgian/Tithonian). Ceratosaurus dentisulcatus\ncan now be reported from Portugal. It represents the only occurrence of this species outside the Morrison Formation.\nNew cranial elements confirm the presence of\n...\n[chars 1353–1794] Torvosaurus was the largest Late\nJurassic land carnivore. New postcranial and cranial elements allow the erection of a new species from Portugal,\nAllosaurus europaeus n.sp. The theropod assemblage of Portugal is similar to that of the Morrison Formation\nResumo—São conhecidos dinossauros terópodes em Portugal desde 1863, mas só agora começam a ser melhor\nconhecidos, através do reconhecimento de géneros como Ceratosaurus, Lourinhanosaurus,\n...\n[chars 10807–11251] Quarry), and Wyoming (Como Bluff) (Middle to Late Tithonian; Siegwarth\net al., unpublished). The presence of this genus in Portugal is the only one\nreport outside North America. Torvosaurus was reported previously by\nMateus and Antunes (2000) based on a large tibia from Casal do Bicho\n(ML430) and now by cranial material from Praia da Vermelha (Fig. 1,\nLourinhã Formation, Porto Novo Member, Kimmeridgian).\nDescription: A left maxilla (ML1100;\n...\n[chars 12154–12600] 10 teeth while BYU725 had 11 to 13 max-\nillary teeth. The alveoli are larger in the Portuguese specimen. Despite the\ndifferenc..."
+    },
+    {
+      "id": "torvosaurus-gurneyi-n-sp-the-largest-terrestrial-predator-from-e",
+      "title": "Torvosaurus gurneyi n. sp., the Largest Terrestrial Predator from Europe, and a Proposed Terminology of the Maxilla Anatomy in Nonavian Theropods",
+      "url": "https://doi.org/10.1371/journal.pone.0088905",
+      "doi": "10.1371/journal.pone.0088905",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 119407,
+      "excerpt": "[chars 0–499] Introduction The Upper Jurassic beds of central Portugal have yielded numerous dinosaur taxa representing one of the richest European faunas of dinosaurs from the Mesozoic, and certainly the most diverse one from the Late Jurassic of Europe. Members of all major clades of dinosaurs other than marginocephalians are represented, and theropods are by far the most diversified group of the clade Dinosauria [1] – [3] . Hitherto, tracks, eggs, teeth and bone material (including embryos and hatchlings)\n...\n[chars 44554–45004] by Carol Abraczinskas, University of Chicago, used with permission). B, Skull reconstruction of Torvosaurus gurneyi in lateral view illustrating the incomplete left maxilla(ML 1100) of the holotype specimen (artwork by Simão Mateus, used with permission and modified). Scale bars = 1 m (A) and 10 cm (B). Torvosaurus tanneri Mateus et al. ( [4] :fig. 6). Holotype ML 1100, an incomplete left maxilla ( Figs. 4B , 5 – 6 ) bearing one erupted tooth and\n...\n[chars 49052–49500] 632, a partial femur [4] , and ML 1186, cranial and postcranial material of embryos [9] , are tentatively referred to T. gurneyi . Type Cliffs of Praia da Vermelha, Lourinhã, Portugal. Porto Novo-Amoreira Member, Lourinhã Formation, Upper Kimmeridgian, Upper Jurassic [21] . Etymology In honor of the paleoartist James Gurney, creator of the utopic world of Dinotopia . Diagnosis Megalosauroid theropod with maxillae bearing fewer than eleven teeth\n...\n[chars 96535–96985] one of the largest land predators of the Jurassic, and the largest terrestrial predator discovered in Europe hi..."
+    },
+    {
+      "id": "a-reevaluation-of-late-jurassic-megalosaur-material-from-the-nai",
+      "title": "A reevaluation of Late Jurassic megalosaur material from the Nail Quarry, Morrison Formation.",
+      "url": "https://doi.org/10.1130/abs/2025am-9126",
+      "doi": "10.1130/abs/2025am-9126",
+      "year": 2025,
+      "provider": "openalex",
+      "oaStatus": "closed",
+      "retrievedContentLevel": "abstract",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "abstract_only",
+      "contentSha256": null,
+      "extractedCharCount": 2000,
+      "excerpt": "Since its initial description, the validity of the Late Jurassic North American megalosaur, Edmarka rex has been brought into question. The uncertain validity of E. rex comes from the fragmentary nature of the original material (CPS coll.), and the subsequent material in the same quarry. We offer a reevaluation of the type and two associated large megalosaur specimens: GPM/TATE 0012 and GPM/TATE 0050. Siegwarth et. al (unpublished) informally referred to TATE/GPM 0012 as “Brontoraptor”. GPM/TATE 0012 is represented by a nearly complete right pelvis and left hindlimb, with a sacrum and several caudal vertebrae. The ilium of GPM/TATE 0012 possesses a straight dorsal margin (opposed to the convex dorsal margin in T. tanneri ), a brevis fossa with an expanded medial shelf (not present in T. tanneri ), and a pubic peduncle that is proportionately wider than in T. tanneri . The pubis of GPM/TATE 0012 has a marginal synthesis, as opposed to the broad synthesis of T. tanneri . The femur of GPM/TATE 0012 is remarkably robust, with a circumference/length ratio of 0.4. GPM/TATE 0050 represents a pubis and partial ischium. The pubis has the same marginal synthesis as in GPM/TATE 0012. The ischium of GPM/TATE 0050 possesses a foramen ventral to the obturator plate, which may be present but is not preserved in either GPM/TATE 0012 or any T. tanneri material. We unite GPM/TATE 0012 and GPM/TATE 0050 based on the shared presence of two pubic foramen. We find no traits sufficient to distinguish GPM/TATE 0012 and GPM/TATE 0050 from the type of Edmarka rex and unite all three based on the..."
+    },
+    {
+      "id": "prey-bone-utilization-by-predatory-dinosaurs-in-the-late-jurassi",
+      "title": "PREY BONE UTILIZATION BY PREDATORY DINOSAURS IN THE LATE JURASSIC OF NORTH AMERICA, WITH COMMENTS ON PREY BONE USE BY DINOSAURS THROUGHOUT THE MESOZOIC",
+      "url": "http://www.arca.museus.ul.pt/ArcaSite/obj/gaia/MNHNL-0000785-MG-DOC-web.PDF",
+      "year": 1998,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "abb9930af93ae7b6f34788f97ef6573c80e6c2cb8851881482631b2f1ab76da8",
+      "extractedCharCount": 19702,
+      "excerpt": "[chars 521–1019] ABSTRACT: The frequency of tooth-marked bone in the Mesozoic is decidedly lower than the\nfrequency found in the Cenozoic, although most ofthe previous work has focused on Creta-\nceous dinosaur faunas. This report describes two new examples oftooth-marked bone from\nthe Jurassic Morrison Formation of western North America. The pubic foot of a specimen of\nAllosaurus from the Morrison Formation is missing a large section of its right side as the re-\nsult of a single bite of a large theropod. Based\n...\n[chars 9226–9668] marks do not cross. Most non-avian thero-\npods have four premaxillary teeth. Exceptions to this\namong Morrison theropods are Ceratosaurus and\nTorvosaurus, with three, and Allosaurus, with five.\nThe large number of tooth marks on AMNH 813\nwould require multiple bites if only the snout was be-\ning used to bite and that would almost certainly result\nin tooth marks cross-culling, rather than being sub-\nparallel, and would not leave the smooth\n...\n[chars 11477–11924] crowns are known for\nSaurophaganax, and they appear to be more similar\nto Allosaurus than other taxa. In light of all this evi-\ndence we infer that Torvosaurus or Ceratosaurus\nare the most likely candidates for making the tooth\nmarks seen on AMNH 813.\nThe pubic foot in large theropods is the most\nmassive bone in the skeleton, with the possible ex-\nception of the sacrum. This, plus the location of the\nfoot in the skeleton (i .e. positioned such\n...\n[chars 17776–18214] Chicago Press , Chi cago, 208 pp.\nHAYNES, G. (1980) - Evid ence of ca rnivore gnawing on Pleistoce-\nne and Recent mammal..."
+    },
+    {
+      "id": "late-jurassic-dinosaurs-from-the-morrison-formation-the-lourinh-",
+      "title": "Late Jurassic dinosaurs from the Morrison Formation, the Lourinhã and Alcobaça Formations (Portugal), and the Tendaguru Beds (Tanzania): a comparison",
+      "url": "https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus_-_2006_-_late_jurassic_dinosaurs_from_the_morrison_formation_usa_the_lourinha_and_alcobaca_formations_portugal_and_the_tendaguru_beds_tanzania_a_comparison.pdf",
+      "year": 2006,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "extracted_full_text",
+      "accessStatus": "open_access",
+      "contentSha256": "cb23dc88827abd546a851837fe3342b5f5ada224e32d9fbfcc266703fcdc399f",
+      "extractedCharCount": 49593,
+      "excerpt": "[chars 586–1081] Abstract—The Lourinhã and Alcobaça formations (in Portugal), Morrison Formation (in North America) and\nTendaguru Beds (in Tanzania) are compared. These three Late Jurassic areas, dated as Kimmeridgian to Tithonian are\nsimilar paleoenvironmentally and faunally. Four dinosaur genera are shared between Portugal and the Morrison\n(Allosaurus, Torvosaurus, Ceratosaurus and Apatosaurus), as well as all non-avian dinosaur families. Episodic dis-\npersal occurred until at least the Late Jurassic. The\n...\n[chars 11706–12154] levels. Apparently, iso-\nlation did not last long enough prior to extinction or extirpation to result in\nthe evolution of different families. All families of non-avian dinosaurs known\nfrom Portugal are present in the Morrison Formation, but only 20% of the\ngenera, and two of the species. The Late Jurassic of Portugal and the\nMorrison Formation of North America share the genera: Allosaurus,\nCeratosaurus, Torvosaurus and Apatosaurus. Pérez-Moreno\n...\n[chars 17778–18220] is its oldest known\nrecord but the specimen requires detailed study and review. This is possibly\na different genus within the family Hypsilophodontidae.\nThe Amoreira Member and the Porto Novo Member are the richest\nin dinosaurs of the Lourinhã Formation. Both are considered Kimmeridgian-\nTithonian. In Portugal, the horizon of Ceratosaurus and Torvosaurus is\nconsidered Kimmeridgian while Allosaurus is considered Tithonian.\nCeratosaurus and\n...\n[chars 29479–29928] a discussion on the systematic value of procoelous caudal verte-\nbrae in the Sauropoda: Palaeontographica A, v. 256, p...."
+    },
+    {
+      "id": "skull-and-tooth-morphology-as-indicators-of-niche-partitioning-i",
+      "title": "SKULL AND TOOTH MORPHOLOGY AS INDICATORS OF NICHE PARTITIONING IN SYMPATRIC MORRISON FORMATION THEROPODS",
+      "url": "http://www.arca.museus.ul.pt/ArcaSite/obj/gaia/MNHNL-0000784-MG-DOC-web.PDF",
+      "year": 1998,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "partially_extracted",
+      "accessStatus": "open_access",
+      "contentSha256": "420859c97bd2d5108ab26cbf5a741f8b512f29178ac6a1846c965c0eb988db67",
+      "extractedCharCount": 32211,
+      "excerpt": "[chars 495–988] ABSTRACT: The Upper Jurassic Morrison Formation of the western United States has pro-\nduced a diverse assemblage of large, carnivorous dinosaurs. Analysis of the skulls and\nteeth assigned to two of the best preserved of these sympatric Morrison Formation genera,\nAllosaurus MARSH and Ceratosaurus MARSH, reveals three distinct forms. These three skull\nand tooth morphologies are interpreted as evidence of feeding and behavioural niche par-\ntioning among the top Morrison carnivores. One form,\n...\n[chars 5405–5853] and dental morphology, as it relates to niche par-\ntitioning and feeding strategy, for three, well known,\nsympatric theropods - Ceratosaurus and two forms\nof Allosaurus. For the purposes of this paper, one\nform of Allosaurus, based on the MADSEN (1976) re-\nconstruction, wil l be referred to as Allosaurus. The\nother Allosaurus, the one illustrated by GILMORE\n(1920), will be refered to as \"Antrodemus\".\nCARNIVORE ECOLOGY\nIt is a common observation\n...\n[chars 7427–7875] , in a study of tooth variation in Mesozoic ma-\nrine diapsids, found a range of tooth forms similar to\nthat seen in modern carnivorous marine mammals.\nThe material studied by MASSARE (1987) did not\ncome from a single deposit or time plane, but her\nstudy indicates that it is possible to identify feeding\nspecializations and niche partitioning among car-\nnivorous diapsids.\nThe large theropods of the Morrison Formation\nform a guild, one specialized\n...\n[chars 27234–27683] the distinct differences in\nskull and tooth form suggest three different feeding\nstrategies andlor behavioural patterns...."
+    },
+    {
+      "id": "new-dinosaur-theropoda-stem-averostra-from-the-earliest-jurassic",
+      "title": "New dinosaur (Theropoda, stem -Averostra) from the earliest Jurassic of the La Quinta formation, Venezuelan Andes",
+      "url": "https://doi.org/10.1098/rsos.140184",
+      "doi": "10.1098/rsos.140184",
+      "year": 2014,
+      "provider": "openalex",
+      "oaStatus": "open",
+      "retrievedContentLevel": "full_text",
+      "pdfExtractionStatus": "not_applicable",
+      "accessStatus": "open_access",
+      "contentSha256": null,
+      "extractedCharCount": 40263,
+      "excerpt": "[chars 3–498] Introduction Averostra, the major-group of theropod dinosaurs that includes Tetanurae and Ceratosauria [ 1 , 2 ] is well known from the Middle Jurassic onwards [ 3 , 4 ], but closely related forms have been recovered from various Late Triassic–Early Jurassic deposits around the world [ 5 – 10 ]. Many of these taxa have controversial phylogenetic positions [ 4 , 11 , 12 ], with contested referrals to Coelophysoidea [ 1 ] or to the ‘ Dilophosaurus clade’ [ 9 ], hampering the identification of\n...\n[chars 2927–3376] type area (Mérida Andes), siltstones, shales and limestones of the middle interval contain plant remains, ostracods, conchostracans, palynomorphs and fish teeth, most of which are poorly preserved. The fossil plants suggest an age ranging from Early Jurassic to Early Cretaceous [ 26 ]; whereas palynomomorphs indicate an older Late Triassic to Middle-Late Jurassic age [ 25 ]. In addition, the record of a dinosaur ilium with a not fully perforated\n...\n[chars 3377–3819] acetabulum suggests a Late Triassic to Early Jurassic age [ 19 , 20 ]. In the Perijá Andes, the palaeobotanical association of the La Quinta Formation suggests a Middle Jurassic age [ 26 , 27 ], and abundant estherid conchostracans range in age from Late Triassic/Early Jurassic, in the lower part of the unit, to Late Jurassic/Early Cretaceous, in its upper part [ 21 ]. Past geochronological studies of the La Quinta Formation have produced\n...\n[chars 9007–9455] mean date. The most recent calibration of the terminal Triassic timescale based on U–Pb geochronology of ammonite-bearing marine..."
+    }
+  ],
+  "mediaCandidates": [
+    {
+      "id": "wikimedia-file-torvosaurus-tanneri-reconstruction-png",
+      "title": "File:Torvosaurus tanneri Reconstruction.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Torvosaurus_tanneri_Reconstruction.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Fred Wierum; revised by PaleoGeekSquared, Monsieur X",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction.png"
+    },
+    {
+      "id": "wikimedia-file-torvosaurus-tanneri-reconstruction-flipped-png",
+      "title": "File:Torvosaurus tanneri Reconstruction (Flipped).png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Torvosaurus_tanneri_Reconstruction_%28Flipped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Fred Wierum; revised by PaleoGeekSquared",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_Reconstruction_(Flipped).png"
+    },
+    {
+      "id": "wikimedia-file-torvosaurus-tanneri-png",
+      "title": "File:Torvosaurus tanneri.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Torvosaurus_tanneri.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Pitchablo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri.png"
+    },
+    {
+      "id": "wikimedia-file-torvosaurus-tanneri-without-background-png",
+      "title": "File:Torvosaurus tanneri without background.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Torvosaurus_tanneri_without_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "Pitchablo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Torvosaurus_tanneri_without_background.png"
+    },
+    {
+      "id": "wikimedia-file-cast-of-torvosaurus-tanneri-ungual-at-the-usnm-jp",
+      "title": "File:Cast of Torvosaurus tanneri ungual at the USNM.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Cast_of_Torvosaurus_tanneri_ungual_at_the_USNM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sourceName": "Wikimedia Commons",
+      "creator": "George Robert King; revised by Augustios Paleo",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "kind": "paleoart",
+      "isConceptIllustration": true,
+      "taxonomicScope": "species",
+      "notes": "https://commons.wikimedia.org/wiki/File:Cast_of_Torvosaurus_tanneri_ungual_at_the_USNM.jpg"
+    },
+    {
+      "id": "phylopic-torvosaurus-tanneri",
+      "title": "Torvosaurus tanneri",
+      "url": "https://images.phylopic.org/images/13d6de32-507a-4d96-ba11-897f71cecad1/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/13d6de32-507a-4d96-ba11-897f71cecad1"
+    },
+    {
+      "id": "phylopic-torvosaurus-tanneri-2",
+      "title": "Torvosaurus tanneri",
+      "url": "https://images.phylopic.org/images/58f2e245-4b05-496b-bbd9-80960d598161/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/58f2e245-4b05-496b-bbd9-80960d598161"
+    },
+    {
+      "id": "phylopic-torvosaurus-tanneri-3",
+      "title": "Torvosaurus tanneri",
+      "url": "https://images.phylopic.org/images/2071ba5b-ef23-40bd-8410-4c64a01a4399/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/2071ba5b-ef23-40bd-8410-4c64a01a4399"
+    },
+    {
+      "id": "phylopic-torvosaurus-tanneri-4",
+      "title": "Torvosaurus tanneri",
+      "url": "https://images.phylopic.org/images/87a0eae1-6cd2-4ab2-82ce-2281a780872a/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Jagged Fang Designs",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/87a0eae1-6cd2-4ab2-82ce-2281a780872a"
+    },
+    {
+      "id": "phylopic-torvosaurus-tanneri-5",
+      "title": "Torvosaurus tanneri",
+      "url": "https://images.phylopic.org/images/ed4e83ce-978a-4fe6-817c-cd717300127f/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "Tasman Dixon",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/ed4e83ce-978a-4fe6-817c-cd717300127f"
+    },
+    {
+      "id": "phylopic-torvosaurus-tanneri-6",
+      "title": "Torvosaurus tanneri",
+      "url": "https://images.phylopic.org/images/5f1e1adf-372c-4289-bfc5-147245c41170/vector.svg",
+      "sourceName": "PhyloPic",
+      "creator": "T. Michael Keesey",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "kind": "silhouette",
+      "isConceptIllustration": false,
+      "taxonomicScope": "species",
+      "notes": "https://www.phylopic.org/images/5f1e1adf-372c-4289-bfc5-147245c41170"
+    }
+  ],
+  "providerDiagnostics": [
+    {
+      "provider": "openalex",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "europepmc",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "crossref",
+      "status": "ok",
+      "resultCount": 15
+    },
+    {
+      "provider": "wikimedia",
+      "status": "ok",
+      "resultCount": 5
+    },
+    {
+      "provider": "phylopic",
+      "status": "ok",
+      "resultCount": 6
+    }
+  ],
+  "generatedAt": "2026-12-31T22:12:49.381Z"
+}

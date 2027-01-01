@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "apatosaurus-louisae",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "targetRegionSlug": "morrison-basin",
+  "verifiedSourceDigest": "428cb51a32f42125c2fe61630573945bde2db856dce4afd894dd88e1d221b4a1",
+  "localizedBundleDigest": "de947062771fc0d6851cc90b503a75c970d375e46f6bc0c56b71f0bc4e43717b",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "apatosaurus-louisae",
+    "binomialName": "Apatosaurus louisae",
+    "commonLabel": {
+      "en": "Apatosaurus",
+      "es": "apatosaurio"
+    },
+    "cladeLabel": {
+      "en": "Diplodocid sauropod",
+      "es": "Saurópodo diplodócido"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      154.8,
+      143.1
+    ],
+    "regionSlugs": [
+      "morrison-basin"
+    ],
+    "hook": {
+      "en": "A long-necked plant eater with remarkably sturdy neck ribs and a tail that tapered to a slender tip.",
+      "es": "Herbívoro de cuello largo, con costillas cervicales notablemente robustas y una cola que se afinaba hasta una punta delgada."
+    },
+    "wowFact": {
+      "en": "Apatosaurus louisae likely had branches of its air sacs reaching into the base of its tail.",
+      "es": "Apatosaurus louisae probablemente tenía ramas de sus sacos aéreos que llegaban hasta la base de la cola."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Reconstructed length",
+          "es": "Longitud reconstruida"
+        },
+        "value": {
+          "en": "About 23.3 m",
+          "es": "Aproximadamente 23.3 m"
+        },
+        "evidenceLevel": "model_reconstruction"
+      },
+      {
+        "label": {
+          "en": "Geological period",
+          "es": "Período geológico"
+        },
+        "value": {
+          "en": "Late Jurassic",
+          "es": "Jurásico tardío"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Type locality",
+          "es": "Localidad tipo"
+        },
+        "value": {
+          "en": "Northeastern Utah, USA",
+          "es": "Noreste de Utah, USA"
+        },
+        "evidenceLevel": "observed"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "A particularly sturdy neck with bony projections along the underside of its neck ribs, paired with the long, tapering tail characteristic of diplodocids.",
+      "es": "Un cuello especialmente robusto, con proyecciones óseas en la parte inferior de sus costillas cervicales, junto con la cola larga y afilada característica de los diplodócidos."
+    },
+    "ecologicalSummary": {
+      "en": "This giant herbivore lived in the Morrison Basin of western North America, where several kinds of long-necked dinosaurs shared the landscape. Its neck extended its feeding reach, although its preferred browsing height remains uncertain.",
+      "es": "Este herbívoro gigante vivió en la cuenca de Morrison, en el oeste de Norteamérica, donde compartía el paisaje con varios tipos de dinosaurios de cuello largo. Su cuello ampliaba su alcance al alimentarse, aunque la altura de ramoneo que prefería sigue siendo incierta."
+    },
+    "heroMediaId": "apatosaurus-louisae-paleoart",
+    "silhouetteMediaId": "apatosaurus-louisae-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "The Carnegie Museum holotype preserves much of the skeleton behind the skull. Comparative anatomy places it among diplodocid sauropods. Herbivory is inferred from the documented feeding guild of Sauropoda. Gilmore reconstructed the missing tail tip to estimate body length. Hollows on the first three tail vertebrae support the interpretation that respiratory tissues extended beyond the hips.",
+        "es": "El holotipo del Carnegie Museum conserva gran parte del esqueleto detrás del cráneo. La anatomía comparada lo sitúa entre los saurópodos diplodócidos. La herbivoría se infiere a partir del gremio alimentario documentado de Sauropoda. Gilmore reconstruyó la punta faltante de la cola para estimar la longitud corporal. Las cavidades en las tres primeras vértebras caudales respaldan la interpretación de que los tejidos respiratorios se extendían más allá de las caderas."
+      },
+      "citations": [
+        {
+          "label": "Tschopp et al., 2015",
+          "url": "https://doi.org/10.7717/peerj.857",
+          "year": 2015
+        },
+        {
+          "label": "Wedel and Sanders, 2002",
+          "url": "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+          "year": 2002
+        },
+        {
+          "label": "Gilmore, 1936",
+          "url": "https://doi.org/10.5962/p.234849",
+          "year": 1936
+        },
+        {
+          "label": "Taylor, 2021",
+          "url": "https://doi.org/10.59350/f02yv-ztk59",
+          "year": 2021
+        },
+        {
+          "label": "Taylor, 2022",
+          "url": "https://doi.org/10.7717/peerj.12810",
+          "year": 2022
+        },
+        {
+          "label": "Wedel and Taylor, 2013",
+          "url": "https://doi.org/10.1371/journal.pone.0078213",
+          "year": 2013
+        },
+        {
+          "label": "Reutter et al., 2026",
+          "url": "https://doi.org/10.7717/peerj.20945",
+          "year": 2026
+        },
+        {
+          "label": "Mannion et al., 2021",
+          "url": "https://doi.org/10.1098/rsos.210377",
+          "year": 2021
+        },
+        {
+          "label": "Paleobiology Database, 150311",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=150311&show=coords,loc,strat,ages,ref"
+        },
+        {
+          "label": "Paleobiology Database, 474524",
+          "url": "https://paleobiodb.org/data1.2/occs/single.json?id=474524&show=coords,loc,strat,ages,ref"
+        }
+      ],
+      "notes": {
+        "en": "The 154.8–143.1 Ma interval is the broad envelope of database occurrence ages. It establishes neither continuous survival throughout that interval nor an independently dated occurrence at exactly 150 Ma. The length is a historical reconstruction of one individual. The selected artwork and silhouette await supervised review of visual accuracy and credits.",
+        "es": "El intervalo de 154.8–143.1 Ma es el rango amplio de edades de presencia en la base de datos. No demuestra una supervivencia continua durante todo ese intervalo ni una presencia fechada de manera independiente exactamente en 150 Ma. La longitud es una reconstrucción histórica de un individuo. La ilustración y la silueta seleccionadas están pendientes de una revisión supervisada de su exactitud visual y sus créditos."
+      }
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "uh-PAT-oh-SAWR-us loo-EE-zee",
+        "es": "a-pa-to-SAU-rus lu-I-se"
+      },
+      "meaning": {
+        "en": "Louisa’s deceptive lizard",
+        "es": "Lagarto engañoso de Louisa"
+      },
+      "etymologyNote": {
+        "en": "Apatosaurus comes from Greek apate (\"deception\") and sauros (\"lizard\"), because Marsh noted unusual chevron bones resembling those of mosasaurs. Louisae honors Louise Carnegie, wife of museum founder Andrew Carnegie.",
+        "es": "Apatosaurus procede del griego apate («engaño») y sauros («lagarto»), porque Marsh advirtió huesos en chevrón inusuales parecidos a los de los mosasaurios. Louisae honra a Louise Carnegie, esposa del fundador del museo Andrew Carnegie."
+      },
+      "citations": [
+        {
+          "label": "Holland, 1916",
+          "url": "https://doi.org/10.5962/p.78060",
+          "year": 1916
+        }
+      ]
+    }
+  },
+  "story": {
+    "speciesSlug": "apatosaurus-louisae",
+    "subtitle": {
+      "en": "A powerful neck, an unexpected head and air spaces in the tail",
+      "es": "Un cuello potente, una cabeza inesperada y espacios de aire en la cola"
+    },
+    "overview": {
+      "en": "During the Late Jurassic, Apatosaurus louisae walked on four great limbs through western North America, carrying a long neck and a sweeping tail. An unusually complete skeleton from Utah offers clues to the muscles that moved its neck and the surprising reach of its respiratory system. It also lies at the center of a museum mystery that left this giant wearing another dinosaur's head.",
+      "es": "Durante el Jurásico tardío, Apatosaurus louisae caminaba sobre cuatro enormes extremidades por el oeste de Norteamérica, con un cuello largo y una cola que se extendía a su espalda. Un esqueleto inusualmente completo de Utah ofrece pistas sobre los músculos que movían su cuello y el sorprendente alcance de su sistema respiratorio. También está en el centro de un misterio museístico que hizo que este gigante luciera la cabeza de otro dinosaurio."
+    },
+    "heroWidgets": [
+      {
+        "id": "reconstructed-body-length",
+        "kind": "scale_comparison",
+        "title": {
+          "en": "How long was the Carnegie giant?",
+          "es": "¿Cuánto medía el gigante del Carnegie?"
+        },
+        "metric": "length_m",
+        "subjectMin": 23.3,
+        "subjectMax": 23.3,
+        "unit": "m",
+        "referenceObjectKey": "city_bus",
+        "analogyText": {
+          "en": "Nearly two 12-meter city buses lined up end to end.",
+          "es": "Casi lo mismo que dos autobuses urbanos de 12 metros, alineados uno detrás del otro."
+        },
+        "evidenceLevel": "model_reconstruction",
+        "note": {
+          "en": "Gilmore measured the historical mount at about 21.8 meters. He estimated 23.3 meters after allowing for 18 missing tail vertebrae. Taylor reproduces the complete passage from page 243 of Gilmore's description.",
+          "es": "Gilmore midió el montaje histórico en unos 21.8 metros. Estimó 23.3 metros al tener en cuenta 18 vértebras caudales faltantes. Taylor reproduce el pasaje completo de la página 243 de la descripción de Gilmore."
+        },
+        "citations": [
+          {
+            "label": "Gilmore, 1936",
+            "url": "https://doi.org/10.5962/p.234849",
+            "year": 1936
+          },
+          {
+            "label": "Taylor, 2021",
+            "url": "https://doi.org/10.59350/f02yv-ztk59",
+            "year": 2021
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "id": "supporting-a-long-neck",
+        "title": {
+          "en": "What held up that enormous neck?",
+          "es": "¿Qué sostenía ese cuello enorme?"
+        },
+        "shortTitle": {
+          "en": "Neck muscles",
+          "es": "Músculos del cuello"
+        },
+        "summary": {
+          "en": "Apatosaurus louisae could reach plants well away from its feet. Moving its head across that distance took a coordinated network of muscles. Some of the most intriguing clues to their arrangement lie underneath the vertebrae, where sturdy neck ribs carry small bony projections.\n\nThose projections may have anchored muscles. Living birds offer a useful comparison because researchers can examine their muscle attachments directly. Differences between bird and sauropod bones, along with damage to the fossil neck, make it difficult to reconstruct exactly how this giant held its head.",
+          "es": "Apatosaurus louisae podía alcanzar plantas situadas lejos de sus patas. Mover la cabeza a través de esa distancia requería una red coordinada de músculos. Algunas de las pistas más interesantes sobre su disposición se encuentran debajo de las vértebras, donde unas costillas cervicales robustas presentan pequeñas proyecciones óseas.\n\nEsas proyecciones podrían haber servido de anclaje para los músculos. Las aves actuales ofrecen una comparación útil porque es posible examinar directamente sus inserciones musculares. Las diferencias entre los huesos de las aves y los de los saurópodos, junto con los daños en el cuello fósil, dificultan reconstruir exactamente cómo sostenía la cabeza este gigante."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The cervical ribs of CM 3018 and YPM 1861 bear ventrolateral processes, illustrated by Wedel and Sanders in figure 3. Their 2002 study identified YPM 1861 as Apatosaurus ajax. Tschopp and colleagues subsequently referred it to Apatosaurus louisae in their 2015 revision.",
+              "es": "Las costillas cervicales de CM 3018 y YPM 1861 presentan procesos ventrolaterales, ilustrados por Wedel y Sanders en la figura 3. En su estudio de 2002 identificaron YPM 1861 como Apatosaurus ajax. Tschopp y sus colegas lo asignaron posteriormente a Apatosaurus louisae en su revisión de 2015."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Wedel and Sanders, 2002",
+                "url": "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+                "year": 2002
+              },
+              {
+                "label": "Tschopp et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.857",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The ventrolateral projections are plausible attachment sites for neck muscles. Comparisons with birds suggest similarities in muscle arrangement, although sauropod vertebrae lack an obvious counterpart to the avian processus caroticus.",
+              "es": "Las proyecciones ventrolaterales son posibles sitios de inserción para los músculos del cuello. Las comparaciones con las aves sugieren similitudes en la disposición muscular, aunque las vértebras de los saurópodos carecen de una contraparte evidente del processus caroticus aviar."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Wedel and Sanders, 2002",
+                "url": "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+                "year": 2002
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Wedel and Sanders questioned whether the absence of forward-projecting cervical-rib processes uniquely identified A. louisae under the classifications used in 2002. Subsequent changes in specimen assignments, including the referral of YPM 1861 to A. louisae, make the diagnostic value of that historical comparison uncertain.",
+              "es": "Wedel y Sanders cuestionaron si la ausencia de procesos en las costillas cervicales que se proyectaran hacia delante identificaba de manera exclusiva a A. louisae según las clasificaciones utilizadas en 2002. Los cambios posteriores en la asignación de especímenes, incluida la asignación de YPM 1861 a A. louisae, hacen incierto el valor diagnóstico de esa comparación histórica."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Wedel and Sanders, 2002",
+                "url": "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+                "year": 2002
+              },
+              {
+                "label": "Tschopp et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.857",
+                "year": 2015
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Damage to the posterior cervical vertebrae of CM 3018 and their replacement with plaster models in the mount limit the precision of biomechanical reconstructions of neck posture.",
+              "es": "Los daños en las vértebras cervicales posteriores de CM 3018 y su reemplazo por modelos de yeso en el montaje limitan la precisión de las reconstrucciones biomecánicas de la postura del cuello."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Taylor, 2022",
+                "url": "https://doi.org/10.7717/peerj.12810",
+                "year": 2022
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Robust cervical ribs with possible muscle attachments",
+          "es": "Costillas cervicales robustas con posibles inserciones musculares"
+        },
+        "evolutionaryContext": {
+          "en": "Diplodocids evolved exceptionally long necks. The robust cervical ribs of Apatosaurus offer clues to how muscles supported and moved that extended framework. Evaluating which rib features distinguish individual species depends partly on how researchers classify the specimens being compared.",
+          "es": "Los diplodócidos desarrollaron cuellos excepcionalmente largos. Las robustas costillas cervicales de Apatosaurus ofrecen pistas sobre cómo los músculos sostenían y movían esa estructura extendida. Determinar qué rasgos de las costillas distinguen a cada especie depende en parte de cómo clasifiquen los investigadores los especímenes comparados."
+        }
+      },
+      {
+        "id": "air-beyond-the-hips",
+        "title": {
+          "en": "How far did its air sacs reach?",
+          "es": "¿Hasta dónde llegaban sus sacos aéreos?"
+        },
+        "shortTitle": {
+          "en": "Air sacs",
+          "es": "Sacos aéreos"
+        },
+        "summary": {
+          "en": "The respiratory system of Apatosaurus louisae may have extended surprisingly far behind its lungs. Slender branches of air sacs could grow alongside the backbone, sometimes leaving hollows in the bones they touched.\n\nAt the base of the Carnegie animal's tail, researchers identified such hollows on three consecutive vertebrae. Those marks offer a rare glimpse of soft tissues that disappeared long ago. Farther along the tail, the evidence becomes harder to read because branches of air sacs can pass alongside bones without leaving visible traces.",
+          "es": "El sistema respiratorio de Apatosaurus louisae podría haberse extendido sorprendentemente lejos detrás de sus pulmones. Ramas delgadas de los sacos aéreos podían avanzar junto a la columna vertebral y, en ocasiones, dejar cavidades en los huesos que tocaban.\n\nEn la base de la cola del ejemplar del Carnegie, los investigadores identificaron esas cavidades en tres vértebras consecutivas. Estas marcas ofrecen una rara mirada a los tejidos blandos que desaparecieron hace mucho tiempo. Más adelante en la cola, las pruebas son más difíciles de interpretar, porque las ramas de los sacos aéreos podían pasar junto a los huesos sin dejar rastros visibles."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Wedel and Taylor directly identified pneumatic fossae on the first three caudal vertebrae of Apatosaurus louisae CM 3018.",
+              "es": "Wedel y Taylor identificaron directamente fosas neumáticas en las tres primeras vértebras caudales de Apatosaurus louisae CM 3018."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Wedel and Taylor, 2013",
+                "url": "https://doi.org/10.1371/journal.pone.0078213",
+                "year": 2013
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Pneumatic fossae support the presence of respiratory diverticula at the tail base. The absence of visible pneumatic features farther along a vertebral series cannot independently establish the limit of those soft tissues.",
+              "es": "Las fosas neumáticas respaldan la presencia de divertículos respiratorios en la base de la cola. La ausencia de rasgos neumáticos visibles más adelante en una serie vertebral no permite establecer por sí sola el límite de esos tejidos blandos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Wedel and Taylor, 2013",
+                "url": "https://doi.org/10.1371/journal.pone.0078213",
+                "year": 2013
+              }
+            ]
+          }
+        ],
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "Depressions interpreted as pneumatic fossae occur on the first three vertebrae behind the sacrum in CM 3018.",
+          "es": "En CM 3018 hay depresiones interpretadas como fosas neumáticas en las tres primeras vértebras detrás del sacro."
+        },
+        "inferredElements": {
+          "en": "Branches of the respiratory air-sac system probably reached into the base of the tail and excavated these hollows.",
+          "es": "Es probable que ramas del sistema de sacos aéreos respiratorios llegaran hasta la base de la cola y formaran estas cavidades."
+        },
+        "uncertainQuestions": {
+          "en": "How much farther did those branches extend, and how consistently did they leave traces in different individuals?",
+          "es": "¿Cuánto más lejos se extendían esas ramas y con qué regularidad dejaban rastros en distintos individuos?"
+        }
+      },
+      {
+        "id": "finding-the-right-head",
+        "title": {
+          "en": "The giant that waited for its head",
+          "es": "El gigante que esperó su cabeza"
+        },
+        "shortTitle": {
+          "en": "Skull mystery",
+          "es": "El misterio del cráneo"
+        },
+        "summary": {
+          "en": "Apatosaurus louisae carried a long, low head at the end of its muscular neck. For decades, museum visitors saw a very different face on the Carnegie skeleton. Its first mounted skull came from Camarasaurus, another large sauropod from the Morrison Formation.\n\nA much better candidate had already turned up near the skeleton in Utah. Researchers eventually recognized the elongated skull as a good match for Apatosaurus. Whether that particular head belonged to the very same animal remains harder to establish.",
+          "es": "Apatosaurus louisae tenía una cabeza larga y baja al final de su musculoso cuello. Durante décadas, los visitantes del museo vieron una cara muy distinta en el esqueleto del Carnegie. El primer cráneo montado con él pertenecía a Camarasaurus, otro saurópodo grande de la Formación Morrison.\n\nCerca del esqueleto, en Utah, ya había aparecido un candidato mucho mejor. Con el tiempo, los investigadores reconocieron que el cráneo alargado encajaba bien con Apatosaurus. Es más difícil establecer si esa cabeza en particular pertenecía al mismo individuo."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The Carnegie skeleton was discovered in 1909, mounted without a head in 1915 and fitted with a Camarasaurus skull in December 1932.",
+              "es": "El esqueleto del Carnegie fue descubierto en 1909, montado sin cabeza en 1915 y equipado con un cráneo de Camarasaurus en diciembre de 1932."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Berman and McIntosh, 1994",
+                "url": "https://doi.org/10.1017/s2475262200009436",
+                "year": 1994
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The nearby diplodocid skull CM 11162 supports the accepted elongated skull reconstruction for Apatosaurus. Its association with the individual represented by CM 3018 remains probable but unconfirmed.",
+              "es": "El cráneo diplodócido cercano CM 11162 respalda la reconstrucción aceptada del cráneo alargado de Apatosaurus. Es probable, pero no está confirmado, que perteneciera al individuo representado por CM 3018."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Tschopp et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.857",
+                "year": 2015
+              },
+              {
+                "label": "Berman and McIntosh, 1978",
+                "url": "https://doi.org/10.5962/p.228587",
+                "year": 1978
+              }
+            ]
+          }
+        ],
+        "kind": "timeline_sequence",
+        "stages": [
+          {
+            "label": {
+              "en": "1909 | Discovery in Utah",
+              "es": "1909 | Descubrimiento en Utah"
+            },
+            "detail": {
+              "en": "Excavators uncovered the skeleton that became CM 3018 at what is now Dinosaur National Monument.",
+              "es": "Los excavadores desenterraron el esqueleto que pasó a ser CM 3018 en lo que hoy es el Dinosaur National Monument."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "1915 | A headless debut",
+              "es": "1915 | Una presentación sin cabeza"
+            },
+            "detail": {
+              "en": "The Carnegie Museum displayed the skeleton alongside Diplodocus carnegii while the identity of its skull remained unresolved.",
+              "es": "El Carnegie Museum exhibió el esqueleto junto a Diplodocus carnegii mientras la identidad de su cráneo seguía sin resolverse."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "1932 | A borrowed skull",
+              "es": "1932 | Un cráneo prestado"
+            },
+            "detail": {
+              "en": "After 17 years without a head, the mount received a skull modeled on Camarasaurus.",
+              "es": "Tras 17 años sin cabeza, el montaje recibió un cráneo basado en Camarasaurus."
+            },
+            "evidenceLevel": "observed"
+          },
+          {
+            "label": {
+              "en": "1978 | The skull reassessed",
+              "es": "1978 | Se reevalúa el cráneo"
+            },
+            "detail": {
+              "en": "Berman and McIntosh published evidence that Apatosaurus probably had an elongated head resembling that of Diplodocus.",
+              "es": "Berman y McIntosh publicaron pruebas de que Apatosaurus probablemente tenía una cabeza alargada, parecida a la de Diplodocus."
+            },
+            "evidenceLevel": "inferred"
+          }
+        ]
+      },
+      {
+        "id": "measuring-the-giant",
+        "title": {
+          "en": "Where did the tail really end?",
+          "es": "¿Dónde terminaba realmente la cola?"
+        },
+        "shortTitle": {
+          "en": "Missing tip",
+          "es": "La punta faltante"
+        },
+        "summary": {
+          "en": "As Apatosaurus louisae walked, a long tail extended behind its hips, narrowing toward a remarkably slender tip. Those final small bones make a difference when measuring the animal from head to tail. They are also among the pieces missing from its best-known skeleton.\n\nIn 1936, Charles Gilmore reported that the mounted skeleton measured about 21.8 meters with its display head in place. Allowing for the missing end of the tail brought his estimate to roughly 23.3 meters. That extra meter and a half comes from reconstructing the lost tip.",
+          "es": "Cuando Apatosaurus louisae caminaba, una larga cola se extendía detrás de sus caderas y se afinaba hasta una punta notablemente delgada. Esos últimos huesos pequeños importan al medir al animal desde la cabeza hasta la cola. También están entre las piezas que faltan en su esqueleto más conocido.\n\nEn 1936, Charles Gilmore informó que el esqueleto montado medía unos 21.8 metros con la cabeza de exhibición colocada. Al añadir el extremo faltante de la cola, su estimación llegaba a cerca de 23.3 metros. Ese metro y medio adicional proviene de reconstruir la punta perdida."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "CM 3018 is the postcranial holotype of Apatosaurus louisae. The 2015 diplodocid revision identified it as the most complete Apatosaurus specimen. Its cervical series nevertheless includes damaged and incomplete vertebrae, with plaster replacements in the mount.",
+              "es": "CM 3018 es el holotipo poscraneal de Apatosaurus louisae. La revisión de diplodócidos de 2015 lo identificó como el ejemplar más completo de Apatosaurus. Aun así, su serie cervical incluye vértebras dañadas e incompletas, con reemplazos de yeso en el montaje."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Tschopp et al., 2015",
+                "url": "https://doi.org/10.7717/peerj.857",
+                "year": 2015
+              },
+              {
+                "label": "Taylor, 2022",
+                "url": "https://doi.org/10.7717/peerj.12810",
+                "year": 2022
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Gilmore reported a horizontal length of approximately 71 feet 6 inches for the historical mount with its skull in position. Taylor reproduces this measurement from page 243 of Gilmore's monograph. It includes the head then used on display.",
+              "es": "Gilmore informó una longitud horizontal de aproximadamente 71 pies y 6 pulgadas para el montaje histórico con el cráneo en su sitio. Taylor reproduce esta medida de la página 243 de la monografía de Gilmore. Incluye la cabeza que se usaba entonces en la exhibición."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Gilmore, 1936",
+                "url": "https://doi.org/10.5962/p.234849",
+                "year": 1936
+              },
+              {
+                "label": "Taylor, 2021",
+                "url": "https://doi.org/10.59350/f02yv-ztk59",
+                "year": 2021
+              },
+              {
+                "label": "Berman and McIntosh, 1994",
+                "url": "https://doi.org/10.1017/s2475262200009436",
+                "year": 1994
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Gilmore's reconstruction, quoted in full by Taylor from page 243, added an estimated 18 terminal caudal vertebrae to reach 76 feet 6 inches, approximately 23.3 meters. Skull choice and mounting posture also affect this historical estimate.",
+              "es": "La reconstrucción de Gilmore, citada íntegramente por Taylor de la página 243, añadió una estimación de 18 vértebras caudales terminales para alcanzar 76 pies y 6 pulgadas, aproximadamente 23.3 metros. La elección del cráneo y la postura del montaje también afectan esta estimación histórica."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Gilmore, 1936",
+                "url": "https://doi.org/10.5962/p.234849",
+                "year": 1936
+              },
+              {
+                "label": "Taylor, 2021",
+                "url": "https://doi.org/10.59350/f02yv-ztk59",
+                "year": 2021
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "carnegie-preservation",
+            "kind": "completeness_matrix",
+            "title": {
+              "en": "What survives of the Carnegie individual?",
+              "es": "¿Qué se conserva del individuo del Carnegie?"
+            },
+            "specimenLabel": {
+              "en": "CM 3018, holotype",
+              "es": "CM 3018, holotipo"
+            },
+            "zones": [
+              {
+                "zone": "skull",
+                "status": "unknown",
+                "note": {
+                  "en": "The nearby skull CM 11162 has a separate catalog number. Its association with this individual is uncertain.",
+                  "es": "El cráneo cercano CM 11162 tiene un número de catálogo distinto. Su asociación con este individuo es incierta."
+                }
+              },
+              {
+                "zone": "neck",
+                "status": "partial",
+                "note": {
+                  "en": "Preserved neck ribs bear projections that may have anchored muscles. Some neck vertebrae are damaged or incomplete, and plaster models replace the poorly preserved rear vertebrae in the mount.",
+                  "es": "Las costillas cervicales conservadas presentan proyecciones que podrían haber servido de anclaje para los músculos. Algunas vértebras del cuello están dañadas o incompletas, y los modelos de yeso del montaje sustituyen las vértebras posteriores mal conservadas."
+                }
+              },
+              {
+                "zone": "trunk_back",
+                "status": "recovered",
+                "note": {
+                  "en": "The preserved back includes posterior dorsal vertebrae used in anatomical comparisons.",
+                  "es": "La parte posterior del dorso conserva vértebras dorsales utilizadas en comparaciones anatómicas."
+                }
+              },
+              {
+                "zone": "tail",
+                "status": "partial",
+                "note": {
+                  "en": "The base is preserved, but the small terminal vertebrae were missing from the material Gilmore examined.",
+                  "es": "Se conserva la base, pero faltaban las pequeñas vértebras terminales en el material que examinó Gilmore."
+                }
+              }
+            ],
+            "summaryNote": {
+              "en": "The diagram covers documented regions of the skeleton. Even a recovered region can lack individual bones, and parts of the museum mount are restorations.",
+              "es": "El diagrama abarca las regiones documentadas del esqueleto. Incluso en una región recuperada pueden faltar huesos individuales, y algunas partes del montaje del museo son restauraciones."
+            }
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "The Utah holotype preserves an extensive skeleton behind the head, including neck ribs, back vertebrae and much of the tail. Portions of the neck are damaged or incomplete. A separate skull was recovered nearby.",
+          "es": "El holotipo de Utah conserva un esqueleto extenso detrás de la cabeza, incluidas costillas cervicales, vértebras del dorso y gran parte de la cola. Algunas partes del cuello están dañadas o incompletas. Cerca se recuperó un cráneo separado."
+        },
+        "reconstructedSummary": {
+          "en": "The historical body-length estimate extends the tail beyond its preserved end. Plaster models replace damaged neck vertebrae in the mount. The skull association and the precise length of the living animal remain uncertain.",
+          "es": "La estimación histórica de la longitud corporal prolonga la cola más allá de su extremo conservado. En el montaje, modelos de yeso sustituyen vértebras cervicales dañadas. La asociación con el cráneo y la longitud precisa del animal vivo siguen siendo inciertas."
+        },
+        "specimenIds": [
+          "cm-3018",
+          "cm-11162"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "cm-3018",
+      "catalogNumber": "CM 3018",
+      "speciesSlug": "apatosaurus-louisae",
+      "repository": "Carnegie Museum of Natural History",
+      "localityLabel": {
+        "en": "Dinosaur National Monument Quarry, Uintah County, Utah, USA",
+        "es": "Dinosaur National Monument Quarry, Uintah County, Utah, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Extensive postcranial skeleton, including an incompletely preserved series of neck vertebrae and ribs, dorsal vertebrae and an incomplete tail with its first three vertebrae preserved.",
+        "es": "Extenso esqueleto poscraneal, incluida una serie de vértebras y costillas cervicales conservada de forma incompleta, vértebras dorsales y una cola incompleta cuyas tres primeras vértebras se conservan."
+      },
+      "reconstructedNote": {
+        "en": "Plaster models replace poorly preserved rear neck vertebrae in the mount. The displayed head has changed during the exhibit's history. Gilmore estimated that 18 additional vertebrae would complete the tail tip.",
+        "es": "Los modelos de yeso del montaje sustituyen vértebras cervicales posteriores mal conservadas. La cabeza exhibida ha cambiado a lo largo de la historia de la exposición. Gilmore estimó que se necesitaban 18 vértebras adicionales para completar la punta de la cola."
+      },
+      "revealsNote": {
+        "en": "The name-bearing skeleton preserves robust neck ribs and hollows at the base of the tail that likely record extensions of the respiratory system.",
+        "es": "El esqueleto que da nombre a la especie conserva costillas cervicales robustas y cavidades en la base de la cola que probablemente registran extensiones del sistema respiratorio."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The specimen-level taxonomic revision identifies CM 3018 as the holotype. Anatomical studies document its cervical-rib projections, incomplete neck preservation and pneumatic fossae on the first three tail vertebrae.",
+          "es": "La revisión taxonómica a nivel de espécimen identifica CM 3018 como holotipo. Los estudios anatómicos documentan sus proyecciones en las costillas cervicales, la conservación incompleta del cuello y las fosas neumáticas en las tres primeras vértebras caudales."
+        },
+        "citations": [
+          {
+            "label": "Tschopp et al., 2015",
+            "url": "https://doi.org/10.7717/peerj.857",
+            "year": 2015
+          },
+          {
+            "label": "Wedel and Sanders, 2002",
+            "url": "https://sauroposeidon.files.wordpress.com/2010/04/wedel-sanders-2002-sauropod-necks.pdf",
+            "year": 2002
+          },
+          {
+            "label": "Wedel and Taylor, 2013",
+            "url": "https://doi.org/10.1371/journal.pone.0078213",
+            "year": 2013
+          },
+          {
+            "label": "Taylor, 2022",
+            "url": "https://doi.org/10.7717/peerj.12810",
+            "year": 2022
+          },
+          {
+            "label": "Gilmore, 1936",
+            "url": "https://doi.org/10.5962/p.234849",
+            "year": 1936
+          },
+          {
+            "label": "Taylor, 2021",
+            "url": "https://doi.org/10.59350/f02yv-ztk59",
+            "year": 2021
+          }
+        ],
+        "notes": {
+          "en": "The published quarry horizon is Late Kimmeridgian to Early Tithonian. The numerical age field retains the broad 154.8–143.1 Ma database envelope because the supplied occurrence records cannot be securely matched to this catalog number.",
+          "es": "El horizonte de cantera publicado corresponde al Kimmeridgiense tardío y el Titoniense temprano. El campo de edad numérica conserva el amplio rango de 154.8–143.1 Ma de la base de datos, porque los registros de presencia proporcionados no pueden vincularse con seguridad a este número de catálogo."
+        }
+      }
+    },
+    {
+      "id": "cm-11162",
+      "catalogNumber": "CM 11162",
+      "speciesSlug": "apatosaurus-louisae",
+      "repository": "Carnegie Museum of Natural History",
+      "localityLabel": {
+        "en": "Dinosaur National Monument Quarry, Uintah County, Utah, USA",
+        "es": "Dinosaur National Monument Quarry, Uintah County, Utah, USA"
+      },
+      "formation": "Morrison",
+      "ageRangeMa": [
+        154.8,
+        143.1
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "An elongated diplodocid skull recovered near the postcranial skeleton CM 3018.",
+        "es": "Un cráneo diplodócido alargado recuperado cerca del esqueleto poscraneal CM 3018."
+      },
+      "reconstructedNote": {
+        "en": "The skull provides evidence for the head shape of Apatosaurus. Its assignment to the same individual as the holotype remains uncertain.",
+        "es": "El cráneo aporta pruebas sobre la forma de la cabeza de Apatosaurus. Su asignación al mismo individuo que el holotipo sigue siendo incierta."
+      },
+      "revealsNote": {
+        "en": "This skull helped establish the long, low head of Apatosaurus and resolve the historical use of a Camarasaurus head on the Carnegie mount.",
+        "es": "Este cráneo ayudó a establecer la cabeza larga y baja de Apatosaurus y a resolver el uso histórico de una cabeza de Camarasaurus en el montaje del Carnegie."
+      },
+      "scientificEvaluation": {
+        "status": "inferred",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The 2015 taxonomic revision discusses CM 11162 alongside the holotype and accepts its use in reconstructing Apatosaurus while acknowledging uncertainty about their association.",
+          "es": "La revisión taxonómica de 2015 analiza CM 11162 junto con el holotipo y acepta su uso para reconstruir Apatosaurus, aunque reconoce que su asociación es incierta."
+        },
+        "citations": [
+          {
+            "label": "Tschopp et al., 2015",
+            "url": "https://doi.org/10.7717/peerj.857",
+            "year": 2015
+          },
+          {
+            "label": "Berman and McIntosh, 1978",
+            "url": "https://doi.org/10.5962/p.228587",
+            "year": 1978
+          },
+          {
+            "label": "Berman and McIntosh, 1994",
+            "url": "https://doi.org/10.1017/s2475262200009436",
+            "year": 1994
+          }
+        ],
+        "notes": {
+          "en": "The skull comes from the Late Kimmeridgian to Early Tithonian quarry horizon. Its association with the holotype remains provisional. The numerical age field retains the broad 154.8–143.1 Ma database envelope, with no independent numerical date established for this skull.",
+          "es": "El cráneo procede del horizonte de cantera del Kimmeridgiense tardío y el Titoniense temprano. Su asociación con el holotipo sigue siendo provisional. El campo de edad numérica conserva el amplio rango de 154.8–143.1 Ma de la base de datos, sin que se haya establecido una fecha numérica independiente para este cráneo."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "apatosaurus-louisae-paleoart",
+      "kind": "paleoart",
+      "src": "/media/originals/apatosaurus-louisae.webp",
+      "alt": {
+        "en": "Life reconstruction of Apatosaurus louisae in left lateral view showing its thick neck and long banded whip tail.",
+        "es": "Reconstrucción en vida de Apatosaurus louisae en vista lateral izquierda que muestra su cuello grueso y larga cola de látigo bandeada."
+      },
+      "caption": {
+        "en": "Licensed paleoart by Connor Ashbridge (CC BY 4.0). Coloration and banding are interpretive.",
+        "es": "Paleoarte con licencia de Connor Ashbridge (CC BY 4.0). La coloración y las bandas son interpretativas."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Connor Ashbridge",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png",
+        "attributionText": {
+          "en": "Connor Ashbridge, \"Apatosaurus louisae.png\" (CC BY 4.0), converted to WebP and resized.",
+          "es": "Connor Ashbridge, «Apatosaurus louisae.png» (CC BY 4.0), convertido a WebP y redimensionado."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true,
+        "rightsNotes": {
+          "en": "Converted from PNG to WebP and resized to 1600 px wide. No other edits.",
+          "es": "Convertido de PNG a WebP y redimensionado a 1600 px de ancho. Sin otros cambios."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Lateral reconstruction based on Apatosaurus louisae (CM 3018); skin texture, spines, and colors are interpretive.",
+          "es": "Reconstrucción lateral basada en Apatosaurus louisae (CM 3018); la textura de piel, espinas y colores son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Holland, 1916",
+            "url": "https://doi.org/10.5962/p.78060",
+            "year": 1916
+          }
+        ]
+      }
+    },
+    {
+      "id": "apatosaurus-louisae-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/apatosaurus-louisae.svg",
+      "alt": {
+        "en": "Left-facing silhouette of Apatosaurus louisae with whip tail.",
+        "es": "Silueta de Apatosaurus louisae orientada a la izquierda con cola de látigo."
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "creator": "Iain Reid",
+        "sourceUrl": "https://www.phylopic.org/images/bac0680e-2f70-4f46-b814-b62b0b9059b1",
+        "attributionText": {
+          "en": "Iain Reid via PhyloPic (CC BY 3.0). XML metadata stripped.",
+          "es": "Iain Reid vía PhyloPic (CC BY 3.0). Metadatos XML eliminados."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Silhouette of Apatosaurus louisae; exact tail curvature is interpretive.",
+          "es": "Silueta de Apatosaurus louisae; la curvatura exacta de la cola es interpretativa."
+        },
+        "citations": [
+          {
+            "label": "Holland, 1916",
+            "url": "https://doi.org/10.5962/p.78060",
+            "year": 1916
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/apatosaurus-louisae"
+}

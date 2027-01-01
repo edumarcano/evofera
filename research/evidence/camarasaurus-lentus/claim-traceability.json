@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "camarasaurus-lentus",
+  "targetSnapshotId": "late-jurassic-150ma",
+  "generatedAt": "2027-01-01T01:21:26.862Z",
+  "draftSha256": "b162d04fe4eb0b3c5612f239faa66181ab10c4d1cd8dd199ac89526d57f45662",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A long-necked plant eater with a deep skull and broad teeth suited to tackling tough vegetation. A tall, sturdy skull housed broad, spoon-shaped teeth above a deep lower jaw. Together these features likely helped the animal crop resistant plants. [dietCategory: herbivore] Camarasaurus lentus browsed in the Morrison Basin alongside other enormous plant eaters. Its robust jaws may have given it access to coarser vegetation, helping several kinds of sauropods share the same landscape.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0",
+        "https://doi.org/10.1371/journal.pone.0077108",
+        "https://doi.org/10.7717/peerj.20945",
+        "https://doi.org/10.58809/gdqx4915",
+        "https://doi.org/10.1371/journal.pone.0030060",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=408069&show=coords,loc,strat,ages,ref",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=219980&show=coords,loc,strat,ages,ref",
+        "https://paleobiodb.org/data1.2/occs/single.json?id=528339&show=coords,loc,strat,ages,ref"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0",
+        "10.1371/journal.pone.0077108",
+        "10.7717/peerj.20945",
+        "10.58809/gdqx4915",
+        "10.1371/journal.pone.0030060"
+      ],
+      "inspectedSourceIds": [
+        "verify-retrieval-summary",
+        "pbdb-independent",
+        "national-park-service-2025",
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0",
+        "doi-10-1371-journal-pone-0077108",
+        "doi-10-7717-peerj-20945",
+        "doi-10-58809-gdqx4915",
+        "doi-10-1371-journal-pone-0030060",
+        "paleobiology-database-408069",
+        "paleobiology-database-219980",
+        "paleobiology-database-528339",
+        "paleogeeksquared-2018"
+      ],
+      "sourceSha256s": [
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8",
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821",
+        "9bbe01f3445bce3c1b739a90d8b580d7aa09a09f636de08a76642813a793dff2",
+        "c461b9719983d3f5d9de6a1fede96ac6fc5ac2c92ec2517e57f49ec5baa6d75b",
+        "ff6dd9ca930efa2515fd727b3ffde5d3cdc0f59099e75ac23a4f04a52c52fb43",
+        "cf003d35258a20d72a2f444b4bc4c0b08142b86ab3d50093abcb5aa17bccfae5",
+        "e993df50e02dea7ac056a915fbfc4af212a39cb805e152be056d69b245dfc072",
+        "3616a69aded95d7817819d3e4a67e33936f2e54bfd478bc4118cf07412d35d0c",
+        "0652a887cbea6ad186bc3f83bce525b62e81a34a4fae8e55768ad2040baef596",
+        "b6d3ee2b4647ad1fe5908f5a49e0d7d283bd10b811029ec88abc54dabcc16b34"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.heroWidgets[0]",
+      "claimTextEn": "How long was an adult?: 15.5–15.5 m (One reconstructed adult stretched farther from snout to tail than a typical city bus.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0077108"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0077108"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108"
+      ],
+      "sourceSha256s": [
+        "9bbe01f3445bce3c1b739a90d8b580d7aa09a09f636de08a76642813a793dff2"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "Camarasaurus possessed broad tooth crowns and robust cranial anatomy. Reconstructions of the jaw muscles and skull of C. lentus support efficient transmission of muscle force during biting.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0",
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0",
+        "national-park-service-2025"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821",
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "Published tooth microwear comparisons at the genus level support consumption of coarser food by Camarasaurus than by Diplodocus. They do not identify particular plant species eaten by C. lentus.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[0].claims[2]",
+      "claimTextEn": "Comparative models of Camarasaurus and the earlier sauropodomorph Plateosaurus linked greater bite force in Camarasaurus to differences in lower-jaw shape and proportionally larger jaw-closing muscles.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1111/pala.12266"
+      ],
+      "citedDois": [
+        "10.1111/pala.12266"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1111-pala-12266"
+      ],
+      "sourceSha256s": [
+        "0edd8101ddb3d138d591098b0cdfaa9d468f64b5edc44fad0c4b36ef8c9eaf17"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The 2014 reconstruction used CT scans of juvenile CM 11338, scaled to adult dimensions using DINO 28. Maximum modeled anterior and posterior bite forces were 981.8 and 1,859 newtons, respectively.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "In the original-size intrinsic loading scenarios reported in Table 1 of Barbosa et al. (2026), C. lentus produced estimated anterior and posterior bite forces of 488.65 and 979.26 newtons. Its relative bite force was 0.398, compared with 0.167 for Diplodocus carnegii, which produced the greater absolute posterior force. Table 2 reports separate comparisons using rescaled models.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].claims[2]",
+      "claimTextEn": "Barbosa and colleagues obtained the digital Camarasaurus and Diplodocus models from David Button. Their C. lentus model reused the reconstruction of juvenile CM 11338 scaled to adult DINO 28, so the analyses share underlying skull geometry.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-026-75591-0",
+        "https://doi.org/10.1098/rspb.2014.2114"
+      ],
+      "citedDois": [
+        "10.1038/s41598-026-75591-0",
+        "10.1098/rspb.2014.2114"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0",
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "sourceSha256s": [
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821",
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[1].claims[3]",
+      "claimTextEn": "Absolute bite forces depend on reconstructed muscle forces and loading assumptions. Differences in analytical methods limit direct comparisons between the two sets of estimates.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[1].widgets[0]",
+      "claimTextEn": "Front and rear bites in two analyses: 2014 analysis 981.8–1859 Newtons; 2026 analysis 488.65–979.26 Newtons",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[1].measurements[0]",
+      "claimTextEn": "Front bite, 2014: 982 N (Adult-scaled skull reconstruction with estimated maximum jaw muscle forces.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[1].measurements[1]",
+      "claimTextEn": "Rear bite, 2014: 1,859 N (The same reconstruction loaded at the rear teeth.)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[1].measurements[2]",
+      "claimTextEn": "Front bite, 2026: 489 N (Original-size intrinsic anterior bite scenario from Table 1 of Barbosa et al. (2026).)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[1].measurements[3]",
+      "claimTextEn": "Rear bite, 2026: 979 N (Original-size intrinsic posterior bite scenario from Table 1 of Barbosa et al. (2026).)",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "C. lentus and Diplodocus carnegii regularly occurred together in Morrison Formation ecosystems containing tall conifers and diverse lower vegetation.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-026-75591-0",
+        "doi-10-1098-rspb-2014-2114"
+      ],
+      "sourceSha256s": [
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821",
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Differences in cranial performance and genus-level dental wear support dietary niche partitioning. Exact feeding heights, preferred plant species and the extent of competition remain unresolved.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "CM 11338 is a juvenile C. lentus whose skull and lower jaw were scanned for anatomical reconstruction.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "national-park-service-2025",
+        "doi-10-1371-journal-pone-0030060"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8",
+        "cf003d35258a20d72a2f444b4bc4c0b08142b86ab3d50093abcb5aa17bccfae5"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "The two adult skeletons from near Thermopolis exhibited fused vertebral centra and neural arches, closed scapulocoracoid sutures and heavily textured joint surfaces. These features supported an interpretation of skeletal maturity.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.58809/gdqx4915"
+      ],
+      "citedDois": [
+        "10.58809/gdqx4915"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-58809-gdqx4915",
+        "paleobiology-database-219980"
+      ],
+      "sourceSha256s": [
+        "ff6dd9ca930efa2515fd727b3ffde5d3cdc0f59099e75ac23a4f04a52c52fb43",
+        "3616a69aded95d7817819d3e4a67e33936f2e54bfd478bc4118cf07412d35d0c"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "Separate juvenile and adult body models yielded lengths of 5.73 and 15.5 metres and estimated total surface areas of 8.15 and 60.8 square metres, respectively. These reconstructions provide two size comparisons without establishing an individual growth trajectory.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0077108"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0077108"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108"
+      ],
+      "sourceSha256s": [
+        "9bbe01f3445bce3c1b739a90d8b580d7aa09a09f636de08a76642813a793dff2"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "story.chapters[3].stages[0]",
+      "claimTextEn": "Juvenile (5.73 m long with 8.15 m² of modeled body surface): The juvenile reconstruction provides a small-bodied comparison. The young skeleton CM 11338 preserves detailed skull and jaw anatomy.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+        "https://doi.org/10.58809/gdqx4915",
+        "https://doi.org/10.1371/journal.pone.0077108"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.58809/gdqx4915",
+        "10.1371/journal.pone.0077108"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108",
+        "doi-10-1098-rspb-2014-2114",
+        "national-park-service-2025"
+      ],
+      "sourceSha256s": [
+        "9bbe01f3445bce3c1b739a90d8b580d7aa09a09f636de08a76642813a793dff2",
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "story.chapters[3].stages[1]",
+      "claimTextEn": "Adult (15.5 m long with 60.8 m² of modeled body surface): The adult reconstruction has about seven and a half times the surface area of the juvenile model. Mature Wyoming skeletons also show extensive bone fusion.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+        "https://doi.org/10.58809/gdqx4915",
+        "https://doi.org/10.1371/journal.pone.0077108"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.58809/gdqx4915",
+        "10.1371/journal.pone.0077108"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0077108",
+        "doi-10-58809-gdqx4915"
+      ],
+      "sourceSha256s": [
+        "9bbe01f3445bce3c1b739a90d8b580d7aa09a09f636de08a76642813a793dff2",
+        "ff6dd9ca930efa2515fd727b3ffde5d3cdc0f59099e75ac23a4f04a52c52fb43"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "CM 11338 is a juvenile C. lentus with preserved cranial material and an articulated neck. Reutter and colleagues report twelve cervical vertebrae with reference to this individual. The count should not be generalized to every Camarasaurus species.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1371/journal.pone.0030060",
+        "https://doi.org/10.7717/peerj.20945",
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0030060",
+        "10.7717/peerj.20945"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1371-journal-pone-0030060",
+        "doi-10-7717-peerj-20945",
+        "national-park-service-2025"
+      ],
+      "sourceSha256s": [
+        "cf003d35258a20d72a2f444b4bc4c0b08142b86ab3d50093abcb5aa17bccfae5",
+        "c461b9719983d3f5d9de6a1fede96ac6fc5ac2c92ec2517e57f49ec5baa6d75b",
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "The 2014 C. lentus skull model was digitally restored from juvenile material and scaled using an adult reference. Changes in skull proportions and jaw musculature during growth remain a source of uncertainty.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1098/rspb.2014.2114",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-1038-s41598-026-75591-0"
+      ],
+      "sourceSha256s": [
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "The National Park Service documents CM 11338 from Carnegie Quarry. The International Union of Geological Sciences reports a lead-uranium date of 150.77 Ma for the quarry bone deposit. This provides an approximate geological age for the skeleton, which has no direct numerical date.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+        "https://iugs-geoheritage.org/geoheritage_sites/upper-jurassic-carnegie-quarry-dinosaur-bone-site/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "national-park-service-2025",
+        "international-union-of-geological-sciences"
+      ],
+      "sourceSha256s": [
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8",
+        "0c5d78f509a34df242d19d1df070dc7acead3ccf0a5d320834534008cea3bae2"
+      ]
+    },
+    {
+      "claimId": "claim-25",
+      "claimPath": "story.chapters[4].widgets[0]",
+      "claimTextEn": "Was the youngster found with its tail stretched out behind it? Its tail originally curved over its back, and its hind legs were tucked beneath its body. Museum preparators documented the original positions before straightening the tail and legs for display.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "national-park-service-2025"
+      ],
+      "sourceSha256s": [
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8"
+      ]
+    },
+    {
+      "claimId": "claim-26",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "CM 11338 (Morrison): An exceptionally complete juvenile skeleton retaining the skull, lower jaw, articulated neck, trunk, limbs and most of the tail. Much of the skeleton remains embedded in its original sandstone block.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://www.nps.gov/dino/learn/nature/camarasaurus-lentus.htm",
+        "https://iugs-geoheritage.org/geoheritage_sites/upper-jurassic-carnegie-quarry-dinosaur-bone-site/",
+        "https://doi.org/10.1371/journal.pone.0030060",
+        "https://doi.org/10.1098/rspb.2014.2114",
+        "https://doi.org/10.7717/peerj.20945",
+        "https://doi.org/10.1038/s41598-026-75591-0"
+      ],
+      "citedDois": [
+        "10.1371/journal.pone.0030060",
+        "10.1098/rspb.2014.2114",
+        "10.7717/peerj.20945",
+        "10.1038/s41598-026-75591-0"
+      ],
+      "inspectedSourceIds": [
+        "national-park-service-2025",
+        "international-union-of-geological-sciences",
+        "doi-10-1371-journal-pone-0030060",
+        "doi-10-1098-rspb-2014-2114",
+        "doi-10-7717-peerj-20945",
+        "doi-10-1038-s41598-026-75591-0",
+        "paleobiology-database-528339",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "70775f62018f1fa2a854afa4775e352711f6dd72fe68f2696d16870abdbb66a8",
+        "0c5d78f509a34df242d19d1df070dc7acead3ccf0a5d320834534008cea3bae2",
+        "cf003d35258a20d72a2f444b4bc4c0b08142b86ab3d50093abcb5aa17bccfae5",
+        "f925db0f2221c0c6b39a702398c27bcb849ffdcba28411bad3f9b0b1d93a5eb0",
+        "c461b9719983d3f5d9de6a1fede96ac6fc5ac2c92ec2517e57f49ec5baa6d75b",
+        "c16def94f99c80932ffa0bc813a1855281415e48a4f5930d8fb194ed2c61d821",
+        "0652a887cbea6ad186bc3f83bce525b62e81a34a4fae8e55768ad2040baef596"
+      ]
+    }
+  ]
+}

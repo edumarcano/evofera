@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "thescelosaurus-neglectus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "targetRegionSlug": "western-north-america",
+  "verifiedSourceDigest": "ad8e533eed75afb7d0fa1baf5ff8609d237fe22dbb7275e68fb171f768ccefdb",
+  "localizedBundleDigest": "4e7db4cd677ed34e557d570d862c2e719efa27faadf35549763c7b0f621c8b25",
+  "verificationVerdict": "pass_with_caveats",
+  "locale": "en+es",
+  "summary": {
+    "slug": "thescelosaurus-neglectus",
+    "binomialName": "Thescelosaurus neglectus",
+    "cladeLabel": {
+      "en": "Thescelosauridae",
+      "es": "Thescelosauridae"
+    },
+    "dietCategory": "herbivore",
+    "ageRangeMa": [
+      68,
+      66
+    ],
+    "regionSlugs": [
+      "western-north-america"
+    ],
+    "hook": {
+      "en": "A sturdy plant-eater with a remarkable nose and a possible talent for digging.",
+      "es": "Un herbívoro robusto, de olfato notable y posible habilidad para excavar."
+    },
+    "wowFact": {
+      "en": "Thescelosaurus may have had an exceptionally keen sense of smell for a dinosaur its size.",
+      "es": "Thescelosaurus podría haber tenido un olfato excepcionalmente agudo para un dinosaurio de su tamaño."
+    },
+    "quickStats": [
+      {
+        "label": {
+          "en": "Adult length",
+          "es": "Longitud adulta"
+        },
+        "value": {
+          "en": "Over 4 m",
+          "es": "Más de 4 m"
+        },
+        "analogy": {
+          "en": "Longer than many compact cars",
+          "es": "Más largo que muchos autos compactos"
+        },
+        "evidenceLevel": "inferred"
+      },
+      {
+        "label": {
+          "en": "Upper front teeth",
+          "es": "Dientes anteriores superiores"
+        },
+        "value": {
+          "en": "6 per side in mature specimens",
+          "es": "6 por lado en ejemplares adultos"
+        },
+        "evidenceLevel": "observed"
+      },
+      {
+        "label": {
+          "en": "Best hearing range",
+          "es": "Rango auditivo óptimo"
+        },
+        "value": {
+          "en": "About 296–2,150 Hz",
+          "es": "Aproximadamente 296–2,150 Hz"
+        },
+        "evidenceLevel": "model_reconstruction"
+      }
+    ],
+    "distinguishingFeature": {
+      "en": "An unusually long skull carried rounded front teeth and closely arranged rows of differently shaped cheek teeth.",
+      "es": "Su cráneo inusualmente largo tenía dientes anteriores redondeados y filas muy juntas de dientes yugales de distintas formas."
+    },
+    "ecologicalSummary": {
+      "en": "This robust, two-legged plant-eater lived in western North America near the end of the Cretaceous. Its sensory anatomy and powerful forequarters suggest that digging may have played a part in its life.",
+      "es": "Este herbívoro robusto y bípedo vivió en el oeste de Norteamérica hacia el final del Cretácico. Su anatomía sensorial y sus poderosas extremidades delanteras sugieren que quizá excavaba."
+    },
+    "heroMediaId": "thescelosaurus-neglectus-paleoart",
+    "silhouetteMediaId": "thescelosaurus-neglectus-silhouette",
+    "scientificEvaluation": {
+      "status": "inferred",
+      "verificationState": "provisional",
+      "evidenceBasis": {
+        "en": "Associated skeletons establish the distinctive skull, teeth and robust body. A comparative dental study identifies thescelosaurids as herbivores. Reconstructions of the brain cavity and inner ear support estimates of sensory performance. Digging remains a behavioral hypothesis.",
+        "es": "Los esqueletos asociados permiten establecer la forma distintiva del cráneo, los dientes y el cuerpo robusto. Un estudio dental comparativo identifica a los thescelosáuridos como herbívoros. Las reconstrucciones de la cavidad cerebral y el oído interno sustentan estimaciones del rendimiento sensorial. La excavación sigue siendo una hipótesis conductual."
+      },
+      "citations": [
+        {
+          "label": "Boyd, 2014",
+          "url": "https://doi.org/10.7717/peerj.669",
+          "year": 2014
+        },
+        {
+          "label": "Button and Zanno, 2023",
+          "url": "https://doi.org/10.1038/s41598-023-45658-3",
+          "year": 2023
+        },
+        {
+          "label": "University of Alberta et al., 2020",
+          "url": "https://doi.org/10.1130/abs/2020am-356848",
+          "year": 2020
+        }
+      ],
+      "notes": {
+        "en": "The 68–66 Ma interval represents the regional late Maastrichtian display window. The separate 70 Ma PALEOMAP slice supplies geographic context without establishing occurrence at exactly 70 Ma. Boyd restricts the species to the late Maastrichtian, so older Campanian database assignments are excluded pending reassessment. The dental abstract supports herbivory without establishing an exclusively plant-based diet. Both selected illustrations are reconstructions awaiting artwork review. Suggested alternative text for the Commons reconstruction is “Life reconstruction of Thescelosaurus neglectus, a sturdy two-legged dinosaur with a long snout, short forelimbs and a long tail.” The PhyloPic silhouette of Thescelosaurus neglectus is licensed under CC BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/). Retain creator attribution and apply ShareAlike requirements to adaptations. The Smithsonian photographs remain omitted pending review of their media classifications.",
+        "es": "El intervalo de 68–66 Ma representa la ventana regional de exhibición del Maastrichtiense tardío. La capa PALEOMAP separada de 70 Ma aporta contexto geográfico, pero no demuestra que hubiera presencia exactamente en 70 Ma. Boyd limita la especie al Maastrichtiense tardío, por lo que se excluyen las asignaciones más antiguas al Campaniense mientras se esperan reevaluaciones. El resumen del estudio dental respalda la herbivoría, pero no establece una dieta exclusivamente vegetal. Ambas ilustraciones seleccionadas son reconstrucciones pendientes de revisión artística. Texto alternativo sugerido para la reconstrucción de Commons: “Reconstrucción de Thescelosaurus neglectus en vida, un dinosaurio bípedo y robusto, de hocico largo, extremidades delanteras cortas y cola larga”. La silueta de Thescelosaurus neglectus de PhyloPic está bajo licencia CC BY-SA 3.0 Unported (https://creativecommons.org/licenses/by-sa/3.0/). Se debe conservar la atribución al creador y aplicar los requisitos de CompartirIgual a las adaptaciones. Las fotografías del Smithsonian siguen omitidas mientras se revisa su clasificación de medios."
+      }
+    },
+    "commonLabel": {
+      "en": "Thescelosaurus",
+      "es": "tescelosaurio"
+    },
+    "nameDetails": {
+      "pronunciation": {
+        "en": "thes-keh-loh-SAWR-us neg-LEK-tus",
+        "es": "tes-ke-lo-SAU-rus neg-LEK-tus"
+      },
+      "meaning": {
+        "en": "Neglected marvelous lizard",
+        "es": "Lagarto maravilloso descuidado"
+      },
+      "etymologyNote": {
+        "en": "Thescelosaurus combines Greek theskelos (\"marvelous\" or \"wondrous\") and sauros (\"lizard\"). Neglectus (\"neglected\") recalls that the holotype sat unstudied in museum crates for nearly twenty years after its 1891 collection.",
+        "es": "Thescelosaurus combina los términos griegos theskelos («maravilloso» o «asombroso») y sauros («lagarto»). Neglectus («descuidado») alude a que el holotipo permaneció sin estudiar en cajas del museo durante casi veinte años tras su recolección en 1891."
+      },
+      "citations": [
+        {
+          "label": "Gilmore, 1915",
+          "url": "https://doi.org/10.5479/si.00963801.49-2127.591",
+          "year": 1915
+        }
+      ]
+    }
+  },
+  "story": {
+    "speciesSlug": "thescelosaurus-neglectus",
+    "subtitle": {
+      "en": "A keen nose, a narrow hearing range and the mystery of a digging dinosaur",
+      "es": "Olfato agudo, rango auditivo estrecho y el misterio de un dinosaurio excavador"
+    },
+    "overview": {
+      "en": "Thescelosaurus neglectus walked on two legs, grew more than four metres long and carried an unusually long, tooth-filled snout. An exceptionally preserved adult nicknamed Willo has given researchers a glimpse of its sensory world. Clues inside its skull and in its powerful shoulders raise a surprising possibility for such a large animal. It may have spent part of its time digging.",
+      "es": "Thescelosaurus neglectus caminaba sobre dos patas, superaba los cuatro metros de largo y tenía un hocico inusualmente largo y lleno de dientes. Un adulto excepcionalmente bien preservado, apodado Willo, ha permitido a los investigadores vislumbrar su mundo sensorial. Las pistas dentro de su cráneo y en sus poderosos hombros plantean una posibilidad sorprendente para un animal tan grande: quizá pasaba parte del tiempo excavando."
+    },
+    "chapters": [
+      {
+        "id": "a-world-of-scents",
+        "title": {
+          "en": "Finding its way by scent",
+          "es": "Orientarse por el olfato"
+        },
+        "shortTitle": {
+          "en": "Smell",
+          "es": "Olfato"
+        },
+        "summary": {
+          "en": "Thescelosaurus may have relied heavily on smell as it explored its surroundings. Odours could have helped it locate food or investigate places where it could see very little. The particular scents that mattered most to it remain a mystery.\n\nInside Willo’s skull, researchers found unusually generous space for the olfactory bulbs, the parts of the brain that receive information from the nose. Even after accounting for body size, Thescelosaurus stood out among the dinosaurs in their comparison.",
+          "es": "Thescelosaurus quizá dependía mucho del olfato al explorar su entorno. Los olores podrían haberle ayudado a encontrar comida o investigar lugares donde apenas podía ver. Aún se desconoce qué olores le resultaban más importantes.\n\nDentro del cráneo de Willo, los investigadores encontraron un espacio inusualmente amplio para los bulbos olfatorios, las partes del cerebro que reciben información de la nariz. Incluso al tener en cuenta el tamaño corporal, Thescelosaurus sobresalió entre los dinosaurios de la comparación."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The reconstructed olfactory bulbs occupy approximately 3% of the total endocranial volume of NCSM 15728.",
+              "es": "Los bulbos olfatorios reconstruidos ocupan aproximadamente el 3% del volumen endocraneal total de NCSM 15728."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The species had the largest positive deviation from the body-mass prediction for olfactory ratio in the study’s dinosaur sample. This supports enhanced olfactory ability, although the fossil cannot establish detection thresholds or specific scent-guided behaviors.",
+              "es": "La especie presentó la mayor desviación positiva respecto de la predicción basada en la masa corporal para la proporción olfatoria dentro de la muestra de dinosaurios del estudio. Esto respalda la posibilidad de una capacidad olfatoria elevada, aunque el fósil no permite establecer umbrales de detección ni conductas guiadas por olores concretos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Enlarged olfactory bulbs",
+          "es": "Bulbos olfatorios agrandados"
+        },
+        "evolutionaryContext": {
+          "en": "Relative olfactory development varied widely among bird-hipped dinosaurs. Thescelosaurus had a proportionally larger olfactory apparatus than the sampled Triceratops and Hypacrosaurus, suggesting different degrees of reliance on scent.",
+          "es": "El desarrollo relativo del olfato variaba mucho entre los dinosaurios ornitisquios. Thescelosaurus tenía un aparato olfatorio proporcionalmente mayor que el de Triceratops e Hypacrosaurus, incluidos en la muestra, lo que sugiere distintos grados de dependencia del olfato."
+        }
+      },
+      {
+        "id": "hearing-the-world",
+        "title": {
+          "en": "Which sounds came through most clearly?",
+          "es": "¿Qué sonidos percibía con mayor claridad?"
+        },
+        "shortTitle": {
+          "en": "Hearing",
+          "es": "Audición"
+        },
+        "summary": {
+          "en": "High-pitched sounds may have been relatively difficult for Thescelosaurus to hear. Its ears seem to have worked best across a narrower band of pitches than those of some other plant-eating dinosaurs. Much of that band overlaps sounds in the human vocal range.\n\nThe clue comes from a short passage inside the inner ear that housed tissues involved in hearing. Its dimensions help researchers estimate which frequencies the animal could detect most easily. Its absolute hearing limits remain unknown.",
+          "es": "Los sonidos agudos quizá le resultaban relativamente difíciles de oír a Thescelosaurus. Al parecer, sus oídos funcionaban mejor dentro de una banda de tonos más estrecha que los de algunos otros dinosaurios herbívoros. Gran parte de esa banda se solapa con el rango de la voz humana.\n\nLa pista procede de un conducto corto dentro del oído interno, donde se alojaban tejidos que intervenían en la audición. Sus dimensiones ayudan a los investigadores a estimar qué frecuencias podía detectar con mayor facilidad el animal. Sus límites auditivos absolutos siguen siendo desconocidos."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The reconstructed cochlear duct of Thescelosaurus is relatively short. Its dimensions yield an estimated best hearing range of approximately 296–2,150 Hz.",
+              "es": "El conducto coclear reconstruido de Thescelosaurus es relativamente corto. Sus dimensiones permiten estimar un rango auditivo óptimo de aproximadamente 296–2,150 Hz."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Comparisons with Dysalotosaurus suggest reduced sensitivity to higher frequencies. Thescelosaurus also lacks evidence for the heightened low-frequency sensitivity inferred for some lambeosaurine dinosaurs.",
+              "es": "Las comparaciones con Dysalotosaurus sugieren una sensibilidad reducida a las frecuencias más altas. Thescelosaurus tampoco presenta indicios de la mayor sensibilidad a bajas frecuencias inferida para algunos dinosaurios lambeosaurinos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "hearing-frequency-comparison",
+            "kind": "range_meter",
+            "title": {
+              "en": "Estimated bands of best hearing",
+              "es": "Bandas estimadas de audición óptima"
+            },
+            "unit": {
+              "en": "Hz",
+              "es": "Hz"
+            },
+            "entries": [
+              {
+                "label": {
+                  "en": "Thescelosaurus neglectus",
+                  "es": "Thescelosaurus neglectus"
+                },
+                "min": 296,
+                "max": 2150,
+                "sourceNote": {
+                  "en": "Estimated from Willo’s inner ear by Button and Zanno, 2023.",
+                  "es": "Estimación basada en el oído interno de Willo, según Button y Zanno, 2023."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": true
+              },
+              {
+                "label": {
+                  "en": "Dysalotosaurus",
+                  "es": "Dysalotosaurus"
+                },
+                "min": 350,
+                "max": 3850,
+                "sourceNote": {
+                  "en": "Comparative dryosaurid estimate reported by Button and Zanno, 2023.",
+                  "es": "Estimación comparativa para un dryosáurido, según Button y Zanno, 2023."
+                },
+                "evidenceLevel": "model_reconstruction",
+                "highlight": false
+              }
+            ],
+            "note": {
+              "en": "Higher frequencies correspond to higher pitches. These bands estimate peak sensitivity, and sounds outside them may still have been audible.",
+              "es": "Las frecuencias más altas corresponden a tonos más agudos. Estas bandas estiman la sensibilidad máxima; es posible que se oyeran sonidos fuera de ellas."
+            }
+          }
+        ],
+        "kind": "comparison",
+        "items": [
+          {
+            "label": {
+              "en": "Thescelosaurus neglectus",
+              "es": "Thescelosaurus neglectus"
+            },
+            "metric": {
+              "en": "Narrower sensitivity band",
+              "es": "Banda de sensibilidad más estrecha"
+            },
+            "detail": {
+              "en": "The estimated upper end of its best hearing range falls around 2.15 kHz.",
+              "es": "Se estima que el extremo superior de su rango auditivo óptimo llegaba a unos 2.15 kHz."
+            },
+            "evidenceLevel": "model_reconstruction"
+          },
+          {
+            "label": {
+              "en": "Dysalotosaurus",
+              "es": "Dysalotosaurus"
+            },
+            "metric": {
+              "en": "Broader sensitivity band",
+              "es": "Banda de sensibilidad más amplia"
+            },
+            "detail": {
+              "en": "This dinosaur’s estimated band extends to around 3.85 kHz, substantially higher in pitch.",
+              "es": "Se estima que la banda de este dinosaurio se extendía hasta unos 3.85 kHz, un tono considerablemente más agudo."
+            },
+            "evidenceLevel": "model_reconstruction"
+          }
+        ]
+      },
+      {
+        "id": "a-mouth-of-many-shapes",
+        "title": {
+          "en": "Three kinds of teeth in one long snout",
+          "es": "Tres tipos de dientes en un hocico largo"
+        },
+        "shortTitle": {
+          "en": "Feeding",
+          "es": "Alimentación"
+        },
+        "summary": {
+          "en": "A mouthful of vegetation would have met several different kinds of teeth. Near the front of the upper jaw, Thescelosaurus carried rounded crowns. Farther back, broad upper teeth met more triangular teeth in the lower jaw. Each part of the mouth offered a different surface for handling food.\n\nThe long snout also made room for an unusually large number of teeth. The number at the front may have increased as the animal grew. Which plants it preferred remains an open question.",
+          "es": "Al morder la vegetación, habría encontrado varios tipos de dientes. Cerca de la parte delantera de la mandíbula superior, Thescelosaurus tenía coronas redondeadas. Más atrás, los dientes superiores anchos se enfrentaban a dientes inferiores más triangulares. Cada zona de la boca ofrecía una superficie distinta para manipular el alimento.\n\nEl hocico largo también dejaba espacio para una cantidad inusualmente grande de dientes. Es posible que el número de dientes anteriores aumentara a medida que el animal crecía. Aún no se sabe qué plantas prefería."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "The mature material described by Boyd has six teeth in each premaxilla, the paired bones at the front of the upper jaw.",
+              "es": "El material adulto descrito por Boyd tiene seis dientes en cada premaxilar, los huesos pares situados en la parte delantera de la mandíbula superior."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Boyd, 2014",
+                "url": "https://doi.org/10.7717/peerj.669",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "Boyd suggested that the premaxillary tooth count may increase during growth in Thescelosaurus and that skull elongation may account for the high tooth counts across the jaws.",
+              "es": "Boyd propuso que el número de dientes premaxilares quizá aumentaba durante el crecimiento de Thescelosaurus y que el alargamiento del cráneo podría explicar el elevado número de dientes en las mandíbulas."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Boyd, 2014",
+                "url": "https://doi.org/10.7717/peerj.669",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "A comparative dental analysis distinguished bulbous premaxillary crowns, broad maxillary crowns and triangular dentary crowns in associated Thescelosaurus neglectus material.",
+              "es": "Un análisis dental comparativo distinguió coronas premaxilares bulbosas, coronas maxilares anchas y coronas dentarias triangulares en material asociado de Thescelosaurus neglectus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "University of Alberta et al., 2020",
+                "url": "https://doi.org/10.1130/abs/2020am-356848",
+                "year": 2020
+              },
+              {
+                "label": "Boyd, 2014",
+                "url": "https://doi.org/10.7717/peerj.669",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The dental conference abstract identifies thescelosaurids as herbivorous. Differences in crown shape suggest functional specialization within the mouth, while the precise diet of Thescelosaurus neglectus and the extent of dietary exclusivity remain unresolved.",
+              "es": "El resumen de la conferencia sobre el análisis dental identifica a los thescelosáuridos como herbívoros. Las diferencias en la forma de las coronas sugieren una especialización funcional dentro de la boca, mientras que la dieta precisa de Thescelosaurus neglectus y el grado de exclusividad alimentaria siguen sin resolverse."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "University of Alberta et al., 2020",
+                "url": "https://doi.org/10.1130/abs/2020am-356848",
+                "year": 2020
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "front-tooth-roots",
+            "kind": "reveal_card",
+            "mode": "closer_look",
+            "prompt": {
+              "en": "Which way did the roots of the front teeth point?",
+              "es": "¿Hacia dónde apuntaban las raíces de los dientes anteriores?"
+            },
+            "reveal": {
+              "en": "The foremost upper tooth had a root angled backward at roughly 45 degrees to the length of the snout. The roots farther back followed a different path into the bone.",
+              "es": "La raíz del diente superior más adelantado estaba inclinada hacia atrás, aproximadamente 45 grados respecto del eje longitudinal del hocico. Las raíces de los dientes más posteriores seguían otro trayecto dentro del hueso."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Boyd, 2014",
+                "url": "https://doi.org/10.7717/peerj.669",
+                "year": 2014
+              }
+            ]
+          }
+        ],
+        "kind": "adaptive_trait",
+        "traitName": {
+          "en": "Strong variation in tooth shape",
+          "es": "Gran variación en la forma de los dientes"
+        },
+        "evolutionaryContext": {
+          "en": "The three groups of teeth are more distinct in shape than those of Stegoceras validum, a dome-headed dinosaur used for comparison in the dental study. The contrast suggests different approaches to processing food.",
+          "es": "Los tres grupos de dientes presentan formas más diferenciadas que los de Stegoceras validum, un dinosaurio con cúpula craneal usado como comparación en el estudio dental. El contraste sugiere distintas formas de procesar el alimento."
+        }
+      },
+      {
+        "id": "the-digging-question",
+        "title": {
+          "en": "Could it dig its own shelter?",
+          "es": "¿Podía excavar su propio refugio?"
+        },
+        "shortTitle": {
+          "en": "Digging",
+          "es": "Excavación"
+        },
+        "summary": {
+          "en": "Thescelosaurus had sturdy forelimbs and broad shoulder blades that could have helped it move soil. Even the partly fused bones at the front of its snout might have helped loosen the ground. For an animal more than four metres long, excavating a shelter would have been a substantial undertaking.\n\nIts inferred keen sense of smell and limited sensitivity to high pitches resemble a combination found in some living animals that dig. Together, the clues make occasional digging plausible. Whether Thescelosaurus ever sheltered inside a tunnel remains an open question.",
+          "es": "Thescelosaurus tenía extremidades delanteras robustas y omóplatos anchos que podrían haberle ayudado a mover tierra. Incluso los huesos parcialmente fusionados de la parte delantera del hocico quizá servían para aflojar el suelo. Para un animal de más de cuatro metros de largo, excavar un refugio habría sido una tarea considerable.\n\nSu olfato, que se estima era agudo, y su sensibilidad limitada a los tonos agudos recuerdan a una combinación presente en algunos animales actuales que excavan. En conjunto, estas pistas hacen plausible que excavara ocasionalmente. Sigue siendo una pregunta abierta si Thescelosaurus alguna vez se refugió dentro de un túnel."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "Robust forelimbs, an expanded scapular blade and partial fusion of the premaxillae are among the skeletal features documented in Thescelosaurus.",
+              "es": "Entre las características esqueléticas documentadas en Thescelosaurus se cuentan extremidades delanteras robustas, una lámina escapular ensanchada y premaxilares parcialmente fusionados."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The combination of skeletal features, olfactory development, restricted hearing range and an elongated anterior semicircular canal is consistent with a partly fossorial lifestyle. Individual features can also occur in animals with other habits.",
+              "es": "La combinación de características esqueléticas, desarrollo olfatorio, rango auditivo restringido y un canal semicircular anterior alargado es compatible con un estilo de vida parcialmente fosorial. Cada una de estas características también puede aparecer en animales con otros hábitos."
+            },
+            "evidenceLevel": "inferred",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "The cited study reports no fossil tunnel or equivalent trace evidence directly establishing burrow construction by Thescelosaurus neglectus.",
+              "es": "El estudio citado no informa de ningún túnel fósil ni de indicios fósiles equivalentes que demuestren directamente la construcción de madrigueras por Thescelosaurus neglectus."
+            },
+            "evidenceLevel": "uncertain",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "widgets": [
+          {
+            "id": "burrowing-relative",
+            "kind": "reveal_card",
+            "mode": "question",
+            "prompt": {
+              "en": "Has a related dinosaur actually been found inside a burrow?",
+              "es": "¿Se ha encontrado realmente a un dinosaurio emparentado dentro de una madriguera?"
+            },
+            "reveal": {
+              "en": "Yes. Oryctodromeus cubicularis, a smaller relative, was discovered inside a fossil burrow. Its discovery provides direct evidence of burrowing within this wider dinosaur family. Comparable evidence remains unknown for Thescelosaurus.",
+              "es": "Sí. Oryctodromeus cubicularis, un pariente más pequeño, fue hallado dentro de una madriguera fósil. Su descubrimiento aporta evidencia directa de excavación en esta familia de dinosaurios más amplia. Aún no se conoce evidencia comparable para Thescelosaurus."
+            },
+            "evidenceLevel": "observed",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "kind": "evidence_breakdown",
+        "preservedElements": {
+          "en": "Strong forelimb bones, broad shoulder blades, partly fused snout bones and bony passages inside the skull.",
+          "es": "Huesos robustos de las extremidades delanteras, omóplatos anchos, huesos del hocico parcialmente fusionados y conductos óseos dentro del cráneo."
+        },
+        "inferredElements": {
+          "en": "The forequarters may have been capable of excavating soil. Reconstructed sensory features also resemble those of some living diggers.",
+          "es": "Es posible que las extremidades delanteras pudieran excavar el suelo. Las características sensoriales reconstruidas también recuerdan a las de algunos animales excavadores actuales."
+        },
+        "uncertainQuestions": {
+          "en": "Did it dig for food, excavate shelters or spend extended periods underground? The anatomy alone cannot distinguish those possibilities.",
+          "es": "¿Excavaba para buscar alimento, construir refugios o pasar largos periodos bajo tierra? La anatomía por sí sola no permite distinguir entre esas posibilidades."
+        }
+      },
+      {
+        "id": "putting-a-head-on-the-skeleton",
+        "title": {
+          "en": "How Willo gave the animal a face",
+          "es": "Cómo Willo le dio rostro al animal"
+        },
+        "shortTitle": {
+          "en": "Willo",
+          "es": "Willo"
+        },
+        "summary": {
+          "en": "How Thescelosaurus sensed its surroundings remained a mystery for decades after scientists first described its sturdy body. The original Wyoming skeleton preserved much of the animal behind the skull, and early researchers had little evidence for the shape of its head.\n\nA South Dakota specimen nicknamed Willo changed that picture. Its skull retained almost every bone in three dimensions. Researchers could trace the tooth rows, examine the braincase and digitally explore the delicate passages of the inner ear without dismantling the skull.",
+          "es": "La forma en que Thescelosaurus percibía su entorno fue un misterio durante décadas después de que los científicos describieran por primera vez su cuerpo robusto. El esqueleto original de Wyoming conservaba gran parte del animal detrás del cráneo, y los primeros investigadores tenían pocas pruebas sobre la forma de su cabeza.\n\nUn ejemplar de Dakota del Sur apodado Willo cambió esa imagen. Su cráneo conservaba casi todos los huesos en tres dimensiones. Los investigadores pudieron seguir las filas de dientes, examinar la caja craneana y explorar digitalmente los delicados conductos del oído interno sin desmontar el cráneo."
+        },
+        "claims": [
+          {
+            "text": {
+              "en": "USNM 7757, the holotype collected in 1891 from the Lance Formation of Wyoming, preserves nearly the complete postcranial skeleton. Previously unrecognized skull material was subsequently identified in the fragmentary paratype USNM 7758.",
+              "es": "USNM 7757, el holotipo recolectado en 1891 en la Formación Lance de Wyoming, conserva casi completo el esqueleto poscraneal. Posteriormente se identificó material craneal antes no reconocido en el paratipo fragmentario USNM 7758."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Boyd, 2014",
+                "url": "https://doi.org/10.7717/peerj.669",
+                "year": 2014
+              },
+              {
+                "label": "Boyd et al., 2009",
+                "url": "https://doi.org/10.1671/039.029.0328",
+                "year": 2009
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "NCSM 15728 preserves a three-dimensional skull missing only part of the left quadratojugal, along with substantial portions of the skeleton. Boyd documented its referral to Thescelosaurus neglectus.",
+              "es": "NCSM 15728 conserva un cráneo tridimensional al que solo le falta una parte del cuadradoyugal izquierdo, además de porciones sustanciales del esqueleto. Boyd documentó su asignación a Thescelosaurus neglectus."
+            },
+            "evidenceLevel": "observed",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Boyd, 2014",
+                "url": "https://doi.org/10.7717/peerj.669",
+                "year": 2014
+              }
+            ]
+          },
+          {
+            "text": {
+              "en": "CT-based virtual reconstruction of NCSM 15728 provided an endocast and inner-ear models. The endocast represents the space enclosed by the braincase and includes the effects of tissues surrounding the brain.",
+              "es": "La reconstrucción virtual de NCSM 15728 a partir de tomografías computarizadas permitió crear un molde endocraneal y modelos del oído interno. El molde endocraneal representa el espacio delimitado por la caja craneana e incluye los efectos de los tejidos que rodeaban el cerebro."
+            },
+            "evidenceLevel": "model_reconstruction",
+            "verificationState": "provisional",
+            "citations": [
+              {
+                "label": "Button and Zanno, 2023",
+                "url": "https://doi.org/10.1038/s41598-023-45658-3",
+                "year": 2023
+              }
+            ]
+          }
+        ],
+        "kind": "fossil_evidence",
+        "recoveredSummary": {
+          "en": "The Wyoming type specimens preserve complementary evidence for the skeleton and skull. Willo, from the Hell Creek Formation of South Dakota, supplies exceptionally complete cranial anatomy.",
+          "es": "Los ejemplares tipo de Wyoming conservan evidencias complementarias del esqueleto y el cráneo. Willo, procedente de la Formación Hell Creek de Dakota del Sur, aporta una anatomía craneal excepcionalmente completa."
+        },
+        "reconstructedSummary": {
+          "en": "Digital models restore the spaces occupied by the brain and inner ear. Sensory performance and behavior require further comparisons with other animals.",
+          "es": "Los modelos digitales reconstruyen los espacios ocupados por el cerebro y el oído interno. Para estimar el rendimiento sensorial y el comportamiento hacen falta más comparaciones con otros animales."
+        },
+        "specimenIds": [
+          "usnm-7757",
+          "usnm-7758",
+          "ncsm-15728"
+        ]
+      }
+    ]
+  },
+  "specimens": [
+    {
+      "id": "usnm-7757",
+      "catalogNumber": "USNM 7757",
+      "speciesSlug": "thescelosaurus-neglectus",
+      "repository": "Smithsonian National Museum of Natural History",
+      "localityLabel": {
+        "en": "Doegie Creek, Niobrara County, Wyoming, USA",
+        "es": "Doegie Creek, Niobrara County, Wyoming, USA"
+      },
+      "formation": "Lance",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "county",
+      "coordinatesLonLat": [
+        -104.571,
+        43.272
+      ],
+      "preservedMaterial": {
+        "en": "Nearly complete skeleton behind the skull, including much of the backbone and limbs.",
+        "es": "Esqueleto casi completo detrás del cráneo, que incluye gran parte de la columna vertebral y las extremidades."
+      },
+      "reconstructedNote": {
+        "en": "A complete head shown with this skeleton requires information from other specimens. The extent of restoration in the historical display remains unverified.",
+        "es": "Para mostrar una cabeza completa junto a este esqueleto hace falta información de otros ejemplares. El grado de restauración de la exhibición histórica no se ha verificado."
+      },
+      "revealsNote": {
+        "en": "The name-bearing specimen establishes the robust build of Thescelosaurus neglectus.",
+        "es": "El ejemplar que da nombre a la especie establece la complexión robusta de Thescelosaurus neglectus."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Boyd identifies this specimen as the holotype and documents its preservation and collection near Doegie Creek in 1891.",
+          "es": "Boyd identifica este ejemplar como holotipo y documenta su preservación y recolección cerca de Doegie Creek en 1891."
+        },
+        "citations": [
+          {
+            "label": "Boyd, 2014",
+            "url": "https://doi.org/10.7717/peerj.669",
+            "year": 2014
+          },
+          {
+            "label": "Paleobiology Database, specimen 18697",
+            "url": "https://paleobiodb.org/data1.2/specs/single.json?id=18697&show=coords,loc,strat,ages,ref,attr"
+          }
+        ],
+        "notes": {
+          "en": "Five PBDB leads share this catalog number and are consolidated as one individual. The 68–66 Ma regional display window falls within PBDB’s broader 72.2–66 Ma interval. The specimen lacks an independently established numerical age. The archival mount photograph remains withheld pending media review.",
+          "es": "Cinco registros de PBDB comparten este número de catálogo y se consolidan como un solo individuo. La ventana regional de exhibición de 68–66 Ma está comprendida en el intervalo más amplio de 72.2–66 Ma de PBDB. No se ha establecido de manera independiente una edad numérica para el ejemplar. La fotografía de archivo del montaje se mantiene fuera de la selección mientras se revisan los medios."
+        }
+      }
+    },
+    {
+      "id": "usnm-7758",
+      "catalogNumber": "USNM 7758",
+      "speciesSlug": "thescelosaurus-neglectus",
+      "repository": "Smithsonian National Museum of Natural History",
+      "localityLabel": {
+        "en": "Lance Creek, Niobrara County, Wyoming, USA",
+        "es": "Lance Creek, Niobrara County, Wyoming, USA"
+      },
+      "formation": "Lance",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Fragmentary skeleton containing portions of the skull and postcranial bones.",
+        "es": "Esqueleto fragmentario con partes del cráneo y huesos poscraneales."
+      },
+      "reconstructedNote": {
+        "en": "The surviving fragments cannot independently establish the full shape of the skull or body.",
+        "es": "Los fragmentos conservados no permiten establecer por sí solos la forma completa del cráneo o del cuerpo."
+      },
+      "revealsNote": {
+        "en": "Recognizing skull bones among the paratype remains helped researchers connect later skull discoveries with the original species description.",
+        "es": "El reconocimiento de huesos craneales entre los restos del paratipo ayudó a los investigadores a relacionar hallazgos craneales posteriores con la descripción original de la especie."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "The published taxonomic revision and cranial description identify USNM 7758 as the paratype and document its previously overlooked cranial material.",
+          "es": "La revisión taxonómica y la descripción craneal publicadas identifican a USNM 7758 como paratipo y documentan el material craneal que antes había pasado inadvertido."
+        },
+        "citations": [
+          {
+            "label": "Boyd et al., 2009",
+            "url": "https://doi.org/10.1671/039.029.0328",
+            "year": 2009
+          },
+          {
+            "label": "Boyd, 2014",
+            "url": "https://doi.org/10.7717/peerj.669",
+            "year": 2014
+          }
+        ],
+        "notes": {
+          "en": "Collected in 1889. The age range represents the regional late Maastrichtian display interval. The specimen photograph remains withheld pending correction of its media classification.",
+          "es": "Recolectado en 1889. El intervalo de edad representa la etapa regional de exhibición del Maastrichtiense tardío. La fotografía del ejemplar se mantiene fuera de la selección mientras se corrige su clasificación de medios."
+        }
+      }
+    },
+    {
+      "id": "ncsm-15728",
+      "catalogNumber": "NCSM 15728",
+      "nickname": "Willo",
+      "speciesSlug": "thescelosaurus-neglectus",
+      "repository": "North Carolina Museum of Natural Sciences",
+      "localityLabel": {
+        "en": "Harding County, South Dakota, USA",
+        "es": "Harding County, South Dakota, USA"
+      },
+      "formation": "Hell Creek",
+      "ageRangeMa": [
+        68,
+        66
+      ],
+      "localityPrecision": "unmapped",
+      "preservedMaterial": {
+        "en": "Almost complete three-dimensional skull, much of the axial skeleton and portions of the limbs, predominantly from the right side.",
+        "es": "Cráneo tridimensional casi completo, gran parte del esqueleto axial y porciones de las extremidades, sobre todo del lado derecho."
+      },
+      "reconstructedNote": {
+        "en": "Part of the left quadratojugal is missing. Researchers digitally reconstructed the brain cavity and inner ears from CT scans.",
+        "es": "Falta parte del cuadradoyugal izquierdo. Los investigadores reconstruyeron digitalmente la cavidad cerebral y los oídos internos a partir de tomografías computarizadas."
+      },
+      "revealsNote": {
+        "en": "Willo provides exceptionally detailed evidence for the shape of the head, the arrangement of the teeth and the animal’s unusual sensory anatomy.",
+        "es": "Willo aporta evidencia excepcionalmente detallada sobre la forma de la cabeza, la disposición de los dientes y la inusual anatomía sensorial del animal."
+      },
+      "scientificEvaluation": {
+        "status": "observed",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Boyd describes the preserved skeleton from the Hell Creek Formation of Harding County and its assignment to Thescelosaurus neglectus. Button and Zanno identify NCSM 15728 as an adult and document CT scanning of its skull to investigate sensory anatomy.",
+          "es": "Boyd describe el esqueleto conservado de la Formación Hell Creek del condado de Harding y su asignación a Thescelosaurus neglectus. Button y Zanno identifican a NCSM 15728 como adulto y documentan la tomografía computarizada del cráneo para estudiar la anatomía sensorial."
+        },
+        "citations": [
+          {
+            "label": "Boyd, 2014",
+            "url": "https://doi.org/10.7717/peerj.669",
+            "year": 2014
+          },
+          {
+            "label": "Button and Zanno, 2023",
+            "url": "https://doi.org/10.1038/s41598-023-45658-3",
+            "year": 2023
+          }
+        ],
+        "notes": {
+          "en": "The age range represents the regional late Maastrichtian display window. The cited evidence does not establish a precise numerical age for this individual. The collection year is omitted because the available historical accounts conflict. Sensory estimates are model-based, and the preserved skull cannot directly establish digging behavior.",
+          "es": "El intervalo de edad representa la ventana regional de exhibición del Maastrichtiense tardío. La evidencia citada no establece una edad numérica precisa para este individuo. Se omite el año de incorporación a la colección porque las fuentes históricas disponibles discrepan. Las estimaciones sensoriales se basan en modelos y el cráneo conservado no permite establecer directamente una conducta excavadora."
+        }
+      }
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "thescelosaurus-neglectus-paleoart",
+      "kind": "paleoart",
+      "src": "/media/originals/thescelosaurus-neglectus.webp",
+      "alt": {
+        "en": "Life reconstruction of Thescelosaurus neglectus in left lateral view with banded tail and short forearms.",
+        "es": "Reconstrucción en vida de Thescelosaurus neglectus en vista lateral izquierda con cola bandeada y extremidades anteriores cortas."
+      },
+      "caption": {
+        "en": "Licensed paleoart by Connor Ashbridge (CC BY 4.0). Coloration and skin pattern are interpretive.",
+        "es": "Paleoarte con licencia de Connor Ashbridge (CC BY 4.0). La coloración y el patrón de piel son interpretativos."
+      },
+      "isConceptIllustration": true,
+      "legalRights": {
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": "Connor Ashbridge",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thescelosaurus_neglectus.png",
+        "attributionText": {
+          "en": "Connor Ashbridge, \"Thescelosaurus neglectus.png\" (CC BY 4.0), converted to WebP and resized.",
+          "es": "Connor Ashbridge, «Thescelosaurus neglectus.png» (CC BY 4.0), convertido a WebP y redimensionado."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true,
+        "rightsNotes": {
+          "en": "Converted from PNG to WebP and resized to 1600 px wide. No other edits.",
+          "es": "Convertido de PNG a WebP y redimensionado a 1600 px de ancho. Sin otros cambios."
+        }
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Lateral reconstruction based on skeletal remains of Thescelosaurus neglectus; integument coloration is interpretive.",
+          "es": "Reconstrucción lateral basada en restos esqueléticos de Thescelosaurus neglectus; la coloración tegumentaria es interpretativa."
+        },
+        "citations": [
+          {
+            "label": "Boyd, 2014",
+            "url": "https://doi.org/10.7717/peerj.669",
+            "year": 2014
+          }
+        ]
+      }
+    },
+    {
+      "id": "thescelosaurus-neglectus-silhouette",
+      "kind": "silhouette",
+      "src": "/media/silhouettes/thescelosaurus-neglectus.svg",
+      "alt": {
+        "en": "Left-facing running silhouette of Thescelosaurus neglectus.",
+        "es": "Silueta de Thescelosaurus neglectus corriendo hacia la izquierda."
+      },
+      "isConceptIllustration": false,
+      "legalRights": {
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creator": "Caleb M. Brown",
+        "sourceUrl": "https://www.phylopic.org/images/b7879e57-baca-4cd2-83c5-e85e8971a85f",
+        "attributionText": {
+          "en": "Caleb M. Brown via PhyloPic (CC BY-SA 3.0). XML metadata stripped.",
+          "es": "Caleb M. Brown vía PhyloPic (CC BY-SA 3.0). Metadatos XML eliminados."
+        },
+        "derivativesPermitted": true,
+        "attributionRequired": true
+      },
+      "scientificEvaluation": {
+        "status": "model_reconstruction",
+        "verificationState": "provisional",
+        "evidenceBasis": {
+          "en": "Silhouette of Thescelosaurus neglectus; posture and soft tissue are interpretive.",
+          "es": "Silueta de Thescelosaurus neglectus; la postura y los tejidos blandos son interpretativos."
+        },
+        "citations": [
+          {
+            "label": "Boyd, 2014",
+            "url": "https://doi.org/10.7717/peerj.669",
+            "year": 2014
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceDir": "research/evidence/thescelosaurus-neglectus"
+}

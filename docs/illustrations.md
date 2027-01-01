@@ -47,6 +47,15 @@ The [scale records](../src/content/species-scale.ts) use Scott Hartman’s later
 
 Using the foot midpoint gives `1992 × (2596 − 51) / ((747.5 − 4) × 274) ≈ 24.89 m`. The planted forefoot (2125–2206 and 612–633) gives 24.85 m. Both round to **24.9 m**. The tail curve comes from the profile. This estimate describes that pose only and cannot establish the length of the museum mount.
 
+**Wave 2 additions** (horizontal spans measured directly from native skeletal scale bars and diagram grids):
+
+- **Anzu wyliei** — Scott Hartman (`anzu-wyliei-skeletal.png`, 2,282 × 1,353 px): 0.5 m bar = 384 px (cols 193–576); bony span = 2,199 px (`2.863 m` → **2.9 m**; height/span ratio 0.538 vs. silhouette 0.570). Feathered tail fan may extend slightly beyond the bony outline.
+- **Thescelosaurus neglectus** — Scott Hartman (`thescelosaurus-neglectus-skeletal.png`, 3,000 × 1,366 px, lateral view): 1 m bar = 732 px (cols 1982–2713); skeleton span = 2,894 px (`3.954 m` → **4.0 m**; ratio 0.262 vs. silhouette 0.290).
+- **Camarasaurus lentus** — PaleoGeekSquared (`Camarasaurus Size Comparison by PaleoGeek.svg`, 1,920 × 819 px preview): 1 m gridlines average 77.33 px (checked against the 1.8 m human figure at 140 px = `1.81 m`); adult *C. lentus* span = 1,158 px (`14.974 m` → **15.0 m**).
+- **Dryosaurus altus** (silhouette: *D. elderae* stand-in) — Slate Weasel (`Dryosaurus Scale.svg`, mirrored): 3 m arrow = 1,041.66 SVG units; isolated animal group (`g7863`) = 1,038.50 units (`2.991 m` → **3.0 m**).
+- **Apatosaurus louisae** — Scott Hartman (`apatosaurus-louisae-skeletal.png`, 2,624 × 748 px): 1 m bar = 117 px (cols 309–425); skeleton span = 2,547 px (`21.769 m` → **21.8 m**; ratio 0.264 vs. silhouette 0.218).
+- **Torvosaurus tanneri** — Scott Hartman (`torvosaurus-tanneri-skeletal.png`, 2,925 × 877 px): 1 m bar = 355 px (cols 257–611); skeleton span = 2,837 px (`7.992 m` → **8.0 m**; Slate Weasel’s larger composite chart measures `8.8 m`).
+
 For a replacement, review the pose and landmarks against the linked skeleton before retaining a span. Render the profile at 2,000 px wide with its aspect ratio preserved. Record the first and last visible columns, lowest grounded row (all zero-based, alpha at least 128/255) and canvas height. Check that the lowest mark is a supporting foot. Mirror right-facing profiles in the diagram. Omit uncalibrated entries. If a file fails to load, the diagram substitutes horizontal bars for both animals.
 
 SUE’s [reported length](https://www.fieldmuseum.org/blog/how-well-do-you-know-sue) and the span of the side view measure different things. For Ankylosaurus, the quick fact cites Carpenter (2004). The diagram uses Hartman’s AMNH 5214 reconstruction, within the [later range estimated for that specimen](https://doi.org/10.1139/facets-2017-0063). The Stegosaurus reference is a [growing individual](https://doi.org/10.1371/journal.pone.0138352).

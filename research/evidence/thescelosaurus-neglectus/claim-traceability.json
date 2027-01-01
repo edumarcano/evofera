@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "speciesSlug": "thescelosaurus-neglectus",
+  "targetSnapshotId": "maastrichtian-70ma",
+  "generatedAt": "2027-01-01T01:44:29.583Z",
+  "draftSha256": "96747f2d6fff0b30f5e6aa64eaf00cabd61afe9ab645c45ef67dc16e7df26b69",
+  "claims": [
+    {
+      "claimId": "claim-1",
+      "claimPath": "summary.scientificEvaluation",
+      "claimTextEn": "A sturdy plant-eater with a remarkable nose and a possible talent for digging. An unusually long skull carried rounded front teeth and closely arranged rows of differently shaped cheek teeth. [dietCategory: herbivore] This robust, two-legged plant-eater lived in western North America near the end of the Cretaceous. Its sensory anatomy and powerful forequarters suggest that digging may have played a part in its life.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669",
+        "https://doi.org/10.1038/s41598-023-45658-3",
+        "https://doi.org/10.1130/abs/2020am-356848"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669",
+        "10.1038/s41598-023-45658-3",
+        "10.1130/abs/2020am-356848"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1038-s41598-023-45658-3",
+        "doi-10-1130-abs-2020am-356848",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3",
+        "5725fc9789ba4e5fb12d864da341f69f01553395caf2d96900e7a8e017965c46"
+      ]
+    },
+    {
+      "claimId": "claim-2",
+      "claimPath": "story.chapters[0].claims[0]",
+      "claimTextEn": "The reconstructed olfactory bulbs occupy approximately 3% of the total endocranial volume of NCSM 15728.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-3",
+      "claimPath": "story.chapters[0].claims[1]",
+      "claimTextEn": "The species had the largest positive deviation from the body-mass prediction for olfactory ratio in the study’s dinosaur sample. This supports enhanced olfactory ability, although the fossil cannot establish detection thresholds or specific scent-guided behaviors.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-4",
+      "claimPath": "story.chapters[1].claims[0]",
+      "claimTextEn": "The reconstructed cochlear duct of Thescelosaurus is relatively short. Its dimensions yield an estimated best hearing range of approximately 296–2,150 Hz.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-5",
+      "claimPath": "story.chapters[1].claims[1]",
+      "claimTextEn": "Comparisons with Dysalotosaurus suggest reduced sensitivity to higher frequencies. Thescelosaurus also lacks evidence for the heightened low-frequency sensitivity inferred for some lambeosaurine dinosaurs.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-6",
+      "claimPath": "story.chapters[1].widgets[0]",
+      "claimTextEn": "Estimated bands of best hearing: Thescelosaurus neglectus 296–2150 Hz; Dysalotosaurus 350–3850 Hz",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-7",
+      "claimPath": "story.chapters[1].items[0]",
+      "claimTextEn": "Thescelosaurus neglectus: Narrower sensitivity band — The estimated upper end of its best hearing range falls around 2.15 kHz.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-8",
+      "claimPath": "story.chapters[1].items[1]",
+      "claimTextEn": "Dysalotosaurus: Broader sensitivity band — This dinosaur’s estimated band extends to around 3.85 kHz, substantially higher in pitch.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-9",
+      "claimPath": "story.chapters[2].claims[0]",
+      "claimTextEn": "The mature material described by Boyd has six teeth in each premaxilla, the paired bones at the front of the upper jaw.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677"
+      ]
+    },
+    {
+      "claimId": "claim-10",
+      "claimPath": "story.chapters[2].claims[1]",
+      "claimTextEn": "Boyd suggested that the premaxillary tooth count may increase during growth in Thescelosaurus and that skull elongation may account for the high tooth counts across the jaws.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677"
+      ]
+    },
+    {
+      "claimId": "claim-11",
+      "claimPath": "story.chapters[2].claims[2]",
+      "claimTextEn": "A comparative dental analysis distinguished bulbous premaxillary crowns, broad maxillary crowns and triangular dentary crowns in associated Thescelosaurus neglectus material.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2020am-356848",
+        "https://doi.org/10.7717/peerj.669"
+      ],
+      "citedDois": [
+        "10.1130/abs/2020am-356848",
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2020am-356848",
+        "doi-10-7717-peerj-669"
+      ],
+      "sourceSha256s": [
+        "5725fc9789ba4e5fb12d864da341f69f01553395caf2d96900e7a8e017965c46",
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677"
+      ]
+    },
+    {
+      "claimId": "claim-12",
+      "claimPath": "story.chapters[2].claims[3]",
+      "claimTextEn": "The dental conference abstract identifies thescelosaurids as herbivorous. Differences in crown shape suggest functional specialization within the mouth, while the precise diet of Thescelosaurus neglectus and the extent of dietary exclusivity remain unresolved.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1130/abs/2020am-356848"
+      ],
+      "citedDois": [
+        "10.1130/abs/2020am-356848"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1130-abs-2020am-356848",
+        "doi-10-7717-peerj-669"
+      ],
+      "sourceSha256s": [
+        "5725fc9789ba4e5fb12d864da341f69f01553395caf2d96900e7a8e017965c46",
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677"
+      ]
+    },
+    {
+      "claimId": "claim-13",
+      "claimPath": "story.chapters[2].widgets[0]",
+      "claimTextEn": "Which way did the roots of the front teeth point? The foremost upper tooth had a root angled backward at roughly 45 degrees to the length of the snout. The roots farther back followed a different path into the bone.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677"
+      ]
+    },
+    {
+      "claimId": "claim-14",
+      "claimPath": "story.chapters[3].claims[0]",
+      "claimTextEn": "Robust forelimbs, an expanded scapular blade and partial fusion of the premaxillae are among the skeletal features documented in Thescelosaurus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3",
+        "doi-10-7717-peerj-669"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3",
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677"
+      ]
+    },
+    {
+      "claimId": "claim-15",
+      "claimPath": "story.chapters[3].claims[1]",
+      "claimTextEn": "The combination of skeletal features, olfactory development, restricted hearing range and an elongated anterior semicircular canal is consistent with a partly fossorial lifestyle. Individual features can also occur in animals with other habits.",
+      "evidenceLevel": "inferred",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "inferred",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-16",
+      "claimPath": "story.chapters[3].claims[2]",
+      "claimTextEn": "The cited study reports no fossil tunnel or equivalent trace evidence directly establishing burrow construction by Thescelosaurus neglectus.",
+      "evidenceLevel": "uncertain",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "uncertain",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-17",
+      "claimPath": "story.chapters[3].widgets[0]",
+      "claimTextEn": "Has a related dinosaur actually been found inside a burrow? Yes. Oryctodromeus cubicularis, a smaller relative, was discovered inside a fossil burrow. Its discovery provides direct evidence of burrowing within this wider dinosaur family. Comparable evidence remains unknown for Thescelosaurus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-18",
+      "claimPath": "story.chapters[4].claims[0]",
+      "claimTextEn": "USNM 7757, the holotype collected in 1891 from the Lance Formation of Wyoming, preserves nearly the complete postcranial skeleton. Previously unrecognized skull material was subsequently identified in the fragmentary paratype USNM 7758.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669",
+        "https://doi.org/10.1671/039.029.0328"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669",
+        "10.1671/039.029.0328"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1671-039-029-0328"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+        "f2987896ca6c08d9be6ea4c2f2b50162de0f6bc53d35f9b0097b8a494b8a2c23"
+      ]
+    },
+    {
+      "claimId": "claim-19",
+      "claimPath": "story.chapters[4].claims[1]",
+      "claimTextEn": "NCSM 15728 preserves a three-dimensional skull missing only part of the left quadratojugal, along with substantial portions of the skeleton. Boyd documented its referral to Thescelosaurus neglectus.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-20",
+      "claimPath": "story.chapters[4].claims[2]",
+      "claimTextEn": "CT-based virtual reconstruction of NCSM 15728 provided an endocast and inner-ear models. The endocast represents the space enclosed by the braincase and includes the effects of tissues surrounding the brain.",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-1038-s41598-023-45658-3"
+      ],
+      "sourceSha256s": [
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-21",
+      "claimPath": "specimens[0]",
+      "claimTextEn": "USNM 7757 (Lance): Nearly complete skeleton behind the skull, including much of the backbone and limbs.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669",
+        "https://paleobiodb.org/data1.2/specs/single.json?id=18697&show=coords,loc,strat,ages,ref,attr"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "paleobiology-database-specimen-18697",
+        "pbdb-independent",
+        "verify-retrieval-summary"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+        "f6102b921a95fc5aad7970be65cb3091c5863bdef5c06b6958e09d9eb9952cf4"
+      ]
+    },
+    {
+      "claimId": "claim-22",
+      "claimPath": "specimens[1]",
+      "claimTextEn": "USNM 7758 (Lance): Fragmentary skeleton containing portions of the skull and postcranial bones.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.1671/039.029.0328",
+        "https://doi.org/10.7717/peerj.669"
+      ],
+      "citedDois": [
+        "10.1671/039.029.0328",
+        "10.7717/peerj.669"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1671-039-029-0328",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+        "f2987896ca6c08d9be6ea4c2f2b50162de0f6bc53d35f9b0097b8a494b8a2c23"
+      ]
+    },
+    {
+      "claimId": "claim-23",
+      "claimPath": "specimens[2]",
+      "claimTextEn": "NCSM 15728 (Hell Creek): Almost complete three-dimensional skull, much of the axial skeleton and portions of the limbs, predominantly from the right side.",
+      "evidenceLevel": "observed",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "observed",
+      "citedUrls": [
+        "https://doi.org/10.7717/peerj.669",
+        "https://doi.org/10.1038/s41598-023-45658-3"
+      ],
+      "citedDois": [
+        "10.7717/peerj.669",
+        "10.1038/s41598-023-45658-3"
+      ],
+      "inspectedSourceIds": [
+        "doi-10-7717-peerj-669",
+        "doi-10-1038-s41598-023-45658-3",
+        "pbdb-independent"
+      ],
+      "sourceSha256s": [
+        "5ea686b84e61045acd8b2b45f3913c8b004b43bfbfdea95637de5c13de1be677",
+        "2a8d218e7cd313708907312a83079e5fd5f4d09939a76a712304f0fd8d5165e3"
+      ]
+    },
+    {
+      "claimId": "claim-24",
+      "claimPath": "mediaAssets[0]",
+      "claimTextEn": "wikimedia-file-thescelosaurus-bw3-jpg: File:Thescelosaurus BW3.jpg",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://commons.wikimedia.org/wiki/File:Thescelosaurus_BW3.jpg",
+        "https://creativecommons.org/licenses/by/2.5"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "wikimedia-file-thescelosaurus-bw3-jpg"
+      ],
+      "sourceSha256s": []
+    },
+    {
+      "claimId": "claim-25",
+      "claimPath": "mediaAssets[1]",
+      "claimTextEn": "phylopic-thescelosaurus-neglectus: Thescelosaurus neglectus",
+      "evidenceLevel": "model_reconstruction",
+      "verificationStatus": "verified_supported",
+      "recommendedEvidenceLevel": "model_reconstruction",
+      "citedUrls": [
+        "https://www.phylopic.org/images/b7879e57-baca-4cd2-83c5-e85e8971a85f",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "citedDois": [],
+      "inspectedSourceIds": [
+        "phylopic-thescelosaurus-neglectus"
+      ],
+      "sourceSha256s": []
+    }
+  ]
+}
